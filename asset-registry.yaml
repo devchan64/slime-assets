@@ -1054,9 +1054,9 @@ assets:
     path: config/terrain/battlefields/wind-hills-encounter.yaml
     operation: 맵 배치·통행 원본 이전
 - managementId: config.terrain.index
-  version: terrain-encounters-v1
+  version: map-fields-v2
   path: assets/maps/terrain/index.yaml
-  sha256: dfd2f1726758a680b04a13584bce6960a2bb032b91aa00f6d0960be43511077e
+  sha256: a4e4438f4c87ed98a51d7ab3c8dc36c4c8e1adea8afe1d15a1208231711c2414
   source:
     repository: slime-assets
     path: assets/maps/terrain/index.yaml
@@ -6703,9 +6703,9 @@ assets:
     path: assets/maps/terrain/battlefields/desert-basic-3.yaml
     operation: 지형별 기본 공용 전장 3종과 인카운트 규칙 추가
 - managementId: config.battlefield-encounters
-  version: terrain-encounters-v1
+  version: map-fields-v2
   path: assets/maps/battlefield_encounters.yaml
-  sha256: 6cc24e106df1e346dc8fb3e94fe879e0a305ce205d293450a34c3950dd4b68fa
+  sha256: 306deaa71f96a53641eff371152a112c5b1aaf14eff383915e190b8dbd3d6518
   source:
     repository: slime-assets
     path: assets/maps/battlefield_encounters.yaml
@@ -11102,3 +11102,3267 @@ assets:
     repository: codex-imagegen
     artifact: exec-298984a8-c9e6-4dfd-ad39-45fc4b449b1c.png
     processing: 가로형 배경 원본; 카메라 영역을 비율 유지하여 채움
+- managementId: image.backgrounds.battle.meadow-v1
+  version: v1
+  path: assets/backgrounds/battle/meadow-v1.png
+  name: 이슬 초원 전투 배경
+  width: 1774
+  height: 887
+  sha256: 072705bcc87f1abdb443dd94446f0d8cb84c0d99bb9abae507cfa2150c0c1760
+  source:
+    repository: codex-imagegen
+    artifact: exec-184fd5e5-c286-41c1-91bc-1462aae022eb.png
+    processing: 가로형 배경 원본
+- managementId: image.backgrounds.battle.ash-edge-v1
+  version: v1
+  path: assets/backgrounds/battle/ash-edge-v1.png
+  name: 잿빛 숲가 전투 배경
+  width: 1774
+  height: 887
+  sha256: b37bbeadc5b525cf9bf1dae4697c3c51f84516f335d72c28b3627471629139ee
+  source:
+    repository: codex-imagegen
+    artifact: exec-34be55a2-d82f-47b9-b298-adcdf4b5241f.png
+    processing: 가로형 배경 원본
+- managementId: image.backgrounds.battle.dry-creek-v1
+  version: v1
+  path: assets/backgrounds/battle/dry-creek-v1.png
+  name: 마른 개울 전투 배경
+  width: 1774
+  height: 887
+  sha256: 60084599991e709a35d7ff2c9664df4839e2495e4ca04bcaa287087a6fd27715
+  source:
+    repository: codex-imagegen
+    artifact: exec-2cb4ce68-a644-438f-b022-0caaec5fb952.png
+    processing: 가로형 배경 원본
+- managementId: image.backgrounds.battle.mist-lake-v1
+  version: v1
+  path: assets/backgrounds/battle/mist-lake-v1.png
+  name: 안개 호수 전투 배경
+  width: 1774
+  height: 887
+  sha256: 1e67e8e7f0b4e8944592b3f96b0f56016e1dd30412ddfb6b0e1cc013cf0099d3
+  source:
+    repository: codex-imagegen
+    artifact: exec-5d3d6411-8d81-481e-a65a-f857d6abe935.png
+    processing: 가로형 배경 원본
+- managementId: image.backgrounds.battle.salt-flat-v1
+  version: v1
+  path: assets/backgrounds/battle/salt-flat-v1.png
+  name: 흰소금벌 전투 배경
+  width: 1774
+  height: 887
+  sha256: 8e62c3bd28fa0c4ed738d8acba188dd343e74af03babc56ecbbc7a63a76fa1b0
+  source:
+    repository: codex-imagegen
+    artifact: exec-10598eeb-dcdd-45d0-b090-05bfdd6a7d11.png
+    processing: 가로형 배경 원본
+- managementId: image.backgrounds.battle.boar-ridge-v1
+  version: v1
+  path: assets/backgrounds/battle/boar-ridge-v1.png
+  name: 강모 능선 전투 배경
+  width: 1774
+  height: 887
+  sha256: 36051f95ce4601ff6552dd6dacf58a2b94a19dfaab51454b34bce182340ba814
+  source:
+    repository: codex-imagegen
+    artifact: exec-e8fa9323-a3a7-4927-87ce-e473916e9345.png
+    processing: 가로형 배경 원본
+- managementId: image.backgrounds.battle.brine-bank-v1
+  version: v1
+  path: assets/backgrounds/battle/brine-bank-v1.png
+  name: 짠물둔덕 전투 배경
+  width: 1774
+  height: 887
+  sha256: c824fa808cbd559ed76bed5440180228ffefe7688397ed8b3506ed38846c427c
+  source:
+    repository: codex-imagegen
+    artifact: exec-b45f0cdb-9e3c-4aca-851a-a604d47664d2.png
+    processing: 가로형 배경 원본
+- managementId: image.backgrounds.battle.mill-ridge-v1
+  version: v1
+  path: assets/backgrounds/battle/mill-ridge-v1.png
+  name: 맷돌등성이 전투 배경
+  width: 1774
+  height: 887
+  sha256: f452c5f3335ab34348b4a6c5859eb389c9eb7869f65551646f3c785f50d05a86
+  source:
+    repository: codex-imagegen
+    artifact: exec-95c8ad62-102a-4c72-9220-7cc99f71abe6.png
+    processing: 가로형 배경 원본
+- managementId: image.backgrounds.battle.root-trail-v1
+  version: v1
+  path: assets/backgrounds/battle/root-trail-v1.png
+  name: 뿌리 오솔길 전투 배경
+  width: 1774
+  height: 887
+  sha256: e5fcf5f3bb09ba2675f441a0da166697b063aaa8eff2f53ca63820c5c3f5c6d3
+  source:
+    repository: codex-imagegen
+    artifact: exec-bbc622d5-0b21-4942-9bb4-d58ce9aad91c.png
+    processing: 가로형 배경 원본
+- managementId: image.backgrounds.battle.wind-hills-v1
+  version: v1
+  path: assets/backgrounds/battle/wind-hills-v1.png
+  name: 바람 구릉 전투 배경
+  width: 1774
+  height: 887
+  sha256: e1c377b36c3be24917c0d19c7dcba8e01864e37f38006f22c6e3b5d49cf1492d
+  source:
+    repository: codex-imagegen
+    artifact: exec-63514892-aab7-46dd-8581-d985008b07af.png
+    processing: 가로형 배경 원본
+- managementId: image.backgrounds.battle.cinder-path-v1
+  version: v1
+  path: assets/backgrounds/battle/cinder-path-v1.png
+  name: 식은 잿길 전투 배경
+  width: 1774
+  height: 887
+  sha256: 8760757ea2183c34301dbf16c5d1f9361c176c813ab423050b55673304191439
+  source:
+    repository: codex-imagegen
+    artifact: exec-92c76617-f7f7-41cf-b78e-f19bf197d699.png
+    processing: 가로형 배경 원본
+- managementId: image.backgrounds.battle.clover-bank-v1
+  version: v1
+  path: assets/backgrounds/battle/clover-bank-v1.png
+  name: 토끼풀 언덕 전투 배경
+  width: 1774
+  height: 887
+  sha256: 12755beb74cb4012ee4b7afb076fb14a3bc9ed40ded8b3f956b8b8dffea9d4ad
+  source:
+    repository: codex-imagegen
+    artifact: exec-ad28d53a-995a-405b-b751-bc1e33e165c2.png
+    processing: 가로형 배경 원본
+- managementId: image.backgrounds.battle.crystal-cut-v1
+  version: v1
+  path: assets/backgrounds/battle/crystal-cut-v1.png
+  name: 결정 절개지 전투 배경
+  width: 1774
+  height: 887
+  sha256: 88520d8127e3f09a8afe181907024c6776be56c16ef51fa305cc6749ea745c6d
+  source:
+    repository: codex-imagegen
+    artifact: exec-484e45eb-064e-4226-9d03-f1bac1af845c.png
+    processing: 가로형 배경 원본
+- managementId: image.backgrounds.battle.old-orchard-v1
+  version: v1
+  path: assets/backgrounds/battle/old-orchard-v1.png
+  name: 묵은 과수원 전투 배경
+  width: 1774
+  height: 887
+  sha256: be30224f9770d530faa067d569a3107308d9c70f4fdc3ad894f2913613e4042f
+  source:
+    repository: codex-imagegen
+    artifact: exec-35ed93f1-d822-4ed0-9c2a-c61c7e92a156.png
+    processing: 가로형 배경 원본
+- managementId: image.backgrounds.battle.lantern-wood-v1
+  version: v1
+  path: assets/backgrounds/battle/lantern-wood-v1.png
+  name: 등불 숲 전투 배경
+  width: 1774
+  height: 887
+  sha256: a2f2162c18458bf1c108e5dabbd5e3ad25d51d1f1b1bd82302558110cdb594e2
+  source:
+    repository: codex-imagegen
+    artifact: exec-3bacd254-aef9-433e-babf-472c870d993a.png
+    processing: 가로형 배경 원본
+- managementId: image.backgrounds.battle.pebble-shore-v1
+  version: v1
+  path: assets/backgrounds/battle/pebble-shore-v1.png
+  name: 조약돌 물가 전투 배경
+  width: 1774
+  height: 887
+  sha256: a34626e7509cc632fcdbcf8ba7bff2af48310986958f21993ab5ce4eb16606e5
+  source:
+    repository: codex-imagegen
+    artifact: exec-89b81002-3e81-4e9b-a23f-3be5db0f5bab.png
+    processing: 가로형 배경 원본
+- managementId: image.backgrounds.battle.silver-marsh-v1
+  version: v1
+  path: assets/backgrounds/battle/silver-marsh-v1.png
+  name: 은빛 습지 전투 배경
+  width: 1774
+  height: 887
+  sha256: 9d96b08abfa4bf50f2a3e2d4651f6f4aa5282927247fc96d2beb3f7848bbf917
+  source:
+    repository: codex-imagegen
+    artifact: exec-cf5d9bea-422e-4a00-8cf3-5226392ec54a.png
+    processing: 가로형 배경 원본
+- managementId: image.backgrounds.battle.windrow-road-v1
+  version: v1
+  path: assets/backgrounds/battle/windrow-road-v1.png
+  name: 이삭바람길 전투 배경
+  width: 1774
+  height: 887
+  sha256: d2ff2f444cf22d109e33c519ed9e55f5e3171b8f197047f26dd4fba5cba08da0
+  source:
+    repository: codex-imagegen
+    artifact: exec-76aebb42-129a-4d32-a35a-6e92a52afd4e.png
+    processing: 가로형 배경 원본
+- managementId: image.backgrounds.battle.broken-quarry-v1
+  version: v1
+  path: assets/backgrounds/battle/broken-quarry-v1.png
+  name: 깨진 채석장 전투 배경
+  width: 1774
+  height: 887
+  sha256: 525f70402858d76aa0e827d4502092ef3ec7d21037b3bbbf68147150c3ae1536
+  source:
+    repository: codex-imagegen
+    artifact: exec-07a44f08-03bc-4200-9036-1961bb61140a.png
+    processing: 가로형 배경 원본
+- managementId: image.backgrounds.battle.dawn-overlook-v1
+  version: v1
+  path: assets/backgrounds/battle/dawn-overlook-v1.png
+  name: 새벽 전망대 전투 배경
+  width: 1774
+  height: 887
+  sha256: 82f68d94b9a67d8edcb2aa6618fdb96b1188a2271ae1168d99921ae708f0ac2e
+  source:
+    repository: codex-imagegen
+    artifact: exec-ee6440d4-0744-4557-a545-847255a68617.png
+    processing: 가로형 배경 원본
+- managementId: image.backgrounds.battle.granary-flats-v1
+  version: v1
+  path: assets/backgrounds/battle/granary-flats-v1.png
+  name: 곡창들 전투 배경
+  width: 1774
+  height: 887
+  sha256: c35ff637d846ac32016ae54a2850a924a8c7eebdc8f0cce0fd152b074fe3b15b
+  source:
+    repository: codex-imagegen
+    artifact: exec-94efd6c5-3681-46f9-9aea-02eb5c7e6893.png
+    processing: 가로형 배경 원본
+- managementId: image.backgrounds.battle.moss-clearing-v1
+  version: v1
+  path: assets/backgrounds/battle/moss-clearing-v1.png
+  name: 이끼 공터 전투 배경
+  width: 1774
+  height: 887
+  sha256: 2bd97a9945d798ca3db9245600cfeab801fcca22212e33cf5b71f8ee366a742d
+  source:
+    repository: codex-imagegen
+    artifact: exec-dc70bf77-6fe1-420a-86df-d9b3a4219cfe.png
+    processing: 가로형 배경 원본
+- managementId: image.backgrounds.battle.reed-crossing-v1
+  version: v1
+  path: assets/backgrounds/battle/reed-crossing-v1.png
+  name: 갈대 여울 전투 배경
+  width: 1774
+  height: 887
+  sha256: 50effe220966d85517663181c175678202cdb9c96b3598d3078baead172acb79
+  source:
+    repository: codex-imagegen
+    artifact: exec-e95897d6-4be2-4a08-b923-67498e554fef.png
+    processing: 가로형 배경 원본
+- managementId: image.backgrounds.battle.old-boundary-gate-v1
+  version: v1
+  path: assets/backgrounds/battle/old-boundary-gate-v1.png
+  name: 옛 경계문터 전투 배경
+  width: 1774
+  height: 887
+  sha256: 0429bcb4db638910bbce1e7e7717f529bb153ba74dd887b4c32b4b2523a6cd19
+  source:
+    repository: codex-imagegen
+    artifact: exec-cdc136a5-6472-4734-bc9b-23c1ad5d51f0.png
+    processing: 가로형 배경 원본
+- managementId: config.terrain.battlefields.grove-field-1
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/grove-field-1.yaml
+  sha256: 04827733be8e4250e8fe9e9b1f97728797f5f0ee59aa698f9e767d751c0095f9
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/grove-field-1.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.grove-field-2
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/grove-field-2.yaml
+  sha256: 4d7eb313cbd9df21ecfd62cf2febb08ad899511b47da837778e77afc0b58788b
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/grove-field-2.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.grove-field-3
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/grove-field-3.yaml
+  sha256: e24ccd2002fe2e94141f92be128229b2827f350ce281bf1296e702b5431099d3
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/grove-field-3.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.meadow-field-1
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/meadow-field-1.yaml
+  sha256: b3fd910e525ad2eab4654c0cf5183521afb14c87a50e9d320750ced837c4d1eb
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/meadow-field-1.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.meadow-field-2
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/meadow-field-2.yaml
+  sha256: 4852b7d63eca63cec38b07b3dd49f3a0bbc87cc180ed22be4029b9f8070489bf
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/meadow-field-2.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.meadow-field-3
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/meadow-field-3.yaml
+  sha256: 0e65e24fcf366f33035851ebcbe87b2715233c2635ae712dd707a5bd8244359e
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/meadow-field-3.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.ash-edge-field-1
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/ash-edge-field-1.yaml
+  sha256: 03bb31b9518ac605a52a3b7a253195802cab9b97282c7b40205e1639ba6b3380
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/ash-edge-field-1.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.ash-edge-field-2
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/ash-edge-field-2.yaml
+  sha256: 28c64de1437750cb25aec25459c3b10c5c77b1a84c66ec03affb1e1eee4e6eeb
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/ash-edge-field-2.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.ash-edge-field-3
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/ash-edge-field-3.yaml
+  sha256: 19df806ba60de8b57ffcb605d5713d9bdc90d6d56166d3eb49bfba1bed437633
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/ash-edge-field-3.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.dry-creek-field-1
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/dry-creek-field-1.yaml
+  sha256: 3d9cd993cfd014a101bb448e1022bf1df50ec2d2e0ccab6cc0e99c0ef7012c2d
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/dry-creek-field-1.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.dry-creek-field-2
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/dry-creek-field-2.yaml
+  sha256: ba54d4d2c5203c516265c3f09a6a3b5c007c5a08e0cfc968a2ba2bc5a48bf404
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/dry-creek-field-2.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.dry-creek-field-3
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/dry-creek-field-3.yaml
+  sha256: fc529c2c4a93b6ae07833b534b9696c2547d2a1c26ad7e576c053bbe2e51e4e0
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/dry-creek-field-3.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.mist-lake-field-1
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/mist-lake-field-1.yaml
+  sha256: c6d70d0cb1838a2df96f7a1a99843421985d41c11e55eabf6fbdc8ee003669b5
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/mist-lake-field-1.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.mist-lake-field-2
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/mist-lake-field-2.yaml
+  sha256: b36c3f07e180f9519cb936e833c1ed47479e76d01898d026243603c83afbecaf
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/mist-lake-field-2.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.mist-lake-field-3
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/mist-lake-field-3.yaml
+  sha256: c8b22b05151747acd2f6444dea2e1cd27a5f74a46c6f1a9738111c812e56fdef
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/mist-lake-field-3.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.salt-flat-field-1
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/salt-flat-field-1.yaml
+  sha256: 97dcd5a54519f737cc6de91143395e6ec99212df02b6b360a114afd24d0e5d7b
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/salt-flat-field-1.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.salt-flat-field-2
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/salt-flat-field-2.yaml
+  sha256: 4fd41f8058ee35a993665c9b6f957c060b686a2f0e04face028ec02b6d01bcc6
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/salt-flat-field-2.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.salt-flat-field-3
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/salt-flat-field-3.yaml
+  sha256: 895dc205fab558eb8458ab4c0a3c41db847e40ceb9245661f8d302c32b96c728
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/salt-flat-field-3.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.boar-ridge-field-1
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/boar-ridge-field-1.yaml
+  sha256: 54c2f423cc8e8355ecf59c7aa4027996e127831c0a2cc8638e6636a965de9f7b
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/boar-ridge-field-1.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.boar-ridge-field-2
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/boar-ridge-field-2.yaml
+  sha256: 69c0f82d1a35759f1e1f1003fa858f68c28ee6aaec229f6cd9c86f6f98d85fca
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/boar-ridge-field-2.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.boar-ridge-field-3
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/boar-ridge-field-3.yaml
+  sha256: 685f9d65f049bb3d393fbaa9ad785f809619d7b22615687205b528b0df5fe882
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/boar-ridge-field-3.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.brine-bank-field-1
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/brine-bank-field-1.yaml
+  sha256: 01e20741900ffbb41b4c5f7d9ff98ac3b40cf735a108f846e1ebee5a497c439c
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/brine-bank-field-1.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.brine-bank-field-2
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/brine-bank-field-2.yaml
+  sha256: 33ac64e94999c3458db16a680896ea4ee869867aed26db065290afc800878ff7
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/brine-bank-field-2.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.brine-bank-field-3
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/brine-bank-field-3.yaml
+  sha256: 414312155c1ea8d233102bae324f91aacd06cded9136b0944909f2ef8d1e1490
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/brine-bank-field-3.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.mill-ridge-field-1
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/mill-ridge-field-1.yaml
+  sha256: 796bb15c9c2cf613311f8bf7f9b242698ee85d41ab79e65b7be4aaecded1387a
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/mill-ridge-field-1.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.mill-ridge-field-2
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/mill-ridge-field-2.yaml
+  sha256: 28bb62744f6e3b874f251abcf7da522f794596290bd49d9f0a8d59bba0427276
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/mill-ridge-field-2.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.mill-ridge-field-3
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/mill-ridge-field-3.yaml
+  sha256: b0479f1606e96cef728b37fbca7174c427e635d1b8e003ef1f93b434446a5766
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/mill-ridge-field-3.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.root-trail-field-1
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/root-trail-field-1.yaml
+  sha256: 1fe5322d222a349de2e80bad9a06afbfd45adaaeca6de4711dbe5b5605384ae1
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/root-trail-field-1.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.root-trail-field-2
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/root-trail-field-2.yaml
+  sha256: cd3c003422d01123f91316b16667340d763e8786a9d46264b547bc9f2700f862
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/root-trail-field-2.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.root-trail-field-3
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/root-trail-field-3.yaml
+  sha256: ebbef7eec5c5c850f4bf28fbce0d50833b02ffe6d4f4f7eec6803d0ae768c447
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/root-trail-field-3.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.wind-hills-field-1
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/wind-hills-field-1.yaml
+  sha256: d1bb3a66035ca18e140a76b879242b9ad3761732b1c56578cbdf825b26d42545
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/wind-hills-field-1.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.wind-hills-field-2
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/wind-hills-field-2.yaml
+  sha256: bc8a0275222b7d0a4c054337f3186c730b738d47c6db1f115612e727ee964bfc
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/wind-hills-field-2.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.wind-hills-field-3
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/wind-hills-field-3.yaml
+  sha256: 4b89a04784193813241bb11c220772b47e5948a5191f7536677e95f0f59af64f
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/wind-hills-field-3.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.cinder-path-field-1
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/cinder-path-field-1.yaml
+  sha256: 26f02b0a70ccec8f8d27445662a1a1657eb809ede664afdbf0a4227c79836131
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/cinder-path-field-1.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.cinder-path-field-2
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/cinder-path-field-2.yaml
+  sha256: 6c9462b2bd87d5a95ed0373e909c6c8278b6897ab4ee724af0940c253d7e5f7e
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/cinder-path-field-2.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.cinder-path-field-3
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/cinder-path-field-3.yaml
+  sha256: 8c9a531234b8a93b94dc8ff93c92b3938f7a7c5c914a90dc76786705c76fdbc7
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/cinder-path-field-3.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.clover-bank-field-1
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/clover-bank-field-1.yaml
+  sha256: fef7edd29e08bfc856ab80c5f4da62254095fb5ee67c76c8ef1c3271c316701e
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/clover-bank-field-1.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.clover-bank-field-2
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/clover-bank-field-2.yaml
+  sha256: 28fc2364ead9df09eeece029860f4cb46bc85f84dc77484af330b67992f79521
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/clover-bank-field-2.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.clover-bank-field-3
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/clover-bank-field-3.yaml
+  sha256: 15cc77e63c23462282a2163848a813fe8fda91f6f61d25b168c8d3c7fa71ea18
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/clover-bank-field-3.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.crystal-cut-field-1
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/crystal-cut-field-1.yaml
+  sha256: 0620ce7f751f89363e65e4cfc58ffe71c72cecc36e502c04aa24281fae6b647c
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/crystal-cut-field-1.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.crystal-cut-field-2
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/crystal-cut-field-2.yaml
+  sha256: ffd695d1850bb794516af32c8e3f222783cea608b2410c23bc5a65c367db2ed8
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/crystal-cut-field-2.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.crystal-cut-field-3
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/crystal-cut-field-3.yaml
+  sha256: 53ae663b315864f1d845e0214b26f347fb7982a93061f4451543c2c9fd64432e
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/crystal-cut-field-3.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.old-orchard-field-1
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/old-orchard-field-1.yaml
+  sha256: 6aa57efc8ce99b533fa6a6f2e62968a205912fc31d6002d0f75a7a2947114620
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/old-orchard-field-1.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.old-orchard-field-2
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/old-orchard-field-2.yaml
+  sha256: f6679b77f095f15068d02b468115ddd15ce1ebb304a47aace0e1793ece096d62
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/old-orchard-field-2.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.old-orchard-field-3
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/old-orchard-field-3.yaml
+  sha256: 8899d2b1ef9b68df5b79429488d3443631f214c0f30754a158f3d9bc4febbb8a
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/old-orchard-field-3.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.lantern-wood-field-1
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/lantern-wood-field-1.yaml
+  sha256: 40534767157347dc8018c70e082a2f4ca58651f3af09936fe394ab8ee7e498b4
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/lantern-wood-field-1.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.lantern-wood-field-2
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/lantern-wood-field-2.yaml
+  sha256: 9c60de8f924dee42a4a7108b8b91efc030ea5f7e96fad711fb62a932d8761bb6
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/lantern-wood-field-2.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.lantern-wood-field-3
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/lantern-wood-field-3.yaml
+  sha256: 8d9909b665d4a605323250208750715f10806ff8a5aa14283d4c599cb5b0a254
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/lantern-wood-field-3.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.pebble-shore-field-1
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/pebble-shore-field-1.yaml
+  sha256: b1b4054a6970e0cf74772689561db6fc9359b513c1b8f5c0dac6b858a0126aed
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/pebble-shore-field-1.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.pebble-shore-field-2
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/pebble-shore-field-2.yaml
+  sha256: 882105a2afd8fb3d5c1bf0d005d73bd20b7db57221f709fd56171c6c4ad2d164
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/pebble-shore-field-2.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.pebble-shore-field-3
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/pebble-shore-field-3.yaml
+  sha256: 451fba017315286a9082044ff47cc12023dba1c87bcc3860713385b2f6697d88
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/pebble-shore-field-3.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.silver-marsh-field-1
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/silver-marsh-field-1.yaml
+  sha256: e6f0be54eecdd1f20aa95e07f32fee3ed2bdf2a6c7ceecdd94f563481057b9c6
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/silver-marsh-field-1.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.silver-marsh-field-2
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/silver-marsh-field-2.yaml
+  sha256: 5b6922f7c2c08f060ebe136ee3bd010d51e4ae544ccdfc967b7084e1fb4c7de4
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/silver-marsh-field-2.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.silver-marsh-field-3
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/silver-marsh-field-3.yaml
+  sha256: cd46b63b1b43f0307f5f669296e60da0fb3a62621bd29a90a5c36a5514cc515d
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/silver-marsh-field-3.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.windrow-road-field-1
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/windrow-road-field-1.yaml
+  sha256: 2ff12722dc42c975801416bd56f452712b376198883c13c73850a56be64f53a3
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/windrow-road-field-1.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.windrow-road-field-2
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/windrow-road-field-2.yaml
+  sha256: 2cb39ba44b58330fe4e54f3d45be588bdaddf1e94ffebcbea5a3041e60255050
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/windrow-road-field-2.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.windrow-road-field-3
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/windrow-road-field-3.yaml
+  sha256: c06bfd611c4b09c93217663ba686aed2077de0ab63529d0e15200a64159e62d4
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/windrow-road-field-3.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.broken-quarry-field-1
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/broken-quarry-field-1.yaml
+  sha256: defdacf48ca67b5d07dd5680bc9035bc53c40b0375ba2abe7ea0089c53b89929
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/broken-quarry-field-1.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.broken-quarry-field-2
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/broken-quarry-field-2.yaml
+  sha256: 3ca2d373259325763cac71bc7c13392df2a1426cbf7a7bd5479c91fe7e23bc6f
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/broken-quarry-field-2.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.broken-quarry-field-3
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/broken-quarry-field-3.yaml
+  sha256: 3a38cb538726923a81cb01c78ba60f45a9c48d3b7012ed394782a43faf4c7dd1
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/broken-quarry-field-3.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.dawn-overlook-field-1
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/dawn-overlook-field-1.yaml
+  sha256: 73a96c42d38b7dcc003082f0d47fd73a1ee177beebc852ed6e005c31eba7884b
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/dawn-overlook-field-1.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.dawn-overlook-field-2
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/dawn-overlook-field-2.yaml
+  sha256: 8a1741144e0afc3fdf4632a59a50f3cc169b25fd701134794e38ecb47784de23
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/dawn-overlook-field-2.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.dawn-overlook-field-3
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/dawn-overlook-field-3.yaml
+  sha256: 8377d2c1944b58f1e1701600d3d94215e43be43eef596e378e1b18510eedfe01
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/dawn-overlook-field-3.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.granary-flats-field-1
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/granary-flats-field-1.yaml
+  sha256: 41e4f9c01af0e12098a7678361c5e717af8d27a4330af9cc66545a64374d3398
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/granary-flats-field-1.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.granary-flats-field-2
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/granary-flats-field-2.yaml
+  sha256: a6622b7c1f28806cd96b88a6c3217ece1027dcc1dab802a406a2814ec5b47246
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/granary-flats-field-2.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.granary-flats-field-3
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/granary-flats-field-3.yaml
+  sha256: d3798cca2607684291271aa5a450f3eebb6aa92910d0e5e666bf1916046e39d8
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/granary-flats-field-3.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.moss-clearing-field-1
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/moss-clearing-field-1.yaml
+  sha256: 400cc429f9b975a384d2d0d30f00d729795ba19ba732566f0ea7cc0d7c003f6c
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/moss-clearing-field-1.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.moss-clearing-field-2
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/moss-clearing-field-2.yaml
+  sha256: 9c22d97f2836fb8e2975d720faf220dfe552f072499089fcd95eb444a9a653a7
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/moss-clearing-field-2.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.moss-clearing-field-3
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/moss-clearing-field-3.yaml
+  sha256: 3703210de42ff57474e9eeec8d523aa733a7d5f90d40c338fab972199275a7a3
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/moss-clearing-field-3.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.reed-crossing-field-1
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/reed-crossing-field-1.yaml
+  sha256: c866d182c86f271a6cf86b89c4a9af5c854cc96261df1720cd0a8d2f33d17843
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/reed-crossing-field-1.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.reed-crossing-field-2
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/reed-crossing-field-2.yaml
+  sha256: ce89757a671fa82606f536482389e650f2085d8792f5606e0237f076e8f06a90
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/reed-crossing-field-2.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.reed-crossing-field-3
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/reed-crossing-field-3.yaml
+  sha256: e04c4fcf5f94ca3fb187626054ef4d9bd68cd54802cd8080da60e64d1d6ea7fa
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/reed-crossing-field-3.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.old-boundary-gate-field-1
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/old-boundary-gate-field-1.yaml
+  sha256: 6b6d7aa5211e201a9f2ceb3c6c2ed4ce34e7a3d2dcaea0e313cbdc66e0484543
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/old-boundary-gate-field-1.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.old-boundary-gate-field-2
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/old-boundary-gate-field-2.yaml
+  sha256: 8cc0203d06c1017a80969961f71798d7452e294cc53d6d112bbcabe02ec7093a
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/old-boundary-gate-field-2.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.old-boundary-gate-field-3
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/old-boundary-gate-field-3.yaml
+  sha256: 8c08448ef9fd8a434d6673e5eb5191288fb5b0d788806730a4593a75a595bb30
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/old-boundary-gate-field-3.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.grove-field-4
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/grove-field-4.yaml
+  sha256: 63d4508db51a1a7fb62c39467f3e8fc282971950e7851343d0808be460b8cef0
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/grove-field-4.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.grove-field-5
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/grove-field-5.yaml
+  sha256: fef60ac3b998846e65bff9d65f1e0fda914ff32be3d52b50c65af6918be3a9ff
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/grove-field-5.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.grove-field-6
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/grove-field-6.yaml
+  sha256: eec3ba784c12687453aa662e005458e1f25093cc4f99af67d34a3299bbd8fab3
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/grove-field-6.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.grove-field-7
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/grove-field-7.yaml
+  sha256: bb306dcf5ec91b4fd2473e6e3fb0f7b5cf8803936d7f0a91814f40fae9b744bc
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/grove-field-7.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.grove-field-8
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/grove-field-8.yaml
+  sha256: 8e20bbcb1ac0709b41bee3c685bb55e41384012001ba1f8403bba0e67de1262c
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/grove-field-8.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.grove-field-9
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/grove-field-9.yaml
+  sha256: 1df283e9c9a29f00dc9b7f692379eba9131cef8be539880434db9b3d6265e4ae
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/grove-field-9.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.grove-field-10
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/grove-field-10.yaml
+  sha256: 4f26ecb8a18f27fbe74a9bc08bc66d32b9c3a6d46907511adab9ab7a91da0399
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/grove-field-10.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.grove-field-11
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/grove-field-11.yaml
+  sha256: 0c87a3f896d4eb2756c00f01e9428567d4d4a4caf5f431887670d92f68fb1901
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/grove-field-11.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.grove-field-12
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/grove-field-12.yaml
+  sha256: b439285b4c6db8b0fff6e8ee364ec9fee2ff8ac4792ab794567cdf3263bd0cf4
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/grove-field-12.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.grove-field-13
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/grove-field-13.yaml
+  sha256: 4022a2b61882543a70c20478c946d597e86d53305706e0d9f0afd2b0f895ba48
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/grove-field-13.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.grove-field-14
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/grove-field-14.yaml
+  sha256: 80a124ef531a5861229a3115b43585c4c0cceff9323ea3c57c2d186135a23898
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/grove-field-14.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.grove-field-15
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/grove-field-15.yaml
+  sha256: ae0a37d32a68373eb670cecd46399379df89728e5b1151e0c4406b1ae8207718
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/grove-field-15.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.meadow-field-4
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/meadow-field-4.yaml
+  sha256: 35682cf87eeb7378c3f7f617fefb84b72d9b617cf64864f588b238f5f69d1ab3
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/meadow-field-4.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.meadow-field-5
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/meadow-field-5.yaml
+  sha256: f46a8faae120f38dabf3a3ab7bf484469edec871217fc48e9836ce9ad0582717
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/meadow-field-5.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.meadow-field-6
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/meadow-field-6.yaml
+  sha256: a6cc7dcde854cfa412fd231970971eb91a528d951d3ec8e74644afa762d67d4f
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/meadow-field-6.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.meadow-field-7
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/meadow-field-7.yaml
+  sha256: 41b8cdc9c4a102221341daf7280f528612d3c0a8cc8082a75da1fe1be888d500
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/meadow-field-7.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.meadow-field-8
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/meadow-field-8.yaml
+  sha256: 897c368e68f37d3c632e9978747bfb8aa081ff17ca7db3eb9d3ddcacc8216d27
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/meadow-field-8.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.meadow-field-9
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/meadow-field-9.yaml
+  sha256: 05a2fea7bbc84b0919f4ea763ef6d249a7789186f2007d9535c8ae590c5abdf8
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/meadow-field-9.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.meadow-field-10
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/meadow-field-10.yaml
+  sha256: 2d78a956b3f925f6339682866cad3232a366d790d8303abfa81e919f798c62ec
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/meadow-field-10.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.meadow-field-11
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/meadow-field-11.yaml
+  sha256: 8df81b2f0ccfcdfe75c4d73e184d268e1cd7f91d989ff6915202f10b1036e9f8
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/meadow-field-11.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.meadow-field-12
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/meadow-field-12.yaml
+  sha256: 0c9d427ffc236eb734f0d69a5d36730d08dc7c498304821fec76b274489e5e93
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/meadow-field-12.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.meadow-field-13
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/meadow-field-13.yaml
+  sha256: da3454550ae52e894bb578da20f655a8c765b878ca46f61c09fc1e866c8bab70
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/meadow-field-13.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.meadow-field-14
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/meadow-field-14.yaml
+  sha256: fe5c8956cd72f6b8b27ddb95b41a2337e44708e735b8645056798e2919119aa9
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/meadow-field-14.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.meadow-field-15
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/meadow-field-15.yaml
+  sha256: 2bac5149e251626f2738774bbda0866ffc308b1ee443945361cd0d5b79e632a7
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/meadow-field-15.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.ash-edge-field-4
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/ash-edge-field-4.yaml
+  sha256: 1a54468eaf23ffd2545e0ecc7f92ccedd78dca990471e5c0fc026e1f364664dd
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/ash-edge-field-4.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.ash-edge-field-5
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/ash-edge-field-5.yaml
+  sha256: 5fcae0787b700776f4f33e70b7cc40bbdd175bce092005959b4854df95ecdbb8
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/ash-edge-field-5.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.ash-edge-field-6
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/ash-edge-field-6.yaml
+  sha256: 72b905765dfd18d11d933ae652d476e49c33739a1fbf9206341ecdf3d7c2ddde
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/ash-edge-field-6.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.ash-edge-field-7
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/ash-edge-field-7.yaml
+  sha256: 14f75dd5df708cfb90c6f2a50b3bc4ec777966663b5d37b5fc6323b5fa3742a9
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/ash-edge-field-7.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.ash-edge-field-8
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/ash-edge-field-8.yaml
+  sha256: 73a0d6e1a1d7deb20dcca466cb83f76b2393339b48dfd7e9dc6eb5b06b760a4a
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/ash-edge-field-8.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.ash-edge-field-9
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/ash-edge-field-9.yaml
+  sha256: ab0292fe296453eda6acf932ff696df44d257dbcde35dc1a829a778f2dcad33e
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/ash-edge-field-9.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.ash-edge-field-10
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/ash-edge-field-10.yaml
+  sha256: 723a32779a8ade418c438d58c86646cdc3469d5a9a7e15706ee45c9aebd07cf9
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/ash-edge-field-10.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.ash-edge-field-11
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/ash-edge-field-11.yaml
+  sha256: cc5a1612d8bbf8ab757be9b022646b91dcba7070f67040f1af53f69c0cd78f62
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/ash-edge-field-11.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.ash-edge-field-12
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/ash-edge-field-12.yaml
+  sha256: d9cde3cbabecd9b48c80525994646a33decfc89f7642d150f93aa20f8cc6c4a0
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/ash-edge-field-12.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.ash-edge-field-13
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/ash-edge-field-13.yaml
+  sha256: 6d16608803c28ed374d0884f52e7e67be655417fcc6ed5be8549f452f23a212b
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/ash-edge-field-13.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.ash-edge-field-14
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/ash-edge-field-14.yaml
+  sha256: 7133534801f45b0a981ea531501e1da1e0200ed017d6ea02972af3ab5936be65
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/ash-edge-field-14.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.ash-edge-field-15
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/ash-edge-field-15.yaml
+  sha256: be8ef3655c12f61e4cd99cdb34b7009d4c0498412ff1cefb18184215a708bd57
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/ash-edge-field-15.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.dry-creek-field-4
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/dry-creek-field-4.yaml
+  sha256: 327a8288af8e0f74d462991126457ebbafd85c565440fd91874b53c99e17f079
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/dry-creek-field-4.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.dry-creek-field-5
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/dry-creek-field-5.yaml
+  sha256: af8815ab2da5ac183201f135845f27bd2f29e6c637e23fae6c8b58687953423b
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/dry-creek-field-5.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.dry-creek-field-6
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/dry-creek-field-6.yaml
+  sha256: 9919559bf2c537ba3cd6e2c70eecf87f2219de8829644d49ecabc5edf79315f9
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/dry-creek-field-6.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.dry-creek-field-7
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/dry-creek-field-7.yaml
+  sha256: 560e8e314388bb27720c53b9c83a21a82a8901a58f14efe3f6c77bb9929459f1
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/dry-creek-field-7.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.dry-creek-field-8
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/dry-creek-field-8.yaml
+  sha256: 4817ea1c2cc76bea83fbc74db5e7e58e55899bc825ae463495601b1b8c85f8cc
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/dry-creek-field-8.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.dry-creek-field-9
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/dry-creek-field-9.yaml
+  sha256: 1a7d3754a6c8bfad202c3c6bbbfde129c4e611e070df011aa7d3f168c82729bd
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/dry-creek-field-9.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.dry-creek-field-10
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/dry-creek-field-10.yaml
+  sha256: 5e37e5c5ba24e51e036a27b4bbd836f6fa5166cb16d2d32ba3b153e76279d5d9
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/dry-creek-field-10.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.dry-creek-field-11
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/dry-creek-field-11.yaml
+  sha256: a3ec3462a442761d7df83d21316a769edc71c3850b6bf40116aa7f4f313f0dc5
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/dry-creek-field-11.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.dry-creek-field-12
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/dry-creek-field-12.yaml
+  sha256: 61fad9fed318188c1b5b8f458f7243442cd3c118a0790254d1e3f6a49c5b0f80
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/dry-creek-field-12.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.dry-creek-field-13
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/dry-creek-field-13.yaml
+  sha256: 1fcfdae2edbd86266e4f8e2b138460ccca4f67370c5c00689d894fafa34ec7c8
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/dry-creek-field-13.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.dry-creek-field-14
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/dry-creek-field-14.yaml
+  sha256: b9a1ab0553320a56657de71f1e1a6d937eb3b8b72e000d6674701e078b2d4075
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/dry-creek-field-14.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.dry-creek-field-15
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/dry-creek-field-15.yaml
+  sha256: 1afa8d1edafa10cbd888842e675f748b1aa86d67a6d5531fbc50ed4646b7639e
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/dry-creek-field-15.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.mist-lake-field-4
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/mist-lake-field-4.yaml
+  sha256: 54594335006341982a32d57510b21357c21bd922a986c6450e87f6f6e1d8cb07
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/mist-lake-field-4.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.mist-lake-field-5
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/mist-lake-field-5.yaml
+  sha256: 2d0cd48fae99ad856637f6cb599bbf2c7e4b0f1e08ea02c9453c83323b8d0e34
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/mist-lake-field-5.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.mist-lake-field-6
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/mist-lake-field-6.yaml
+  sha256: c0360624f692fd8ae3bcb5cc7c41dda7f9bb2f498dff68881ec472ed51204aac
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/mist-lake-field-6.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.mist-lake-field-7
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/mist-lake-field-7.yaml
+  sha256: 00a307988aae5d65c4764e3070b85ffa247254dbd1952eecf710ffe711fb6989
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/mist-lake-field-7.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.mist-lake-field-8
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/mist-lake-field-8.yaml
+  sha256: 6d82f6a8e0116b6c21a1929f9b2f89e80613a2807e4dd51a2c4da8dc95b0b47a
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/mist-lake-field-8.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.mist-lake-field-9
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/mist-lake-field-9.yaml
+  sha256: 21e37ab57c3b2bbf91c769fc553b11d2525b7a7ac56b5d700a163a8def38953a
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/mist-lake-field-9.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.mist-lake-field-10
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/mist-lake-field-10.yaml
+  sha256: e88f6c3a9bf92be144dc79be50b50a953b62c7a46c404134fbf44b5147c9a760
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/mist-lake-field-10.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.mist-lake-field-11
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/mist-lake-field-11.yaml
+  sha256: 27af548147dcc6895d4071350ae1779e9917a1f9b5ce000aa5651e6629561967
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/mist-lake-field-11.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.mist-lake-field-12
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/mist-lake-field-12.yaml
+  sha256: 763afe253f332a9709dd988c58bd838282634dc2a312ba707efdb6e88139aef3
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/mist-lake-field-12.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.mist-lake-field-13
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/mist-lake-field-13.yaml
+  sha256: 97d05cc2d6bcbc1dd835f5e85af6434c094521c2b5fdbb6df5adbe5816164b53
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/mist-lake-field-13.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.mist-lake-field-14
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/mist-lake-field-14.yaml
+  sha256: e71eb5d7fd45d091cf9ef0eaa64710e51dee14f4751552c5e8735d40f8597367
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/mist-lake-field-14.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.mist-lake-field-15
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/mist-lake-field-15.yaml
+  sha256: 6041bae61aafc934762fa55a300122074ac9deafc319433501090389d1fac8d1
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/mist-lake-field-15.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.salt-flat-field-4
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/salt-flat-field-4.yaml
+  sha256: 5f40b2cc19f5a0da742388d0ad4f10b03408b21971a3977b7c2858869da14bb2
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/salt-flat-field-4.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.salt-flat-field-5
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/salt-flat-field-5.yaml
+  sha256: 9eea80c9dd7972ab7d48732527f94bb6d57bfa28dce1bea4656f411f84e90390
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/salt-flat-field-5.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.salt-flat-field-6
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/salt-flat-field-6.yaml
+  sha256: b32c8478c1cb666256d2ca65f4c84fadcffd6aef09fec279d967cee147e4b371
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/salt-flat-field-6.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.salt-flat-field-7
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/salt-flat-field-7.yaml
+  sha256: d612e67a9b25296f0f57c20597ec2914bcf2ce39c8a5682eda10ef7e4fb4f835
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/salt-flat-field-7.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.salt-flat-field-8
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/salt-flat-field-8.yaml
+  sha256: 9fa2349a6abe92ce473c576e193fefc451afe97d6bbe6b9f0fd2b8258f0640ea
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/salt-flat-field-8.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.salt-flat-field-9
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/salt-flat-field-9.yaml
+  sha256: c5cbbfdec414952a7a9306bee90f0bc3f0895eefa899c4f3bb569f2a5a515cb3
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/salt-flat-field-9.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.salt-flat-field-10
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/salt-flat-field-10.yaml
+  sha256: d7fbb2767a22a928722c9119007695c4cb7f1f6a23f489c698e4f88fc454ce74
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/salt-flat-field-10.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.salt-flat-field-11
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/salt-flat-field-11.yaml
+  sha256: 0960786c3f5e41402fca4e24eede7f85950a7c79794e5ee46c985420f0383d28
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/salt-flat-field-11.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.salt-flat-field-12
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/salt-flat-field-12.yaml
+  sha256: f7a89f789bcd9928dfab99894427d1408a666e66aca2282d7587403174bb0f8f
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/salt-flat-field-12.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.salt-flat-field-13
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/salt-flat-field-13.yaml
+  sha256: b181eb5a2163b2c71558eb5aa3e1b2e60dcaa01c5b17c65cb372a5e6dd55981e
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/salt-flat-field-13.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.salt-flat-field-14
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/salt-flat-field-14.yaml
+  sha256: 42631bf45f669785337f0aa7b5d74470305ab652096321f53922989729ab59db
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/salt-flat-field-14.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.salt-flat-field-15
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/salt-flat-field-15.yaml
+  sha256: 4ae64f06014c7cdd09d80b5838055ee71f6d7a004a442cc426ec09002ce81997
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/salt-flat-field-15.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.boar-ridge-field-4
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/boar-ridge-field-4.yaml
+  sha256: 717a34570b14b0bfae4fa8a9de4415c243630f20fd573c8eb385ede6f893d84f
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/boar-ridge-field-4.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.boar-ridge-field-5
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/boar-ridge-field-5.yaml
+  sha256: 163f224d4b2cb3f18d05f9c14c904abacfc8a15ddff1d9fbaab4f175f4c1c2d9
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/boar-ridge-field-5.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.boar-ridge-field-6
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/boar-ridge-field-6.yaml
+  sha256: f284e3a7982f1150ebe19628f7a839641cb076f6f098d53753a141c796a1ea4a
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/boar-ridge-field-6.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.boar-ridge-field-7
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/boar-ridge-field-7.yaml
+  sha256: ec81c6697c92c770055a6ac6f6930e0872b6def2642dc46a66c41123a782a27b
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/boar-ridge-field-7.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.boar-ridge-field-8
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/boar-ridge-field-8.yaml
+  sha256: ffe63f7f6838c771e6e9bd05a5435bf0f6833ed18d58d7ce3bfa44f912c633ed
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/boar-ridge-field-8.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.boar-ridge-field-9
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/boar-ridge-field-9.yaml
+  sha256: cce160972c92ffd7b55f184fa78c0fba7f02775e4da492c168438aba229e21a3
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/boar-ridge-field-9.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.boar-ridge-field-10
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/boar-ridge-field-10.yaml
+  sha256: 6de8d5fa986fe6b2010a02a36a7b12ceaec2739c685e4972aa538134e861b6ea
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/boar-ridge-field-10.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.boar-ridge-field-11
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/boar-ridge-field-11.yaml
+  sha256: cb724092a98b1861582f06a5a51ba08871ab5f0f1864c8d3d011b08bb99521fe
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/boar-ridge-field-11.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.boar-ridge-field-12
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/boar-ridge-field-12.yaml
+  sha256: 4651f8f21e0d4ca3cc51d0aad24e0e0a23a58675273d4eb681f04e8894b376ea
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/boar-ridge-field-12.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.boar-ridge-field-13
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/boar-ridge-field-13.yaml
+  sha256: 0a2afaa55b544d7f5aaabc8bd0aba6e9ad5b22e779e0a34d5bf53734e095496e
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/boar-ridge-field-13.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.boar-ridge-field-14
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/boar-ridge-field-14.yaml
+  sha256: 6d63c9f674b05d44fcfccc2db7669f22cb67f6c9173365689945f4f2e49f8c26
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/boar-ridge-field-14.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.boar-ridge-field-15
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/boar-ridge-field-15.yaml
+  sha256: 1ae8801fd06e19836cccfd1813619df5301d1b5eaf86ebea7eb58076e8c6f0aa
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/boar-ridge-field-15.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.brine-bank-field-4
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/brine-bank-field-4.yaml
+  sha256: 876a1ff8980a48ccec9108aecace5757d195e083fcaa2ad0b97e28250910903f
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/brine-bank-field-4.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.brine-bank-field-5
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/brine-bank-field-5.yaml
+  sha256: d187893daa570de4617ec41d669c09f3451c8dc31289969af2dc15ed779a70b2
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/brine-bank-field-5.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.brine-bank-field-6
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/brine-bank-field-6.yaml
+  sha256: 328c54c8e7e4312a2b6e157805f37420865b76d91e77f5f83f405d2da790a33d
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/brine-bank-field-6.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.brine-bank-field-7
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/brine-bank-field-7.yaml
+  sha256: ab1f501982ca3c189938ce88ab1fe6d8150efd045377750731503a72fdad9110
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/brine-bank-field-7.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.brine-bank-field-8
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/brine-bank-field-8.yaml
+  sha256: 2f7afacc29931b842bb61ff72d0f2de0866cb0aa66269684d6c4dcacc34bf08d
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/brine-bank-field-8.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.brine-bank-field-9
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/brine-bank-field-9.yaml
+  sha256: ed4b59cd9d00ab8e7e25800429cad9bd97c0c14b16daad0d80f109442742553a
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/brine-bank-field-9.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.brine-bank-field-10
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/brine-bank-field-10.yaml
+  sha256: 3d1399ea453ef2945dcc05ec5fe264f268141d420a711a61d15399186b110297
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/brine-bank-field-10.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.brine-bank-field-11
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/brine-bank-field-11.yaml
+  sha256: da07abee75d16ce616c5ed954fe65608d82ed57ab9c6b0e55699b4cf42d3178c
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/brine-bank-field-11.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.brine-bank-field-12
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/brine-bank-field-12.yaml
+  sha256: 5b157fac810e457da849b2041afa6faef39589456732ce31ecd243f68dfef9b1
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/brine-bank-field-12.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.brine-bank-field-13
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/brine-bank-field-13.yaml
+  sha256: 402ec1d5f780ae543f6f059ed36f8d7c3899430d590bc703b0db6073e24742a3
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/brine-bank-field-13.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.brine-bank-field-14
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/brine-bank-field-14.yaml
+  sha256: 340575c59794c98c59981803cca79866eb8bd95d179dc3add0bdb4b31f1aa490
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/brine-bank-field-14.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.brine-bank-field-15
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/brine-bank-field-15.yaml
+  sha256: e1853c24fd1dbf630aa2dcb3c79201aa2e080c72ef82cef0c9e01560a34ca468
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/brine-bank-field-15.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.mill-ridge-field-4
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/mill-ridge-field-4.yaml
+  sha256: f16c6fb127ac266c8905c77454e8740323c1e47a6118f02fb7dba001d920954c
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/mill-ridge-field-4.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.mill-ridge-field-5
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/mill-ridge-field-5.yaml
+  sha256: 47aa657db2cfffdaf6aa2d8edb9f24186a73fe3c71c569bb0253e252d14a27a8
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/mill-ridge-field-5.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.mill-ridge-field-6
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/mill-ridge-field-6.yaml
+  sha256: 97b7aee43cbbf1b6e64b6908501277229253e220aa0a9623188b8ace2ea195d2
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/mill-ridge-field-6.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.mill-ridge-field-7
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/mill-ridge-field-7.yaml
+  sha256: 3d2abccb8546fbd3e63f179d899167fae4198a0c359300c4d8991f05479c3f39
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/mill-ridge-field-7.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.mill-ridge-field-8
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/mill-ridge-field-8.yaml
+  sha256: bb30271565a4825808b53f192b7ca93466a3b6b3bdd53b42868ac6e88aea1892
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/mill-ridge-field-8.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.mill-ridge-field-9
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/mill-ridge-field-9.yaml
+  sha256: 999b955f46dc1fc90f211643ae6baf734866e7dc6ee5bffc0a157738162a62c8
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/mill-ridge-field-9.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.mill-ridge-field-10
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/mill-ridge-field-10.yaml
+  sha256: fe3c147523006bf23d2b1d15c85582c1d71472995b9d1460f4dc7d58fcafcdf7
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/mill-ridge-field-10.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.mill-ridge-field-11
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/mill-ridge-field-11.yaml
+  sha256: ce7b0b4bda443675939362d352b2dd8e33d4202dcbfa03e7b50254f9e45eef73
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/mill-ridge-field-11.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.mill-ridge-field-12
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/mill-ridge-field-12.yaml
+  sha256: 1979db07c9351ae6613e5bd9610452e22e0cf00ea9c3dc6dbbd3dd0650559eb5
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/mill-ridge-field-12.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.mill-ridge-field-13
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/mill-ridge-field-13.yaml
+  sha256: aae4d006ba7a207ff37439915be32832322f3623d75a4c5b3158daaa46d5337a
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/mill-ridge-field-13.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.mill-ridge-field-14
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/mill-ridge-field-14.yaml
+  sha256: efb42beb8690411cfa75e3722553d240670b41ff2fb2971a1d4b1f2f9fa4edef
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/mill-ridge-field-14.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.mill-ridge-field-15
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/mill-ridge-field-15.yaml
+  sha256: faa42cbc726a50d65d6049865275e5964e121a2b2f3aed359db6a67a6df0a079
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/mill-ridge-field-15.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.root-trail-field-4
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/root-trail-field-4.yaml
+  sha256: 2346b044cc4c2340d94f604230210dde5e661afac6cb7567a2a8a31a824644d3
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/root-trail-field-4.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.root-trail-field-5
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/root-trail-field-5.yaml
+  sha256: 96f41fb36badf5eb6ee063286df5b3e2e450cbb927132aa0fb153555e7a8c86d
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/root-trail-field-5.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.root-trail-field-6
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/root-trail-field-6.yaml
+  sha256: 3797f1466c208a6f8e723884fa54cca048ded13cdf78df4749d5874bf040c578
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/root-trail-field-6.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.root-trail-field-7
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/root-trail-field-7.yaml
+  sha256: 1203ad3d44b44e98ec9c0301e991be77b4fb70e552d606066ec280098bf78911
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/root-trail-field-7.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.root-trail-field-8
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/root-trail-field-8.yaml
+  sha256: 9844c67c9e20a6a59f4606342954eab5153fa78837807680a80d4a18bd01776a
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/root-trail-field-8.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.root-trail-field-9
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/root-trail-field-9.yaml
+  sha256: f01d19ed3de7abbdb28bb005c8d97b4ae70d3d0d7c5d0c8f10b4da0d86353ed8
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/root-trail-field-9.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.root-trail-field-10
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/root-trail-field-10.yaml
+  sha256: f2985a3a864d71128191d2eadf609216f3650dfb2dae94d4115b0ca700bd42aa
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/root-trail-field-10.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.root-trail-field-11
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/root-trail-field-11.yaml
+  sha256: 166fb90d7a09406f802c28769f593907ac37047e9d555246d780902600c4fd8c
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/root-trail-field-11.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.root-trail-field-12
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/root-trail-field-12.yaml
+  sha256: 9a7ad127c6c6c46f3b5d7e4bbd4801d2fbf79d6d0f4b97450c786b719fde14a8
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/root-trail-field-12.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.root-trail-field-13
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/root-trail-field-13.yaml
+  sha256: 7a9d63dea317a54e07b34a801beb1af82176ba2d7efceba941b7c70e81798424
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/root-trail-field-13.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.root-trail-field-14
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/root-trail-field-14.yaml
+  sha256: 45144a0c00851d52ae6b7de9145e43c167ab0903498c5152fdc07aacb0144a98
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/root-trail-field-14.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.root-trail-field-15
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/root-trail-field-15.yaml
+  sha256: 8f94c13140c5fd76e261303e587a6c846ebba44776606a503d8d388bc001bca0
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/root-trail-field-15.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.wind-hills-field-4
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/wind-hills-field-4.yaml
+  sha256: 48705c9168980c78b44649b20695a0c2c5e26b3bc37135939a1ee705e0f933cb
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/wind-hills-field-4.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.wind-hills-field-5
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/wind-hills-field-5.yaml
+  sha256: 27364f5f03d1d048071978e2a04ae339ad6952a287ae84553d5da62ca48e30b5
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/wind-hills-field-5.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.wind-hills-field-6
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/wind-hills-field-6.yaml
+  sha256: 22204cf4135b2e331f77fa2f068e84c640b06fce0a81bf6ae712b689cc8c5c30
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/wind-hills-field-6.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.wind-hills-field-7
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/wind-hills-field-7.yaml
+  sha256: cb72759de103d85987cf4fa2259b4fda3ee4ba796c50d080a440c1d1c55259d6
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/wind-hills-field-7.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.wind-hills-field-8
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/wind-hills-field-8.yaml
+  sha256: 5fea647628bb2bf116c53c6989c13f25e93166f14aba402412f0264f2a498846
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/wind-hills-field-8.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.wind-hills-field-9
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/wind-hills-field-9.yaml
+  sha256: 2c5d3725cbd7508cb87a276550b4ba2398243a107b88bb4354d502d52eb86123
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/wind-hills-field-9.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.wind-hills-field-10
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/wind-hills-field-10.yaml
+  sha256: 3aeea557965a14b1a74123b8e064f1c68d68d45d55ff5f795d81a4648d6e9d7d
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/wind-hills-field-10.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.wind-hills-field-11
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/wind-hills-field-11.yaml
+  sha256: e657502625b0c64a541f204988daf35e19ae4ba6e4e27bd4bb67ff8e155611df
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/wind-hills-field-11.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.wind-hills-field-12
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/wind-hills-field-12.yaml
+  sha256: 88ff673cfd1504fc2c397123e8fb8b45ace11a679b1f9a059d8f7cd01233a5b5
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/wind-hills-field-12.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.wind-hills-field-13
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/wind-hills-field-13.yaml
+  sha256: 566442e4dba04aa0eddb2abe9a710d8f6c37217d01399ff7bd153e2bb68118f7
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/wind-hills-field-13.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.wind-hills-field-14
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/wind-hills-field-14.yaml
+  sha256: fd12a1972c361ab55c3714a5cf34ec6816b30ba8523d8729009797ae42d97f3a
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/wind-hills-field-14.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.wind-hills-field-15
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/wind-hills-field-15.yaml
+  sha256: 37d2640ea9dc4d1cc5521658aa0f4eda83e48a30231183e744ada33588f39373
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/wind-hills-field-15.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.cinder-path-field-4
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/cinder-path-field-4.yaml
+  sha256: 5199e86bb47476b5c9036d7f7ab241993524935c3433e744044033a5a4e6f36a
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/cinder-path-field-4.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.cinder-path-field-5
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/cinder-path-field-5.yaml
+  sha256: e04f103056f9f89032883ce40d1ad8886b9fd8c002f0518a296a5c68bd6d9be2
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/cinder-path-field-5.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.cinder-path-field-6
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/cinder-path-field-6.yaml
+  sha256: 511d81841a2542a05feb54ecdd4b219d2918ceaf8fba2ec0ab4554cdf89563a2
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/cinder-path-field-6.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.cinder-path-field-7
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/cinder-path-field-7.yaml
+  sha256: 8c1980eef67c45c8059fa8a4f63e52e1efaed7e3c948f63c06753dad0593e84a
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/cinder-path-field-7.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.cinder-path-field-8
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/cinder-path-field-8.yaml
+  sha256: d0fe7c5620e4f7a83060e8f9de92ec978057a5f031ba971b677effb94aac2758
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/cinder-path-field-8.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.cinder-path-field-9
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/cinder-path-field-9.yaml
+  sha256: 36e5a768d3df258e796e6d2e0f2b6791f9e3b7f595c489f6877ecdb6ccba69fc
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/cinder-path-field-9.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.cinder-path-field-10
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/cinder-path-field-10.yaml
+  sha256: 1e4b65dcaf3ea722e1d8a6623e1d03131e6377017a344ce75e509e36c370849b
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/cinder-path-field-10.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.cinder-path-field-11
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/cinder-path-field-11.yaml
+  sha256: 8a6c59a957e228bebc8b6c0769c98cac06f3dce88e440e673bc6317eef32e92a
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/cinder-path-field-11.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.cinder-path-field-12
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/cinder-path-field-12.yaml
+  sha256: 6ca29dcfbda43619cb8a1470cd8ed3025f5ac39b9a240a9023f61e4325a633d7
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/cinder-path-field-12.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.cinder-path-field-13
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/cinder-path-field-13.yaml
+  sha256: e7ed90d265abeb24cfad9471bd9917963bcfe21f6700f743208f0c6efe0d6181
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/cinder-path-field-13.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.cinder-path-field-14
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/cinder-path-field-14.yaml
+  sha256: 04c391c65484db195cc608478d7a1cc0be8778caae12a481c547ba464caac394
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/cinder-path-field-14.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.cinder-path-field-15
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/cinder-path-field-15.yaml
+  sha256: 63bd3fbb9f04d3d5bd1cc56e8d902cef226baf128f5200f6324446500a5f0f40
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/cinder-path-field-15.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.clover-bank-field-4
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/clover-bank-field-4.yaml
+  sha256: 490d684bf7d06135c602efbb5fbd6e50f73897dcf6d849bfc012624bd4ac906e
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/clover-bank-field-4.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.clover-bank-field-5
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/clover-bank-field-5.yaml
+  sha256: a5d48285132d74e7afa28e728d0cc024dbedd6a11db5a0af413f9aacdf052e1d
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/clover-bank-field-5.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.clover-bank-field-6
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/clover-bank-field-6.yaml
+  sha256: 7f354c710e91cba9a506c54b345308cc1bbc738504f7d824e22a6c9f230353d7
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/clover-bank-field-6.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.clover-bank-field-7
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/clover-bank-field-7.yaml
+  sha256: 81173e7f35d72380e9e9fb696d2488ca05ed6f194ca285769bc0ebab6015d085
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/clover-bank-field-7.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.clover-bank-field-8
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/clover-bank-field-8.yaml
+  sha256: 14b3b13feda1802f3bff702b7ea6d8f1e993a84f3e7d1fb038057483ba23bccc
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/clover-bank-field-8.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.clover-bank-field-9
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/clover-bank-field-9.yaml
+  sha256: ce6e8e31d73c5110526673b48b8f6049c173bb4dec55f08ea9a5952cc883a499
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/clover-bank-field-9.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.clover-bank-field-10
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/clover-bank-field-10.yaml
+  sha256: 91a97309f9d08ac32e13174b3491af609e5ad12398ec420d878cdfaaa160e255
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/clover-bank-field-10.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.clover-bank-field-11
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/clover-bank-field-11.yaml
+  sha256: f52abf79057d2f732d95c90ba83cbf79402c616bc0094418872236d7c23d0674
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/clover-bank-field-11.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.clover-bank-field-12
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/clover-bank-field-12.yaml
+  sha256: 7acc2ce80348211cccc834fa727c424c395ac6a79f3d08b33a92cb0d56db0eb1
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/clover-bank-field-12.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.clover-bank-field-13
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/clover-bank-field-13.yaml
+  sha256: 657f8b0d8dbb669cbb26b6d2d2d11b1dc49c328479e9fd2c0ec5ffd1e0b7341a
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/clover-bank-field-13.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.clover-bank-field-14
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/clover-bank-field-14.yaml
+  sha256: f374df4481160d52c674cc9a6b94b6fb5110a6027af5442a074776d039234a31
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/clover-bank-field-14.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.clover-bank-field-15
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/clover-bank-field-15.yaml
+  sha256: 30f71e4bdfc254b2b941d3734d0aedc9f63c5ed3308614032ef4c76fe98f9c8f
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/clover-bank-field-15.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.crystal-cut-field-4
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/crystal-cut-field-4.yaml
+  sha256: 8fab3dc6cd6e000ae2f20f16e47892bf6ae0f9300dfd12bdf3034f7128cc8c58
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/crystal-cut-field-4.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.crystal-cut-field-5
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/crystal-cut-field-5.yaml
+  sha256: b875a95a3efc3cf0b6e5f603c3b8c76b3d4a4f9694f086fcc9e3bb6109095f53
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/crystal-cut-field-5.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.crystal-cut-field-6
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/crystal-cut-field-6.yaml
+  sha256: fd13626127faff01ffab651c8672fe9bd1278f84b11468b3ebdc7c1d8e4bb5eb
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/crystal-cut-field-6.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.crystal-cut-field-7
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/crystal-cut-field-7.yaml
+  sha256: 4748c6210f4aad348bc5d7b60ea71cab195a7601ea225741f26696fab23b9478
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/crystal-cut-field-7.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.crystal-cut-field-8
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/crystal-cut-field-8.yaml
+  sha256: 5c8a2d61e8b912a575b0356f56aa09931525a729f851f9c29cc17f39fa76dfd4
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/crystal-cut-field-8.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.crystal-cut-field-9
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/crystal-cut-field-9.yaml
+  sha256: f94886ce4efb7e7fd31437fe5c88046e887ad3b16f0e8873a7518bc88ca78a9b
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/crystal-cut-field-9.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.crystal-cut-field-10
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/crystal-cut-field-10.yaml
+  sha256: ca64656ba69e0d5b199f7b36b00519e7c4b5715c31d9932c83a0bdc5e63a9789
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/crystal-cut-field-10.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.crystal-cut-field-11
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/crystal-cut-field-11.yaml
+  sha256: 3a33e725dfe2ceea3645fc3acb19f5b41c85d951102bab990ceba620a6cc419d
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/crystal-cut-field-11.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.crystal-cut-field-12
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/crystal-cut-field-12.yaml
+  sha256: ea6d7c5646c1afa1f92824d839e347d01a78263798dcca35cf8e0db3a07dc194
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/crystal-cut-field-12.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.crystal-cut-field-13
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/crystal-cut-field-13.yaml
+  sha256: 7c4037789df2298c68f997bce3eb4a4a270a1b09b27292f9ebed1f236b633b9b
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/crystal-cut-field-13.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.crystal-cut-field-14
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/crystal-cut-field-14.yaml
+  sha256: 039b55c605ae852d0626364dad2d480cd0a1156cbef3af5ad7e0cfcf7f4e1187
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/crystal-cut-field-14.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.crystal-cut-field-15
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/crystal-cut-field-15.yaml
+  sha256: 12fd073ff46b3dd18b39c66007489756b2c371d96ea18e5431bdfec30e4ae178
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/crystal-cut-field-15.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.old-orchard-field-4
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/old-orchard-field-4.yaml
+  sha256: 5d376185c866c65fd4a32058b409ee41909682b98c462ef61d55c54e24970ea5
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/old-orchard-field-4.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.old-orchard-field-5
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/old-orchard-field-5.yaml
+  sha256: 847bdb851617987973203264c8546d34e5a386d51662f972044b1f46aed13492
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/old-orchard-field-5.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.old-orchard-field-6
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/old-orchard-field-6.yaml
+  sha256: 4f3c6795e9ce2318aa12fd2c1bec8de4f3367a42d1b74317845d04d545f2f0f9
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/old-orchard-field-6.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.old-orchard-field-7
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/old-orchard-field-7.yaml
+  sha256: 5e4ed2f0799646b4418e8459472e56ae94be5daefa17e6139c7016ad0f6f5415
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/old-orchard-field-7.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.old-orchard-field-8
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/old-orchard-field-8.yaml
+  sha256: e74d6ed5d3b2770d417544b43c7dafb754771925d8baca2c7a984a2329fd33ec
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/old-orchard-field-8.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.old-orchard-field-9
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/old-orchard-field-9.yaml
+  sha256: b8a07bc31116c2273c1b4ff4900dfe3e2aa89b169135b2ff4faafe64792b38eb
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/old-orchard-field-9.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.old-orchard-field-10
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/old-orchard-field-10.yaml
+  sha256: 7b90576b77c71816db60f1bf71a62ce7ba897b11454fc7c50685054665933206
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/old-orchard-field-10.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.old-orchard-field-11
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/old-orchard-field-11.yaml
+  sha256: 32fc9aca0f65960455865f7909f4a2674965a6ee2dbbee74f3097e1f23b743cd
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/old-orchard-field-11.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.old-orchard-field-12
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/old-orchard-field-12.yaml
+  sha256: 42c4ceb2a99a86862827930a30fc7d54ed83d61db4afab9a43bc2067ea1bfce4
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/old-orchard-field-12.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.old-orchard-field-13
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/old-orchard-field-13.yaml
+  sha256: 225052399a315865eddf56e0f53a9794bdc680ad13395a67e0b6435b3381067f
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/old-orchard-field-13.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.old-orchard-field-14
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/old-orchard-field-14.yaml
+  sha256: c61ef4c97b1df6303e503c7c4d9c4a2e7ffff2cdb536d8d9c64a15de2151fb3f
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/old-orchard-field-14.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.old-orchard-field-15
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/old-orchard-field-15.yaml
+  sha256: 584320fa2b174a7c59e329a6fb29b76a171bf1d8e41ac5363c6cfb8d3fecf253
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/old-orchard-field-15.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.lantern-wood-field-4
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/lantern-wood-field-4.yaml
+  sha256: 61e54535b4ad4730d4dbc7b512904d9a79528825eb5cb2d6ea3c0ed1a5cb2e33
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/lantern-wood-field-4.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.lantern-wood-field-5
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/lantern-wood-field-5.yaml
+  sha256: db574ea76aac493bfea7326d6399de9e4b0593374a1e688bed2b18cb68444d57
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/lantern-wood-field-5.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.lantern-wood-field-6
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/lantern-wood-field-6.yaml
+  sha256: d1da681394c6ceaa5e83ecae55f2df0f7818083b96fb571d6fdff6f9a0fae484
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/lantern-wood-field-6.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.lantern-wood-field-7
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/lantern-wood-field-7.yaml
+  sha256: bcbdff992c4e6ca44de2a16190dacfbef7fc780acead255e09360ad6f25e4926
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/lantern-wood-field-7.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.lantern-wood-field-8
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/lantern-wood-field-8.yaml
+  sha256: b3b5c0194ec3ce038cedd4638a0405952a1a849da176c06eddca71b15e0a62dd
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/lantern-wood-field-8.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.lantern-wood-field-9
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/lantern-wood-field-9.yaml
+  sha256: 2aafb6a609baf99407c1f8b8adc7857fb718c91b10d5e04780fb12c70ab74a5a
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/lantern-wood-field-9.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.lantern-wood-field-10
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/lantern-wood-field-10.yaml
+  sha256: 61f490eb444f8a57cf9bcd2b56d048e54223918b8949ea8e15680167b1ab04df
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/lantern-wood-field-10.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.lantern-wood-field-11
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/lantern-wood-field-11.yaml
+  sha256: 2deb17df54179ebf3ce19ea5f8c5b7397f250924e78a8247f5897f2644790f32
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/lantern-wood-field-11.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.lantern-wood-field-12
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/lantern-wood-field-12.yaml
+  sha256: de0fe82030623c6805946f6caeefae3bf0bc1da07a466e95f55acc8d49624c32
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/lantern-wood-field-12.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.lantern-wood-field-13
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/lantern-wood-field-13.yaml
+  sha256: 2a9530d6a003b57de51ce4362dd54d3523d0b1a827840978f259d08283543752
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/lantern-wood-field-13.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.lantern-wood-field-14
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/lantern-wood-field-14.yaml
+  sha256: a55133e403cc42046c7e503c45df3f20185ec8baab0a6d484f9b1dbb6d8221a0
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/lantern-wood-field-14.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.lantern-wood-field-15
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/lantern-wood-field-15.yaml
+  sha256: 5ca9e586d72f7b8e1d1b0890332b25f909ed42ff7e494458d5bb2ae819b83ff9
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/lantern-wood-field-15.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.pebble-shore-field-4
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/pebble-shore-field-4.yaml
+  sha256: 082cbca7f3fdea43e57685db1ecfbcd1f3c6962aa20669abb26af673c19f2606
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/pebble-shore-field-4.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.pebble-shore-field-5
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/pebble-shore-field-5.yaml
+  sha256: dc6a1a60def715b7ea4dfaeb406c731f7410295cd9662314ea5fd932a4210db7
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/pebble-shore-field-5.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.pebble-shore-field-6
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/pebble-shore-field-6.yaml
+  sha256: 8e7ea49ab399c715804f6743a8c8eea1004938688820d64850ebcd60a85e2444
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/pebble-shore-field-6.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.pebble-shore-field-7
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/pebble-shore-field-7.yaml
+  sha256: a5a8522d2078dda76175c823800df1ab2bf249033ce5f0125b3165e318e1a0b9
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/pebble-shore-field-7.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.pebble-shore-field-8
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/pebble-shore-field-8.yaml
+  sha256: fa33efa51d2daeb01413bb9773ab6a262db3d3ffc859f2bd03a131ea7fb8fe88
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/pebble-shore-field-8.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.pebble-shore-field-9
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/pebble-shore-field-9.yaml
+  sha256: e328359c467dd25001f7f007d923128d1e90e8b0ad2bf57a2a7ec7825927e0b2
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/pebble-shore-field-9.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.pebble-shore-field-10
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/pebble-shore-field-10.yaml
+  sha256: d58981740193d26875c0c34bcb6ddf597f6fa24a348a92a7aa51bb466d879cd5
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/pebble-shore-field-10.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.pebble-shore-field-11
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/pebble-shore-field-11.yaml
+  sha256: a59aeac2a50d25768b49c095687b10dc897c31572a5d1364249990404979349a
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/pebble-shore-field-11.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.pebble-shore-field-12
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/pebble-shore-field-12.yaml
+  sha256: 337306b02c31171cf3450c7277f08a95f09c553de5540b85e58e08fd15e7e97f
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/pebble-shore-field-12.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.pebble-shore-field-13
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/pebble-shore-field-13.yaml
+  sha256: b0e5e305a5b7ed2e06c6009ee8189234aab23c419485dc1314883a1c9fbc20e0
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/pebble-shore-field-13.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.pebble-shore-field-14
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/pebble-shore-field-14.yaml
+  sha256: 601eb01c778409a1eefc49a2343bfaf3ec7bbe4b6ddcfafde669b59f6902d769
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/pebble-shore-field-14.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.pebble-shore-field-15
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/pebble-shore-field-15.yaml
+  sha256: e2cb3466bbdbd4df95370081049094f5c3d7bc435fb29fe9a997628dce925038
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/pebble-shore-field-15.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.silver-marsh-field-4
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/silver-marsh-field-4.yaml
+  sha256: 83704336981bb72b9fc293f3cc9d2006c8e5c072e23695dc37a5a7ee687fe3e0
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/silver-marsh-field-4.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.silver-marsh-field-5
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/silver-marsh-field-5.yaml
+  sha256: a7dcf8c49e35cbdc20a638b99e951aa35511765d60b8dedbb4665dfa2f6fc6af
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/silver-marsh-field-5.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.silver-marsh-field-6
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/silver-marsh-field-6.yaml
+  sha256: 9c47ab27e8b1fea0a146e8752821e5b312ca87818fdaf93a2a6fe4ef43e5ef3a
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/silver-marsh-field-6.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.silver-marsh-field-7
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/silver-marsh-field-7.yaml
+  sha256: b55bfa25a003fd2e07a4ed7041fc8695d9d9c73f3318fc5dd38edfc5c2022996
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/silver-marsh-field-7.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.silver-marsh-field-8
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/silver-marsh-field-8.yaml
+  sha256: 78f7e2b9e8470e368b2aa448ac330fb412c47367c5cc5d81da3d378ac782d37e
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/silver-marsh-field-8.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.silver-marsh-field-9
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/silver-marsh-field-9.yaml
+  sha256: f4bef7e853aef09a0948ee561f7cba92ec3691e37292ee144414b737bf09caab
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/silver-marsh-field-9.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.silver-marsh-field-10
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/silver-marsh-field-10.yaml
+  sha256: eddb566a0b49676ab3a1496909230e281148baac6a5978193043a2b8f298b5c8
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/silver-marsh-field-10.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.silver-marsh-field-11
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/silver-marsh-field-11.yaml
+  sha256: d8c0a9aeed9cb06d934202850e326e0b99b7bffb4810b685fcef01a87ddfd5e0
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/silver-marsh-field-11.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.silver-marsh-field-12
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/silver-marsh-field-12.yaml
+  sha256: b0f91c5ee9d453ab1650e6d97c31538eddad495a8760e3a245acf1ee16c68eac
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/silver-marsh-field-12.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.silver-marsh-field-13
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/silver-marsh-field-13.yaml
+  sha256: a583655d68c10acef8aea616143f11ead6ecb0ef57c044b4b7d95d6b920edd56
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/silver-marsh-field-13.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.silver-marsh-field-14
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/silver-marsh-field-14.yaml
+  sha256: f7b6e563829a38f066127c51be17857ce48558f18ad841536786ad6deb942627
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/silver-marsh-field-14.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.silver-marsh-field-15
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/silver-marsh-field-15.yaml
+  sha256: 0c7a0c1fbabcda3d5e780edc89c65576e1e013d3c0bc17a6dd7bfbf996679ae9
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/silver-marsh-field-15.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.windrow-road-field-4
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/windrow-road-field-4.yaml
+  sha256: 6959b29bb1e36fd5d849cd2814d2448f627022cc5c7502b620098aa5aafc4d27
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/windrow-road-field-4.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.windrow-road-field-5
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/windrow-road-field-5.yaml
+  sha256: e2065626a2b98ae6b5e1869ec95663b541dac9dcb36756bb597155eb9f14c276
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/windrow-road-field-5.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.windrow-road-field-6
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/windrow-road-field-6.yaml
+  sha256: 7cc47ed10c090f27c481a586675ea4227615327637d094116d3f2deb7da553c1
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/windrow-road-field-6.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.windrow-road-field-7
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/windrow-road-field-7.yaml
+  sha256: 5c6de14e3c15302b4dd04d287eae5d3c7f62cb1631f509382b46b5c605777950
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/windrow-road-field-7.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.windrow-road-field-8
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/windrow-road-field-8.yaml
+  sha256: 7611c7c251aa3d60b884819849dabca3ba45df9fe928edba98114254871b0783
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/windrow-road-field-8.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.windrow-road-field-9
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/windrow-road-field-9.yaml
+  sha256: c0e9bee2bb57f8338621c0106af1bb8d3a549eabeaab4f9f617000c1b1712801
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/windrow-road-field-9.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.windrow-road-field-10
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/windrow-road-field-10.yaml
+  sha256: 46f72777da25a87669a8ecf87fefd53204cd81b303303eb7b0e717dea1725526
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/windrow-road-field-10.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.windrow-road-field-11
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/windrow-road-field-11.yaml
+  sha256: 9a5136a37a69bc09b5ebc206b3250faa8829bdea08fe79ecd4978410f1510a2f
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/windrow-road-field-11.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.windrow-road-field-12
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/windrow-road-field-12.yaml
+  sha256: 9f1405d8c232e0f46ce6142f0a40e429cb9898981cf2a728bcc0671680cd9396
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/windrow-road-field-12.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.windrow-road-field-13
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/windrow-road-field-13.yaml
+  sha256: 122b694936479a09a226a711ea2bcd73499bed7a7b0d003766a8dbb49eefc425
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/windrow-road-field-13.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.windrow-road-field-14
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/windrow-road-field-14.yaml
+  sha256: 9bbf6f038088f0c88286b222b4447634c6d734c57788b115ad4b5281bff358a2
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/windrow-road-field-14.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.windrow-road-field-15
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/windrow-road-field-15.yaml
+  sha256: 7c36bde1c58bb3af7d8655caf79058e373a548d1d0b692237c58ae67cbb70cb0
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/windrow-road-field-15.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.broken-quarry-field-4
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/broken-quarry-field-4.yaml
+  sha256: b8027187397555f1669b1e978bb55dcb671a30dee8e609aa8100c92334813205
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/broken-quarry-field-4.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.broken-quarry-field-5
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/broken-quarry-field-5.yaml
+  sha256: ef1dc501fe9c490522e3b07c277ea231fe288f00e990507be1d0d80d54599e97
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/broken-quarry-field-5.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.broken-quarry-field-6
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/broken-quarry-field-6.yaml
+  sha256: 1fb1136d019773eabfc1758525e7210305d6bb4c521e2db5744792999e0fbb42
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/broken-quarry-field-6.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.broken-quarry-field-7
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/broken-quarry-field-7.yaml
+  sha256: 36936b52906814137f2f9baf8a05e5ed74acefa3e85731037078247cf0cc3569
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/broken-quarry-field-7.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.broken-quarry-field-8
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/broken-quarry-field-8.yaml
+  sha256: 8c554b7be9b8e6a4f9d5073de14ee4575d987d4a8e0cf4a0b75fa301adffbaa3
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/broken-quarry-field-8.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.broken-quarry-field-9
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/broken-quarry-field-9.yaml
+  sha256: 522c3f9eb88da512362f7c9aaf4c33acc3ce6f36efce181ce6e6c4f85958c23a
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/broken-quarry-field-9.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.broken-quarry-field-10
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/broken-quarry-field-10.yaml
+  sha256: 432df57fb116c626acf950488545ec5909e29e0300e1c05fff0ad8d480358036
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/broken-quarry-field-10.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.broken-quarry-field-11
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/broken-quarry-field-11.yaml
+  sha256: a43b278f0959f1a73f975179e3e0ff3ecfa73401941d29c27b2b8b72611557ed
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/broken-quarry-field-11.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.broken-quarry-field-12
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/broken-quarry-field-12.yaml
+  sha256: dd93ec32576ab6db6c10c7e046034b56f7ba199df98970f70a5a220c8e0c98f7
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/broken-quarry-field-12.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.broken-quarry-field-13
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/broken-quarry-field-13.yaml
+  sha256: fcd8e2f81c26853cf8cdeee4232453a6281e026a055586da3cea5584790c72c6
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/broken-quarry-field-13.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.broken-quarry-field-14
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/broken-quarry-field-14.yaml
+  sha256: 18d37612d7f5f3e22e350e88f701af598f6044f71e013f189361e366d92cdecb
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/broken-quarry-field-14.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.broken-quarry-field-15
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/broken-quarry-field-15.yaml
+  sha256: ef08aff2c97935c605da8081a93aad10c438b9fda0f7e485b2da8e2f76986839
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/broken-quarry-field-15.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.dawn-overlook-field-4
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/dawn-overlook-field-4.yaml
+  sha256: b8ffa88a6d9f82fce6ad11c38401fd31066d445e9591abfdd0162c7613c98f4e
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/dawn-overlook-field-4.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.dawn-overlook-field-5
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/dawn-overlook-field-5.yaml
+  sha256: b8c2a93ace0a9beaa8198684a24916b064561ad6d447db78345a153ef077a2f7
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/dawn-overlook-field-5.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.dawn-overlook-field-6
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/dawn-overlook-field-6.yaml
+  sha256: 8f1a1462b6974409fbcc4093624d5ac2c8d04d6c179cabb0208659b0c830d6c4
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/dawn-overlook-field-6.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.dawn-overlook-field-7
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/dawn-overlook-field-7.yaml
+  sha256: 35a51363fb0b7bef0dd094e899fd9604cde270012bf88ea0780cc15838953b07
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/dawn-overlook-field-7.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.dawn-overlook-field-8
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/dawn-overlook-field-8.yaml
+  sha256: aac5b28ca234854e67087a12d134cf0ca59c4b09c55f781790978ae16182983b
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/dawn-overlook-field-8.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.dawn-overlook-field-9
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/dawn-overlook-field-9.yaml
+  sha256: 8575ac04684c4c031732a4f1ddb3c4cb5bb21647e59e520499b0b14512012c9c
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/dawn-overlook-field-9.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.dawn-overlook-field-10
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/dawn-overlook-field-10.yaml
+  sha256: 1a1d7738ae4512ba77a098d7fd553f69aa66184eefd52edbef18fc823b4cdab8
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/dawn-overlook-field-10.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.dawn-overlook-field-11
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/dawn-overlook-field-11.yaml
+  sha256: 9deb28bd65a9ff2f93ea7c2bd076ded267efb85149d9f8883645dd1b34990531
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/dawn-overlook-field-11.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.dawn-overlook-field-12
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/dawn-overlook-field-12.yaml
+  sha256: 2332e86662285e0280c0edc0cb88ca7008bba269f817c140ecb56e251f4fd1bd
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/dawn-overlook-field-12.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.dawn-overlook-field-13
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/dawn-overlook-field-13.yaml
+  sha256: 2658ba0f8413cfb1a54608653247acd6b85e24e66c27d48104a86a9830b5c8bf
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/dawn-overlook-field-13.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.dawn-overlook-field-14
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/dawn-overlook-field-14.yaml
+  sha256: d1c113cba1f636a152d2dfe6d7d0056ecb51b305882eb60d6aaa2890d9d58904
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/dawn-overlook-field-14.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.dawn-overlook-field-15
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/dawn-overlook-field-15.yaml
+  sha256: fa435a2417c3d392cb7c14bc1520e61e9251356aad6ce70bd0a98775f32e5797
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/dawn-overlook-field-15.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.granary-flats-field-4
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/granary-flats-field-4.yaml
+  sha256: db696b55bd30e918198128d63250977d22e22c4acee66256e524fcfd289348af
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/granary-flats-field-4.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.granary-flats-field-5
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/granary-flats-field-5.yaml
+  sha256: d367cfb7a3d0d866204b5bd3de6997572c7a6d6d5a46c152285d2727723c84cf
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/granary-flats-field-5.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.granary-flats-field-6
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/granary-flats-field-6.yaml
+  sha256: f058115372babfb949d49aa756f27241959ce513bd491f527afd03485af29b57
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/granary-flats-field-6.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.granary-flats-field-7
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/granary-flats-field-7.yaml
+  sha256: 179b723dca9425c8cfcaab4740d942919597efb5c7db6c1b77ba5d1f9199bb7e
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/granary-flats-field-7.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.granary-flats-field-8
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/granary-flats-field-8.yaml
+  sha256: 5391c8c3e5241951d4fbb9eb5100e652bc099aeaec66af19c61348178725a140
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/granary-flats-field-8.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.granary-flats-field-9
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/granary-flats-field-9.yaml
+  sha256: 9fcc2ec11bb184e3fa80df8e4d024572035e75588292f0ec90124d9eb3d6b554
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/granary-flats-field-9.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.granary-flats-field-10
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/granary-flats-field-10.yaml
+  sha256: a2495a5f0a0d5f2de84c95e91bf899267105ab62bb407fe2266e067de1c7c00c
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/granary-flats-field-10.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.granary-flats-field-11
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/granary-flats-field-11.yaml
+  sha256: 0b784b7f891296394db0bfd5881ec6b96308ab07a96482b89cb49abc58eb1753
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/granary-flats-field-11.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.granary-flats-field-12
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/granary-flats-field-12.yaml
+  sha256: 574a6e245c282a1ca83558d4c3d9da9eaa4b4a70da63cb166752a5935208b051
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/granary-flats-field-12.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.granary-flats-field-13
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/granary-flats-field-13.yaml
+  sha256: dfcfa190c79e85dbfc3b2c0d707e0769610e8006e7c224f09900f435c7221a10
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/granary-flats-field-13.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.granary-flats-field-14
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/granary-flats-field-14.yaml
+  sha256: 38b5e262869ab8052bba9b35acb4ab18495db867df541b10dd0daf828a8ce130
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/granary-flats-field-14.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.granary-flats-field-15
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/granary-flats-field-15.yaml
+  sha256: 309829fc799d150171be3a8d43612430cda93d8a053c6af009d4411f4c1d73b3
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/granary-flats-field-15.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.moss-clearing-field-4
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/moss-clearing-field-4.yaml
+  sha256: a26df226749c222f49e3e4f337065909c24efa5c8e34868390799318e7055519
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/moss-clearing-field-4.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.moss-clearing-field-5
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/moss-clearing-field-5.yaml
+  sha256: c93a48258a77f046468ffbb22c6852bb11c53449fe7ef33ee7552a42e4f68579
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/moss-clearing-field-5.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.moss-clearing-field-6
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/moss-clearing-field-6.yaml
+  sha256: 5baab34d581b387e1cfa05ff1e700d87f54f8c5bc5b0eabdee82227df4b8c01d
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/moss-clearing-field-6.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.moss-clearing-field-7
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/moss-clearing-field-7.yaml
+  sha256: 172a9ebf72794619f436f3d474fcccb8f391bda0c7fee42f2e1a02398991adc5
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/moss-clearing-field-7.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.moss-clearing-field-8
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/moss-clearing-field-8.yaml
+  sha256: 5f1bd75c646814117a8e897f83031540a81739594f5bc81aca7a2879d7bdf6af
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/moss-clearing-field-8.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.moss-clearing-field-9
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/moss-clearing-field-9.yaml
+  sha256: 541b96597c8169c30ac1d400645fcf83836ecfd81fe7461415e22980b85176c0
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/moss-clearing-field-9.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.moss-clearing-field-10
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/moss-clearing-field-10.yaml
+  sha256: 8ee101ec29ca2804f6a26e072dbb58f8968db56ed0452d9516577b29ad4604f0
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/moss-clearing-field-10.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.moss-clearing-field-11
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/moss-clearing-field-11.yaml
+  sha256: 40008bc33cacc78b8fe3db7abe9883d39918aaf651764cc434893067e82eb71e
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/moss-clearing-field-11.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.moss-clearing-field-12
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/moss-clearing-field-12.yaml
+  sha256: 6f9f5e2eb43a765dbcdb14070caf9ae9799892376d615a2f8faf5a6902395b41
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/moss-clearing-field-12.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.moss-clearing-field-13
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/moss-clearing-field-13.yaml
+  sha256: 03e5fbeac974ef8d004c53cbe59c8c13ab4a84609eb9edbde0ff4809cd77ad8f
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/moss-clearing-field-13.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.moss-clearing-field-14
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/moss-clearing-field-14.yaml
+  sha256: d0c9d68d83c171069e5f5834db61d2a163bb584ddf92707b12274ea96f9287ca
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/moss-clearing-field-14.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.moss-clearing-field-15
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/moss-clearing-field-15.yaml
+  sha256: c21414b4bc09776632d29fc95fffc0aad000cc60884a7ba5b80ecb8d1d15a358
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/moss-clearing-field-15.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.reed-crossing-field-4
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/reed-crossing-field-4.yaml
+  sha256: f369d369887e37d73cb4ee1c43f30c4e024a965086df9a44fae967b3032a9832
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/reed-crossing-field-4.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.reed-crossing-field-5
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/reed-crossing-field-5.yaml
+  sha256: 79262cbc518fb0849df57505bb6bf2c612eb0c2059e8b489579ec1d2018244bf
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/reed-crossing-field-5.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.reed-crossing-field-6
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/reed-crossing-field-6.yaml
+  sha256: d5a9d3884cd1ac9810a90f9fe668270e6956392e95dc6f2106e947a1f1d6a701
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/reed-crossing-field-6.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.reed-crossing-field-7
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/reed-crossing-field-7.yaml
+  sha256: 37a76cf6a36a5138f986041662c1fd0eec229e8a6cb6223d89650c534ba4d5fa
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/reed-crossing-field-7.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.reed-crossing-field-8
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/reed-crossing-field-8.yaml
+  sha256: 6aa81f7ff8c98b6391dccfaca59f5d2296cf3b4e51b86b41dc9960828616ff4e
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/reed-crossing-field-8.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.reed-crossing-field-9
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/reed-crossing-field-9.yaml
+  sha256: b76b41cf6fdf4c9c299f6d1aeb1a237c56e3b4127d9030e24baede6b075e8785
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/reed-crossing-field-9.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.reed-crossing-field-10
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/reed-crossing-field-10.yaml
+  sha256: 7f2bf652f4434ffbd31ba160ae352e808363ee68a05e6e24950c4b9283ee299c
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/reed-crossing-field-10.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.reed-crossing-field-11
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/reed-crossing-field-11.yaml
+  sha256: 405cbb0b8c9ad4ded0dafd4299031ce53d13ed8dd575bd8951e47571a3c477c4
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/reed-crossing-field-11.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.reed-crossing-field-12
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/reed-crossing-field-12.yaml
+  sha256: 0866683053e4bd6a5c890bb108d6b9209cdf8dbe5367655559f42a8f2252baa0
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/reed-crossing-field-12.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.reed-crossing-field-13
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/reed-crossing-field-13.yaml
+  sha256: ac6595beb4378940f0e33bbcae39bdd6cf8b3485123b68ac058c585ff1557f14
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/reed-crossing-field-13.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.reed-crossing-field-14
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/reed-crossing-field-14.yaml
+  sha256: ec9f42bfee7ba67964c6f99278a34a7f10a93897897063a6d92667ff7dd0c2f3
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/reed-crossing-field-14.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.reed-crossing-field-15
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/reed-crossing-field-15.yaml
+  sha256: f90af48f8dc64482edfe6813ff1e17f3c07727280c31fba149b734b7a9fd27c2
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/reed-crossing-field-15.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.old-boundary-gate-field-4
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/old-boundary-gate-field-4.yaml
+  sha256: 6425513bf3d2c303ab7feaf3b1650adcce16eea6154e8c0bbc759359f5899871
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/old-boundary-gate-field-4.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.old-boundary-gate-field-5
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/old-boundary-gate-field-5.yaml
+  sha256: 862e28b60149482baf694a049b81921c91debbad87a4f84faed85998ba4a784b
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/old-boundary-gate-field-5.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.old-boundary-gate-field-6
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/old-boundary-gate-field-6.yaml
+  sha256: 73f290be99c70a6a28e8a06e566c85bfd8bd8cf16b95c88f8d6721092d0ef05f
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/old-boundary-gate-field-6.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.old-boundary-gate-field-7
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/old-boundary-gate-field-7.yaml
+  sha256: db0d99d81fb46b716cf69e3d59fc5288985b56a7beb51d40cd9cbd05fda1e92c
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/old-boundary-gate-field-7.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.old-boundary-gate-field-8
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/old-boundary-gate-field-8.yaml
+  sha256: aa34766eaa998979396c5381a57289568ab1427aeb196aeb85f7becc5a847f08
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/old-boundary-gate-field-8.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.old-boundary-gate-field-9
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/old-boundary-gate-field-9.yaml
+  sha256: 98d20339d86fa5dc76d44aca6438e31c9f0666edbe4cc22750c8278d3ec8ba0b
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/old-boundary-gate-field-9.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.old-boundary-gate-field-10
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/old-boundary-gate-field-10.yaml
+  sha256: 47b8e9186eb4f95fe6e696f031ec229eaaf963bf034ed2d55a0644b9e564098c
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/old-boundary-gate-field-10.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.old-boundary-gate-field-11
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/old-boundary-gate-field-11.yaml
+  sha256: fba8d7b7baebf4a2c1a026d906793b60efb656d7ffbb9380cd591295ba115cbf
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/old-boundary-gate-field-11.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.old-boundary-gate-field-12
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/old-boundary-gate-field-12.yaml
+  sha256: 9e98ec47cca7f84f7d0a6cc9b5e7e46f4fcd86375f4c9589b7308a5b6e2c3d5a
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/old-boundary-gate-field-12.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.old-boundary-gate-field-13
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/old-boundary-gate-field-13.yaml
+  sha256: c20385a10d029a074b7b32076c93fdb6231ac6e5ee80848321f01cefa82bdf44
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/old-boundary-gate-field-13.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.old-boundary-gate-field-14
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/old-boundary-gate-field-14.yaml
+  sha256: b15e2bd024e5b90dd7e1007efb300d686fe571f2158f4459d5441e112a7d37ba
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/old-boundary-gate-field-14.yaml
+    operation: 맵 전용 일반 조우 전장 제작
+- managementId: config.terrain.battlefields.old-boundary-gate-field-15
+  version: map-fields-v1
+  path: assets/maps/terrain/battlefields/old-boundary-gate-field-15.yaml
+  sha256: ca1338c0fe5ee95ab6f3cf68d3bf549197ed0295a0099d72b8919b39b0997e3b
+  source:
+    repository: slime-assets
+    path: assets/maps/terrain/battlefields/old-boundary-gate-field-15.yaml
+    operation: 맵 전용 일반 조우 전장 제작
