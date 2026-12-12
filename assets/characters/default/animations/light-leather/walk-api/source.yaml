@@ -1,0 +1,29 @@
+schema_version: 1
+version: v1
+image: walk-v1.png
+animation: walk-v1.animation.json
+description: 기본 캐릭터 라이트 아머 오른쪽 앞 걷기 16프레임
+width: 1070
+height: 1432
+background: opaque-white
+columns: 4
+rows: 4
+frame_count: 16
+playback_fps: 12
+loop: true
+frame_order: row-major
+# 첫 프레임 머리부터 부츠까지 측정한 높이(px)
+referenceBodyHeight: 319
+gameBodyHeight: 80
+anchor_status: 머리 위치를 기준으로 보정; 실제 게임 접지 검수 필요
+baseline:
+  repository: slime-workflow
+  path: baseline/player/default/sprite-sheets/default-walk-front-right-16frames-v1.png
+  sha256: 093fb9b5ab74170c6ff209ee81d23ef06d5df742a950391f6b67f22466d40712
+outfit:
+  repository: slime-workflow
+  path: baseline/player/default/default-light-armor-four-directions-v1.png
+  sha256: 0447b25ee9c0dace40998f4088e0f01751df62535579eca6b2602973135c76d2
+operation: 사용자 선택 API 편집본을 스프라이트 편집기로 분할하고 앵커 조정
+sha256: 2a51d524718a1b85ed2d027482cf7155e442c6e24619ad0420ad2765b57f9a75
+notes: 흰 배경이 포함되어 게임 적용 전 투명화 및 접지 검수가 필요하다.
