@@ -339,7 +339,26 @@ PY
             emit_asset_server_trace error '같은 포트의 에셋 서버가 시작 중입니다. 잠시 후 다시 확인하세요.'
             exit 1
         fi ;;
-        10) emit_asset_server_trace ready "에셋 서버가 이미 실행 중입니다: http://127.0.0.1:$ASSET_API_LISTEN_PORT"; exit 0 ;;
+        10)
+            emit_asset_server_trace ready "에셋 서버가 이미 실행 중입니다: http://127.0.0.1:$ASSET_API_LISTEN_PORT"
+            if [[ -t 0 ]]; then
+                printf '기존 에셋 서버를 종료하고 다시 시작하시겠습니까? [y/N] '
+                read -r current_shutdown_answer || current_shutdown_answer=''
+                if [[ "$current_shutdown_answer" == [yY] || "$current_shutdown_answer" == [yY][eE][sS] ]]; then
+                    "$ASSET_PYTHON_EXECUTABLE" scripts/stop_asset_server.py "$ASSET_API_LISTEN_PORT" "$ASSET_SCRIPT_ROOT"
+                    if ! "$current_start_lock_acquired" && ! flock -w 5 "$current_start_lock_descriptor"; then
+                        emit_asset_server_trace error '기존 실행기의 잠금이 해제되지 않아 다시 시작할 수 없습니다.'
+                        exit 1
+                    fi
+                    emit_asset_server_trace start '기존 서버 종료 완료. 새 서버의 시작 검사를 진행합니다.'
+                else
+                    exit 0
+                fi
+            else
+                emit_asset_server_trace ready '대화형 터미널에서 다시 실행하면 기존 서버 재시작을 선택할 수 있습니다.'
+                exit 0
+            fi
+            ;;
         *) emit_asset_server_trace error "포트 $ASSET_API_LISTEN_PORT 사용 중이거나 기존 에셋 서버를 확인할 수 없습니다. 점유 프로세스와 인증 설정을 확인하세요."; exit 1 ;;
     esac
 fi
