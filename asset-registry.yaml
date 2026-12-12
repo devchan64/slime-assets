@@ -197,7 +197,7 @@ assets:
   version: 2.expanded-species
   path: assets/sprites/monsters/standing-v1/catalog.yaml
   frontend_path: src/assets/monsters/standing-v1/catalog.yaml
-  sha256: 3ccf9d7fd3052b3f02b8f798ae66dfcbf8c026956f1a8cda8dc480040a362e0f
+  sha256: b9fc15676528847c03b9a850d575af0a5ffb77e435c33830a6cc50ead24ade83
   source:
     repository: slime-frontend
     commit: 43b20a24357c0ce848861eedd951e23a2a39ec34
@@ -365,32 +365,29 @@ assets:
     frames: 8
     fps: 8
 - managementId: sprite.metadata.monsters.standing-v1.slime-idle-v1.animation.json
-  version: 2-6fps
-  path: assets/sprites/monsters/standing-v1/down-left-v1/slime-idle-v2.animation.json
+  version: v1
+  path: assets/sprites/monsters/standing-v1/down-left-v1/slime-idle-v1.animation.json
   frontend_path: src/assets/monsters/standing-v1/slime-idle-v1.animation.json
-  sha256: 10b9fb6ef4eb6eb9e8ea47f03ac636d5e53f65c6255d079ae65dde71dcaf45a4
+  sha256: b62d483b67f94e1c732c8d725f6247945dfe177e93e77c881ffbe9766ce37cac
   source:
-    repository: slime-workflow
-    generationId: slime-idle-imagegen/2026-09-30_08-58-51
-    tool: image_gen built-in
-    referenceSha256: 52ef66df3ec44f25742135e8f03708ba42068f45f4a8c1c1c5fa7438e35e3ec6
-    generatedSha256: 19fbc56f15519962e5a027d712bcbd749e1c0eb8eac168a2035ddbe94e781a9c
-    operation: 8프레임 공통 배율·바닥 정렬, 256px 셀, 8fps
-    approval: 사용자 8프레임 슬라임 교체 적용 승인
+    generator: ImageGen
+    artifact: exec-8d30fc7b-f27a-4ea3-97ba-478ddebf3c63.png
+    referenceSha256: d87abeb19b851fee58960158648ae638b596e8be7a95f5ee961cfb3d56f05906
+    generatedSha256: b62de1d1ad8c7fd0c0bf51e46f1e753136719f950f2ce3293e69a0baabc6ee52
+    operation: 256px 셀 8프레임 바닥 정렬
     playback_fps: 6
 - managementId: image.frontend.src.assets.monsters.standing-v1.slime-idle-v1.png
-  version: '2'
-  path: assets/sprites/monsters/standing-v1/down-left-v1/slime-idle-v2.png
+  version: v1
+  path: assets/sprites/monsters/standing-v1/down-left-v1/slime-idle-v1.png
   frontend_path: src/assets/monsters/standing-v1/slime-idle-v1.png
-  sha256: e1f502d736925c3230bcc17c692753a1ed569f50ce17264df3d71d1906451aa9
+  sha256: 05f0dd9ad646d69afaf774532efde0663cb5f1dfc2b69278217bdb955896068c
   source:
-    repository: slime-workflow
-    generationId: slime-idle-imagegen/2026-09-30_08-58-51
-    tool: image_gen built-in
-    referenceSha256: 52ef66df3ec44f25742135e8f03708ba42068f45f4a8c1c1c5fa7438e35e3ec6
-    generatedSha256: 19fbc56f15519962e5a027d712bcbd749e1c0eb8eac168a2035ddbe94e781a9c
-    operation: 8프레임 공통 배율·바닥 정렬, 256px 셀, 8fps
-    approval: 사용자 8프레임 슬라임 교체 적용 승인
+    generator: ImageGen
+    artifact: exec-8d30fc7b-f27a-4ea3-97ba-478ddebf3c63.png
+    referenceSha256: d87abeb19b851fee58960158648ae638b596e8be7a95f5ee961cfb3d56f05906
+    generatedSha256: b62de1d1ad8c7fd0c0bf51e46f1e753136719f950f2ce3293e69a0baabc6ee52
+    operation: 256px 셀 8프레임 바닥 정렬
+    playback_fps: 6
 - managementId: sprite.metadata.monsters.standing-v1.stone-crab-idle-v1.animation.json
   version: stone-crab-idle-v1-eight-frames-v2-6fps
   path: assets/sprites/monsters/standing-v1/down-left-v1/stone-crab-idle-v1.animation.json
@@ -456,13 +453,13 @@ assets:
     retirement_reason: 전투 컷인 시스템 폐기에 따라 신규 제작 및 런타임 사용 종료
     repository: slime-frontend
     path: src/assets/cutins.yaml
-- managementId: frontend.ui.login.slime-welcome-v4.png
+- managementId: frontend.ui.login.slime-welcome-v1.png
   version: v1
-  path: assets/ui/login/slime-welcome-v4.png
-  sha256: d0e0ee50f661b50812cc4560a26f60ff40eef65265756c7340d96495c5437490
+  path: assets/ui/login/slime-welcome-v1.png
+  sha256: 28dbc82d86376a503db37d53ea36c688f4371bd44f163bca8f17294466f81ee8
   source:
-    repository: slime-frontend
-    path: src/assets/login/slime-welcome-v4.png
+    generator: ImageGen
+    artifact: exec-13c4a535-8fd9-4d62-825d-009715159b3e.png
 - managementId: config.city-layouts.index
   version: v2
   path: assets/maps/city_layouts/index.yaml
@@ -14369,12 +14366,12 @@ assets:
 - managementId: image.monsters.slime.attack-v1
   version: v1
   path: assets/sprites/monsters/attack-v1/slime/attack-v1.png
-  sha256: 110663fe011567c3f4e06ed8d504f24c981254b09438161e50b134844811175c
+  sha256: 05f800d6026205d3aae8b6bfb5ec44ffc98c7aef3ced5121c101fdedf0c23b4b
   source:
     repository: codex-imagegen
-    generatedSha256: 260d05e52f4c8ce8e7317732dea02640ef10f4f00895a16c6bd828092c9529bf
-    referenceSha256: e1f502d736925c3230bcc17c692753a1ed569f50ce17264df3d71d1906451aa9
-    processing: 키 포즈 4개와 앵커 기반 전환 포즈 4개, 6fps, 투명 여백 4px, 프레임별 접지 앵커
+    generatedSha256: a799c794261ed7dedad4461b57db922f66e37531ba9fa40057a5f95a90885e19
+    referenceSha256: 05f0dd9ad646d69afaf774532efde0663cb5f1dfc2b69278217bdb955896068c
+    processing: 대기 v1 외형을 적용한 몸통박치기 8프레임, 기존 프레임 영역과 접지 앵커에 정렬
 - managementId: config.monsters.slime.attack-v1
   version: v1
   path: assets/sprites/monsters/attack-v1/slime/attack-v1.animation.json
@@ -14382,7 +14379,7 @@ assets:
   source:
     repository: codex-imagegen
     generatedSha256: 260d05e52f4c8ce8e7317732dea02640ef10f4f00895a16c6bd828092c9529bf
-    referenceSha256: e1f502d736925c3230bcc17c692753a1ed569f50ce17264df3d71d1906451aa9
+    referenceSha256: 05f0dd9ad646d69afaf774532efde0663cb5f1dfc2b69278217bdb955896068c
     processing: 키 포즈 4개와 앵커 기반 전환 포즈 4개, 6fps, 투명 여백 4px, 프레임별 접지 앵커
 - managementId: image.monsters.beast.attack-v1
   version: v1
