@@ -79,7 +79,7 @@ class AssetLedgerSource:
         current_registry_records = {}
         for current_registry_record in current_registry_document['assets']:
             current_required_fields = {'managementId', 'version', 'path', 'sha256', 'source'}
-            if not isinstance(current_registry_record, dict) or not current_required_fields <= current_registry_record.keys() or set(current_registry_record) - current_required_fields - {'frontend_path', 'name', 'width', 'height'}:
+            if not isinstance(current_registry_record, dict) or not current_required_fields <= current_registry_record.keys() or set(current_registry_record) - current_required_fields - {'frontend_path', 'name', 'width', 'height', 'license'}:
                 raise ValueError('에셋 등록 항목 필수 필드 누락 또는 알 수 없는 필드')
             current_registry_key = (current_registry_record['managementId'], current_registry_record['version'])
             if current_registry_key in current_registry_records:
