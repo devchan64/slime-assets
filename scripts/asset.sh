@@ -284,6 +284,65 @@ fi
     done
 ) &
 current_heartbeat_process=$!
+if ! "$current_check_only"; then
+    # 같은 저장소에서 동시에 시작해 원장 동기화와 포트 바인딩이 겹치지 않게 한다.
+    mkdir -p .local/asset-service-locks
+    exec {current_start_lock_descriptor}>".local/asset-service-locks/start-${ASSET_API_LISTEN_PORT//[^0-9]/_}.lock"
+    current_start_lock_acquired=true
+    if ! flock -n "$current_start_lock_descriptor"; then
+        current_start_lock_acquired=false
+    fi
+    if "$ASSET_PYTHON_EXECUTABLE" - "$ASSET_API_LISTEN_PORT" <<'PY'
+import http.client
+import json
+import os
+import socket
+import sys
+
+current_port_text = sys.argv[1]
+if not current_port_text.isascii() or not current_port_text.isdecimal() or not 1 <= int(current_port_text) <= 65535:
+    print('API 포트는 1~65535 정수여야 합니다.', flush=True)
+    sys.exit(2)
+current_listen_port = int(current_port_text)
+with socket.socket() as current_probe_socket:
+    try:
+        current_probe_socket.bind(('127.0.0.1', current_listen_port))
+    except OSError:
+        pass
+    else:
+        sys.exit(0)
+
+try:
+    current_request_headers = {}
+    if os.environ.get('ASSET_SERVICE_AUTH_MODE', 'token') != 'local-loopback':
+        from database.migrate import read_asset_database_secret
+        current_request_headers['Authorization'] = 'Bearer ' + read_asset_database_secret(os.environ['SLIME_CONTENT_SERVICE_SECRET_FILE'])
+    current_http_connection = http.client.HTTPConnection('127.0.0.1', current_listen_port, timeout=3)
+    current_http_connection.request('GET', '/internal/v1/content/status', headers=current_request_headers)
+    current_http_response = current_http_connection.getresponse()
+    current_status_payload = json.loads(current_http_response.read(65536))
+    if (current_http_response.status == 200 and isinstance(current_status_payload, dict)
+            and isinstance(current_status_payload.get('generation'), int)
+            and isinstance(current_status_payload.get('pending'), bool)):
+        sys.exit(10)
+except (OSError, ValueError, KeyError, TypeError, http.client.HTTPException):
+    pass
+sys.exit(11)
+PY
+    then
+        current_port_probe_status=0
+    else
+        current_port_probe_status=$?
+    fi
+    case "$current_port_probe_status" in
+        0) if ! "$current_start_lock_acquired"; then
+            emit_asset_server_trace error '같은 포트의 에셋 서버가 시작 중입니다. 잠시 후 다시 확인하세요.'
+            exit 1
+        fi ;;
+        10) emit_asset_server_trace ready "에셋 서버가 이미 실행 중입니다: http://127.0.0.1:$ASSET_API_LISTEN_PORT"; exit 0 ;;
+        *) emit_asset_server_trace error "포트 $ASSET_API_LISTEN_PORT 사용 중이거나 기존 에셋 서버를 확인할 수 없습니다. 점유 프로세스와 인증 설정을 확인하세요."; exit 1 ;;
+    esac
+fi
 emit_asset_server_trace validate '개발 연결 설정·의존성·비밀 파일 검사'
 "$ASSET_PYTHON_EXECUTABLE" - <<'PY'
 import os

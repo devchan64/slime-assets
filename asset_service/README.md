@@ -98,6 +98,8 @@ token 모드에서는 모든 경로에 `Authorization: Bearer <서비스 토큰>
 
 API는 전경 실행하며 Ctrl+C로 이번 실행의 API만 종료한다. DB는 유지한다. 로그는 `.local/logs/asset-service/`에 실행별 저장하며 5초 간격으로 실행 상태를 기록한다. `ASSET_API_LISTEN_PORT`로 API 포트를 지정할 수 있다. 이 실행기는 local 전용이며 실서비스 실행·전환을 수행하지 않는다.
 
+시작할 때 같은 포트에서 에셋 상태 API가 응답하면 원장 동기화와 중복 기동을 생략하고 성공 종료한다. 포트가 사용 중이지만 상태 API 또는 인증을 확인할 수 없으면 오류로 종료한다. 같은 저장소의 다른 실행기가 해당 포트를 준비 중이면 잠시 후 다시 실행한다.
+
 의존성 설치기는 `.local/venvs/asset-service`에 전용 가상환경을 만들고 기존 requirements를 설치한다. 실행기는 기본으로 이 환경을 사용하므로 activate가 필요 없다. 시스템 Python과 다른 저장소 환경은 변경하지 않는다. 설치 실패 로그는 `.local/logs/asset-service/install-*.log`에서 확인한다. Ubuntu에서 venv 지원이 없으면 선택한 Python 버전에 맞는 venv 패키지를 먼저 설치한다.
 
 실행 설정은 `.local/asset-service.env`에서 읽는다. 파일에는 비밀값 대신 계정·접속 정보·비밀 파일 경로만 작성한다. 파일 값이 셸 환경변수보다 우선하며 다른 파일은 `ASSET_SERVICE_ENV_FILE`로 지정한다. `KEY=value` 형식만 지원하고 따옴표·export·변수/명령 치환·중복 키·미등록 키는 거절한다. 상대 파일 경로는 저장소 루트 기준이다. 예제의 asset_service_runtime 계정과 비밀 파일은 별도로 준비해야 하며 환경 파일 작성만으로 생성되지 않는다.
