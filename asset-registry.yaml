@@ -14355,24 +14355,6 @@ assets:
     repository: slime-assets
     path: assets/maps/terrain/battlefields/old-boundary-gate-field-15.yaml
     operation: 맵 전용 일반 조우 전장 제작
-- managementId: image.monsters.slime.attack-v1
-  version: v1
-  path: assets/sprites/monsters/attack-v1/slime/attack-v1.png
-  sha256: 05f800d6026205d3aae8b6bfb5ec44ffc98c7aef3ced5121c101fdedf0c23b4b
-  source:
-    repository: codex-imagegen
-    generatedSha256: a799c794261ed7dedad4461b57db922f66e37531ba9fa40057a5f95a90885e19
-    referenceSha256: 05f0dd9ad646d69afaf774532efde0663cb5f1dfc2b69278217bdb955896068c
-    processing: 대기 v1 외형을 적용한 몸통박치기 8프레임, 기존 프레임 영역과 접지 앵커에 정렬
-- managementId: config.monsters.slime.attack-v1
-  version: v1
-  path: assets/sprites/monsters/attack-v1/slime/attack-v1.animation.json
-  sha256: e0681486a5e94bc3b513b882afb99b9097b3874a10b561ddcf7f33b3f064f564
-  source:
-    repository: codex-imagegen
-    generatedSha256: 260d05e52f4c8ce8e7317732dea02640ef10f4f00895a16c6bd828092c9529bf
-    referenceSha256: 05f0dd9ad646d69afaf774532efde0663cb5f1dfc2b69278217bdb955896068c
-    processing: 키 포즈 4개와 앵커 기반 전환 포즈 4개, 6fps, 투명 여백 4px, 프레임별 접지 앵커
 - managementId: image.monsters.beast.attack-v1
   version: v1
   path: assets/sprites/monsters/attack-v1/beast/attack-v1.png
@@ -14394,28 +14376,6 @@ assets:
     repository: codex-imagegen
     generatedSha256: 286daf3ba328de3a0fa442900e8b48c0db5a92f68cd8ce9ee5ac5e8a3c1d0c6a
     referenceSha256: 17c90152a0d5bf30a6d782c2fa895e72b6f833b82b1c4be0ebcb246547698bb1
-    processing: 키 포즈 4개와 앵커 기반 전환 포즈 4개, 6fps, 투명 여백 4px, 프레임별 접지 앵커
-- managementId: image.monsters.giant.attack-v1
-  version: v1
-  path: assets/sprites/monsters/attack-v1/giant/attack-v1.png
-  sha256: 830f7e2a8770b87a0bf8bfb47dadeb349f11bab3398d6dacd6200111c2eb4ff4
-  source:
-    lifecycle_status: retired
-    retirement_reason: 사용자 요청으로 측면 공격 시트를 새로 채택하고 기존 시트 삭제
-    repository: codex-imagegen
-    generatedSha256: 792e0c55cec6cd9d057b52aa5cfa997cef0b0a70b22d37bc39d7c2f666167f42
-    referenceSha256: 7c75b87711087da5bc94e04489d8458e12b2496def2aaad273ae89ebd5aaab97
-    processing: 키 포즈 4개와 앵커 기반 전환 포즈 4개, 6fps, 투명 여백 4px, 프레임별 접지 앵커
-- managementId: config.monsters.giant.attack-v1
-  version: v1
-  path: assets/sprites/monsters/attack-v1/giant/attack-v1.animation.json
-  sha256: ce92c708fe4232a94ab96563d576e0c9045f22c53f7b5fc24cafe73846fad848
-  source:
-    lifecycle_status: retired
-    retirement_reason: 사용자 요청으로 측면 공격 시트를 새로 채택하고 기존 시트 삭제
-    repository: codex-imagegen
-    generatedSha256: 792e0c55cec6cd9d057b52aa5cfa997cef0b0a70b22d37bc39d7c2f666167f42
-    referenceSha256: 7c75b87711087da5bc94e04489d8458e12b2496def2aaad273ae89ebd5aaab97
     processing: 키 포즈 4개와 앵커 기반 전환 포즈 4개, 6fps, 투명 여백 4px, 프레임별 접지 앵커
 - managementId: image.monsters.field-rabbit.attack-v1
   version: v1-edit-2026-12-13_21-17-26-85e85787
@@ -14500,150 +14460,6 @@ assets:
     repository: codex-imagegen
     generatedSha256: 7597b8a9faa682670e40a6fc6112b40774b90bb5706f2a559c4a6c5e3f6602c4
     referenceSha256: c9fd29b647c259e303c4228249cfb8d0b3ecc2a8b31db5829d20e33c7852b6f9
-    processing: 키 포즈 4개와 앵커 기반 전환 포즈 4개, 6fps, 투명 여백 4px, 프레임별 접지 앵커
-- managementId: image.monsters.reed-crawler.attack-v1
-  version: v1
-  path: assets/sprites/monsters/attack-v1/reed-crawler/attack-v1.png
-  sha256: 018c0f981b358cf15b4c02bf62e7840cbe2037286514c963525203f422cdd85f
-  source:
-    repository: codex-imagegen
-    generatedSha256: 3b6dc93d74b520342ca72077d600f7cdd1e45d4cbc89f24948fb81c19c6be995
-    referenceSha256: 395456bead04df71aa32eae18305298b80e2018a6df4648a60f8996ae9b8fb7e
-    processing: 키 포즈 4개와 앵커 기반 전환 포즈 4개, 6fps, 투명 여백 4px, 프레임별 접지 앵커
-- managementId: config.monsters.reed-crawler.attack-v1
-  version: v1
-  path: assets/sprites/monsters/attack-v1/reed-crawler/attack-v1.animation.json
-  sha256: 1d2977ab0a8d8d78ad06952768ba77c44e3a83e0f51cc707a384254851acadac
-  source:
-    repository: codex-imagegen
-    generatedSha256: 3b6dc93d74b520342ca72077d600f7cdd1e45d4cbc89f24948fb81c19c6be995
-    referenceSha256: 395456bead04df71aa32eae18305298b80e2018a6df4648a60f8996ae9b8fb7e
-    processing: 키 포즈 4개와 앵커 기반 전환 포즈 4개, 6fps, 투명 여백 4px, 프레임별 접지 앵커
-- managementId: image.monsters.ash-fox.attack-v1
-  version: v1
-  path: assets/sprites/monsters/attack-v1/ash-fox/attack-v1.png
-  sha256: a4e5be3c172661c60cc188c77f554298eacebd78f1944321305b809044ffa54d
-  source:
-    repository: codex-imagegen
-    generatedSha256: a639611373da565672c774e9465f49907c09bb6317f0afc3d77d0b60c3435b67
-    referenceSha256: f3aa44dca902411b2e5f88b3e276ecd17395621d8757d53354c2e6359b5a4aeb
-    processing: 키 포즈 4개와 앵커 기반 전환 포즈 4개, 6fps, 투명 여백 4px, 프레임별 접지 앵커
-- managementId: config.monsters.ash-fox.attack-v1
-  version: v1
-  path: assets/sprites/monsters/attack-v1/ash-fox/attack-v1.animation.json
-  sha256: 71996744ce519ee18cc747f186895caf783d4520bb8b6385cb14b3c3ec707abc
-  source:
-    repository: codex-imagegen
-    generatedSha256: a639611373da565672c774e9465f49907c09bb6317f0afc3d77d0b60c3435b67
-    referenceSha256: f3aa44dca902411b2e5f88b3e276ecd17395621d8757d53354c2e6359b5a4aeb
-    processing: 키 포즈 4개와 앵커 기반 전환 포즈 4개, 6fps, 투명 여백 4px, 프레임별 접지 앵커
-- managementId: image.monsters.crystal-lizard.attack-v1
-  version: v1
-  path: assets/sprites/monsters/attack-v1/crystal-lizard/attack-v1.png
-  sha256: 41db041dd40173b3729c9f167bf7f699ab5d5d19bfd8b86b203f5451fe30ef33
-  source:
-    repository: codex-imagegen
-    generatedSha256: ef8d0b811441318dd2c861a243c610bdd1012723ce0f7f12a4d6722ae71b9049
-    referenceSha256: ec273d6da2378ceb683dfe3b4ca99c405a83f8b56ca9185a258591aa32b8d647
-    processing: 키 포즈 4개와 앵커 기반 전환 포즈 4개, 6fps, 투명 여백 4px, 프레임별 접지 앵커
-- managementId: config.monsters.crystal-lizard.attack-v1
-  version: v1
-  path: assets/sprites/monsters/attack-v1/crystal-lizard/attack-v1.animation.json
-  sha256: a4450a57a7e0e7000ab2036478f74e0ba62f66ae542e0ec358ab1c1aaa5c85ec
-  source:
-    repository: codex-imagegen
-    generatedSha256: ef8d0b811441318dd2c861a243c610bdd1012723ce0f7f12a4d6722ae71b9049
-    referenceSha256: ec273d6da2378ceb683dfe3b4ca99c405a83f8b56ca9185a258591aa32b8d647
-    processing: 키 포즈 4개와 앵커 기반 전환 포즈 4개, 6fps, 투명 여백 4px, 프레임별 접지 앵커
-- managementId: image.monsters.moss-turtle.attack-v1
-  version: v1
-  path: assets/sprites/monsters/attack-v1/moss-turtle/attack-v1.png
-  sha256: 78ef7125e07050b6519cf6bc5ab679a2818c3b9a65747ae38e24b8f04a647f27
-  source:
-    repository: codex-imagegen
-    generatedSha256: 638b05fddcab1fffb3889654f19176984334b74f10e79e2f4d6648cb98079088
-    referenceSha256: 8cfd43954bb54499d56fb8b41383d57d4c3b4301bf45654e73d41b813f757011
-    processing: 키 포즈 4개와 앵커 기반 전환 포즈 4개, 6fps, 투명 여백 4px, 프레임별 접지 앵커
-- managementId: config.monsters.moss-turtle.attack-v1
-  version: v1
-  path: assets/sprites/monsters/attack-v1/moss-turtle/attack-v1.animation.json
-  sha256: 51ff719beedeeba7c9f6cc5432beee034e4ef620fbc5f46bbc8bf24b31741a9e
-  source:
-    repository: codex-imagegen
-    generatedSha256: 638b05fddcab1fffb3889654f19176984334b74f10e79e2f4d6648cb98079088
-    referenceSha256: 8cfd43954bb54499d56fb8b41383d57d4c3b4301bf45654e73d41b813f757011
-    processing: 키 포즈 4개와 앵커 기반 전환 포즈 4개, 6fps, 투명 여백 4px, 프레임별 접지 앵커
-- managementId: image.monsters.mist-frog.attack-v1
-  version: v1
-  path: assets/sprites/monsters/attack-v1/mist-frog/attack-v1.png
-  sha256: 11404cb81f1d746c19661f5debe54f4190f7063f82a3c9d6a004c38b485a1d0a
-  source:
-    repository: codex-imagegen
-    generatedSha256: 1dbc8c6e4f810ca7116aba3832774bb6192e0cfff8702cb4d0822f0b56eeda26
-    referenceSha256: e7d10a139c6f14a391ddb2245dae41e7386f399a10a87073fed40afdfba5cec2
-    processing: 키 포즈 4개와 앵커 기반 전환 포즈 4개, 6fps, 투명 여백 4px, 프레임별 접지 앵커
-- managementId: config.monsters.mist-frog.attack-v1
-  version: v1
-  path: assets/sprites/monsters/attack-v1/mist-frog/attack-v1.animation.json
-  sha256: ae2d8ab3246c47b5da286f1dfca9dfa1cfe6bf1e8c01cc96b303cd9cc682c26b
-  source:
-    repository: codex-imagegen
-    generatedSha256: 1dbc8c6e4f810ca7116aba3832774bb6192e0cfff8702cb4d0822f0b56eeda26
-    referenceSha256: e7d10a139c6f14a391ddb2245dae41e7386f399a10a87073fed40afdfba5cec2
-    processing: 키 포즈 4개와 앵커 기반 전환 포즈 4개, 6fps, 투명 여백 4px, 프레임별 접지 앵커
-- managementId: image.monsters.sand-scorpion.attack-v1
-  version: v1
-  path: assets/sprites/monsters/attack-v1/sand-scorpion/attack-v1.png
-  sha256: ce97049f96e8730451832db67368faecdc4564e00aa6994653e6b7192ac0283f
-  source:
-    repository: codex-imagegen
-    generatedSha256: 9cabfb1d6e7829082744894cf17cd2e0777db33a0dea6f0388e61a4925f460e8
-    referenceSha256: 6c763b5f4ad0ee455ddd8f752aa0439ba23441a375b10623f574192eab2246ec
-    processing: 키 포즈 4개와 앵커 기반 전환 포즈 4개, 6fps, 투명 여백 4px, 프레임별 접지 앵커
-- managementId: config.monsters.sand-scorpion.attack-v1
-  version: v1
-  path: assets/sprites/monsters/attack-v1/sand-scorpion/attack-v1.animation.json
-  sha256: 47256a90558ac7c764eb8cebb99ce1de182bde2ad784d30a8106791405f733fb
-  source:
-    repository: codex-imagegen
-    generatedSha256: 9cabfb1d6e7829082744894cf17cd2e0777db33a0dea6f0388e61a4925f460e8
-    referenceSha256: 6c763b5f4ad0ee455ddd8f752aa0439ba23441a375b10623f574192eab2246ec
-    processing: 키 포즈 4개와 앵커 기반 전환 포즈 4개, 6fps, 투명 여백 4px, 프레임별 접지 앵커
-- managementId: image.monsters.ember-hedgehog.attack-v1
-  version: v1
-  path: assets/sprites/monsters/attack-v1/ember-hedgehog/attack-v1.png
-  sha256: c56a76e627fbd50251e1bd3acc1e92dbb4e7da2d04fb079a9ee1da2d15864728
-  source:
-    repository: codex-imagegen
-    generatedSha256: b1de5b15e16d1118f0d84908402849e6aeb49ba53b0f779cdb2817989b9b6a93
-    referenceSha256: 732f29efdaf7d290f840532e4cbf06294888d1d5ba20ad0b4fa5a3970406b303
-    processing: 키 포즈 4개와 앵커 기반 전환 포즈 4개, 6fps, 투명 여백 4px, 프레임별 접지 앵커
-- managementId: config.monsters.ember-hedgehog.attack-v1
-  version: v1
-  path: assets/sprites/monsters/attack-v1/ember-hedgehog/attack-v1.animation.json
-  sha256: d337ca2c61457f266b690a0e04cbbe381b21b6d025da3283359e594e0c977392
-  source:
-    repository: codex-imagegen
-    generatedSha256: b1de5b15e16d1118f0d84908402849e6aeb49ba53b0f779cdb2817989b9b6a93
-    referenceSha256: 732f29efdaf7d290f840532e4cbf06294888d1d5ba20ad0b4fa5a3970406b303
-    processing: 키 포즈 4개와 앵커 기반 전환 포즈 4개, 6fps, 투명 여백 4px, 프레임별 접지 앵커
-- managementId: image.monsters.crystal-bat.attack-v1
-  version: v1
-  path: assets/sprites/monsters/attack-v1/crystal-bat/attack-v1.png
-  sha256: f3228faeb6a8cadc5fdd96eea08fe834c3f2a1a32026ad1faba475df8fa960ec
-  source:
-    repository: codex-imagegen
-    generatedSha256: 306323cd01b736624265205555905629963323787ec23eaec30d4a4d638e1e69
-    referenceSha256: 5d85bd185bbb2c4f689253eb4cc5f84099e0d23a7a9aad965848131699d3b3d8
-    processing: 키 포즈 4개와 앵커 기반 전환 포즈 4개, 6fps, 투명 여백 4px, 프레임별 접지 앵커
-- managementId: config.monsters.crystal-bat.attack-v1
-  version: v1
-  path: assets/sprites/monsters/attack-v1/crystal-bat/attack-v1.animation.json
-  sha256: 3bb77335b818b6959c262b83c83a27011596e016fd23ccac572a4c48c0a0dfd5
-  source:
-    repository: codex-imagegen
-    generatedSha256: 306323cd01b736624265205555905629963323787ec23eaec30d4a4d638e1e69
-    referenceSha256: 5d85bd185bbb2c4f689253eb4cc5f84099e0d23a7a9aad965848131699d3b3d8
     processing: 키 포즈 4개와 앵커 기반 전환 포즈 4개, 6fps, 투명 여백 4px, 프레임별 접지 앵커
 - managementId: image.ui.bag.boar-bristle
   version: v1
@@ -16295,14 +16111,6 @@ assets:
     repository: slime-workflow
     path: baseline/player/default/sprite-sheets/default-longsword-slash-return-left-12fps-v1-p01.png
     operation: 사용자 선택 베기 시트의 프레임 크롭 및 앵커 정렬
-- managementId: sprite.source.monster.ash-fox.attack
-  version: v1
-  path: assets/sprites/monsters/attack-v1/ash-fox/attack-v1.source.yaml
-  sha256: b7b14152e4ed8ed74ca93469412a6abc3da615b2b6c43569526461e03c9bd8e9
-  source:
-    repository: slime-assets
-    animationId: monster.ash-fox.attack
-    referenceAnimationId: monster.ash-fox.idle
 - managementId: sprite.source.monster.ash-fox.idle
   version: v1
   path: assets/sprites/monsters/standing-v1/down-left-v1/ash-fox-idle-v1.source.yaml
@@ -16329,14 +16137,6 @@ assets:
     repository: slime-assets
     animationId: monster.beast.idle
     referenceAnimationId: monster.beast.idle
-- managementId: sprite.source.monster.crystal-bat.attack
-  version: v1
-  path: assets/sprites/monsters/attack-v1/crystal-bat/attack-v1.source.yaml
-  sha256: f26a47fc1a5ca15653ddf2423aa71fcdcaa878ba4d48649de0d2e4820dc834a9
-  source:
-    repository: slime-assets
-    animationId: monster.crystal-bat.attack
-    referenceAnimationId: monster.crystal-bat.idle
 - managementId: sprite.source.monster.crystal-bat.idle
   version: v1-field-v1-ratio2-v1-anchor-v1
   path: assets/sprites/monsters/standing-v1/down-left-v1/crystal-bat-idle-v1.source.yaml
@@ -16345,14 +16145,6 @@ assets:
     repository: slime-assets
     animationId: monster.crystal-bat.idle
     referenceAnimationId: monster.crystal-bat.idle
-- managementId: sprite.source.monster.crystal-lizard.attack
-  version: v1
-  path: assets/sprites/monsters/attack-v1/crystal-lizard/attack-v1.source.yaml
-  sha256: 9e0cb12bf30c1021965471a36d2b79299f50dc422aed8b2b2b4f9b6b70c5c7b9
-  source:
-    repository: slime-assets
-    animationId: monster.crystal-lizard.attack
-    referenceAnimationId: monster.crystal-lizard.idle
 - managementId: sprite.source.monster.crystal-lizard.idle
   version: v1-field-v1-ratio2-v1-anchor-v1
   path: assets/sprites/monsters/standing-v1/down-left-v1/crystal-lizard-idle-v1.source.yaml
@@ -16361,14 +16153,6 @@ assets:
     repository: slime-assets
     animationId: monster.crystal-lizard.idle
     referenceAnimationId: monster.crystal-lizard.idle
-- managementId: sprite.source.monster.ember-hedgehog.attack
-  version: v1
-  path: assets/sprites/monsters/attack-v1/ember-hedgehog/attack-v1.source.yaml
-  sha256: 0d6400860b8c01024dec7934019b71284764c45a439f14f99b11211213d5352b
-  source:
-    repository: slime-assets
-    animationId: monster.ember-hedgehog.attack
-    referenceAnimationId: monster.ember-hedgehog.idle
 - managementId: sprite.source.monster.ember-hedgehog.idle
   version: v1-field-v1-ratio2-v1-anchor-v1
   path: assets/sprites/monsters/standing-v1/down-left-v1/ember-hedgehog-idle-v1.source.yaml
@@ -16393,16 +16177,6 @@ assets:
     repository: slime-assets
     animationId: monster.field-rabbit.idle
     referenceAnimationId: monster.field-rabbit.idle
-- managementId: sprite.source.monster.giant.attack
-  version: v1
-  path: assets/sprites/monsters/attack-v1/giant/attack-v1.source.yaml
-  sha256: 889a44c893c9b288efc08c8007d4d5a23160f15615f5ab604b9181b530c45b6f
-  source:
-    lifecycle_status: retired
-    retirement_reason: 사용자 요청으로 측면 공격 시트를 새로 채택하고 기존 시트 삭제
-    repository: slime-assets
-    animationId: monster.giant.attack
-    referenceAnimationId: monster.giant.idle
 - managementId: sprite.source.monster.giant.idle
   version: v1-field-v1-ratio2-v1-anchor-v1
   path: assets/sprites/monsters/standing-v1/down-left-v1/giant-idle-v1.source.yaml
@@ -16429,14 +16203,6 @@ assets:
     repository: slime-assets
     animationId: monster.lantern-moth.idle
     referenceAnimationId: monster.lantern-moth.idle
-- managementId: sprite.source.monster.mist-frog.attack
-  version: v1
-  path: assets/sprites/monsters/attack-v1/mist-frog/attack-v1.source.yaml
-  sha256: e8cdcc253e78e247390b9749d4739c07f7ac9e6f7df15c6b7ddee8729be9beaa
-  source:
-    repository: slime-assets
-    animationId: monster.mist-frog.attack
-    referenceAnimationId: monster.mist-frog.idle
 - managementId: sprite.source.monster.mist-frog.idle
   version: v1
   path: assets/sprites/monsters/standing-v1/down-left-v1/mist-frog-idle-v1.source.yaml
@@ -16445,14 +16211,6 @@ assets:
     repository: slime-assets
     animationId: monster.mist-frog.idle
     referenceAnimationId: monster.mist-frog.idle
-- managementId: sprite.source.monster.moss-turtle.attack
-  version: v1
-  path: assets/sprites/monsters/attack-v1/moss-turtle/attack-v1.source.yaml
-  sha256: 7c22104b0e44593f8320fe21a8e7e54c7eca15f4358f1b1b3e4919157739a08c
-  source:
-    repository: slime-assets
-    animationId: monster.moss-turtle.attack
-    referenceAnimationId: monster.moss-turtle.idle
 - managementId: sprite.source.monster.moss-turtle.idle
   version: v1
   path: assets/sprites/monsters/standing-v1/down-left-v1/moss-turtle-idle-v1.source.yaml
@@ -16461,14 +16219,6 @@ assets:
     repository: slime-assets
     animationId: monster.moss-turtle.idle
     referenceAnimationId: monster.moss-turtle.idle
-- managementId: sprite.source.monster.reed-crawler.attack
-  version: v1
-  path: assets/sprites/monsters/attack-v1/reed-crawler/attack-v1.source.yaml
-  sha256: 051d5c5bafda9aac25539b59832db613d4b433a288583fcb887e694c31757c4c
-  source:
-    repository: slime-assets
-    animationId: monster.reed-crawler.attack
-    referenceAnimationId: monster.reed-crawler.idle
 - managementId: sprite.source.monster.reed-crawler.idle
   version: v1-field-v1-ratio2-v1-anchor-v1
   path: assets/sprites/monsters/standing-v1/down-left-v1/reed-crawler-idle-v1.source.yaml
@@ -16495,14 +16245,6 @@ assets:
     repository: slime-assets
     animationId: monster.ridge-boar.idle
     referenceAnimationId: monster.ridge-boar.idle
-- managementId: sprite.source.monster.sand-scorpion.attack
-  version: v1
-  path: assets/sprites/monsters/attack-v1/sand-scorpion/attack-v1.source.yaml
-  sha256: e0bcfb4519eb8d093aa1d24f24083a36669aa33f9f39889ccda078422f9b2ef2
-  source:
-    repository: slime-assets
-    animationId: monster.sand-scorpion.attack
-    referenceAnimationId: monster.sand-scorpion.idle
 - managementId: sprite.source.monster.sand-scorpion.idle
   version: v1-field-v1-ratio2-v1-anchor-v1
   path: assets/sprites/monsters/standing-v1/down-left-v1/sand-scorpion-idle-v1.source.yaml
@@ -16511,14 +16253,6 @@ assets:
     repository: slime-assets
     animationId: monster.sand-scorpion.idle
     referenceAnimationId: monster.sand-scorpion.idle
-- managementId: sprite.source.monster.slime.attack
-  version: v1
-  path: assets/sprites/monsters/attack-v1/slime/attack-v1.source.yaml
-  sha256: fe2eadafb3e7944c2c43d7848cc920a4e906d66a324bf36f3b4c49d1a4505998
-  source:
-    repository: slime-assets
-    animationId: monster.slime.attack
-    referenceAnimationId: monster.slime.idle
 - managementId: sprite.source.monster.slime.idle
   version: v1
   path: assets/sprites/monsters/standing-v1/down-left-v1/slime-idle-v1.source.yaml
@@ -16606,21 +16340,21 @@ assets:
   source:
     repository: openai-playground
 - managementId: sprite.monster.slime.attack.v1.image
-  version: v1
+  version: v1-edit-2026-12-13_21-56-35-a0c22941
   path: assets/sprites/monsters/registered/slime/attack-v1/sheet.png
   sha256: b6baea866b5621da383e267c319c66bb8d7d8433c27935963949f466c5416a7c
   source:
     repository: openai-playground
 - managementId: sprite.monster.slime.attack.v1.animation
-  version: v1
+  version: v1-edit-2026-12-13_21-56-35-a0c22941
   path: assets/sprites/monsters/registered/slime/attack-v1/sheet.animation.json
-  sha256: 29032f0af4a7517e6335afd01fc7532a2d9bffaed59e92cd07e96768730dad3d
+  sha256: ada9387599017720455134452391ea2b1668ceb43807b43cb3dbd3d13568bc35
   source:
     repository: openai-playground
 - managementId: sprite.monster.slime.attack.v1.source
-  version: v1
+  version: v1-edit-2026-12-13_21-56-35-a0c22941
   path: assets/sprites/monsters/registered/slime/attack-v1/sheet.source.yaml
-  sha256: dee7a79c5213781b213b2e080da00c52b5b1b506402e6b146e01403941f381fc
+  sha256: 0e6339fafe97c052eb8301c9a3a95475f3ca483a7fd25624681742bc2edd680b
   source:
     repository: openai-playground
 - managementId: sprite.monster.ash-fox.idle.v1.image
@@ -16857,60 +16591,6 @@ assets:
   sha256: c851d6d9c9494478de4687525aa8fd5b78da883df5ab3178ca51c7e1fb9e270e
   source:
     repository: openai-playground
-- managementId: sprite.monster.ash-fox.attack.v1.image
-  version: v1
-  path: assets/sprites/monsters/registered/ash-fox/attack-v1/sheet.png
-  sha256: 2b082b25c06d27a47fc2db8481b6f56b3a06e07e499a91e0ce0f9839efb7909b
-  source:
-    repository: openai-playground
-- managementId: sprite.monster.ash-fox.attack.v1.animation
-  version: v1
-  path: assets/sprites/monsters/registered/ash-fox/attack-v1/sheet.animation.json
-  sha256: 8bdd5ed458c1d8e915ead7eb910dcac0f3c0717fced59784938483792ef2743f
-  source:
-    repository: openai-playground
-- managementId: sprite.monster.ash-fox.attack.v1.source
-  version: v1
-  path: assets/sprites/monsters/registered/ash-fox/attack-v1/sheet.source.yaml
-  sha256: 080aa39ec5a09497cd4466d974929267edd0c23db602aab9da89d915b4580d16
-  source:
-    repository: openai-playground
-- managementId: sprite.monster.moss-turtle.attack.v1.image
-  version: v1
-  path: assets/sprites/monsters/registered/moss-turtle/attack-v1/sheet.png
-  sha256: c19a7ac14a5e7a18aa87a98a98a3e6ae29b864b38e6df034bb674c4d8b61abdf
-  source:
-    repository: openai-playground
-- managementId: sprite.monster.moss-turtle.attack.v1.animation
-  version: v1
-  path: assets/sprites/monsters/registered/moss-turtle/attack-v1/sheet.animation.json
-  sha256: 96e73ce98f0d487344bd2d9e8546c592f1d59533c83d816aae5f490280e5f399
-  source:
-    repository: openai-playground
-- managementId: sprite.monster.moss-turtle.attack.v1.source
-  version: v1
-  path: assets/sprites/monsters/registered/moss-turtle/attack-v1/sheet.source.yaml
-  sha256: 87fca0020cfab9d70a88051283d58c8b991617259dbe59df87b5902dabc2a25b
-  source:
-    repository: openai-playground
-- managementId: sprite.monster.mist-frog.attack.v1.image
-  version: v1
-  path: assets/sprites/monsters/registered/mist-frog/attack-v1/sheet.png
-  sha256: 4900def6274f1bbef9945d819aafc320104fc34b5b6e6865d8c03647ef63a914
-  source:
-    repository: openai-playground
-- managementId: sprite.monster.mist-frog.attack.v1.animation
-  version: v1
-  path: assets/sprites/monsters/registered/mist-frog/attack-v1/sheet.animation.json
-  sha256: dd8a4407a5ef8daa08265053352d56746e936c63a3711dcfb26a32ff245b3ca3
-  source:
-    repository: openai-playground
-- managementId: sprite.monster.mist-frog.attack.v1.source
-  version: v1
-  path: assets/sprites/monsters/registered/mist-frog/attack-v1/sheet.source.yaml
-  sha256: a28f713efeae5e184844941e868a9b23c26f5e0046e43be15e52625ca48d4598
-  source:
-    repository: openai-playground
 - managementId: sprite.monster.stone-crab.attack.v1.image
   version: v1
   path: assets/sprites/monsters/registered/stone-crab/attack-v1/sheet.png
@@ -16974,97 +16654,7 @@ assets:
 - managementId: sprite.monster.lantern-moth.attack.v1.source
   version: v1
   path: assets/sprites/monsters/registered/lantern-moth/attack-v1/sheet.source.yaml
-  sha256: 569dac96d1712f59220f7d27b669c512ef9a149e1df115d0a761a5f366a4f9dd
-  source:
-    repository: openai-playground
-- managementId: sprite.monster.crystal-bat.attack.v1.image
-  version: v1
-  path: assets/sprites/monsters/registered/crystal-bat/attack-v1/sheet.png
-  sha256: de9c77148383853653ee7b6fc301d10b87c2b53d53227e142adfd8259f8f1645
-  source:
-    repository: openai-playground
-- managementId: sprite.monster.crystal-bat.attack.v1.animation
-  version: v1
-  path: assets/sprites/monsters/registered/crystal-bat/attack-v1/sheet.animation.json
-  sha256: 63d0ed372f142c7ec158cda2ca1c77949a3979c4713aa0a32695cb2ecda41d85
-  source:
-    repository: openai-playground
-- managementId: sprite.monster.crystal-bat.attack.v1.source
-  version: v1
-  path: assets/sprites/monsters/registered/crystal-bat/attack-v1/sheet.source.yaml
-  sha256: e0f5999ff8eda174cc6147264c62ccac2e1271e81fa621fdacb237184c438bbb
-  source:
-    repository: openai-playground
-- managementId: sprite.monster.crystal-lizard.attack.v1.image
-  version: v1
-  path: assets/sprites/monsters/registered/crystal-lizard/attack-v1/sheet.png
-  sha256: d54865d69de12fe2db9fcbc17a365fd32e9cf4ce2739d85a0ab69e21040047e2
-  source:
-    repository: openai-playground
-- managementId: sprite.monster.crystal-lizard.attack.v1.animation
-  version: v1
-  path: assets/sprites/monsters/registered/crystal-lizard/attack-v1/sheet.animation.json
-  sha256: 1e047add254075017caed4054d82ff809c4565bb39b6bae16c7c0e88a90166a1
-  source:
-    repository: openai-playground
-- managementId: sprite.monster.crystal-lizard.attack.v1.source
-  version: v1
-  path: assets/sprites/monsters/registered/crystal-lizard/attack-v1/sheet.source.yaml
-  sha256: 1b58308804abf3bae89734bb6a4946a64117537d1cffc06ef7f1954fb4c28ed9
-  source:
-    repository: openai-playground
-- managementId: sprite.monster.ember-hedgehog.attack.v1.image
-  version: v1
-  path: assets/sprites/monsters/registered/ember-hedgehog/attack-v1/sheet.png
-  sha256: e3d583e48682ca14a3c105526d6101c7520170dc0d7001599de8a1bf259dce43
-  source:
-    repository: openai-playground
-- managementId: sprite.monster.ember-hedgehog.attack.v1.animation
-  version: v1
-  path: assets/sprites/monsters/registered/ember-hedgehog/attack-v1/sheet.animation.json
-  sha256: 8b46952ad767055e90dad98ab1dcb96b1fd0ba1912e5e3b188876c6780ef8ce9
-  source:
-    repository: openai-playground
-- managementId: sprite.monster.ember-hedgehog.attack.v1.source
-  version: v1
-  path: assets/sprites/monsters/registered/ember-hedgehog/attack-v1/sheet.source.yaml
-  sha256: c646dd7bfad671243caf8264e69be1a8189b6a41c1480c3a804d38a2f6f31b9c
-  source:
-    repository: openai-playground
-- managementId: sprite.monster.reed-crawler.attack.v1.image
-  version: v1
-  path: assets/sprites/monsters/registered/reed-crawler/attack-v1/sheet.png
-  sha256: 38ac58b1236e860a3dee1def42109710372e07043dbe2757faaec96a0a1dec89
-  source:
-    repository: openai-playground
-- managementId: sprite.monster.reed-crawler.attack.v1.animation
-  version: v1
-  path: assets/sprites/monsters/registered/reed-crawler/attack-v1/sheet.animation.json
-  sha256: db36c2787097aa1a03addaa5fabc7ee55bb289155415abef9efd00dca0a5518b
-  source:
-    repository: openai-playground
-- managementId: sprite.monster.reed-crawler.attack.v1.source
-  version: v1
-  path: assets/sprites/monsters/registered/reed-crawler/attack-v1/sheet.source.yaml
-  sha256: 656b379af01d542f2a37c10d708e6f4f30d89dc6ebf577411e8d2948b075ece8
-  source:
-    repository: openai-playground
-- managementId: sprite.monster.sand-scorpion.attack.v1.image
-  version: v1
-  path: assets/sprites/monsters/registered/sand-scorpion/attack-v1/sheet.png
-  sha256: c7f79210cdf45b51b4c1a1d86d888a59b5de8005d7eb63156773bda4e1b457ed
-  source:
-    repository: openai-playground
-- managementId: sprite.monster.sand-scorpion.attack.v1.animation
-  version: v1
-  path: assets/sprites/monsters/registered/sand-scorpion/attack-v1/sheet.animation.json
-  sha256: ee07508a730e33c27c703506c9f0b930dbfd7ee95fb7a0de2c837a9168850ed5
-  source:
-    repository: openai-playground
-- managementId: sprite.monster.sand-scorpion.attack.v1.source
-  version: v1
-  path: assets/sprites/monsters/registered/sand-scorpion/attack-v1/sheet.source.yaml
-  sha256: 44edfde5d9da8f14c833705f6d8e49bb281bc39b274797935865875abf165abc
+  sha256: 6b408f23737bf50e538448bab8854db5f4f1f3d06e20f970c47150b37abc4ce9
   source:
     repository: openai-playground
 - managementId: sprite.monster.beast.attack.v1.image
@@ -17091,48 +16681,6 @@ assets:
     lifecycle_status: retired
     retirement_reason: 사용자 요청으로 측면 공격 시트를 새로 채택하고 기존 시트 삭제
     repository: openai-playground
-- managementId: sprite.monster.giant.attack.v1.image
-  version: v1
-  path: assets/sprites/monsters/registered/giant/attack-v1/sheet.png
-  sha256: 664c19bfb425fe3bf1713a993ca180632331ac6c4a1da8d2e82cdf179523b000
-  source:
-    lifecycle_status: retired
-    retirement_reason: 사용자 요청으로 측면 공격 시트를 새로 채택하고 기존 시트 삭제
-    repository: openai-playground
-- managementId: sprite.monster.giant.attack.v1.animation
-  version: v1
-  path: assets/sprites/monsters/registered/giant/attack-v1/sheet.animation.json
-  sha256: f44ea7992fe1cc64d24779d5a5a51cd71cf45dc3d12a5a881c358ec4084545a7
-  source:
-    lifecycle_status: retired
-    retirement_reason: 사용자 요청으로 측면 공격 시트를 새로 채택하고 기존 시트 삭제
-    repository: openai-playground
-- managementId: sprite.monster.giant.attack.v1.source
-  version: v1
-  path: assets/sprites/monsters/registered/giant/attack-v1/sheet.source.yaml
-  sha256: b0064555d1bb650780ebc8f2dc289d1388f39c8eeac6740419dea405b3ba0c5e
-  source:
-    lifecycle_status: retired
-    retirement_reason: 사용자 요청으로 측면 공격 시트를 새로 채택하고 기존 시트 삭제
-    repository: openai-playground
-- managementId: sprite.monster.giant.attack.v2.image
-  version: v2
-  path: assets/sprites/monsters/registered/giant/attack-v2/sheet.png
-  sha256: 5f42230d212d222fd6c3f44f1c6134385da77ca7c89c82203d72240312e7823c
-  source:
-    repository: openai-playground
-- managementId: sprite.monster.giant.attack.v2.animation
-  version: v2
-  path: assets/sprites/monsters/registered/giant/attack-v2/sheet.animation.json
-  sha256: 8310c07a2afca48e80da5c0e73b5ea861fd0963b4bf7b9e5358bf2cc128b7447
-  source:
-    repository: openai-playground
-- managementId: sprite.monster.giant.attack.v2.source
-  version: v2
-  path: assets/sprites/monsters/registered/giant/attack-v2/sheet.source.yaml
-  sha256: 17210330efa60b96c178ad05ced57fbda6b72ea90d7f43925ce8bba3dfdcb2df
-  source:
-    repository: openai-playground
 - managementId: sprite.monster.stone-crab.attack.v2.image
   version: v2
   path: assets/sprites/monsters/registered/stone-crab/attack-v2/sheet.png
@@ -17148,7 +16696,7 @@ assets:
 - managementId: sprite.monster.stone-crab.attack.v2.source
   version: v2
   path: assets/sprites/monsters/registered/stone-crab/attack-v2/sheet.source.yaml
-  sha256: 0ff159f0d174609f37bd7fe6304e7ff05cb2a8e5b46beccb4a2e0451c905e48f
+  sha256: e5f6a637ac975e3fc178e460b5b70ba454cd38165d59432f3a0b3dfa19a3ef3e
   source:
     repository: openai-playground
 - managementId: sprite.monster.ash-fox.idle.v2.image
@@ -17166,7 +16714,7 @@ assets:
 - managementId: sprite.monster.ash-fox.idle.v2.source
   version: v2
   path: assets/sprites/monsters/registered/ash-fox/idle-v2/sheet.source.yaml
-  sha256: 8ca9d2f637d923368f63a64269b7088fd92ee73b7b39bb1707d02ce2c78f1191
+  sha256: 0c9d07c9d38e641d4a9684eb2cad394b841a0cb6d2cb80a23a66104531ae9a00
   source:
     repository: openai-playground
 - managementId: sprite.monster.beast.attack.v2.image
@@ -17184,7 +16732,7 @@ assets:
 - managementId: sprite.monster.beast.attack.v2.source
   version: v2
   path: assets/sprites/monsters/registered/beast/attack-v2/sheet.source.yaml
-  sha256: b79c7ec5baef1ede8211c9cf244e2b4f4d39a33e71a9208b6e42f74bad084fda
+  sha256: 196d7168a465070270f6d3c800fc4f46e5005def55983202b27329edc76079a0
   source:
     repository: openai-playground
 - managementId: sprite.monster.ridge-boar.attack.v2.image
@@ -17202,6 +16750,168 @@ assets:
 - managementId: sprite.monster.ridge-boar.attack.v2.source
   version: v2
   path: assets/sprites/monsters/registered/ridge-boar/attack-v2/sheet.source.yaml
-  sha256: 04ba2a8e918b9d0636597aabe89f55f6f99aef7ffe5bf164cbe2862d4839b55e
+  sha256: ecf5d42043fbf125c71d80c8471ad5ba7194c4933edbdf81a1cb3ccb6fe0c478
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.giant.attack.v3.image
+  version: v3
+  path: assets/sprites/monsters/registered/giant/attack-v3/sheet.png
+  sha256: f3e6bcf93568bbbbc5c72c827ee405f320bfefe2ecf9e1a5164ba16871708b33
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.giant.attack.v3.animation
+  version: v3
+  path: assets/sprites/monsters/registered/giant/attack-v3/sheet.animation.json
+  sha256: f666245632a679842372309650d56650fecc9a719dce5714ad37044b647ee6eb
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.giant.attack.v3.source
+  version: v3
+  path: assets/sprites/monsters/registered/giant/attack-v3/sheet.source.yaml
+  sha256: be6639202d43e5a1ec4616b879b05ecea8ba8f9e47f567bfe2ceab06f99a3894
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.crystal-bat.attack.v2.image
+  version: v2
+  path: assets/sprites/monsters/registered/crystal-bat/attack-v2/sheet.png
+  sha256: 69c11e6e5146530de7ce6f3a368b6732bba13ba770c63714d0ab319096190ec2
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.crystal-bat.attack.v2.animation
+  version: v2
+  path: assets/sprites/monsters/registered/crystal-bat/attack-v2/sheet.animation.json
+  sha256: 637e11cec3e6845131664e7bb098701a51a5f6c9e30d064bc6dd20d7a8fa3843
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.crystal-bat.attack.v2.source
+  version: v2
+  path: assets/sprites/monsters/registered/crystal-bat/attack-v2/sheet.source.yaml
+  sha256: 1aa7039a568618f1b2aa8a52e9d0fa329c5c8375f168383ec6bb5004bb9d7eaf
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.sand-scorpion.attack.v2.image
+  version: v2
+  path: assets/sprites/monsters/registered/sand-scorpion/attack-v2/sheet.png
+  sha256: 843c36fc1d1d85c932ca7fd6e743d3af8b2e1195671f99b3991d2c72a00bfb59
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.sand-scorpion.attack.v2.animation
+  version: v2
+  path: assets/sprites/monsters/registered/sand-scorpion/attack-v2/sheet.animation.json
+  sha256: 6cedc332527064da1bfbaf94f5b7acc139ff1e4f81086a2c10047fc5769cfb2c
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.sand-scorpion.attack.v2.source
+  version: v2
+  path: assets/sprites/monsters/registered/sand-scorpion/attack-v2/sheet.source.yaml
+  sha256: 8330ffb8609125ed12b2d8c49ccb334ce6f8ab3b72603eb7667435c2cf40f067
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.ember-hedgehog.attack.v2.image
+  version: v2
+  path: assets/sprites/monsters/registered/ember-hedgehog/attack-v2/sheet.png
+  sha256: e27a17d40f3aaedc36312fdc833e6e42f57c44fa09e6e8f78e83941ca9aa7225
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.ember-hedgehog.attack.v2.animation
+  version: v2
+  path: assets/sprites/monsters/registered/ember-hedgehog/attack-v2/sheet.animation.json
+  sha256: 9bc189c3ed6faaabbc75fa721be6c80c0b9df1dd44c151a8777aabfd5787731e
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.ember-hedgehog.attack.v2.source
+  version: v2
+  path: assets/sprites/monsters/registered/ember-hedgehog/attack-v2/sheet.source.yaml
+  sha256: 7ac0f1ea92f2c1b2088dd0ec29a94f1b7c270c414b027e7eece268ab26f2990b
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.reed-crawler.attack.v3.image
+  version: v3
+  path: assets/sprites/monsters/registered/reed-crawler/attack-v3/sheet.png
+  sha256: b52c44bdb214ebe9fdb95a4969ef15d5f1a1f74b554cfb195a3bb409b005070d
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.reed-crawler.attack.v3.animation
+  version: v3
+  path: assets/sprites/monsters/registered/reed-crawler/attack-v3/sheet.animation.json
+  sha256: c5b0f741abb686b81eedca04c8c5e07013f1571176fc65484f2436b924ba7655
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.reed-crawler.attack.v3.source
+  version: v3
+  path: assets/sprites/monsters/registered/reed-crawler/attack-v3/sheet.source.yaml
+  sha256: 48563a723b2061270232d19eafa70d89894c4e6fc223a5d62f3777f69a4539b1
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.ash-fox.attack.v3.image
+  version: v3
+  path: assets/sprites/monsters/registered/ash-fox/attack-v3/sheet.png
+  sha256: c2c11df8331d41e46520a5c14e532d2ba92296276777a09760e4050aafee080b
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.ash-fox.attack.v3.animation
+  version: v3
+  path: assets/sprites/monsters/registered/ash-fox/attack-v3/sheet.animation.json
+  sha256: 1da94a30278d6c89f73911c040e6fb83b473969d0f3fd77959b3038fb1016a02
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.ash-fox.attack.v3.source
+  version: v3
+  path: assets/sprites/monsters/registered/ash-fox/attack-v3/sheet.source.yaml
+  sha256: df5f2afcf6fecaf61443a390a0efc2ff948b0ae3007c5cad006ec60ae4a51a2a
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.crystal-lizard.attack.v3.image
+  version: v3
+  path: assets/sprites/monsters/registered/crystal-lizard/attack-v3/sheet.png
+  sha256: cf7a026c7e70eeb08c1973c00a6e71b1022e7dea24c4763e4d6e1afe1afe9ffe
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.crystal-lizard.attack.v3.animation
+  version: v3
+  path: assets/sprites/monsters/registered/crystal-lizard/attack-v3/sheet.animation.json
+  sha256: 9f6fa0118848fda882e1752e1ab9afcaadb406f71f31eadaf97944fafd259ce0
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.crystal-lizard.attack.v3.source
+  version: v3
+  path: assets/sprites/monsters/registered/crystal-lizard/attack-v3/sheet.source.yaml
+  sha256: 30a3cd0ac255d432513cde4040781ff4d13926ed6c0384b1be57e46b6bbddca9
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.moss-turtle.attack.v3.image
+  version: v3
+  path: assets/sprites/monsters/registered/moss-turtle/attack-v3/sheet.png
+  sha256: 9218d08b186ebbf52fc8798eb1416142eeddaac24907f2ef16b4d97c6a16bdbf
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.moss-turtle.attack.v3.animation
+  version: v3
+  path: assets/sprites/monsters/registered/moss-turtle/attack-v3/sheet.animation.json
+  sha256: 342121bdcfa769720422251dba4daa94659e4a61ad04c6b41d5f4e5b17a85f98
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.moss-turtle.attack.v3.source
+  version: v3
+  path: assets/sprites/monsters/registered/moss-turtle/attack-v3/sheet.source.yaml
+  sha256: 88517ce6ddc2617befb2481d186a0f953612f83527a48611e64c197d0576cf84
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.mist-frog.attack.v3.image
+  version: v3
+  path: assets/sprites/monsters/registered/mist-frog/attack-v3/sheet.png
+  sha256: c2247de348bb48ef79d836120e292ecd0b7655ee36cc8ca765d6ce178cd9de40
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.mist-frog.attack.v3.animation
+  version: v3
+  path: assets/sprites/monsters/registered/mist-frog/attack-v3/sheet.animation.json
+  sha256: a6defc78fa24d55269e644d3e58967638fc6e639802657d94f330e8cae92bb40
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.mist-frog.attack.v3.source
+  version: v3
+  path: assets/sprites/monsters/registered/mist-frog/attack-v3/sheet.source.yaml
+  sha256: a2a2ef79d05378b924fe1007120612fe5566b496d7d5832b92577568d6c31e30
   source:
     repository: openai-playground
