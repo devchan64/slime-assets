@@ -10084,32 +10084,6 @@ assets:
     repository: slime-workflow
     path: /home/cbsim/.codex/generated_images/01a0e5f3-61d6-71b3-be62-d48436ea51cb/exec-5adf4fbb-2704-4f31-8176-1cb7e55edd5d.png
     operation: ImageGen 굵은 자갈 반복 패턴 생성. 128x128 LANCZOS 축소.
-- managementId: sprite.image.characters.default.walk-light-leather.v2
-  version: light-armor-20261112-v2-edit-2026-11-12_22-48-33-772273fd
-  path: assets/characters/default/animations/light-leather/walk/walk-v2.png
-  sha256: 637cb2df2fd470a6ffc8dc654f41629765d09ba25d3926715635a4be8f78161b
-  source:
-    repository: slime-workflow
-    path: baseline/player/default/default-walk-front-right-8frames-v1.png
-    operation: 라이트 아머 적용 및 투명화 후 프레임 정렬
-  width: 1248
-  height: 1174
-- managementId: sprite.metadata.characters.default.walk-light-leather.v2
-  version: light-armor-20261112-v2-edit-2026-11-12_22-48-33-772273fd
-  path: assets/characters/default/animations/light-leather/walk/source.yaml
-  sha256: efe6fa63bc7f34950422cb518a68d78191df12048f553c338f874f7738aebd3b
-  source:
-    repository: slime-workflow
-    path: baseline/player/default/default-walk-front-right-8frames-v1.png
-    operation: 라이트 아머 적용 및 투명화 후 프레임 정렬
-- managementId: sprite.animation.characters.default.walk-light-leather.v2
-  version: light-armor-20261112-v2-edit-2026-11-12_22-48-33-772273fd
-  path: assets/characters/default/animations/light-leather/walk/walk-light-leather-v1.animation.json
-  sha256: 40395e71803c259193990f3e57b6c66e964ebb09b00be5501a81178b94410399
-  source:
-    repository: slime-workflow
-    path: baseline/player/default/default-walk-front-right-8frames-v1.png
-    operation: 라이트 아머 적용 및 투명화 후 프레임 정렬
 - managementId: image.terrain.brine-bank-gravel-sheet-a-v1
   version: v1
   path: assets/tiles/terrain/non-road/brine-bank-gravel-sheet-a-v1.png
@@ -16231,35 +16205,9 @@ assets:
   source:
     repository: https://www.npmjs.com/package/@fontsource/noto-serif-kr
     artifact: noto-serif-kr.txt
-- managementId: sprite.image.characters.default.light-leather.walk-api.v1
-  version: v1
-  path: assets/characters/default/animations/light-leather/walk-api/walk-v1.png
-  sha256: 2a51d524718a1b85ed2d027482cf7155e442c6e24619ad0420ad2765b57f9a75
-  source:
-    repository: slime-workflow
-    path: baseline/player/default/sprite-sheets/default-walk-front-right-16frames-v1.png
-    operation: 사용자 선택 API 편집본, 스프라이트 편집기 앵커 보정
-  width: 1070
-  height: 1432
-- managementId: sprite.animation.characters.default.light-leather.walk-api.v1
-  version: v1
-  path: assets/characters/default/animations/light-leather/walk-api/walk-v1.animation.json
-  sha256: 7d0bab15162585c0b7f05c7329ace1931c7bb0ee5e41c2a1f64a4e27fa8e5018
-  source:
-    repository: slime-workflow
-    path: baseline/player/default/sprite-sheets/default-walk-front-right-16frames-v1.png
-    operation: 사용자 선택 API 편집본, 스프라이트 편집기 앵커 보정
-- managementId: sprite.metadata.characters.default.light-leather.walk-api.v1
-  version: v1
-  path: assets/characters/default/animations/light-leather/walk-api/source.yaml
-  sha256: 0a321b399d7369e77cab17965c2335360d64df9d071e7ea184c6220d66ae198a
-  source:
-    repository: slime-workflow
-    path: baseline/player/default/sprite-sheets/default-walk-front-right-16frames-v1.png
-    operation: 사용자 선택 API 편집본, 스프라이트 편집기 앵커 보정
 - managementId: sprite.image.characters.default.light-leather.walk-cropped.v1
   version: v1
-  path: assets/characters/default/animations/light-leather/walk-api-cropped/walk-v1.png
+  path: assets/characters/default/animations/light-leather/walk/walk-v1.png
   sha256: 677f2f482caa0afcb886d841abfd816ca5b3b3d0a5a45f48b293b649b770bcdd
   source:
     repository: slime-workflow
@@ -16269,7 +16217,7 @@ assets:
   height: 1415
 - managementId: sprite.animation.characters.default.light-leather.walk-cropped.v1
   version: v1
-  path: assets/characters/default/animations/light-leather/walk-api-cropped/walk-v1.animation.json
+  path: assets/characters/default/animations/light-leather/walk/walk-v1.animation.json
   sha256: 86e85d5020873ce3c950f3ddddf2d3ce60124f2c7bffdc18a27c6a237fd80634
   source:
     repository: slime-workflow
@@ -16277,7 +16225,7 @@ assets:
     operation: 사용자 선택 투명 시트의 크롭과 앵커 적용
 - managementId: sprite.metadata.characters.default.light-leather.walk-cropped.v1
   version: v1
-  path: assets/characters/default/animations/light-leather/walk-api-cropped/source.yaml
+  path: assets/characters/default/animations/light-leather/walk/source.yaml
   sha256: d65c6a065513f9d5efbae83fbc71746bf76b03ada8657d19452cc792f86e7883
   source:
     repository: slime-workflow
@@ -16286,7 +16234,7 @@ assets:
 
 - managementId: sprite.image.characters.default.light-leather.longsword-slash.v1
   version: v1
-  path: assets/characters/default/animations/light-leather/longsword-slash-v1/slash-v1.png
+  path: assets/characters/default/animations/light-leather/longsword-slash/slash-v1.png
   sha256: c27853772a6a8e84b0dac047f9b079be3ab7febbe97a5ce119cedce3b28ac25a
   source:
     repository: slime-workflow
@@ -16297,7 +16245,7 @@ assets:
 
 - managementId: sprite.animation.characters.default.light-leather.longsword-slash.v1
   version: v1
-  path: assets/characters/default/animations/light-leather/longsword-slash-v1/slash-v1.animation.json
+  path: assets/characters/default/animations/light-leather/longsword-slash/slash-v1.animation.json
   sha256: 346b12816051ef3ca2b8b4b2a728e2db01acfe3f44d6f5c450c74fa70cd76cfa
   source:
     repository: slime-workflow
@@ -16306,7 +16254,7 @@ assets:
 
 - managementId: sprite.metadata.characters.default.light-leather.longsword-slash.v1
   version: v1
-  path: assets/characters/default/animations/light-leather/longsword-slash-v1/source.yaml
+  path: assets/characters/default/animations/light-leather/longsword-slash/source.yaml
   sha256: d3def7f2f38c731118c9786f71977b481fc6899a37fa7acb7f2842e80fe39bab
   source:
     repository: slime-workflow
