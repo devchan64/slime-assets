@@ -438,9 +438,9 @@ assets:
     commit: 5ae07ea2f4b69c1a7376967d8dea450f72569936
     path: src/assets/characters/default/cutins/default-punch-v1.png
 - managementId: frontend.ui.animation-labels.yaml
-  version: 9.slime-hurt
+  version: 10.field-rabbit-hurt
   path: assets/ui/animation-labels.yaml
-  sha256: a2ffab90e570031d07a9f4c8f3426e937ca8bb63440d10b164be6b53a0909a76
+  sha256: cc6dcfec4569d1e9b0afb29b1daf0ce3ba6fb8d9714ee5d7441c58ebaf8f73d7
   source:
     repository: slime-frontend
     path: src/assets/animation-labels.yaml
@@ -14382,6 +14382,8 @@ assets:
   path: assets/sprites/monsters/attack-v1/field-rabbit/attack-v1.png
   sha256: 89657d4aa14616c691d5332f352971d2ff88e1819a291eb58af69fb5f67ac59a
   source:
+    lifecycle_status: retired
+    retirement_reason: 사용자 요청으로 기존 들토끼 공격 시트 폐기
     repository: codex-imagegen
     generatedSha256: 9b879e0a7e290c976027b55593be432f0a692646a47b065068b0eb82e5440782
     referenceSha256: 4ff8d76dfa9d4674a6fbdbfa0cb618e8377ab693af377a553c585531977cf3a1
@@ -14391,6 +14393,8 @@ assets:
   path: assets/sprites/monsters/attack-v1/field-rabbit/attack-v1.animation.json
   sha256: 3c641cb814630eaeab375a96c6923f4eda80992e81bc76b1c8a21dddf6d2df94
   source:
+    lifecycle_status: retired
+    retirement_reason: 사용자 요청으로 기존 들토끼 공격 시트 폐기
     repository: codex-imagegen
     generatedSha256: 9b879e0a7e290c976027b55593be432f0a692646a47b065068b0eb82e5440782
     referenceSha256: 4ff8d76dfa9d4674a6fbdbfa0cb618e8377ab693af377a553c585531977cf3a1
@@ -16166,6 +16170,8 @@ assets:
   path: assets/sprites/monsters/attack-v1/field-rabbit/attack-v1.source.yaml
   sha256: 722ade6dbbed23badca9239e45591dc2879291f0455681fb304ca7626e03b3ed
   source:
+    lifecycle_status: retired
+    retirement_reason: 사용자 요청으로 기존 들토끼 공격 시트 폐기
     repository: slime-assets
     animationId: monster.field-rabbit.attack
     referenceAnimationId: monster.field-rabbit.idle
@@ -16344,18 +16350,24 @@ assets:
   path: assets/sprites/monsters/registered/slime/attack-v1/sheet.png
   sha256: b6baea866b5621da383e267c319c66bb8d7d8433c27935963949f466c5416a7c
   source:
+    lifecycle_status: retired
+    retirement_reason: 새로운 슬라임 공격 시트로 교체
     repository: openai-playground
 - managementId: sprite.monster.slime.attack.v1.animation
   version: v1-edit-2026-12-13_21-56-35-a0c22941
   path: assets/sprites/monsters/registered/slime/attack-v1/sheet.animation.json
   sha256: ada9387599017720455134452391ea2b1668ceb43807b43cb3dbd3d13568bc35
   source:
+    lifecycle_status: retired
+    retirement_reason: 새로운 슬라임 공격 시트로 교체
     repository: openai-playground
 - managementId: sprite.monster.slime.attack.v1.source
   version: v1-edit-2026-12-13_21-56-35-a0c22941
   path: assets/sprites/monsters/registered/slime/attack-v1/sheet.source.yaml
   sha256: 0e6339fafe97c052eb8301c9a3a95475f3ca483a7fd25624681742bc2edd680b
   source:
+    lifecycle_status: retired
+    retirement_reason: 새로운 슬라임 공격 시트로 교체
     repository: openai-playground
 - managementId: sprite.monster.ash-fox.idle.v1.image
   version: v1
@@ -16913,5 +16925,77 @@ assets:
   version: v3
   path: assets/sprites/monsters/registered/mist-frog/attack-v3/sheet.source.yaml
   sha256: a2a2ef79d05378b924fe1007120612fe5566b496d7d5832b92577568d6c31e30
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.slime.attack.v2.image
+  version: v2-edit-2026-12-13_22-34-37-0fb295ad
+  path: assets/sprites/monsters/registered/slime/attack-v2/sheet.png
+  sha256: ad56eedb2aeb06f434f592084f22d556346211d0542ffbf0618700b1ed9b7cb5
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.slime.attack.v2.animation
+  version: v2-edit-2026-12-13_22-34-37-0fb295ad
+  path: assets/sprites/monsters/registered/slime/attack-v2/sheet.animation.json
+  sha256: a8e81e3baf6ca3483c8759e10380b9263c650654eb333d7080910eaee194ff6a
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.slime.attack.v2.source
+  version: v2-edit-2026-12-13_22-34-37-0fb295ad
+  path: assets/sprites/monsters/registered/slime/attack-v2/sheet.source.yaml
+  sha256: 162499d19f6b7c381f4ec11931ba6ec36435b9194849959bc64c578130af952e
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.slime.hurt.v1.image
+  version: v1-edit-2026-12-13_22-36-22-ef36828f
+  path: assets/sprites/monsters/registered/slime/hurt-v1/sheet.png
+  sha256: bfe6dec6b61712f4ad02461da01a995df6375605b266420d3150264aa528093e
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.slime.hurt.v1.animation
+  version: v1-edit-2026-12-13_22-36-22-ef36828f
+  path: assets/sprites/monsters/registered/slime/hurt-v1/sheet.animation.json
+  sha256: 68793a56d254f1f0194849d3e3e1e6b268ea1d698a17e62c9c70a3fa785ff44b
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.slime.hurt.v1.source
+  version: v1-edit-2026-12-13_22-36-22-ef36828f
+  path: assets/sprites/monsters/registered/slime/hurt-v1/sheet.source.yaml
+  sha256: d2019a69ec01483b978515672ca7e34eace8f4e04b0eb545fda1880ceb47d157
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.field-rabbit.attack.v2.image
+  version: v2
+  path: assets/sprites/monsters/registered/field-rabbit/attack-v2/sheet.png
+  sha256: 4bba8e7f1c2b07af2c47379d72a87712df586a57bb67e668f8d78d27704c5f0a
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.field-rabbit.attack.v2.animation
+  version: v2
+  path: assets/sprites/monsters/registered/field-rabbit/attack-v2/sheet.animation.json
+  sha256: a81f5359264c39ca025e1d03b6bcd08e66d9b825cca8db72a2f8c4066a9a5f75
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.field-rabbit.attack.v2.source
+  version: v2
+  path: assets/sprites/monsters/registered/field-rabbit/attack-v2/sheet.source.yaml
+  sha256: 6b1a368169200c71c7db7bfa29ca03834a32d35ab76bcc6e60848d32158cc928
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.field-rabbit.hurt.v1.image
+  version: v1-edit-2026-12-13_22-50-45-ed1e092b
+  path: assets/sprites/monsters/registered/field-rabbit/hurt-v1/sheet.png
+  sha256: 42b9046ac65ec6a82663bfefb3fff2f8df44c94041681d7968ba8e3bbac06b06
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.field-rabbit.hurt.v1.animation
+  version: v1-edit-2026-12-13_22-50-45-ed1e092b
+  path: assets/sprites/monsters/registered/field-rabbit/hurt-v1/sheet.animation.json
+  sha256: fa878a6f43e06c7cb45d1d7c415599566cfd19686fd4e16fe4c4c02b7db66497
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.field-rabbit.hurt.v1.source
+  version: v1-edit-2026-12-13_22-50-45-ed1e092b
+  path: assets/sprites/monsters/registered/field-rabbit/hurt-v1/sheet.source.yaml
+  sha256: 95a890f77063b02d7f96d309057a74cb671a9fc99e91156fcdfdc91c70d1ebb6
   source:
     repository: openai-playground
