@@ -11034,7 +11034,7 @@ assets:
     repository: user-provided
     operation: 건물 관리 등록
 - managementId: image.character.default.light-leather.boxing-v1
-  version: boxing-light-armor-20261112-v1-edit-2026-11-12_23-33-13-a056a339
+  version: boxing-light-armor-20261112-v1-edit-2026-11-12_23-33-13-a056a339-edit-2026-12-13_21-23-43-5f3d3027
   path: assets/characters/default/animations/light-leather/boxing/boxing-v1.png
   sha256: 57033a5417397b3e7185d213ae8765217de8d81148f77fea8bedc1fdbbd6bf2e
   source:
@@ -11042,17 +11042,17 @@ assets:
     path: baseline/player/default/default-boxing-8frames-v1.png
     operation: 라이트아머 적용 및 8프레임 접지 앵커 정렬
 - managementId: sprite.animation.characters.default.light-leather.boxing-v1
-  version: boxing-light-armor-20261112-v1-edit-2026-11-12_23-33-13-a056a339
+  version: boxing-light-armor-20261112-v1-edit-2026-11-12_23-33-13-a056a339-edit-2026-12-13_21-23-43-5f3d3027
   path: assets/characters/default/animations/light-leather/boxing/boxing-v1.animation.json
-  sha256: 8c3c622b008541d08af8496469b18ab7a57229b85a7a1a61554f8e8caf2d37b0
+  sha256: 45295c6fa44085eafd00c53e03512c9fe3916473dee56b19fdfdda0253c0ed7c
   source:
     repository: slime-workflow
     path: baseline/player/default/default-boxing-8frames-v1.png
     operation: 라이트아머 적용 및 8프레임 접지 앵커 정렬
 - managementId: sprite.metadata.characters.default.light-leather.boxing-v1
-  version: boxing-light-armor-20261112-v1-edit-2026-11-12_23-33-13-a056a339
+  version: boxing-light-armor-20261112-v1-edit-2026-11-12_23-33-13-a056a339-edit-2026-12-13_21-23-43-5f3d3027
   path: assets/characters/default/animations/light-leather/boxing/source.yaml
-  sha256: 3397caeeb82581447fd2c6a383527ae88098a13f9eae7c13885392b9fd6d16b0
+  sha256: b0ae96bdb85450f7e2cdc1e0f333350acdbaedb484f89e49b705a70a502a5dae
   source:
     repository: slime-workflow
     path: baseline/player/default/default-boxing-8frames-v1.png
@@ -16086,7 +16086,7 @@ assets:
     path: baseline/player/default/sprite-sheets/default-walk-front-right-16frames-v1.png
     operation: 사용자 선택 투명 시트의 크롭과 앵커 적용
 - managementId: sprite.image.characters.default.light-leather.longsword-slash.v1
-  version: v1
+  version: v1-edit-2026-12-13_21-24-11-16eebe7f
   path: assets/characters/default/animations/light-leather/longsword-slash/slash-v1.png
   sha256: c27853772a6a8e84b0dac047f9b079be3ab7febbe97a5ce119cedce3b28ac25a
   source:
@@ -16096,15 +16096,15 @@ assets:
   width: 1080
   height: 1792
 - managementId: sprite.animation.characters.default.light-leather.longsword-slash.v1
-  version: v1
+  version: v1-edit-2026-12-13_21-24-11-16eebe7f
   path: assets/characters/default/animations/light-leather/longsword-slash/slash-v1.animation.json
-  sha256: 346b12816051ef3ca2b8b4b2a728e2db01acfe3f44d6f5c450c74fa70cd76cfa
+  sha256: 49f0b81c575f2520a18c8d51d8a4e0342c716c2e12ae9a6e377cf6d318c4e895
   source:
     repository: slime-workflow
     path: baseline/player/default/sprite-sheets/default-longsword-slash-return-left-12fps-v1-p01.png
     operation: 사용자 선택 베기 시트의 프레임 크롭 및 앵커 정렬
 - managementId: sprite.metadata.characters.default.light-leather.longsword-slash.v1
-  version: v1
+  version: v1-edit-2026-12-13_21-24-11-16eebe7f
   path: assets/characters/default/animations/light-leather/longsword-slash/source.yaml
   sha256: d3def7f2f38c731118c9786f71977b481fc6899a37fa7acb7f2842e80fe39bab
   source:
@@ -16429,6 +16429,30 @@ assets:
   sha256: 276f57a1e2b71ec339abb09ddf600d36052e75da7ea3c3fc15e73986c3869e25
   source:
     repository: openai-playground
+- managementId: sprite.monster.stone-crab.attack.v1.image
+  version: v1
+  path: assets/sprites/monsters/registered/stone-crab/attack-v1/sheet.png
+  sha256: 5657c8cfcc5e4bbb63e3f8fe5f8f850ee847c4d1f84a2c8a0a38d3b407d10207
+  source:
+    lifecycle_status: retired
+    retirement_reason: 사용자 요청으로 측면 공격 시트를 새로 채택하고 기존 시트 삭제
+    repository: openai-playground
+- managementId: sprite.monster.stone-crab.attack.v1.animation
+  version: v1
+  path: assets/sprites/monsters/registered/stone-crab/attack-v1/sheet.animation.json
+  sha256: 3524cb33859e386fa0d2864bac3ea4bd5bb1330c39ee590e0c4c0c352b45b604
+  source:
+    lifecycle_status: retired
+    retirement_reason: 사용자 요청으로 측면 공격 시트를 새로 채택하고 기존 시트 삭제
+    repository: openai-playground
+- managementId: sprite.monster.stone-crab.attack.v1.source
+  version: v1
+  path: assets/sprites/monsters/registered/stone-crab/attack-v1/sheet.source.yaml
+  sha256: 0336b9fdbc4d6228b8fd0f205eb9264f62564fdfb1966fa07e0ed95dd629d7ca
+  source:
+    lifecycle_status: retired
+    retirement_reason: 사용자 요청으로 측면 공격 시트를 새로 채택하고 기존 시트 삭제
+    repository: openai-playground
 - managementId: sprite.monster.ridge-boar.idle.v1.image
   version: v1
   path: assets/sprites/monsters/registered/ridge-boar/idle-v1/sheet.png
@@ -16447,6 +16471,30 @@ assets:
   sha256: 3b9489737c96b153c56c4cf3628a52344826414d9517124df8033974ca843033
   source:
     repository: openai-playground
+- managementId: sprite.monster.ridge-boar.attack.v1.image
+  version: v1
+  path: assets/sprites/monsters/registered/ridge-boar/attack-v1/sheet.png
+  sha256: 710ef277c079d780c10d11371f7669883bbd5f17cd2ba4b0d20e9bf051690498
+  source:
+    lifecycle_status: retired
+    retirement_reason: 사용자 요청으로 측면 공격 시트를 새로 채택하고 기존 시트 삭제
+    repository: openai-playground
+- managementId: sprite.monster.ridge-boar.attack.v1.animation
+  version: v1
+  path: assets/sprites/monsters/registered/ridge-boar/attack-v1/sheet.animation.json
+  sha256: 50229fe5a2b794d7de3ca4515d303af4e2684190db0098b39cdfe1b8b586eb66
+  source:
+    lifecycle_status: retired
+    retirement_reason: 사용자 요청으로 측면 공격 시트를 새로 채택하고 기존 시트 삭제
+    repository: openai-playground
+- managementId: sprite.monster.ridge-boar.attack.v1.source
+  version: v1
+  path: assets/sprites/monsters/registered/ridge-boar/attack-v1/sheet.source.yaml
+  sha256: 31ab564cad21683170c877901632ebe0956ef3b88f37c6a166604a99e8b5c0d2
+  source:
+    lifecycle_status: retired
+    retirement_reason: 사용자 요청으로 측면 공격 시트를 새로 채택하고 기존 시트 삭제
+    repository: openai-playground
 - managementId: sprite.monster.lantern-moth.idle.v1.image
   version: v1
   path: assets/sprites/monsters/registered/lantern-moth/idle-v1/sheet.png
@@ -16463,6 +16511,24 @@ assets:
   version: v1-field-v1-ratio2-v1-anchor-v1
   path: assets/sprites/monsters/registered/lantern-moth/idle-v1/sheet.source.yaml
   sha256: ab557bcc50d043e3e1baa61b24feed75d93a8be015834d859798b456a17f2569
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.lantern-moth.attack.v1.image
+  version: v1
+  path: assets/sprites/monsters/registered/lantern-moth/attack-v1/sheet.png
+  sha256: 931583e6f243e533eb42dbb908a34aafc524a537a43f385a39313aebcf92c438
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.lantern-moth.attack.v1.animation
+  version: v1
+  path: assets/sprites/monsters/registered/lantern-moth/attack-v1/sheet.animation.json
+  sha256: 5b7d6ad7529879f92b051001113933f24557004d661d9cdbd79996e85b660c9d
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.lantern-moth.attack.v1.source
+  version: v1
+  path: assets/sprites/monsters/registered/lantern-moth/attack-v1/sheet.source.yaml
+  sha256: 6b408f23737bf50e538448bab8854db5f4f1f3d06e20f970c47150b37abc4ce9
   source:
     repository: openai-playground
 - managementId: sprite.monster.crystal-bat.idle.v1.image
@@ -16573,90 +16639,6 @@ assets:
   sha256: 29fc9027e13208710f4b78e18d34d26751d7301170c704129ce809ab550066b1
   source:
     repository: openai-playground
-- managementId: sprite.monster.giant.idle.v1.image
-  version: v1
-  path: assets/sprites/monsters/registered/giant/idle-v1/sheet.png
-  sha256: 91e994079a4514657d757a9c194dcefd9074ce09cab2c07477daa278ffcda8db
-  source:
-    repository: openai-playground
-- managementId: sprite.monster.giant.idle.v1.animation
-  version: v1-placement-v1
-  path: assets/sprites/monsters/registered/giant/idle-v1/sheet.animation.json
-  sha256: 3d093e4cd9a1e0a22fa8becd0088a4d62e94dbb92432cd91e50defbd6b9b0efc
-  source:
-    repository: openai-playground
-- managementId: sprite.monster.giant.idle.v1.source
-  version: v1-anchor-v1-placement-v1
-  path: assets/sprites/monsters/registered/giant/idle-v1/sheet.source.yaml
-  sha256: c851d6d9c9494478de4687525aa8fd5b78da883df5ab3178ca51c7e1fb9e270e
-  source:
-    repository: openai-playground
-- managementId: sprite.monster.stone-crab.attack.v1.image
-  version: v1
-  path: assets/sprites/monsters/registered/stone-crab/attack-v1/sheet.png
-  sha256: 5657c8cfcc5e4bbb63e3f8fe5f8f850ee847c4d1f84a2c8a0a38d3b407d10207
-  source:
-    lifecycle_status: retired
-    retirement_reason: 사용자 요청으로 측면 공격 시트를 새로 채택하고 기존 시트 삭제
-    repository: openai-playground
-- managementId: sprite.monster.stone-crab.attack.v1.animation
-  version: v1
-  path: assets/sprites/monsters/registered/stone-crab/attack-v1/sheet.animation.json
-  sha256: 3524cb33859e386fa0d2864bac3ea4bd5bb1330c39ee590e0c4c0c352b45b604
-  source:
-    lifecycle_status: retired
-    retirement_reason: 사용자 요청으로 측면 공격 시트를 새로 채택하고 기존 시트 삭제
-    repository: openai-playground
-- managementId: sprite.monster.stone-crab.attack.v1.source
-  version: v1
-  path: assets/sprites/monsters/registered/stone-crab/attack-v1/sheet.source.yaml
-  sha256: 0336b9fdbc4d6228b8fd0f205eb9264f62564fdfb1966fa07e0ed95dd629d7ca
-  source:
-    lifecycle_status: retired
-    retirement_reason: 사용자 요청으로 측면 공격 시트를 새로 채택하고 기존 시트 삭제
-    repository: openai-playground
-- managementId: sprite.monster.ridge-boar.attack.v1.image
-  version: v1
-  path: assets/sprites/monsters/registered/ridge-boar/attack-v1/sheet.png
-  sha256: 710ef277c079d780c10d11371f7669883bbd5f17cd2ba4b0d20e9bf051690498
-  source:
-    lifecycle_status: retired
-    retirement_reason: 사용자 요청으로 측면 공격 시트를 새로 채택하고 기존 시트 삭제
-    repository: openai-playground
-- managementId: sprite.monster.ridge-boar.attack.v1.animation
-  version: v1
-  path: assets/sprites/monsters/registered/ridge-boar/attack-v1/sheet.animation.json
-  sha256: 50229fe5a2b794d7de3ca4515d303af4e2684190db0098b39cdfe1b8b586eb66
-  source:
-    lifecycle_status: retired
-    retirement_reason: 사용자 요청으로 측면 공격 시트를 새로 채택하고 기존 시트 삭제
-    repository: openai-playground
-- managementId: sprite.monster.ridge-boar.attack.v1.source
-  version: v1
-  path: assets/sprites/monsters/registered/ridge-boar/attack-v1/sheet.source.yaml
-  sha256: 31ab564cad21683170c877901632ebe0956ef3b88f37c6a166604a99e8b5c0d2
-  source:
-    lifecycle_status: retired
-    retirement_reason: 사용자 요청으로 측면 공격 시트를 새로 채택하고 기존 시트 삭제
-    repository: openai-playground
-- managementId: sprite.monster.lantern-moth.attack.v1.image
-  version: v1
-  path: assets/sprites/monsters/registered/lantern-moth/attack-v1/sheet.png
-  sha256: 931583e6f243e533eb42dbb908a34aafc524a537a43f385a39313aebcf92c438
-  source:
-    repository: openai-playground
-- managementId: sprite.monster.lantern-moth.attack.v1.animation
-  version: v1
-  path: assets/sprites/monsters/registered/lantern-moth/attack-v1/sheet.animation.json
-  sha256: 5b7d6ad7529879f92b051001113933f24557004d661d9cdbd79996e85b660c9d
-  source:
-    repository: openai-playground
-- managementId: sprite.monster.lantern-moth.attack.v1.source
-  version: v1
-  path: assets/sprites/monsters/registered/lantern-moth/attack-v1/sheet.source.yaml
-  sha256: 6b408f23737bf50e538448bab8854db5f4f1f3d06e20f970c47150b37abc4ce9
-  source:
-    repository: openai-playground
 - managementId: sprite.monster.beast.attack.v1.image
   version: v1
   path: assets/sprites/monsters/registered/beast/attack-v1/sheet.png
@@ -16680,6 +16662,24 @@ assets:
   source:
     lifecycle_status: retired
     retirement_reason: 사용자 요청으로 측면 공격 시트를 새로 채택하고 기존 시트 삭제
+    repository: openai-playground
+- managementId: sprite.monster.giant.idle.v1.image
+  version: v1
+  path: assets/sprites/monsters/registered/giant/idle-v1/sheet.png
+  sha256: 91e994079a4514657d757a9c194dcefd9074ce09cab2c07477daa278ffcda8db
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.giant.idle.v1.animation
+  version: v1-placement-v1
+  path: assets/sprites/monsters/registered/giant/idle-v1/sheet.animation.json
+  sha256: 3d093e4cd9a1e0a22fa8becd0088a4d62e94dbb92432cd91e50defbd6b9b0efc
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.giant.idle.v1.source
+  version: v1-anchor-v1-placement-v1
+  path: assets/sprites/monsters/registered/giant/idle-v1/sheet.source.yaml
+  sha256: c851d6d9c9494478de4687525aa8fd5b78da883df5ab3178ca51c7e1fb9e270e
+  source:
     repository: openai-playground
 - managementId: sprite.monster.stone-crab.attack.v2.image
   version: v2
