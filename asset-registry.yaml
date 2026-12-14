@@ -438,9 +438,9 @@ assets:
     commit: 5ae07ea2f4b69c1a7376967d8dea450f72569936
     path: src/assets/characters/default/cutins/default-punch-v1.png
 - managementId: frontend.ui.animation-labels.yaml
-  version: 10.field-rabbit-hurt
+  version: 11.battle-ready-hurt
   path: assets/ui/animation-labels.yaml
-  sha256: cc6dcfec4569d1e9b0afb29b1daf0ce3ba6fb8d9714ee5d7441c58ebaf8f73d7
+  sha256: 990ac38342923e1b8954ea8233c09b7d06009c61dd2e15a0185274c3b3348952
   source:
     repository: slime-frontend
     path: src/assets/animation-labels.yaml
@@ -10207,35 +10207,35 @@ assets:
     repository: slime-workflow
     operation: ImageGen 넓은 자갈 시트 생성 및 1024 크기 조정
 - managementId: image.character.default.idle-v6.sheet
-  version: light-leather-idle-19frames-v1-edit-2026-12-13_18-14-31-fdc8c1a4-edit-2026-12-13_18-14-47-1026e512
-  path: assets/characters/default/animations/light-leather/idle/idle-19frames-v1.png
-  sha256: f7c7f1d24136747a2274b8027fdf374b22663ef326e1b3d3b7901316cde0074a
+  version: light-leather-idle-26frames-v1
+  path: assets/characters/default/animations/light-leather/idle/idle-26frames-v1.png
+  sha256: 4a971aa46f711b21f2c8991fc4daa47fab42c6c6d12e8ede0c4c2273ce96dad8
   source:
     repository: slime-assets
-    path: assets/characters/default/animations/light-leather/idle/idle-19frames-v1.png
-    operation: 공통 앵커 정렬 후 전신 둘레 20px 여백으로 동일 크롭 후 바깥 배경의 낮은 알파와 밝은 윤곽색 보정
-    previous_version: light-leather-idle-19frames-v1
-    previous_sha256: f12f67a780f6bd88ce63f965cd57c9aaacd1c8023c16431065c4bdb70923577b
+    path: assets/characters/default/animations/light-leather/idle/idle-26frames-v1.png
+    operation: 라이트아머 대기 26프레임, 6fps, 2px 경계 보존 및 내부 누락 보완, 공통 앵커 (257, 722)
+    previous_version: light-leather-idle-19frames-v1-edit-2026-12-13_18-14-31-fdc8c1a4-edit-2026-12-13_18-14-47-1026e512
+    previous_sha256: f7c7f1d24136747a2274b8027fdf374b22663ef326e1b3d3b7901316cde0074a
 - managementId: sprite.metadata.characters.default.idle-v6.anchor-v3
-  version: light-leather-idle-19frames-v1-edit-2026-12-13_18-14-31-fdc8c1a4-edit-2026-12-13_18-14-47-1026e512
-  path: assets/characters/default/animations/light-leather/idle/idle-19frames-v1.animation.json
-  sha256: 14da5a72f7a619203835aa54612c6560c239eb30ee3626ed5712f58e82dc659b
+  version: light-leather-idle-26frames-v1
+  path: assets/characters/default/animations/light-leather/idle/idle-26frames-v1.animation.json
+  sha256: ccda0774bd22a4b8c15de8c4cce2e8c51e46c8d593f9775546348bc77ca4a296
   source:
     repository: slime-assets
-    path: assets/characters/default/animations/light-leather/idle/idle-19frames-v1.png
-    operation: 공통 접지 앵커 (192, 482)로 정렬한 전신 경계 병합 19프레임 시트 채택
-    previous_version: baseline-light-leather-20261111-v3-edit-2026-11-12_22-48-56-5b41fba1
-    previous_sha256: dcdd04ed99dde8f561b6e3cec2e2c339ad7af57c1cf906c8cba8a1ce15e27e6d
+    path: assets/characters/default/animations/light-leather/idle/idle-26frames-v1.png
+    operation: 라이트아머 대기 26프레임, 6fps, 2px 경계 보존 및 내부 누락 보완, 공통 앵커 (257, 722)
+    previous_version: light-leather-idle-19frames-v1-edit-2026-12-13_18-14-31-fdc8c1a4-edit-2026-12-13_18-14-47-1026e512
+    previous_sha256: 14da5a72f7a619203835aa54612c6560c239eb30ee3626ed5712f58e82dc659b
 - managementId: sprite.metadata.characters.default.idle-v6.source.json
-  version: light-leather-idle-19frames-v1-edit-2026-12-13_18-14-31-fdc8c1a4-edit-2026-12-13_18-14-47-1026e512
-  path: assets/characters/default/animations/light-leather/idle/idle-19frames-v1.source.json
-  sha256: 93fc345612fe7b99bba2cf921a2ca172af787f0bd0cd099f5f88820cdd62df65
+  version: light-leather-idle-26frames-v1
+  path: assets/characters/default/animations/light-leather/idle/idle-26frames-v1.source.json
+  sha256: 6c8a1f985fef7bea913fd9ebf8c32e9978a6b8ecf048d5a0babb3c9b066f9918
   source:
     repository: slime-assets
-    path: assets/characters/default/animations/light-leather/idle/idle-19frames-v1.png
-    operation: 공통 앵커 정렬 후 전신 둘레 20px 여백으로 동일 크롭 후 바깥 배경의 낮은 알파와 밝은 윤곽색 보정
-    previous_version: light-leather-idle-19frames-v1
-    previous_sha256: 8313173dd7e4f4352220f0c65f4e9beed419ab4caa5429aae24ede3329faa358
+    path: assets/characters/default/animations/light-leather/idle/idle-26frames-v1.png
+    operation: 라이트아머 대기 26프레임, 6fps, 2px 경계 보존 및 내부 누락 보완, 공통 앵커 (257, 722)
+    previous_version: light-leather-idle-19frames-v1-edit-2026-12-13_18-14-31-fdc8c1a4-edit-2026-12-13_18-14-47-1026e512
+    previous_sha256: 93fc345612fe7b99bba2cf921a2ca172af787f0bd0cd099f5f88820cdd62df65
 - managementId: image.scenery.waypoint-guide-v1
   version: v4
   path: assets/sprites/effects/waypoint/waypoint-guide-v4.png
@@ -16997,5 +16997,509 @@ assets:
   version: v1-edit-2026-12-13_22-50-45-ed1e092b-edit-2026-12-13_22-58-15-ad53f28c
   path: assets/sprites/monsters/registered/field-rabbit/hurt-v1/sheet.source.yaml
   sha256: 88a9e7a7367a82043931199fbf046a425571f83e264be88397e6aa86a9ae37bf
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.ash-fox.ready.v1.image
+  version: v1
+  path: assets/sprites/monsters/registered/ash-fox/ready-v1/sheet.png
+  sha256: 34271a29b9cb9d853a0240a3c61e7ae3b9e9786a15fa52201861e5b793ed18cf
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.ash-fox.ready.v1.animation
+  version: v1
+  path: assets/sprites/monsters/registered/ash-fox/ready-v1/sheet.animation.json
+  sha256: 0779eaa8bfd084b99a79163bfea6269337de1e20613306f2a31db22f7cf5c33d
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.ash-fox.ready.v1.source
+  version: v1
+  path: assets/sprites/monsters/registered/ash-fox/ready-v1/sheet.source.yaml
+  sha256: e45f114daa69a841806eb56106803c055b628f2664575dcfaa74a615fa3381e3
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.ash-fox.hurt.v1.image
+  version: v1
+  path: assets/sprites/monsters/registered/ash-fox/hurt-v1/sheet.png
+  sha256: 399e2894285c71da7fb0bbae9ff54c96e51e42fdfdc4bae4882fa5b6903609a9
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.ash-fox.hurt.v1.animation
+  version: v1
+  path: assets/sprites/monsters/registered/ash-fox/hurt-v1/sheet.animation.json
+  sha256: 67290c7d35de2616d313ec2cef4379adc4bbff9c5e9a7add5903c076d55d64bd
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.ash-fox.hurt.v1.source
+  version: v1
+  path: assets/sprites/monsters/registered/ash-fox/hurt-v1/sheet.source.yaml
+  sha256: c39079b9bfa22ac6805b0d7059772c29462859f6d564cb56ec4c98d2a0c52536
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.beast.ready.v1.image
+  version: v1
+  path: assets/sprites/monsters/registered/beast/ready-v1/sheet.png
+  sha256: eb62f2fc79049a8eeabbadba138d479cee6652312154c2be6927677fd2851b40
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.beast.ready.v1.animation
+  version: v1
+  path: assets/sprites/monsters/registered/beast/ready-v1/sheet.animation.json
+  sha256: 78a798ed28ca8cd504d43d4d2cb0b5a8b51abe6a16088842b61d29364ab7ceb6
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.beast.ready.v1.source
+  version: v1
+  path: assets/sprites/monsters/registered/beast/ready-v1/sheet.source.yaml
+  sha256: d82d31a6118489af0343482917cae69e671c4b5f66dbee03ae30b464261769bf
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.beast.hurt.v1.image
+  version: v1
+  path: assets/sprites/monsters/registered/beast/hurt-v1/sheet.png
+  sha256: 205dd75fe1056cd89a7badff04bc4f2065f6c1593b03e84f744810a2f08266e2
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.beast.hurt.v1.animation
+  version: v1
+  path: assets/sprites/monsters/registered/beast/hurt-v1/sheet.animation.json
+  sha256: 3317cdbe908f59f06cad6689f6ca31f17fc308e5fbf22d9f75585befac3f5916
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.beast.hurt.v1.source
+  version: v1
+  path: assets/sprites/monsters/registered/beast/hurt-v1/sheet.source.yaml
+  sha256: 9a880f27c2880be0aed6ac68778f3d4aa4a7c4ccf40a2f5d1c467cde8ef26141
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.crystal-bat.ready.v1.image
+  version: v1
+  path: assets/sprites/monsters/registered/crystal-bat/ready-v1/sheet.png
+  sha256: 2ba6e49e34ad52664ede7306e2a25c46c34d3a5c179f157bda6ef27a588e683e
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.crystal-bat.ready.v1.animation
+  version: v1
+  path: assets/sprites/monsters/registered/crystal-bat/ready-v1/sheet.animation.json
+  sha256: bbb88d848240965efc008a8486d850e4a8baad3022408b0ca201bd1e18f4f576
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.crystal-bat.ready.v1.source
+  version: v1
+  path: assets/sprites/monsters/registered/crystal-bat/ready-v1/sheet.source.yaml
+  sha256: 832a6bd6e148bd60c55dbf0525fc5cf54282cab5c1bd58113259db0e68321a43
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.crystal-bat.hurt.v1.image
+  version: v1
+  path: assets/sprites/monsters/registered/crystal-bat/hurt-v1/sheet.png
+  sha256: 59713bff9af5fd68f9c247b8209bd26ea30531bd3151d8dd989e359bae7d8913
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.crystal-bat.hurt.v1.animation
+  version: v1
+  path: assets/sprites/monsters/registered/crystal-bat/hurt-v1/sheet.animation.json
+  sha256: f19bbbce54897d512f39722b0b4a4c8913fa26a7c43b5bea2183200c8a8ec94f
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.crystal-bat.hurt.v1.source
+  version: v1
+  path: assets/sprites/monsters/registered/crystal-bat/hurt-v1/sheet.source.yaml
+  sha256: 126a6cf10714d0327808777cdc143fe6b0f1b88e23d40c955f61bc88ff038be0
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.crystal-lizard.ready.v1.image
+  version: v1
+  path: assets/sprites/monsters/registered/crystal-lizard/ready-v1/sheet.png
+  sha256: a551fac143505d531bc34facf6c9a2178b14601f0301101e51ef6374cb3b6283
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.crystal-lizard.ready.v1.animation
+  version: v1
+  path: assets/sprites/monsters/registered/crystal-lizard/ready-v1/sheet.animation.json
+  sha256: 8781d101471d1c779cad846657cd36f1d5aa24f4bcfd3f7b5d18835b538e29f3
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.crystal-lizard.ready.v1.source
+  version: v1
+  path: assets/sprites/monsters/registered/crystal-lizard/ready-v1/sheet.source.yaml
+  sha256: b5c282696011cf4a531440a045f27a1dadecdfba18a89334b65479998abf6bf9
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.crystal-lizard.hurt.v1.image
+  version: v1
+  path: assets/sprites/monsters/registered/crystal-lizard/hurt-v1/sheet.png
+  sha256: fb842b8c29a4e010219897780c53d4800864f31c51314413a0e19effa558cfde
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.crystal-lizard.hurt.v1.animation
+  version: v1
+  path: assets/sprites/monsters/registered/crystal-lizard/hurt-v1/sheet.animation.json
+  sha256: 31f556c79ffa371fb532dff7b4523ee4c006bd60692a8bba1552df6c609fd4b5
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.crystal-lizard.hurt.v1.source
+  version: v1
+  path: assets/sprites/monsters/registered/crystal-lizard/hurt-v1/sheet.source.yaml
+  sha256: 5d787a5c6a7a1b2ccbdad81155c83f524999906d35041d487f9cdfed15b5efe0
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.ember-hedgehog.ready.v1.image
+  version: v1
+  path: assets/sprites/monsters/registered/ember-hedgehog/ready-v1/sheet.png
+  sha256: c5fd354f3fe43e649a5452217162a032191373582e16ce47182a7d0f7fe88ec5
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.ember-hedgehog.ready.v1.animation
+  version: v1
+  path: assets/sprites/monsters/registered/ember-hedgehog/ready-v1/sheet.animation.json
+  sha256: 586b7e34f491cc861da983abde4ec0cfb25039ea9654de44c2b64893c2789d54
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.ember-hedgehog.ready.v1.source
+  version: v1
+  path: assets/sprites/monsters/registered/ember-hedgehog/ready-v1/sheet.source.yaml
+  sha256: f2cc2034042ea85141bcc5914ccf2717d5501d752684f9ce1e823e90c8b8f963
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.field-rabbit.ready.v1.image
+  version: v1
+  path: assets/sprites/monsters/registered/field-rabbit/ready-v1/sheet.png
+  sha256: 582142a2a69de33fb7f49713300336f7e0b19213a5d7b79623df44f901c65ddd
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.field-rabbit.ready.v1.animation
+  version: v1
+  path: assets/sprites/monsters/registered/field-rabbit/ready-v1/sheet.animation.json
+  sha256: dd459102eb447f818977202259644693e6f3bd168afa3ea70aba2ee093ed2e5a
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.field-rabbit.ready.v1.source
+  version: v1
+  path: assets/sprites/monsters/registered/field-rabbit/ready-v1/sheet.source.yaml
+  sha256: f77ff7819bd217b7bc2eba2eb7ca0a1d39bdca4e7dc456af690d9e4c744f5fd3
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.giant.ready.v1.image
+  version: v1
+  path: assets/sprites/monsters/registered/giant/ready-v1/sheet.png
+  sha256: ccfea7a8c8c2e8fddf44ff6246438a27034027bbb08a0270a434fd012392b69e
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.giant.ready.v1.animation
+  version: v1
+  path: assets/sprites/monsters/registered/giant/ready-v1/sheet.animation.json
+  sha256: 9ee65d3498c36fd29ea8b895905ec1de094a1961c2735fdcaad4fb688152fd25
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.giant.ready.v1.source
+  version: v1
+  path: assets/sprites/monsters/registered/giant/ready-v1/sheet.source.yaml
+  sha256: 32c109769c43707e76c72b70d9dae7938db6df88ba5b9c62af72a67048c577f3
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.giant.hurt.v1.image
+  version: v1
+  path: assets/sprites/monsters/registered/giant/hurt-v1/sheet.png
+  sha256: c06879596634c237c2eb9f8dd7cdb41fdc9b67c508a63726e1b698904187e4e6
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.giant.hurt.v1.animation
+  version: v1
+  path: assets/sprites/monsters/registered/giant/hurt-v1/sheet.animation.json
+  sha256: ae296c3522cdf66af8f849ddecf58528c52b26a440fcce9dc7164c2cdd0f6a6a
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.giant.hurt.v1.source
+  version: v1
+  path: assets/sprites/monsters/registered/giant/hurt-v1/sheet.source.yaml
+  sha256: b003c4a9ebda07edad482b500126628f81df6f8db59e913cb07d30dc659c172b
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.lantern-moth.ready.v1.image
+  version: v1
+  path: assets/sprites/monsters/registered/lantern-moth/ready-v1/sheet.png
+  sha256: 6622424984b2c3750b62c2d09d340a9bf0764022b67e59b2fd913af3bba95382
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.lantern-moth.ready.v1.animation
+  version: v1
+  path: assets/sprites/monsters/registered/lantern-moth/ready-v1/sheet.animation.json
+  sha256: 8fa99d48006333d84f77072c387ce3956f72d34993febf1f0e066fceedf19106
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.lantern-moth.ready.v1.source
+  version: v1
+  path: assets/sprites/monsters/registered/lantern-moth/ready-v1/sheet.source.yaml
+  sha256: 84b7e1b9905de0a98bfcb6e6eacb07454458afd19270d01602c409ae8bee8791
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.lantern-moth.hurt.v1.image
+  version: v1
+  path: assets/sprites/monsters/registered/lantern-moth/hurt-v1/sheet.png
+  sha256: a57d2bff1fe0d84b903c3b9cbe08ec1650916aa1e6b8d7d2600a0f47feef4630
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.lantern-moth.hurt.v1.animation
+  version: v1
+  path: assets/sprites/monsters/registered/lantern-moth/hurt-v1/sheet.animation.json
+  sha256: f74c9d27e973b1d4280e2871579f3e766a6b0db882e6029757ba54179095b449
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.lantern-moth.hurt.v1.source
+  version: v1
+  path: assets/sprites/monsters/registered/lantern-moth/hurt-v1/sheet.source.yaml
+  sha256: 4668fa4b8b997b8fdcb10e16c734a5e0bd2d1938404770dbb721c8c901f69573
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.mist-frog.ready.v1.image
+  version: v1
+  path: assets/sprites/monsters/registered/mist-frog/ready-v1/sheet.png
+  sha256: 50765002b560a13dfee16eb2f4fb2452ad9eebd6230b41ef07dcef15842e2299
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.mist-frog.ready.v1.animation
+  version: v1
+  path: assets/sprites/monsters/registered/mist-frog/ready-v1/sheet.animation.json
+  sha256: cd45b1bce3044cc16b67487d34183648841bfc7053ee5479cdc39b49f69ed7a2
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.mist-frog.ready.v1.source
+  version: v1
+  path: assets/sprites/monsters/registered/mist-frog/ready-v1/sheet.source.yaml
+  sha256: 210674fbfae81368a3eee94493a17346142beb485b2e69d09efbf83509151d7e
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.mist-frog.hurt.v1.image
+  version: v1
+  path: assets/sprites/monsters/registered/mist-frog/hurt-v1/sheet.png
+  sha256: a1ae4256589d4a69a6b687f747f5d30447c6f2eb8c3a447bbf791a96f135ed50
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.mist-frog.hurt.v1.animation
+  version: v1
+  path: assets/sprites/monsters/registered/mist-frog/hurt-v1/sheet.animation.json
+  sha256: b74948dd3ca611ef35530e722aa74f7e8555251d1037b9162e508d9bfbf5b4f6
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.mist-frog.hurt.v1.source
+  version: v1
+  path: assets/sprites/monsters/registered/mist-frog/hurt-v1/sheet.source.yaml
+  sha256: 2f1aa698ea96c95d7e148c23197a9ebe7194400a08f8c036484d8befc8b064c8
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.moss-turtle.ready.v1.image
+  version: v1
+  path: assets/sprites/monsters/registered/moss-turtle/ready-v1/sheet.png
+  sha256: 5f4cc52d092b624463045d8d0edd3b01a2d80e1807d691b59a5d798e73d9a0bd
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.moss-turtle.ready.v1.animation
+  version: v1
+  path: assets/sprites/monsters/registered/moss-turtle/ready-v1/sheet.animation.json
+  sha256: 1e1c4ac8afb255f5fcf16cfa145c3332e7b3507919dec40917dbfb7796d5274b
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.moss-turtle.ready.v1.source
+  version: v1
+  path: assets/sprites/monsters/registered/moss-turtle/ready-v1/sheet.source.yaml
+  sha256: 71bc2af28c948ae4f5ccbe4943aa6dce652cb9b7e7fb51f6a52d4b97bce84ba3
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.moss-turtle.hurt.v1.image
+  version: v1
+  path: assets/sprites/monsters/registered/moss-turtle/hurt-v1/sheet.png
+  sha256: c9f79f6fdded4ef57d2e9790beedd83d0d4cc3583779d35f80f4ad22eb2cfb4e
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.moss-turtle.hurt.v1.animation
+  version: v1
+  path: assets/sprites/monsters/registered/moss-turtle/hurt-v1/sheet.animation.json
+  sha256: 513b6854f5a74199b2317e5436a292a6da8faef4dd6f274f1bf640d6c02bf960
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.moss-turtle.hurt.v1.source
+  version: v1
+  path: assets/sprites/monsters/registered/moss-turtle/hurt-v1/sheet.source.yaml
+  sha256: 8fba31576efbe3b03651b16b1ebe67b1257733234f2c25930dbe15265c4cac93
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.reed-crawler.ready.v1.image
+  version: v1
+  path: assets/sprites/monsters/registered/reed-crawler/ready-v1/sheet.png
+  sha256: 2855443ccdafea19dcd8f84a0cf5503aea01b7494e63f25e77f06ad4f4b085c6
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.reed-crawler.ready.v1.animation
+  version: v1
+  path: assets/sprites/monsters/registered/reed-crawler/ready-v1/sheet.animation.json
+  sha256: f9ef625cbe01d503bd14865e3b18fe0c9c1ff3f28a2b53c87625303a2b4c219a
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.reed-crawler.ready.v1.source
+  version: v1
+  path: assets/sprites/monsters/registered/reed-crawler/ready-v1/sheet.source.yaml
+  sha256: 102dd819d80cc85fd44fc8de7a9d517472ece9caaa9b0d1ca40e7c399540feb2
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.reed-crawler.hurt.v1.image
+  version: v1
+  path: assets/sprites/monsters/registered/reed-crawler/hurt-v1/sheet.png
+  sha256: dadbed7f552c0652e598b8b359443df77078ccc4a1ede4a7584960873e85e744
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.reed-crawler.hurt.v1.animation
+  version: v1
+  path: assets/sprites/monsters/registered/reed-crawler/hurt-v1/sheet.animation.json
+  sha256: 4f2fc647060b2d5f21c95f93a25950702e53a53696c1a56783c6dd3b13b9fd40
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.reed-crawler.hurt.v1.source
+  version: v1
+  path: assets/sprites/monsters/registered/reed-crawler/hurt-v1/sheet.source.yaml
+  sha256: 24ce930f40657e662df7ce402e4813fb005516a30db6893e097c90a0a0e7d4dd
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.ridge-boar.ready.v1.image
+  version: v1
+  path: assets/sprites/monsters/registered/ridge-boar/ready-v1/sheet.png
+  sha256: 2c3fbcabb4c47bfda793d5ce3d7c0b58c1aabaf5c92c0f8cbe8f6aa82ee026ae
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.ridge-boar.ready.v1.animation
+  version: v1
+  path: assets/sprites/monsters/registered/ridge-boar/ready-v1/sheet.animation.json
+  sha256: 4a0d63e84822167b2c2d1e960248c6afe886d3ff12d79010548381d7decc7b2d
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.ridge-boar.ready.v1.source
+  version: v1
+  path: assets/sprites/monsters/registered/ridge-boar/ready-v1/sheet.source.yaml
+  sha256: 6e97d1a82e358da6e281c8123e4b41d7a9a7a25054cd2fa8a2056b90695ce299
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.ridge-boar.hurt.v1.image
+  version: v1
+  path: assets/sprites/monsters/registered/ridge-boar/hurt-v1/sheet.png
+  sha256: 1eba98aef8fcb660f56fe05c4dac57341964d302485ff7152727ce5128c35097
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.ridge-boar.hurt.v1.animation
+  version: v1
+  path: assets/sprites/monsters/registered/ridge-boar/hurt-v1/sheet.animation.json
+  sha256: 6f18b127175ba74b2cf3067fa744377f201558fbb6c2fdf42c0b7ceaa02e75b3
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.ridge-boar.hurt.v1.source
+  version: v1
+  path: assets/sprites/monsters/registered/ridge-boar/hurt-v1/sheet.source.yaml
+  sha256: 5064cb6c7db6bee972524e8fbe49cba689ae1019533dcf9180c3970b621d6753
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.sand-scorpion.ready.v1.image
+  version: v1
+  path: assets/sprites/monsters/registered/sand-scorpion/ready-v1/sheet.png
+  sha256: 3a239f42d94999346eea34822db2b67ec17552106a168d30c67908dee348acf8
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.sand-scorpion.ready.v1.animation
+  version: v1
+  path: assets/sprites/monsters/registered/sand-scorpion/ready-v1/sheet.animation.json
+  sha256: 5fe0399cca133d55033a5bf0de8bcf7419d33053eb50f54bd9f47825e8e3e058
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.sand-scorpion.ready.v1.source
+  version: v1
+  path: assets/sprites/monsters/registered/sand-scorpion/ready-v1/sheet.source.yaml
+  sha256: cc786902b9ea95e9b24c7fcab093d68fde147a96b8454bbd577d2574db45109b
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.sand-scorpion.hurt.v1.image
+  version: v1
+  path: assets/sprites/monsters/registered/sand-scorpion/hurt-v1/sheet.png
+  sha256: 21d3da484934bf04355ebc8f9aef85731076f5df64d267adbfb76af063da3daa
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.sand-scorpion.hurt.v1.animation
+  version: v1
+  path: assets/sprites/monsters/registered/sand-scorpion/hurt-v1/sheet.animation.json
+  sha256: 8abbcdff7ae0fa3db909375a494577d20edd16fd98cd29dd671f6fa06fe67d3a
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.sand-scorpion.hurt.v1.source
+  version: v1
+  path: assets/sprites/monsters/registered/sand-scorpion/hurt-v1/sheet.source.yaml
+  sha256: 758cb79e6e143bb8c173a7e9cd538c994f733dc2e49be686013bc7e21366988f
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.slime.ready.v1.image
+  version: v1
+  path: assets/sprites/monsters/registered/slime/ready-v1/sheet.png
+  sha256: b846f4326d3bf8b2b2f432c1a9bd1a25c60092268c9d9c2a4baf23c89c46f38d
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.slime.ready.v1.animation
+  version: v1
+  path: assets/sprites/monsters/registered/slime/ready-v1/sheet.animation.json
+  sha256: 2c9ba258ef2bf2d9ae0af0cc93b38df6263abc98476c1df18e0eebdbc1cbeb74
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.slime.ready.v1.source
+  version: v1
+  path: assets/sprites/monsters/registered/slime/ready-v1/sheet.source.yaml
+  sha256: 16b40bf99fd4e78e05fac07c67ed5867220d79bf60a9be227f8875457735a490
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.stone-crab.ready.v1.image
+  version: v1
+  path: assets/sprites/monsters/registered/stone-crab/ready-v1/sheet.png
+  sha256: 7533f3d82e63aae6bba546cec673c71ceb72c73fb4933579d88b7bb946efe4aa
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.stone-crab.ready.v1.animation
+  version: v1
+  path: assets/sprites/monsters/registered/stone-crab/ready-v1/sheet.animation.json
+  sha256: 08a58870d350729b5f482eff072f04e8b3db413a7471965d7241104d5bf3c3ad
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.stone-crab.ready.v1.source
+  version: v1
+  path: assets/sprites/monsters/registered/stone-crab/ready-v1/sheet.source.yaml
+  sha256: 5caa5966b5cb60bb2ce66c7cc1aff102740a367b8cd6b94419130cd17c98428c
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.stone-crab.hurt.v1.image
+  version: v1
+  path: assets/sprites/monsters/registered/stone-crab/hurt-v1/sheet.png
+  sha256: 9c34fa5f2dde5f340fef551294ec0f92d7d0df3c316f798934b1abfb214602b8
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.stone-crab.hurt.v1.animation
+  version: v1
+  path: assets/sprites/monsters/registered/stone-crab/hurt-v1/sheet.animation.json
+  sha256: 74c839e734193caa418dda74277a6df672bc32bc9b1eee79bd8c9d39e33d1bdd
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.stone-crab.hurt.v1.source
+  version: v1
+  path: assets/sprites/monsters/registered/stone-crab/hurt-v1/sheet.source.yaml
+  sha256: 38b3efad957df80b7ec84221646222a15b311fcfe5b46e3c754e5ddd7dced01f
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.ember-hedgehog.hurt.v1.image
+  version: v1
+  path: assets/sprites/monsters/registered/ember-hedgehog/hurt-v1/sheet.png
+  sha256: 130f4e6ced7e1c8a5e0a85aed95c37dcd79e3dd4f0e890e57498380e5dca60dc
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.ember-hedgehog.hurt.v1.animation
+  version: v1
+  path: assets/sprites/monsters/registered/ember-hedgehog/hurt-v1/sheet.animation.json
+  sha256: 74b0ebbae094d2c7ebfb4bcc05c08b82c4f7014d0549376cb2b2a8739114852b
+  source:
+    repository: openai-playground
+- managementId: sprite.monster.ember-hedgehog.hurt.v1.source
+  version: v1
+  path: assets/sprites/monsters/registered/ember-hedgehog/hurt-v1/sheet.source.yaml
+  sha256: 2796a80412578bdaa1167442b7e0d2591d924a71e1f19c49b46997e74212d6e8
   source:
     repository: openai-playground
