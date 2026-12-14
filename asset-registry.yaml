@@ -10209,11 +10209,12 @@ assets:
 - managementId: image.character.default.idle-v6.sheet
   version: light-leather-idle-26frames-v1
   path: assets/characters/default/animations/light-leather/idle/idle-26frames-v1.png
-  sha256: 4a971aa46f711b21f2c8991fc4daa47fab42c6c6d12e8ede0c4c2273ce96dad8
+  sha256: 676bbbae065e85c8c2eba9d664d7e699377df5ec7e287f9c81330d24477c4174
   source:
     repository: slime-assets
     path: assets/characters/default/animations/light-leather/idle/idle-26frames-v1.png
-    operation: 라이트아머 대기 26프레임, 6fps, 2px 경계 보존 및 내부 누락 보완, 공통 앵커 (257, 722)
+    operation: 라이트아머 대기 26프레임, 6fps, 2px 경계 보존 및 내부 누락 보완, 공통 앵커 (257, 722), 외곽 2~8px
+      알파 감쇠
     previous_version: light-leather-idle-19frames-v1-edit-2026-12-13_18-14-31-fdc8c1a4-edit-2026-12-13_18-14-47-1026e512
     previous_sha256: f7c7f1d24136747a2274b8027fdf374b22663ef326e1b3d3b7901316cde0074a
 - managementId: sprite.metadata.characters.default.idle-v6.anchor-v3
@@ -10223,17 +10224,19 @@ assets:
   source:
     repository: slime-assets
     path: assets/characters/default/animations/light-leather/idle/idle-26frames-v1.png
-    operation: 라이트아머 대기 26프레임, 6fps, 2px 경계 보존 및 내부 누락 보완, 공통 앵커 (257, 722)
+    operation: 라이트아머 대기 26프레임, 6fps, 2px 경계 보존 및 내부 누락 보완, 공통 앵커 (257, 722), 외곽 2~8px
+      알파 감쇠
     previous_version: light-leather-idle-19frames-v1-edit-2026-12-13_18-14-31-fdc8c1a4-edit-2026-12-13_18-14-47-1026e512
     previous_sha256: 14da5a72f7a619203835aa54612c6560c239eb30ee3626ed5712f58e82dc659b
 - managementId: sprite.metadata.characters.default.idle-v6.source.json
   version: light-leather-idle-26frames-v1
   path: assets/characters/default/animations/light-leather/idle/idle-26frames-v1.source.json
-  sha256: 6c8a1f985fef7bea913fd9ebf8c32e9978a6b8ecf048d5a0babb3c9b066f9918
+  sha256: a618cfee3c5164f98cd8ef4c1dc71f75de304af28e0f64e94f37783638b217ea
   source:
     repository: slime-assets
     path: assets/characters/default/animations/light-leather/idle/idle-26frames-v1.png
-    operation: 라이트아머 대기 26프레임, 6fps, 2px 경계 보존 및 내부 누락 보완, 공통 앵커 (257, 722)
+    operation: 라이트아머 대기 26프레임, 6fps, 2px 경계 보존 및 내부 누락 보완, 공통 앵커 (257, 722), 외곽 2~8px
+      알파 감쇠
     previous_version: light-leather-idle-19frames-v1-edit-2026-12-13_18-14-31-fdc8c1a4-edit-2026-12-13_18-14-47-1026e512
     previous_sha256: 93fc345612fe7b99bba2cf921a2ca172af787f0bd0cd099f5f88820cdd62df65
 - managementId: image.scenery.waypoint-guide-v1
@@ -16066,11 +16069,11 @@ assets:
 - managementId: sprite.image.characters.default.light-leather.walk-cropped.v1
   version: light-leather-walk-9frames-v1
   path: assets/characters/default/animations/light-leather/walk/walk-v1.png
-  sha256: dff0005ed92a6d326a1b52862e57a238a76004d3eae06634b58ea33289e89bbe
+  sha256: 549ed21ab4a3c5d74eeff840e2d3dda9b9f44956b3ab2d7d0b149a4927892388
   source:
     repository: slime-workflow
     path: baseline/player/default/sprite-sheets/default-walk-front-right-38frames-v1.png
-    operation: 라이트아머 걷기 9프레임 투명 시트, 8·9번 부츠 원본 기반 복원
+    operation: 라이트아머 걷기 9프레임 투명 시트, 8·9번 부츠 원본 기반 복원, 외곽 2~8px 알파 감쇠
   width: 1536
   height: 2304
 - managementId: sprite.animation.characters.default.light-leather.walk-cropped.v1
@@ -16080,15 +16083,15 @@ assets:
   source:
     repository: slime-workflow
     path: baseline/player/default/sprite-sheets/default-walk-front-right-38frames-v1.png
-    operation: 라이트아머 걷기 9프레임 투명 시트, 8·9번 부츠 원본 기반 복원
+    operation: 라이트아머 걷기 9프레임 투명 시트, 8·9번 부츠 원본 기반 복원, 외곽 2~8px 알파 감쇠
 - managementId: sprite.metadata.characters.default.light-leather.walk-cropped.v1
   version: light-leather-walk-9frames-v1
   path: assets/characters/default/animations/light-leather/walk/source.yaml
-  sha256: 547ac4a9da5635b26c137deeddd164fedd2b37f359cfae5f02fb3371d14488db
+  sha256: 092a7d4dae6ba093c2183f3aeaac3171cb0df5dafff08200f87246737e8cc7ed
   source:
     repository: slime-workflow
     path: baseline/player/default/sprite-sheets/default-walk-front-right-38frames-v1.png
-    operation: 라이트아머 걷기 9프레임 투명 시트, 8·9번 부츠 원본 기반 복원
+    operation: 라이트아머 걷기 9프레임 투명 시트, 8·9번 부츠 원본 기반 복원, 외곽 2~8px 알파 감쇠
 - managementId: sprite.image.characters.default.light-leather.longsword-slash.v1
   version: v1-edit-2026-12-13_21-24-11-16eebe7f
   path: assets/characters/default/animations/light-leather/longsword-slash/slash-v1.png
