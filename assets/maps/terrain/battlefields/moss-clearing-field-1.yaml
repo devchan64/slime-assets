@@ -16,18 +16,18 @@ data:
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 이끼 공터 · 커다란 이끼 그루터기 1
-  description: 이끼 낀 커다란 그루터기 주변으로 고사리가 자란다.
+  name: 이끼 공터 · 이끼 그루터기 공터 1
+  description: 이끼 낀 작은 그루터기와 고사리가 흩어진 공터다.
   terrain:
   - mmmgggggggmm
   - mmggggmggggm
   - mggmmmmmmmgm
-  - mggyyyyyymgm
-  - mggyyyyyyggg
-  - mgmyyyyyyggg
-  - mgmyyyyyyggg
-  - mgmyyyyyyggg
-  - mgmyyyyyymgm
+  - mggmmymmmmgm
+  - mggmmmmmmggg
+  - mgmmmmmmmggg
+  - mgmmmmmmmggg
+  - mgmmmmmymggg
+  - mgmmmmmmmmgm
   - gggggggmmmgm
   - gggggggmmmgm
   - gmgggggmmgmm
@@ -70,83 +70,23 @@ data:
   - id: moss-obstacle-1
     kind: decoration
     position:
-      column: 3
+      column: 5
       row: 3
-    textureKey: moss-clearing-ancient-stump-v1
+    textureKey: stump-variant-2-v1
     role: obstacle
     blockedCells:
-    - - 3
-      - 3
-    - - 4
-      - 3
     - - 5
       - 3
-    - - 6
-      - 3
-    - - 7
-      - 3
-    - - 8
-      - 3
-    - - 3
-      - 4
-    - - 4
-      - 4
-    - - 5
-      - 4
-    - - 6
-      - 4
-    - - 7
-      - 4
-    - - 8
-      - 4
-    - - 3
-      - 5
-    - - 4
-      - 5
-    - - 5
-      - 5
-    - - 6
-      - 5
-    - - 7
-      - 5
-    - - 8
-      - 5
-    - - 3
-      - 6
-    - - 4
-      - 6
-    - - 5
-      - 6
-    - - 6
-      - 6
-    - - 7
-      - 6
-    - - 8
-      - 6
-    - - 3
-      - 7
-    - - 4
-      - 7
-    - - 5
-      - 7
-    - - 6
-      - 7
+  - id: moss-obstacle-2
+    kind: decoration
+    position:
+      column: 7
+      row: 7
+    textureKey: stump-variant-1-v1
+    role: obstacle
+    blockedCells:
     - - 7
       - 7
-    - - 8
-      - 7
-    - - 3
-      - 8
-    - - 4
-      - 8
-    - - 5
-      - 8
-    - - 6
-      - 8
-    - - 7
-      - 8
-    - - 8
-      - 8
   - id: moss-scenery-1
     kind: decoration
     position:

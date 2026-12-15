@@ -17,13 +17,13 @@ data:
   - '111111111111'
   - '111111111101'
   name: 결정 절개지 · 열린 암반 공터 2
-  description: 갈라진 암반 바닥의 통행 가능한 공터다.
+  description: 갈라진 암반 공터에 석영 바위가 드러난다.
   terrain:
   - JJJJJJJJJJJJ
   - JJJJJJJJJJJJ
   - JJJJJJJJJJJJ
   - JJJJJJJJJJJJ
-  - JJJJJJJJJJJJ
+  - JJJJJJJbJJJJ
   - JJJJJJJJJJJJ
   - JJJJJJJJJJJJ
   - JJJJJJJJJJJJ
@@ -67,6 +67,16 @@ data:
     - 5
   obstacleLayout: explicit
   objects:
+  - id: crystal-cut-quartz-obstacle
+    kind: decoration
+    position:
+      column: 7
+      row: 4
+    textureKey: crystal-cut-quartz-1x1-lens-v1
+    role: obstacle
+    blockedCells:
+    - - 7
+      - 4
   - id: crystal-cut-scenery-1
     kind: decoration
     position:

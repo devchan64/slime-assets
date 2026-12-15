@@ -17,12 +17,12 @@ data:
   - '000000000000'
   - '000000000000'
   name: 결정 절개지 · 열린 절개 통로 4
-  description: 절개지 바닥을 따라 이동할 수 있는 열린 공간이다.
+  description: 절개 통로 가장자리의 석영 바위 주변으로 이동한다.
   terrain:
   - JJJJJJJJJJJJ
   - JJJJJJJJJJJJ
   - JJJJJJJJJJJJ
-  - JJJJJJJJJJJJ
+  - JJJJJbJJJJJJ
   - JJJJJJJJJJJJ
   - JJJJJJJJJJJJ
   - JJJJJJJJJJJJ
@@ -67,6 +67,16 @@ data:
     - 5
   obstacleLayout: explicit
   objects:
+  - id: crystal-cut-quartz-obstacle
+    kind: decoration
+    position:
+      column: 5
+      row: 3
+    textureKey: crystal-cut-quartz-1x1-band-v1
+    role: obstacle
+    blockedCells:
+    - - 5
+      - 3
   - id: crystal-cut-scenery-1
     kind: decoration
     position:
