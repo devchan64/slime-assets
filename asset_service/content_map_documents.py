@@ -26,6 +26,35 @@ def validate_public_map_path(current_document_path):
         raise ValueError('공개 맵 문서 허용 경로가 아닙니다: ' + current_document_path)
 
 
+def validate_battlefield_object_cells(current_object_record, current_document_data, current_grid_formats, current_object_context):
+    # 지형의 실제 통행 판정은 게임 서버가 담당한다. 여기서는 표시 범위와 좌표 형식을 검증한다.
+    current_object_role = current_object_record.get('role', 'scenery')
+    current_blocked_cells = current_object_record.get('blockedCells', [])
+    current_object_position = current_object_record['position']
+    current_origin_cell = (current_object_position['column'], current_object_position['row'])
+    current_seen_cells = set()
+    if current_object_role not in ('obstacle', 'scenery') or not isinstance(current_blocked_cells, list):
+        raise ValueError(f'{current_object_context} 장애물 역할 또는 차단 목록 오류')
+    if current_object_role == 'scenery':
+        if current_blocked_cells:
+            raise ValueError(f'{current_object_context} 장식에 차단 좌표 지정 불가')
+        return
+    if current_document_data.get('obstacleLayout') != 'explicit' or 'terrain' not in current_grid_formats:
+        raise ValueError(f'{current_object_context} 명시적 장애물에는 explicit 설정과 지형이 필요합니다.')
+    for current_blocked_cell in current_blocked_cells:
+        if (not isinstance(current_blocked_cell, list) or len(current_blocked_cell) != 2
+                or any(type(current_axis_value) is not int or current_axis_value < 0 for current_axis_value in current_blocked_cell)
+                or tuple(current_blocked_cell) in current_seen_cells
+                or any(abs(current_axis_value - current_origin_value) > 1
+                       for current_axis_value, current_origin_value in zip(current_blocked_cell, current_origin_cell))
+                or any(current_blocked_cell[0] >= current_grid_format['columns'] or current_blocked_cell[1] >= current_grid_format['rows']
+                       for current_grid_format in current_grid_formats.values())):
+            raise ValueError(f'{current_object_context} 잘못된 차단 좌표 {current_blocked_cell!r}')
+        current_seen_cells.add(tuple(current_blocked_cell))
+    if current_origin_cell not in current_seen_cells:
+        raise ValueError(f'{current_object_context} 차단 좌표에 배치 위치 누락')
+
+
 def split_map_document_records(current_document_path,current_document_record):
     validate_public_map_path(current_document_path)
     if not isinstance(current_document_record,dict) or set(current_document_record)!={'managementId','data'}:
@@ -60,8 +89,12 @@ def split_map_document_records(current_document_path,current_document_record):
         if not isinstance(current_object_record,dict) or MAP_SHARED_PROPERTY_FIELDS & current_object_record.keys():
             raise ValueError('맵별 공용 속성 재정의 금지')
         current_allowed_fields={'id','kind','position','textureKey','tileAnchor','frameSize'}
+        current_object_context = f'{current_document_path} objects[{current_object_index}]'
+        if current_document_path.startswith('terrain/battlefields/'):
+            current_allowed_fields.update(('role', 'blockedCells'))
         if not {'id','kind','position'} <= current_object_record.keys() or set(current_object_record)-current_allowed_fields:
-            raise ValueError('맵 배치 필수 필드 누락 또는 허용되지 않은 필드')
+            current_invalid_fields = ({'id','kind','position'} - current_object_record.keys()) | (current_object_record.keys() - current_allowed_fields)
+            raise ValueError(f'{current_object_context} 맵 배치 필수 필드 누락 또는 허용되지 않은 필드 {sorted(current_invalid_fields, key=str)}')
         if current_object_record['kind'] not in ('ward-tower','decoration','billboard'):
             raise ValueError('맵 배치 kind 오류')
         if current_object_record.get('tileAnchor','center') not in ('back','center','front'):
@@ -80,6 +113,8 @@ def split_map_document_records(current_document_path,current_document_record):
         for current_grid_format in current_grid_formats.values():
             if current_position_record['column']>=current_grid_format['columns'] or current_position_record['row']>=current_grid_format['rows']:
                 raise ValueError('맵 배치 좌표가 격자 범위를 벗어났습니다.')
+        if 'role' in current_object_record or 'blockedCells' in current_object_record:
+            validate_battlefield_object_cells(current_object_record, current_document_data, current_grid_formats, current_object_context)
         current_object_metadata={current_field_name:current_field_value for current_field_name,current_field_value in current_object_record.items() if current_field_name not in ('id','position','textureKey')}
         current_object_records.append((current_object_identifier,current_object_index,current_object_record.get('textureKey'),
             current_position_record['column'],current_position_record['row'],current_object_metadata))

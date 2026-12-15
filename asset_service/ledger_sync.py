@@ -1,5 +1,6 @@
 """로컬 API 시작 전 원장 변경을 원자적으로 반영한다."""
 import argparse
+import sys
 from decimal import Decimal
 import json
 from pathlib import Path
@@ -17,6 +18,19 @@ from asset_service.content_building_properties import validate_building_property
 
 
 JSON_RECORD_COLUMN_NAMES = frozenset(('metadata', 'document', 'display_adjustments'))
+
+
+class PendingLedgerEdits(ContentRevisionConflict):
+    """파일에 아직 반영하지 않은 로컬 편집이 있다."""
+
+
+def confirm_pending_database_start():
+    if not sys.stdin.isatty():
+        return False
+    try:
+        return input('파일 원장 동기화를 보류하고 기존 DB로 에셋 API를 시작하시겠습니까? [y/N] ').strip().lower() in ('y', 'yes')
+    except EOFError:
+        return False
 
 
 def is_initial_migration_state(current_database_connection, current_generation_record):
@@ -56,14 +70,14 @@ def synchronize_ledger_bundle(current_database_connection, current_seed_bundle, 
     current_generation_record = current_database_connection.execute('SELECT * FROM content.generations WHERE singleton=true FOR UPDATE').fetchone()
     if current_generation_record is None:
         raise ValueError('콘텐츠 스키마 초기화가 필요합니다.')
-    if (current_generation_record['current_generation'] != current_generation_record['snapshot_generation']
-            and not is_initial_migration_state(current_database_connection, current_generation_record)):
-        raise ContentRevisionConflict('원장 미반영 DB 편집이 있어 시작을 중단합니다. 기존 원장 출력 기능으로 DB 편집을 보존·검수한 뒤 다시 실행하세요. '
-                                      f"DB 세대={current_generation_record['current_generation']}, 원장 반영 세대={current_generation_record['snapshot_generation']}")
     if current_database_connection.execute("SELECT 1 FROM content.snapshot_runs WHERE state='running'").fetchone():
         raise ContentRevisionConflict('원장 출력 작업이 남아 있습니다. 완료 또는 실패 복구 후 다시 실행하세요.')
     if not current_database_connection.execute("SELECT 1 FROM information_schema.columns WHERE table_schema='content' AND table_name='building_properties' AND column_name='display_adjustments'").fetchone():
         raise ValueError('003_building_display_adjustments 마이그레이션이 필요합니다. scripts/asset.sh dev setup 실행 후 다시 시작하세요.')
+    if (current_generation_record['current_generation'] != current_generation_record['snapshot_generation']
+            and not is_initial_migration_state(current_database_connection, current_generation_record)):
+        raise PendingLedgerEdits('원장 미반영 DB 편집이 있어 동기화를 중단합니다. 기존 원장 출력 기능으로 DB 편집을 보존·검수한 뒤 다시 실행하세요. '
+                                      f"DB 세대={current_generation_record['current_generation']}, 원장 반영 세대={current_generation_record['snapshot_generation']}")
     current_change_records = []
     current_billboard_bundle = current_seed_bundle['billboards']
     for current_type_identifier, current_type_label in current_billboard_bundle['types'].items():
@@ -158,15 +172,24 @@ def run_local_ledger_sync():
     import os
     current_argument_parser = argparse.ArgumentParser(description='Git 작업 트리 원장 → 로컬 DB 동기화')
     current_argument_parser.add_argument('--check', action='store_true', help='전체 반영을 검증한 뒤 롤백한다.')
+    current_argument_parser.add_argument('--interactive-start', action='store_true', help='미반영 편집이 있으면 기존 DB 사용 여부를 묻는다.')
     current_argument_values = current_argument_parser.parse_args()
     if os.environ.get('ASSET_DB_STAGE', 'local') != 'local':
         raise ValueError('원장 시작 동기화는 local 단계 전용입니다.')
     current_ledger_source = AssetLedgerSource(Path(__file__).resolve().parents[1])
     current_seed_bundle = current_ledger_source.build_ledger_bundle()
-    with open_asset_service_connection() as current_database_connection:
-        current_response_values = synchronize_ledger_bundle(current_database_connection, current_seed_bundle, current_ledger_source.verify_ledger_unchanged)
-        if current_argument_values.check:
-            current_database_connection.rollback()
+    # 확인 대기 전에 트랜잭션과 세대 잠금을 해제한다.
+    try:
+        with open_asset_service_connection() as current_database_connection:
+            current_response_values = synchronize_ledger_bundle(current_database_connection, current_seed_bundle, current_ledger_source.verify_ledger_unchanged)
+            if current_argument_values.check:
+                current_database_connection.rollback()
+    except PendingLedgerEdits as current_pending_error:
+        print(current_pending_error, file=sys.stderr, flush=True)
+        if current_argument_values.check or not current_argument_values.interactive_start or not confirm_pending_database_start():
+            raise SystemExit(1) from None
+        print('기존 DB를 사용합니다. 파일 변경은 적용되지 않았습니다. 원장 출력 전에 로컬 파일 변경을 보존하세요.', flush=True)
+        return
     print(json.dumps({'checkOnly': current_argument_values.check, **current_response_values}, ensure_ascii=False), flush=True)
 
 

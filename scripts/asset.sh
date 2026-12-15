@@ -215,7 +215,8 @@ print_asset_server_help() {
   ASSET_PYTHON_EXECUTABLE  의존성이 설치된 Python (기본 .local/venvs/asset-service/bin/python)
   ASSET_API_LISTEN_PORT   API 포트 (기본 8791)
 기본 DB: local / 127.0.0.1:25432 / slime_assets_local
-매 실행 시 Git 추적 원장을 DB에 동기화한다. 미반영 DB 편집은 시작을 중단한다.
+매 실행 시 Git 추적 원장을 DB에 동기화한다. 미반영 DB 편집이 있으면 기존 DB로 시작할지 묻는다.
+대화형 시작 시 이 저장소의 기존 서버가 확인되면 재시작 여부를 묻습니다. Enter는 유지, y는 정상 종료 후 재시작입니다.
 마이그레이션·계정 생성·백업은 자동 실행하지 않는다.
 HELP
 }
@@ -250,7 +251,6 @@ cleanup_asset_server_processes() {
         wait "$current_service_process" 2>/dev/null || true
     fi
     emit_asset_server_trace exit "종료 코드=$current_exit_status 로그=$current_execution_log"
-    if (( current_exit_status != 0 )); then tail -n 20 "$current_execution_log" >&2; fi
     exit "$current_exit_status"
 }
 trap cleanup_asset_server_processes EXIT
@@ -280,6 +280,10 @@ if (( ${#current_missing_settings[@]} )); then
 fi
 (
     while sleep 5; do
+        # tee 로그에 줄바꿈 없이 남은 확인 질문을 진행 로그로 밀어내지 않는다.
+        if [[ "$(tail -c 6 "$current_execution_log")" == '[y/N] ' ]]; then
+            continue
+        fi
         emit_asset_server_trace heartbeat "준비 또는 API 실행 중 로그 바이트=$(wc -c < "$current_execution_log")"
     done
 ) &
@@ -305,6 +309,8 @@ if not current_port_text.isascii() or not current_port_text.isdecimal() or not 1
     sys.exit(2)
 current_listen_port = int(current_port_text)
 with socket.socket() as current_probe_socket:
+    # uvicorn과 같은 조건으로 검사해 종료 직후 TIME_WAIT를 실행 중인 서버로 오인하지 않는다.
+    current_probe_socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     try:
         current_probe_socket.bind(('127.0.0.1', current_listen_port))
     except OSError:
@@ -339,24 +345,34 @@ PY
             emit_asset_server_trace error '같은 포트의 에셋 서버가 시작 중입니다. 잠시 후 다시 확인하세요.'
             exit 1
         fi ;;
-        10)
-            emit_asset_server_trace ready "에셋 서버가 이미 실행 중입니다: http://127.0.0.1:$ASSET_API_LISTEN_PORT"
+        10|11)
+            current_keep_status=0
+            if (( current_port_probe_status == 11 )); then
+                current_keep_status=1
+                emit_asset_server_trace warning "포트 $ASSET_API_LISTEN_PORT 상태 API 확인 실패. 인증 설정과 서버 로그를 확인하세요."
+            else
+                emit_asset_server_trace ready "에셋 서버가 이미 실행 중입니다: http://127.0.0.1:$ASSET_API_LISTEN_PORT"
+            fi
+            if ! current_listener_pid=$("$ASSET_PYTHON_EXECUTABLE" scripts/stop_asset_server.py "$ASSET_API_LISTEN_PORT" "$ASSET_SCRIPT_ROOT" --identify); then
+                emit_asset_server_trace warning '이 저장소의 서버로 확인되지 않아 종료하지 않습니다.'
+                exit "$current_keep_status"
+            fi
             if [[ -t 0 ]]; then
-                printf '기존 에셋 서버를 종료하고 다시 시작하시겠습니까? [y/N] '
+                printf '기존 에셋 서버(PID %s)를 종료하고 다시 시작하시겠습니까? [y/N] ' "$current_listener_pid"
                 read -r current_shutdown_answer || current_shutdown_answer=''
                 if [[ "$current_shutdown_answer" == [yY] || "$current_shutdown_answer" == [yY][eE][sS] ]]; then
-                    "$ASSET_PYTHON_EXECUTABLE" scripts/stop_asset_server.py "$ASSET_API_LISTEN_PORT" "$ASSET_SCRIPT_ROOT"
+                    "$ASSET_PYTHON_EXECUTABLE" scripts/stop_asset_server.py "$ASSET_API_LISTEN_PORT" "$ASSET_SCRIPT_ROOT" "$current_listener_pid"
                     if ! "$current_start_lock_acquired" && ! flock -w 5 "$current_start_lock_descriptor"; then
                         emit_asset_server_trace error '기존 실행기의 잠금이 해제되지 않아 다시 시작할 수 없습니다.'
                         exit 1
                     fi
                     emit_asset_server_trace start '기존 서버 종료 완료. 새 서버의 시작 검사를 진행합니다.'
                 else
-                    exit 0
+                    exit "$current_keep_status"
                 fi
             else
-                emit_asset_server_trace ready '대화형 터미널에서 다시 실행하면 기존 서버 재시작을 선택할 수 있습니다.'
-                exit 0
+                emit_asset_server_trace info '대화형 터미널에서 다시 실행하면 기존 서버 재시작을 선택할 수 있습니다.'
+                exit "$current_keep_status"
             fi
             ;;
         *) emit_asset_server_trace error "포트 $ASSET_API_LISTEN_PORT 사용 중이거나 기존 에셋 서버를 확인할 수 없습니다. 점유 프로세스와 인증 설정을 확인하세요."; exit 1 ;;
@@ -404,7 +420,7 @@ emit_asset_server_trace ledger "Git 원장 검증·DB 동기화 (check=$current_
 if "$current_check_only"; then
     "$ASSET_PYTHON_EXECUTABLE" -m asset_service.ledger_sync --check
 else
-    "$ASSET_PYTHON_EXECUTABLE" -m asset_service.ledger_sync
+    "$ASSET_PYTHON_EXECUTABLE" -m asset_service.ledger_sync --interactive-start
 fi
 if "$current_check_only"; then
     emit_asset_server_trace ready '사전 검사 통과 (API 미실행)'

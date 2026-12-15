@@ -37,11 +37,17 @@ def find_asset_listener_process(current_listen_port, current_repository_root):
     return current_matching_processes
 
 
-def stop_asset_listener_process(current_listen_port, current_repository_root):
+def identify_asset_listener_process(current_listen_port, current_repository_root):
     current_matching_processes = find_asset_listener_process(current_listen_port, current_repository_root)
     if len(current_matching_processes) != 1:
         raise RuntimeError('이 저장소의 에셋 서버 프로세스를 유일하게 확인할 수 없습니다. 서버를 실행한 터미널에서 Ctrl+C로 종료하세요.')
-    current_process_id = current_matching_processes[0]
+    return current_matching_processes[0]
+
+
+def stop_asset_listener_process(current_listen_port, current_repository_root, expected_listener_pid=None):
+    current_process_id = identify_asset_listener_process(current_listen_port, current_repository_root)
+    if expected_listener_pid is not None and current_process_id != expected_listener_pid:
+        raise RuntimeError('응답 대기 중 서버가 변경되어 종료를 취소했습니다.')
     # pidfd는 검사 후 PID가 재사용되어 다른 프로세스에 신호를 보내는 일을 막는다.
     current_process_handle = os.pidfd_open(current_process_id)
     try:
@@ -63,7 +69,14 @@ def stop_asset_listener_process(current_listen_port, current_repository_root):
 
 if __name__ == '__main__':
     try:
-        stop_asset_listener_process(int(sys.argv[1]), Path(sys.argv[2]).resolve())
+        current_server_port = int(sys.argv[1])
+        current_repository_root = Path(sys.argv[2]).resolve()
+        if sys.argv[3:] == ['--identify']:
+            print(identify_asset_listener_process(current_server_port, current_repository_root))
+        elif len(sys.argv) == 4:
+            stop_asset_listener_process(current_server_port, current_repository_root, int(sys.argv[3]))
+        else:
+            raise ValueError('종료할 서버의 PID가 필요합니다.')
     except (OSError, RuntimeError, ValueError, IndexError, AttributeError) as current_shutdown_error:
         print(f'에셋 서버 종료 실패: {current_shutdown_error}', file=sys.stderr, flush=True)
         sys.exit(1)

@@ -438,9 +438,9 @@ assets:
     commit: 5ae07ea2f4b69c1a7376967d8dea450f72569936
     path: src/assets/characters/default/cutins/default-punch-v1.png
 - managementId: frontend.ui.animation-labels.yaml
-  version: 11.battle-ready-hurt
+  version: 12.story-field-actors
   path: assets/ui/animation-labels.yaml
-  sha256: 3f2c0c1f14bad986a8dd0d8e1c0e237080485f15c5c16b4d9bca426b2e13fbfc
+  sha256: efa1f52f11664c03f30594ac5837b38c7c91b0c5eae834479ae33b36d689aa28
   source:
     repository: slime-frontend
     path: src/assets/animation-labels.yaml
@@ -17535,3 +17535,55 @@ assets:
     repository: slime-assets
     path: assets/characters/default/animations/light-leather/longsword-ready/ready-v1.png
     operation: 사용자 선택 라이트아머 롱소드 준비 자세 15프레임 반복 시트
+- managementId: sprite.image.characters.mire.field.v1
+  version: v1
+  path: assets/characters/mire/animations/field/field-v1.png
+  sha256: fafd466276c187ad8c77b0263f45ac51d61785b31a793008a606a36af68daaf7
+  source:
+    repository: slime-workflow
+    path: baseline/none-player/character-mire/manifest.yaml
+    operation: 채택된 필드 기준의 대기 6프레임과 걷기 10프레임, 우하향 흰 배경 키 재생
+  width: 2048
+  height: 3072
+- managementId: sprite.animation.characters.mire.field.v1
+  version: v1
+  path: assets/characters/mire/animations/field/field-v1.animation.json
+  sha256: e559c50ff7e09f74850d347be51058de1b7014a4469d81a91f743a086c53d856
+  source:
+    repository: slime-workflow
+    path: baseline/none-player/character-mire/manifest.yaml
+    operation: 채택된 필드 기준의 대기 6프레임과 걷기 10프레임, 우하향 흰 배경 키 재생
+- managementId: sprite.image.characters.raon.field.v1
+  version: v1
+  path: assets/characters/raon/animations/field/field-v1.png
+  sha256: b7c29c1b86982d75d026ea8fc1ba5401b1bc1cc534fcd573b4c6c70c63dde727
+  source:
+    repository: slime-workflow
+    path: baseline/none-player/character-raon/manifest.yaml
+    operation: 채택된 필드 기준의 대기 6프레임과 걷기 10프레임, 우하향 흰 배경 키 재생
+  width: 2048
+  height: 3072
+- managementId: sprite.animation.characters.raon.field.v1
+  version: v1
+  path: assets/characters/raon/animations/field/field-v1.animation.json
+  sha256: 587b74145570a9d64892034aa1381bde5f371f18286c412a8154a0f687e6e977
+  source:
+    repository: slime-workflow
+    path: baseline/none-player/character-raon/manifest.yaml
+    operation: 채택된 필드 기준의 대기 6프레임과 걷기 10프레임, 우하향 흰 배경 키 재생
+- managementId: sprite.source.characters.mire.field.v1
+  version: v1
+  path: assets/characters/mire/animations/field/field-v1.source.json
+  sha256: 6a94067626f68c058e25ec0e492a32156ed0ed5375542603194858ef0473c168
+  source:
+    repository: slime-assets
+    path: assets/characters/mire/animations/field/field-v1.animation.json
+    operation: 동작별 기준 높이와 원본 프레임 번호
+- managementId: sprite.source.characters.raon.field.v1
+  version: v1
+  path: assets/characters/raon/animations/field/field-v1.source.json
+  sha256: a5c6d4770d59a904d4971fce13be5fc01a0ae0f8d7080af16096f012d6e315a8
+  source:
+    repository: slime-assets
+    path: assets/characters/raon/animations/field/field-v1.animation.json
+    operation: 동작별 기준 높이와 원본 프레임 번호
