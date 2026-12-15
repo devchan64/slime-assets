@@ -440,7 +440,7 @@ assets:
 - managementId: frontend.ui.animation-labels.yaml
   version: 12.story-field-actors
   path: assets/ui/animation-labels.yaml
-  sha256: efa1f52f11664c03f30594ac5837b38c7c91b0c5eae834479ae33b36d689aa28
+  sha256: 7d84938db7492dfa355097d167ca94e05bbb65d447e83944ef1f8c2383f34ec6
   source:
     repository: slime-frontend
     path: src/assets/animation-labels.yaml
@@ -17587,3 +17587,29 @@ assets:
     repository: slime-assets
     path: assets/characters/raon/animations/field/field-v1.animation.json
     operation: 동작별 기준 높이와 원본 프레임 번호
+- managementId: sprite.image.characters.yuna.walk.v1
+  version: v1-edit-2026-12-15_22-23-29-fdd05fed
+  path: assets/characters/yuna/animations/walk/walk-v1.png
+  sha256: 94ad4dd4997bb13a9e15ec8d5aab8546258fb031997aab162cb68659c1605992
+  source:
+    repository: slime-workflow
+    path: baseline/none-player/character-yuna/character-yuna-field-walk-quarter-512x768-v1.png
+    operation: 유나 걷기 16프레임 투명 시트 및 재생 정보 채택
+  width: 2048
+  height: 3072
+- managementId: sprite.animation.characters.yuna.walk.v1
+  version: v1-edit-2026-12-15_22-23-29-fdd05fed
+  path: assets/characters/yuna/animations/walk/walk-v1.animation.json
+  sha256: ae2ec252b4fff7bb115762b99c5e72c483ff069eafda89de3338228a1c17f30a
+  source:
+    repository: slime-workflow
+    path: baseline/none-player/character-yuna/character-yuna-field-walk-quarter-512x768-v1.png
+    operation: 유나 걷기 16프레임 투명 시트 및 재생 정보 채택
+- managementId: sprite.metadata.characters.yuna.walk.v1
+  version: v1-edit-2026-12-15_22-23-29-fdd05fed
+  path: assets/characters/yuna/animations/walk/source.yaml
+  sha256: c4d8271fbb19b46e19954500c25383043d706b3b1f48827cf598f4bb4c0eaf36
+  source:
+    repository: slime-workflow
+    path: baseline/none-player/character-yuna/character-yuna-field-walk-quarter-512x768-v1.png
+    operation: 유나 걷기 16프레임 투명 시트 및 재생 정보 채택
