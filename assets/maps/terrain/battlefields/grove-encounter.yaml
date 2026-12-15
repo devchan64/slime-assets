@@ -16,17 +16,17 @@ data:
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 푸른 숲 조우 전장
-  description: 두 숲섬 사이 굽은 통로 — 중앙 진입과 측면 우회를 선택
+  name: 푸른 숲 조우 전투필드
+  description: 숲 바닥에 남은 그루터기와 수풀 사이로 지나는 조우 전투필드.
   terrain:
   - mmmmmmmmmmmm
   - mmmmmmmmmmmm
-  - mmmyyymmmmmm
+  - mmmymmmmmmmm
   - mmmmmmmmmmmm
   - mmmffffffmmm
   - mmmmmmmmmmmm
   - mmmmmmmmmmmm
-  - mmmmmmyymmmm
+  - mmmmmmymmmmm
   - mmmmmmmmmmmm
   - mmmmmmmmmmmm
   - mmmmmmmmmmmm
@@ -42,10 +42,56 @@ data:
     - 6
   enemySpawns:
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: grove-legacy-obstacle-1
+    kind: decoration
+    position:
+      column: 3
+      row: 2
+    textureKey: old-stump-v1
+    role: obstacle
+    blockedCells:
+    - - 3
+      - 2
+  - id: grove-legacy-obstacle-2
+    kind: decoration
+    position:
+      column: 6
+      row: 7
+    textureKey: orchard-chunky-shrub-v1
+    role: obstacle
+    blockedCells:
+    - - 6
+      - 7
+  - id: grove-legacy-scenery-1
+    kind: decoration
+    position:
+      column: 1
+      row: 1
+    textureKey: fern-clump-v1
+  - id: grove-legacy-scenery-2
+    kind: decoration
+    position:
+      column: 9
+      row: 2
+    textureKey: fern-variant-2-v1
+  - id: grove-legacy-scenery-3
+    kind: decoration
+    position:
+      column: 3
+      row: 10
+    textureKey: wildflower-clump-v1
+  - id: grove-legacy-scenery-4
+    kind: decoration
+    position:
+      column: 10
+      row: 10
+    textureKey: fern-clump-v1

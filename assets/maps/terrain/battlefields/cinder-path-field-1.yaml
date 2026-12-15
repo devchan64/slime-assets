@@ -6,32 +6,31 @@ data:
   elevations:
   - '000000000000'
   - '000000000000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
+  - '000000000011'
+  - '000000000011'
+  - '000000111111'
+  - '000011111111'
+  - '000111111111'
+  - '000111111111'
+  - '000111111111'
+  - '000011111111'
+  - '000000111111'
   - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  name: 식은 잿길 · 잿길 바위섬 1
-  description: 잿길 바위섬 사이로 진입한다. 서쪽 시작점 (1, 4)에서 동쪽 (9, 4)으로 향하는 최단 경로 하나는 중앙 열의 3번째
-    행을 지난다.
+  name: 식은 잿길 · 재 위의 식은 바위 1
+  description: 재 위에 식은 바위와 그을린 밑동이 남아 있다.
   terrain:
-  - aaavvvvvaaav
-  - aaaaaavvvaav
-  - vvaaaaavvaav
-  - vvvvvbbavaaa
-  - aavvvbaavvaa
-  - aaaavbaavvaa
-  - vaaaababavva
-  - vvaaabvabvvv
-  - vvvaavvbbbvv
-  - avvaaavvaaba
-  - aavvaavvvbba
-  - aavvaaavvvvv
+  - aaaaaaaaaaaa
+  - aaaaaaaaaaaa
+  - aaaaabaaaavv
+  - aaaaaaaaaavv
+  - aaaaaassssss
+  - aaaassssssss
+  - aaasssssssss
+  - aaasssssssss
+  - aaasbsssssss
+  - aaaassssssss
+  - aaaaaassssss
+  - aaaaaaaaaaaa
   allySpawns:
   - - 1
     - 3
@@ -50,19 +49,65 @@ data:
   - - 2
     - 6
   enemySpawns:
-  - - 9
-    - 3
-  - - 9
-    - 4
-  - - 9
-    - 5
-  - - 9
-    - 6
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: cinder-obstacle-1
+    kind: decoration
+    position:
+      column: 5
+      row: 2
+    textureKey: cinder-path-cooled-rocks-v1
+    role: obstacle
+    blockedCells:
+    - - 5
+      - 2
+  - id: cinder-obstacle-2
+    kind: decoration
+    position:
+      column: 4
+      row: 8
+    textureKey: ash-edge-charred-regrowth-v1
+    role: obstacle
+    blockedCells:
+    - - 4
+      - 8
+  - id: cinder-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 1
+    textureKey: cinder-path-gray-green-shoots-v1
+  - id: cinder-scenery-2
+    kind: decoration
+    position:
+      column: 9
+      row: 1
+    textureKey: cinder-path-buried-deadwood-v1
+  - id: cinder-scenery-3
+    kind: decoration
+    position:
+      column: 11
+      row: 8
+    textureKey: dry-branches-v1
+  - id: cinder-scenery-4
+    kind: decoration
+    position:
+      column: 2
+      row: 10
+    textureKey: cinder-path-gray-green-shoots-v1

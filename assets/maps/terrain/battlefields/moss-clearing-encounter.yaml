@@ -16,16 +16,16 @@ data:
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 이끼 공터 조우 전장
-  description: 숲 테두리 속 열린 원형 공터 — 중앙 진입과 측면 우회를 선택
+  name: 이끼 공터 조우 전투필드
+  description: 이끼 낀 바닥에 그루터기와 수풀이 놓인 숲 전투필드.
   terrain:
   - mmmmmmmmmmmm
   - mmmymmmmmmmm
-  - mmmmmymmmmmm
-  - mmmmmymmmmmm
+  - mmmmmmmmmmmm
+  - mmmmmmmmmmmm
   - mmmppppppmmm
   - mmmmmmmmmmmm
-  - mmmmmmymmmmm
+  - mmmmmmmmmmmm
   - mmmmmmymmmmm
   - mmmmmmmmmmmm
   - mmmmmmmmmmmm
@@ -42,10 +42,56 @@ data:
     - 6
   enemySpawns:
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: moss-clearing-legacy-obstacle-1
+    kind: decoration
+    position:
+      column: 3
+      row: 1
+    textureKey: old-stump-v1
+    role: obstacle
+    blockedCells:
+    - - 3
+      - 1
+  - id: moss-clearing-legacy-obstacle-2
+    kind: decoration
+    position:
+      column: 6
+      row: 7
+    textureKey: orchard-chunky-shrub-v1
+    role: obstacle
+    blockedCells:
+    - - 6
+      - 7
+  - id: moss-clearing-legacy-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 1
+    textureKey: town-iseulon-soft-fern-cluster-v1
+  - id: moss-clearing-legacy-scenery-2
+    kind: decoration
+    position:
+      column: 9
+      row: 1
+    textureKey: mushroom-variant-2-v1
+  - id: moss-clearing-legacy-scenery-3
+    kind: decoration
+    position:
+      column: 3
+      row: 10
+    textureKey: ivy-clump-v1
+  - id: moss-clearing-legacy-scenery-4
+    kind: decoration
+    position:
+      column: 10
+      row: 10
+    textureKey: town-iseulon-soft-fern-cluster-v1

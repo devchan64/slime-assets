@@ -6,32 +6,31 @@ data:
   elevations:
   - '000000000000'
   - '000000000000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
   - '000000000000'
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 묵은 과수원 · 과수원 돌담 5
-  description: 과수원 돌담 사이로 진입한다. 서쪽 시작점 (1, 4)에서 동쪽 (9, 4)으로 향하는 최단 경로 하나는 중앙 열의 5번째
-    행을 지난다.
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  name: 묵은 과수원 · 풀밭과 과수원 수풀 5
+  description: 풀밭에 자란 과수원 수풀 주변으로 꽃과 사과가 보인다.
   terrain:
-  - mlllllllllll
-  - mmllllllllll
-  - mmmmmmmtbbll
-  - mmmmmmmbbmll
-  - lllblllmmmml
-  - lllbbllllmmm
-  - lllbllylllmm
-  - lllllbblblmm
-  - mmmmmbtbtllm
-  - mmmmmmmmlllm
-  - lllllmmmllll
-  - llllllmmmlll
+  - mgggglgggglg
+  - ggggltggglgg
+  - gggmgggglggg
+  - ggmgggglgggg
+  - glgggglggggl
+  - lgggglggggmg
+  - gggglgggglgg
+  - ggglgtgllggg
+  - ggmgggglgggg
+  - gmggggmggggm
+  - lggggmgggglg
+  - gggglgggglgg
   allySpawns:
   - - 1
     - 3
@@ -50,19 +49,65 @@ data:
   - - 2
     - 6
   enemySpawns:
-  - - 9
-    - 3
-  - - 9
-    - 4
-  - - 9
-    - 5
-  - - 9
-    - 6
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: orchard-obstacle-1
+    kind: decoration
+    position:
+      column: 5
+      row: 1
+    textureKey: orchard-chunky-shrub-v1
+    role: obstacle
+    blockedCells:
+    - - 5
+      - 1
+  - id: orchard-obstacle-2
+    kind: decoration
+    position:
+      column: 5
+      row: 7
+    textureKey: orchard-chunky-dryshrub-v1
+    role: obstacle
+    blockedCells:
+    - - 5
+      - 7
+  - id: orchard-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 1
+    textureKey: fallen-apples-v1
+  - id: orchard-scenery-2
+    kind: decoration
+    position:
+      column: 9
+      row: 1
+    textureKey: clover-clump-v1
+  - id: orchard-scenery-3
+    kind: decoration
+    position:
+      column: 11
+      row: 8
+    textureKey: orchard-chunky-flower-v1
+  - id: orchard-scenery-4
+    kind: decoration
+    position:
+      column: 2
+      row: 10
+    textureKey: ivy-clump-v1

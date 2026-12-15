@@ -5,33 +5,32 @@ data:
   terrainMovementVersion: 2
   elevations:
   - '000000000000'
-  - '000000000000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  name: 이슬 초원 · 꽃둔덕 1
-  description: 꽃둔덕 사이로 진입한다. 서쪽 시작점 (1, 4)에서 동쪽 (9, 4)으로 향하는 최단 경로 하나는 중앙 열의 4번째 행을
-    지난다.
+  - '000111110000'
+  - '001111111100'
+  - '011111111110'
+  - '001111111110'
+  - '001111111110'
+  - '001111111110'
+  - '011111111110'
+  - '011111111100'
+  - '011111111100'
+  - '001111111000'
+  - '000111110000'
+  name: 이슬 초원 · 데이지가 핀 둔덕 1
+  description: 흰 데이지와 민들레가 자라는 통행 가능한 초원이다.
   terrain:
-  - ggbtffffbbff
-  - ggggfffbybbf
-  - ggggfffbtbbg
-  - fggggfffbffg
-  - ffggbtbfffgg
-  - fffgbybgffgg
-  - gfffffbgfffg
+  - ggggffffffff
+  - ggggfffgffff
+  - ggggfffgfffg
+  - fggggfffgffg
+  - ffggffffffgg
+  - fffgfffgffgg
+  - gfffffggfffg
   - ggfffgggfffg
   - gggffgggfffg
   - gggffgggffgg
-  - ggbtfgggffgg
-  - ggbbfgggffgg
+  - ggggfgggffgg
+  - ggggfgggffgg
   allySpawns:
   - - 1
     - 3
@@ -50,19 +49,57 @@ data:
   - - 2
     - 6
   enemySpawns:
-  - - 9
-    - 3
-  - - 9
-    - 4
-  - - 9
-    - 5
-  - - 9
-    - 6
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: meadow-scenery-1
+    kind: decoration
+    position:
+      column: 1
+      row: 1
+    textureKey: meadow-daisy-fringe-v1
+  - id: meadow-scenery-2
+    kind: decoration
+    position:
+      column: 6
+      row: 1
+    textureKey: meadow-daisy-groundcover-v1
+  - id: meadow-scenery-3
+    kind: decoration
+    position:
+      column: 10
+      row: 2
+    textureKey: yellow-dandelions-v1
+  - id: meadow-scenery-4
+    kind: decoration
+    position:
+      column: 0
+      row: 8
+    textureKey: meadow-daisy-small-v1
+  - id: meadow-scenery-5
+    kind: decoration
+    position:
+      column: 5
+      row: 10
+    textureKey: meadow-daisy-fringe-v1
+  - id: meadow-scenery-6
+    kind: decoration
+    position:
+      column: 10
+      row: 10
+    textureKey: meadow-daisy-groundcover-v1

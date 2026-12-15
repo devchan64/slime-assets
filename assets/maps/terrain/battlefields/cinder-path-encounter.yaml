@@ -16,18 +16,18 @@ data:
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 식은 잿길 조우 전장
-  description: 식은 돌 띠 사이 굽은 잿길 — 중앙 진입과 측면 우회를 선택
+  name: 식은 잿길 조우 전투필드
+  description: 식은 바위와 그을린 새순이 남은 잿빛 조우 전투필드.
   terrain:
   - aaaaaaaaaaaa
   - aaaaabaaaaaa
-  - aaaabbaaaaaa
+  - aaaabaaaaaaa
   - aaaaaaaaaaaa
   - aaaaaaaaaaaa
   - aaaaaaaaaaaa
   - aaaaaaaaaaaa
   - aaaffffffaaa
-  - aaaaabaaaaaa
+  - aaaaaaaaaaaa
   - aaaaaaaaaaaa
   - aaaaaaaaaaaa
   - aaaaaaaaaaaa
@@ -42,10 +42,56 @@ data:
     - 6
   enemySpawns:
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: cinder-path-legacy-obstacle-1
+    kind: decoration
+    position:
+      column: 5
+      row: 1
+    textureKey: cinder-path-cooled-rocks-v1
+    role: obstacle
+    blockedCells:
+    - - 5
+      - 1
+  - id: cinder-path-legacy-obstacle-2
+    kind: decoration
+    position:
+      column: 4
+      row: 2
+    textureKey: ash-edge-charred-regrowth-v1
+    role: obstacle
+    blockedCells:
+    - - 4
+      - 2
+  - id: cinder-path-legacy-scenery-1
+    kind: decoration
+    position:
+      column: 1
+      row: 0
+    textureKey: cinder-path-gray-green-shoots-v1
+  - id: cinder-path-legacy-scenery-2
+    kind: decoration
+    position:
+      column: 8
+      row: 1
+    textureKey: dry-branches-v1
+  - id: cinder-path-legacy-scenery-3
+    kind: decoration
+    position:
+      column: 2
+      row: 9
+    textureKey: cinder-path-buried-deadwood-v1
+  - id: cinder-path-legacy-scenery-4
+    kind: decoration
+    position:
+      column: 9
+      row: 10
+    textureKey: cinder-path-gray-green-shoots-v1

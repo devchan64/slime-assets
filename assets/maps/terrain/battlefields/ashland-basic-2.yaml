@@ -16,19 +16,19 @@ data:
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 잿빛 지대 · 엇갈린 우회로
-  description: 잿빛 지대 공용 전장. 엇갈린 우회로에서 중앙 진입과 측면 우회를 선택한다.
+  name: 잿빛 지대 · 식은 바위 곁
+  description: 잿빛 지대 공용 전투필드. 식은 바위 곁의 지면과 등록된 장식이 배치되어 있다.
   terrain:
   - aaaaaavaaaaa
-  - aaaabavaaaaa
-  - aaaabavaaaaa
-  - vvvvbvvvvvvv
   - aaaaaavaaaaa
   - aaaaaavaaaaa
-  - aaaaaavbaaaa
-  - aaaaaavbaaaa
-  - vvvvvvvbvvvv
+  - vvvvavvvvvvv
   - aaaaaavaaaaa
+  - aaaaaavaaaaa
+  - aaaaaavaaaaa
+  - aaaaaavaaaaa
+  - vvvvvvvavvvv
+  - aaaaaabaaaaa
   - aaaaaavaaaaa
   - aaaaaavaaaaa
   allySpawns:
@@ -49,19 +49,61 @@ data:
   - - 2
     - 6
   enemySpawns:
-  - - 9
-    - 3
-  - - 9
-    - 4
-  - - 9
-    - 5
-  - - 9
-    - 6
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: ashland-obstacle-1
+    kind: decoration
+    position:
+      column: 6
+      row: 9
+    textureKey: cinder-path-cooled-rocks-v1
+    role: obstacle
+    blockedCells:
+    - - 6
+      - 9
+  - id: ashland-scenery-1
+    kind: decoration
+    position:
+      column: 11
+      row: 2
+    textureKey: dry-branches-v1
+  - id: ashland-scenery-2
+    kind: decoration
+    position:
+      column: 11
+      row: 9
+    textureKey: fern-variant-1-v1
+  - id: ashland-scenery-3
+    kind: decoration
+    position:
+      column: 2
+      row: 11
+    textureKey: cinder-path-gray-green-shoots-v1
+  - id: ashland-scenery-4
+    kind: decoration
+    position:
+      column: 0
+      row: 7
+    textureKey: dry-branches-v1
+  - id: ashland-scenery-5
+    kind: decoration
+    position:
+      column: 1
+      row: 1
+    textureKey: fern-variant-1-v1

@@ -16,22 +16,21 @@ data:
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 곡창들 · 밭고랑 7
-  description: 밭고랑 사이로 진입한다. 서쪽 시작점 (1, 4)에서 동쪽 (9, 4)으로 향하는 최단 경로 하나는 중앙 열의 7번째 행을
-    지난다.
+  name: 곡창들 · 꽃이 핀 밭길 7
+  description: 밭길 주변에 꽃과 풀이 자란다.
   terrain:
-  - DDEEDDDDEEEE
-  - DDEEEDDDDDEE
-  - DDDEEEbDDDbb
-  - DDDDEEEbDDDb
-  - EDDbDDEbbEDD
-  - EEDbbDDbbEDD
-  - EEEbbDDDEEED
-  - DDEEbDDDDEbD
-  - DDDEbEDDDbbD
-  - DDDDEEDDDbbb
-  - EDDDEEDDDEbb
-  - EDDDEEDDDEED
+  - FFFFFHHDDDDD
+  - FFFFFHHDDDDD
+  - FFFFFHHDDDDD
+  - FFFFFHHDDDDD
+  - FFFFFHHDDDDD
+  - FFFFFDHHDDDD
+  - FFFFFDHHDDDD
+  - FFFFFDHHDDDD
+  - FFFFFDHHDDDD
+  - FFFFFDHHDDDD
+  - FFFFFHHDDDDD
+  - FFFFFHHDDDDD
   allySpawns:
   - - 1
     - 3
@@ -50,19 +49,63 @@ data:
   - - 2
     - 6
   enemySpawns:
-  - - 9
-    - 3
-  - - 9
-    - 4
-  - - 9
-    - 5
-  - - 9
-    - 6
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: granary-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 1
+    textureKey: dry-grass-variant-2-v1
+  - id: granary-scenery-2
+    kind: decoration
+    position:
+      column: 9
+      row: 1
+    textureKey: town-grainstead-white-field-daisy-v1
+  - id: granary-scenery-3
+    kind: decoration
+    position:
+      column: 11
+      row: 2
+    textureKey: granary-flats-ripe-wheat-v1
+  - id: granary-scenery-4
+    kind: decoration
+    position:
+      column: 2
+      row: 10
+    textureKey: town-grainstead-field-clover-cushion-v1
+  - id: granary-scenery-5
+    kind: decoration
+    position:
+      column: 8
+      row: 10
+    textureKey: dry-grass-v1
+  - id: granary-field-7-extra-1
+    kind: decoration
+    position:
+      column: 10
+      row: 1
+    textureKey: granary-flats-ripe-wheat-v1
+  - id: granary-field-7-extra-2
+    kind: decoration
+    position:
+      column: 0
+      row: 7
+    textureKey: granary-flats-ripe-wheat-v1

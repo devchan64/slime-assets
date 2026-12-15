@@ -17,20 +17,21 @@ data:
   - '000000000000'
   - '000000000000'
   name: 안개 호수 · 호숫가 갈대 지대 2
-  description: 호숫가 육지의 수풀과 바위 사이에서 이동한다.
+  description: 갈대와 고사리가 자라는 열린 호숫가 육지에서 이동한다.
+  obstacleLayout: explicit
   terrain:
   - gggggggggggg
   - gggggggggggg
   - gggggggggggg
-  - gggbbbgggggg
-  - gggtbbbggggg
-  - gggbbtbggggg
-  - ggggggbtbggg
-  - ggggggbbbggg
-  - ggggggtggggg
-  - ggggggggtbgg
-  - ggggggggbtgg
-  - gggggggggbgg
+  - gggggggggggg
+  - gggggggggggg
+  - gggggggggggg
+  - gggggggggggg
+  - gggggggggggg
+  - gggggggggggg
+  - gggggggggggg
+  - gggggggggggg
+  - gggggggggggg
   allySpawns:
   - - 1
     - 3
@@ -90,3 +91,27 @@ data:
       column: 6
       row: 11
     textureKey: town-low-reeds-v1
+  - id: natural-landscape-1
+    kind: decoration
+    position:
+      column: 4
+      row: 0
+    textureKey: town-reedhaven-reed-young-v1
+  - id: natural-landscape-2
+    kind: decoration
+    position:
+      column: 11
+      row: 2
+    textureKey: town-reedhaven-river-sedge-tuft-v1
+  - id: natural-landscape-3
+    kind: decoration
+    position:
+      column: 0
+      row: 9
+    textureKey: fern-clump-v1
+  - id: natural-landscape-4
+    kind: decoration
+    position:
+      column: 11
+      row: 10
+    textureKey: town-reedhaven-reed-young-v1

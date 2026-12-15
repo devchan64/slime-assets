@@ -16,22 +16,21 @@ data:
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 짠물둔덕 · 갯바위 지대 14
-  description: 갯바위 지대 사이로 진입한다. 서쪽 시작점 (1, 4)에서 동쪽 (9, 4)으로 향하는 최단 경로 하나는 중앙 열의 2번째 행을
-    지난다.
+  name: 짠물둔덕 · 소금밭 작업 통로 14
+  description: 상자와 소금통 사이로 여러 방향의 통로가 이어진다.
   terrain:
-  - vvvvuuuvvvvu
-  - vvvvuuuvvvvv
-  - vvbbvuuuvvvv
-  - uvvbbbuuuvvv
-  - uuvvbbbbbuvv
-  - uuuvvbvvbuuv
-  - uuuuvvvbbuuu
-  - vuuuuvvvvbuu
-  - vvuuuvvvvuuu
-  - vvvuuvvvvuuv
-  - vvvuuvvvbuuv
-  - vvvuuvvvbbuv
+  - vvvvvvvvvuuu
+  - vvvvvvvvvvuu
+  - vvvvtvvvvvvv
+  - vvvvvvvvtvvv
+  - vvvvvvvvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvvvvvvvv
+  - vvvvtvvvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvvvtvvvv
+  - vvvvvvvvvvvv
+  - vvvvvvvvvvvv
   allySpawns:
   - - 1
     - 3
@@ -50,19 +49,85 @@ data:
   - - 2
     - 6
   enemySpawns:
-  - - 9
-    - 3
-  - - 9
-    - 4
-  - - 9
-    - 5
-  - - 9
-    - 6
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: salt-obstacle-1
+    kind: decoration
+    position:
+      column: 4
+      row: 2
+    textureKey: town-rope-crates-v1
+    role: obstacle
+    blockedCells:
+    - - 4
+      - 2
+  - id: salt-obstacle-2
+    kind: decoration
+    position:
+      column: 8
+      row: 3
+    textureKey: town-salt-barrels-v1
+    role: obstacle
+    blockedCells:
+    - - 8
+      - 3
+  - id: salt-obstacle-3
+    kind: decoration
+    position:
+      column: 4
+      row: 7
+    textureKey: field-salt-flat-brine-barrel-1-v1
+    role: obstacle
+    blockedCells:
+    - - 4
+      - 7
+  - id: salt-obstacle-4
+    kind: decoration
+    position:
+      column: 7
+      row: 9
+    textureKey: town-delivery-crates-v1
+    role: obstacle
+    blockedCells:
+    - - 7
+      - 9
+  - id: salt-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 0
+    textureKey: pebble-shore-pebble-scatter-v1
+  - id: salt-scenery-2
+    kind: decoration
+    position:
+      column: 9
+      row: 0
+    textureKey: brine-bank-carrying-buckets-v1
+  - id: salt-scenery-3
+    kind: decoration
+    position:
+      column: 11
+      row: 5
+    textureKey: pebble-shore-pebble-scatter-v1
+  - id: salt-scenery-4
+    kind: decoration
+    position:
+      column: 0
+      row: 9
+    textureKey: field-pebble-shore-rope-coil-size-large-v1

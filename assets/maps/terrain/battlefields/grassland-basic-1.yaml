@@ -16,19 +16,19 @@ data:
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 초원 · 중앙 공터
-  description: 초원 공용 전장. 중앙 공터에서 중앙 진입과 측면 우회를 선택한다.
+  name: 초원 · 열매 수풀과 초원 수풀
+  description: 초원 공용 전투필드. 열매 수풀과 초원 수풀의 지면과 등록된 장식이 배치되어 있다.
   terrain:
   - ffffffffffff
   - fggggggfgggg
-  - fgggbbgfgggg
+  - fgggtggfgggg
   - fggggggfgggg
   - fggggggfgggg
   - ffffffffffff
   - fggggggfgggg
-  - fgggggbbgggg
+  - fggggggggggg
   - fggggggfgggg
-  - fggggggfgggg
+  - fggggggtgggg
   - fggggggfgggg
   - fggggggfgggg
   allySpawns:
@@ -49,19 +49,65 @@ data:
   - - 2
     - 6
   enemySpawns:
-  - - 9
-    - 3
-  - - 9
-    - 4
-  - - 9
-    - 5
-  - - 9
-    - 6
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: grassland-obstacle-1
+    kind: decoration
+    position:
+      column: 4
+      row: 2
+    textureKey: berry-shrub-v1
+    role: obstacle
+    blockedCells:
+    - - 4
+      - 2
+  - id: grassland-obstacle-2
+    kind: decoration
+    position:
+      column: 7
+      row: 9
+    textureKey: orchard-chunky-shrub-v1
+    role: obstacle
+    blockedCells:
+    - - 7
+      - 9
+  - id: grassland-scenery-1
+    kind: decoration
+    position:
+      column: 1
+      row: 0
+    textureKey: meadow-daisy-small-v1
+  - id: grassland-scenery-2
+    kind: decoration
+    position:
+      column: 3
+      row: 0
+    textureKey: yellow-dandelions-v1
+  - id: grassland-scenery-3
+    kind: decoration
+    position:
+      column: 10
+      row: 2
+    textureKey: wildflower-clump-v1
+  - id: grassland-scenery-4
+    kind: decoration
+    position:
+      column: 11
+      row: 7
+    textureKey: meadow-daisy-small-v1

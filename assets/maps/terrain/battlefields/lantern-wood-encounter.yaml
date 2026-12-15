@@ -16,8 +16,8 @@ data:
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 등불 숲 조우 전장
-  description: 작은 숲섬을 잇는 굽은 밝은 길 — 중앙 진입과 측면 우회를 선택
+  name: 등불 숲 조우 전투필드
+  description: 인접한 그루터기와 버섯 주변으로 펼쳐진 숲 전투필드.
   terrain:
   - llllllllllll
   - llllllllllll
@@ -42,10 +42,56 @@ data:
     - 6
   enemySpawns:
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: lantern-wood-legacy-obstacle-1
+    kind: decoration
+    position:
+      column: 4
+      row: 2
+    textureKey: old-stump-v1
+    role: obstacle
+    blockedCells:
+    - - 4
+      - 2
+  - id: lantern-wood-legacy-obstacle-2
+    kind: decoration
+    position:
+      column: 5
+      row: 2
+    textureKey: stump-variant-2-v1
+    role: obstacle
+    blockedCells:
+    - - 5
+      - 2
+  - id: lantern-wood-legacy-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 1
+    textureKey: mushroom-cluster-v1
+  - id: lantern-wood-legacy-scenery-2
+    kind: decoration
+    position:
+      column: 8
+      row: 1
+    textureKey: fern-variant-1-v1
+  - id: lantern-wood-legacy-scenery-3
+    kind: decoration
+    position:
+      column: 4
+      row: 9
+    textureKey: mushroom-variant-2-v1
+  - id: lantern-wood-legacy-scenery-4
+    kind: decoration
+    position:
+      column: 11
+      row: 10
+    textureKey: mushroom-cluster-v1

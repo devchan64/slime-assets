@@ -16,16 +16,16 @@ data:
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 갈대 여울 조우 전장
-  description: 북서·남동 수역 사이 마른 대각 둑 — 중앙 진입과 측면 우회를 선택
+  name: 갈대 여울 조우 전투필드
+  description: 지형과 식생이 드러나는 열린 조우 전투필드.
   terrain:
   - uuuuuuuuuuuu
   - uuuuuuuuuuuu
-  - uuuubbuuuuuu
-  - uuuuubuuuuuu
   - uuuuuuuuuuuu
   - uuuuuuuuuuuu
-  - uuuuuubuuuuu
+  - uuuuuuuuuuuu
+  - uuuuuuuuuuuu
+  - uuuuuuuuuuuu
   - uuuffffffuuu
   - uuuuuuuuuuuu
   - uuuuuuuuuuuu
@@ -42,10 +42,36 @@ data:
     - 6
   enemySpawns:
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: reed-crossing-legacy-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 2
+    textureKey: town-reedhaven-reed-windswept-v1
+  - id: reed-crossing-legacy-scenery-2
+    kind: decoration
+    position:
+      column: 7
+      row: 1
+    textureKey: town-low-reeds-v1
+  - id: reed-crossing-legacy-scenery-3
+    kind: decoration
+    position:
+      column: 2
+      row: 10
+    textureKey: town-reedhaven-reed-tall-v1
+  - id: reed-crossing-legacy-scenery-4
+    kind: decoration
+    position:
+      column: 11
+      row: 8
+    textureKey: town-reedhaven-reed-windswept-v1

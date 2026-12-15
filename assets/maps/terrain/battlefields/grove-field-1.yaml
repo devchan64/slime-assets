@@ -6,29 +6,28 @@ data:
   elevations:
   - '000000000000'
   - '000000000000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
   - '000000000000'
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 푸른 숲 · 숲섬 1
-  description: 숲섬 사이로 진입한다. 서쪽 시작점 (1, 4)에서 동쪽 (9, 4)으로 향하는 최단 경로 하나는 중앙 열의 4번째 행을
-    지난다.
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  name: 푸른 숲 · 그루터기와 고사리 1
+  description: 숲 가장자리의 그루터기와 고사리 주변으로 이동한다.
   terrain:
-  - llllllmmmlll
+  - ylllllmmmlll
   - lllllllmmmll
-  - mmmlllllmbtb
-  - mmmmmllllmmm
-  - mmmbtmlllmmm
-  - lllbybmllllm
-  - lllbmmmlbmll
-  - mlbtmbtbbtll
-  - mmmllbymmbll
+  - mmmlllllmmmm
+  - mmmmmtlllmmm
+  - mmmlmmlllmmm
+  - llllmmmllllm
+  - lllmmmmllmll
+  - mlmmmlllllll
+  - mmmlllltmlll
   - mmmllllmmmmm
   - lmmmllllmmmm
   - llmmmlllllll
@@ -50,19 +49,81 @@ data:
   - - 2
     - 6
   enemySpawns:
-  - - 9
-    - 3
-  - - 9
-    - 4
-  - - 9
-    - 5
-  - - 9
-    - 6
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: grove-obstacle-1
+    kind: decoration
+    position:
+      column: 0
+      row: 0
+    textureKey: old-stump-v1
+    role: obstacle
+    blockedCells:
+    - - 0
+      - 0
+  - id: grove-obstacle-2
+    kind: decoration
+    position:
+      column: 5
+      row: 3
+    textureKey: orchard-chunky-shrub-v1
+    role: obstacle
+    blockedCells:
+    - - 5
+      - 3
+  - id: grove-obstacle-3
+    kind: decoration
+    position:
+      column: 7
+      row: 8
+    textureKey: orchard-chunky-shrub-v1
+    role: obstacle
+    blockedCells:
+    - - 7
+      - 8
+  - id: grove-scenery-1
+    kind: decoration
+    position:
+      column: 7
+      row: 0
+    textureKey: fern-clump-v1
+  - id: grove-scenery-2
+    kind: decoration
+    position:
+      column: 11
+      row: 3
+    textureKey: fern-variant-2-v1
+  - id: grove-scenery-3
+    kind: decoration
+    position:
+      column: 0
+      row: 9
+    textureKey: broadleaf-weed-v1
+  - id: grove-scenery-4
+    kind: decoration
+    position:
+      column: 5
+      row: 10
+    textureKey: fern-variant-3-v1
+  - id: grove-scenery-5
+    kind: decoration
+    position:
+      column: 10
+      row: 11
+    textureKey: wildflower-clump-v1

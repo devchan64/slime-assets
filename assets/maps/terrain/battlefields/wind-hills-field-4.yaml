@@ -4,34 +4,33 @@ data:
   rows: 12
   terrainMovementVersion: 2
   elevations:
-  - '001122221100'
-  - '001122221100'
-  - '001122221100'
-  - '001122221100'
-  - '001122221100'
-  - '001122221100'
-  - '001122221100'
-  - '001122221100'
-  - '001122221100'
-  - '001122221100'
-  - '001122221100'
-  - '001122221100'
-  name: 바람 구릉 · 바람 능선 4
-  description: 바람 능선 사이로 진입한다. 서쪽 시작점 (1, 4)에서 동쪽 (9, 4)으로 향하는 최단 경로 하나는 중앙 열의 4번째
-    행을 지난다.
+  - '000000000001'
+  - '000000000011'
+  - '000000000011'
+  - '000000000011'
+  - '000000000112'
+  - '000000000112'
+  - '000000000112'
+  - '000000000112'
+  - '000000000112'
+  - '000000000011'
+  - '000000000011'
+  - '000000000011'
+  name: 바람 구릉 · 열린 바람길 4
+  description: 넓은 구릉길 가장자리에서 풀이 바람에 눕는다.
   terrain:
-  - BBBBsssBBBBB
-  - BBBBBsssssss
-  - BBBBBBssssss
-  - sssBBBBBssBB
-  - sssbbBBBBBBb
-  - BBsbsBBbbBBB
-  - BBBssbbbbBBs
-  - BBBBbbbbbbss
-  - BBBBBsbsssss
-  - ssBBBBBBBBBB
-  - sssBBBBBBBBB
-  - ssssBBBBBBBB
+  - AAAAAAHAAAAA
+  - AAAAAAHAAAAA
+  - AAAAAAHAAAAA
+  - AAAAAAHAAAAA
+  - AAAAAAHAAAAA
+  - AAAAAAHAAAAA
+  - AAAAAAHAAAAA
+  - AAAAAAHAAAAA
+  - AAAAAAHAAAAA
+  - AAAAAAHAAAAA
+  - AAAAAAHAAAAA
+  - AAAAAAHAAAAA
   allySpawns:
   - - 1
     - 3
@@ -50,19 +49,57 @@ data:
   - - 2
     - 6
   enemySpawns:
-  - - 9
-    - 3
-  - - 9
-    - 4
-  - - 9
-    - 5
-  - - 9
-    - 6
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: wind-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 0
+    textureKey: town-saltford-wind-bent-sedge-v1
+  - id: wind-scenery-2
+    kind: decoration
+    position:
+      column: 6
+      row: 1
+    textureKey: seed-grass-variant-2-v1
+  - id: wind-scenery-3
+    kind: decoration
+    position:
+      column: 10
+      row: 2
+    textureKey: wind-hills-windswept-grass-v1
+  - id: wind-scenery-4
+    kind: decoration
+    position:
+      column: 0
+      row: 8
+    textureKey: seed-grass-v1
+  - id: wind-scenery-5
+    kind: decoration
+    position:
+      column: 5
+      row: 10
+    textureKey: seed-grass-variant-3-v1
+  - id: wind-scenery-6
+    kind: decoration
+    position:
+      column: 10
+      row: 11
+    textureKey: town-saltford-wind-bent-sedge-v1

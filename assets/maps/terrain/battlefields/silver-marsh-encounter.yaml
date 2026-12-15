@@ -16,15 +16,15 @@ data:
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 은빛 습지 조우 전장
-  description: 작은 수면 웅덩이가 모인 갈대섬 — 중앙 진입과 측면 우회를 선택
+  name: 은빛 습지 조우 전투필드
+  description: 은빛 갈대와 습지 수풀이 자라는 마른 지면 전투필드.
   terrain:
   - eeeeeeeeeeee
   - eeeebeeeeeee
   - eeeeeeeeeeee
   - eeeeeeeeeeee
-  - eeeebeebeeee
-  - eeeebeebeeee
+  - eeeeeeeeeeee
+  - eeeeeeebeeee
   - eeeeeeeeeeee
   - eeeppppppeee
   - eeeeeeeeeeee
@@ -42,10 +42,56 @@ data:
     - 6
   enemySpawns:
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: silver-marsh-legacy-obstacle-1
+    kind: decoration
+    position:
+      column: 4
+      row: 1
+    textureKey: town-reedhaven-water-mint-bush-v1
+    role: obstacle
+    blockedCells:
+    - - 4
+      - 1
+  - id: silver-marsh-legacy-obstacle-2
+    kind: decoration
+    position:
+      column: 7
+      row: 5
+    textureKey: town-reedhaven-willow-leaf-shrub-v1
+    role: obstacle
+    blockedCells:
+    - - 7
+      - 5
+  - id: silver-marsh-legacy-scenery-1
+    kind: decoration
+    position:
+      column: 1
+      row: 0
+    textureKey: silver-marsh-silver-reed-v1
+  - id: silver-marsh-legacy-scenery-2
+    kind: decoration
+    position:
+      column: 8
+      row: 2
+    textureKey: town-reedhaven-reed-flower-clump-v1
+  - id: silver-marsh-legacy-scenery-3
+    kind: decoration
+    position:
+      column: 3
+      row: 9
+    textureKey: town-reedhaven-blue-marsh-iris-v1
+  - id: silver-marsh-legacy-scenery-4
+    kind: decoration
+    position:
+      column: 11
+      row: 10
+    textureKey: silver-marsh-silver-reed-v1

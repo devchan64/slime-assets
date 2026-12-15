@@ -16,16 +16,16 @@ data:
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 토끼풀 언덕 조우 전장
-  description: 꽃이 둘러싼 세 잎 모양 공터 — 중앙 진입과 측면 우회를 선택
+  name: 토끼풀 언덕 조우 전투필드
+  description: 토끼풀 사이의 낮은 수풀을 돌아가는 조우 전투필드.
   terrain:
   - ffffffffffff
   - fffbffffffff
   - ffffffffffff
-  - fffffbbfffff
+  - ffffffffffff
   - fffppppppfff
   - ffffffffffff
-  - fffffbbfffff
+  - ffffffbfffff
   - ffffffffffff
   - ffffffffffff
   - ffffffffffff
@@ -42,10 +42,56 @@ data:
     - 6
   enemySpawns:
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: clover-bank-legacy-obstacle-1
+    kind: decoration
+    position:
+      column: 3
+      row: 1
+    textureKey: town-grainstead-hazel-leaf-shrub-v1
+    role: obstacle
+    blockedCells:
+    - - 3
+      - 1
+  - id: clover-bank-legacy-obstacle-2
+    kind: decoration
+    position:
+      column: 6
+      row: 6
+    textureKey: orchard-chunky-shrub-v1
+    role: obstacle
+    blockedCells:
+    - - 6
+      - 6
+  - id: clover-bank-legacy-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 1
+    textureKey: clover-variant-1-v1
+  - id: clover-bank-legacy-scenery-2
+    kind: decoration
+    position:
+      column: 8
+      row: 2
+    textureKey: wildflower-clump-v1
+  - id: clover-bank-legacy-scenery-3
+    kind: decoration
+    position:
+      column: 2
+      row: 10
+    textureKey: clover-variant-3-v1
+  - id: clover-bank-legacy-scenery-4
+    kind: decoration
+    position:
+      column: 10
+      row: 11
+    textureKey: clover-variant-1-v1

@@ -17,17 +17,18 @@ data:
   - '000000000000'
   - '000000000000'
   name: 안개 호수 · 육지 공터와 길 5
-  description: 열린 육지에서 바위와 통로를 이용한다.
+  description: 갈대와 풀 사이에 흙길이 지나가는 열린 육지 전투필드.
+  obstacleLayout: explicit
   terrain:
   - gggggggggggg
-  - gggbgggggggg
-  - gggbbggggggg
   - gggggggggggg
-  - ggggbbgggggg
-  - ggggggbggggg
-  - ggggggbggggb
-  - ggggggggbggg
-  - gggggggggggg
+  - HHHggggggggg
+  - gHHHHggggggg
+  - gggHHHHggggg
+  - gggggHHHHggg
+  - gggggggHHHHg
+  - gggggggggHHH
+  - gggggggggggH
   - gggggggggggg
   - gggggggggggg
   - gggggggggggg
@@ -65,3 +66,28 @@ data:
     - 7
   - - 10
     - 8
+  objects:
+  - id: mist-landscape-1
+    kind: decoration
+    position:
+      column: 0
+      row: 0
+    textureKey: town-low-reeds-v1
+  - id: mist-landscape-2
+    kind: decoration
+    position:
+      column: 10
+      row: 1
+    textureKey: town-reedhaven-river-sedge-tuft-v1
+  - id: natural-landscape-1
+    kind: decoration
+    position:
+      column: 4
+      row: 0
+    textureKey: fern-clump-v1
+  - id: natural-landscape-2
+    kind: decoration
+    position:
+      column: 11
+      row: 9
+    textureKey: town-reedhaven-reed-young-v1

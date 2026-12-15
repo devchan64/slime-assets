@@ -16,17 +16,17 @@ data:
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 물가·염습지 · 쌍갈래 통로
-  description: 물가·염습지 공용 전장. 쌍갈래 통로에서 중앙 진입과 측면 우회를 선택한다.
+  name: 물가·염습지 · 열린 염생 풀밭
+  description: 물가·염습지 공용 전투필드. 열린 염생 풀밭의 지면과 등록된 장식이 배치되어 있다.
   terrain:
   - vvvvvuvvvvvv
   - uuuuuuuuuuuu
-  - vvvvvbbvvvvv
-  - vvvvvbbvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvvvvvvvv
   - vvvvvuvvvvvv
   - vvvvvuvvvvvv
-  - uuuuubbuuuuu
-  - vvvvvbbvvvvv
+  - uuuuuvvuuuuu
+  - vvvvvvvvvvvv
   - vvvvvuvvvvvv
   - vvvvvuvvvvvv
   - vvvvvuvvvvvv
@@ -49,19 +49,57 @@ data:
   - - 2
     - 6
   enemySpawns:
-  - - 9
-    - 3
-  - - 9
-    - 4
-  - - 9
-    - 5
-  - - 9
-    - 6
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: shore-scenery-1
+    kind: decoration
+    position:
+      column: 2
+      row: 10
+    textureKey: town-saltford-wind-bent-sedge-v1
+  - id: shore-scenery-2
+    kind: decoration
+    position:
+      column: 8
+      row: 11
+    textureKey: town-reedhaven-river-sedge-tuft-v1
+  - id: shore-scenery-3
+    kind: decoration
+    position:
+      column: 0
+      row: 1
+    textureKey: town-low-reeds-v1
+  - id: shore-scenery-4
+    kind: decoration
+    position:
+      column: 1
+      row: 1
+    textureKey: town-saltford-wind-bent-sedge-v1
+  - id: shore-scenery-5
+    kind: decoration
+    position:
+      column: 9
+      row: 0
+    textureKey: town-reedhaven-river-sedge-tuft-v1
+  - id: shore-scenery-6
+    kind: decoration
+    position:
+      column: 11
+      row: 6
+    textureKey: town-low-reeds-v1

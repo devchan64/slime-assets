@@ -6,32 +6,31 @@ data:
   elevations:
   - '000000000000'
   - '000000000000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
   - '000000000000'
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 마른 개울 · 마른 물굽이 2
-  description: 마른 물굽이 사이로 진입한다. 서쪽 시작점 (1, 4)에서 동쪽 (9, 4)으로 향하는 최단 경로 하나는 중앙 열의 4번째
-    행을 지난다.
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  name: 마른 개울 · 마른 풀 공터 2
+  description: 마른 풀이 흩어져 자라는 통행 가능한 개울 바닥이다.
   terrain:
-  - RRRRvvRRRRvv
-  - RRRRvvRRRRvv
-  - RRRRvvvRRRRv
-  - vRRRRvvvRRRv
-  - vvRRRbvvRRRR
-  - vvvRRRbbvRRR
-  - vvvRRRRvvvRR
-  - RvvvRRRvbvRR
-  - RvvvRRRbbvRR
-  - RvvvRRbbbRRR
-  - RvvRRRbbvRRR
-  - RvvRRRbvvRRR
+  - RRRRRRRRRRRR
+  - RRRRRRRRRRRR
+  - RRRRRRRRRRRR
+  - RRRRRRRRRRRR
+  - RRRRRRRRRRRR
+  - RRRRRRRRRRRR
+  - RRRRRRRRRRRR
+  - RRRRRRRRRRRR
+  - RRRRRRRRRRRR
+  - RRRRRRRRRRRR
+  - RRRRRRRRRRRR
+  - RRRRRRRRRRRR
   allySpawns:
   - - 1
     - 3
@@ -50,19 +49,57 @@ data:
   - - 2
     - 6
   enemySpawns:
-  - - 9
-    - 3
-  - - 9
-    - 4
-  - - 9
-    - 5
-  - - 9
-    - 6
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: dry-creek-scenery-1
+    kind: decoration
+    position:
+      column: 1
+      row: 0
+    textureKey: dry-grass-variant-3-v1
+  - id: dry-creek-scenery-2
+    kind: decoration
+    position:
+      column: 6
+      row: 1
+    textureKey: dry-grass-variant-2-v1
+  - id: dry-creek-scenery-3
+    kind: decoration
+    position:
+      column: 10
+      row: 2
+    textureKey: town-stonewarm-dry-golden-grass-v1
+  - id: dry-creek-scenery-4
+    kind: decoration
+    position:
+      column: 0
+      row: 8
+    textureKey: dry-grass-variant-1-v1
+  - id: dry-creek-scenery-5
+    kind: decoration
+    position:
+      column: 5
+      row: 10
+    textureKey: dry-grass-v1
+  - id: dry-creek-scenery-6
+    kind: decoration
+    position:
+      column: 10
+      row: 11
+    textureKey: mill-ridge-rooted-grass-v1

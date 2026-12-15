@@ -16,15 +16,15 @@ data:
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 바람 구릉 조우 전장
-  description: 비껴 놓인 세 돌 능선 — 중앙 진입과 측면 우회를 선택
+  name: 바람 구릉 조우 전투필드
+  description: 바람에 눕는 풀과 떨어진 바위가 있는 열린 구릉 전투필드.
   terrain:
   - ssssssssssss
   - sssffffffsss
-  - ssbsssssssss
+  - ssbbssssssss
   - ssssssssssss
-  - ssssbssbssss
-  - ssssbssbssss
+  - ssssssssssss
+  - sssssssbssss
   - ssssssssssss
   - ssssssssssss
   - ssssssssssss
@@ -42,10 +42,58 @@ data:
     - 6
   enemySpawns:
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: wind-hills-legacy-obstacle-1
+    kind: decoration
+    position:
+      column: 2
+      row: 2
+    textureKey: mill-ridge-weathered-rock-v1
+    role: obstacle
+    blockedCells:
+    - - 2
+      - 2
+    - - 3
+      - 2
+  - id: wind-hills-legacy-obstacle-2
+    kind: decoration
+    position:
+      column: 7
+      row: 5
+    textureKey: town-stonewarm-silver-sage-shrub-v1
+    role: obstacle
+    blockedCells:
+    - - 7
+      - 5
+  - id: wind-hills-legacy-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 1
+    textureKey: wind-hills-windswept-grass-v1
+  - id: wind-hills-legacy-scenery-2
+    kind: decoration
+    position:
+      column: 8
+      row: 2
+    textureKey: town-saltford-wind-bent-sedge-v1
+  - id: wind-hills-legacy-scenery-3
+    kind: decoration
+    position:
+      column: 3
+      row: 10
+    textureKey: seed-grass-v1
+  - id: wind-hills-legacy-scenery-4
+    kind: decoration
+    position:
+      column: 11
+      row: 9
+    textureKey: wind-hills-windswept-grass-v1

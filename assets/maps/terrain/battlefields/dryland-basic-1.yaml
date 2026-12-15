@@ -16,18 +16,18 @@ data:
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 건조지 · 중앙 공터
-  description: 건조지 공용 전장. 중앙 공터에서 중앙 진입과 측면 우회를 선택한다.
+  name: 건조지 · 석회암과 마른 관목
+  description: 건조지 공용 전투필드. 석회암과 마른 관목의 지면과 등록된 장식이 배치되어 있다.
   terrain:
   - vvvvvvvvvvvv
   - vRRRRRRvRRRR
-  - vRRRbbRvRRRR
+  - vRRRRbbvRRRR
   - vRRRRRRvRRRR
   - vRRRRRRvRRRR
   - vvvvvvvvvvvv
   - vRRRRRRvRRRR
-  - vRRRRRbbRRRR
-  - vRRRRRRvRRRR
+  - vRRRRRRRRRRR
+  - vRRRRRbvRRRR
   - vRRRRRRvRRRR
   - vRRRRRRvRRRR
   - vRRRRRRvRRRR
@@ -49,19 +49,67 @@ data:
   - - 2
     - 6
   enemySpawns:
-  - - 9
-    - 3
-  - - 9
-    - 4
-  - - 9
-    - 5
-  - - 9
-    - 6
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: dryland-obstacle-1
+    kind: decoration
+    position:
+      column: 5
+      row: 2
+    textureKey: mill-ridge-weathered-rock-v1
+    role: obstacle
+    blockedCells:
+    - - 5
+      - 2
+    - - 6
+      - 2
+  - id: dryland-obstacle-2
+    kind: decoration
+    position:
+      column: 6
+      row: 8
+    textureKey: orchard-chunky-dryshrub-v1
+    role: obstacle
+    blockedCells:
+    - - 6
+      - 8
+  - id: dryland-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 1
+    textureKey: dry-grass-variant-1-v1
+  - id: dryland-scenery-2
+    kind: decoration
+    position:
+      column: 4
+      row: 0
+    textureKey: dry-branches-v1
+  - id: dryland-scenery-3
+    kind: decoration
+    position:
+      column: 10
+      row: 2
+    textureKey: town-stonewarm-dry-golden-grass-v1
+  - id: dryland-scenery-4
+    kind: decoration
+    position:
+      column: 11
+      row: 6
+    textureKey: dry-grass-variant-1-v1

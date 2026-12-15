@@ -16,17 +16,17 @@ data:
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 강모 능선 조우 전장
-  description: 두 세로 능선과 중앙 횡단 틈 — 중앙 진입과 측면 우회를 선택
+  name: 강모 능선 조우 전투필드
+  description: 건조한 능선의 바위와 낮은 마른 수풀을 돌아가는 조우 전투필드.
   terrain:
   - ssssssssssss
   - ssbppppppsss
-  - sssssbssssss
   - ssssssssssss
   - ssssssssssss
   - ssssssssssss
   - ssssssssssss
-  - sssssbssssss
+  - ssssssssssss
+  - ssssssssssss
   - sssssbssssss
   - ssssssssssss
   - ssssssssssss
@@ -42,10 +42,56 @@ data:
     - 6
   enemySpawns:
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: boar-ridge-legacy-obstacle-1
+    kind: decoration
+    position:
+      column: 2
+      row: 1
+    textureKey: cinder-path-cooled-rocks-v1
+    role: obstacle
+    blockedCells:
+    - - 2
+      - 1
+  - id: boar-ridge-legacy-obstacle-2
+    kind: decoration
+    position:
+      column: 5
+      row: 8
+    textureKey: orchard-chunky-dryshrub-v1
+    role: obstacle
+    blockedCells:
+    - - 5
+      - 8
+  - id: boar-ridge-legacy-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 0
+    textureKey: dry-grass-v1
+  - id: boar-ridge-legacy-scenery-2
+    kind: decoration
+    position:
+      column: 7
+      row: 2
+    textureKey: orchard-chunky-grass-v1
+  - id: boar-ridge-legacy-scenery-3
+    kind: decoration
+    position:
+      column: 3
+      row: 9
+    textureKey: sapling-variant-1-v1
+  - id: boar-ridge-legacy-scenery-4
+    kind: decoration
+    position:
+      column: 11
+      row: 9
+    textureKey: dry-grass-v1

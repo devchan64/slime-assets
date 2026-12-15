@@ -16,18 +16,18 @@ data:
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 물가·염습지 · 엇갈린 우회로
-  description: 물가·염습지 공용 전장. 엇갈린 우회로에서 중앙 진입과 측면 우회를 선택한다.
+  name: 물가·염습지 · 소금통 곁의 물가
+  description: 물가·염습지 공용 전투필드. 소금통 곁의 물가의 지면과 등록된 장식이 배치되어 있다.
   terrain:
   - vvvvvvuvvvvv
-  - vvvvbvuvvvvv
-  - vvvvbvuvvvvv
-  - uuuubuuuuuuu
   - vvvvvvuvvvvv
   - vvvvvvuvvvvv
-  - vvvvvvubvvvv
-  - vvvvvvubvvvv
-  - uuuuuuubuuuu
+  - uuuuvutuuuuu
+  - vvvvvvuvvvvv
+  - vvvvvvuvvvvv
+  - vvvvvvuvvvvv
+  - vvvvvvuvvvvv
+  - uuuuuuuvuuuu
   - vvvvvvuvvvvv
   - vvvvvvuvvvvv
   - vvvvvvuvvvvv
@@ -49,19 +49,61 @@ data:
   - - 2
     - 6
   enemySpawns:
-  - - 9
-    - 3
-  - - 9
-    - 4
-  - - 9
-    - 5
-  - - 9
-    - 6
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: shore-obstacle-1
+    kind: decoration
+    position:
+      column: 6
+      row: 3
+    textureKey: field-salt-flat-brine-barrel-1-v1
+    role: obstacle
+    blockedCells:
+    - - 6
+      - 3
+  - id: shore-scenery-1
+    kind: decoration
+    position:
+      column: 9
+      row: 0
+    textureKey: town-low-reeds-v1
+  - id: shore-scenery-2
+    kind: decoration
+    position:
+      column: 11
+      row: 6
+    textureKey: town-saltford-wind-bent-sedge-v1
+  - id: shore-scenery-3
+    kind: decoration
+    position:
+      column: 2
+      row: 10
+    textureKey: town-reedhaven-river-sedge-tuft-v1
+  - id: shore-scenery-4
+    kind: decoration
+    position:
+      column: 8
+      row: 11
+    textureKey: town-low-reeds-v1
+  - id: shore-scenery-5
+    kind: decoration
+    position:
+      column: 0
+      row: 1
+    textureKey: town-saltford-wind-bent-sedge-v1

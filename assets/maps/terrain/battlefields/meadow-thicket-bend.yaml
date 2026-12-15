@@ -4,29 +4,29 @@ data:
   columns: 12
   rows: 12
   elevations:
-  - '111110000000'
-  - '111110000000'
-  - '111110000000'
-  - '111110000000'
-  - '111110000000'
-  - '000000011111'
-  - '000000011111'
-  - '000000011111'
-  - '000000011111'
-  - '000000011111'
-  - '000000011111'
-  - '000000011111'
+  - '000000000000'
+  - '000111110000'
+  - '001111111100'
+  - '011111111110'
+  - '001111111110'
+  - '001111111110'
+  - '001111111110'
+  - '011111111110'
+  - '011111111100'
+  - '011111111100'
+  - '001111111000'
+  - '000111110000'
   name: 수풀 굽잇길
-  description: 서로 반대편에 열린 수풀 틈을 돌아 전진하는 전장.
+  description: 서로 반대편에 열린 수풀 틈을 돌아 전진하는 전투필드.
   terrain:
   - ffgggggffggg
   - ggggtffggggg
-  - gggftggtggff
-  - gffgtppppppp
-  - fgggtpftgggg
-  - ggggtpgtgggf
-  - ppppppgtgffg
-  - ffggtggtfggg
+  - gggfggggggff
+  - gffggHHHHHHH
+  - fgggtHfggggg
+  - gggggHgtgggf
+  - HHHHHHgggffg
+  - ffggggggfggg
   - gggggfftgggg
   - gggffgggggff
   - gggffgggggff
@@ -42,10 +42,70 @@ data:
     - 6
   enemySpawns:
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: meadow-thicket-bend-obstacle-1
+    kind: decoration
+    position:
+      column: 4
+      row: 1
+    textureKey: berry-shrub-v1
+    role: obstacle
+    blockedCells:
+    - - 4
+      - 1
+  - id: meadow-thicket-bend-obstacle-2
+    kind: decoration
+    position:
+      column: 4
+      row: 4
+    textureKey: orchard-chunky-shrub-v1
+    role: obstacle
+    blockedCells:
+    - - 4
+      - 4
+  - id: meadow-thicket-bend-obstacle-3
+    kind: decoration
+    position:
+      column: 7
+      row: 5
+    textureKey: old-stump-v1
+    role: obstacle
+    blockedCells:
+    - - 7
+      - 5
+  - id: meadow-thicket-bend-obstacle-4
+    kind: decoration
+    position:
+      column: 7
+      row: 8
+    textureKey: orchard-chunky-shrub-v1
+    role: obstacle
+    blockedCells:
+    - - 7
+      - 8
+  - id: meadow-thicket-bend-scenery-1
+    kind: decoration
+    position:
+      column: 1
+      row: 1
+    textureKey: meadow-daisy-small-v1
+  - id: meadow-thicket-bend-scenery-2
+    kind: decoration
+    position:
+      column: 10
+      row: 2
+    textureKey: wildflower-clump-v1
+  - id: meadow-thicket-bend-scenery-3
+    kind: decoration
+    position:
+      column: 3
+      row: 10
+    textureKey: yellow-dandelions-v1

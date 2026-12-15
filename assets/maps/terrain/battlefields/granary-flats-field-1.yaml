@@ -16,22 +16,21 @@ data:
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 곡창들 · 밭고랑 1
-  description: 밭고랑 사이로 진입한다. 서쪽 시작점 (1, 4)에서 동쪽 (9, 4)으로 향하는 최단 경로 하나는 중앙 열의 4번째 행을
-    지난다.
+  name: 곡창들 · 익은 밭과 곡식단 1
+  description: 익은 밀밭 곁의 곡식단과 포대를 돌아간다.
   terrain:
-  - EEDDDEDDDEEE
-  - DEEDDEEDDDEE
-  - DEEDDEEbDDDD
-  - DDEbbDEEbDDD
-  - DDEbbbDEEEEE
-  - bDEEbbbDDEEE
-  - DDDEEDbDDDDD
-  - EDDEEEEbbDDD
-  - EDDbbEEbbbED
-  - EEDDDbDDbbEE
-  - EEEEDDbDDbEE
-  - DDEEEEbbDDDE
+  - DDDDDDDDDFFF
+  - DDDDDDDDDFFF
+  - DDDDDbDDDFFF
+  - DDDDDDDDDFFF
+  - DDDDDDDDDFFF
+  - DDDDDDDDDDFF
+  - DDDDDDDDDDFF
+  - DDDDDDDDDDFF
+  - DDDDDDDFDDFF
+  - DDDDDDDDDDFF
+  - DDDDDDDDbFFF
+  - DDDDDDDDDFFF
   allySpawns:
   - - 1
     - 3
@@ -50,19 +49,95 @@ data:
   - - 2
     - 6
   enemySpawns:
-  - - 9
-    - 3
-  - - 9
-    - 4
-  - - 9
-    - 5
-  - - 9
-    - 6
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: granary-obstacle-1
+    kind: decoration
+    position:
+      column: 5
+      row: 2
+    textureKey: town-straw-sheaves-v1
+    role: obstacle
+    blockedCells:
+    - - 5
+      - 2
+  - id: granary-obstacle-2
+    kind: decoration
+    position:
+      column: 8
+      row: 10
+    textureKey: town-grain-sacks-v1
+    role: obstacle
+    blockedCells:
+    - - 8
+      - 10
+  - id: granary-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 1
+    textureKey: granary-flats-ripe-wheat-v1
+  - id: granary-scenery-2
+    kind: decoration
+    position:
+      column: 9
+      row: 1
+    textureKey: town-grainstead-white-field-daisy-v1
+  - id: granary-scenery-3
+    kind: decoration
+    position:
+      column: 11
+      row: 8
+    textureKey: dry-grass-variant-1-v1
+  - id: granary-scenery-4
+    kind: decoration
+    position:
+      column: 2
+      row: 10
+    textureKey: town-grainstead-field-clover-cushion-v1
+  - id: granary-field-1-extra-1
+    kind: decoration
+    position:
+      column: 2
+      row: 0
+    textureKey: granary-flats-ripe-wheat-v1
+  - id: granary-field-1-extra-2
+    kind: decoration
+    position:
+      column: 3
+      row: 1
+    textureKey: granary-flats-ripe-wheat-v1
+  - id: granary-field-1-extra-3
+    kind: decoration
+    position:
+      column: 0
+      row: 3
+    textureKey: town-grainstead-golden-meadow-tuft-v1
+  - id: granary-field-1-extra-4
+    kind: decoration
+    position:
+      column: 4
+      row: 9
+    textureKey: granary-flats-ripe-wheat-v1
+  - id: granary-field-1-extra-5
+    kind: decoration
+    position:
+      column: 6
+      row: 10
+    textureKey: granary-flats-ripe-wheat-v1

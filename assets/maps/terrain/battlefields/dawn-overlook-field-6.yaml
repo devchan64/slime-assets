@@ -4,34 +4,33 @@ data:
   rows: 12
   terrainMovementVersion: 2
   elevations:
-  - '001122221100'
-  - '001122221100'
-  - '001122221100'
-  - '001122221100'
-  - '001122221100'
-  - '001122221100'
-  - '001122221100'
-  - '001122221100'
-  - '001122221100'
-  - '001122221100'
-  - '001122221100'
-  - '001122221100'
-  name: 새벽 전망대 · 전망대 바위턱 6
-  description: 전망대 바위턱 사이로 진입한다. 서쪽 시작점 (1, 4)에서 동쪽 (9, 4)으로 향하는 최단 경로 하나는 중앙 열의 2번째
-    행을 지난다.
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  name: 새벽 전망대 · 열린 전망대 길 6
+  description: 전망대로 이어지는 길가에 풀과 작은 돌이 놓여 있다.
   terrain:
-  - BBBBssBBssBB
-  - sBBBssBBssBB
-  - ssBBbsBBBsBB
-  - BssBbbbBBssB
-  - BssBbbbBBsss
-  - BssBbbsBBBss
-  - BssBbssbBBBB
-  - BssBBBbbbBBB
-  - BBsBBBbbbssB
-  - BBssBBbbbsss
-  - BBBsssBbBBBs
-  - BBBBsssbbBBB
+  - JJJJJHHJJJJJ
+  - JJJJJHHJJJJJ
+  - JJJJJHHJJJJJ
+  - JJJJJHHJJJJJ
+  - JJJJJHHJJJJJ
+  - JJJJJJHHJJJJ
+  - JJJJJJHHJJJJ
+  - AJJJJJHHJJJA
+  - AAJJJJHHJJAA
+  - AAJJJJHHJJAA
+  - AAAJJHHJJAAA
+  - AAAAJHHJJAAA
   allySpawns:
   - - 1
     - 3
@@ -50,19 +49,57 @@ data:
   - - 2
     - 6
   enemySpawns:
-  - - 9
-    - 3
-  - - 9
-    - 4
-  - - 9
-    - 5
-  - - 9
-    - 6
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: dawn-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 0
+    textureKey: town-stonewarm-dry-golden-grass-v1
+  - id: dawn-scenery-2
+    kind: decoration
+    position:
+      column: 6
+      row: 1
+    textureKey: quarry-crevice-plants-v1
+  - id: dawn-scenery-3
+    kind: decoration
+    position:
+      column: 10
+      row: 2
+    textureKey: quarry-broken-slabs-v1
+  - id: dawn-scenery-4
+    kind: decoration
+    position:
+      column: 0
+      row: 8
+    textureKey: town-reedhaven-river-sedge-tuft-v1
+  - id: dawn-scenery-5
+    kind: decoration
+    position:
+      column: 5
+      row: 10
+    textureKey: quarry-crevice-plants-v1
+  - id: dawn-scenery-6
+    kind: decoration
+    position:
+      column: 10
+      row: 11
+    textureKey: town-stonewarm-dry-golden-grass-v1

@@ -17,18 +17,19 @@ data:
   - '000000000000'
   - '000000000000'
   name: 안개 호수 · 서쪽 수목 지대 3
-  description: 수목과 수풀 사이의 육지에서 바위와 통로를 이용한다.
+  description: 나무 밑동과 수풀 사이의 서쪽 육지를 지나간다.
+  obstacleLayout: explicit
   terrain:
   - gggggggggggg
   - ggyggggggggg
-  - gggggttggggg
-  - ggggbbyggggg
-  - ggggggbggggg
+  - gggggggggggg
+  - ggggggyggggg
+  - gggggggggggg
+  - gggggggggggg
+  - gggggggggggg
+  - gggggggggggg
   - ggggggtggggg
-  - ggggggbygggg
-  - ggggggbbgggg
-  - ggggggttgggg
-  - ggggggbggggg
+  - gggggggggggg
   - gggggggggggg
   - gggggggggggg
   allySpawns:
@@ -65,3 +66,52 @@ data:
     - 7
   - - 10
     - 8
+  objects:
+  - id: mist-landscape-1
+    kind: decoration
+    position:
+      column: 0
+      row: 0
+    textureKey: town-reedhaven-broad-marsh-fern-v1
+  - id: mist-landscape-2
+    kind: decoration
+    position:
+      column: 10
+      row: 1
+    textureKey: town-reedhaven-broad-marsh-fern-v1
+  - id: mist-landscape-3
+    kind: decoration
+    position:
+      column: 1
+      row: 10
+    textureKey: town-reedhaven-river-sedge-tuft-v1
+  - id: natural-obstacle-2-1
+    kind: decoration
+    position:
+      column: 2
+      row: 1
+    textureKey: old-stump-v1
+    role: obstacle
+    blockedCells:
+    - - 2
+      - 1
+  - id: natural-obstacle-6-3
+    kind: decoration
+    position:
+      column: 6
+      row: 3
+    textureKey: stump-variant-1-v1
+    role: obstacle
+    blockedCells:
+    - - 6
+      - 3
+  - id: natural-obstacle-6-8
+    kind: decoration
+    position:
+      column: 6
+      row: 8
+    textureKey: town-reedhaven-water-mint-bush-v1
+    role: obstacle
+    blockedCells:
+    - - 6
+      - 8

@@ -16,15 +16,15 @@ data:
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 깨진 채석장 조우 전장
-  description: 사각 채석 흔적과 남쪽 넓은 마당 — 중앙 진입과 측면 우회를 선택
+  name: 깨진 채석장 조우 전투필드
+  description: 떨어진 석회암과 작업 흔적이 남은 채석장 전투필드.
   terrain:
   - vvvvvvvvvvvv
   - vvvvvvvvvvvv
   - vvvbvvvvvvvv
   - vvvvvvvvvvvv
   - vvvffffffvvv
-  - vvvvbvvbvvvv
+  - vvvvvvvbbvvv
   - vvvvvvvvvvvv
   - vvvvvvvvvvvv
   - vvvvvvvvvvvv
@@ -42,10 +42,58 @@ data:
     - 6
   enemySpawns:
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: broken-quarry-legacy-obstacle-1
+    kind: decoration
+    position:
+      column: 3
+      row: 2
+    textureKey: field-mill-ridge-weathered-stones-4-v1
+    role: obstacle
+    blockedCells:
+    - - 3
+      - 2
+  - id: broken-quarry-legacy-obstacle-2
+    kind: decoration
+    position:
+      column: 7
+      row: 5
+    textureKey: mill-ridge-weathered-rock-v1
+    role: obstacle
+    blockedCells:
+    - - 7
+      - 5
+    - - 8
+      - 5
+  - id: broken-quarry-legacy-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 2
+    textureKey: quarry-broken-slabs-v1
+  - id: broken-quarry-legacy-scenery-2
+    kind: decoration
+    position:
+      column: 9
+      row: 1
+    textureKey: quarry-crevice-plants-v1
+  - id: broken-quarry-legacy-scenery-3
+    kind: decoration
+    position:
+      column: 4
+      row: 10
+    textureKey: quarry-splitting-tools-v1
+  - id: broken-quarry-legacy-scenery-4
+    kind: decoration
+    position:
+      column: 10
+      row: 11
+    textureKey: quarry-broken-slabs-v1

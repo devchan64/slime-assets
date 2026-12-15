@@ -16,18 +16,18 @@ data:
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 사막 · 엇갈린 우회로
-  description: 사막 공용 전장. 엇갈린 우회로에서 중앙 진입과 측면 우회를 선택한다.
+  name: 사막 · 바위 곁의 사막
+  description: 사막 공용 전투필드. 바위 곁의 사막의 지면과 등록된 장식이 배치되어 있다.
   terrain:
   - vvvvvvRvvvvv
-  - vvvvkvRvvvvv
-  - vvvvkvRvvvvv
-  - RRRRkRRRRRRR
   - vvvvvvRvvvvv
   - vvvvvvRvvvvv
-  - vvvvvvRkvvvv
-  - vvvvvvRkvvvv
-  - RRRRRRRkRRRR
+  - RRRRvRRRRRRR
+  - vvvvvvRvvvvv
+  - vvvvvvRvvvvv
+  - vvvvvvRvvvvv
+  - vvvvvvRvvvvv
+  - RRRRbbRvRRRR
   - vvvvvvRvvvvv
   - vvvvvvRvvvvv
   - vvvvvvRvvvvv
@@ -49,19 +49,63 @@ data:
   - - 2
     - 6
   enemySpawns:
-  - - 9
-    - 3
-  - - 9
-    - 4
-  - - 9
-    - 5
-  - - 9
-    - 6
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: desert-obstacle-1
+    kind: decoration
+    position:
+      column: 4
+      row: 8
+    textureKey: mill-ridge-weathered-rock-v1
+    role: obstacle
+    blockedCells:
+    - - 4
+      - 8
+    - - 5
+      - 8
+  - id: desert-scenery-1
+    kind: decoration
+    position:
+      column: 10
+      row: 2
+    textureKey: dry-branches-v1
+  - id: desert-scenery-2
+    kind: decoration
+    position:
+      column: 11
+      row: 9
+    textureKey: dry-grass-variant-2-v1
+  - id: desert-scenery-3
+    kind: decoration
+    position:
+      column: 4
+      row: 11
+    textureKey: dry-grass-variant-1-v1
+  - id: desert-scenery-4
+    kind: decoration
+    position:
+      column: 0
+      row: 8
+    textureKey: dry-branches-v1
+  - id: desert-scenery-5
+    kind: decoration
+    position:
+      column: 1
+      row: 0
+    textureKey: dry-grass-variant-2-v1

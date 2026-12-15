@@ -4,34 +4,33 @@ data:
   rows: 12
   terrainMovementVersion: 2
   elevations:
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
   - '111111111111'
   - '111111111111'
   - '111111111111'
-  - '222222222222'
-  - '222222222222'
-  - '222222222222'
-  - '333333333333'
-  - '333333333333'
-  - '333333333333'
-  name: 결정 절개지 · 광맥 절개면 1
-  description: 광맥 절개면 사이로 진입한다. 서쪽 시작점 (1, 4)에서 동쪽 (9, 4)으로 향하는 최단 경로 하나는 중앙 열의 3번째
-    행을 지난다.
+  - '111111111111'
+  - '111111111111'
+  - '111111111111'
+  - '111111111111'
+  - '111111000100'
+  - '111111000000'
+  - '111110000000'
+  - '111110000000'
+  - '111111000000'
+  name: 결정 절개지 · 석영 띠가 드러난 암반 1
+  description: 석영 띠가 드러난 암반을 피해 절개지를 지난다.
   terrain:
-  - KKKKKKKKJKKK
-  - JKKKKJJJJJJK
-  - JJJJJJJJbbJJ
-  - JJJJJbJbKJJJ
-  - KJJJbbbbKKKJ
-  - KKKbbbbbKKKb
-  - KKKKKbbbbKKK
-  - KKKKKJbbbKKK
-  - JKJJJJJJbJKK
   - JJJJJJJJJJJJ
-  - JJJJKKKKKJJJ
-  - KKKKKKKKKKJJ
+  - JJJJJJJJJJJJ
+  - JJJJJbJJJJJJ
+  - JJJJJJJJJJJJ
+  - JJJJJJJJJJJJ
+  - JJJJJJJJJJJJ
+  - JJJJJJJJJJJJ
+  - JJJJJbJJJJJJ
+  - JJJJJJJJJJJJ
+  - JJJJJJJJJJJJ
+  - JJJJJJJJJJJJ
+  - JJJJJJJJJJJJ
   allySpawns:
   - - 1
     - 3
@@ -50,19 +49,94 @@ data:
   - - 2
     - 6
   enemySpawns:
-  - - 9
-    - 3
-  - - 9
-    - 4
-  - - 9
-    - 5
-  - - 9
-    - 6
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: crystal-cut-obstacle-1
+    kind: decoration
+    position:
+      column: 5
+      row: 2
+    textureKey: crystal-cut-quartz-1x1-band-v1
+    role: obstacle
+    blockedCells:
+    - - 5
+      - 2
+  - id: crystal-cut-obstacle-2
+    kind: decoration
+    position:
+      column: 5
+      row: 7
+    textureKey: crystal-cut-quartz-1x1-lens-v1
+    role: obstacle
+    blockedCells:
+    - - 5
+      - 7
+  - id: crystal-cut-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 1
+    textureKey: quarry-crevice-plants-v1
+  - id: crystal-cut-scenery-2
+    kind: decoration
+    position:
+      column: 9
+      row: 1
+    textureKey: dry-grass-variant-2-v1
+  - id: crystal-cut-scenery-3
+    kind: decoration
+    position:
+      column: 11
+      row: 8
+    textureKey: quarry-crevice-plants-v1
+  - id: crystal-cut-scenery-4
+    kind: decoration
+    position:
+      column: 2
+      row: 10
+    textureKey: dry-grass-variant-1-v1
+  groundOverrides:
+  - position:
+      column: 8
+      row: 10
+    textureKey: quartz-dust-road-v1
+  - position:
+      column: 9
+      row: 10
+    textureKey: quartz-dust-road-v1
+  - position:
+      column: 10
+      row: 10
+    textureKey: quartz-dust-road-v1
+  - position:
+      column: 11
+      row: 10
+    textureKey: quartz-dust-road-v1
+  - position:
+      column: 8
+      row: 11
+    textureKey: quartz-dust-road-v1
+  - position:
+      column: 9
+      row: 11
+    textureKey: quartz-dust-road-v1
+  - position:
+      column: 10
+      row: 11
+    textureKey: quartz-dust-road-v1

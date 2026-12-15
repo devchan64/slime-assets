@@ -16,18 +16,18 @@ data:
   - '333333333333'
   - '333333333333'
   - '333333333333'
-  name: 채석장 · 중앙 공터
-  description: 채석장 공용 전장. 중앙 공터에서 중앙 진입과 측면 우회를 선택한다.
+  name: 채석장 · 석회암과 무너진 돌
+  description: 채석장 공용 전투필드. 석회암과 무너진 돌의 지면과 등록된 장식이 배치되어 있다.
   terrain:
   - JJJJJJJJJJJJ
   - JKKKKKKJKKKK
-  - JKKKbbKJKKKK
+  - JKKKJbbJKKKK
   - JKKKKKKJKKKK
   - JKKKKKKJKKKK
   - JJJJJJJJJJJJ
   - JKKKKKKJKKKK
-  - JKKKKKbbKKKK
-  - JKKKKKKJKKKK
+  - JKKKKKJJKKKK
+  - JKKKKKKJbKKK
   - JKKKKKKJKKKK
   - JKKKKKKJKKKK
   - JKKKKKKJKKKK
@@ -49,19 +49,67 @@ data:
   - - 2
     - 6
   enemySpawns:
-  - - 9
-    - 3
-  - - 9
-    - 4
-  - - 9
-    - 5
-  - - 9
-    - 6
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: quarry-obstacle-1
+    kind: decoration
+    position:
+      column: 5
+      row: 2
+    textureKey: mill-ridge-weathered-rock-v1
+    role: obstacle
+    blockedCells:
+    - - 5
+      - 2
+    - - 6
+      - 2
+  - id: quarry-obstacle-2
+    kind: decoration
+    position:
+      column: 8
+      row: 8
+    textureKey: quarry-collapse-fan-v1
+    role: obstacle
+    blockedCells:
+    - - 8
+      - 8
+  - id: quarry-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 2
+    textureKey: quarry-crevice-plants-v1
+  - id: quarry-scenery-2
+    kind: decoration
+    position:
+      column: 7
+      row: 0
+    textureKey: quarry-broken-slabs-v1
+  - id: quarry-scenery-3
+    kind: decoration
+    position:
+      column: 10
+      row: 0
+    textureKey: dry-grass-variant-2-v1
+  - id: quarry-scenery-4
+    kind: decoration
+    position:
+      column: 11
+      row: 8
+    textureKey: quarry-crevice-plants-v1

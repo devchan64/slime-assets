@@ -16,15 +16,15 @@ data:
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 옛 경계문터 조우 전장
-  description: 쓰러진 숲의 두 긴 흔적과 사이에 열린 빈터 — 중앙 진입과 측면 우회를 선택
+  name: 옛 경계문터 조우 전투필드
+  description: 묵은 경계 부근의 마른 풀과 수풀이 남은 전투필드.
   terrain:
   - llllllllllll
   - llypppppplll
   - llllllllllll
   - llllllllllll
-  - llllyllyllll
-  - llllyllyllll
+  - llllllllllll
+  - lllllllyllll
   - llllllllllll
   - llllllllllll
   - llllllllllll
@@ -42,10 +42,56 @@ data:
     - 6
   enemySpawns:
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: old-boundary-gate-legacy-obstacle-1
+    kind: decoration
+    position:
+      column: 2
+      row: 1
+    textureKey: orchard-chunky-shrub-v1
+    role: obstacle
+    blockedCells:
+    - - 2
+      - 1
+  - id: old-boundary-gate-legacy-obstacle-2
+    kind: decoration
+    position:
+      column: 7
+      row: 5
+    textureKey: orchard-chunky-dryshrub-v1
+    role: obstacle
+    blockedCells:
+    - - 7
+      - 5
+  - id: old-boundary-gate-legacy-scenery-1
+    kind: decoration
+    position:
+      column: 1
+      row: 0
+    textureKey: quarry-crevice-plants-v1
+  - id: old-boundary-gate-legacy-scenery-2
+    kind: decoration
+    position:
+      column: 9
+      row: 2
+    textureKey: grass-clump-v1
+  - id: old-boundary-gate-legacy-scenery-3
+    kind: decoration
+    position:
+      column: 3
+      row: 10
+    textureKey: dry-grass-variant-2-v1
+  - id: old-boundary-gate-legacy-scenery-4
+    kind: decoration
+    position:
+      column: 10
+      row: 11
+    textureKey: quarry-crevice-plants-v1

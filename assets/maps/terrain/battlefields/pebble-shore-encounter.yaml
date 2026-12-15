@@ -16,16 +16,16 @@ data:
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 조약돌 물가 조우 전장
-  description: 동쪽 만과 서쪽 자갈 부채꼴 — 중앙 진입과 측면 우회를 선택
+  name: 조약돌 물가 조우 전투필드
+  description: 양치식물과 물가 수풀이 자라는 마른 자갈 지면 전투필드.
   terrain:
   - vvvvvvvvvvvv
   - vvvffffffvvv
   - vvbvvvvvvvvv
-  - vvvvvbbvvvvv
   - vvvvvvvvvvvv
   - vvvvvvvvvvvv
-  - vvvvvbbvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvvbvvvvv
   - vvvvvvvvvvvv
   - vvvvvvvvvvvv
   - vvvvvvvvvvvv
@@ -42,10 +42,56 @@ data:
     - 6
   enemySpawns:
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: pebble-shore-legacy-obstacle-1
+    kind: decoration
+    position:
+      column: 2
+      row: 2
+    textureKey: town-grainstead-hazel-leaf-shrub-v1
+    role: obstacle
+    blockedCells:
+    - - 2
+      - 2
+  - id: pebble-shore-legacy-obstacle-2
+    kind: decoration
+    position:
+      column: 6
+      row: 6
+    textureKey: town-reedhaven-willow-leaf-shrub-v1
+    role: obstacle
+    blockedCells:
+    - - 6
+      - 6
+  - id: pebble-shore-legacy-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 0
+    textureKey: town-reedhaven-broad-marsh-fern-v1
+  - id: pebble-shore-legacy-scenery-2
+    kind: decoration
+    position:
+      column: 9
+      row: 2
+    textureKey: town-reedhaven-river-sedge-tuft-v1
+  - id: pebble-shore-legacy-scenery-3
+    kind: decoration
+    position:
+      column: 1
+      row: 10
+    textureKey: fern-variant-3-v1
+  - id: pebble-shore-legacy-scenery-4
+    kind: decoration
+    position:
+      column: 7
+      row: 10
+    textureKey: town-reedhaven-broad-marsh-fern-v1

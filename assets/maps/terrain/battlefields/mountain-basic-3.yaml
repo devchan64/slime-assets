@@ -16,17 +16,17 @@ data:
   - '001122221100'
   - '001122221100'
   - '001122221100'
-  name: 산악·구릉 · 쌍갈래 통로
-  description: 산악·구릉 공용 전장. 쌍갈래 통로에서 중앙 진입과 측면 우회를 선택한다.
+  name: 산악·구릉 · 열린 산지
+  description: 산악·구릉 공용 전투필드. 열린 산지의 지면과 등록된 장식이 배치되어 있다.
   terrain:
   - BBBBBsBBBBBB
   - ssssssssssss
-  - BBBBBbbBBBBB
-  - BBBBBbbBBBBB
+  - BBBBBBBBBBBB
+  - BBBBBBBBBBBB
   - BBBBBsBBBBBB
   - BBBBBsBBBBBB
-  - sssssbbsssss
-  - BBBBBbbBBBBB
+  - sssssBBsssss
+  - BBBBBBBBBBBB
   - BBBBBsBBBBBB
   - BBBBBsBBBBBB
   - BBBBBsBBBBBB
@@ -49,19 +49,57 @@ data:
   - - 2
     - 6
   enemySpawns:
-  - - 9
-    - 3
-  - - 9
-    - 4
-  - - 9
-    - 5
-  - - 9
-    - 6
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: mountain-scenery-1
+    kind: decoration
+    position:
+      column: 8
+      row: 11
+    textureKey: quarry-crevice-plants-v1
+  - id: mountain-scenery-2
+    kind: decoration
+    position:
+      column: 1
+      row: 10
+    textureKey: town-stonewarm-dry-golden-grass-v1
+  - id: mountain-scenery-3
+    kind: decoration
+    position:
+      column: 0
+      row: 2
+    textureKey: seed-grass-v1
+  - id: mountain-scenery-4
+    kind: decoration
+    position:
+      column: 5
+      row: 0
+    textureKey: quarry-crevice-plants-v1
+  - id: mountain-scenery-5
+    kind: decoration
+    position:
+      column: 11
+      row: 1
+    textureKey: town-stonewarm-dry-golden-grass-v1
+  - id: mountain-scenery-6
+    kind: decoration
+    position:
+      column: 11
+      row: 9
+    textureKey: seed-grass-v1

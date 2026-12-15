@@ -4,34 +4,33 @@ data:
   rows: 12
   terrainMovementVersion: 2
   elevations:
-  - '001122221100'
-  - '001122221100'
-  - '001122221100'
-  - '001122221100'
-  - '001122221100'
-  - '001122221100'
-  - '001122221100'
-  - '001122221100'
-  - '001122221100'
-  - '001122221100'
-  - '001122221100'
-  - '001122221100'
-  name: 새벽 전망대 · 전망대 바위턱 3
-  description: 전망대 바위턱 사이로 진입한다. 서쪽 시작점 (1, 4)에서 동쪽 (9, 4)으로 향하는 최단 경로 하나는 중앙 열의 1번째
-    행을 지난다.
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  name: 새벽 전망대 · 암반과 떨어진 돌 3
+  description: 갈라진 암반 위에 떨어진 돌과 은빛 관목이 있다.
   terrain:
-  - BBsssBBBsssB
-  - BBBssbBBsssB
-  - BBBsbbBBssBB
-  - BBBbbbBBssBB
-  - BBssBbBsssBB
-  - BBssbbBssBBB
-  - BssbbbBssBBB
-  - BsbbbbsssBBB
-  - BssbbBBssBBB
-  - BsbbBBBssBBB
-  - BBssBBBBssBB
-  - BBsbsBBBsssB
+  - JJJJJJJJJJJA
+  - JJJJJJJJJJJA
+  - JJJJbJJJJJJA
+  - JJJJJJJJJJJA
+  - JJJJJJJJJJJA
+  - AJJJJJJbJJJJ
+  - AAAJJJJJJJJJ
+  - AAAAJJJJJJJJ
+  - AAAAAJJJJJJJ
+  - AAAAAAJJJJJJ
+  - AAAAbAAJJJJJ
+  - AAAAAAAJJJJJ
   allySpawns:
   - - 1
     - 3
@@ -50,19 +49,75 @@ data:
   - - 2
     - 6
   enemySpawns:
-  - - 9
-    - 3
-  - - 9
-    - 4
-  - - 9
-    - 5
-  - - 9
-    - 6
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: dawn-obstacle-1
+    kind: decoration
+    position:
+      column: 4
+      row: 2
+    textureKey: quarry-collapse-fan-v1
+    role: obstacle
+    blockedCells:
+    - - 4
+      - 2
+  - id: dawn-obstacle-2
+    kind: decoration
+    position:
+      column: 7
+      row: 5
+    textureKey: town-stonewarm-silver-sage-shrub-v1
+    role: obstacle
+    blockedCells:
+    - - 7
+      - 5
+  - id: dawn-obstacle-3
+    kind: decoration
+    position:
+      column: 4
+      row: 10
+    textureKey: quarry-collapse-fan-v1
+    role: obstacle
+    blockedCells:
+    - - 4
+      - 10
+  - id: dawn-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 1
+    textureKey: quarry-broken-slabs-v1
+  - id: dawn-scenery-2
+    kind: decoration
+    position:
+      column: 9
+      row: 1
+    textureKey: quarry-crevice-plants-v1
+  - id: dawn-scenery-3
+    kind: decoration
+    position:
+      column: 11
+      row: 8
+    textureKey: town-stonewarm-dry-golden-grass-v1
+  - id: dawn-scenery-4
+    kind: decoration
+    position:
+      column: 2
+      row: 10
+    textureKey: town-reedhaven-river-sedge-tuft-v1

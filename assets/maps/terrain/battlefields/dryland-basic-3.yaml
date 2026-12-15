@@ -16,17 +16,17 @@ data:
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 건조지 · 쌍갈래 통로
-  description: 건조지 공용 전장. 쌍갈래 통로에서 중앙 진입과 측면 우회를 선택한다.
+  name: 건조지 · 열린 건조지
+  description: 건조지 공용 전투필드. 열린 건조지의 지면과 등록된 장식이 배치되어 있다.
   terrain:
   - RRRRRvRRRRRR
   - vvvvvvvvvvvv
-  - RRRRRbbRRRRR
-  - RRRRRbbRRRRR
+  - RRRRRRRRRRRR
+  - RRRRRRRRRRRR
   - RRRRRvRRRRRR
   - RRRRRvRRRRRR
-  - vvvvvbbvvvvv
-  - RRRRRbbRRRRR
+  - vvvvvRRvvvvv
+  - RRRRRRRRRRRR
   - RRRRRvRRRRRR
   - RRRRRvRRRRRR
   - RRRRRvRRRRRR
@@ -49,19 +49,57 @@ data:
   - - 2
     - 6
   enemySpawns:
-  - - 9
-    - 3
-  - - 9
-    - 4
-  - - 9
-    - 5
-  - - 9
-    - 6
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: dryland-scenery-1
+    kind: decoration
+    position:
+      column: 9
+      row: 11
+    textureKey: town-stonewarm-dry-golden-grass-v1
+  - id: dryland-scenery-2
+    kind: decoration
+    position:
+      column: 1
+      row: 9
+    textureKey: dry-grass-variant-1-v1
+  - id: dryland-scenery-3
+    kind: decoration
+    position:
+      column: 0
+      row: 1
+    textureKey: dry-branches-v1
+  - id: dryland-scenery-4
+    kind: decoration
+    position:
+      column: 4
+      row: 0
+    textureKey: town-stonewarm-dry-golden-grass-v1
+  - id: dryland-scenery-5
+    kind: decoration
+    position:
+      column: 10
+      row: 2
+    textureKey: dry-grass-variant-1-v1
+  - id: dryland-scenery-6
+    kind: decoration
+    position:
+      column: 11
+      row: 6
+    textureKey: dry-branches-v1

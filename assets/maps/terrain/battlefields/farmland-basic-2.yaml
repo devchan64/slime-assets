@@ -16,18 +16,18 @@ data:
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 농경지 · 엇갈린 우회로
-  description: 농경지 공용 전장. 엇갈린 우회로에서 중앙 진입과 측면 우회를 선택한다.
+  name: 농경지 · 곡식단 곁
+  description: 농경지 공용 전투필드. 곡식단 곁의 지면과 등록된 장식이 배치되어 있다.
   terrain:
   - DDDDDDEDDDDD
+  - DDDDDDEDDDDD
   - DDDDbDEDDDDD
-  - DDDDbDEDDDDD
-  - EEEEbEEEEEEE
+  - EEEEDEEEEEEE
   - DDDDDDEDDDDD
   - DDDDDDEDDDDD
-  - DDDDDDEbDDDD
-  - DDDDDDEbDDDD
-  - EEEEEEEbEEEE
+  - DDDDDDEDDDDD
+  - DDDDDDEDDDDD
+  - EEEEEEEDEEEE
   - DDDDDDEDDDDD
   - DDDDDDEDDDDD
   - DDDDDDEDDDDD
@@ -49,19 +49,61 @@ data:
   - - 2
     - 6
   enemySpawns:
-  - - 9
-    - 3
-  - - 9
-    - 4
-  - - 9
-    - 5
-  - - 9
-    - 6
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: farmland-obstacle-1
+    kind: decoration
+    position:
+      column: 4
+      row: 2
+    textureKey: town-straw-sheaves-v1
+    role: obstacle
+    blockedCells:
+    - - 4
+      - 2
+  - id: farmland-scenery-1
+    kind: decoration
+    position:
+      column: 10
+      row: 1
+    textureKey: town-grainstead-white-field-daisy-v1
+  - id: farmland-scenery-2
+    kind: decoration
+    position:
+      column: 11
+      row: 10
+    textureKey: dry-grass-v1
+  - id: farmland-scenery-3
+    kind: decoration
+    position:
+      column: 3
+      row: 11
+    textureKey: granary-flats-ripe-wheat-v1
+  - id: farmland-scenery-4
+    kind: decoration
+    position:
+      column: 0
+      row: 6
+    textureKey: town-grainstead-white-field-daisy-v1
+  - id: farmland-scenery-5
+    kind: decoration
+    position:
+      column: 1
+      row: 2
+    textureKey: dry-grass-v1

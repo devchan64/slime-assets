@@ -6,30 +6,29 @@ data:
   elevations:
   - '000000000000'
   - '000000000000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
   - '000000000000'
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 묵은 과수원 · 과수원 돌담 2
-  description: 과수원 돌담 사이로 진입한다. 서쪽 시작점 (1, 4)에서 동쪽 (9, 4)으로 향하는 최단 경로 하나는 중앙 열의 4번째
-    행을 지난다.
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  name: 묵은 과수원 · 열린 낙엽 과수원 2
+  description: 떨어진 사과와 풀이 흩어진 열린 과수원이다.
   terrain:
-  - lmmmmmbbtlll
-  - llmmmmmbbbml
-  - llllllllbbmm
-  - lllbllllllmm
-  - mmlllblllllm
-  - mmmmbmmmlllm
-  - lllmmmbymlll
+  - lmmmmmllllll
+  - llmmmmmlllml
+  - llllllllllmm
+  - llllllllllmm
+  - mmlllllllllm
+  - mmmmlmmmlllm
+  - lllmmmllmlll
   - lllllllmmlll
-  - llltlllmmmll
-  - mmmmltllmmll
+  - lllllllmmmll
+  - mmmmllllmmll
   - mmmmmlllmmml
   - lllmmmlllmmm
   allySpawns:
@@ -50,19 +49,57 @@ data:
   - - 2
     - 6
   enemySpawns:
-  - - 9
-    - 3
-  - - 9
-    - 4
-  - - 9
-    - 5
-  - - 9
-    - 6
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: orchard-scenery-1
+    kind: decoration
+    position:
+      column: 1
+      row: 0
+    textureKey: fallen-apples-v1
+  - id: orchard-scenery-2
+    kind: decoration
+    position:
+      column: 6
+      row: 1
+    textureKey: ivy-clump-v1
+  - id: orchard-scenery-3
+    kind: decoration
+    position:
+      column: 10
+      row: 2
+    textureKey: orchard-chunky-flower-v1
+  - id: orchard-scenery-4
+    kind: decoration
+    position:
+      column: 0
+      row: 8
+    textureKey: fallen-leaves-v1
+  - id: orchard-scenery-5
+    kind: decoration
+    position:
+      column: 5
+      row: 10
+    textureKey: clover-clump-v1
+  - id: orchard-scenery-6
+    kind: decoration
+    position:
+      column: 10
+      row: 11
+    textureKey: fallen-apples-v1

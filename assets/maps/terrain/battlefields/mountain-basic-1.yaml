@@ -16,17 +16,17 @@ data:
   - '001122221100'
   - '001122221100'
   - '001122221100'
-  name: 산악·구릉 · 중앙 공터
-  description: 산악·구릉 공용 전장. 중앙 공터에서 중앙 진입과 측면 우회를 선택한다.
+  name: 산악·구릉 · 은빛 관목과 바위
+  description: 산악·구릉 공용 전투필드. 은빛 관목과 바위의 지면과 등록된 장식이 배치되어 있다.
   terrain:
   - ssssssssssss
+  - sBBBbBBsBBBB
   - sBBBBBBsBBBB
-  - sBBBbbBsBBBB
   - sBBBBBBsBBBB
   - sBBBBBBsBBBB
   - ssssssssssss
-  - sBBBBBBsBBBB
-  - sBBBBBbbBBBB
+  - sBBBBBBsbBBB
+  - sBBBBBBBBBBB
   - sBBBBBBsBBBB
   - sBBBBBBsBBBB
   - sBBBBBBsBBBB
@@ -49,19 +49,65 @@ data:
   - - 2
     - 6
   enemySpawns:
-  - - 9
-    - 3
-  - - 9
-    - 4
-  - - 9
-    - 5
-  - - 9
-    - 6
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: mountain-obstacle-1
+    kind: decoration
+    position:
+      column: 4
+      row: 1
+    textureKey: town-stonewarm-silver-sage-shrub-v1
+    role: obstacle
+    blockedCells:
+    - - 4
+      - 1
+  - id: mountain-obstacle-2
+    kind: decoration
+    position:
+      column: 8
+      row: 6
+    textureKey: field-mill-ridge-weathered-stones-4-v1
+    role: obstacle
+    blockedCells:
+    - - 8
+      - 6
+  - id: mountain-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 2
+    textureKey: town-stonewarm-dry-golden-grass-v1
+  - id: mountain-scenery-2
+    kind: decoration
+    position:
+      column: 5
+      row: 0
+    textureKey: seed-grass-v1
+  - id: mountain-scenery-3
+    kind: decoration
+    position:
+      column: 11
+      row: 1
+    textureKey: quarry-crevice-plants-v1
+  - id: mountain-scenery-4
+    kind: decoration
+    position:
+      column: 11
+      row: 9
+    textureKey: town-stonewarm-dry-golden-grass-v1

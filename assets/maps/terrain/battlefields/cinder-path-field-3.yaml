@@ -4,34 +4,33 @@ data:
   rows: 12
   terrainMovementVersion: 2
   elevations:
-  - '000000000000'
-  - '000000000000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  name: 식은 잿길 · 잿길 바위섬 3
-  description: 잿길 바위섬 사이로 진입한다. 서쪽 시작점 (1, 4)에서 동쪽 (9, 4)으로 향하는 최단 경로 하나는 중앙 열의 6번째
-    행을 지난다.
+  - '000111111100'
+  - '001111111110'
+  - '011111111111'
+  - '011111111111'
+  - '011111111111'
+  - '011111111111'
+  - '011111111111'
+  - '011111111111'
+  - '001111111110'
+  - '000111111100'
+  - '000000110000'
+  - '000000110000'
+  name: 식은 잿길 · 돌바닥과 그을린 밑동 3
+  description: 식은 돌바닥에 밑동과 운반 짐이 남아 있다.
   terrain:
-  - vvvaaaavvvaa
-  - avvvabbavvva
-  - aaavvvbbavva
-  - aaaavvbbavva
-  - vvaaavvbbava
-  - vvvbbbvaaava
-  - avvabbbaaava
-  - avvaabbbavva
-  - avvaavbaavva
-  - avvaavvaavva
-  - avvaavvaaavv
-  - avvaavvaaavv
+  - aaasssssssaa
+  - aasssssssssa
+  - asssbsssssss
+  - asssssssssss
+  - asssssssssss
+  - assssssbssss
+  - asssssssssss
+  - asssssssssss
+  - aasssssssssa
+  - aaasssssssaa
+  - aaaaabvvaaaa
+  - aaaavvvvvvaa
   allySpawns:
   - - 1
     - 3
@@ -50,19 +49,75 @@ data:
   - - 2
     - 6
   enemySpawns:
-  - - 9
-    - 3
-  - - 9
-    - 4
-  - - 9
-    - 5
-  - - 9
-    - 6
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: cinder-obstacle-1
+    kind: decoration
+    position:
+      column: 4
+      row: 2
+    textureKey: ash-edge-charred-regrowth-v1
+    role: obstacle
+    blockedCells:
+    - - 4
+      - 2
+  - id: cinder-obstacle-2
+    kind: decoration
+    position:
+      column: 7
+      row: 5
+    textureKey: cinder-path-ash-cargo-v1
+    role: obstacle
+    blockedCells:
+    - - 7
+      - 5
+  - id: cinder-obstacle-3
+    kind: decoration
+    position:
+      column: 5
+      row: 10
+    textureKey: cinder-path-cooled-rocks-v1
+    role: obstacle
+    blockedCells:
+    - - 5
+      - 10
+  - id: cinder-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 1
+    textureKey: cinder-path-gray-green-shoots-v1
+  - id: cinder-scenery-2
+    kind: decoration
+    position:
+      column: 9
+      row: 1
+    textureKey: dry-branches-v1
+  - id: cinder-scenery-3
+    kind: decoration
+    position:
+      column: 10
+      row: 9
+    textureKey: cinder-path-buried-deadwood-v1
+  - id: cinder-scenery-4
+    kind: decoration
+    position:
+      column: 2
+      row: 10
+    textureKey: cinder-path-gray-green-shoots-v1

@@ -16,20 +16,19 @@ data:
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 푸른 숲 · 숲섬 11
-  description: 숲섬 사이로 진입한다. 서쪽 시작점 (1, 4)에서 동쪽 (9, 4)으로 향하는 최단 경로 하나는 중앙 열의 1번째 행을
-    지난다.
+  name: 푸른 숲 · 나무 흔적과 수풀 11
+  description: 쓰러진 나무와 덤불이 숲길 주변에 남아 있다.
   terrain:
   - mllllmmllllm
-  - mmllllmbtllm
-  - lmmmllbybmlm
-  - llmmmlbtbmlm
-  - lllmmbbmmmmm
-  - mllbtbbmtmmm
-  - mllbylbtbllm
-  - mmlbtllmmllm
+  - mmllllmmlllm
+  - lmmmtlmmlmlm
+  - llmmmllllmlm
+  - lllmmllmmmmm
+  - mllmllltlmmm
+  - mlllllllmllm
+  - mmlllllmmllm
   - mmllmllmmlll
-  - mmllmlllmmll
+  - mmllylllmmll
   - mmllmlllmmml
   - mmllmmlllmmm
   allySpawns:
@@ -50,19 +49,75 @@ data:
   - - 2
     - 6
   enemySpawns:
-  - - 9
-    - 3
-  - - 9
-    - 4
-  - - 9
-    - 5
-  - - 9
-    - 6
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: grove-obstacle-1
+    kind: decoration
+    position:
+      column: 4
+      row: 2
+    textureKey: log-variant-1-v1
+    role: obstacle
+    blockedCells:
+    - - 4
+      - 2
+  - id: grove-obstacle-2
+    kind: decoration
+    position:
+      column: 7
+      row: 5
+    textureKey: berry-shrub-v1
+    role: obstacle
+    blockedCells:
+    - - 7
+      - 5
+  - id: grove-obstacle-3
+    kind: decoration
+    position:
+      column: 4
+      row: 9
+    textureKey: stump-variant-2-v1
+    role: obstacle
+    blockedCells:
+    - - 4
+      - 9
+  - id: grove-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 0
+    textureKey: wildflower-clump-v1
+  - id: grove-scenery-2
+    kind: decoration
+    position:
+      column: 10
+      row: 1
+    textureKey: fern-variant-1-v1
+  - id: grove-scenery-3
+    kind: decoration
+    position:
+      column: 11
+      row: 8
+    textureKey: fern-variant-3-v1
+  - id: grove-scenery-4
+    kind: decoration
+    position:
+      column: 1
+      row: 10
+    textureKey: fern-clump-v1

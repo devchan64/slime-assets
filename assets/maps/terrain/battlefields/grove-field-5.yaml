@@ -16,21 +16,20 @@ data:
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 푸른 숲 · 숲섬 5
-  description: 숲섬 사이로 진입한다. 서쪽 시작점 (1, 4)에서 동쪽 (9, 4)으로 향하는 최단 경로 하나는 중앙 열의 5번째 행을
-    지난다.
+  name: 푸른 숲 · 숲속 운반 자리 5
+  description: 숲속에 놓인 상자와 그루터기 주변에 수풀이 자란다.
   terrain:
   - lmmmllllmmmm
-  - lmmmmbtllbll
-  - llmmbbymlmll
+  - lmmmymmlllll
+  - llmmmmmmlmll
   - llmmmmmlllll
   - lllmmmmmmmll
-  - lllltbbmmmmm
-  - lllmbmmmmmmm
+  - llllllltmmmm
+  - lllmlmmmmmmm
   - llllmmmlllmm
-  - mllbtmlllllm
-  - mmmmbtbllllm
-  - mmmmybblllll
+  - mllllmlllllm
+  - mmmmmtmllllm
+  - mmmmmmmlllll
   - lllmmmmmllll
   allySpawns:
   - - 1
@@ -50,19 +49,75 @@ data:
   - - 2
     - 6
   enemySpawns:
-  - - 9
-    - 3
-  - - 9
-    - 4
-  - - 9
-    - 5
-  - - 9
-    - 6
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: grove-obstacle-1
+    kind: decoration
+    position:
+      column: 4
+      row: 1
+    textureKey: old-stump-v1
+    role: obstacle
+    blockedCells:
+    - - 4
+      - 1
+  - id: grove-obstacle-2
+    kind: decoration
+    position:
+      column: 7
+      row: 5
+    textureKey: field-grove-cargo-crate-4-v1
+    role: obstacle
+    blockedCells:
+    - - 7
+      - 5
+  - id: grove-obstacle-3
+    kind: decoration
+    position:
+      column: 5
+      row: 9
+    textureKey: orchard-chunky-shrub-v1
+    role: obstacle
+    blockedCells:
+    - - 5
+      - 9
+  - id: grove-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 0
+    textureKey: fern-variant-3-v1
+  - id: grove-scenery-2
+    kind: decoration
+    position:
+      column: 9
+      row: 1
+    textureKey: fern-clump-v1
+  - id: grove-scenery-3
+    kind: decoration
+    position:
+      column: 11
+      row: 8
+    textureKey: wildflower-clump-v1
+  - id: grove-scenery-4
+    kind: decoration
+    position:
+      column: 2
+      row: 10
+    textureKey: fern-variant-1-v1

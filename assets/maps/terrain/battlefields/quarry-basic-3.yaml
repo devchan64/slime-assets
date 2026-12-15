@@ -16,17 +16,17 @@ data:
   - '333333333333'
   - '333333333333'
   - '333333333333'
-  name: 채석장 · 쌍갈래 통로
-  description: 채석장 공용 전장. 쌍갈래 통로에서 중앙 진입과 측면 우회를 선택한다.
+  name: 채석장 · 열린 채석장
+  description: 채석장 공용 전투필드. 열린 채석장의 지면과 등록된 장식이 배치되어 있다.
   terrain:
   - KKKKKJKKKKKK
   - JJJJJJJJJJJJ
-  - KKKKKbbKKKKK
-  - KKKKKbbKKKKK
+  - KKKKKJJKKKKK
+  - KKKKKJJKKKKK
   - KKKKKJKKKKKK
   - KKKKKJKKKKKK
-  - JJJJJbbJJJJJ
-  - KKKKKbbKKKKK
+  - JJJJJJJJJJJJ
+  - KKKKKJJKKKKK
   - KKKKKJKKKKKK
   - KKKKKJKKKKKK
   - KKKKKJKKKKKK
@@ -49,19 +49,57 @@ data:
   - - 2
     - 6
   enemySpawns:
-  - - 9
-    - 3
-  - - 9
-    - 4
-  - - 9
-    - 5
-  - - 9
-    - 6
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: quarry-scenery-1
+    kind: decoration
+    position:
+      column: 4
+      row: 11
+    textureKey: dry-grass-variant-2-v1
+  - id: quarry-scenery-2
+    kind: decoration
+    position:
+      column: 0
+      row: 10
+    textureKey: quarry-crevice-plants-v1
+  - id: quarry-scenery-3
+    kind: decoration
+    position:
+      column: 0
+      row: 2
+    textureKey: quarry-broken-slabs-v1
+  - id: quarry-scenery-4
+    kind: decoration
+    position:
+      column: 7
+      row: 0
+    textureKey: dry-grass-variant-2-v1
+  - id: quarry-scenery-5
+    kind: decoration
+    position:
+      column: 10
+      row: 0
+    textureKey: quarry-crevice-plants-v1
+  - id: quarry-scenery-6
+    kind: decoration
+    position:
+      column: 11
+      row: 8
+    textureKey: quarry-broken-slabs-v1

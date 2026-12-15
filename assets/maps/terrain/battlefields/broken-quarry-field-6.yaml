@@ -16,19 +16,18 @@ data:
   - '333333333333'
   - '333333333333'
   - '333333333333'
-  name: 깨진 채석장 · 채석장 단구 6
-  description: 채석장 단구 사이로 진입한다. 서쪽 시작점 (1, 4)에서 동쪽 (9, 4)으로 향하는 최단 경로 하나는 중앙 열의 10번째
-    행을 지난다.
+  name: 깨진 채석장 · 도구가 놓인 채석 공터 6
+  description: 석재 도구와 풀 사이로 열린 채석 공터가 이어진다.
   terrain:
   - KJJKKJJKKKJJ
-  - KJJKKJJbbJbK
-  - KJJKKJJbbbJK
-  - KJJKKbbbbJJK
-  - KJJKKJJbbJJK
-  - KJJKKJbbbJJK
-  - JJKKbbbbKJJK
-  - JKKKJJbbKJJK
-  - KKKJJbbKKJJK
+  - KJJKKJJJJJKK
+  - KJJKKJJJJKJK
+  - KJJKKJJJJJJK
+  - KJJKKJJKKJJK
+  - KJJKKJKKKJJK
+  - JJKKJJKKKJJK
+  - JKKKJJKKKJJK
+  - KKKJJKJKKJJK
   - KKJJJKKKJJKK
   - JJJKKKKJJJKK
   - JJKKKJJJKKKK
@@ -50,19 +49,51 @@ data:
   - - 2
     - 6
   enemySpawns:
-  - - 9
-    - 3
-  - - 9
-    - 4
-  - - 9
-    - 5
-  - - 9
-    - 6
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: quarry-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 0
+    textureKey: quarry-crevice-plants-v1
+  - id: quarry-scenery-2
+    kind: decoration
+    position:
+      column: 7
+      row: 1
+    textureKey: quarry-splitting-tools-v1
+  - id: quarry-scenery-3
+    kind: decoration
+    position:
+      column: 11
+      row: 4
+    textureKey: quarry-broken-slabs-v1
+  - id: quarry-scenery-4
+    kind: decoration
+    position:
+      column: 1
+      row: 9
+    textureKey: town-stonewarm-stone-thyme-cushion-v1
+  - id: quarry-scenery-5
+    kind: decoration
+    position:
+      column: 6
+      row: 10
+    textureKey: dry-grass-variant-3-v1

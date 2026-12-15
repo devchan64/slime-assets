@@ -6,32 +6,31 @@ data:
   elevations:
   - '000000000000'
   - '000000000000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
   - '000000000000'
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 뿌리 오솔길 · 뿌리섬 4
-  description: 뿌리섬 사이로 진입한다. 서쪽 시작점 (1, 4)에서 동쪽 (9, 4)으로 향하는 최단 경로 하나는 중앙 열의 2번째 행을
-    지난다.
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  name: 뿌리 오솔길 · 낙엽 숲 공터 4
+  description: 낙엽과 고사리 사이로 자유롭게 이동할 수 있다.
   terrain:
-  - mlllmmllmmll
-  - mlllmmllmmml
-  - bblbtmlllmml
-  - mllbbmllllmm
-  - mllbbmmllllm
-  - mmllbbmmllll
-  - mmmllylbmmll
-  - lmmmlblbbbml
-  - lllmmbllbbml
-  - llllmmllbbml
-  - mllllbmlltml
-  - mmllbmmllbml
+  - mlllmlllmlll
+  - llllllllllll
+  - llllllllllml
+  - lllllmllllll
+  - mlllllllllll
+  - lllllllmllll
+  - llmlllllllll
+  - lmllllllllll
+  - llllmlllllll
+  - llllllllllll
+  - llllllmlllml
+  - lmlllmllllll
   allySpawns:
   - - 1
     - 3
@@ -50,19 +49,57 @@ data:
   - - 2
     - 6
   enemySpawns:
-  - - 9
-    - 3
-  - - 9
-    - 4
-  - - 9
-    - 5
-  - - 9
-    - 6
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: root-trail-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 0
+    textureKey: fern-variant-1-v1
+  - id: root-trail-scenery-2
+    kind: decoration
+    position:
+      column: 6
+      row: 1
+    textureKey: wildflower-clump-v1
+  - id: root-trail-scenery-3
+    kind: decoration
+    position:
+      column: 10
+      row: 2
+    textureKey: broadleaf-weed-v1
+  - id: root-trail-scenery-4
+    kind: decoration
+    position:
+      column: 0
+      row: 8
+    textureKey: fern-clump-v1
+  - id: root-trail-scenery-5
+    kind: decoration
+    position:
+      column: 5
+      row: 10
+    textureKey: fern-variant-3-v1
+  - id: root-trail-scenery-6
+    kind: decoration
+    position:
+      column: 10
+      row: 11
+    textureKey: fern-variant-2-v1

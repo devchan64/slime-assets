@@ -16,22 +16,21 @@ data:
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 짠물둔덕 · 갯바위 지대 1
-  description: 갯바위 지대 사이로 진입한다. 서쪽 시작점 (1, 4)에서 동쪽 (9, 4)으로 향하는 최단 경로 하나는 중앙 열의 12번째 행을
-    지난다.
+  name: 짠물둔덕 · 열린 소금밭 1
+  description: 조약돌과 소금 결정, 운반 도구가 놓인 열린 소금밭이다.
   terrain:
-  - vvvbuuvvvuuu
-  - vvbbuvvvvuuu
-  - vvbbbvvvvuuv
-  - vvubbvvvvuuv
-  - vvubbvvvvuuu
-  - vvubuvvvvuuu
-  - vvubuuvvvvuu
-  - vbbbbuvvvvvu
-  - vvbbbbuvvvvv
-  - vvvvvubuvvvv
-  - uvvvvvubuvvv
-  - uuvvvvuuuvvv
+  - uuuvvvvvvvvv
+  - uuvvvvvvvvvv
+  - uvvvvvvvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvvvvvvvv
   allySpawns:
   - - 1
     - 3
@@ -50,19 +49,51 @@ data:
   - - 2
     - 6
   enemySpawns:
-  - - 9
-    - 3
-  - - 9
-    - 4
-  - - 9
-    - 5
-  - - 9
-    - 6
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: salt-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 0
+    textureKey: pebble-shore-pebble-scatter-v1
+  - id: salt-scenery-3
+    kind: decoration
+    position:
+      column: 11
+      row: 3
+    textureKey: brine-bank-carrying-buckets-v1
+  - id: salt-scenery-4
+    kind: decoration
+    position:
+      column: 0
+      row: 9
+    textureKey: field-pebble-shore-rope-coil-size-large-v1
+  - id: salt-scenery-5
+    kind: decoration
+    position:
+      column: 6
+      row: 10
+    textureKey: pebble-shore-pebble-scatter-v1
+  - id: salt-crust-1
+    kind: decoration
+    position:
+      column: 5
+      row: 4
+    textureKey: brine-bank-salt-crust-v1

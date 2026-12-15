@@ -5,33 +5,32 @@ data:
   terrainMovementVersion: 2
   elevations:
   - '000000000000'
-  - '000000000000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
-  - '000000000000'
+  - '000111111100'
+  - '001111111100'
+  - '001111111100'
+  - '000111111100'
+  - '000011111000'
+  - '000001100000'
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 잿빛 숲가 · 잿빛 바위턱 2
-  description: 잿빛 바위턱 사이로 진입한다. 서쪽 시작점 (1, 4)에서 동쪽 (9, 4)으로 향하는 최단 경로 하나는 중앙 열의 6번째
-    행을 지난다.
+  - '000000000000'
+  - '000000000000'
+  name: 잿빛 숲가 · 재 위의 새싹 2
+  description: 재가 쌓인 땅에 다시 돋은 식생이 자란다.
   terrain:
-  - vabbaaaaaaaa
-  - vvbbbbaaaaaa
-  - vvbbbbvvaaaa
-  - avvbbbvvvvaa
-  - aaaabbbvvvva
-  - aaaaaaaavvva
-  - aaaaaaabavvv
-  - vvvvvaabbavv
-  - vvvvvvvaaabv
-  - aaaavvvaabbv
-  - aaaaavvvaabv
-  - aaaaaavvaabb
+  - aaaaaaaaaaaa
+  - aaaaaaaaaaaa
+  - aaaaaaaaaaaa
+  - aaaaaaaaaaaa
+  - aaaaaaaaaaaa
+  - aaaaaaaaaaaa
+  - aaaaaaaaaaaa
+  - aaaaaaaaaaaa
+  - aaaaaaaaaaaa
+  - aaaaaaaaaaaa
+  - aaaaaaaaaaaa
+  - aaaaaaaaaaaa
   allySpawns:
   - - 1
     - 3
@@ -50,19 +49,57 @@ data:
   - - 2
     - 6
   enemySpawns:
-  - - 9
-    - 3
-  - - 9
-    - 4
-  - - 9
-    - 5
-  - - 9
-    - 6
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: ash-scenery-1
+    kind: decoration
+    position:
+      column: 1
+      row: 0
+    textureKey: cinder-path-gray-green-shoots-v1
+  - id: ash-scenery-2
+    kind: decoration
+    position:
+      column: 6
+      row: 1
+    textureKey: ash-edge-decomposer-log-v1
+  - id: ash-scenery-3
+    kind: decoration
+    position:
+      column: 10
+      row: 2
+    textureKey: orchard-chunky-grass-v1
+  - id: ash-scenery-4
+    kind: decoration
+    position:
+      column: 0
+      row: 8
+    textureKey: cinder-path-gray-green-shoots-v1
+  - id: ash-scenery-5
+    kind: decoration
+    position:
+      column: 5
+      row: 10
+    textureKey: fern-variant-1-v1
+  - id: ash-scenery-6
+    kind: decoration
+    position:
+      column: 10
+      row: 11
+    textureKey: orchard-chunky-grass-v1

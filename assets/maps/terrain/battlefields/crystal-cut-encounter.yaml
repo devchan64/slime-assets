@@ -16,16 +16,16 @@ data:
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 결정 절개지 조우 전장
-  description: 대각 암벽 사이 두 진입로 — 중앙 진입과 측면 우회를 선택
+  name: 결정 절개지 조우 전투필드
+  description: 두 종류의 작은 석영 노두가 드러난 조우 전투필드.
   terrain:
   - ssssssssssss
   - ssssbsssssss
   - ssssssssssss
-  - sssssbbsssss
   - ssssssssssss
   - ssssssssssss
-  - sssssbbsssss
+  - ssssssssssss
+  - ssssssbsssss
   - sssppppppsss
   - ssssssssssss
   - ssssssssssss
@@ -42,10 +42,56 @@ data:
     - 6
   enemySpawns:
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: crystal-cut-legacy-obstacle-1
+    kind: decoration
+    position:
+      column: 4
+      row: 1
+    textureKey: crystal-cut-quartz-1x1-band-v1
+    role: obstacle
+    blockedCells:
+    - - 4
+      - 1
+  - id: crystal-cut-legacy-obstacle-2
+    kind: decoration
+    position:
+      column: 6
+      row: 6
+    textureKey: crystal-cut-quartz-1x1-lens-v1
+    role: obstacle
+    blockedCells:
+    - - 6
+      - 6
+  - id: crystal-cut-legacy-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 0
+    textureKey: quarry-crevice-plants-v1
+  - id: crystal-cut-legacy-scenery-2
+    kind: decoration
+    position:
+      column: 9
+      row: 2
+    textureKey: dry-grass-variant-2-v1
+  - id: crystal-cut-legacy-scenery-3
+    kind: decoration
+    position:
+      column: 4
+      row: 10
+    textureKey: dry-grass-variant-1-v1
+  - id: crystal-cut-legacy-scenery-4
+    kind: decoration
+    position:
+      column: 11
+      row: 9
+    textureKey: quarry-crevice-plants-v1

@@ -16,17 +16,17 @@ data:
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 잿빛 숲가 조우 전장
-  description: 서쪽 재층에서 동쪽 새싹 숲으로의 전이 — 중앙 진입과 측면 우회를 선택
+  name: 잿빛 숲가 조우 전투필드
+  description: 잿빛 지면의 그을린 새순과 식은 바위를 가로지르는 조우 전투필드.
   terrain:
   - aaaaaaaaaaaa
   - aaabaaaaaaaa
-  - aaaabbaaaaaa
+  - aaaaaaaaaaaa
   - aaaaaaaaaaaa
   - aaappppppaaa
   - aaaaaaaaaaaa
   - aaaaaaaaaaaa
-  - aaaaaabbaaaa
+  - aaaaaabaaaaa
   - aaaaaaaaaaaa
   - aaaaaaaaaaaa
   - aaaaaaaaaaaa
@@ -42,10 +42,56 @@ data:
     - 6
   enemySpawns:
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: ash-edge-legacy-obstacle-1
+    kind: decoration
+    position:
+      column: 3
+      row: 1
+    textureKey: ash-edge-charred-regrowth-v1
+    role: obstacle
+    blockedCells:
+    - - 3
+      - 1
+  - id: ash-edge-legacy-obstacle-2
+    kind: decoration
+    position:
+      column: 6
+      row: 7
+    textureKey: cinder-path-cooled-rocks-v1
+    role: obstacle
+    blockedCells:
+    - - 6
+      - 7
+  - id: ash-edge-legacy-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 1
+    textureKey: cinder-path-gray-green-shoots-v1
+  - id: ash-edge-legacy-scenery-2
+    kind: decoration
+    position:
+      column: 8
+      row: 2
+    textureKey: cinder-path-buried-deadwood-v1
+  - id: ash-edge-legacy-scenery-3
+    kind: decoration
+    position:
+      column: 2
+      row: 9
+    textureKey: orchard-chunky-grass-v1
+  - id: ash-edge-legacy-scenery-4
+    kind: decoration
+    position:
+      column: 10
+      row: 10
+    textureKey: cinder-path-gray-green-shoots-v1

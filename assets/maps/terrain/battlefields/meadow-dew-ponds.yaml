@@ -4,30 +4,30 @@ data:
   columns: 12
   rows: 12
   elevations:
-  - '111100001111'
-  - '111100001111'
-  - '111100001111'
-  - '111100001111'
-  - '111100001111'
-  - '111100001111'
-  - '111100001111'
-  - '111100001111'
-  - '111100001111'
-  - '111100001111'
-  - '111100001111'
-  - '111100001111'
+  - '000000000000'
+  - '000111110000'
+  - '001111111100'
+  - '011111111110'
+  - '001111111110'
+  - '001111111110'
+  - '001111111110'
+  - '011111111110'
+  - '011111111100'
+  - '011111111100'
+  - '001111111000'
+  - '000111110000'
   name: 이슬 바위 지대
   description: 남북 바위 사이의 중앙 통로와 외곽 우회로.
   terrain:
   - gggggggggggg
-  - ggggbbbbgggg
-  - ddddbbbbdddd
-  - ddddbbbbdddd
-  - pppppppppppp
-  - pppppppppppp
-  - ddddbbbbdddd
-  - ddddbbbbdddd
-  - ggggbbbbgggg
+  - ggggbggggggg
+  - ddddgggbdddd
+  - ddddggggdddd
+  - HHHHHHHHHHHH
+  - HHHHHHHHHHHH
+  - ddddggggdddd
+  - ddddbgggdddd
+  - gggggggbgggg
   - gggggggggggg
   - gggggggggggg
   - gggggggggggg
@@ -42,10 +42,64 @@ data:
     - 6
   enemySpawns:
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: meadow-dew-ponds-obstacle-1
+    kind: decoration
+    position:
+      column: 4
+      row: 1
+    textureKey: field-mill-ridge-weathered-stones-4-v1
+    role: obstacle
+    blockedCells:
+    - - 4
+      - 1
+  - id: meadow-dew-ponds-obstacle-2
+    kind: decoration
+    position:
+      column: 7
+      row: 2
+    textureKey: berry-shrub-v1
+    role: obstacle
+    blockedCells:
+    - - 7
+      - 2
+  - id: meadow-dew-ponds-obstacle-3
+    kind: decoration
+    position:
+      column: 4
+      row: 7
+    textureKey: field-mill-ridge-weathered-stones-4-v1
+    role: obstacle
+    blockedCells:
+    - - 4
+      - 7
+  - id: meadow-dew-ponds-obstacle-4
+    kind: decoration
+    position:
+      column: 7
+      row: 8
+    textureKey: orchard-chunky-shrub-v1
+    role: obstacle
+    blockedCells:
+    - - 7
+      - 8
+  - id: meadow-dew-ponds-scenery-1
+    kind: decoration
+    position:
+      column: 1
+      row: 1
+    textureKey: meadow-daisy-small-v1
+  - id: meadow-dew-ponds-scenery-2
+    kind: decoration
+    position:
+      column: 10
+      row: 10
+    textureKey: meadow-daisy-fringe-v1

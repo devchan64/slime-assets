@@ -16,20 +16,19 @@ data:
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 푸른 숲 · 숲섬 14
-  description: 숲섬 사이로 진입한다. 서쪽 시작점 (1, 4)에서 동쪽 (9, 4)으로 향하는 최단 경로 하나는 중앙 열의 3번째 행을
-    지난다.
+  name: 푸른 숲 · 고사리와 들꽃 숲 14
+  description: 고사리와 작은 나무 흔적이 있는 숲의 빈터다.
   terrain:
   - mmlllllmmmml
   - mmmllllllmmm
   - mmmmmlllllmm
-  - llmmmbtbllmm
-  - llllmbyblllm
-  - lllllbtbbllm
-  - mllllmtmmmlm
-  - mmlllmmmbtlm
-  - mmlllmmbymmm
-  - mmlllmmmbllm
+  - llmmmlllllmm
+  - llllmllllllm
+  - lllllllllllm
+  - mllllmlmmmlm
+  - mmlllmmmmmlm
+  - mmlllmmlmmmm
+  - mmlllmmmlllm
   - mmlllmmmlllm
   - mmlllmmmllll
   allySpawns:
@@ -50,19 +49,57 @@ data:
   - - 2
     - 6
   enemySpawns:
-  - - 9
-    - 3
-  - - 9
-    - 4
-  - - 9
-    - 5
-  - - 9
-    - 6
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: grove-scenery-1
+    kind: decoration
+    position:
+      column: 1
+      row: 1
+    textureKey: fern-clump-v1
+  - id: grove-scenery-2
+    kind: decoration
+    position:
+      column: 7
+      row: 1
+    textureKey: log-variant-2-v1
+  - id: grove-scenery-3
+    kind: decoration
+    position:
+      column: 11
+      row: 4
+    textureKey: fern-variant-2-v1
+  - id: grove-scenery-4
+    kind: decoration
+    position:
+      column: 0
+      row: 8
+    textureKey: wildflower-clump-v1
+  - id: grove-scenery-5
+    kind: decoration
+    position:
+      column: 5
+      row: 10
+    textureKey: fern-variant-1-v1
+  - id: grove-scenery-6
+    kind: decoration
+    position:
+      column: 10
+      row: 10
+    textureKey: broadleaf-weed-v1

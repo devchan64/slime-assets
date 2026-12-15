@@ -6,32 +6,31 @@ data:
   elevations:
   - '000000000000'
   - '000000000000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
-  - '000011110000'
   - '000000000000'
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 이끼 공터 · 이끼 돌무리 6
-  description: 이끼 돌무리 사이로 진입한다. 서쪽 시작점 (1, 4)에서 동쪽 (9, 4)으로 향하는 최단 경로 하나는 중앙 열의 5번째
-    행을 지난다.
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  name: 이끼 공터 · 열린 이끼 공터길 6
+  description: 길가에 고사리와 풀이 자라는 열린 길이다.
   terrain:
-  - llmmmlllmmll
-  - llmmmlllmmll
-  - llmbmlllbbll
-  - llmmlllmbmml
-  - llmmllllbmll
-  - llmmlbllmmml
-  - llmbmmmllmmm
-  - llmbmmmlllmm
-  - lllmmmlllllm
-  - lllbbmmmllll
-  - mlmbbtmmmlll
-  - mmlybbbmmmll
+  - gggggHHmmmgg
+  - gggmmHHmmmmm
+  - gggggHHmgggg
+  - gggggHHmgggg
+  - gggggHHmgggm
+  - mmgggmHHgmmm
+  - mmmmmmHHmmmm
+  - mmmmmmHHmmmm
+  - mmmmmmHHmmmm
+  - mmmmmmHHmmmm
+  - mmmmmHHmmmmm
+  - mmmmmHHmmmmm
   allySpawns:
   - - 1
     - 3
@@ -50,19 +49,57 @@ data:
   - - 2
     - 6
   enemySpawns:
-  - - 9
-    - 3
-  - - 9
-    - 4
-  - - 9
-    - 5
-  - - 9
-    - 6
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: moss-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 0
+    textureKey: fern-clump-v1
+  - id: moss-scenery-2
+    kind: decoration
+    position:
+      column: 9
+      row: 3
+    textureKey: young-sapling-v1
+  - id: moss-scenery-3
+    kind: decoration
+    position:
+      column: 10
+      row: 2
+    textureKey: town-iseulon-soft-fern-cluster-v1
+  - id: moss-scenery-4
+    kind: decoration
+    position:
+      column: 0
+      row: 8
+    textureKey: grass-clump-v1
+  - id: moss-scenery-5
+    kind: decoration
+    position:
+      column: 2
+      row: 9
+    textureKey: mushroom-variant-2-v1
+  - id: moss-scenery-6
+    kind: decoration
+    position:
+      column: 10
+      row: 11
+    textureKey: ivy-clump-v1

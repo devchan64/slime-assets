@@ -5,29 +5,29 @@ data:
   rows: 12
   elevations:
   - '000000000000'
-  - '000000000000'
-  - '001111000000'
-  - '001111011110'
-  - '001111011110'
-  - '001111011110'
-  - '001111011110'
-  - '000000011110'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
+  - '000111110000'
+  - '001111111100'
+  - '011111111110'
+  - '001111111110'
+  - '001111111110'
+  - '001111111110'
+  - '011111111110'
+  - '011111111100'
+  - '011111111100'
+  - '001111111000'
+  - '000111110000'
   name: 들꽃 둔덕
-  description: 꽃밭 속 수풀 섬을 사이에 두고 진입로를 선택하는 전장.
+  description: 꽃밭 속 수풀 섬을 사이에 두고 진입로를 선택하는 전투필드.
   terrain:
   - ffffffffffff
-  - pppppppppppp
+  - HHHHHHHHHHHH
   - ffffffffffff
-  - fffttfffffff
+  - ffftffffffff
   - fffftfffffff
   - ffffffftffff
-  - fffffffttfff
+  - fffffffftfff
   - ffffffffffff
-  - pppppppppppp
+  - HHHHHHHHHHHH
   - ffffffffffff
   - ffffffffffff
   - ffffffffffff
@@ -42,10 +42,70 @@ data:
     - 6
   enemySpawns:
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: meadow-flower-knolls-obstacle-1
+    kind: decoration
+    position:
+      column: 3
+      row: 3
+    textureKey: berry-shrub-v1
+    role: obstacle
+    blockedCells:
+    - - 3
+      - 3
+  - id: meadow-flower-knolls-obstacle-2
+    kind: decoration
+    position:
+      column: 4
+      row: 4
+    textureKey: orchard-chunky-shrub-v1
+    role: obstacle
+    blockedCells:
+    - - 4
+      - 4
+  - id: meadow-flower-knolls-obstacle-3
+    kind: decoration
+    position:
+      column: 7
+      row: 5
+    textureKey: old-stump-v1
+    role: obstacle
+    blockedCells:
+    - - 7
+      - 5
+  - id: meadow-flower-knolls-obstacle-4
+    kind: decoration
+    position:
+      column: 8
+      row: 6
+    textureKey: orchard-chunky-shrub-v1
+    role: obstacle
+    blockedCells:
+    - - 8
+      - 6
+  - id: meadow-flower-knolls-scenery-1
+    kind: decoration
+    position:
+      column: 1
+      row: 0
+    textureKey: meadow-daisy-fringe-v1
+  - id: meadow-flower-knolls-scenery-2
+    kind: decoration
+    position:
+      column: 6
+      row: 2
+    textureKey: wildflower-clump-v1
+  - id: meadow-flower-knolls-scenery-3
+    kind: decoration
+    position:
+      column: 10
+      row: 10
+    textureKey: yellow-dandelions-v1

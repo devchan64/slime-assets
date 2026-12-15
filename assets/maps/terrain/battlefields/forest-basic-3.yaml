@@ -16,17 +16,17 @@ data:
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 숲 · 쌍갈래 통로
-  description: 숲 공용 전장. 쌍갈래 통로에서 중앙 진입과 측면 우회를 선택한다.
+  name: 숲 · 고사리 숲 공터
+  description: 숲 공용 전투필드. 고사리 숲 공터의 지면과 등록된 장식이 배치되어 있다.
   terrain:
   - lllllmllllll
   - mmmmmmmmmmmm
-  - lllllbblllll
-  - lllllbblllll
+  - llllllllllll
+  - llllllllllll
   - lllllmllllll
   - lllllmllllll
-  - mmmmmbbmmmmm
-  - lllllbblllll
+  - mmmmmllmmmmm
+  - llllllllllll
   - lllllmllllll
   - lllllmllllll
   - lllllmllllll
@@ -49,19 +49,57 @@ data:
   - - 2
     - 6
   enemySpawns:
-  - - 9
-    - 3
-  - - 9
-    - 4
-  - - 9
-    - 5
-  - - 9
-    - 6
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: forest-scenery-1
+    kind: decoration
+    position:
+      column: 1
+      row: 10
+    textureKey: broadleaf-weed-v1
+  - id: forest-scenery-2
+    kind: decoration
+    position:
+      column: 8
+      row: 11
+    textureKey: fern-variant-1-v1
+  - id: forest-scenery-3
+    kind: decoration
+    position:
+      column: 0
+      row: 0
+    textureKey: wildflower-clump-v1
+  - id: forest-scenery-4
+    kind: decoration
+    position:
+      column: 3
+      row: 0
+    textureKey: broadleaf-weed-v1
+  - id: forest-scenery-5
+    kind: decoration
+    position:
+      column: 10
+      row: 1
+    textureKey: fern-variant-1-v1
+  - id: forest-scenery-6
+    kind: decoration
+    position:
+      column: 11
+      row: 7
+    textureKey: wildflower-clump-v1

@@ -16,19 +16,19 @@ data:
   - '333333333333'
   - '333333333333'
   - '333333333333'
-  name: 채석장 · 엇갈린 우회로
-  description: 채석장 공용 전장. 엇갈린 우회로에서 중앙 진입과 측면 우회를 선택한다.
+  name: 채석장 · 무너진 돌 곁
+  description: 채석장 공용 전투필드. 무너진 돌 곁의 지면과 등록된 장식이 배치되어 있다.
   terrain:
   - KKKKKKJKKKKK
+  - KKKKJKJKKKKK
+  - KKKKJKJKKKKK
+  - JJJJJJJJJJJJ
+  - KKKKKKJKKKKK
+  - KKKKKKJKKKKK
+  - KKKKKKJJKKKK
+  - KKKKKKJJKKKK
+  - JJJJJJJJJJJJ
   - KKKKbKJKKKKK
-  - KKKKbKJKKKKK
-  - JJJJbJJJJJJJ
-  - KKKKKKJKKKKK
-  - KKKKKKJKKKKK
-  - KKKKKKJbKKKK
-  - KKKKKKJbKKKK
-  - JJJJJJJbJJJJ
-  - KKKKKKJKKKKK
   - KKKKKKJKKKKK
   - KKKKKKJKKKKK
   allySpawns:
@@ -49,19 +49,61 @@ data:
   - - 2
     - 6
   enemySpawns:
-  - - 9
-    - 3
-  - - 9
-    - 4
-  - - 9
-    - 5
-  - - 9
-    - 6
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: quarry-obstacle-1
+    kind: decoration
+    position:
+      column: 4
+      row: 9
+    textureKey: quarry-collapse-fan-v1
+    role: obstacle
+    blockedCells:
+    - - 4
+      - 9
+  - id: quarry-scenery-1
+    kind: decoration
+    position:
+      column: 10
+      row: 0
+    textureKey: quarry-broken-slabs-v1
+  - id: quarry-scenery-2
+    kind: decoration
+    position:
+      column: 11
+      row: 8
+    textureKey: dry-grass-variant-2-v1
+  - id: quarry-scenery-3
+    kind: decoration
+    position:
+      column: 4
+      row: 11
+    textureKey: quarry-crevice-plants-v1
+  - id: quarry-scenery-4
+    kind: decoration
+    position:
+      column: 0
+      row: 10
+    textureKey: quarry-broken-slabs-v1
+  - id: quarry-scenery-5
+    kind: decoration
+    position:
+      column: 0
+      row: 2
+    textureKey: dry-grass-variant-2-v1

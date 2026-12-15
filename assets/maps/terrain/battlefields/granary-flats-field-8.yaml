@@ -16,22 +16,21 @@ data:
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 곡창들 · 밭고랑 8
-  description: 밭고랑 사이로 진입한다. 서쪽 시작점 (1, 4)에서 동쪽 (9, 4)으로 향하는 최단 경로 하나는 중앙 열의 7번째 행을
-    지난다.
+  name: 곡창들 · 열린 밭길 8
+  description: 흙길 양옆으로 익은 밭과 풀이 이어진다.
   terrain:
-  - DEEEEEbbDDEE
-  - DDDDDEEbbDDE
-  - DDDDbDDEbbDE
-  - EEEEbbbEbDDE
-  - DEEEEbbDEDDD
-  - DDDEEEbDEEDD
-  - DDDbEEDDbEDD
-  - EEDDbbDDDbED
-  - EEEDbbbDDEEE
-  - DEEDDEEbDDEE
-  - DDEDDDEbDDDD
-  - DDEEDDEEEDDD
+  - FFFFFHHDDDDD
+  - FFFFFHHDDDDD
+  - FFFFFHHDDDDD
+  - FFFFFHHDDDDD
+  - FFFFFHHDDDDD
+  - FFFFFDHHDDDD
+  - FFFFFDHHDDDD
+  - FFFFFDHHDDDD
+  - FFFFFDHHDDDD
+  - FFFFFDHHDDDD
+  - FFFFFHHDDDDD
+  - FFFFFHHDDDDD
   allySpawns:
   - - 1
     - 3
@@ -50,19 +49,69 @@ data:
   - - 2
     - 6
   enemySpawns:
-  - - 9
-    - 3
-  - - 9
-    - 4
-  - - 9
-    - 5
-  - - 9
-    - 6
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: granary-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 0
+    textureKey: dry-grass-variant-1-v1
+  - id: granary-scenery-2
+    kind: decoration
+    position:
+      column: 6
+      row: 1
+    textureKey: town-grainstead-white-field-daisy-v1
+  - id: granary-scenery-3
+    kind: decoration
+    position:
+      column: 10
+      row: 2
+    textureKey: granary-flats-ripe-wheat-v1
+  - id: granary-scenery-4
+    kind: decoration
+    position:
+      column: 0
+      row: 8
+    textureKey: dry-grass-variant-3-v1
+  - id: granary-scenery-5
+    kind: decoration
+    position:
+      column: 5
+      row: 10
+    textureKey: town-grainstead-field-clover-cushion-v1
+  - id: granary-scenery-6
+    kind: decoration
+    position:
+      column: 10
+      row: 11
+    textureKey: granary-flats-ripe-wheat-v1
+  - id: granary-field-8-extra-1
+    kind: decoration
+    position:
+      column: 11
+      row: 2
+    textureKey: granary-flats-ripe-wheat-v1
+  - id: granary-field-8-extra-2
+    kind: decoration
+    position:
+      column: 1
+      row: 9
+    textureKey: granary-flats-ripe-wheat-v1

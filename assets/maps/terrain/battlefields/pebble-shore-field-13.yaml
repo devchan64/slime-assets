@@ -16,22 +16,21 @@ data:
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 조약돌 물가 · 자갈 바위 지대 13
-  description: 자갈 바위 지대 사이로 진입한다. 서쪽 시작점 (1, 4)에서 동쪽 (9, 4)으로 향하는 최단 경로 하나는 중앙 열의 6번째
-    행을 지난다.
+  name: 조약돌 물가 · 새싹과 수풀 물가 13
+  description: 어린 나무와 수풀 사이로 열린 물가 육지가 이어진다.
   terrain:
-  - uuuuuuvvvvvv
-  - uuuuuuuuvvvv
-  - vvvvvuubbbuu
-  - vvvvvvubbuuu
-  - vvubvvbbbuuv
-  - uuubuvvvbvvv
-  - uuububvvvvvv
-  - uuubbbubvvvv
-  - vvvbuubbbuuu
-  - vvvvububbuuu
-  - vvvvvvvvuuuv
-  - uuuuvvvvvvvv
+  - vvvvvvvvgggg
+  - vvvvvvvvvggg
+  - vvvvvvvvvvgg
+  - vvvvvvvvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvvtvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvvvvvvvv
   allySpawns:
   - - 1
     - 3
@@ -50,19 +49,67 @@ data:
   - - 2
     - 6
   enemySpawns:
-  - - 9
-    - 3
-  - - 9
-    - 4
-  - - 9
-    - 5
-  - - 9
-    - 6
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: shore-sapling
+    kind: decoration
+    position:
+      column: 10
+      row: 1
+    textureKey: young-sapling-v1
+  - id: shore-obstacle-2
+    kind: decoration
+    position:
+      column: 6
+      row: 6
+    textureKey: town-reedhaven-willow-leaf-shrub-v1
+    role: obstacle
+    blockedCells:
+    - - 6
+      - 6
+  - id: shore-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 0
+    textureKey: town-reedhaven-broad-marsh-fern-v1
+  - id: shore-scenery-2
+    kind: decoration
+    position:
+      column: 5
+      row: 0
+    textureKey: town-reedhaven-river-sedge-tuft-v1
+  - id: shore-scenery-3
+    kind: decoration
+    position:
+      column: 11
+      row: 3
+    textureKey: town-reedhaven-reed-young-v1
+  - id: shore-scenery-4
+    kind: decoration
+    position:
+      column: 1
+      row: 9
+    textureKey: young-sapling-v1
+  - id: shore-scenery-5
+    kind: decoration
+    position:
+      column: 8
+      row: 10
+    textureKey: fern-variant-2-v1

@@ -16,17 +16,17 @@ data:
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  name: 묵은 과수원 조우 전장
-  description: 열을 맞춘 과수와 빠진 나무가 만드는 길 — 중앙 진입과 측면 우회를 선택
+  name: 묵은 과수원 조우 전투필드
+  description: 낙엽과 떨어진 사과, 수풀이 남은 오래된 과수원 전투필드.
   terrain:
   - llllllllllll
   - llypppppplll
-  - llllyyllllll
   - llllllllllll
   - llllllllllll
   - llllllllllll
   - llllllllllll
-  - llllllyyllll
+  - llllllllllll
+  - llllllylllll
   - llllllllllll
   - llllllllllll
   - llllllllllll
@@ -42,10 +42,56 @@ data:
     - 6
   enemySpawns:
   - - 10
-    - 3
+    - 8
   - - 10
-    - 4
-  - - 10
-    - 5
+    - 7
   - - 10
     - 6
+  - - 10
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: old-orchard-legacy-obstacle-1
+    kind: decoration
+    position:
+      column: 2
+      row: 1
+    textureKey: orchard-chunky-shrub-v1
+    role: obstacle
+    blockedCells:
+    - - 2
+      - 1
+  - id: old-orchard-legacy-obstacle-2
+    kind: decoration
+    position:
+      column: 6
+      row: 7
+    textureKey: orchard-chunky-dryshrub-v1
+    role: obstacle
+    blockedCells:
+    - - 6
+      - 7
+  - id: old-orchard-legacy-scenery-1
+    kind: decoration
+    position:
+      column: 1
+      row: 0
+    textureKey: fallen-apples-v1
+  - id: old-orchard-legacy-scenery-2
+    kind: decoration
+    position:
+      column: 7
+      row: 2
+    textureKey: orchard-chunky-flower-v1
+  - id: old-orchard-legacy-scenery-3
+    kind: decoration
+    position:
+      column: 2
+      row: 9
+    textureKey: fallen-leaves-v1
+  - id: old-orchard-legacy-scenery-4
+    kind: decoration
+    position:
+      column: 10
+      row: 11
+    textureKey: fallen-apples-v1
