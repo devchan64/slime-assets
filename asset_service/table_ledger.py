@@ -25,6 +25,8 @@ PUBLIC_TABLE_LAYOUTS = {
     'building_properties': (1, 'asset_id anchor_x anchor_y display_adjustments'),
     'effect_assets': (1, 'asset_id document'),
     'map_documents': (1, 'document_path management_id document_revision document_metadata grid_formats object_field_present'),
+    'palette_versions': (2, 'palette_id palette_version document'),
+    'map_palette_documents': (1, 'document_path document'),
     'map_grid_cells': (4, 'document_path grid_field tile_row tile_column cell_value'),
     'map_object_records': (2, 'document_path object_id object_order asset_id tile_column tile_row object_metadata'),
     'sprite_profiles': (1, 'profile_id actor_kind display_name artwork_direction retired'),
@@ -35,11 +37,12 @@ PUBLIC_TABLE_LAYOUTS = {
     'sprite_markers': (5, 'animation_id sheet_version clip_id frame_index marker_type marker_order'),
     'sprite_action_bindings': (3, 'profile_id context action animation_id sheet_version clip_id playback_fps body_height scale_ratio fixed_frame_index'),
 }
+PALETTE_LEDGER_TABLE_NAMES = frozenset(('palette_versions', 'map_palette_documents'))
 LEDGER_SCHEMA_VERSION = 3
 ACTOR_TABLE_NAMES = frozenset(current_table_name for current_table_name in PUBLIC_TABLE_LAYOUTS
                               if current_table_name.startswith('sprite_') or current_table_name=='image_versions')
 ACTOR_FILE_PATTERN = re.compile(r'actors/(player|monster|companion)-[a-z][a-z0-9_-]*\.yaml')
-IMMUTABLE_TABLE_NAMES = {'image_versions', 'sprite_sheet_versions', 'sprite_frames', 'sprite_clips', 'sprite_clip_frames', 'sprite_markers'}
+IMMUTABLE_TABLE_NAMES = {'image_versions', 'sprite_sheet_versions', 'sprite_frames', 'sprite_clips', 'sprite_clip_frames', 'sprite_markers', 'palette_versions'}
 LEDGER_MANIFEST_NAME = 'manifest.yaml'
 PRIVATE_FIELD_PATTERN = re.compile(r'^(?:password|secret|token|api_?key|access_?token|changed_?by|editor_?email|internal_?prompt|draft|monster_?spawns?|mob_?spawns?|private|unpublished|credentials?|authorization|session_?id|player_?id|user_?id|account_?id|refresh_?token|private_?key|client_?secret|database_?url)$', re.I)
 
@@ -123,6 +126,8 @@ def encode_table_rows(current_table_name, current_table_records, include_table_y
 
 def build_table_files(current_table_name, current_table_records):
     current_descriptor, current_table_bytes = encode_table_rows(current_table_name,current_table_records)
+    if current_table_name in PALETTE_LEDGER_TABLE_NAMES and not current_table_records:
+        return dict(current_descriptor, files={}), {}
     current_file_name = current_table_name+'.yaml'
     current_file_bytes = current_table_bytes
     current_descriptor['files'] = {current_file_name:hash_ledger_bytes(current_file_bytes)}
@@ -236,6 +241,9 @@ def build_ledger_manifest(current_table_descriptors):
     current_actor_hashes = current_table_descriptors['sprite_profiles']['files']
     current_manifest_tables = {}
     for current_table_name,current_descriptor in current_table_descriptors.items():
+        # 최초 팔레트 발행 전에는 기존 매니페스트 바이트와 세대 해시를 유지한다.
+        if current_table_name in PALETTE_LEDGER_TABLE_NAMES and current_descriptor == build_table_files(current_table_name, {})[0]:
+            continue
         if current_table_name in ACTOR_TABLE_NAMES:
             current_file_hashes = current_descriptor['files']
             if {current_name:current_hash for current_name,current_hash in current_file_hashes.items()
@@ -262,6 +270,9 @@ def read_ledger_manifest(current_ledger_root):
     if not isinstance(current_manifest_record, dict) or set(current_manifest_record) != {'actors', 'tables', 'generation', 'schemaVersion'} or current_manifest_record['schemaVersion'] != LEDGER_SCHEMA_VERSION:
         raise ValueError('원장 매니페스트 구조 오류')
     current_table_descriptors = current_manifest_record['tables']
+    if isinstance(current_table_descriptors, dict):
+        for current_palette_table in sorted(PALETTE_LEDGER_TABLE_NAMES):
+            current_table_descriptors.setdefault(current_palette_table, build_table_files(current_palette_table, {})[0])
     if not isinstance(current_table_descriptors, dict) or set(current_table_descriptors) != set(PUBLIC_TABLE_LAYOUTS) or not isinstance(current_manifest_record['actors'], dict):
         raise ValueError('공개 테이블 목록 오류')
     def valid_hash(value):
@@ -272,6 +283,8 @@ def read_ledger_manifest(current_ledger_root):
         if not isinstance(descriptor, dict) or set(descriptor) != {'files', 'sha256', 'count'} or type(descriptor['count']) != int or descriptor['count'] < 0 or not isinstance(descriptor['files'], dict):
             raise ValueError('원장 테이블 설명 오류')
         expected_files = set() if name.startswith('sprite_') else {name + '.yaml'}
+        if name in PALETTE_LEDGER_TABLE_NAMES and descriptor['count'] == 0:
+            expected_files = set()
         if name == TABLE:
             expected_files = {path for path in descriptor['files'] if CATALOG.fullmatch(path)}
         if name in MAP_TABLE_NAMES and uses_map_files(current_table_descriptors):

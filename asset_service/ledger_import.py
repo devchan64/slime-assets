@@ -128,7 +128,7 @@ def verify_sprite_tables(current_repository_root, current_table_records):
             dict(zip(('managementId','version','path','sha256'),current_image_record[:4],strict=True)),
             {'path':current_sheet_record[4],'sha256':current_sheet_record[6]},
             current_sheet_record[5]])
-    for current_table_name in IMMUTABLE_TABLE_NAMES:
+    for current_table_name in IMMUTABLE_TABLE_NAMES & ACTOR_TABLE_NAMES:
         if current_table_name=='image_versions':
             if any(current_table_records[current_table_name].get(current_record_key)!=current_row_values
                    for current_record_key,current_row_values in current_expected_rows[current_table_name].items()):
