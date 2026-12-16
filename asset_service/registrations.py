@@ -174,7 +174,7 @@ def read_rows(root, manifest, include_sources=False):
     return rows, sources
 
 
-def read_catalog(repository):
+def read_catalog(repository, *, include_manifest_hash=False):
     root = Path(repository).resolve() / 'ledger'
     raw = (root / 'manifest.yaml').read_bytes()
     manifest = load_yaml(raw)
@@ -184,12 +184,19 @@ def read_catalog(repository):
     rows, sources = read_rows(root, manifest, True)
     if raw != (root / 'manifest.yaml').read_bytes():
         raise ValueError('등록 원장 세대 변경')
-    return {'schema_version': 1, 'assets': expand_entries(rows, sources)}
+    catalog = {'schema_version': 1, 'assets': expand_entries(rows, sources)}
+    if include_manifest_hash:
+        # 조회에 사용한 매니페스트와 같은 세대의 불변 이미지 경로를 전달한다.
+        return {'manifestHash': sha256(raw).hexdigest(), 'catalog': catalog,
+                'immutableImages': sorted({row[2] for row in sources['image_versions'].values()})}
+    return catalog
 
 
 if __name__ == '__main__':
     import sys
-    print(json.dumps(read_catalog(Path(sys.argv[1]) if len(sys.argv) > 1 else Path.cwd()), ensure_ascii=False))
+    repository = Path(sys.argv[1]) if len(sys.argv) > 1 else Path.cwd()
+    print(json.dumps(read_catalog(repository, include_manifest_hash=sys.argv[2:] == ['--with-manifest-hash']),
+                     ensure_ascii=False))
 
 
 def attach_sections(root, descriptors, files, rows):

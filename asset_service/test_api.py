@@ -1006,3 +1006,110 @@ assert (root/'ledger/actors/monster-retry-bird.yaml').exists()'''
                 current_descriptors=read_ledger_manifest(current_ledger_root)
                 current_asset_rows=load_ledger_table(current_ledger_root,'billboard_assets',current_descriptors['billboard_assets'])
                 current_test_case.assertEqual(current_asset_rows[('test-grass',)][5],2)
+
+    @unittest.skipUnless(os.environ.get('ASSET_TEST_WORKFLOW_ROOT'), '관리도구 저장소가 필요합니다.')
+    def test_registration_file_recovery(self):
+        """격리 PostgreSQL과 HTTP에서 등록 거절, 발행 중단 및 재시도를 검증한다."""
+        import base64
+        import io
+        import socket
+        import time
+        import uvicorn
+        import yaml
+        from PIL import Image
+        from asset_service.registration_store import update_entries, reference_tables
+        from asset_service.registrations import TABLE, expand_entries, read_catalog
+        from asset_service.ledger_publisher import export_committed_tables
+        workflow = os.environ['ASSET_TEST_WORKFLOW_ROOT']
+        sys.path.insert(0, workflow)
+        self.addCleanup(sys.path.remove, workflow)
+        from workflow.common import asset_registrations as editor
+        from workflow.domains.map_assets.building_editor import execute_building_lifecycle
+        from workflow.maintenance.resize_map_sprite_sources import resize_registered_sources
+
+        AssetDatabaseMigrationTests.setUp(self)
+        apply_asset_migrations(self.current_database_connection)
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        image = root/'assets/buildings/town-large-v1.png'
+        image.parent.mkdir(parents=True)
+        Image.new('RGBA', (800, 400)).save(image)
+        catalog = root/'assets/billboards/catalog.yaml'
+        catalog.parent.mkdir()
+        catalog.write_text('families: {}\nbillboards: []\n')
+        source = image.relative_to(root).as_posix()
+        digest = hashlib.sha256(image.read_bytes()).hexdigest()
+        row = dict(managementId='large', version='v1', path=source, width=800, height=400, sha256=digest, source={})
+        lock = root/'sprite-assets.lock.yaml'
+        lock.write_text(yaml.safe_dump(dict(schema_version=1, repository='slime-assets',
+            files=[dict(path=source, source_path=source, sha256=digest)])))
+        with self.open_runtime_connection() as conn:
+            update_entries(conn, [], [row], root=root)
+            generation = conn.execute('SELECT current_generation FROM content.generations').fetchone()['current_generation']
+        export_committed_tables(self.open_runtime_connection, root)
+        listener = self.enterContext(socket.socket())
+        listener.bind(('127.0.0.1', 0))
+        self.enterContext(patch.dict(os.environ, SLIME_ASSETS_ROOT=str(root), SLIME_CONTENT_STORAGE='database',
+            ASSET_SERVICE_ALLOWED_HOSTS='127.0.0.1', SLIME_CONTENT_SERVICE_ORIGIN='http://127.0.0.1:'+str(listener.getsockname()[1])))
+        app = create_asset_service(self.open_runtime_connection, root)
+        server = uvicorn.Server(uvicorn.Config(app, log_level='error', ws='none'))
+        thread = threading.Thread(target=server.run, kwargs={'sockets':[listener]}, daemon=True)
+        thread.start()
+        self.addCleanup(thread.join, 10)
+        self.addCleanup(setattr, server, 'should_exit', True)
+        deadline = time.monotonic()+10
+        while not server.started:
+            self.assertTrue(thread.is_alive() and time.monotonic()<deadline)
+            time.sleep(0.05)
+
+        marker = root/'.local/content-ledger/registration-pending.json'
+        png = Image.new('RGBA', (8, 8))
+        png.putpixel((1, 1), (10, 20, 30, 255))
+        buffer = io.BytesIO()
+        png.save(buffer, format='PNG')
+        request = dict(texture='town-new-v1', generation=generation, requestId='new-building',
+            imageBase64=base64.b64encode(buffer.getvalue()).decode(), properties=dict(anchorX=0.5, anchorY=1))
+        new_image = image.parent/'town-new-v1.png'
+        send = editor.submit_registration
+        def reject(repo, payload):
+            send(repo, dict(payload, manifest='0'*64))
+        original = image.read_bytes(), lock.read_bytes()
+        with patch.object(editor, 'submit_registration', side_effect=reject):
+            with self.assertRaisesRegex(ValueError, 'DB 등록 거절'):
+                execute_building_lifecycle(request, 'register')
+            self.assertFalse(new_image.exists())
+            with self.assertRaisesRegex(ValueError, 'DB 등록 거절'):
+                resize_registered_sources(root, root)
+            self.assertEqual(original, (image.read_bytes(), lock.read_bytes()))
+            self.assertFalse(marker.exists())
+        with patch('asset_service.ledger_publisher.publish_table_files', side_effect=OSError('건물 발행 중단')):
+            with self.assertRaises(editor.RegistrationPending):
+                execute_building_lifecycle(request, 'register')
+            self.assertEqual(new_image.read_bytes(), buffer.getvalue())
+            self.assertTrue(marker.is_file())
+        export_committed_tables(self.open_runtime_connection, root)
+        with patch.object(editor, 'submit_registration') as duplicate:
+            self.assertTrue(execute_building_lifecycle(request, 'register')['saved'])
+            self.assertFalse(marker.exists())
+            duplicate.assert_not_called()
+        export_committed_tables(self.open_runtime_connection, root)
+        with patch('asset_service.ledger_publisher.publish_table_files', side_effect=OSError('발행 중단')):
+            with self.assertRaises(editor.RegistrationPending):
+                resize_registered_sources(root, root)
+            self.assertTrue(marker.is_file())
+        export_committed_tables(self.open_runtime_connection, root)
+        self.assertTrue(editor.recover_registration(root))
+        self.assertFalse(marker.exists())
+        with patch.object(editor, 'submit_registration') as duplicate:
+            resize_registered_sources(root, root)
+            duplicate.assert_not_called()
+        with self.open_runtime_connection() as conn:
+            tables = reference_tables(conn)
+            rows = expand_entries(tables[TABLE], tables)
+            self.assertEqual(rows, read_catalog(root)['assets'])
+            self.assertEqual(conn.execute('SELECT count(*) AS n FROM content.ledger_changes').fetchone()['n'], 0)
+        self.assertEqual(len(rows), 2)
+        for entry in rows:
+            self.assertEqual(entry['sha256'], hashlib.sha256((root/entry['path']).read_bytes()).hexdigest())
+        self.assertEqual(yaml.safe_load(lock.read_bytes())['files'][0]['sha256'], hashlib.sha256(image.read_bytes()).hexdigest())
+        with Image.open(image) as resized:
+            self.assertEqual(resized.size, (512, 256))
