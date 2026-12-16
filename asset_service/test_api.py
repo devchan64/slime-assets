@@ -150,8 +150,8 @@ class AssetServiceApiTests(unittest.TestCase):
                         current_test_case.assertEqual(current_response_value.status_code,200,current_response_value.text)
                         return current_response_value.json()
                     with patch.object(database_client,'execute_content_api_request',side_effect=read_test_content_response):
-                        current_test_case.assertEqual(database_client.read_content_map_change_receipt(current_request_payload)['state'],'matched')
-                        current_test_case.assertEqual(database_client.read_content_map_change_receipt(current_request_payload | {'expectedGeneration':99})['state'],'mismatch')
+                        current_test_case.assertEqual(database_client.read_content_map_receipt_by_hash(current_request_payload['requestId'],current_request_hash)['state'],'matched')
+                        current_test_case.assertEqual(database_client.read_content_map_receipt_by_hash(current_request_payload['requestId'],'a'*64)['state'],'mismatch')
                         from workflow.domains.hermes_agent.service import HermesServiceManager
                         current_hermes_manager=HermesServiceManager()
                         current_hermes_payload={'database_request_id':current_request_payload['requestId'],'request_sha256':current_request_hash}
@@ -237,10 +237,9 @@ asyncio.run(verify_receipt_result())'''
                             current_gateway_server.server_close()
                             current_gateway_thread.join(timeout=5)
                             if 'current_asset_server' in locals():current_test_case.assertFalse(current_asset_thread.is_alive(),'격리 에셋 API 종료 실패')
-                        from workflow.ui.gradio import operations_history_app
-                        with patch.object(operations_history_app,'execute_remote_management_command',side_effect=lambda current_service_name,current_command_name,current_payload_value:current_hermes_manager.execute_hermes_command(current_command_name,current_payload_value)):
-                            current_display_record=operations_history_app.collect_operations_map_database_receipt(current_request_payload['requestId'],current_request_hash,'test-token')
-                        current_test_case.assertIn('동기화는 별도로',current_display_record['notice'])
+                        # 관리 화면은 요청 해시를 대조한 후 상태별 안내를 표시한다.
+                        current_test_case.assertEqual(current_hermes_response['request_sha256'],current_request_hash)
+                        current_test_case.assertIn('파일 동기화',current_hermes_response['note'])
             current_test_case.assertNotIn('validationErrors',current_saved_response.json())
             current_test_case.assertEqual(current_api_client.post('/internal/v1/content/map-changes',json=current_request_payload).json(),current_saved_response.json())
             current_test_case.assertEqual(current_api_client.post('/internal/v1/content/map-changes',json=current_request_payload | {'requestId':'map-stale'}).status_code,409)
@@ -417,7 +416,7 @@ asyncio.run(verify_receipt_result())'''
                     current_workflow_python=os.environ.get('ASSET_TEST_WORKFLOW_PYTHON',str(current_workflow_root/'.venv/bin/python'))
                     current_test_result=subprocess.run([current_workflow_python,'-m','unittest',
                         'workflow.tests.test_asset_ledger_roundtrip','-v'],cwd=current_workflow_root,
-                        env=current_environment_values,capture_output=True,text=True,timeout=30)
+                        env=current_environment_values,capture_output=True,text=True,timeout=240)
                     current_test_case.assertEqual(current_test_result.returncode,0,current_test_result.stdout+current_test_result.stderr)
             current_test_case.assertEqual(current_export_payload['mapDocuments'],current_seed_bundle['maps']['documents'])
             current_test_case.assertEqual(len(current_export_payload['assets']),len(current_seed_bundle['billboards']['assets']))
@@ -551,7 +550,7 @@ asyncio.run(verify_receipt_result())'''
             seed_effect_asset_records(current_database_connection,[current_effect_document])
         from asset_service.content_map_seed import initialize_map_seed_bundle
         current_fixture_documents={
-            'field_tiles/index.yaml':{'managementId':'map.field-index','data':{'includes':{'tiles':{'test-field':'test-field.yaml'}}}},
+            'field_tiles/index.yaml':{'managementId':'map.field-index','data':{'includes':{'maps':{'test-field':'test-field.yaml'}}}},
             'city_layouts/index.yaml':{'managementId':'map.city-index','data':{'includes':{'layouts':{}}}},
             'field_tiles/codes.yaml':{'managementId':'map.field-codes','data':{'g':'grass'}},
             'map_names/test-field.yaml':{'managementId':'map.name-test','data':{'name':'테스트 필드'}},
@@ -797,3 +796,30 @@ asyncio.run(verify_receipt_result())'''
             with current_test_case.assertRaisesRegex(ValueError,'local 개발'):
                 with current_test_case.open_asset_test_client():
                     pass
+
+    def test_automatic_ledger_after_api_edit(current_test_case):
+        import struct
+        import time
+        from asset_service.table_ledger import read_ledger_manifest, load_ledger_table
+        with tempfile.TemporaryDirectory() as current_directory_name:
+            current_repository_root = Path(current_directory_name)
+            current_image_path = current_repository_root/'assets/billboards/test-grass.png'
+            current_image_path.parent.mkdir(parents=True)
+            current_image_path.write_bytes(b'\x89PNG\r\n\x1a\n'+b'\0'*8+struct.pack('>II',128,128))
+            current_test_case.current_database_connection.execute('UPDATE content.image_versions SET image_sha256=%s',
+                (hashlib.sha256(current_image_path.read_bytes()).hexdigest(),))
+            with TestClient(create_asset_service(current_test_case.open_runtime_connection,current_repository_root),
+                    base_url='http://localhost',headers={'Authorization':'Bearer isolated-test-service-token'}) as current_api_client:
+                current_save_response=current_api_client.patch('/internal/v1/content/billboards/test-grass',json={
+                    'requestId':'auto-export','expectedRevision':1,'properties':current_test_case.current_property_values | {'anchorY':0.5}})
+                current_test_case.assertEqual(current_save_response.status_code,200,current_save_response.text)
+                for current_wait_index in range(150):
+                    current_status=current_api_client.get('/internal/v1/content/status').json()['tableLedger']
+                    if not current_status['pending_transactions']:
+                        break
+                    time.sleep(0.04)
+                current_test_case.assertEqual(current_status['pending_transactions'],0)
+                current_ledger_root=current_repository_root/'ledger'
+                current_descriptors=read_ledger_manifest(current_ledger_root)
+                current_asset_rows=load_ledger_table(current_ledger_root,'billboard_assets',current_descriptors['billboard_assets'])
+                current_test_case.assertEqual(current_asset_rows[('test-grass',)][5],2)

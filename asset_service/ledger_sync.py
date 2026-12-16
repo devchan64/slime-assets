@@ -39,7 +39,7 @@ def is_initial_migration_state(current_database_connection, current_generation_r
     current_tower_records = current_database_connection.execute('SELECT asset_id, anchor_x, anchor_y, display_adjustments FROM content.building_properties').fetchall()
     if current_tower_records != [{'asset_id': 'ward-tower-v1', 'anchor_x': Decimal('0.5'), 'anchor_y': Decimal('0.8203125'), 'display_adjustments': {}}]:
         return False
-    for current_table_name in ('asset_types', 'image_versions', 'billboard_assets', 'billboard_properties', 'map_documents', 'map_grid_cells', 'map_object_records', 'effect_assets', 'change_receipts', 'snapshot_runs'):
+    for current_table_name in ('asset_types', 'image_versions', 'billboard_assets', 'billboard_properties', 'map_documents', 'map_grid_cells', 'map_object_records', 'effect_assets', 'sprite_profiles', 'change_receipts', 'snapshot_runs'):
         if current_database_connection.execute(sql.SQL('SELECT 1 FROM content.{} LIMIT 1').format(sql.Identifier(current_table_name))).fetchone():
             return False
     return True
@@ -173,10 +173,23 @@ def run_local_ledger_sync():
     current_argument_parser = argparse.ArgumentParser(description='Git 작업 트리 원장 → 로컬 DB 동기화')
     current_argument_parser.add_argument('--check', action='store_true', help='전체 반영을 검증한 뒤 롤백한다.')
     current_argument_parser.add_argument('--interactive-start', action='store_true', help='미반영 편집이 있으면 기존 DB 사용 여부를 묻는다.')
+    current_argument_parser.add_argument('--status', action='store_true',help='자동 출력 대기 상태와 Git 기준을 확인한다.')
     current_argument_values = current_argument_parser.parse_args()
     if os.environ.get('ASSET_DB_STAGE', 'local') != 'local':
         raise ValueError('원장 시작 동기화는 local 단계 전용입니다.')
-    current_ledger_source = AssetLedgerSource(Path(__file__).resolve().parents[1])
+    from asset_service.ledger_startup import synchronize_table_startup
+    current_repository_root = Path(__file__).resolve().parents[1]
+    if current_argument_values.status:
+        from asset_service.ledger_worker import read_table_ledger_status
+        with open_asset_service_connection() as current_database_connection:
+            current_table_result = read_table_ledger_status(current_database_connection)
+        current_table_result['spritePending'] = (current_repository_root/'.local/content-ledger/sprite-ready.json').is_file()
+    else:
+        current_table_result = synchronize_table_startup(open_asset_service_connection, current_repository_root, current_argument_values.check)
+    if current_table_result is not None:
+        print(json.dumps(current_table_result, ensure_ascii=False), flush=True)
+        return
+    current_ledger_source = AssetLedgerSource(current_repository_root)
     current_seed_bundle = current_ledger_source.build_ledger_bundle()
     # 확인 대기 전에 트랜잭션과 세대 잠금을 해제한다.
     try:

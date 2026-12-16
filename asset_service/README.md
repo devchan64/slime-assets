@@ -109,7 +109,39 @@ API는 전경 실행하며 Ctrl+C로 이번 실행의 API만 종료한다. DB는
 초기 개발 DB는 `scripts/asset.sh dev setup`로 준비한다. 기본 환경 파일이 없으면 이 명령이 `config/asset-service.env.example`을 `.local/asset-service.env`에 복사한다. 기존 파일은 보존하며, `ASSET_SERVICE_ENV_FILE`로 지정한 파일은 미리 준비해야 한다. 기존 DB에 별도 계정이나 비밀 파일 경로를 사용했다면 해당 설정을 복구한 후 실행한다. 이 명령은 local 127.0.0.1:25432의 전용 Compose DB만 대상으로 owner/런타임 비밀번호 파일을 생성하고 마이그레이션 및 LOGIN 계정·writer 권한을 설정한다. 기존 비밀번호는 재설정하지 않는다. 이후 `scripts/asset.sh dev check`로 확인한다. 영구 DB·계정 생성 작업이며 시드·백업·게임 DB 변경은 수행하지 않는다.
 
 
-## 시작 전 Git 원장 동기화
+## 자동 원장과 Git 동기화
+
+`scripts/asset.sh dev setup`으로 007까지 마이그레이션한 뒤 `scripts/asset.sh dev check`로 검사하고 `scripts/asset.sh service start`로 시작한다. 에셋 DB 전용 환경을 설정한 셸에서는 `python -m asset_service.ledger_sync --status`로 자동 출력 상태를 확인한다. 로컬 환경 파일을 사용하는 예시는 다음과 같다.
+
+```bash
+.local/venvs/asset-service/bin/python -m dotenv -f .local/asset-service.env run -- .local/venvs/asset-service/bin/python -m asset_service.ledger_sync --status
+```
+
+편집 API는 DB 변경과 같은 트랜잭션에서 테이블 이름을 기록한다. 커밋 통지 후 워커가 반복 읽기 트랜잭션에서 대기 변경을 한 번에 읽는다. 밀린 편집은 마지막 일관된 상태로 합친다. 같은 해시와 롤백은 파일을 갱신하지 않는다. 새 파일을 검증하고 Linux의 같은 파일시스템에서 디렉터리를 교환한다. 변경 없는 파일은 기존 inode를 유지한다. 세대별 복사본을 쌓지 않으며 Git 명령으로 자동 커밋·푸시하지 않는다.
+
+| 위치 | 포함 범위와 기준 |
+|---|---|
+| `ledger/actors/<유형>-<ID>.yaml` | player, monster, companion별 한 파일. sprite_profiles, sprite_action_bindings, sprite_sheet_versions, sprite_frames와 앵커, sprite_clips, sprite_clip_frames, sprite_markers 및 해당 시트의 image_versions를 포함한다. 선택되지 않은 구버전은 원본 경로 소유자에게 남는다. |
+| `ledger/image_versions.yaml` | 캐릭터 전용 이미지 외 나머지와 공유 이미지의 버전·규격·해시·경로 |
+| `ledger/asset_types.yaml`, `billboard_assets.yaml`, `billboard_properties.yaml`, `building_properties.yaml`, `effect_assets.yaml` | 분류, 폐기 상태, 표시·배치·공용 이펙트 정보 |
+| `ledger/map_documents.yaml`, `map_grid_cells.yaml`, `map_object_records.yaml` | 공개 허용 경로의 맵 구조, 지형 셀, 배치. 전투판 시작 좌표를 포함하며 몬스터 스폰 정의는 제외한다. |
+| `ledger/manifest.yaml` | 버전 3 검증 색인. 각 파일 SHA-256, 테이블별 기본키 순 정규 행 SHA-256과 행 수, 전체 콘텐츠 세대를 기록한다. JSON 흐름 표기 YAML이며 numeric 열은 십진 문자열이다. |
+
+`generations`, `change_receipts`, `snapshot_runs`, `ledger_changes`, `ledger_sync_state`, 마이그레이션 이력은 환경별 실행·감사 상태다. 공개 원장에 포함하지 않는다. 비밀·백업·미승인 시트·게임 상태를 공개 데이터에 넣지 않는다. PNG와 좌표·클립을 담은 `.animation.json`은 파일로 유지한다. 캐릭터와 몬스터의 별도 출처 파일은 제거했다. `sprite_sheet_versions.source_metadata`가 시트 버전별 신체 기준, 그림자, 제작 출처와 검수 메모를 소유한다. `source_sha256`은 이 JSON 객체를 키 순으로 정렬한 공백 없는 UTF-8 직렬화의 SHA-256이다. 이전 파일의 등록 ID, 버전, 출처, 원본 해시는 `source_metadata.registration`에 보존한다. 이미지 경로·규격·해시는 `image_versions`에서, 프레임 수는 해당 시트의 `sprite_frames`에서 확인한다. 편집기에서 같은 경로의 시트를 수정하면 기존 파일은 `assets/versions/<sha256>.<확장자>`로 보존한다. 원본, 등록부, 이전 버전 파일과 원장 전체의 변경을 함께 검토하고 Git에 반영한다.
+
+### 복원과 충돌 처리
+
+- Git에서 받은 원장은 마이그레이션한 빈 DB에 서비스 시작 시 복원한다. `dev check`는 반영 후 롤백한다. 시작 명령은 fetch나 checkout을 하지 않는다. 기존 원장 보유 환경은 Git 변경 전에 로컬 수정본을 별도 브랜치 등으로 보존한다.
+- 기존 DB는 마지막으로 반영한 커밋과 기본키별 행 해시로 비교한다. 한쪽의 변경만 있으면 채택하고, 서로 다른 키는 병합한다. 같은 키가 양쪽에서 다르게 변경되면 DB 전체 반영을 취소한다. 공통 기준이 없는 기존 DB는 자동 덮어쓰지 않는다.
+- 충돌 시 로컬 값을 먼저 보존하고 표시된 테이블과 키를 검토한다. Git 값을 채택하려면 해당 DB 행을 Git 값과 일치시킨 뒤 재검사한다. 로컬을 채택할 때는 Git 기준을 반영한 뒤 보존한 변경을 편집기로 다시 적용한다. 불변 버전은 새 버전으로 등록한다. 생성 파일이나 manifest 해시를 직접 수정하지 않는다.
+- 현재 자동 출력물이 아직 커밋되지 않았다면 API는 로컬 DB를 유지한다. Git 원장이나 작업 파일에 별도 편집이 있으면 출력이 중지된다. 원본과 작업 내용을 보존하고 해시 불일치, 권한, 디스크 공간을 복구한다. 서비스 재시작 또는 다음 재시도가 DB 대기 작업과 `.local/content-ledger/publish-transition.json`을 확인한다.
+- `GET /internal/v1/content/status`의 `tableLedger`에서 pending_transactions, last_error, published_hash, base_commit을 확인한다. 기존 snapshotGeneration과 pending은 기존 게임 소비 파일 전달 상태다. 편집기 완료 기록 `.local/content-ledger/sprite-ready.json`은 워커가 DB 커밋 후 제거한다. 남아 있는 동안 다음 시트 저장을 보류한다.
+- 캐릭터·몬스터·동료 추가 시 프로필과 시트, 클립, 동작 연결을 DB에 등록한다. 신규 몬스터 편집기 등록은 비어 있는 동작을 연결하고 기존 동작에 추가된 버전은 선택 전까지 보관한다.
+- 별도 격리 테스트 DB에만 `ASSET_TEST_DATABASE_PORT`, `ASSET_TEST_PASSWORD_FILE`을 지정하고 `ASSET_TEST_LEDGER_SOURCE_ROOT="$PWD" python -m unittest asset_service.test_table_ledger`로 검증한다. 테스트는 전용 DB 스키마를 초기화한다. 임시 Git 복제본에서 전체 원장을 복원하고 모든 테이블을 다시 직렬화해 해시 일치를 확인한다.
+
+## 테이블 원장이 없는 경우의 기존 시작 동기화
+
+아래 절차는 최초 전환 전 파일 원장에만 적용된다.
 
 `scripts/asset.sh service start`는 권한 검사 → 원장 검증 → DB 동기화 → API 시작 순서로 실행한다.
 빌보드 카탈로그·이미지 등록 참조·맵 문서·건물 공용 속성·이펙트 카탈로그가 대상이다.

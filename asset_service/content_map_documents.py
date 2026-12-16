@@ -26,7 +26,7 @@ def validate_public_map_path(current_document_path):
         raise ValueError('공개 맵 문서 허용 경로가 아닙니다: ' + current_document_path)
 
 
-def validate_battlefield_object_cells(current_object_record, current_document_data, current_grid_formats, current_object_context):
+def validate_battlefield_object_cells(current_object_record, current_document_data, current_grid_formats, current_object_context, current_footprint_sizes):
     # 지형의 실제 통행 판정은 게임 서버가 담당한다. 여기서는 표시 범위와 좌표 형식을 검증한다.
     current_object_role = current_object_record.get('role', 'scenery')
     current_blocked_cells = current_object_record.get('blockedCells', [])
@@ -41,12 +41,16 @@ def validate_battlefield_object_cells(current_object_record, current_document_da
         return
     if current_document_data.get('obstacleLayout') != 'explicit' or 'terrain' not in current_grid_formats:
         raise ValueError(f'{current_object_context} 명시적 장애물에는 explicit 설정과 지형이 필요합니다.')
+    # DB 저장 시 등록 점유 크기를 적용한다. 구조 검사만 할 때는 스키마의 최대 크기를 사용한다.
+    current_footprint_size = (8, 8) if current_footprint_sizes is None else current_footprint_sizes.get(current_object_record.get('textureKey'))
+    if not current_footprint_size:
+        raise ValueError(f'{current_object_context} 장애물 점유 정보 누락')
     for current_blocked_cell in current_blocked_cells:
         if (not isinstance(current_blocked_cell, list) or len(current_blocked_cell) != 2
                 or any(type(current_axis_value) is not int or current_axis_value < 0 for current_axis_value in current_blocked_cell)
                 or tuple(current_blocked_cell) in current_seen_cells
-                or any(abs(current_axis_value - current_origin_value) > 1
-                       for current_axis_value, current_origin_value in zip(current_blocked_cell, current_origin_cell))
+                or any(not 0 <= current_axis_value - current_origin_value < current_axis_extent
+                       for current_axis_value, current_origin_value, current_axis_extent in zip(current_blocked_cell, current_origin_cell, current_footprint_size))
                 or any(current_blocked_cell[0] >= current_grid_format['columns'] or current_blocked_cell[1] >= current_grid_format['rows']
                        for current_grid_format in current_grid_formats.values())):
             raise ValueError(f'{current_object_context} 잘못된 차단 좌표 {current_blocked_cell!r}')
@@ -55,7 +59,7 @@ def validate_battlefield_object_cells(current_object_record, current_document_da
         raise ValueError(f'{current_object_context} 차단 좌표에 배치 위치 누락')
 
 
-def split_map_document_records(current_document_path,current_document_record):
+def split_map_document_records(current_document_path,current_document_record,current_footprint_sizes=None):
     validate_public_map_path(current_document_path)
     if not isinstance(current_document_record,dict) or set(current_document_record)!={'managementId','data'}:
         raise ValueError('맵 문서는 managementId·data만 허용합니다.')
@@ -114,7 +118,7 @@ def split_map_document_records(current_document_path,current_document_record):
             if current_position_record['column']>=current_grid_format['columns'] or current_position_record['row']>=current_grid_format['rows']:
                 raise ValueError('맵 배치 좌표가 격자 범위를 벗어났습니다.')
         if 'role' in current_object_record or 'blockedCells' in current_object_record:
-            validate_battlefield_object_cells(current_object_record, current_document_data, current_grid_formats, current_object_context)
+            validate_battlefield_object_cells(current_object_record, current_document_data, current_grid_formats, current_object_context, current_footprint_sizes)
         current_object_metadata={current_field_name:current_field_value for current_field_name,current_field_value in current_object_record.items() if current_field_name not in ('id','position','textureKey')}
         current_object_records.append((current_object_identifier,current_object_index,current_object_record.get('textureKey'),
             current_position_record['column'],current_position_record['row'],current_object_metadata))
@@ -122,7 +126,11 @@ def split_map_document_records(current_document_path,current_document_record):
 
 
 def insert_map_document_records(current_database_connection,current_document_path,current_document_record):
-    current_metadata_record,current_grid_formats,current_grid_records,current_object_present,current_object_records=split_map_document_records(current_document_path,current_document_record)
+    current_footprint_sizes = {}
+    if current_document_path.startswith('terrain/battlefields/'):
+        current_footprint_sizes = {current_asset_row['asset_id']:(current_asset_row['footprint_columns'],current_asset_row['footprint_rows'])
+            for current_asset_row in current_database_connection.execute('SELECT asset_id,footprint_columns,footprint_rows FROM content.billboard_properties')}
+    current_metadata_record,current_grid_formats,current_grid_records,current_object_present,current_object_records=split_map_document_records(current_document_path,current_document_record,current_footprint_sizes)
     for current_object_record in current_object_records:
         if current_object_record[2] and current_database_connection.execute('SELECT 1 FROM content.billboard_assets WHERE asset_id=%s AND retired',(current_object_record[2],)).fetchone():
             raise ValueError('폐기된 빌보드는 배치할 수 없습니다: '+current_object_record[2])

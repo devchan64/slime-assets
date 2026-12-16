@@ -1,0 +1,272 @@
+"""공개 테이블의 결정적 직렬화. 실행 상태와 감사 데이터는 열거하지 않는다."""
+from decimal import Decimal
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+
+from psycopg import sql
+
+from asset_service.content_asset_contracts import BILLBOARD_PROPERTY_COLUMN_NAMES
+from asset_service.content_map_documents import validate_public_map_path
+from asset_service.content_snapshots import PUBLIC_ASSET_METADATA_FIELDS
+
+# 앞쪽 열이 기본키이고 테이블 순서는 부모 → 자식이다. 새 DB 열은 검토 전까지 공개하지 않는다.
+PUBLIC_TABLE_LAYOUTS = {
+    'asset_types': (1, 'asset_type display_name'),
+    'image_versions': (2, 'image_id image_version source_path image_sha256 image_width image_height published_path'),
+    'billboard_assets': (1, 'asset_id asset_type display_name image_id image_version asset_revision retired metadata'),
+    'billboard_properties': (1, 'asset_id ' + ' '.join(BILLBOARD_PROPERTY_COLUMN_NAMES.values())),
+    'building_properties': (1, 'asset_id anchor_x anchor_y display_adjustments'),
+    'effect_assets': (1, 'asset_id document'),
+    'map_documents': (1, 'document_path management_id document_revision document_metadata grid_formats object_field_present'),
+    'map_grid_cells': (4, 'document_path grid_field tile_row tile_column cell_value'),
+    'map_object_records': (2, 'document_path object_id object_order asset_id tile_column tile_row object_metadata'),
+    'sprite_profiles': (1, 'profile_id actor_kind display_name artwork_direction retired'),
+    'sprite_sheet_versions': (2, 'animation_id sheet_version image_id image_version metadata_path source_metadata metadata_sha256 source_sha256 fps has_markers'),
+    'sprite_frames': (3, 'animation_id sheet_version frame_id frame_order rect_x rect_y width height anchor_x anchor_y'),
+    'sprite_clips': (3, 'animation_id sheet_version clip_id clip_order action direction loop next_clip_id'),
+    'sprite_clip_frames': (4, 'animation_id sheet_version clip_id frame_index frame_id duration_ms'),
+    'sprite_markers': (5, 'animation_id sheet_version clip_id frame_index marker_type marker_order'),
+    'sprite_action_bindings': (3, 'profile_id context action animation_id sheet_version clip_id playback_fps body_height scale_ratio fixed_frame_index'),
+}
+LEDGER_SCHEMA_VERSION = 3
+ACTOR_TABLE_NAMES = frozenset(current_table_name for current_table_name in PUBLIC_TABLE_LAYOUTS
+                              if current_table_name.startswith('sprite_') or current_table_name=='image_versions')
+ACTOR_FILE_PATTERN = re.compile(r'actors/(player|monster|companion)-[a-z][a-z0-9_-]*\.yaml')
+IMMUTABLE_TABLE_NAMES = {'image_versions', 'sprite_sheet_versions', 'sprite_frames', 'sprite_clips', 'sprite_clip_frames', 'sprite_markers'}
+LEDGER_MANIFEST_NAME = 'manifest.yaml'
+PRIVATE_FIELD_PATTERN = re.compile(r'^(?:password|secret|token|api_?key|access_?token|changed_?by|editor_?email|internal_?prompt|draft|monster_?spawns?|mob_?spawns?|private|unpublished|credentials?|authorization|session_?id|player_?id|user_?id|account_?id|refresh_?token|private_?key|client_?secret|database_?url)$', re.I)
+
+
+def encode_ledger_value(current_data_value):
+    # JSON 흐름 표기는 YAML 1.2의 부분집합이다. numeric 열은 정밀도 손실 없이 10진 문자열로 고정한다.
+    return json.dumps(current_data_value, ensure_ascii=False, allow_nan=False, sort_keys=True, separators=(',', ':')).encode()
+
+
+def hash_ledger_bytes(current_file_bytes):
+    return sha256(current_file_bytes).hexdigest()
+
+
+def reject_private_values(current_data_value):
+    if isinstance(current_data_value, dict):
+        for current_field_name, current_field_value in current_data_value.items():
+            if PRIVATE_FIELD_PATTERN.fullmatch(current_field_name):
+                raise ValueError('공개 원장에 허용되지 않는 필드 ' + current_field_name)
+            reject_private_values(current_field_value)
+    elif isinstance(current_data_value, list):
+        for current_list_item in current_data_value:
+            reject_private_values(current_list_item)
+    elif isinstance(current_data_value, str) and current_data_value.startswith(('/home/', '/Users/', '/tmp/', 'file://', 'postgres://', 'postgresql://', 'Bearer ', '-----BEGIN ')):
+        raise ValueError('공개 원장에 로컬 경로가 포함되어 있습니다.')
+
+
+def validate_table_record(current_table_name, current_row_values):
+    if current_table_name.startswith('map_'):
+        validate_public_map_path(current_row_values[0])
+    if current_table_name == 'sprite_sheet_versions':
+        current_source_metadata = current_row_values[5]
+        if not isinstance(current_source_metadata,dict) or any(current_field_name in current_source_metadata
+                for current_field_name in ('legacyPath','sha256','image','width','height','animation','frame_count','frameCount')):
+            raise ValueError('시트 출처 이관 또는 중복 필드 확인 필요')
+        if hash_ledger_bytes(encode_ledger_value(current_source_metadata))!=current_row_values[7]:
+            raise ValueError('시트 출처 콘텐츠 해시 불일치')
+    if current_table_name == 'billboard_assets' and set(current_row_values[-1]) - PUBLIC_ASSET_METADATA_FIELDS:
+        raise ValueError('빌보드 공개 메타데이터 필드 오류')
+    if current_table_name == 'effect_assets':
+        if set(current_row_values[1]) - {'id','name','image','renderer','columns','rows','frames','animation','alignment'}:
+            raise ValueError('이펙트 공개 메타데이터 필드 오류')
+    reject_private_values(current_row_values)
+
+
+def normalize_table_value(current_column_value):
+    if isinstance(current_column_value, Decimal):
+        if not current_column_value.is_finite():
+            raise ValueError('유한한 numeric 값이 필요합니다.')
+        current_decimal_text = format(current_column_value, 'f')
+        return (current_decimal_text.rstrip('0').rstrip('.') if '.' in current_decimal_text else current_decimal_text) if current_column_value else '0'
+    return current_column_value
+
+
+def read_public_table(current_database_connection, current_table_name):
+    current_key_length, current_column_text = PUBLIC_TABLE_LAYOUTS[current_table_name]
+    current_column_names = current_column_text.split()
+    current_table_query = sql.SQL('SELECT {} FROM content.{}').format(
+        sql.SQL(',').join(map(sql.Identifier, current_column_names)), sql.Identifier(current_table_name))
+    current_table_records = {}
+    for current_record_values in current_database_connection.execute(current_table_query):
+        current_row_values = [normalize_table_value(current_record_values[current_column_name]) for current_column_name in current_column_names]
+        current_table_records[tuple(current_row_values[:current_key_length])] = current_row_values
+    return current_table_records
+
+
+def encode_table_rows(current_table_name, current_table_records):
+    current_key_length, current_column_text = PUBLIC_TABLE_LAYOUTS[current_table_name]
+    current_header_bytes = b'{"columns":' + encode_ledger_value(current_column_text.split()) + b',"rows":[\n'
+    current_encoded_rows = []
+    current_content_digest = sha256()
+    for current_record_key in sorted(current_table_records):
+        current_row_values = current_table_records[current_record_key]
+        if tuple(current_row_values[:current_key_length]) != current_record_key or len(current_row_values) != len(current_column_text.split()):
+            raise ValueError('원장 행 계약 불일치 ' + current_table_name)
+        validate_table_record(current_table_name, current_row_values)
+        current_row_bytes = encode_ledger_value(current_row_values)
+        current_content_digest.update(current_row_bytes + b'\n')
+        current_encoded_rows.append(current_row_bytes)
+    current_table_bytes = current_header_bytes + b',\n'.join(current_encoded_rows) + b'\n]}'
+    return {'count':len(current_table_records),'sha256':current_content_digest.hexdigest()}, current_table_bytes
+
+
+def build_table_files(current_table_name, current_table_records):
+    current_descriptor, current_table_bytes = encode_table_rows(current_table_name,current_table_records)
+    current_file_name = current_table_name+'.yaml'
+    current_file_bytes = current_table_bytes+b'\n'
+    current_descriptor['files'] = {current_file_name:hash_ledger_bytes(current_file_bytes)}
+    return current_descriptor, {current_file_name:current_file_bytes}
+
+
+def build_actor_files(current_table_records):
+    """선택되지 않은 구버전도 원본 경로가 지정하는 배우 원장에 한 번만 기록한다."""
+    current_actor_files = {}
+    current_owner_files = {}
+    for current_profile_row in current_table_records['sprite_profiles'].values():
+        current_actor_id,current_actor_kind = current_profile_row[:2]
+        current_file_name = 'actors/'+current_actor_kind+'-'+current_actor_id+'.yaml'
+        if not ACTOR_FILE_PATTERN.fullmatch(current_file_name):
+            raise ValueError('외형 원장 경로 오류')
+        current_owner_files[current_actor_id] = current_file_name
+        current_actor_files[current_file_name] = {current_table_name:{} for current_table_name in ACTOR_TABLE_NAMES}
+    current_sheet_files = {}
+    current_image_files = {}
+    for current_sheet_key,current_sheet_row in current_table_records['sprite_sheet_versions'].items():
+        current_path_parts = current_sheet_row[4].split('/')
+        if current_path_parts[:2]==['assets','characters']:
+            current_actor_id = current_path_parts[2]
+        elif current_path_parts[:4]==['assets','sprites','monsters','standing-v1']:
+            current_actor_id = current_sheet_row[0].removeprefix('monster.').removesuffix('.idle')
+        elif current_path_parts[:4]==['assets','sprites','monsters','registered']:
+            current_actor_id = current_path_parts[4]
+        else:
+            raise ValueError('시트 소유자 경로 오류')
+        current_file_name = current_owner_files[current_actor_id]
+        current_sheet_files[current_sheet_key] = current_file_name
+        current_image_key = tuple(current_sheet_row[2:4])
+        if current_image_files.setdefault(current_image_key,current_file_name)!=current_file_name:
+            current_image_files[current_image_key] = None
+    current_descriptors = {}
+    current_shared_images = {}
+    for current_table_name in sorted(ACTOR_TABLE_NAMES):
+        current_rows = current_table_records[current_table_name]
+        current_descriptors[current_table_name] = encode_table_rows(current_table_name,current_rows)[0]
+        for current_row_key,current_row_values in current_rows.items():
+            if current_table_name=='image_versions':
+                current_file_name = current_image_files.get(current_row_key)
+                if current_file_name is None:
+                    current_shared_images[current_row_key] = current_row_values
+                    continue
+            elif current_table_name in ('sprite_profiles','sprite_action_bindings'):
+                current_file_name = current_owner_files[current_row_key[0]]
+            else:
+                current_file_name = current_sheet_files[current_row_key[:2]]
+            current_actor_files[current_file_name][current_table_name][current_row_key] = current_row_values
+    current_image_descriptor,current_files = build_table_files('image_versions',current_shared_images)
+    current_actor_hashes = {}
+    for current_file_name,current_actor_tables in current_actor_files.items():
+        current_file_bytes = b'{\n'+b',\n'.join(encode_ledger_value(current_table_name)+b':'+
+            encode_table_rows(current_table_name,current_actor_tables[current_table_name])[1]
+            for current_table_name in sorted(ACTOR_TABLE_NAMES))+b'\n}\n'
+        current_files[current_file_name] = current_file_bytes
+        current_actor_hashes[current_file_name] = hash_ledger_bytes(current_file_bytes)
+    for current_table_name,current_descriptor in current_descriptors.items():
+        current_descriptor['files'] = current_actor_hashes.copy()
+    current_descriptors['image_versions']['files'].update(current_image_descriptor['files'])
+    return current_descriptors,current_files
+
+
+def build_ledger_manifest(current_table_descriptors):
+    if set(current_table_descriptors) != set(PUBLIC_TABLE_LAYOUTS):
+        raise ValueError('공개 테이블 목록 불일치')
+    # 서로 다른 DB의 로컬 세대 번호와 무관하게 동일 콘텐츠는 동일한 세대 식별자를 가진다.
+    # 배우 파일 안의 여덟 테이블은 하나의 물리 파일 해시를 공유한다.
+    current_actor_hashes = current_table_descriptors['sprite_profiles']['files']
+    current_manifest_tables = {}
+    for current_table_name,current_descriptor in current_table_descriptors.items():
+        if current_table_name in ACTOR_TABLE_NAMES:
+            current_file_hashes = current_descriptor['files']
+            if {current_name:current_hash for current_name,current_hash in current_file_hashes.items()
+                    if current_name.startswith('actors/')}!=current_actor_hashes:
+                raise ValueError('캐릭터 원장 파일 목록 불일치')
+            current_descriptor = {**current_descriptor,'files':{current_name:current_hash
+                for current_name,current_hash in current_file_hashes.items() if not current_name.startswith('actors/')}}
+        current_manifest_tables[current_table_name] = current_descriptor
+    current_manifest_record = {'schemaVersion': LEDGER_SCHEMA_VERSION, 'tables': current_manifest_tables, 'actors':current_actor_hashes}
+    current_manifest_record['generation'] = hash_ledger_bytes(encode_ledger_value(current_manifest_record))
+    return encode_ledger_value(current_manifest_record) + b'\n'
+
+
+def resolve_ledger_path(current_ledger_root, current_relative_path):
+    current_target_path = Path(current_ledger_root) / current_relative_path
+    if current_target_path.resolve() != current_target_path.absolute() or not current_target_path.resolve().is_relative_to(Path(current_ledger_root).resolve()):
+        raise ValueError('원장 경로 이탈 또는 링크 ' + current_relative_path)
+    return current_target_path
+
+
+def read_ledger_manifest(current_ledger_root):
+    current_manifest_bytes = resolve_ledger_path(current_ledger_root, LEDGER_MANIFEST_NAME).read_bytes()
+    current_manifest_record = json.loads(current_manifest_bytes)
+    current_table_descriptors = current_manifest_record['tables']
+    for current_table_name in ACTOR_TABLE_NAMES:
+        current_table_descriptors[current_table_name]['files'].update(current_manifest_record['actors'])
+    if current_manifest_bytes != build_ledger_manifest(current_table_descriptors):
+        raise ValueError('원장 manifest 버전·해시 불일치')
+    for current_table_name, current_table_descriptor in current_table_descriptors.items():
+        for current_file_name in current_table_descriptor['files']:
+            if current_table_name in ACTOR_TABLE_NAMES and ACTOR_FILE_PATTERN.fullmatch(current_file_name):
+                continue
+            if current_table_name.startswith('sprite_') or current_file_name!=current_table_name+'.yaml':
+                raise ValueError('원장 테이블 경로 오류')
+    return current_table_descriptors
+
+
+def load_actor_tables(current_ledger_root, current_descriptors):
+    current_actor_rows = {current_table_name:{} for current_table_name in ACTOR_TABLE_NAMES}
+    for current_file_name,current_file_hash in current_descriptors['image_versions']['files'].items():
+        current_file_bytes = resolve_ledger_path(current_ledger_root,current_file_name).read_bytes()
+        if hash_ledger_bytes(current_file_bytes)!=current_file_hash:
+            raise ValueError('캐릭터 원장 파일 해시 불일치 '+current_file_name)
+        current_actor_document = json.loads(current_file_bytes)
+        if current_file_name=='image_versions.yaml':
+            current_actor_document = {'image_versions':current_actor_document}
+        for current_table_name,current_table_document in current_actor_document.items():
+            current_key_length = PUBLIC_TABLE_LAYOUTS[current_table_name][0]
+            for current_row_values in current_table_document['rows']:
+                current_record_key = tuple(current_row_values[:current_key_length])
+                if current_record_key in current_actor_rows[current_table_name]:
+                    raise ValueError('캐릭터 원장 행 중복')
+                current_actor_rows[current_table_name][current_record_key] = current_row_values
+    if build_actor_files(current_actor_rows)[0]!={current_table_name:current_descriptors[current_table_name]
+                                                 for current_table_name in ACTOR_TABLE_NAMES}:
+        raise ValueError('캐릭터 원장 소유자·해시·행 수 불일치')
+    return current_actor_rows
+
+
+def load_ledger_table(current_ledger_root, current_table_name, current_table_descriptor):
+    if current_table_name in ACTOR_TABLE_NAMES:
+        current_descriptors = read_ledger_manifest(current_ledger_root)
+        if current_descriptors[current_table_name]!=current_table_descriptor:
+            raise ValueError('원장 읽기 중 세대 변경')
+        return load_actor_tables(current_ledger_root,current_descriptors)[current_table_name]
+    current_key_length = PUBLIC_TABLE_LAYOUTS[current_table_name][0]
+    current_table_records = {}
+    for current_file_name, expected_file_hash in current_table_descriptor['files'].items():
+        current_file_bytes = resolve_ledger_path(current_ledger_root, current_file_name).read_bytes()
+        if hash_ledger_bytes(current_file_bytes) != expected_file_hash:
+            raise ValueError('원장 파일 해시 불일치 ' + current_file_name)
+        for current_row_values in json.loads(current_file_bytes)['rows']:
+            current_primary_key = tuple(current_row_values[:current_key_length])
+            if current_primary_key in current_table_records:
+                raise ValueError('원장 기본키 중복 ' + current_file_name)
+            current_table_records[current_primary_key] = current_row_values
+    if build_table_files(current_table_name, current_table_records)[0] != current_table_descriptor:
+        raise ValueError('테이블 행 수·해시·직렬화 불일치 ' + current_table_name)
+    return current_table_records

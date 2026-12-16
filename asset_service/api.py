@@ -1,5 +1,7 @@
 """기존 /internal/v1/content 계약의 개발 에셋 서비스. 미전환 명령은 등록하지 않는다."""
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, nullcontext
+from pathlib import Path as FileSystemPath
+from asset_service.ledger_worker import TableLedgerWorker, read_table_ledger_status
 import hmac
 import os
 from typing import Annotated
@@ -96,7 +98,9 @@ class AssetRequestSizeLimit:
         await current_middleware_instance.current_service_application(scope, receive_buffered_request, send)
 
 
-def create_asset_service(current_connection_factory=None):
+def create_asset_service(current_connection_factory=None, current_ledger_root=None):
+    if current_connection_factory is None and current_ledger_root is None:
+        current_ledger_root = FileSystemPath(__file__).resolve().parents[1]
     current_connection_factory = current_connection_factory or open_asset_service_connection
 
     @asynccontextmanager
@@ -117,7 +121,8 @@ def create_asset_service(current_connection_factory=None):
         with current_connection_factory() as current_database_connection:
             validate_asset_runtime_connection(current_database_connection)
             read_content_generation_state(current_database_connection)
-        yield
+        with (TableLedgerWorker(current_connection_factory, current_ledger_root) if current_ledger_root else nullcontext()):
+            yield
 
     def authenticate_asset_request(current_http_request: Request,
             current_authorization_value: Annotated[str,Header(alias='Authorization')]=''):
@@ -156,7 +161,7 @@ def create_asset_service(current_connection_factory=None):
     def read_asset_service_status():
         with current_connection_factory() as current_database_connection:
             current_database_connection.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY')
-            return {**read_content_snapshot_health(current_database_connection), 'capabilities': {'reviewedBillboardEffectRegistration': True, 'waypointEffectWrites': True, 'effectAlignmentUniqueness': True}}
+            return {**read_content_snapshot_health(current_database_connection), 'tableLedger': read_table_ledger_status(current_database_connection), 'capabilities': {'reviewedBillboardEffectRegistration': True, 'waypointEffectWrites': True, 'effectAlignmentUniqueness': True}}
 
     @current_service_application.get('/internal/v1/content/types')
     def read_asset_type_catalog():

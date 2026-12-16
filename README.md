@@ -1,6 +1,6 @@
 # SLIME Assets
 
-에셋 DB의 독립 실행 구성은 [DB 실행 안내](database/README.md)를 따른다. 현재는 로컬 DB 실행 구성 단계이며 기존 파일 소비와 데이터 저장 경로는 유지한다.
+에셋 DB의 독립 실행 구성은 [DB 실행 안내](database/README.md)를 따른다. 개발 API는 DB 커밋을 감지해 [캐릭터별 원장과 공용 테이블](asset_service/README.md#자동-원장과-git-동기화)을 갱신한다.
 
 [개발 에셋 API](asset_service/README.md)는 조회·빌보드 속성 편집·원장 전달부터 독립 구현했다. 미지원 명령과 실제 전환 여부는 해당 안내를 따른다.
 

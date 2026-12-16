@@ -122,6 +122,8 @@ class AssetLedgerSource:
         current_billboard_bundle = BillboardSeedBundle.model_validate({'types': current_category_records, 'assets': current_asset_records}).model_dump()
         current_billboard_identifiers = {current_asset_record['assetId'] for current_asset_record in current_asset_records}
         current_map_documents = {}
+        current_footprint_sizes = {current_asset_record['assetId']: (current_asset_record['properties']['groundFootprintColumns'],
+            current_asset_record['properties']['groundFootprintRows']) for current_asset_record in current_asset_records}
         current_map_paths = {current_ledger_source.current_repository_root / current_relative_path for current_relative_path in current_ledger_source.current_tracked_paths if current_relative_path.startswith('assets/maps/') and current_relative_path.endswith('.yaml')}
         current_map_paths.update((current_ledger_source.current_repository_root / 'assets/maps').rglob('*.yaml'))
         for current_document_path in sorted(current_map_paths):
@@ -130,7 +132,7 @@ class AssetLedgerSource:
             current_relative_path = current_document_path.relative_to(current_ledger_source.current_repository_root).as_posix()
             current_document_record = current_ledger_source.read_ledger_document(current_relative_path)
             current_document_name = current_relative_path.removeprefix('assets/maps/')
-            split_map_document_records(current_document_name, current_document_record)
+            split_map_document_records(current_document_name, current_document_record, current_footprint_sizes)
             current_map_documents[current_document_name] = current_document_record
         current_effect_document = current_ledger_source.read_ledger_document('assets/sprites/effects/catalog.yaml')
         if set(current_effect_document) != {'schema_version', 'category', 'name', 'effects'} or current_effect_document['schema_version'] != 1 or current_effect_document['category'] != 'effects':

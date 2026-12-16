@@ -27,6 +27,15 @@ class StartupGuardTests(unittest.TestCase):
             with current_test_case.assertRaises(ValueError):
                 split_map_document_records(current_document_path, current_document_record)
 
+    def test_registered_obstacle_size(current_test_case):
+        current_object_record = dict(id='gate',kind='decoration',textureKey='gate',position=dict(column=0,row=0),
+            role='obstacle',blockedCells=[[0,0],[2,1]])
+        current_document_record = dict(managementId='gate',data=dict(terrain=['bbb','bbb'],obstacleLayout='explicit',
+            objects=[current_object_record]))
+        split_map_document_records('terrain/battlefields/gate.yaml',current_document_record,{'gate':(3,2)})
+        with current_test_case.assertRaises(ValueError):
+            split_map_document_records('terrain/battlefields/gate.yaml',current_document_record,{'gate':(2,2)})
+
     def test_refuse_changed_or_ambiguous_listener(current_test_case):
         for current_process_list in ([], [23, 24], [24]):
             with patch.object(stop_asset_server, 'find_asset_listener_process', return_value=current_process_list), \

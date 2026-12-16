@@ -1,0 +1,115 @@
+"""편집기의 원자적 저장 완료 기록을 DB에서 한 번만 적용한다."""
+import fcntl
+import json
+from pathlib import Path
+import yaml
+
+from asset_service.ledger_import import apply_table_changes, collect_source_hashes, LedgerMergeConflict
+from asset_service.ledger_source import LedgerUniqueLoader
+from asset_service.sprite_ledger import split_sprite_sheet, decimal_sprite_value
+from asset_service.table_ledger import PUBLIC_TABLE_LAYOUTS, hash_ledger_bytes, read_public_table, resolve_ledger_path
+
+
+def read_sprite_delivery(current_repository_root, current_delivery_path):
+    current_delivery_record = json.loads(current_delivery_path.read_bytes())
+    current_metadata_path = current_delivery_record['metadata']
+    if not current_metadata_path.startswith(('assets/characters/', 'assets/sprites/monsters/registered/', 'assets/sprites/monsters/standing-v1/')) or not current_metadata_path.endswith('.animation.json'):
+        raise ValueError('편집 시트 경로 오류')
+    current_registry_document = yaml.load(resolve_ledger_path(current_repository_root,'asset-registry.yaml').read_bytes(), Loader=LedgerUniqueLoader)
+    current_sheet_prefix = current_metadata_path.removesuffix('.animation.json')
+    current_sheet_paths = [current_sheet_prefix+'.png', current_metadata_path]
+    current_sheet_entries = []
+    current_sheet_bytes = []
+    for current_sheet_path in current_sheet_paths:
+        current_file_entry, = [current_asset_record for current_asset_record in current_registry_document['assets']
+                               if current_asset_record['path']==current_sheet_path]
+        current_file_bytes = resolve_ledger_path(current_repository_root,current_sheet_path).read_bytes()
+        if (hash_ledger_bytes(current_file_bytes)!=current_file_entry['sha256'] or
+                current_file_entry['source'].get('lifecycle_status')=='retired'):
+            raise ValueError('편집 시트 등록부 불일치')
+        current_sheet_entries.append(current_file_entry)
+        current_sheet_bytes.append(current_file_bytes)
+    if current_sheet_entries[1]['sha256']!=current_delivery_record['after']:
+        raise LedgerMergeConflict('편집 완료 후 시트 변경')
+    current_sheet_data = json.loads(current_sheet_bytes[1])
+    current_source_data = current_delivery_record['sourceMetadata']
+    if not isinstance(current_source_data,dict):
+        raise ValueError('편집 시트 출처는 객체여야 합니다.')
+    current_sheet_entries.append(current_source_data)
+    current_table_rows = {current_table_name:{} for current_table_name in PUBLIC_TABLE_LAYOUTS}
+    split_sprite_sheet(current_table_rows, current_sheet_data, current_sheet_entries)
+    from asset_service.table_ledger import build_table_files
+    build_table_files('sprite_sheet_versions',current_table_rows['sprite_sheet_versions'])
+    collect_source_hashes(current_repository_root, current_table_rows)
+    return current_delivery_record, current_table_rows, current_sheet_data, current_source_data
+
+
+def apply_sprite_delivery(current_database_connection, current_delivery_data):
+    current_delivery_record, current_table_rows, current_sheet_data, current_source_data = current_delivery_data
+    current_database_connection.execute('SET TRANSACTION ISOLATION LEVEL SERIALIZABLE')
+    current_database_connection.execute('SELECT singleton FROM content.generations FOR UPDATE')
+    previous_database_tables = {current_table_name:read_public_table(current_database_connection,current_table_name)
+        if current_table_name.startswith('sprite_') or current_table_name=='image_versions' else {}
+        for current_table_name in PUBLIC_TABLE_LAYOUTS}
+    current_sheet_key, = current_table_rows['sprite_sheet_versions']
+    current_existing_sheets = previous_database_tables['sprite_sheet_versions']
+    if current_sheet_key in current_existing_sheets:
+        if current_existing_sheets[current_sheet_key]!=current_table_rows['sprite_sheet_versions'][current_sheet_key]:
+            raise LedgerMergeConflict('편집 버전 재사용')
+        return
+    current_bindings_table = previous_database_tables['sprite_action_bindings']
+    current_metadata_path = current_delivery_record['metadata']
+    if current_delivery_record['before'] is None:
+        if not current_metadata_path.startswith('assets/sprites/monsters/registered/'):
+            raise ValueError('신규 시트 등록 경로 오류')
+        current_actor_id = current_metadata_path.split('/')[4]
+        current_clip_record, = current_sheet_data['clips']
+        current_action_name = current_clip_record['action']
+        current_actor_context = 'field' if current_action_name in ('idle','walk') else 'battle'
+        current_profile_key = (current_actor_id,)
+        if current_profile_key not in previous_database_tables['sprite_profiles']:
+            current_table_rows['sprite_profiles'][current_profile_key] = [
+                current_actor_id,'monster',current_actor_id,current_clip_record['direction'],False]
+        elif previous_database_tables['sprite_profiles'][current_profile_key][1]!='monster':
+            raise LedgerMergeConflict('몬스터 프로필 ID 충돌')
+        current_binding_key = (current_actor_id,current_actor_context,current_action_name)
+        if current_binding_key not in current_bindings_table:
+            current_table_rows['sprite_action_bindings'][current_binding_key] = [
+                *current_binding_key,*current_sheet_key,current_clip_record['clipId'],6 if current_actor_context=='field' else None,
+                decimal_sprite_value(current_sheet_data['frames'][0]['rect']['height']*0.75),'1',None]
+    else:
+        previous_sheet_key, = [current_record_key for current_record_key,current_sheet_record in current_existing_sheets.items()
+            if current_sheet_record[4]==current_metadata_path and current_sheet_record[6]==current_delivery_record['before']]
+        if current_existing_sheets[previous_sheet_key][7]!=current_delivery_record['beforeSource']:
+            raise LedgerMergeConflict('시트 출처 편집 충돌')
+        if previous_sheet_key[0]!=current_sheet_key[0]:
+            raise LedgerMergeConflict('편집 대상 애니메이션 변경')
+        for current_binding_key, previous_binding_row in current_bindings_table.items():
+            if tuple(previous_binding_row[3:5])!=previous_sheet_key:
+                continue
+            current_binding_row = previous_binding_row.copy()
+            current_binding_row[3:5] = current_sheet_key
+            current_body_height = current_source_data.get('referenceBodyHeight')
+            if current_metadata_path.startswith('assets/sprites/'):
+                current_body_height = current_sheet_data['frames'][0]['rect']['height']*0.75
+            if current_body_height:
+                current_binding_row[7] = decimal_sprite_value(current_body_height)
+            current_table_rows['sprite_action_bindings'][current_binding_key] = current_binding_row
+    apply_table_changes(current_database_connection, previous_database_tables, {
+        current_table_name:previous_database_tables[current_table_name] | current_table_rows[current_table_name]
+        for current_table_name in PUBLIC_TABLE_LAYOUTS})
+
+
+def consume_sprite_delivery(current_connection_factory, current_repository_root):
+    current_lock_directory = resolve_ledger_path(Path(current_repository_root), '.local/content-ledger')
+    current_delivery_path = resolve_ledger_path(current_lock_directory, 'sprite-ready.json')
+    if not current_delivery_path.is_file():
+        return
+    with resolve_ledger_path(current_lock_directory,'sprite-asset-update.lock').open('a+b') as current_lock_file:
+        fcntl.flock(current_lock_file,fcntl.LOCK_EX)
+        if not current_delivery_path.is_file():
+            return
+        current_delivery_data = read_sprite_delivery(current_repository_root, current_delivery_path)
+        with current_connection_factory() as current_database_connection:
+            apply_sprite_delivery(current_database_connection, current_delivery_data)
+        current_delivery_path.unlink()

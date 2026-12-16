@@ -1,0 +1,165 @@
+"""커밋된 테이블 변경을 읽어 검증된 원장 세대만 게시한다."""
+from contextlib import contextmanager
+import ctypes
+import fcntl
+import json
+import os
+from pathlib import Path
+import tempfile
+
+from asset_service.table_ledger import (
+    ACTOR_TABLE_NAMES, build_actor_files, LEDGER_MANIFEST_NAME, PUBLIC_TABLE_LAYOUTS, build_ledger_manifest, build_table_files,
+    encode_ledger_value, hash_ledger_bytes, read_ledger_manifest, read_public_table, resolve_ledger_path,
+)
+
+
+@contextmanager
+def lock_asset_ledger(current_repository_root):
+    current_lock_directory = resolve_ledger_path(current_repository_root, '.local/content-ledger')
+    current_lock_directory.mkdir(parents=True, exist_ok=True)
+    with resolve_ledger_path(current_lock_directory, 'table-export.lock').open('a+b') as current_lock_file:
+        fcntl.flock(current_lock_file, fcntl.LOCK_EX)
+        yield current_lock_directory
+
+
+def sync_ledger_directory(current_directory_path):
+    current_directory_descriptor = os.open(current_directory_path, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(current_directory_descriptor)
+    finally:
+        os.close(current_directory_descriptor)
+
+
+def write_ledger_bytes(current_target_path, current_file_bytes):
+    current_target_path.parent.mkdir(parents=True, exist_ok=True)
+    with current_target_path.open('xb') as current_output_file:
+        current_output_file.write(current_file_bytes)
+        current_output_file.flush()
+        os.fsync(current_output_file.fileno())
+
+
+def ledger_file_hashes(current_table_descriptors):
+    current_file_hashes = {current_file_name: current_file_hash for current_table_descriptor in current_table_descriptors.values()
+                           for current_file_name, current_file_hash in current_table_descriptor['files'].items()}
+    if current_table_descriptors:
+        current_file_hashes[LEDGER_MANIFEST_NAME] = hash_ledger_bytes(build_ledger_manifest(current_table_descriptors))
+    return current_file_hashes
+
+
+def verify_ledger_tree(current_ledger_root, expected_file_hashes):
+    current_file_names = set()
+    for current_file_path in current_ledger_root.rglob('*'):
+        if current_file_path.is_symlink():
+            raise ValueError('원장 심볼릭 링크 거절')
+        if current_file_path.is_dir():
+            continue
+        current_file_name = current_file_path.relative_to(current_ledger_root).as_posix()
+        if not current_file_path.is_file() or expected_file_hashes.get(current_file_name) != hash_ledger_bytes(current_file_path.read_bytes()):
+            raise ValueError('원장 파일 변경 또는 손상 ' + current_file_name)
+        current_file_names.add(current_file_name)
+    if current_file_names != set(expected_file_hashes):
+        raise ValueError('원장 파일 목록 불일치')
+
+
+def exchange_ledger_directories(current_staging_root, current_ledger_root):
+    if not current_ledger_root.exists():
+        os.rename(current_staging_root, current_ledger_root)
+        return
+    # 저장소의 Linux 파일시스템에서 디렉터리 두 개를 원자적으로 교환한다.
+    current_system_library = ctypes.CDLL(None, use_errno=True)
+    if current_system_library.renameat2(-100, os.fsencode(current_staging_root), -100, os.fsencode(current_ledger_root), 2):
+        current_error_number = ctypes.get_errno()
+        raise OSError(current_error_number, os.strerror(current_error_number))
+
+
+def publish_table_files(current_repository_root, current_lock_directory, previous_table_descriptors,
+                        updated_table_descriptors, updated_file_bytes):
+    current_ledger_root = resolve_ledger_path(current_repository_root, 'ledger')
+    previous_file_hashes = ledger_file_hashes(previous_table_descriptors)
+    updated_file_hashes = ledger_file_hashes(updated_table_descriptors)
+    verify_ledger_tree(current_ledger_root, previous_file_hashes)
+    if updated_file_hashes == previous_file_hashes:
+        return
+    updated_file_bytes[LEDGER_MANIFEST_NAME] = build_ledger_manifest(updated_table_descriptors)
+    with tempfile.TemporaryDirectory(dir=current_lock_directory, prefix='publish-') as temporary_directory_name:
+        current_staging_root = Path(temporary_directory_name) / 'ledger'
+        for current_file_name, current_file_hash in updated_file_hashes.items():
+            current_output_path = current_staging_root / current_file_name
+            if previous_file_hashes.get(current_file_name) == current_file_hash:
+                current_output_path.parent.mkdir(parents=True, exist_ok=True)
+                os.link(current_ledger_root / current_file_name, current_output_path)
+            else:
+                write_ledger_bytes(current_output_path, updated_file_bytes[current_file_name])
+        verify_ledger_tree(current_staging_root, updated_file_hashes)
+        for current_child_directory in current_staging_root.iterdir():
+            if current_child_directory.is_dir():
+                sync_ledger_directory(current_child_directory)
+        sync_ledger_directory(current_staging_root)
+        # 교환 후 DB 커밋 전에 종료되면 다음 실행이 이 전환만 복구할 수 있다.
+        current_transition_path = current_lock_directory / 'publish-transition.json'
+        current_staged_transition = Path(temporary_directory_name) / 'transition'
+        write_ledger_bytes(current_staged_transition, encode_ledger_value(
+            [previous_file_hashes.get(LEDGER_MANIFEST_NAME), updated_file_hashes[LEDGER_MANIFEST_NAME]]))
+        os.replace(current_staged_transition, current_transition_path)
+        sync_ledger_directory(current_lock_directory)
+        verify_ledger_tree(current_ledger_root, previous_file_hashes)
+        exchange_ledger_directories(current_staging_root, current_ledger_root)
+        try:
+            verify_ledger_tree(current_staging_root, previous_file_hashes)
+        except Exception:
+            # 게시 직전 감지하지 못한 외부 편집은 원래 경로로 되돌린다.
+            exchange_ledger_directories(current_staging_root, current_ledger_root)
+            raise
+        sync_ledger_directory(current_repository_root)
+
+
+def export_committed_tables(current_connection_factory, current_repository_root):
+    current_repository_root = Path(current_repository_root).resolve(strict=True)
+    with lock_asset_ledger(current_repository_root) as current_lock_directory:
+        current_transition_path = current_lock_directory / 'publish-transition.json'
+        with current_connection_factory() as current_database_connection:
+            current_database_connection.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ')
+            current_sync_record = current_database_connection.execute(
+                'SELECT published_hash FROM content.ledger_sync_state WHERE singleton FOR UPDATE').fetchone()
+            current_dirty_tables = {current_change_record['table_name'] for current_change_record in
+                                    current_database_connection.execute('DELETE FROM content.ledger_changes RETURNING table_name')}
+            if not current_dirty_tables:
+                return False
+            if current_dirty_tables - PUBLIC_TABLE_LAYOUTS.keys():
+                raise ValueError('공개 목록에 없는 테이블입니다.')
+            current_ledger_root = resolve_ledger_path(current_repository_root, 'ledger')
+            previous_table_descriptors = read_ledger_manifest(current_ledger_root) if current_ledger_root.exists() else {}
+            previous_manifest_hash = ledger_file_hashes(previous_table_descriptors).get(LEDGER_MANIFEST_NAME)
+            if current_sync_record['published_hash'] != previous_manifest_hash:
+                if not current_transition_path.exists() or json.loads(current_transition_path.read_bytes()) != [
+                        current_sync_record['published_hash'], previous_manifest_hash]:
+                    raise ValueError('Git 원장이 변경되었습니다. DB와 병합한 뒤 출력하세요.')
+            if not previous_table_descriptors:
+                current_dirty_tables = set(PUBLIC_TABLE_LAYOUTS)
+            updated_table_descriptors = previous_table_descriptors.copy()
+            updated_file_bytes = {}
+            if current_dirty_tables & ACTOR_TABLE_NAMES:
+                current_actor_descriptors,current_actor_files = build_actor_files({
+                    current_table_name:read_public_table(current_database_connection,current_table_name)
+                    for current_table_name in ACTOR_TABLE_NAMES})
+                updated_table_descriptors.update(current_actor_descriptors)
+                updated_file_bytes.update(current_actor_files)
+            for current_table_name in sorted(current_dirty_tables - ACTOR_TABLE_NAMES):
+                current_table_records = read_public_table(current_database_connection, current_table_name)
+                current_table_descriptor, current_table_files = build_table_files(current_table_name, current_table_records)
+                updated_table_descriptors[current_table_name] = current_table_descriptor
+                updated_file_bytes.update(current_table_files)
+            if current_dirty_tables.intersection({'image_versions','effect_assets','sprite_sheet_versions','sprite_frames',
+                                                  'sprite_clips','sprite_clip_frames','sprite_markers'}):
+                from asset_service.ledger_import import collect_source_hashes, verify_sprite_tables
+                from asset_service.table_ledger import IMMUTABLE_TABLE_NAMES
+                current_source_tables = {current_table_name:read_public_table(current_database_connection,current_table_name)
+                    for current_table_name in IMMUTABLE_TABLE_NAMES | {'effect_assets'}}
+                collect_source_hashes(current_repository_root,current_source_tables)
+                verify_sprite_tables(current_repository_root,current_source_tables)
+            publish_table_files(current_repository_root, current_lock_directory, previous_table_descriptors,
+                                updated_table_descriptors, updated_file_bytes)
+            current_database_connection.execute('UPDATE content.ledger_sync_state SET published_hash=%s,last_error=NULL WHERE singleton',
+                                                (hash_ledger_bytes(build_ledger_manifest(updated_table_descriptors)),))
+        current_transition_path.unlink(missing_ok=True)
+        return previous_table_descriptors != updated_table_descriptors
