@@ -7,7 +7,7 @@ from asset_service.content_asset_store import ContentRevisionConflict
 from asset_service.table_ledger import ACTOR_TABLE_NAMES, PUBLIC_TABLE_LAYOUTS, read_public_table, validate_table_record
 
 
-def initialize_registry_seed_tables(current_database_connection, current_seed_bundle):
+def initialize_registry_seed_tables(current_database_connection, current_seed_bundle, root):
     from asset_service.ledger_import import apply_table_changes
     from asset_service.registration_store import update_entries
     current_sprite_tables = current_seed_bundle['spriteTables']
@@ -35,10 +35,10 @@ def initialize_registry_seed_tables(current_database_connection, current_seed_bu
             current_seed_rows[current_row_key] = current_row_values
         current_seed_tables[current_table_name] = current_seed_rows
     apply_table_changes(current_database_connection, current_database_tables, current_seed_tables)
-    update_entries(current_database_connection, [], current_seed_bundle['registrations'])
+    update_entries(current_database_connection, [], current_seed_bundle['registrations'], root=root)
 
 
-def initialize_complete_seed_bundle(current_database_connection, current_seed_bundle):
+def initialize_complete_seed_bundle(current_database_connection, current_seed_bundle, root):
     if set(current_seed_bundle) not in ({'billboards','maps'}, {'billboards','maps','effects'},
                                         {'billboards','maps','effects','registrations','spriteTables'}):
         raise ValueError('billboards·maps 시드 묶음이 필요합니다.')
@@ -58,7 +58,7 @@ def initialize_complete_seed_bundle(current_database_connection, current_seed_bu
     current_billboard_result = initialize_billboard_seed_bundle(current_database_connection, current_billboard_bundle.model_dump())
     current_map_result = initialize_map_seed_bundle(current_database_connection, current_seed_bundle['maps'])
     if 'registrations' in current_seed_bundle:
-        initialize_registry_seed_tables(current_database_connection, current_seed_bundle)
+        initialize_registry_seed_tables(current_database_connection, current_seed_bundle, root)
     current_next_generation = current_map_result['generation'] + 1
     current_database_connection.execute('UPDATE content.generations SET current_generation=%s WHERE singleton=true', (current_next_generation,))
     current_response_values = {'billboards':current_billboard_result, 'maps':current_map_result, 'generation':current_next_generation}

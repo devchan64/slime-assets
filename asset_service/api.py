@@ -268,9 +268,13 @@ def create_asset_service(current_connection_factory=None, current_ledger_root=No
             state = connection.execute('SELECT published_hash FROM content.ledger_sync_state WHERE singleton FOR UPDATE').fetchone()
             if state['published_hash'] != payload['manifest'] or hash_ledger_bytes(manifest.read_bytes()) != payload['manifest']:
                 raise ValueError('등록 원장 세대 변경')
-            update_entries(connection, payload['before'], payload['after'])
-        export_committed_tables(current_connection_factory, current_ledger_root)
-        return {'published':hash_ledger_bytes(manifest.read_bytes())}
+            update_entries(connection, payload['before'], payload['after'], root=current_ledger_root)
+        # 커밋 이후 실패는 요청 거절이 아니다. 워커가 ledger_changes를 재처리한다.
+        try:
+            export_committed_tables(current_connection_factory, current_ledger_root)
+            return {'published':hash_ledger_bytes(manifest.read_bytes())}
+        except Exception as error:
+            raise HTTPException(status_code=503, detail='등록 커밋 완료, 원장 발행 재시도 중') from error
 
     @current_service_application.post('/internal/v1/content/map-changes')
     def save_asset_map_documents(current_request_payload: dict):
@@ -285,7 +289,7 @@ def create_asset_service(current_connection_factory=None, current_ledger_root=No
     @current_service_application.post('/internal/v1/content/seed/bundle')
     def seed_complete_asset_bundle(current_seed_bundle: dict):
         with current_connection_factory() as current_database_connection:
-            return initialize_complete_seed_bundle(current_database_connection, current_seed_bundle)
+            return initialize_complete_seed_bundle(current_database_connection, current_seed_bundle, current_ledger_root or FileSystemPath(__file__).resolve().parents[1])
 
     @current_service_application.get('/internal/v1/content/effects')
     def list_asset_effect_records():

@@ -12,7 +12,7 @@ def reference_tables(connection):
     return tables
 
 
-def update_entries(connection, previous, updated, *, previous_tables=None):
+def update_entries(connection, previous, updated, *, root, previous_tables=None):
     from asset_service.ledger_import import apply_table_changes
     connection.execute('SELECT singleton FROM content.ledger_sync_state WHERE singleton FOR UPDATE')
     tables = reference_tables(connection)
@@ -33,6 +33,9 @@ def update_entries(connection, previous, updated, *, previous_tables=None):
     rows = split_entries(list(current.values()), tables)
     if expand_entries(rows, tables) != sorted(current.values(), key=lambda entry: (entry['managementId'], entry['version'])):
         raise ValueError('등록 정보 역변환 불일치')
+    from asset_service.registration_integrity import verify_registration_sources
+    selected = {(e['managementId'], e['version']) for e in desired.values()}
+    verify_registration_sources(root, {key:rows[key] for key in selected}, tables, connection)
     apply_table_changes(connection, tables, {**tables, TABLE: rows})
 
 
@@ -53,7 +56,16 @@ def save_local_changes():
         raise ValueError('로컬 등록 DB 연결을 확인하세요.')
     changes = json.load(sys.stdin)
     with open_asset_service_connection() as connection:
-        update_entries(connection, changes['before'], changes['after'])
+        try:
+            from asset_service.table_ledger import hash_ledger_bytes
+            state = connection.execute('SELECT published_hash FROM content.ledger_sync_state WHERE singleton FOR UPDATE').fetchone()
+            digest = hash_ledger_bytes((root/'ledger/manifest.yaml').read_bytes())
+            if state['published_hash'] != digest or changes.get('manifest', digest) != digest:
+                raise ValueError('등록 원장 세대 변경')
+            update_entries(connection, changes['before'], changes['after'], root=root)
+        except ValueError as error:
+            print(error, file=sys.stderr)
+            raise SystemExit(3) from error
     export_committed_tables(open_asset_service_connection, root)
 
 

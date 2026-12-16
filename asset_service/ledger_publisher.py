@@ -164,6 +164,8 @@ def export_committed_tables(current_connection_factory, current_repository_root)
                 references = reference_tables(current_database_connection)
                 if split_entries(expand_entries(registrations, references), references) != registrations:
                     raise ValueError('등록 정보 소유자 또는 참조 불일치')
+                from asset_service.registration_integrity import verify_registration_sources
+                verify_registration_sources(current_repository_root, registrations, references, current_database_connection)
             attach_sections(current_ledger_root, updated_table_descriptors, updated_file_bytes, registrations)
             if current_dirty_tables.intersection({'image_versions','effect_assets','sprite_sheet_versions','sprite_frames',
                                                   'sprite_clips','sprite_clip_frames','sprite_markers'}):

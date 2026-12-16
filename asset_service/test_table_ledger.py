@@ -237,6 +237,12 @@ class TableLedgerTests(unittest.TestCase):
         current_bindings=load_ledger_table(current_test_case.ledger_root,'sprite_action_bindings',current_descriptors['sprite_action_bindings'])
         current_test_case.assertEqual(current_bindings[('bird','field','idle')][4],'v1.edit-1')
 
+        from asset_service.registration_store import update_entries
+        invalid = dict(previous_entries[1], sha256='f'*64)
+        with current_test_case.assertRaises(ValueError), current_test_case.open_runtime_connection() as conn:
+            update_entries(conn, previous_entries[1:], [invalid], root=current_fixture_root)
+        current_test_case.assertFalse(current_test_case.export_pending_changes())
+
     def test_single_file_per_actor_and_private_data_guard(current_test_case):
         current_database_connection=current_test_case.current_database_connection
         current_database_connection.execute("""INSERT INTO content.sprite_profiles VALUES
@@ -288,22 +294,134 @@ class TableLedgerTests(unittest.TestCase):
                                 source={}, sha256=sha256(b'test').hexdigest()))
         with TableLedgerWorker(self.open_runtime_connection, self.repository_root):
             with self.open_runtime_connection() as conn:
-                update_entries(conn, [], entries)
+                update_entries(conn, [], entries, root=self.repository_root)
             self.wait_for_delivery()
             def generation():
                 return {p.relative_to(self.ledger_root).as_posix():p.stat().st_ino for p in self.ledger_root.rglob('*.yaml')}
             before = generation()
             changed = dict(entries[0], name='changed')
             with self.open_runtime_connection() as conn:
-                update_entries(conn, entries[:1], [changed])
+                update_entries(conn, entries[:1], [changed], root=self.repository_root)
             self.wait_for_delivery()
             after = generation()
             self.assertEqual({name for name in before if before[name]!=after[name]}, {'catalog/tiles.yaml','manifest.yaml'})
             self.assertEqual(read_catalog(self.repository_root)['assets'], [entries[1],changed])
             with self.open_runtime_connection() as conn:
-                update_entries(conn, entries[:1], [changed])
+                update_entries(conn, entries[:1], [changed], root=self.repository_root)
                 conn.execute('UPDATE content.asset_registrations SET document=document')
             self.wait_for_delivery()
             self.assertEqual(generation(), after)
             with self.assertRaises(ValueError), self.open_runtime_connection() as conn:
-                update_entries(conn, entries[:1], [dict(changed, name='stale')])
+                update_entries(conn, entries[:1], [dict(changed, name='stale')], root=self.repository_root)
+
+    def test_registration_digest_rejected_before_commit_and_before_publication(self):
+        from asset_service.registration_store import update_entries
+        from asset_service.registrations import read_catalog
+        from hashlib import sha256
+        root = self.repository_root
+        target = root/'assets/tiles/sample.bin'
+        target.parent.mkdir(parents=True)
+        target.write_bytes(b'valid')
+        entry = dict(managementId='sample', version='v1', path='assets/tiles/sample.bin',
+                     sha256=sha256(b'valid').hexdigest(), source={})
+        with self.open_runtime_connection() as conn:
+            update_entries(conn, [], [entry], root=root)
+        self.export_pending_changes()
+        manifest = (root/'ledger/manifest.yaml').read_bytes()
+        for change in [dict(entry, sha256='0'*64), dict(entry, path='assets/tiles/missing.bin')]:
+            with self.assertRaises(ValueError), self.open_runtime_connection() as conn:
+                update_entries(conn, [entry], [change], root=root)
+        self.assertFalse(self.export_pending_changes())
+        with self.open_runtime_connection() as conn:
+            update_entries(conn, [entry], [dict(entry, name='changed')], root=root)
+        target.write_bytes(b'changed after commit')
+        with self.assertRaisesRegex(ValueError, 'SHA-256'):
+            self.export_pending_changes()
+        self.assertEqual((root/'ledger/manifest.yaml').read_bytes(), manifest)
+        self.assertEqual(read_catalog(root)['assets'], [entry])
+        target.write_bytes(b'valid')
+        self.assertTrue(self.export_pending_changes())
+        retired = dict(entry, name='changed', source={'lifecycle_status':'retired', 'reason':'test'})
+        target.unlink()
+        with self.open_runtime_connection() as conn:
+            update_entries(conn, [dict(entry, name='changed')], [retired], root=root)
+        self.assertTrue(self.export_pending_changes())
+        self.assertEqual(read_catalog(root)['assets'], [retired])
+
+    @unittest.skipUnless(__import__('os').environ.get('ASSET_TEST_WORKFLOW_ROOT'), '편집기 경로 필요')
+    def test_editor_recovery_after_committed_registration(self):
+        import os
+        import sys
+        import json
+        import yaml
+        from hashlib import sha256
+        from asset_service.registration_store import update_entries
+        from asset_service.registrations import read_catalog
+        workflow = os.environ['ASSET_TEST_WORKFLOW_ROOT']
+        sys.path.insert(0, workflow)
+        self.addCleanup(sys.path.remove, workflow)
+        from workflow.common import asset_registrations as editor
+        root = self.repository_root
+        path = 'assets/tiles/item.bin'
+        target = root/path
+        target.parent.mkdir(parents=True)
+        lock = root/'consumer.lock.yaml'
+        marker = root/'.local/content-ledger/registration-pending.json'
+        target.write_bytes(b'original')
+        entry = dict(managementId='item', version='v1', path=path,
+                     sha256=sha256(target.read_bytes()).hexdigest(), source={})
+        with self.open_runtime_connection() as conn:
+            update_entries(conn, [], [entry], root=root)
+        self.export_pending_changes()
+
+        def submit(repository, request):
+            with self.open_runtime_connection() as conn:
+                update_entries(conn, request['before'], request['after'], root=repository)
+            with patch('asset_service.ledger_publisher.publish_table_files', side_effect=OSError('발행 중단')):
+                self.export_pending_changes()
+
+        for failure in ['publish', 'stop']:
+            edit = editor.RegistrationEdit(root)
+            edit.read_bytes()
+            target.write_bytes(failure.encode())
+            digest = sha256(target.read_bytes()).hexdigest()
+            lock.write_text(yaml.safe_dump({'files':[{'path':path, 'sha256':digest}]}))
+            entry = dict(entry, sha256=digest)
+            payload = yaml.safe_dump({'schema_version':1,'assets':[entry]})
+            if failure == 'stop':
+                # 커밋 직후 finally와 예외 처리도 실행하지 않고 편집 프로세스를 종료한다.
+                import subprocess
+                child = """
+import os, sys
+from pathlib import Path
+from asset_service.test_table_ledger import TableLedgerTests
+from asset_service.registration_store import update_entries
+sys.path.insert(0, os.environ['ASSET_TEST_WORKFLOW_ROOT'])
+from workflow.common import asset_registrations as editor
+def stop_after_commit(root, request):
+    with TableLedgerTests().open_runtime_connection() as connection:
+        update_entries(connection, request['before'], request['after'], root=root)
+    os._exit(73)
+editor.submit_registration = stop_after_commit
+edit = editor.RegistrationEdit(Path(sys.argv[1]))
+edit.read_bytes()
+edit.write_text(sys.stdin.read())
+"""
+                result = subprocess.run([sys.executable, '-c', child, str(root)], input=payload,
+                                        text=True, timeout=30, cwd=Path(__file__).resolve().parents[1])
+                self.assertEqual(result.returncode, 73)
+            else:
+                with patch.object(editor, 'submit_registration', side_effect=submit), self.assertRaises(editor.RegistrationPending):
+                    edit.write_text(payload)
+            self.assertEqual(json.loads(marker.read_text())['after'], [entry])
+            self.assertNotEqual(read_catalog(root)['assets'], [entry])
+            with TableLedgerWorker(self.open_runtime_connection, root):
+                self.wait_for_delivery()
+            with patch.object(editor, 'submit_registration') as duplicate:
+                self.assertTrue(editor.recover_registration(root))
+                self.assertFalse(editor.recover_registration(root))
+                duplicate.assert_not_called()
+            self.assertEqual(read_catalog(root)['assets'], [entry])
+            self.assertEqual(sha256(target.read_bytes()).hexdigest(), digest)
+            self.assertEqual(yaml.safe_load(lock.read_bytes())['files'][0]['sha256'], digest)
+            self.assertFalse(self.export_pending_changes())

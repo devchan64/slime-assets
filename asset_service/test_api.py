@@ -447,12 +447,7 @@ asyncio.run(verify_receipt_result())'''
                     current_source_root = Path(os.environ['ASSET_TEST_LEDGER_SOURCE_ROOT']).resolve()
                     current_published_root = Path(current_directory_name) / 'published-assets'
                     current_published_root.mkdir()
-                    from asset_service.registration_store import update_entries
-                    from asset_service.registrations import read_catalog
-                    with current_test_case.open_runtime_connection() as conn:
-                        update_entries(conn, [], [entry for entry in read_catalog(current_source_root)['assets'] if entry['path'].startswith(('assets/maps/', 'assets/billboards/', 'assets/buildings/', 'assets/sprites/effects/'))])
-                    for current_source_name in ('assets/maps', 'assets/billboards', 'assets/sprites/effects'):
-                        shutil.copytree(current_source_root / current_source_name, current_published_root / current_source_name)
+                    shutil.copytree(current_source_root/'assets', current_published_root/'assets')
                     export_committed_tables(current_test_case.open_runtime_connection, current_published_root)
                     current_export_path=Path(current_directory_name)/'export.json'
                     current_export_path.write_text(json.dumps(current_export_payload))
@@ -503,8 +498,7 @@ asyncio.run(verify_receipt_result())'''
         with tempfile.TemporaryDirectory() as current_directory_name:
             current_asset_root = Path(current_directory_name) / 'slime-assets'
             current_asset_root.mkdir()
-            for current_source_name in ('assets/maps', 'assets/billboards', 'assets/sprites', 'assets/characters', 'assets/versions'):
-                shutil.copytree(current_source_root / current_source_name, current_asset_root / current_source_name)
+            shutil.copytree(current_source_root/'assets', current_asset_root/'assets')
             export_committed_tables(current_test_case.open_runtime_connection, current_asset_root)
             current_lock_path = Path(current_directory_name) / 'public-consumer.lock.yaml'
             subprocess.run([current_workflow_python, '-m', 'workflow.maintenance.create_map_consumer_lock',
@@ -538,7 +532,20 @@ document['data']['ko'] = '공개 소비자 검증 호수'
 status = execute_content_api_request('GET', '/internal/v1/content/status')
 request = {'requestId': str(uuid.uuid4()), 'expectedGeneration': status['generation'],
            'documents': [{'path': name, 'revision': 1, 'document': document}]}
-result = save_published_map_changes(root, 'mist-lake', request)
+from unittest.mock import patch
+from workflow.domains.map_assets.source_consistency import inspect_hermes_map_sources
+attempts = []
+def lose_response(method, route, data):
+    assert route == '/internal/v1/content/registrations'
+    attempts.append(route)
+    execute_content_api_request(method, route, data)
+    raise RuntimeError('등록 발행 응답 유실')
+with patch('workflow.domains.map_assets.database_client.execute_content_api_request', side_effect=lose_response):
+    result = save_published_map_changes(root, 'mist-lake', request)
+assert len(attempts) == 1
+assert not (root/'.local/content-ledger/registration-pending.json').exists()
+assert inspect_hermes_map_sources(root, Path(os.environ['SLIME_MAP_CONSUMER_LOCK']))['status'] == 'matched'
+assert execute_content_snapshot_cycle(None)['ledgerSynced']
 assert result['saved'] and result['ledgerSynced'] and result['revisions'][name] == 2
 assert yaml.safe_load((root / 'assets/maps' / name).read_text()) == document
 print('public map editor save and automatic ledger passed')'''

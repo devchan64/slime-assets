@@ -173,5 +173,5 @@ def consume_sprite_delivery(current_connection_factory, current_repository_root)
             previous_tables = reference_tables(current_database_connection) if current_delivery_data[1] is None else None
             delivery = current_delivery_data[0]
             apply_sprite_delivery(current_database_connection, current_delivery_data)
-            update_entries(current_database_connection, delivery['previousRegistrations'], delivery['registrations'], previous_tables=previous_tables)
+            update_entries(current_database_connection, delivery['previousRegistrations'], delivery['registrations'], root=current_repository_root, previous_tables=previous_tables)
         current_delivery_path.unlink()

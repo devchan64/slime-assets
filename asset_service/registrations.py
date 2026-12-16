@@ -46,7 +46,10 @@ def split_entries(entries, tables):
     profiles = {row[0]: 'actors/' + row[1] + '-' + row[0] + '.yaml' for row in tables['sprite_profiles'].values()}
     sheets = {(row[4], row[6]): row[:2] for row in tables['sprite_sheet_versions'].values()}
     maps = {row[0]: row[1] for row in tables['map_documents'].values()}
-    effects = {row[1]['animation']: row[0] for row in tables['effect_assets'].values() if 'animation' in row[1]}
+    effects = defaultdict(list)
+    for effect_id, document in tables['effect_assets'].values():
+        if 'animation' in document:
+            effects[document['animation']].append(effect_id)
     rows = {}
     for entry in validate_entries(entries):
         reject_private_values(entry)
@@ -82,7 +85,10 @@ def split_entries(entries, tables):
             data['sheet'] = sheets[path, entry['sha256']]
             del data['path'], data['sha256']
         elif path in effects:
-            data['effect'] = effects[path]
+            # 여러 이펙트가 같은 시트를 참조해도 SELECT 순서로 소유자가 바뀌지 않게 한다.
+            existing = tables.get(TABLE, {}).get(key)
+            previous = existing[3].get('effect') if existing else None
+            data['effect'] = previous if previous in effects[path] else min(effects[path])
             del data['path'], data['sha256']
         elif path.endswith('.animation.json') and entry['source'].get('lifecycle_status') != 'retired':
             raise ValueError('시트 또는 이펙트 참조 누락 ' + path)
