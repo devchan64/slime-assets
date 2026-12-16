@@ -111,11 +111,40 @@ def validate_encounter_regions(current_map_documents, current_encounter_data):
         current_region_codes = set(''.join(current_region_data['rows'])) - {'.'}
         if current_region_codes != current_region_data['regions'].keys():
             raise ValueError('조우 구역 코드 불일치 ' + current_map_id)
+        current_blocked_cells = set()
+        for current_cell_record in current_map_surface.get('blocked', []):
+            if (not isinstance(current_cell_record, list) or len(current_cell_record) != 2
+                    or any(type(current_axis_value) is not int or current_axis_value < 0 for current_axis_value in current_cell_record)):
+                raise ValueError('야외 필드 차단 좌표 오류 ' + current_map_id)
+            current_blocked_cells.add(tuple(current_cell_record))
+        # 교량 상판은 지면의 차단 목록에 남지만 실제 이동과 조우는 허용한다.
+        for current_bridge_record in current_map_surface.get('bridges', []):
+            try:
+                current_start_cell = current_bridge_record['start']
+                current_end_cell = current_bridge_record['end']
+                current_start_column, current_start_row = current_start_cell['column'], current_start_cell['row']
+                current_column_delta = current_end_cell['column'] - current_start_column
+                current_row_delta = current_end_cell['row'] - current_start_row
+                if (any(type(current_coordinate_value) is not int for current_coordinate_value in (current_start_column, current_start_row, current_end_cell['column'], current_end_cell['row']))
+                        or (current_column_delta == 0) == (current_row_delta == 0)
+                        or abs(current_column_delta) + abs(current_row_delta) < 2):
+                    raise ValueError('교량 구간 오류')
+                current_column_step = (current_column_delta > 0) - (current_column_delta < 0)
+                current_row_step = (current_row_delta > 0) - (current_row_delta < 0)
+                for current_step_index in range(1, abs(current_column_delta) + abs(current_row_delta)):
+                    current_blocked_cells.discard((current_start_column + current_column_step * current_step_index,
+                                                   current_start_row + current_row_step * current_step_index))
+            except (KeyError, TypeError, ValueError) as current_bridge_error:
+                raise ValueError('야외 필드 교량 좌표 오류 ' + current_map_id) from current_bridge_error
+        for current_row_index, current_region_row in enumerate(current_region_data['rows']):
+            for current_column_index, current_region_code in enumerate(current_region_row):
+                if ((current_column_index, current_row_index) in current_blocked_cells) != (current_region_code == '.'):
+                    raise ValueError('조우 구역과 통행 가능 셀 불일치 ' + current_map_id)
         current_region_fields = set()
         for current_region_record in current_region_data['regions'].values():
             if (not isinstance(current_region_record, dict) or set(current_region_record) != {'name', 'battlefields'}
                     or not isinstance(current_region_record['name'], str) or not current_region_record['name']
-                    or not isinstance(current_region_record['battlefields'], list) or not current_region_record['battlefields']
+                    or not isinstance(current_region_record['battlefields'], list) or len(current_region_record['battlefields']) != 2
                     or not all(isinstance(current_field_id, str) for current_field_id in current_region_record['battlefields'])
                     or len(set(current_region_record['battlefields'])) != len(current_region_record['battlefields'])):
                 raise ValueError('조우 구역 전투 필드 목록 오류 ' + current_map_id)
@@ -145,17 +174,15 @@ def validate_map_references(current_map_documents):
         return
     current_encounter_data = current_map_documents[ENCOUNTER_DOCUMENT_PATH]['data']
     if (set(current_encounter_data) - {'version', 'terrains', *ENCOUNTER_FIELD_NAMES}
-            or type(current_encounter_data.get('version')) is not int
+            or type(current_encounter_data.get('version')) is not int or current_encounter_data['version'] != 1
             or not all(isinstance(current_encounter_data.get(current_field_name), dict)
-                       for current_field_name in ('maps', 'terrains', 'mapBattlefields'))):
+                       for current_field_name in ('maps', 'terrains', 'mapBattlefields', 'mapRegions'))):
         raise ValueError('조우 문서 형식 오류')
     current_terrain_index = current_map_documents.get('terrain/index.yaml', {}).get('data', {}).get('includes', {})
     current_outdoor_ids = set(current_encounter_data['maps'])
     if (current_outdoor_ids != set(current_terrain_index.get('maps', {}))
             or current_outdoor_ids != set(current_encounter_data['mapBattlefields'])
-            or ('mapRegions' in current_encounter_data and (
-                not isinstance(current_encounter_data['mapRegions'], dict)
-                or current_outdoor_ids != set(current_encounter_data['mapRegions'])))):
+            or current_outdoor_ids != set(current_encounter_data['mapRegions'])):
         raise ValueError('조우 야외 필드 목록 불일치')
     for current_terrain_name in current_encounter_data['maps'].values():
         if not isinstance(current_terrain_name, str) or current_terrain_name not in current_encounter_data['terrains']:

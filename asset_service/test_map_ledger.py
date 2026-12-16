@@ -10,20 +10,21 @@ from asset_service.map_ledger import (
 def build_map_fixture():
     current_document_values = {
         'terrain/index.yaml': {'includes': {'maps': {'lake': 'maps/lake.yaml'},
-                                             'battlefields': {'shore': 'battlefields/shore.yaml'}}},
+                                             'battlefields': {'shore': 'battlefields/shore.yaml', 'shore-two': 'battlefields/shore-two.yaml'}}},
         'field_tiles/lake.yaml': {'rows': ['ab']},
         'terrain/maps/lake.yaml': {'elevations': [[0, 1]], 'rows': 1, 'columns': 2},
         'map_names/town.yaml': {'ko': '마을'},
         'city_layouts/town.yaml': {'objects': [], 'terrainRows': ['aa']},
         'terrain/battlefields/spare.yaml': {'terrain': ['aa']},
+        'terrain/battlefields/shore-two.yaml': {'terrain': ['aa']},
         'terrain/battlefields/shore.yaml': {
             'terrain': ['ab'], 'obstacleLayout': 'explicit',
             'objects': [{'id': 'rock', 'textureKey': 'stone', 'kind': 'billboard',
                          'role': 'obstacle', 'blockedCells': [[1, 0]], 'position': {'column': 1, 'row': 0}}]},
         'battlefield_encounters.yaml': {
             'version': 1, 'maps': {'lake': 'sea'}, 'terrains': {'sea': {'battlefields': ['shore']}},
-            'mapBattlefields': {'lake': ['shore']}, 'mapRegions': {'lake': {'rows': ['xx'], 'regions': {
-                'x': {'name': '해안', 'battlefields': ['shore']}}}}},
+            'mapBattlefields': {'lake': ['shore', 'shore-two']}, 'mapRegions': {'lake': {'rows': ['xx'], 'regions': {
+                'x': {'name': '해안', 'battlefields': ['shore', 'shore-two']}}}}},
     }
     return {current_document_path: {'revision': 3, 'managementId': current_document_path, 'data': current_document_data}
             for current_document_path, current_document_data in current_document_values.items()}
@@ -57,8 +58,45 @@ class MapLedgerTests(TestCase):
     def test_reject_unregistered_region_candidate(self):
         current_map_documents = build_map_fixture()
         current_region_data = current_map_documents['battlefield_encounters.yaml']['data']['mapRegions']['lake']
-        current_region_data['regions']['x']['battlefields'] = ['spare']
+        current_region_data['regions']['x']['battlefields'] = ['spare', 'shore-two']
         with self.assertRaisesRegex(ValueError, '조우 구역과 야외'):
+            encode_map_files(split_map_tables(current_map_documents))
+
+    def test_reject_wrong_region_candidate_count(self):
+        current_map_documents = build_map_fixture()
+        current_region_data = current_map_documents['battlefield_encounters.yaml']['data']['mapRegions']['lake']
+        for current_candidate_list in (['shore'], ['shore', 'shore-two', 'spare']):
+            current_region_data['regions']['x']['battlefields'] = current_candidate_list
+            with self.assertRaisesRegex(ValueError, '조우 구역 전투 필드 목록 오류'):
+                encode_map_files(split_map_tables(current_map_documents))
+
+    def test_reject_missing_regions_or_unsupported_encounter_version(self):
+        for current_invalid_change in ('missing', 'partial', 'version'):
+            current_map_documents = build_map_fixture()
+            current_encounter_data = current_map_documents['battlefield_encounters.yaml']['data']
+            if current_invalid_change == 'missing':
+                del current_encounter_data['mapRegions']
+            elif current_invalid_change == 'partial':
+                current_encounter_data['mapRegions'].clear()
+            else:
+                current_encounter_data['version'] = 2
+            with self.assertRaisesRegex(ValueError, '조우 문서 형식 오류|조우 야외 필드 목록 불일치'):
+                encode_map_files(split_map_tables(current_map_documents))
+
+    def test_region_coverage_respects_blocked_cells_and_bridge_deck(self):
+        current_map_documents = build_map_fixture()
+        current_map_surface = current_map_documents['terrain/maps/lake.yaml']['data']
+        current_map_surface.update(columns=4, elevations=[[0, 0, 0, 0]], blocked=[[1, 0], [2, 0]])
+        current_region_data = current_map_documents['battlefield_encounters.yaml']['data']['mapRegions']['lake']
+        current_region_data['rows'] = ['x..x']
+        encode_map_files(split_map_tables(current_map_documents))
+        current_region_data['rows'] = ['xxxx']
+        with self.assertRaisesRegex(ValueError, '통행 가능 셀 불일치'):
+            encode_map_files(split_map_tables(current_map_documents))
+        current_map_surface['bridges'] = [{'start': {'column': 0, 'row': 0}, 'end': {'column': 3, 'row': 0}}]
+        encode_map_files(split_map_tables(current_map_documents))
+        current_region_data['rows'] = ['x.xx']
+        with self.assertRaisesRegex(ValueError, '통행 가능 셀 불일치'):
             encode_map_files(split_map_tables(current_map_documents))
 
     def test_reject_corrupt_map_files(self):
