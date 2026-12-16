@@ -1,36 +1,4 @@
-managementId: config.terrain.battlefields.mill-ridge-field-6
 data:
-  columns: 12
-  rows: 12
-  terrainMovementVersion: 2
-  elevations:
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  name: 맷돌등성이 · 자갈밭 공터 6
-  description: 잔자갈과 능선 풀이 어우러진 열린 자리다.
-  terrain:
-  - BBBBBBBBBBBB
-  - vvvvvBBBBBBB
-  - vvvvvvBBBBBB
-  - vvvvvvBBBBBB
-  - vvvvvvBBBBBB
-  - vvvvvBBBBBBB
-  - BBBBBBBBBBBB
-  - BBBBBBBBBBBB
-  - BBBBBBBBBBBB
-  - BBBBBBBBBBBB
-  - BBBBBBBBBBBB
-  - BBBBBBBBBBBB
   allySpawns:
   - - 1
     - 3
@@ -48,6 +16,21 @@ data:
     - 5
   - - 2
     - 6
+  columns: 12
+  description: 잔자갈과 능선 풀이 어우러진 열린 자리다.
+  elevations:
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
   enemySpawns:
   - - 10
     - 8
@@ -65,44 +48,6 @@ data:
     - 6
   - - 9
     - 5
-  obstacleLayout: explicit
-  objects:
-  - id: mill-ridge-scenery-1
-    kind: decoration
-    position:
-      column: 1
-      row: 0
-    textureKey: dry-grass-v1
-  - id: mill-ridge-scenery-2
-    kind: decoration
-    position:
-      column: 6
-      row: 1
-    textureKey: seed-grass-variant-2-v1
-  - id: mill-ridge-scenery-3
-    kind: decoration
-    position:
-      column: 10
-      row: 2
-    textureKey: dry-grass-variant-2-v1
-  - id: mill-ridge-scenery-4
-    kind: decoration
-    position:
-      column: 0
-      row: 8
-    textureKey: town-stonewarm-dry-golden-grass-v1
-  - id: mill-ridge-scenery-5
-    kind: decoration
-    position:
-      column: 5
-      row: 10
-    textureKey: seed-grass-variant-1-v1
-  - id: mill-ridge-scenery-6
-    kind: decoration
-    position:
-      column: 10
-      row: 11
-    textureKey: dry-grass-variant-3-v1
   groundOverrides:
   - position:
       column: 0
@@ -680,3 +625,58 @@ data:
       column: 11
       row: 11
     textureKey: grass
+  name: 맷돌등성이 · 자갈밭 공터 6
+  objects:
+  - id: mill-ridge-scenery-1
+    kind: decoration
+    position:
+      column: 1
+      row: 0
+    textureKey: dry-grass-v1
+  - id: mill-ridge-scenery-2
+    kind: decoration
+    position:
+      column: 6
+      row: 1
+    textureKey: mill-ridge-rooted-grass-v1
+  - id: mill-ridge-scenery-3
+    kind: decoration
+    position:
+      column: 10
+      row: 2
+    textureKey: field-mill-ridge-weathered-stones-4-v1
+  - id: mill-ridge-scenery-4
+    kind: decoration
+    position:
+      column: 0
+      row: 8
+    textureKey: town-stonewarm-dry-golden-grass-v1
+  - id: mill-ridge-scenery-5
+    kind: decoration
+    position:
+      column: 5
+      row: 10
+    textureKey: seed-grass-variant-1-v1
+  - id: mill-ridge-scenery-6
+    kind: decoration
+    position:
+      column: 10
+      row: 11
+    textureKey: dry-grass-variant-3-v1
+  obstacleLayout: explicit
+  rows: 12
+  terrain:
+  - BBBBBBBBBBBB
+  - vvvvvBBBBBBB
+  - vvvvvvBBBBBB
+  - vvvvvvBBBBBB
+  - vvvvvvBBBBBB
+  - vvvvvBBBBBBB
+  - BBBBBBBBBBBB
+  - BBBBBBBBBBBB
+  - BBBBBBBBBBBB
+  - BBBBBBBBBBBB
+  - BBBBBBBBBBBB
+  - BBBBBBBBBBBB
+  terrainMovementVersion: 2
+managementId: config.terrain.battlefields.mill-ridge-field-6

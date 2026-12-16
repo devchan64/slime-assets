@@ -1,36 +1,4 @@
-managementId: config.terrain.battlefields.salt-flat-field-1
 data:
-  columns: 12
-  rows: 12
-  terrainMovementVersion: 2
-  elevations:
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  name: 흰소금벌 · 흰 소금 공터 1
-  description: 소금기가 밴 마른 땅에 작은 풀과 자갈이 흩어진 공터다.
-  terrain:
-  - uuuvvvvvvvvv
-  - uuvvvvvvvvvv
-  - vvvvvvvvvvvv
-  - vvvvvvvvvvvv
-  - vvvvvvvvvvvv
-  - vvvvvvvvvvvv
-  - vvvvvvvvvvvv
-  - vvvvvvvvvvvv
-  - vvvvvvvvvvvv
-  - vvvvvvvvvvvv
-  - vvvvvvvvvvvv
-  - vvvvvvvvvvvv
   allySpawns:
   - - 1
     - 3
@@ -48,6 +16,21 @@ data:
     - 5
   - - 2
     - 6
+  columns: 12
+  description: 소금기가 밴 마른 땅에 작은 풀과 자갈이 흩어진 공터다.
+  elevations:
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
   enemySpawns:
   - - 10
     - 8
@@ -65,38 +48,6 @@ data:
     - 6
   - - 9
     - 5
-  obstacleLayout: explicit
-  objects:
-  - id: salt-flat-scenery-1
-    kind: decoration
-    position:
-      column: 0
-      row: 0
-    textureKey: dry-grass-v1
-  - id: salt-flat-scenery-2
-    kind: decoration
-    position:
-      column: 6
-      row: 1
-    textureKey: pebble-shore-pebble-scatter-v1
-  - id: salt-flat-scenery-3
-    kind: decoration
-    position:
-      column: 11
-      row: 4
-    textureKey: town-saltford-wind-bent-sedge-v1
-  - id: salt-flat-scenery-4
-    kind: decoration
-    position:
-      column: 1
-      row: 10
-    textureKey: dry-branches-v1
-  - id: salt-flat-scenery-5
-    kind: decoration
-    position:
-      column: 7
-      row: 11
-    textureKey: dry-grass-v1
   groundOverrides:
   - position:
       column: 0
@@ -674,3 +625,52 @@ data:
       column: 11
       row: 11
     textureKey: salt-flat-crust-v2
+  name: 흰소금벌 · 흰 소금 공터 1
+  objects:
+  - id: salt-flat-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 0
+    textureKey: field-salt-flat-brine-barrel-1-v1
+  - id: salt-flat-scenery-2
+    kind: decoration
+    position:
+      column: 6
+      row: 1
+    textureKey: pebble-shore-pebble-scatter-v1
+  - id: salt-flat-scenery-3
+    kind: decoration
+    position:
+      column: 11
+      row: 4
+    textureKey: town-saltford-wind-bent-sedge-v1
+  - id: salt-flat-scenery-4
+    kind: decoration
+    position:
+      column: 1
+      row: 10
+    textureKey: dry-branches-v1
+  - id: salt-flat-scenery-5
+    kind: decoration
+    position:
+      column: 7
+      row: 11
+    textureKey: dry-grass-v1
+  obstacleLayout: explicit
+  rows: 12
+  terrain:
+  - uuuvvvvvvvvv
+  - uuvvvvvvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvvvvvvvv
+  terrainMovementVersion: 2
+managementId: config.terrain.battlefields.salt-flat-field-1

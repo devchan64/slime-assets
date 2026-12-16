@@ -1,37 +1,4 @@
-managementId: config.terrain.battlefields.mist-lake-field-11
 data:
-  columns: 12
-  rows: 12
-  terrainMovementVersion: 2
-  elevations:
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  name: 안개 호수 · 육지 공터와 길 11
-  description: 갈대와 풀 사이에 흙길이 지나가는 열린 육지 전투필드.
-  obstacleLayout: explicit
-  terrain:
-  - gggggggHHHgg
-  - gggggggHHHgg
-  - gggggggHHHgg
-  - ggggggHHHggg
-  - gggggHHHgggg
-  - ggggHHHggggg
-  - gggHHHgggggg
-  - ggHHHggggggg
-  - gHHHgggggggg
-  - HHHggggggggg
-  - HHgggggggggg
-  - Hggggggggggg
   allySpawns:
   - - 1
     - 3
@@ -49,6 +16,21 @@ data:
     - 5
   - - 2
     - 6
+  columns: 12
+  description: 갈대와 풀 사이에 흙길이 지나가는 열린 육지 전투필드.
+  elevations:
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
   enemySpawns:
   - - 9
     - 5
@@ -66,13 +48,14 @@ data:
     - 7
   - - 10
     - 8
+  name: 안개 호수 · 육지 공터와 길 11
   objects:
   - id: mist-landscape-1
     kind: decoration
     position:
       column: 0
       row: 0
-    textureKey: town-reedhaven-river-sedge-tuft-v1
+    textureKey: town-reed-bundles-v1
   - id: mist-landscape-2
     kind: decoration
     position:
@@ -90,4 +73,21 @@ data:
     position:
       column: 0
       row: 9
-    textureKey: fern-variant-2-v1
+    textureKey: field-pebble-shore-rope-coil-size-large-v1
+  obstacleLayout: explicit
+  rows: 12
+  terrain:
+  - gggggggHHHgg
+  - gggggggHHHgg
+  - gggggggHHHgg
+  - ggggggHHHggg
+  - gggggHHHgggg
+  - ggggHHHggggg
+  - gggHHHgggggg
+  - ggHHHggggggg
+  - gHHHgggggggg
+  - HHHggggggggg
+  - HHgggggggggg
+  - Hggggggggggg
+  terrainMovementVersion: 2
+managementId: config.terrain.battlefields.mist-lake-field-11
