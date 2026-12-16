@@ -1,119 +1,947 @@
-{
-"image_versions":{"columns":["image_id","image_version","source_path","image_sha256","image_width","image_height","published_path"],"rows":[
-["image.frontend.src.assets.monsters.standing-v1.stone-crab-idle-v1.png","stone-crab-idle-v1-eight-frames-v2","assets/sprites/monsters/standing-v1/down-left-v1/stone-crab-idle-v1.png","e09280a5bea57b83888c146ab550683bab52261af6d4bee35a33cd66f09941a0",1774,887,"/registered-assets/assets/sprites/monsters/standing-v1/down-left-v1/stone-crab-idle-v1.png"],
-["sprite.monster.stone-crab.attack.v2.image","v2-edit-2026-12-13_22-19-52-8057008e-edit-2026-12-14_15-28-09-d56a6a7f","assets/sprites/monsters/registered/stone-crab/attack-v2/sheet.png","5aaa528394dfff111ca36c006d385ea32b926cb98badce78f8eae38a91ee5ed8",2164,617,"/registered-assets/assets/sprites/monsters/registered/stone-crab/attack-v2/sheet.png"],
-["sprite.monster.stone-crab.hurt.v1.image","v1-edit-2026-12-14_15-28-11-ee5c1a48","assets/sprites/monsters/registered/stone-crab/hurt-v1/sheet.png","9c34fa5f2dde5f340fef551294ec0f92d7d0df3c316f798934b1abfb214602b8",1748,696,"/registered-assets/assets/sprites/monsters/registered/stone-crab/hurt-v1/sheet.png"],
-["sprite.monster.stone-crab.idle.v1.image","v1","assets/sprites/monsters/registered/stone-crab/idle-v1/sheet.png","f254e75bfe213c7ed1c716ecccf24605d4412d47d100053761d069eef8789c9d",1824,684,"/registered-assets/assets/sprites/monsters/registered/stone-crab/idle-v1/sheet.png"],
-["sprite.monster.stone-crab.ready.v1.image","v1-edit-2026-12-14_15-28-07-de6069ba","assets/sprites/monsters/registered/stone-crab/ready-v1/sheet.png","7533f3d82e63aae6bba546cec673c71ceb72c73fb4933579d88b7bb946efe4aa",1889,645,"/registered-assets/assets/sprites/monsters/registered/stone-crab/ready-v1/sheet.png"]
-]},
-"sprite_action_bindings":{"columns":["profile_id","context","action","animation_id","sheet_version","clip_id","playback_fps","body_height","scale_ratio","fixed_frame_index"],"rows":[
-["stone-crab","battle","attack","monster.stone-crab.attack","v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f","attack.down_left",null,"232.5","1",null],
-["stone-crab","battle","hurt","monster.stone-crab.hurt","v1.edit-2026-12-14_15-28-11-ee5c1a48","hurt.down_left",null,"236.25","1",null],
-["stone-crab","battle","ready","monster.stone-crab.ready","v1.edit-2026-12-14_15-28-07-de6069ba","ready.down_left",null,"236.25","1",null],
-["stone-crab","field","idle","monster.stone-crab.idle","v1.placement-v1","idle.down_left",6,"256.5","1",null]
-]},
-"sprite_clip_frames":{"columns":["animation_id","sheet_version","clip_id","frame_index","frame_id","duration_ms"],"rows":[
-["monster.stone-crab.attack","v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f","attack.down_left",0,"frame.0",167],
-["monster.stone-crab.attack","v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f","attack.down_left",1,"frame.1",166],
-["monster.stone-crab.attack","v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f","attack.down_left",2,"frame.2",167],
-["monster.stone-crab.attack","v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f","attack.down_left",3,"frame.3",167],
-["monster.stone-crab.attack","v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f","attack.down_left",4,"frame.4",166],
-["monster.stone-crab.attack","v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f","attack.down_left",5,"frame.5",167],
-["monster.stone-crab.attack","v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f","attack.down_left",6,"frame.6",167],
-["monster.stone-crab.attack","v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f","attack.down_left",7,"frame.7",166],
-["monster.stone-crab.hurt","v1.edit-2026-12-14_15-28-11-ee5c1a48","hurt.down_left",0,"frame.0",167],
-["monster.stone-crab.hurt","v1.edit-2026-12-14_15-28-11-ee5c1a48","hurt.down_left",1,"frame.1",166],
-["monster.stone-crab.hurt","v1.edit-2026-12-14_15-28-11-ee5c1a48","hurt.down_left",2,"frame.2",167],
-["monster.stone-crab.hurt","v1.edit-2026-12-14_15-28-11-ee5c1a48","hurt.down_left",3,"frame.3",167],
-["monster.stone-crab.hurt","v1.edit-2026-12-14_15-28-11-ee5c1a48","hurt.down_left",4,"frame.4",166],
-["monster.stone-crab.hurt","v1.edit-2026-12-14_15-28-11-ee5c1a48","hurt.down_left",5,"frame.5",167],
-["monster.stone-crab.hurt","v1.edit-2026-12-14_15-28-11-ee5c1a48","hurt.down_left",6,"frame.6",167],
-["monster.stone-crab.hurt","v1.edit-2026-12-14_15-28-11-ee5c1a48","hurt.down_left",7,"frame.7",166],
-["monster.stone-crab.idle","2.imagegen-eight-frames.6fps","idle.down_left",0,"down_left.0",167],
-["monster.stone-crab.idle","2.imagegen-eight-frames.6fps","idle.down_left",1,"down_left.1",166],
-["monster.stone-crab.idle","2.imagegen-eight-frames.6fps","idle.down_left",2,"down_left.2",167],
-["monster.stone-crab.idle","2.imagegen-eight-frames.6fps","idle.down_left",3,"down_left.3",167],
-["monster.stone-crab.idle","2.imagegen-eight-frames.6fps","idle.down_left",4,"down_left.4",166],
-["monster.stone-crab.idle","2.imagegen-eight-frames.6fps","idle.down_left",5,"down_left.5",167],
-["monster.stone-crab.idle","2.imagegen-eight-frames.6fps","idle.down_left",6,"down_left.6",167],
-["monster.stone-crab.idle","2.imagegen-eight-frames.6fps","idle.down_left",7,"down_left.7",166],
-["monster.stone-crab.idle","v1.placement-v1","idle.down_left",0,"frame.0",167],
-["monster.stone-crab.idle","v1.placement-v1","idle.down_left",1,"frame.1",166],
-["monster.stone-crab.idle","v1.placement-v1","idle.down_left",2,"frame.2",167],
-["monster.stone-crab.idle","v1.placement-v1","idle.down_left",3,"frame.3",167],
-["monster.stone-crab.idle","v1.placement-v1","idle.down_left",4,"frame.4",166],
-["monster.stone-crab.idle","v1.placement-v1","idle.down_left",5,"frame.5",167],
-["monster.stone-crab.idle","v1.placement-v1","idle.down_left",6,"frame.6",167],
-["monster.stone-crab.idle","v1.placement-v1","idle.down_left",7,"frame.7",166],
-["monster.stone-crab.ready","v1.edit-2026-12-14_15-28-07-de6069ba","ready.down_left",0,"frame.0",167],
-["monster.stone-crab.ready","v1.edit-2026-12-14_15-28-07-de6069ba","ready.down_left",1,"frame.1",166],
-["monster.stone-crab.ready","v1.edit-2026-12-14_15-28-07-de6069ba","ready.down_left",2,"frame.2",167],
-["monster.stone-crab.ready","v1.edit-2026-12-14_15-28-07-de6069ba","ready.down_left",3,"frame.3",167],
-["monster.stone-crab.ready","v1.edit-2026-12-14_15-28-07-de6069ba","ready.down_left",4,"frame.4",166],
-["monster.stone-crab.ready","v1.edit-2026-12-14_15-28-07-de6069ba","ready.down_left",5,"frame.5",167],
-["monster.stone-crab.ready","v1.edit-2026-12-14_15-28-07-de6069ba","ready.down_left",6,"frame.6",167],
-["monster.stone-crab.ready","v1.edit-2026-12-14_15-28-07-de6069ba","ready.down_left",7,"frame.7",166]
-]},
-"sprite_clips":{"columns":["animation_id","sheet_version","clip_id","clip_order","action","direction","loop","next_clip_id"],"rows":[
-["monster.stone-crab.attack","v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f","attack.down_left",0,"attack","down_left",false,null],
-["monster.stone-crab.hurt","v1.edit-2026-12-14_15-28-11-ee5c1a48","hurt.down_left",0,"hurt","down_left",false,null],
-["monster.stone-crab.idle","2.imagegen-eight-frames.6fps","idle.down_left",0,"idle","down_left",true,null],
-["monster.stone-crab.idle","v1.placement-v1","idle.down_left",0,"idle","down_left",true,null],
-["monster.stone-crab.ready","v1.edit-2026-12-14_15-28-07-de6069ba","ready.down_left",0,"ready","down_left",true,null]
-]},
-"sprite_frames":{"columns":["animation_id","sheet_version","frame_id","frame_order","rect_x","rect_y","width","height","anchor_x","anchor_y"],"rows":[
-["monster.stone-crab.attack","v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f","frame.0",0,0,0,541,310,"289","289"],
-["monster.stone-crab.attack","v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f","frame.1",1,541,0,541,310,"289","289"],
-["monster.stone-crab.attack","v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f","frame.2",2,1082,0,541,310,"289","289"],
-["monster.stone-crab.attack","v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f","frame.3",3,1623,0,541,310,"289","288"],
-["monster.stone-crab.attack","v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f","frame.4",4,0,310,541,307,"289","285"],
-["monster.stone-crab.attack","v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f","frame.5",5,541,310,541,307,"289","286"],
-["monster.stone-crab.attack","v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f","frame.6",6,1082,310,541,307,"289","285"],
-["monster.stone-crab.attack","v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f","frame.7",7,1623,310,541,307,"289","286"],
-["monster.stone-crab.hurt","v1.edit-2026-12-14_15-28-11-ee5c1a48","frame.0",0,0,0,458,315,"247.91","293"],
-["monster.stone-crab.hurt","v1.edit-2026-12-14_15-28-11-ee5c1a48","frame.1",1,458,0,423,316,"247.91","295"],
-["monster.stone-crab.hurt","v1.edit-2026-12-14_15-28-11-ee5c1a48","frame.2",2,881,0,408,345,"247.91","324"],
-["monster.stone-crab.hurt","v1.edit-2026-12-14_15-28-11-ee5c1a48","frame.3",3,1289,0,399,342,"247.91","320"],
-["monster.stone-crab.hurt","v1.edit-2026-12-14_15-28-11-ee5c1a48","frame.4",4,0,345,398,351,"246.91","330"],
-["monster.stone-crab.hurt","v1.edit-2026-12-14_15-28-11-ee5c1a48","frame.5",5,398,345,430,341,"247.91","319"],
-["monster.stone-crab.hurt","v1.edit-2026-12-14_15-28-11-ee5c1a48","frame.6",6,828,345,457,329,"247.91","307"],
-["monster.stone-crab.hurt","v1.edit-2026-12-14_15-28-11-ee5c1a48","frame.7",7,1285,345,463,316,"246.91","295"],
-["monster.stone-crab.idle","2.imagegen-eight-frames.6fps","down_left.0",0,0,0,444,445,"225.5","432"],
-["monster.stone-crab.idle","2.imagegen-eight-frames.6fps","down_left.1",1,444,0,443,445,"216","435"],
-["monster.stone-crab.idle","2.imagegen-eight-frames.6fps","down_left.2",2,887,0,443,445,"213","436"],
-["monster.stone-crab.idle","2.imagegen-eight-frames.6fps","down_left.3",3,1330,0,444,445,"221.5","444"],
-["monster.stone-crab.idle","2.imagegen-eight-frames.6fps","down_left.4",4,0,445,444,442,"229.5","358"],
-["monster.stone-crab.idle","2.imagegen-eight-frames.6fps","down_left.5",5,444,445,443,442,"225.5","359"],
-["monster.stone-crab.idle","2.imagegen-eight-frames.6fps","down_left.6",6,887,445,443,442,"218.5","361"],
-["monster.stone-crab.idle","2.imagegen-eight-frames.6fps","down_left.7",7,1330,445,444,442,"214","360"],
-["monster.stone-crab.idle","v1.placement-v1","frame.0",0,0,0,456,342,"230","276"],
-["monster.stone-crab.idle","v1.placement-v1","frame.1",1,456,0,456,342,"229","276"],
-["monster.stone-crab.idle","v1.placement-v1","frame.2",2,912,0,456,342,"230","276"],
-["monster.stone-crab.idle","v1.placement-v1","frame.3",3,1368,0,456,342,"230","276"],
-["monster.stone-crab.idle","v1.placement-v1","frame.4",4,0,342,456,342,"229","276"],
-["monster.stone-crab.idle","v1.placement-v1","frame.5",5,456,342,456,342,"230","276"],
-["monster.stone-crab.idle","v1.placement-v1","frame.6",6,912,342,456,342,"230","276"],
-["monster.stone-crab.idle","v1.placement-v1","frame.7",7,1368,342,456,342,"230","276"],
-["monster.stone-crab.ready","v1.edit-2026-12-14_15-28-07-de6069ba","frame.0",0,0,0,472,315,"244","292"],
-["monster.stone-crab.ready","v1.edit-2026-12-14_15-28-07-de6069ba","frame.1",1,472,0,474,320,"252.65","296"],
-["monster.stone-crab.ready","v1.edit-2026-12-14_15-28-07-de6069ba","frame.2",2,946,0,472,324,"250.7","300"],
-["monster.stone-crab.ready","v1.edit-2026-12-14_15-28-07-de6069ba","frame.3",3,1418,0,471,320,"247.63","295"],
-["monster.stone-crab.ready","v1.edit-2026-12-14_15-28-07-de6069ba","frame.4",4,0,324,472,319,"246.04","293"],
-["monster.stone-crab.ready","v1.edit-2026-12-14_15-28-07-de6069ba","frame.5",5,472,324,474,320,"252.65","294"],
-["monster.stone-crab.ready","v1.edit-2026-12-14_15-28-07-de6069ba","frame.6",6,946,324,471,321,"249.11","295"],
-["monster.stone-crab.ready","v1.edit-2026-12-14_15-28-07-de6069ba","frame.7",7,1417,324,471,318,"247.63","292"]
-]},
-"sprite_markers":{"columns":["animation_id","sheet_version","clip_id","frame_index","marker_type","marker_order"],"rows":[
-
-]},
-"sprite_profiles":{"columns":["profile_id","actor_kind","display_name","artwork_direction","retired"],"rows":[
-["stone-crab","monster","돌껍질게","down_left",false]
-]},
-"sprite_sheet_versions":{"columns":["animation_id","sheet_version","image_id","image_version","metadata_path","source_metadata","metadata_sha256","source_sha256","fps","has_markers"],"rows":[
-["monster.stone-crab.attack","v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f","sprite.monster.stone-crab.attack.v2.image","v2-edit-2026-12-13_22-19-52-8057008e-edit-2026-12-14_15-28-09-d56a6a7f","assets/sprites/monsters/registered/stone-crab/attack-v2/sheet.animation.json",{"gameBodyHeight":40,"referenceBodyHeight":256.5,"registration":{"managementId":"sprite.monster.stone-crab.attack.v2.source","sha256":"e5f6a637ac975e3fc178e460b5b70ba454cd38165d59432f3a0b3dfa19a3ef3e","source":{"repository":"openai-playground"},"version":"v2-edit-2026-12-13_22-19-52-8057008e-edit-2026-12-14_15-28-09-d56a6a7f"},"source":"openai-playground"},"f9fac2732f299f73af3197572fbd15494a49145a709b910838b54f90ac035de6","129b9bd15e84e91938a35e7c91add13e2480b4e4822f57281ff6699ad71f3ce5",6,false],
-["monster.stone-crab.hurt","v1.edit-2026-12-14_15-28-11-ee5c1a48","sprite.monster.stone-crab.hurt.v1.image","v1-edit-2026-12-14_15-28-11-ee5c1a48","assets/sprites/monsters/registered/stone-crab/hurt-v1/sheet.animation.json",{"registration":{"managementId":"sprite.monster.stone-crab.hurt.v1.source","sha256":"38b3efad957df80b7ec84221646222a15b311fcfe5b46e3c754e5ddd7dced01f","source":{"repository":"openai-playground"},"version":"v1-edit-2026-12-14_15-28-11-ee5c1a48"},"source":"openai-playground"},"8ea95e466cfd3dcc263bf325ef3c7c3ea329478fb85b52c8706400fb115d6aa3","7b74d902222a95245d8e3c99faa4fa6caf3e604c9474aafa8e7c5ac753e29486",6,false],
-["monster.stone-crab.idle","2.imagegen-eight-frames.6fps","image.frontend.src.assets.monsters.standing-v1.stone-crab-idle-v1.png","stone-crab-idle-v1-eight-frames-v2","assets/sprites/monsters/standing-v1/down-left-v1/stone-crab-idle-v1.animation.json",{"bodyReference":{"frameId":"down_left.0","headY":146},"fieldShadow":{"height":0.575,"kind":"ground","width":1.15},"gameBodyHeight":40,"referenceBodyHeight":333.75,"registration":{"managementId":"sprite.source.monster.stone-crab.idle","sha256":"02a8af8243c9a2ac8a6731b74cbca8a07f25a74ffac821bd8d1b031551df6798","source":{"animationId":"monster.stone-crab.idle","referenceAnimationId":"monster.stone-crab.idle","repository":"slime-assets"},"version":"v1-field-v1-ratio2-v1-anchor-v1"}},"2372e898f192a25002205b2a989c1131d1d8d47dd6a8c5339d6525b9d7b6a5d9","ac8bad3befa0e419603bffd3d4c6a0cd8df4dea363fed8a7acff487d103e6066",6,false],
-["monster.stone-crab.idle","v1.placement-v1","sprite.monster.stone-crab.idle.v1.image","v1","assets/sprites/monsters/registered/stone-crab/idle-v1/sheet.animation.json",{"bodyReference":{"frameId":"frame.0","headY":26},"fieldShadow":{"height":0.575,"kind":"ground","width":1.15},"gameBodyHeight":40,"referenceBodyHeight":256.5,"registration":{"managementId":"sprite.monster.stone-crab.idle.v1.source","sha256":"276f57a1e2b71ec339abb09ddf600d36052e75da7ea3c3fc15e73986c3869e25","source":{"repository":"openai-playground"},"version":"v1-field-v1-ratio2-v1-anchor-v1-placement-v1"},"source":"openai-playground"},"16eb2e502a6bf82147375e4b1e10093827ccfa8dcfe4e1d5087b4cfb93515f97","a6d2a7bd58ad0c94a0ceec04542842f9a368807eda5e4451723176331f98f214",6,false],
-["monster.stone-crab.ready","v1.edit-2026-12-14_15-28-07-de6069ba","sprite.monster.stone-crab.ready.v1.image","v1-edit-2026-12-14_15-28-07-de6069ba","assets/sprites/monsters/registered/stone-crab/ready-v1/sheet.animation.json",{"registration":{"managementId":"sprite.monster.stone-crab.ready.v1.source","sha256":"5caa5966b5cb60bb2ce66c7cc1aff102740a367b8cd6b94419130cd17c98428c","source":{"repository":"openai-playground"},"version":"v1-edit-2026-12-14_15-28-07-de6069ba"},"source":"openai-playground"},"592561d9a675fc15248bd675b7d15bc1b851a72014128cca05a152a6289708fa","086f0c49c151d762fbe2540caad2dd2ac802facee52850a200348eed05971410",6,false]
-]}
-}
+image_versions:
+  columns:
+    - image_id
+    - image_version
+    - source_path
+    - image_sha256
+    - image_width
+    - image_height
+    - published_path
+  rows:
+    - - image.frontend.src.assets.monsters.standing-v1.stone-crab-idle-v1.png
+      - stone-crab-idle-v1-eight-frames-v2
+      - assets/sprites/monsters/standing-v1/down-left-v1/stone-crab-idle-v1.png
+      - e09280a5bea57b83888c146ab550683bab52261af6d4bee35a33cd66f09941a0
+      - 1774
+      - 887
+      - /registered-assets/assets/sprites/monsters/standing-v1/down-left-v1/stone-crab-idle-v1.png
+    - - sprite.monster.stone-crab.attack.v2.image
+      - v2-edit-2026-12-13_22-19-52-8057008e-edit-2026-12-14_15-28-09-d56a6a7f
+      - assets/sprites/monsters/registered/stone-crab/attack-v2/sheet.png
+      - 5aaa528394dfff111ca36c006d385ea32b926cb98badce78f8eae38a91ee5ed8
+      - 2164
+      - 617
+      - /registered-assets/assets/sprites/monsters/registered/stone-crab/attack-v2/sheet.png
+    - - sprite.monster.stone-crab.hurt.v1.image
+      - v1-edit-2026-12-14_15-28-11-ee5c1a48
+      - assets/sprites/monsters/registered/stone-crab/hurt-v1/sheet.png
+      - 9c34fa5f2dde5f340fef551294ec0f92d7d0df3c316f798934b1abfb214602b8
+      - 1748
+      - 696
+      - /registered-assets/assets/sprites/monsters/registered/stone-crab/hurt-v1/sheet.png
+    - - sprite.monster.stone-crab.idle.v1.image
+      - v1
+      - assets/sprites/monsters/registered/stone-crab/idle-v1/sheet.png
+      - f254e75bfe213c7ed1c716ecccf24605d4412d47d100053761d069eef8789c9d
+      - 1824
+      - 684
+      - /registered-assets/assets/sprites/monsters/registered/stone-crab/idle-v1/sheet.png
+    - - sprite.monster.stone-crab.ready.v1.image
+      - v1-edit-2026-12-14_15-28-07-de6069ba
+      - assets/sprites/monsters/registered/stone-crab/ready-v1/sheet.png
+      - 7533f3d82e63aae6bba546cec673c71ceb72c73fb4933579d88b7bb946efe4aa
+      - 1889
+      - 645
+      - /registered-assets/assets/sprites/monsters/registered/stone-crab/ready-v1/sheet.png
+sprite_action_bindings:
+  columns:
+    - profile_id
+    - context
+    - action
+    - animation_id
+    - sheet_version
+    - clip_id
+    - playback_fps
+    - body_height
+    - scale_ratio
+    - fixed_frame_index
+  rows:
+    - - stone-crab
+      - battle
+      - attack
+      - monster.stone-crab.attack
+      - v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f
+      - attack.down_left
+      - null
+      - '232.5'
+      - '1'
+      - null
+    - - stone-crab
+      - battle
+      - hurt
+      - monster.stone-crab.hurt
+      - v1.edit-2026-12-14_15-28-11-ee5c1a48
+      - hurt.down_left
+      - null
+      - '236.25'
+      - '1'
+      - null
+    - - stone-crab
+      - battle
+      - ready
+      - monster.stone-crab.ready
+      - v1.edit-2026-12-14_15-28-07-de6069ba
+      - ready.down_left
+      - null
+      - '236.25'
+      - '1'
+      - null
+    - - stone-crab
+      - field
+      - idle
+      - monster.stone-crab.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 6
+      - '256.5'
+      - '1'
+      - null
+sprite_clip_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - frame_id
+    - duration_ms
+  rows:
+    - - monster.stone-crab.attack
+      - v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.stone-crab.attack
+      - v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f
+      - attack.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.stone-crab.attack
+      - v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f
+      - attack.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.stone-crab.attack
+      - v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f
+      - attack.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.stone-crab.attack
+      - v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f
+      - attack.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.stone-crab.attack
+      - v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f
+      - attack.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.stone-crab.attack
+      - v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f
+      - attack.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.stone-crab.attack
+      - v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f
+      - attack.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.stone-crab.hurt
+      - v1.edit-2026-12-14_15-28-11-ee5c1a48
+      - hurt.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.stone-crab.hurt
+      - v1.edit-2026-12-14_15-28-11-ee5c1a48
+      - hurt.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.stone-crab.hurt
+      - v1.edit-2026-12-14_15-28-11-ee5c1a48
+      - hurt.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.stone-crab.hurt
+      - v1.edit-2026-12-14_15-28-11-ee5c1a48
+      - hurt.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.stone-crab.hurt
+      - v1.edit-2026-12-14_15-28-11-ee5c1a48
+      - hurt.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.stone-crab.hurt
+      - v1.edit-2026-12-14_15-28-11-ee5c1a48
+      - hurt.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.stone-crab.hurt
+      - v1.edit-2026-12-14_15-28-11-ee5c1a48
+      - hurt.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.stone-crab.hurt
+      - v1.edit-2026-12-14_15-28-11-ee5c1a48
+      - hurt.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.stone-crab.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 0
+      - down_left.0
+      - 167
+    - - monster.stone-crab.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 1
+      - down_left.1
+      - 166
+    - - monster.stone-crab.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 2
+      - down_left.2
+      - 167
+    - - monster.stone-crab.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 3
+      - down_left.3
+      - 167
+    - - monster.stone-crab.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 4
+      - down_left.4
+      - 166
+    - - monster.stone-crab.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 5
+      - down_left.5
+      - 167
+    - - monster.stone-crab.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 6
+      - down_left.6
+      - 167
+    - - monster.stone-crab.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 7
+      - down_left.7
+      - 166
+    - - monster.stone-crab.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.stone-crab.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.stone-crab.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.stone-crab.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.stone-crab.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.stone-crab.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.stone-crab.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.stone-crab.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.stone-crab.ready
+      - v1.edit-2026-12-14_15-28-07-de6069ba
+      - ready.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.stone-crab.ready
+      - v1.edit-2026-12-14_15-28-07-de6069ba
+      - ready.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.stone-crab.ready
+      - v1.edit-2026-12-14_15-28-07-de6069ba
+      - ready.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.stone-crab.ready
+      - v1.edit-2026-12-14_15-28-07-de6069ba
+      - ready.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.stone-crab.ready
+      - v1.edit-2026-12-14_15-28-07-de6069ba
+      - ready.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.stone-crab.ready
+      - v1.edit-2026-12-14_15-28-07-de6069ba
+      - ready.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.stone-crab.ready
+      - v1.edit-2026-12-14_15-28-07-de6069ba
+      - ready.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.stone-crab.ready
+      - v1.edit-2026-12-14_15-28-07-de6069ba
+      - ready.down_left
+      - 7
+      - frame.7
+      - 166
+sprite_clips:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - clip_order
+    - action
+    - direction
+    - loop
+    - next_clip_id
+  rows:
+    - - monster.stone-crab.attack
+      - v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
+    - - monster.stone-crab.hurt
+      - v1.edit-2026-12-14_15-28-11-ee5c1a48
+      - hurt.down_left
+      - 0
+      - hurt
+      - down_left
+      - false
+      - null
+    - - monster.stone-crab.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 0
+      - idle
+      - down_left
+      - true
+      - null
+    - - monster.stone-crab.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 0
+      - idle
+      - down_left
+      - true
+      - null
+    - - monster.stone-crab.ready
+      - v1.edit-2026-12-14_15-28-07-de6069ba
+      - ready.down_left
+      - 0
+      - ready
+      - down_left
+      - true
+      - null
+sprite_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - frame_id
+    - frame_order
+    - rect_x
+    - rect_y
+    - width
+    - height
+    - anchor_x
+    - anchor_y
+  rows:
+    - - monster.stone-crab.attack
+      - v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 541
+      - 310
+      - '289'
+      - '289'
+    - - monster.stone-crab.attack
+      - v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f
+      - frame.1
+      - 1
+      - 541
+      - 0
+      - 541
+      - 310
+      - '289'
+      - '289'
+    - - monster.stone-crab.attack
+      - v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f
+      - frame.2
+      - 2
+      - 1082
+      - 0
+      - 541
+      - 310
+      - '289'
+      - '289'
+    - - monster.stone-crab.attack
+      - v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f
+      - frame.3
+      - 3
+      - 1623
+      - 0
+      - 541
+      - 310
+      - '289'
+      - '288'
+    - - monster.stone-crab.attack
+      - v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f
+      - frame.4
+      - 4
+      - 0
+      - 310
+      - 541
+      - 307
+      - '289'
+      - '285'
+    - - monster.stone-crab.attack
+      - v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f
+      - frame.5
+      - 5
+      - 541
+      - 310
+      - 541
+      - 307
+      - '289'
+      - '286'
+    - - monster.stone-crab.attack
+      - v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f
+      - frame.6
+      - 6
+      - 1082
+      - 310
+      - 541
+      - 307
+      - '289'
+      - '285'
+    - - monster.stone-crab.attack
+      - v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f
+      - frame.7
+      - 7
+      - 1623
+      - 310
+      - 541
+      - 307
+      - '289'
+      - '286'
+    - - monster.stone-crab.hurt
+      - v1.edit-2026-12-14_15-28-11-ee5c1a48
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 458
+      - 315
+      - '247.91'
+      - '293'
+    - - monster.stone-crab.hurt
+      - v1.edit-2026-12-14_15-28-11-ee5c1a48
+      - frame.1
+      - 1
+      - 458
+      - 0
+      - 423
+      - 316
+      - '247.91'
+      - '295'
+    - - monster.stone-crab.hurt
+      - v1.edit-2026-12-14_15-28-11-ee5c1a48
+      - frame.2
+      - 2
+      - 881
+      - 0
+      - 408
+      - 345
+      - '247.91'
+      - '324'
+    - - monster.stone-crab.hurt
+      - v1.edit-2026-12-14_15-28-11-ee5c1a48
+      - frame.3
+      - 3
+      - 1289
+      - 0
+      - 399
+      - 342
+      - '247.91'
+      - '320'
+    - - monster.stone-crab.hurt
+      - v1.edit-2026-12-14_15-28-11-ee5c1a48
+      - frame.4
+      - 4
+      - 0
+      - 345
+      - 398
+      - 351
+      - '246.91'
+      - '330'
+    - - monster.stone-crab.hurt
+      - v1.edit-2026-12-14_15-28-11-ee5c1a48
+      - frame.5
+      - 5
+      - 398
+      - 345
+      - 430
+      - 341
+      - '247.91'
+      - '319'
+    - - monster.stone-crab.hurt
+      - v1.edit-2026-12-14_15-28-11-ee5c1a48
+      - frame.6
+      - 6
+      - 828
+      - 345
+      - 457
+      - 329
+      - '247.91'
+      - '307'
+    - - monster.stone-crab.hurt
+      - v1.edit-2026-12-14_15-28-11-ee5c1a48
+      - frame.7
+      - 7
+      - 1285
+      - 345
+      - 463
+      - 316
+      - '246.91'
+      - '295'
+    - - monster.stone-crab.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.0
+      - 0
+      - 0
+      - 0
+      - 444
+      - 445
+      - '225.5'
+      - '432'
+    - - monster.stone-crab.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.1
+      - 1
+      - 444
+      - 0
+      - 443
+      - 445
+      - '216'
+      - '435'
+    - - monster.stone-crab.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.2
+      - 2
+      - 887
+      - 0
+      - 443
+      - 445
+      - '213'
+      - '436'
+    - - monster.stone-crab.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.3
+      - 3
+      - 1330
+      - 0
+      - 444
+      - 445
+      - '221.5'
+      - '444'
+    - - monster.stone-crab.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.4
+      - 4
+      - 0
+      - 445
+      - 444
+      - 442
+      - '229.5'
+      - '358'
+    - - monster.stone-crab.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.5
+      - 5
+      - 444
+      - 445
+      - 443
+      - 442
+      - '225.5'
+      - '359'
+    - - monster.stone-crab.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.6
+      - 6
+      - 887
+      - 445
+      - 443
+      - 442
+      - '218.5'
+      - '361'
+    - - monster.stone-crab.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.7
+      - 7
+      - 1330
+      - 445
+      - 444
+      - 442
+      - '214'
+      - '360'
+    - - monster.stone-crab.idle
+      - v1.placement-v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 456
+      - 342
+      - '230'
+      - '276'
+    - - monster.stone-crab.idle
+      - v1.placement-v1
+      - frame.1
+      - 1
+      - 456
+      - 0
+      - 456
+      - 342
+      - '229'
+      - '276'
+    - - monster.stone-crab.idle
+      - v1.placement-v1
+      - frame.2
+      - 2
+      - 912
+      - 0
+      - 456
+      - 342
+      - '230'
+      - '276'
+    - - monster.stone-crab.idle
+      - v1.placement-v1
+      - frame.3
+      - 3
+      - 1368
+      - 0
+      - 456
+      - 342
+      - '230'
+      - '276'
+    - - monster.stone-crab.idle
+      - v1.placement-v1
+      - frame.4
+      - 4
+      - 0
+      - 342
+      - 456
+      - 342
+      - '229'
+      - '276'
+    - - monster.stone-crab.idle
+      - v1.placement-v1
+      - frame.5
+      - 5
+      - 456
+      - 342
+      - 456
+      - 342
+      - '230'
+      - '276'
+    - - monster.stone-crab.idle
+      - v1.placement-v1
+      - frame.6
+      - 6
+      - 912
+      - 342
+      - 456
+      - 342
+      - '230'
+      - '276'
+    - - monster.stone-crab.idle
+      - v1.placement-v1
+      - frame.7
+      - 7
+      - 1368
+      - 342
+      - 456
+      - 342
+      - '230'
+      - '276'
+    - - monster.stone-crab.ready
+      - v1.edit-2026-12-14_15-28-07-de6069ba
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 472
+      - 315
+      - '244'
+      - '292'
+    - - monster.stone-crab.ready
+      - v1.edit-2026-12-14_15-28-07-de6069ba
+      - frame.1
+      - 1
+      - 472
+      - 0
+      - 474
+      - 320
+      - '252.65'
+      - '296'
+    - - monster.stone-crab.ready
+      - v1.edit-2026-12-14_15-28-07-de6069ba
+      - frame.2
+      - 2
+      - 946
+      - 0
+      - 472
+      - 324
+      - '250.7'
+      - '300'
+    - - monster.stone-crab.ready
+      - v1.edit-2026-12-14_15-28-07-de6069ba
+      - frame.3
+      - 3
+      - 1418
+      - 0
+      - 471
+      - 320
+      - '247.63'
+      - '295'
+    - - monster.stone-crab.ready
+      - v1.edit-2026-12-14_15-28-07-de6069ba
+      - frame.4
+      - 4
+      - 0
+      - 324
+      - 472
+      - 319
+      - '246.04'
+      - '293'
+    - - monster.stone-crab.ready
+      - v1.edit-2026-12-14_15-28-07-de6069ba
+      - frame.5
+      - 5
+      - 472
+      - 324
+      - 474
+      - 320
+      - '252.65'
+      - '294'
+    - - monster.stone-crab.ready
+      - v1.edit-2026-12-14_15-28-07-de6069ba
+      - frame.6
+      - 6
+      - 946
+      - 324
+      - 471
+      - 321
+      - '249.11'
+      - '295'
+    - - monster.stone-crab.ready
+      - v1.edit-2026-12-14_15-28-07-de6069ba
+      - frame.7
+      - 7
+      - 1417
+      - 324
+      - 471
+      - 318
+      - '247.63'
+      - '292'
+sprite_markers:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - marker_type
+    - marker_order
+  rows: []
+sprite_profiles:
+  columns:
+    - profile_id
+    - actor_kind
+    - display_name
+    - artwork_direction
+    - retired
+  rows:
+    - - stone-crab
+      - monster
+      - 돌껍질게
+      - down_left
+      - false
+sprite_sheet_versions:
+  columns:
+    - animation_id
+    - sheet_version
+    - image_id
+    - image_version
+    - metadata_path
+    - source_metadata
+    - metadata_sha256
+    - source_sha256
+    - fps
+    - has_markers
+  rows:
+    - - monster.stone-crab.attack
+      - v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f
+      - sprite.monster.stone-crab.attack.v2.image
+      - v2-edit-2026-12-13_22-19-52-8057008e-edit-2026-12-14_15-28-09-d56a6a7f
+      - assets/sprites/monsters/registered/stone-crab/attack-v2/sheet.animation.json
+      - gameBodyHeight: 40
+        referenceBodyHeight: 256.5
+        registration:
+          managementId: sprite.monster.stone-crab.attack.v2.source
+          sha256: e5f6a637ac975e3fc178e460b5b70ba454cd38165d59432f3a0b3dfa19a3ef3e
+          source:
+            repository: openai-playground
+          version: v2-edit-2026-12-13_22-19-52-8057008e-edit-2026-12-14_15-28-09-d56a6a7f
+        source: openai-playground
+      - f9fac2732f299f73af3197572fbd15494a49145a709b910838b54f90ac035de6
+      - 129b9bd15e84e91938a35e7c91add13e2480b4e4822f57281ff6699ad71f3ce5
+      - 6
+      - false
+    - - monster.stone-crab.hurt
+      - v1.edit-2026-12-14_15-28-11-ee5c1a48
+      - sprite.monster.stone-crab.hurt.v1.image
+      - v1-edit-2026-12-14_15-28-11-ee5c1a48
+      - assets/sprites/monsters/registered/stone-crab/hurt-v1/sheet.animation.json
+      - registration:
+          managementId: sprite.monster.stone-crab.hurt.v1.source
+          sha256: 38b3efad957df80b7ec84221646222a15b311fcfe5b46e3c754e5ddd7dced01f
+          source:
+            repository: openai-playground
+          version: v1-edit-2026-12-14_15-28-11-ee5c1a48
+        source: openai-playground
+      - 8ea95e466cfd3dcc263bf325ef3c7c3ea329478fb85b52c8706400fb115d6aa3
+      - 7b74d902222a95245d8e3c99faa4fa6caf3e604c9474aafa8e7c5ac753e29486
+      - 6
+      - false
+    - - monster.stone-crab.idle
+      - 2.imagegen-eight-frames.6fps
+      - image.frontend.src.assets.monsters.standing-v1.stone-crab-idle-v1.png
+      - stone-crab-idle-v1-eight-frames-v2
+      - assets/sprites/monsters/standing-v1/down-left-v1/stone-crab-idle-v1.animation.json
+      - bodyReference:
+          frameId: down_left.0
+          headY: 146
+        fieldShadow:
+          height: 0.575
+          kind: ground
+          width: 1.15
+        gameBodyHeight: 40
+        referenceBodyHeight: 333.75
+        registration:
+          managementId: sprite.source.monster.stone-crab.idle
+          sha256: 02a8af8243c9a2ac8a6731b74cbca8a07f25a74ffac821bd8d1b031551df6798
+          source:
+            animationId: monster.stone-crab.idle
+            referenceAnimationId: monster.stone-crab.idle
+            repository: slime-assets
+          version: v1-field-v1-ratio2-v1-anchor-v1
+      - 2372e898f192a25002205b2a989c1131d1d8d47dd6a8c5339d6525b9d7b6a5d9
+      - ac8bad3befa0e419603bffd3d4c6a0cd8df4dea363fed8a7acff487d103e6066
+      - 6
+      - false
+    - - monster.stone-crab.idle
+      - v1.placement-v1
+      - sprite.monster.stone-crab.idle.v1.image
+      - v1
+      - assets/sprites/monsters/registered/stone-crab/idle-v1/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 26
+        fieldShadow:
+          height: 0.575
+          kind: ground
+          width: 1.15
+        gameBodyHeight: 40
+        referenceBodyHeight: 256.5
+        registration:
+          managementId: sprite.monster.stone-crab.idle.v1.source
+          sha256: 276f57a1e2b71ec339abb09ddf600d36052e75da7ea3c3fc15e73986c3869e25
+          source:
+            repository: openai-playground
+          version: v1-field-v1-ratio2-v1-anchor-v1-placement-v1
+        source: openai-playground
+      - 16eb2e502a6bf82147375e4b1e10093827ccfa8dcfe4e1d5087b4cfb93515f97
+      - a6d2a7bd58ad0c94a0ceec04542842f9a368807eda5e4451723176331f98f214
+      - 6
+      - false
+    - - monster.stone-crab.ready
+      - v1.edit-2026-12-14_15-28-07-de6069ba
+      - sprite.monster.stone-crab.ready.v1.image
+      - v1-edit-2026-12-14_15-28-07-de6069ba
+      - assets/sprites/monsters/registered/stone-crab/ready-v1/sheet.animation.json
+      - registration:
+          managementId: sprite.monster.stone-crab.ready.v1.source
+          sha256: 5caa5966b5cb60bb2ce66c7cc1aff102740a367b8cd6b94419130cd17c98428c
+          source:
+            repository: openai-playground
+          version: v1-edit-2026-12-14_15-28-07-de6069ba
+        source: openai-playground
+      - 592561d9a675fc15248bd675b7d15bc1b851a72014128cca05a152a6289708fa
+      - 086f0c49c151d762fbe2540caad2dd2ac802facee52850a200348eed05971410
+      - 6
+      - false

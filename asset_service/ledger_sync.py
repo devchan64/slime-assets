@@ -144,6 +144,10 @@ def synchronize_ledger_bundle(current_database_connection, current_seed_bundle, 
     for current_effect_record in current_effect_records:
         current_asset_identifier = current_effect_record['id']
         current_existing_effect = current_database_connection.execute('SELECT document FROM content.effect_assets WHERE asset_id=%s', (current_asset_identifier,)).fetchone()
+        if current_existing_effect and 'animationData' in current_existing_effect['document']:
+            if current_existing_effect['document']['animation'] != current_effect_record.get('animation'):
+                raise ValueError('이펙트 원장에서 애니메이션을 먼저 갱신하세요.')
+            current_effect_record = dict(current_effect_record, animationData=current_existing_effect['document']['animationData'])
         if current_existing_effect and current_existing_effect['document'] != current_effect_record:
             current_database_connection.execute('DELETE FROM content.effect_assets WHERE asset_id=%s', (current_asset_identifier,))
         seed_effect_asset_records(current_database_connection, [current_effect_record])

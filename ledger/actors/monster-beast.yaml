@@ -1,119 +1,950 @@
-{
-"image_versions":{"columns":["image_id","image_version","source_path","image_sha256","image_width","image_height","published_path"],"rows":[
-["image.frontend.src.assets.monsters.standing-v1.beast-idle-v2.png","beast-idle-v2-eight-frames-v2","assets/sprites/monsters/standing-v1/down-left-v1/beast-idle-v2.png","17c90152a0d5bf30a6d782c2fa895e72b6f833b82b1c4be0ebcb246547698bb1",1774,887,"/registered-assets/assets/sprites/monsters/standing-v1/down-left-v1/beast-idle-v2.png"],
-["sprite.monster.beast.attack.v2.image","v2-edit-2026-12-13_22-20-44-7c9078e7-edit-2026-12-14_15-27-05-02209d03","assets/sprites/monsters/registered/beast/attack-v2/sheet.png","66c2b5194ce00cbe984d24bd3157710e17217f2f3ba29fc8305e36a59b51acbc",2124,696,"/registered-assets/assets/sprites/monsters/registered/beast/attack-v2/sheet.png"],
-["sprite.monster.beast.hurt.v1.image","v1-edit-2026-12-14_15-27-08-30a38a92","assets/sprites/monsters/registered/beast/hurt-v1/sheet.png","205dd75fe1056cd89a7badff04bc4f2065f6c1593b03e84f744810a2f08266e2",1792,736,"/registered-assets/assets/sprites/monsters/registered/beast/hurt-v1/sheet.png"],
-["sprite.monster.beast.idle.v1.image","v1","assets/sprites/monsters/registered/beast/idle-v1/sheet.png","d59603277543f7820c79f27812f3a3222f35b521379954cb7f4e723f21b03325",1680,818,"/registered-assets/assets/sprites/monsters/registered/beast/idle-v1/sheet.png"],
-["sprite.monster.beast.ready.v1.image","v1-edit-2026-12-14_15-27-03-7980a317","assets/sprites/monsters/registered/beast/ready-v1/sheet.png","eb62f2fc79049a8eeabbadba138d479cee6652312154c2be6927677fd2851b40",1656,733,"/registered-assets/assets/sprites/monsters/registered/beast/ready-v1/sheet.png"]
-]},
-"sprite_action_bindings":{"columns":["profile_id","context","action","animation_id","sheet_version","clip_id","playback_fps","body_height","scale_ratio","fixed_frame_index"],"rows":[
-["beast","battle","attack","monster.beast.attack","v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03","attack.down_left",null,"259.5","1",null],
-["beast","battle","hurt","monster.beast.hurt","v1.edit-2026-12-14_15-27-08-30a38a92","hurt.down_left",null,"267","1",null],
-["beast","battle","ready","monster.beast.ready","v1.edit-2026-12-14_15-27-03-7980a317","ready.down_left",null,"266.25","1",null],
-["beast","field","idle","monster.beast.idle","v1.placement-v1","idle.down_left",6,"309","1",null]
-]},
-"sprite_clip_frames":{"columns":["animation_id","sheet_version","clip_id","frame_index","frame_id","duration_ms"],"rows":[
-["monster.beast.attack","v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03","attack.down_left",0,"frame.0",167],
-["monster.beast.attack","v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03","attack.down_left",1,"frame.1",166],
-["monster.beast.attack","v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03","attack.down_left",2,"frame.2",167],
-["monster.beast.attack","v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03","attack.down_left",3,"frame.3",167],
-["monster.beast.attack","v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03","attack.down_left",4,"frame.4",166],
-["monster.beast.attack","v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03","attack.down_left",5,"frame.5",167],
-["monster.beast.attack","v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03","attack.down_left",6,"frame.6",167],
-["monster.beast.attack","v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03","attack.down_left",7,"frame.7",166],
-["monster.beast.hurt","v1.edit-2026-12-14_15-27-08-30a38a92","hurt.down_left",0,"frame.0",167],
-["monster.beast.hurt","v1.edit-2026-12-14_15-27-08-30a38a92","hurt.down_left",1,"frame.1",166],
-["monster.beast.hurt","v1.edit-2026-12-14_15-27-08-30a38a92","hurt.down_left",2,"frame.2",167],
-["monster.beast.hurt","v1.edit-2026-12-14_15-27-08-30a38a92","hurt.down_left",3,"frame.3",167],
-["monster.beast.hurt","v1.edit-2026-12-14_15-27-08-30a38a92","hurt.down_left",4,"frame.4",166],
-["monster.beast.hurt","v1.edit-2026-12-14_15-27-08-30a38a92","hurt.down_left",5,"frame.5",167],
-["monster.beast.hurt","v1.edit-2026-12-14_15-27-08-30a38a92","hurt.down_left",6,"frame.6",167],
-["monster.beast.hurt","v1.edit-2026-12-14_15-27-08-30a38a92","hurt.down_left",7,"frame.7",166],
-["monster.beast.idle","2.imagegen-eight-frames.6fps","idle.down_left",0,"down_left.0",167],
-["monster.beast.idle","2.imagegen-eight-frames.6fps","idle.down_left",1,"down_left.1",166],
-["monster.beast.idle","2.imagegen-eight-frames.6fps","idle.down_left",2,"down_left.2",167],
-["monster.beast.idle","2.imagegen-eight-frames.6fps","idle.down_left",3,"down_left.3",167],
-["monster.beast.idle","2.imagegen-eight-frames.6fps","idle.down_left",4,"down_left.4",166],
-["monster.beast.idle","2.imagegen-eight-frames.6fps","idle.down_left",5,"down_left.5",167],
-["monster.beast.idle","2.imagegen-eight-frames.6fps","idle.down_left",6,"down_left.6",167],
-["monster.beast.idle","2.imagegen-eight-frames.6fps","idle.down_left",7,"down_left.7",166],
-["monster.beast.idle","v1.placement-v1","idle.down_left",0,"frame.0",167],
-["monster.beast.idle","v1.placement-v1","idle.down_left",1,"frame.1",166],
-["monster.beast.idle","v1.placement-v1","idle.down_left",2,"frame.2",167],
-["monster.beast.idle","v1.placement-v1","idle.down_left",3,"frame.3",167],
-["monster.beast.idle","v1.placement-v1","idle.down_left",4,"frame.4",166],
-["monster.beast.idle","v1.placement-v1","idle.down_left",5,"frame.5",167],
-["monster.beast.idle","v1.placement-v1","idle.down_left",6,"frame.6",167],
-["monster.beast.idle","v1.placement-v1","idle.down_left",7,"frame.7",166],
-["monster.beast.ready","v1.edit-2026-12-14_15-27-03-7980a317","ready.down_left",0,"frame.0",167],
-["monster.beast.ready","v1.edit-2026-12-14_15-27-03-7980a317","ready.down_left",1,"frame.1",166],
-["monster.beast.ready","v1.edit-2026-12-14_15-27-03-7980a317","ready.down_left",2,"frame.2",167],
-["monster.beast.ready","v1.edit-2026-12-14_15-27-03-7980a317","ready.down_left",3,"frame.3",167],
-["monster.beast.ready","v1.edit-2026-12-14_15-27-03-7980a317","ready.down_left",4,"frame.4",166],
-["monster.beast.ready","v1.edit-2026-12-14_15-27-03-7980a317","ready.down_left",5,"frame.5",167],
-["monster.beast.ready","v1.edit-2026-12-14_15-27-03-7980a317","ready.down_left",6,"frame.6",167],
-["monster.beast.ready","v1.edit-2026-12-14_15-27-03-7980a317","ready.down_left",7,"frame.7",166]
-]},
-"sprite_clips":{"columns":["animation_id","sheet_version","clip_id","clip_order","action","direction","loop","next_clip_id"],"rows":[
-["monster.beast.attack","v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03","attack.down_left",0,"attack","down_left",false,null],
-["monster.beast.hurt","v1.edit-2026-12-14_15-27-08-30a38a92","hurt.down_left",0,"hurt","down_left",false,null],
-["monster.beast.idle","2.imagegen-eight-frames.6fps","idle.down_left",0,"idle","down_left",true,null],
-["monster.beast.idle","v1.placement-v1","idle.down_left",0,"idle","down_left",true,null],
-["monster.beast.ready","v1.edit-2026-12-14_15-27-03-7980a317","ready.down_left",0,"ready","down_left",true,null]
-]},
-"sprite_frames":{"columns":["animation_id","sheet_version","frame_id","frame_order","rect_x","rect_y","width","height","anchor_x","anchor_y"],"rows":[
-["monster.beast.attack","v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03","frame.0",0,0,0,531,346,"299","325"],
-["monster.beast.attack","v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03","frame.1",1,531,0,531,346,"299","325"],
-["monster.beast.attack","v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03","frame.2",2,1062,0,531,346,"299","325"],
-["monster.beast.attack","v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03","frame.3",3,1593,0,531,346,"299","324"],
-["monster.beast.attack","v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03","frame.4",4,0,346,531,350,"299","328"],
-["monster.beast.attack","v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03","frame.5",5,531,346,531,350,"299","329"],
-["monster.beast.attack","v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03","frame.6",6,1062,346,531,350,"299","329"],
-["monster.beast.attack","v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03","frame.7",7,1593,346,531,350,"299","329"],
-["monster.beast.hurt","v1.edit-2026-12-14_15-27-08-30a38a92","frame.0",0,0,0,433,356,"251.3","335"],
-["monster.beast.hurt","v1.edit-2026-12-14_15-27-08-30a38a92","frame.1",1,433,0,449,346,"250.3","324"],
-["monster.beast.hurt","v1.edit-2026-12-14_15-27-08-30a38a92","frame.2",2,882,0,447,357,"251.3","336"],
-["monster.beast.hurt","v1.edit-2026-12-14_15-27-08-30a38a92","frame.3",3,1329,0,463,359,"251.3","337"],
-["monster.beast.hurt","v1.edit-2026-12-14_15-27-08-30a38a92","frame.4",4,0,359,437,377,"251.3","356"],
-["monster.beast.hurt","v1.edit-2026-12-14_15-27-08-30a38a92","frame.5",5,437,359,438,354,"251.3","333"],
-["monster.beast.hurt","v1.edit-2026-12-14_15-27-08-30a38a92","frame.6",6,875,359,446,344,"250.3","323"],
-["monster.beast.hurt","v1.edit-2026-12-14_15-27-08-30a38a92","frame.7",7,1321,359,439,355,"251.3","334"],
-["monster.beast.idle","2.imagegen-eight-frames.6fps","down_left.0",0,0,0,444,441,"241","440"],
-["monster.beast.idle","2.imagegen-eight-frames.6fps","down_left.1",1,444,0,443,441,"247","440"],
-["monster.beast.idle","2.imagegen-eight-frames.6fps","down_left.2",2,887,0,443,441,"243","440"],
-["monster.beast.idle","2.imagegen-eight-frames.6fps","down_left.3",3,1330,0,444,441,"238","440"],
-["monster.beast.idle","2.imagegen-eight-frames.6fps","down_left.4",4,0,441,444,446,"243.5","421"],
-["monster.beast.idle","2.imagegen-eight-frames.6fps","down_left.5",5,444,441,443,446,"241.5","422"],
-["monster.beast.idle","2.imagegen-eight-frames.6fps","down_left.6",6,887,441,443,446,"240","422"],
-["monster.beast.idle","2.imagegen-eight-frames.6fps","down_left.7",7,1330,441,444,446,"236","422"],
-["monster.beast.idle","v1.placement-v1","frame.0",0,0,0,420,412,"242","356"],
-["monster.beast.idle","v1.placement-v1","frame.1",1,420,0,420,412,"242","356"],
-["monster.beast.idle","v1.placement-v1","frame.2",2,840,0,420,412,"243","356"],
-["monster.beast.idle","v1.placement-v1","frame.3",3,1260,0,420,412,"242","356"],
-["monster.beast.idle","v1.placement-v1","frame.4",4,0,412,420,406,"243","350"],
-["monster.beast.idle","v1.placement-v1","frame.5",5,420,412,420,406,"242","350"],
-["monster.beast.idle","v1.placement-v1","frame.6",6,840,412,420,406,"242","350"],
-["monster.beast.idle","v1.placement-v1","frame.7",7,1260,412,420,406,"242","350"],
-["monster.beast.ready","v1.edit-2026-12-14_15-27-03-7980a317","frame.0",0,0,0,414,355,"249","327"],
-["monster.beast.ready","v1.edit-2026-12-14_15-27-03-7980a317","frame.1",1,414,0,412,352,"250.41","328"],
-["monster.beast.ready","v1.edit-2026-12-14_15-27-03-7980a317","frame.2",2,826,0,413,360,"253.83","334"],
-["monster.beast.ready","v1.edit-2026-12-14_15-27-03-7980a317","frame.3",3,1239,0,417,367,"251.83","342"],
-["monster.beast.ready","v1.edit-2026-12-14_15-27-03-7980a317","frame.4",4,0,367,411,365,"246.81","334"],
-["monster.beast.ready","v1.edit-2026-12-14_15-27-03-7980a317","frame.5",5,411,367,416,366,"250","330"],
-["monster.beast.ready","v1.edit-2026-12-14_15-27-03-7980a317","frame.6",6,827,367,413,366,"253.01","334"],
-["monster.beast.ready","v1.edit-2026-12-14_15-27-03-7980a317","frame.7",7,1240,367,413,364,"252.59","332"]
-]},
-"sprite_markers":{"columns":["animation_id","sheet_version","clip_id","frame_index","marker_type","marker_order"],"rows":[
-
-]},
-"sprite_profiles":{"columns":["profile_id","actor_kind","display_name","artwork_direction","retired"],"rows":[
-["beast","monster","덤불송곳니","down_left",false]
-]},
-"sprite_sheet_versions":{"columns":["animation_id","sheet_version","image_id","image_version","metadata_path","source_metadata","metadata_sha256","source_sha256","fps","has_markers"],"rows":[
-["monster.beast.attack","v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03","sprite.monster.beast.attack.v2.image","v2-edit-2026-12-13_22-20-44-7c9078e7-edit-2026-12-14_15-27-05-02209d03","assets/sprites/monsters/registered/beast/attack-v2/sheet.animation.json",{"bodyReference":{"frameId":"frame.0","headY":21},"gameBodyHeight":80,"referenceBodyHeight":309.0,"registration":{"managementId":"sprite.monster.beast.attack.v2.source","sha256":"29bfbfc430bac54f9a732071ad495623e4b9a76e45a03e5f6c43a0a6474e43f8","source":{"repository":"openai-playground"},"version":"v2-edit-2026-12-13_22-20-44-7c9078e7-edit-2026-12-14_15-27-05-02209d03"},"source":"openai-playground"},"9575eb3b2e135c57e91a8da1f21c793da23fcaf0334e666036abe23007334428","edff8811be1091d344fad28133d7ca9f24b36d54cbac206459b1247befedab17",6,false],
-["monster.beast.hurt","v1.edit-2026-12-14_15-27-08-30a38a92","sprite.monster.beast.hurt.v1.image","v1-edit-2026-12-14_15-27-08-30a38a92","assets/sprites/monsters/registered/beast/hurt-v1/sheet.animation.json",{"registration":{"managementId":"sprite.monster.beast.hurt.v1.source","sha256":"9a880f27c2880be0aed6ac68778f3d4aa4a7c4ccf40a2f5d1c467cde8ef26141","source":{"repository":"openai-playground"},"version":"v1-edit-2026-12-14_15-27-08-30a38a92"},"source":"openai-playground"},"939bcfdf53527c5d32373adce35b77e18b5e9d5e1ec03e9ec659b3e57fd612f9","f3b7ee3f7b8f43abe8b1827dee779c516771a514f7c361f9193a001fa1bbc258",6,false],
-["monster.beast.idle","2.imagegen-eight-frames.6fps","image.frontend.src.assets.monsters.standing-v1.beast-idle-v2.png","beast-idle-v2-eight-frames-v2","assets/sprites/monsters/standing-v1/down-left-v1/beast-idle-v2.animation.json",{"bodyReference":{"frameId":"down_left.0","headY":104},"fieldShadow":{"height":0.5,"kind":"ground","width":1},"gameBodyHeight":80,"referenceBodyHeight":330.75,"registration":{"managementId":"sprite.source.monster.beast.idle","sha256":"2ecc86b7b0368f8025379140372c893a9002e672b25d39bd409960d95b95bf21","source":{"animationId":"monster.beast.idle","referenceAnimationId":"monster.beast.idle","repository":"slime-assets"},"version":"v1-field-v1-ratio2-v1-anchor-v1"}},"fce79ec4da187f9d95b0ed4b3f03e09b970e4858b36b5ad05a4e3aa1693533ba","1ba3c41b7d2f981bbd9fb3d98d539a67fac277cb1a3e5764bd818e0c83cb24fe",6,false],
-["monster.beast.idle","v1.placement-v1","sprite.monster.beast.idle.v1.image","v1","assets/sprites/monsters/registered/beast/idle-v1/sheet.animation.json",{"bodyReference":{"frameId":"frame.0","headY":66},"fieldShadow":{"height":0.5,"kind":"ground","width":1},"gameBodyHeight":80,"referenceBodyHeight":309.0,"registration":{"managementId":"sprite.monster.beast.idle.v1.source","sha256":"29fc9027e13208710f4b78e18d34d26751d7301170c704129ce809ab550066b1","source":{"repository":"openai-playground"},"version":"v1-anchor-v1-placement-v1"},"source":"openai-playground"},"ab645e2ee3c967fdec8019030c3d66e902b596ed83c3c8d7e516b32088066ded","80f0c43db479c48ef344779091172853af6bf307d2fbdf31ce45cc149d12327f",6,false],
-["monster.beast.ready","v1.edit-2026-12-14_15-27-03-7980a317","sprite.monster.beast.ready.v1.image","v1-edit-2026-12-14_15-27-03-7980a317","assets/sprites/monsters/registered/beast/ready-v1/sheet.animation.json",{"registration":{"managementId":"sprite.monster.beast.ready.v1.source","sha256":"d82d31a6118489af0343482917cae69e671c4b5f66dbee03ae30b464261769bf","source":{"repository":"openai-playground"},"version":"v1-edit-2026-12-14_15-27-03-7980a317"},"source":"openai-playground"},"010bb76ec34c9041d4c766408854fa7a83ffd29a8342019212b6a6b069184a4e","70dfe301b8b1b9043519ba3d70714acffc18aecd80f85c3f7e177e022643415f",6,false]
-]}
-}
+image_versions:
+  columns:
+    - image_id
+    - image_version
+    - source_path
+    - image_sha256
+    - image_width
+    - image_height
+    - published_path
+  rows:
+    - - image.frontend.src.assets.monsters.standing-v1.beast-idle-v2.png
+      - beast-idle-v2-eight-frames-v2
+      - assets/sprites/monsters/standing-v1/down-left-v1/beast-idle-v2.png
+      - 17c90152a0d5bf30a6d782c2fa895e72b6f833b82b1c4be0ebcb246547698bb1
+      - 1774
+      - 887
+      - /registered-assets/assets/sprites/monsters/standing-v1/down-left-v1/beast-idle-v2.png
+    - - sprite.monster.beast.attack.v2.image
+      - v2-edit-2026-12-13_22-20-44-7c9078e7-edit-2026-12-14_15-27-05-02209d03
+      - assets/sprites/monsters/registered/beast/attack-v2/sheet.png
+      - 66c2b5194ce00cbe984d24bd3157710e17217f2f3ba29fc8305e36a59b51acbc
+      - 2124
+      - 696
+      - /registered-assets/assets/sprites/monsters/registered/beast/attack-v2/sheet.png
+    - - sprite.monster.beast.hurt.v1.image
+      - v1-edit-2026-12-14_15-27-08-30a38a92
+      - assets/sprites/monsters/registered/beast/hurt-v1/sheet.png
+      - 205dd75fe1056cd89a7badff04bc4f2065f6c1593b03e84f744810a2f08266e2
+      - 1792
+      - 736
+      - /registered-assets/assets/sprites/monsters/registered/beast/hurt-v1/sheet.png
+    - - sprite.monster.beast.idle.v1.image
+      - v1
+      - assets/sprites/monsters/registered/beast/idle-v1/sheet.png
+      - d59603277543f7820c79f27812f3a3222f35b521379954cb7f4e723f21b03325
+      - 1680
+      - 818
+      - /registered-assets/assets/sprites/monsters/registered/beast/idle-v1/sheet.png
+    - - sprite.monster.beast.ready.v1.image
+      - v1-edit-2026-12-14_15-27-03-7980a317
+      - assets/sprites/monsters/registered/beast/ready-v1/sheet.png
+      - eb62f2fc79049a8eeabbadba138d479cee6652312154c2be6927677fd2851b40
+      - 1656
+      - 733
+      - /registered-assets/assets/sprites/monsters/registered/beast/ready-v1/sheet.png
+sprite_action_bindings:
+  columns:
+    - profile_id
+    - context
+    - action
+    - animation_id
+    - sheet_version
+    - clip_id
+    - playback_fps
+    - body_height
+    - scale_ratio
+    - fixed_frame_index
+  rows:
+    - - beast
+      - battle
+      - attack
+      - monster.beast.attack
+      - v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03
+      - attack.down_left
+      - null
+      - '259.5'
+      - '1'
+      - null
+    - - beast
+      - battle
+      - hurt
+      - monster.beast.hurt
+      - v1.edit-2026-12-14_15-27-08-30a38a92
+      - hurt.down_left
+      - null
+      - '267'
+      - '1'
+      - null
+    - - beast
+      - battle
+      - ready
+      - monster.beast.ready
+      - v1.edit-2026-12-14_15-27-03-7980a317
+      - ready.down_left
+      - null
+      - '266.25'
+      - '1'
+      - null
+    - - beast
+      - field
+      - idle
+      - monster.beast.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 6
+      - '309'
+      - '1'
+      - null
+sprite_clip_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - frame_id
+    - duration_ms
+  rows:
+    - - monster.beast.attack
+      - v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.beast.attack
+      - v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03
+      - attack.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.beast.attack
+      - v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03
+      - attack.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.beast.attack
+      - v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03
+      - attack.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.beast.attack
+      - v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03
+      - attack.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.beast.attack
+      - v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03
+      - attack.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.beast.attack
+      - v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03
+      - attack.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.beast.attack
+      - v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03
+      - attack.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.beast.hurt
+      - v1.edit-2026-12-14_15-27-08-30a38a92
+      - hurt.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.beast.hurt
+      - v1.edit-2026-12-14_15-27-08-30a38a92
+      - hurt.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.beast.hurt
+      - v1.edit-2026-12-14_15-27-08-30a38a92
+      - hurt.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.beast.hurt
+      - v1.edit-2026-12-14_15-27-08-30a38a92
+      - hurt.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.beast.hurt
+      - v1.edit-2026-12-14_15-27-08-30a38a92
+      - hurt.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.beast.hurt
+      - v1.edit-2026-12-14_15-27-08-30a38a92
+      - hurt.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.beast.hurt
+      - v1.edit-2026-12-14_15-27-08-30a38a92
+      - hurt.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.beast.hurt
+      - v1.edit-2026-12-14_15-27-08-30a38a92
+      - hurt.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.beast.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 0
+      - down_left.0
+      - 167
+    - - monster.beast.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 1
+      - down_left.1
+      - 166
+    - - monster.beast.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 2
+      - down_left.2
+      - 167
+    - - monster.beast.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 3
+      - down_left.3
+      - 167
+    - - monster.beast.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 4
+      - down_left.4
+      - 166
+    - - monster.beast.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 5
+      - down_left.5
+      - 167
+    - - monster.beast.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 6
+      - down_left.6
+      - 167
+    - - monster.beast.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 7
+      - down_left.7
+      - 166
+    - - monster.beast.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.beast.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.beast.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.beast.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.beast.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.beast.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.beast.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.beast.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.beast.ready
+      - v1.edit-2026-12-14_15-27-03-7980a317
+      - ready.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.beast.ready
+      - v1.edit-2026-12-14_15-27-03-7980a317
+      - ready.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.beast.ready
+      - v1.edit-2026-12-14_15-27-03-7980a317
+      - ready.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.beast.ready
+      - v1.edit-2026-12-14_15-27-03-7980a317
+      - ready.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.beast.ready
+      - v1.edit-2026-12-14_15-27-03-7980a317
+      - ready.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.beast.ready
+      - v1.edit-2026-12-14_15-27-03-7980a317
+      - ready.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.beast.ready
+      - v1.edit-2026-12-14_15-27-03-7980a317
+      - ready.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.beast.ready
+      - v1.edit-2026-12-14_15-27-03-7980a317
+      - ready.down_left
+      - 7
+      - frame.7
+      - 166
+sprite_clips:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - clip_order
+    - action
+    - direction
+    - loop
+    - next_clip_id
+  rows:
+    - - monster.beast.attack
+      - v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
+    - - monster.beast.hurt
+      - v1.edit-2026-12-14_15-27-08-30a38a92
+      - hurt.down_left
+      - 0
+      - hurt
+      - down_left
+      - false
+      - null
+    - - monster.beast.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 0
+      - idle
+      - down_left
+      - true
+      - null
+    - - monster.beast.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 0
+      - idle
+      - down_left
+      - true
+      - null
+    - - monster.beast.ready
+      - v1.edit-2026-12-14_15-27-03-7980a317
+      - ready.down_left
+      - 0
+      - ready
+      - down_left
+      - true
+      - null
+sprite_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - frame_id
+    - frame_order
+    - rect_x
+    - rect_y
+    - width
+    - height
+    - anchor_x
+    - anchor_y
+  rows:
+    - - monster.beast.attack
+      - v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 531
+      - 346
+      - '299'
+      - '325'
+    - - monster.beast.attack
+      - v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03
+      - frame.1
+      - 1
+      - 531
+      - 0
+      - 531
+      - 346
+      - '299'
+      - '325'
+    - - monster.beast.attack
+      - v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03
+      - frame.2
+      - 2
+      - 1062
+      - 0
+      - 531
+      - 346
+      - '299'
+      - '325'
+    - - monster.beast.attack
+      - v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03
+      - frame.3
+      - 3
+      - 1593
+      - 0
+      - 531
+      - 346
+      - '299'
+      - '324'
+    - - monster.beast.attack
+      - v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03
+      - frame.4
+      - 4
+      - 0
+      - 346
+      - 531
+      - 350
+      - '299'
+      - '328'
+    - - monster.beast.attack
+      - v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03
+      - frame.5
+      - 5
+      - 531
+      - 346
+      - 531
+      - 350
+      - '299'
+      - '329'
+    - - monster.beast.attack
+      - v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03
+      - frame.6
+      - 6
+      - 1062
+      - 346
+      - 531
+      - 350
+      - '299'
+      - '329'
+    - - monster.beast.attack
+      - v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03
+      - frame.7
+      - 7
+      - 1593
+      - 346
+      - 531
+      - 350
+      - '299'
+      - '329'
+    - - monster.beast.hurt
+      - v1.edit-2026-12-14_15-27-08-30a38a92
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 433
+      - 356
+      - '251.3'
+      - '335'
+    - - monster.beast.hurt
+      - v1.edit-2026-12-14_15-27-08-30a38a92
+      - frame.1
+      - 1
+      - 433
+      - 0
+      - 449
+      - 346
+      - '250.3'
+      - '324'
+    - - monster.beast.hurt
+      - v1.edit-2026-12-14_15-27-08-30a38a92
+      - frame.2
+      - 2
+      - 882
+      - 0
+      - 447
+      - 357
+      - '251.3'
+      - '336'
+    - - monster.beast.hurt
+      - v1.edit-2026-12-14_15-27-08-30a38a92
+      - frame.3
+      - 3
+      - 1329
+      - 0
+      - 463
+      - 359
+      - '251.3'
+      - '337'
+    - - monster.beast.hurt
+      - v1.edit-2026-12-14_15-27-08-30a38a92
+      - frame.4
+      - 4
+      - 0
+      - 359
+      - 437
+      - 377
+      - '251.3'
+      - '356'
+    - - monster.beast.hurt
+      - v1.edit-2026-12-14_15-27-08-30a38a92
+      - frame.5
+      - 5
+      - 437
+      - 359
+      - 438
+      - 354
+      - '251.3'
+      - '333'
+    - - monster.beast.hurt
+      - v1.edit-2026-12-14_15-27-08-30a38a92
+      - frame.6
+      - 6
+      - 875
+      - 359
+      - 446
+      - 344
+      - '250.3'
+      - '323'
+    - - monster.beast.hurt
+      - v1.edit-2026-12-14_15-27-08-30a38a92
+      - frame.7
+      - 7
+      - 1321
+      - 359
+      - 439
+      - 355
+      - '251.3'
+      - '334'
+    - - monster.beast.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.0
+      - 0
+      - 0
+      - 0
+      - 444
+      - 441
+      - '241'
+      - '440'
+    - - monster.beast.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.1
+      - 1
+      - 444
+      - 0
+      - 443
+      - 441
+      - '247'
+      - '440'
+    - - monster.beast.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.2
+      - 2
+      - 887
+      - 0
+      - 443
+      - 441
+      - '243'
+      - '440'
+    - - monster.beast.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.3
+      - 3
+      - 1330
+      - 0
+      - 444
+      - 441
+      - '238'
+      - '440'
+    - - monster.beast.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.4
+      - 4
+      - 0
+      - 441
+      - 444
+      - 446
+      - '243.5'
+      - '421'
+    - - monster.beast.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.5
+      - 5
+      - 444
+      - 441
+      - 443
+      - 446
+      - '241.5'
+      - '422'
+    - - monster.beast.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.6
+      - 6
+      - 887
+      - 441
+      - 443
+      - 446
+      - '240'
+      - '422'
+    - - monster.beast.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.7
+      - 7
+      - 1330
+      - 441
+      - 444
+      - 446
+      - '236'
+      - '422'
+    - - monster.beast.idle
+      - v1.placement-v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 420
+      - 412
+      - '242'
+      - '356'
+    - - monster.beast.idle
+      - v1.placement-v1
+      - frame.1
+      - 1
+      - 420
+      - 0
+      - 420
+      - 412
+      - '242'
+      - '356'
+    - - monster.beast.idle
+      - v1.placement-v1
+      - frame.2
+      - 2
+      - 840
+      - 0
+      - 420
+      - 412
+      - '243'
+      - '356'
+    - - monster.beast.idle
+      - v1.placement-v1
+      - frame.3
+      - 3
+      - 1260
+      - 0
+      - 420
+      - 412
+      - '242'
+      - '356'
+    - - monster.beast.idle
+      - v1.placement-v1
+      - frame.4
+      - 4
+      - 0
+      - 412
+      - 420
+      - 406
+      - '243'
+      - '350'
+    - - monster.beast.idle
+      - v1.placement-v1
+      - frame.5
+      - 5
+      - 420
+      - 412
+      - 420
+      - 406
+      - '242'
+      - '350'
+    - - monster.beast.idle
+      - v1.placement-v1
+      - frame.6
+      - 6
+      - 840
+      - 412
+      - 420
+      - 406
+      - '242'
+      - '350'
+    - - monster.beast.idle
+      - v1.placement-v1
+      - frame.7
+      - 7
+      - 1260
+      - 412
+      - 420
+      - 406
+      - '242'
+      - '350'
+    - - monster.beast.ready
+      - v1.edit-2026-12-14_15-27-03-7980a317
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 414
+      - 355
+      - '249'
+      - '327'
+    - - monster.beast.ready
+      - v1.edit-2026-12-14_15-27-03-7980a317
+      - frame.1
+      - 1
+      - 414
+      - 0
+      - 412
+      - 352
+      - '250.41'
+      - '328'
+    - - monster.beast.ready
+      - v1.edit-2026-12-14_15-27-03-7980a317
+      - frame.2
+      - 2
+      - 826
+      - 0
+      - 413
+      - 360
+      - '253.83'
+      - '334'
+    - - monster.beast.ready
+      - v1.edit-2026-12-14_15-27-03-7980a317
+      - frame.3
+      - 3
+      - 1239
+      - 0
+      - 417
+      - 367
+      - '251.83'
+      - '342'
+    - - monster.beast.ready
+      - v1.edit-2026-12-14_15-27-03-7980a317
+      - frame.4
+      - 4
+      - 0
+      - 367
+      - 411
+      - 365
+      - '246.81'
+      - '334'
+    - - monster.beast.ready
+      - v1.edit-2026-12-14_15-27-03-7980a317
+      - frame.5
+      - 5
+      - 411
+      - 367
+      - 416
+      - 366
+      - '250'
+      - '330'
+    - - monster.beast.ready
+      - v1.edit-2026-12-14_15-27-03-7980a317
+      - frame.6
+      - 6
+      - 827
+      - 367
+      - 413
+      - 366
+      - '253.01'
+      - '334'
+    - - monster.beast.ready
+      - v1.edit-2026-12-14_15-27-03-7980a317
+      - frame.7
+      - 7
+      - 1240
+      - 367
+      - 413
+      - 364
+      - '252.59'
+      - '332'
+sprite_markers:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - marker_type
+    - marker_order
+  rows: []
+sprite_profiles:
+  columns:
+    - profile_id
+    - actor_kind
+    - display_name
+    - artwork_direction
+    - retired
+  rows:
+    - - beast
+      - monster
+      - 덤불송곳니
+      - down_left
+      - false
+sprite_sheet_versions:
+  columns:
+    - animation_id
+    - sheet_version
+    - image_id
+    - image_version
+    - metadata_path
+    - source_metadata
+    - metadata_sha256
+    - source_sha256
+    - fps
+    - has_markers
+  rows:
+    - - monster.beast.attack
+      - v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03
+      - sprite.monster.beast.attack.v2.image
+      - v2-edit-2026-12-13_22-20-44-7c9078e7-edit-2026-12-14_15-27-05-02209d03
+      - assets/sprites/monsters/registered/beast/attack-v2/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 21
+        gameBodyHeight: 80
+        referenceBodyHeight: 309.0
+        registration:
+          managementId: sprite.monster.beast.attack.v2.source
+          sha256: 29bfbfc430bac54f9a732071ad495623e4b9a76e45a03e5f6c43a0a6474e43f8
+          source:
+            repository: openai-playground
+          version: v2-edit-2026-12-13_22-20-44-7c9078e7-edit-2026-12-14_15-27-05-02209d03
+        source: openai-playground
+      - 9575eb3b2e135c57e91a8da1f21c793da23fcaf0334e666036abe23007334428
+      - edff8811be1091d344fad28133d7ca9f24b36d54cbac206459b1247befedab17
+      - 6
+      - false
+    - - monster.beast.hurt
+      - v1.edit-2026-12-14_15-27-08-30a38a92
+      - sprite.monster.beast.hurt.v1.image
+      - v1-edit-2026-12-14_15-27-08-30a38a92
+      - assets/sprites/monsters/registered/beast/hurt-v1/sheet.animation.json
+      - registration:
+          managementId: sprite.monster.beast.hurt.v1.source
+          sha256: 9a880f27c2880be0aed6ac68778f3d4aa4a7c4ccf40a2f5d1c467cde8ef26141
+          source:
+            repository: openai-playground
+          version: v1-edit-2026-12-14_15-27-08-30a38a92
+        source: openai-playground
+      - 939bcfdf53527c5d32373adce35b77e18b5e9d5e1ec03e9ec659b3e57fd612f9
+      - f3b7ee3f7b8f43abe8b1827dee779c516771a514f7c361f9193a001fa1bbc258
+      - 6
+      - false
+    - - monster.beast.idle
+      - 2.imagegen-eight-frames.6fps
+      - image.frontend.src.assets.monsters.standing-v1.beast-idle-v2.png
+      - beast-idle-v2-eight-frames-v2
+      - assets/sprites/monsters/standing-v1/down-left-v1/beast-idle-v2.animation.json
+      - bodyReference:
+          frameId: down_left.0
+          headY: 104
+        fieldShadow:
+          height: 0.5
+          kind: ground
+          width: 1
+        gameBodyHeight: 80
+        referenceBodyHeight: 330.75
+        registration:
+          managementId: sprite.source.monster.beast.idle
+          sha256: 2ecc86b7b0368f8025379140372c893a9002e672b25d39bd409960d95b95bf21
+          source:
+            animationId: monster.beast.idle
+            referenceAnimationId: monster.beast.idle
+            repository: slime-assets
+          version: v1-field-v1-ratio2-v1-anchor-v1
+      - fce79ec4da187f9d95b0ed4b3f03e09b970e4858b36b5ad05a4e3aa1693533ba
+      - 1ba3c41b7d2f981bbd9fb3d98d539a67fac277cb1a3e5764bd818e0c83cb24fe
+      - 6
+      - false
+    - - monster.beast.idle
+      - v1.placement-v1
+      - sprite.monster.beast.idle.v1.image
+      - v1
+      - assets/sprites/monsters/registered/beast/idle-v1/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 66
+        fieldShadow:
+          height: 0.5
+          kind: ground
+          width: 1
+        gameBodyHeight: 80
+        referenceBodyHeight: 309.0
+        registration:
+          managementId: sprite.monster.beast.idle.v1.source
+          sha256: 29fc9027e13208710f4b78e18d34d26751d7301170c704129ce809ab550066b1
+          source:
+            repository: openai-playground
+          version: v1-anchor-v1-placement-v1
+        source: openai-playground
+      - ab645e2ee3c967fdec8019030c3d66e902b596ed83c3c8d7e516b32088066ded
+      - 80f0c43db479c48ef344779091172853af6bf307d2fbdf31ce45cc149d12327f
+      - 6
+      - false
+    - - monster.beast.ready
+      - v1.edit-2026-12-14_15-27-03-7980a317
+      - sprite.monster.beast.ready.v1.image
+      - v1-edit-2026-12-14_15-27-03-7980a317
+      - assets/sprites/monsters/registered/beast/ready-v1/sheet.animation.json
+      - registration:
+          managementId: sprite.monster.beast.ready.v1.source
+          sha256: d82d31a6118489af0343482917cae69e671c4b5f66dbee03ae30b464261769bf
+          source:
+            repository: openai-playground
+          version: v1-edit-2026-12-14_15-27-03-7980a317
+        source: openai-playground
+      - 010bb76ec34c9041d4c766408854fa7a83ffd29a8342019212b6a6b069184a4e
+      - 70dfe301b8b1b9043519ba3d70714acffc18aecd80f85c3f7e177e022643415f
+      - 6
+      - false

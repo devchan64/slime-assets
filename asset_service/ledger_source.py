@@ -137,6 +137,14 @@ class AssetLedgerSource:
         current_effect_document = current_ledger_source.read_ledger_document('assets/sprites/effects/catalog.yaml')
         if set(current_effect_document) != {'schema_version', 'category', 'name', 'effects'} or current_effect_document['schema_version'] != 1 or current_effect_document['category'] != 'effects':
             raise ValueError('이펙트 카탈로그 형식 오류')
+        if 'ledger/effect_assets.yaml' in current_ledger_source.current_tracked_paths:
+            effect_rows = dict(current_ledger_source.read_ledger_document('ledger/effect_assets.yaml')['rows'])
+            for effect in current_effect_document['effects']:
+                if 'animation' in effect:
+                    source = effect_rows[effect['id']]
+                    if source['animation'] != effect['animation']:
+                        raise ValueError('이펙트 애니메이션 참조 불일치')
+                    effect['animationData'] = source['animationData']
         return {'billboards': current_billboard_bundle, 'maps': {'documents': current_map_documents,
             'buildingProperties': {current_asset_identifier: current_property_values for current_asset_identifier, current_property_values in current_property_records.items()
                                    if current_asset_identifier not in current_billboard_identifiers}}, 'effects': current_effect_document['effects']}

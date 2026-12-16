@@ -1,119 +1,955 @@
-{
-"image_versions":{"columns":["image_id","image_version","source_path","image_sha256","image_width","image_height","published_path"],"rows":[
-["image.frontend.src.assets.monsters.standing-v1.lantern-moth-idle-v1.png","lantern-moth-idle-eight-frames-v2","assets/sprites/monsters/standing-v1/down-left-v1/lantern-moth-idle-v1.png","c9fd29b647c259e303c4228249cfb8d0b3ecc2a8b31db5829d20e33c7852b6f9",1774,887,"/registered-assets/assets/sprites/monsters/standing-v1/down-left-v1/lantern-moth-idle-v1.png"],
-["sprite.monster.lantern-moth.attack.v1.image","v1-edit-2026-12-14_20-56-10-7546e25f-edit-2026-12-14_21-00-23-01dcb97b-edit-2026-12-14_21-00-55-658e0154-edit-2026-12-14_21-07-31-f77248a2-edit-2026-12-14_21-23-18-5d5ca1a0","assets/sprites/monsters/registered/lantern-moth/attack-v1/sheet.png","931583e6f243e533eb42dbb908a34aafc524a537a43f385a39313aebcf92c438",1792,908,"/registered-assets/assets/sprites/monsters/registered/lantern-moth/attack-v1/sheet.png"],
-["sprite.monster.lantern-moth.hurt.v1.image","v1-edit-2026-12-14_21-02-36-d47eae27-edit-2026-12-14_21-03-00-bb06080d-edit-2026-12-14_21-07-53-5fe689b8-edit-2026-12-14_21-23-52-6e2d6808","assets/sprites/monsters/registered/lantern-moth/hurt-v1/sheet.png","a57d2bff1fe0d84b903c3b9cbe08ec1650916aa1e6b8d7d2600a0f47feef4630",1491,765,"/registered-assets/assets/sprites/monsters/registered/lantern-moth/hurt-v1/sheet.png"],
-["sprite.monster.lantern-moth.idle.v1.image","v1","assets/sprites/monsters/registered/lantern-moth/idle-v1/sheet.png","cc0780b440c693e4f48dcfef8a27eea26eb252d146e3bdf09a733207a1632a08",1868,933,"/registered-assets/assets/sprites/monsters/registered/lantern-moth/idle-v1/sheet.png"],
-["sprite.monster.lantern-moth.ready.v1.image","v1","assets/sprites/monsters/registered/lantern-moth/ready-v1/sheet.png","6622424984b2c3750b62c2d09d340a9bf0764022b67e59b2fd913af3bba95382",1698,814,"/registered-assets/assets/sprites/monsters/registered/lantern-moth/ready-v1/sheet.png"]
-]},
-"sprite_action_bindings":{"columns":["profile_id","context","action","animation_id","sheet_version","clip_id","playback_fps","body_height","scale_ratio","fixed_frame_index"],"rows":[
-["lantern-moth","battle","attack","monster.lantern-moth.attack","v1.edit-2026-12-14_20-56-10-7546e25f.edit-2026-12-14_21-00-23-01dcb97b.edit-2026-12-14_21-00-55-658e0154.edit-2026-12-14_21-07-31-f77248a2.edit-2026-12-14_21-23-18-5d5ca1a0","attack.down_left",null,"345","1",null],
-["lantern-moth","battle","hurt","monster.lantern-moth.hurt","v1.edit-2026-12-14_21-02-36-d47eae27.edit-2026-12-14_21-03-00-bb06080d.edit-2026-12-14_21-07-53-5fe689b8.edit-2026-12-14_21-23-52-6e2d6808","hurt.down_left",null,"294.75","1",null],
-["lantern-moth","battle","ready","monster.lantern-moth.ready","v1","ready.down_left",null,"315.75","1",null],
-["lantern-moth","field","idle","monster.lantern-moth.idle","v1.placement-v1","idle.down_left",6,"354.75","1",null]
-]},
-"sprite_clip_frames":{"columns":["animation_id","sheet_version","clip_id","frame_index","frame_id","duration_ms"],"rows":[
-["monster.lantern-moth.attack","v1.edit-2026-12-14_20-56-10-7546e25f.edit-2026-12-14_21-00-23-01dcb97b.edit-2026-12-14_21-00-55-658e0154.edit-2026-12-14_21-07-31-f77248a2.edit-2026-12-14_21-23-18-5d5ca1a0","attack.down_left",0,"frame.0",167],
-["monster.lantern-moth.attack","v1.edit-2026-12-14_20-56-10-7546e25f.edit-2026-12-14_21-00-23-01dcb97b.edit-2026-12-14_21-00-55-658e0154.edit-2026-12-14_21-07-31-f77248a2.edit-2026-12-14_21-23-18-5d5ca1a0","attack.down_left",1,"frame.1",166],
-["monster.lantern-moth.attack","v1.edit-2026-12-14_20-56-10-7546e25f.edit-2026-12-14_21-00-23-01dcb97b.edit-2026-12-14_21-00-55-658e0154.edit-2026-12-14_21-07-31-f77248a2.edit-2026-12-14_21-23-18-5d5ca1a0","attack.down_left",2,"frame.2",167],
-["monster.lantern-moth.attack","v1.edit-2026-12-14_20-56-10-7546e25f.edit-2026-12-14_21-00-23-01dcb97b.edit-2026-12-14_21-00-55-658e0154.edit-2026-12-14_21-07-31-f77248a2.edit-2026-12-14_21-23-18-5d5ca1a0","attack.down_left",3,"frame.3",167],
-["monster.lantern-moth.attack","v1.edit-2026-12-14_20-56-10-7546e25f.edit-2026-12-14_21-00-23-01dcb97b.edit-2026-12-14_21-00-55-658e0154.edit-2026-12-14_21-07-31-f77248a2.edit-2026-12-14_21-23-18-5d5ca1a0","attack.down_left",4,"frame.4",166],
-["monster.lantern-moth.attack","v1.edit-2026-12-14_20-56-10-7546e25f.edit-2026-12-14_21-00-23-01dcb97b.edit-2026-12-14_21-00-55-658e0154.edit-2026-12-14_21-07-31-f77248a2.edit-2026-12-14_21-23-18-5d5ca1a0","attack.down_left",5,"frame.5",167],
-["monster.lantern-moth.attack","v1.edit-2026-12-14_20-56-10-7546e25f.edit-2026-12-14_21-00-23-01dcb97b.edit-2026-12-14_21-00-55-658e0154.edit-2026-12-14_21-07-31-f77248a2.edit-2026-12-14_21-23-18-5d5ca1a0","attack.down_left",6,"frame.6",167],
-["monster.lantern-moth.attack","v1.edit-2026-12-14_20-56-10-7546e25f.edit-2026-12-14_21-00-23-01dcb97b.edit-2026-12-14_21-00-55-658e0154.edit-2026-12-14_21-07-31-f77248a2.edit-2026-12-14_21-23-18-5d5ca1a0","attack.down_left",7,"frame.7",166],
-["monster.lantern-moth.hurt","v1.edit-2026-12-14_21-02-36-d47eae27.edit-2026-12-14_21-03-00-bb06080d.edit-2026-12-14_21-07-53-5fe689b8.edit-2026-12-14_21-23-52-6e2d6808","hurt.down_left",0,"frame.0",167],
-["monster.lantern-moth.hurt","v1.edit-2026-12-14_21-02-36-d47eae27.edit-2026-12-14_21-03-00-bb06080d.edit-2026-12-14_21-07-53-5fe689b8.edit-2026-12-14_21-23-52-6e2d6808","hurt.down_left",1,"frame.1",166],
-["monster.lantern-moth.hurt","v1.edit-2026-12-14_21-02-36-d47eae27.edit-2026-12-14_21-03-00-bb06080d.edit-2026-12-14_21-07-53-5fe689b8.edit-2026-12-14_21-23-52-6e2d6808","hurt.down_left",2,"frame.2",167],
-["monster.lantern-moth.hurt","v1.edit-2026-12-14_21-02-36-d47eae27.edit-2026-12-14_21-03-00-bb06080d.edit-2026-12-14_21-07-53-5fe689b8.edit-2026-12-14_21-23-52-6e2d6808","hurt.down_left",3,"frame.3",167],
-["monster.lantern-moth.hurt","v1.edit-2026-12-14_21-02-36-d47eae27.edit-2026-12-14_21-03-00-bb06080d.edit-2026-12-14_21-07-53-5fe689b8.edit-2026-12-14_21-23-52-6e2d6808","hurt.down_left",4,"frame.4",166],
-["monster.lantern-moth.hurt","v1.edit-2026-12-14_21-02-36-d47eae27.edit-2026-12-14_21-03-00-bb06080d.edit-2026-12-14_21-07-53-5fe689b8.edit-2026-12-14_21-23-52-6e2d6808","hurt.down_left",5,"frame.5",167],
-["monster.lantern-moth.hurt","v1.edit-2026-12-14_21-02-36-d47eae27.edit-2026-12-14_21-03-00-bb06080d.edit-2026-12-14_21-07-53-5fe689b8.edit-2026-12-14_21-23-52-6e2d6808","hurt.down_left",6,"frame.6",167],
-["monster.lantern-moth.hurt","v1.edit-2026-12-14_21-02-36-d47eae27.edit-2026-12-14_21-03-00-bb06080d.edit-2026-12-14_21-07-53-5fe689b8.edit-2026-12-14_21-23-52-6e2d6808","hurt.down_left",7,"frame.7",166],
-["monster.lantern-moth.idle","2.imagegen-eight-frames.6fps","idle.down_left",0,"down_left.0",167],
-["monster.lantern-moth.idle","2.imagegen-eight-frames.6fps","idle.down_left",1,"down_left.1",166],
-["monster.lantern-moth.idle","2.imagegen-eight-frames.6fps","idle.down_left",2,"down_left.2",167],
-["monster.lantern-moth.idle","2.imagegen-eight-frames.6fps","idle.down_left",3,"down_left.3",167],
-["monster.lantern-moth.idle","2.imagegen-eight-frames.6fps","idle.down_left",4,"down_left.4",166],
-["monster.lantern-moth.idle","2.imagegen-eight-frames.6fps","idle.down_left",5,"down_left.5",167],
-["monster.lantern-moth.idle","2.imagegen-eight-frames.6fps","idle.down_left",6,"down_left.6",167],
-["monster.lantern-moth.idle","2.imagegen-eight-frames.6fps","idle.down_left",7,"down_left.7",166],
-["monster.lantern-moth.idle","v1.placement-v1","idle.down_left",0,"frame.0",167],
-["monster.lantern-moth.idle","v1.placement-v1","idle.down_left",1,"frame.1",166],
-["monster.lantern-moth.idle","v1.placement-v1","idle.down_left",2,"frame.2",167],
-["monster.lantern-moth.idle","v1.placement-v1","idle.down_left",3,"frame.3",167],
-["monster.lantern-moth.idle","v1.placement-v1","idle.down_left",4,"frame.4",166],
-["monster.lantern-moth.idle","v1.placement-v1","idle.down_left",5,"frame.5",167],
-["monster.lantern-moth.idle","v1.placement-v1","idle.down_left",6,"frame.6",167],
-["monster.lantern-moth.idle","v1.placement-v1","idle.down_left",7,"frame.7",166],
-["monster.lantern-moth.ready","v1","ready.down_left",0,"frame.0",167],
-["monster.lantern-moth.ready","v1","ready.down_left",1,"frame.1",166],
-["monster.lantern-moth.ready","v1","ready.down_left",2,"frame.2",167],
-["monster.lantern-moth.ready","v1","ready.down_left",3,"frame.3",167],
-["monster.lantern-moth.ready","v1","ready.down_left",4,"frame.4",166],
-["monster.lantern-moth.ready","v1","ready.down_left",5,"frame.5",167],
-["monster.lantern-moth.ready","v1","ready.down_left",6,"frame.6",167],
-["monster.lantern-moth.ready","v1","ready.down_left",7,"frame.7",166]
-]},
-"sprite_clips":{"columns":["animation_id","sheet_version","clip_id","clip_order","action","direction","loop","next_clip_id"],"rows":[
-["monster.lantern-moth.attack","v1.edit-2026-12-14_20-56-10-7546e25f.edit-2026-12-14_21-00-23-01dcb97b.edit-2026-12-14_21-00-55-658e0154.edit-2026-12-14_21-07-31-f77248a2.edit-2026-12-14_21-23-18-5d5ca1a0","attack.down_left",0,"attack","down_left",false,null],
-["monster.lantern-moth.hurt","v1.edit-2026-12-14_21-02-36-d47eae27.edit-2026-12-14_21-03-00-bb06080d.edit-2026-12-14_21-07-53-5fe689b8.edit-2026-12-14_21-23-52-6e2d6808","hurt.down_left",0,"hurt","down_left",false,null],
-["monster.lantern-moth.idle","2.imagegen-eight-frames.6fps","idle.down_left",0,"idle","down_left",true,null],
-["monster.lantern-moth.idle","v1.placement-v1","idle.down_left",0,"idle","down_left",true,null],
-["monster.lantern-moth.ready","v1","ready.down_left",0,"ready","down_left",true,null]
-]},
-"sprite_frames":{"columns":["animation_id","sheet_version","frame_id","frame_order","rect_x","rect_y","width","height","anchor_x","anchor_y"],"rows":[
-["monster.lantern-moth.attack","v1.edit-2026-12-14_20-56-10-7546e25f.edit-2026-12-14_21-00-23-01dcb97b.edit-2026-12-14_21-00-55-658e0154.edit-2026-12-14_21-07-31-f77248a2.edit-2026-12-14_21-23-18-5d5ca1a0","frame.0",0,0,0,448,460,"223","439"],
-["monster.lantern-moth.attack","v1.edit-2026-12-14_20-56-10-7546e25f.edit-2026-12-14_21-00-23-01dcb97b.edit-2026-12-14_21-00-55-658e0154.edit-2026-12-14_21-07-31-f77248a2.edit-2026-12-14_21-23-18-5d5ca1a0","frame.1",1,448,0,448,460,"223","439"],
-["monster.lantern-moth.attack","v1.edit-2026-12-14_20-56-10-7546e25f.edit-2026-12-14_21-00-23-01dcb97b.edit-2026-12-14_21-00-55-658e0154.edit-2026-12-14_21-07-31-f77248a2.edit-2026-12-14_21-23-18-5d5ca1a0","frame.2",2,896,0,448,460,"224","439"],
-["monster.lantern-moth.attack","v1.edit-2026-12-14_20-56-10-7546e25f.edit-2026-12-14_21-00-23-01dcb97b.edit-2026-12-14_21-00-55-658e0154.edit-2026-12-14_21-07-31-f77248a2.edit-2026-12-14_21-23-18-5d5ca1a0","frame.3",3,1344,0,448,460,"224","439"],
-["monster.lantern-moth.attack","v1.edit-2026-12-14_20-56-10-7546e25f.edit-2026-12-14_21-00-23-01dcb97b.edit-2026-12-14_21-00-55-658e0154.edit-2026-12-14_21-07-31-f77248a2.edit-2026-12-14_21-23-18-5d5ca1a0","frame.4",4,0,460,448,448,"224","427"],
-["monster.lantern-moth.attack","v1.edit-2026-12-14_20-56-10-7546e25f.edit-2026-12-14_21-00-23-01dcb97b.edit-2026-12-14_21-00-55-658e0154.edit-2026-12-14_21-07-31-f77248a2.edit-2026-12-14_21-23-18-5d5ca1a0","frame.5",5,448,460,448,448,"224","427"],
-["monster.lantern-moth.attack","v1.edit-2026-12-14_20-56-10-7546e25f.edit-2026-12-14_21-00-23-01dcb97b.edit-2026-12-14_21-00-55-658e0154.edit-2026-12-14_21-07-31-f77248a2.edit-2026-12-14_21-23-18-5d5ca1a0","frame.6",6,896,460,448,448,"224","427"],
-["monster.lantern-moth.attack","v1.edit-2026-12-14_20-56-10-7546e25f.edit-2026-12-14_21-00-23-01dcb97b.edit-2026-12-14_21-00-55-658e0154.edit-2026-12-14_21-07-31-f77248a2.edit-2026-12-14_21-23-18-5d5ca1a0","frame.7",7,1344,460,448,448,"224","427"],
-["monster.lantern-moth.hurt","v1.edit-2026-12-14_21-02-36-d47eae27.edit-2026-12-14_21-03-00-bb06080d.edit-2026-12-14_21-07-53-5fe689b8.edit-2026-12-14_21-23-52-6e2d6808","frame.0",0,0,0,369,393,"183.51","431.99"],
-["monster.lantern-moth.hurt","v1.edit-2026-12-14_21-02-36-d47eae27.edit-2026-12-14_21-03-00-bb06080d.edit-2026-12-14_21-07-53-5fe689b8.edit-2026-12-14_21-23-52-6e2d6808","frame.1",1,369,0,368,394,"183.51","432.99"],
-["monster.lantern-moth.hurt","v1.edit-2026-12-14_21-02-36-d47eae27.edit-2026-12-14_21-03-00-bb06080d.edit-2026-12-14_21-07-53-5fe689b8.edit-2026-12-14_21-23-52-6e2d6808","frame.2",2,737,0,381,390,"183.51","432.99"],
-["monster.lantern-moth.hurt","v1.edit-2026-12-14_21-02-36-d47eae27.edit-2026-12-14_21-03-00-bb06080d.edit-2026-12-14_21-07-53-5fe689b8.edit-2026-12-14_21-23-52-6e2d6808","frame.3",3,1118,0,363,359,"183.51","432.99"],
-["monster.lantern-moth.hurt","v1.edit-2026-12-14_21-02-36-d47eae27.edit-2026-12-14_21-03-00-bb06080d.edit-2026-12-14_21-07-53-5fe689b8.edit-2026-12-14_21-23-52-6e2d6808","frame.4",4,0,394,371,370,"183.51","410.99"],
-["monster.lantern-moth.hurt","v1.edit-2026-12-14_21-02-36-d47eae27.edit-2026-12-14_21-03-00-bb06080d.edit-2026-12-14_21-07-53-5fe689b8.edit-2026-12-14_21-23-52-6e2d6808","frame.5",5,371,394,365,361,"184.51","409.99"],
-["monster.lantern-moth.hurt","v1.edit-2026-12-14_21-02-36-d47eae27.edit-2026-12-14_21-03-00-bb06080d.edit-2026-12-14_21-07-53-5fe689b8.edit-2026-12-14_21-23-52-6e2d6808","frame.6",6,736,394,370,364,"184.51","409.99"],
-["monster.lantern-moth.hurt","v1.edit-2026-12-14_21-02-36-d47eae27.edit-2026-12-14_21-03-00-bb06080d.edit-2026-12-14_21-07-53-5fe689b8.edit-2026-12-14_21-23-52-6e2d6808","frame.7",7,1106,394,385,371,"184.51","409.99"],
-["monster.lantern-moth.idle","2.imagegen-eight-frames.6fps","down_left.0",0,0,0,445,444,"180","395"],
-["monster.lantern-moth.idle","2.imagegen-eight-frames.6fps","down_left.1",1,445,0,442,444,"175","395"],
-["monster.lantern-moth.idle","2.imagegen-eight-frames.6fps","down_left.2",2,887,0,443,444,"171","395"],
-["monster.lantern-moth.idle","2.imagegen-eight-frames.6fps","down_left.3",3,1330,0,444,444,"170","395"],
-["monster.lantern-moth.idle","2.imagegen-eight-frames.6fps","down_left.4",4,0,444,480,443,"200","359"],
-["monster.lantern-moth.idle","2.imagegen-eight-frames.6fps","down_left.5",5,480,444,430,443,"155","359"],
-["monster.lantern-moth.idle","2.imagegen-eight-frames.6fps","down_left.6",6,910,444,430,443,"160","359"],
-["monster.lantern-moth.idle","2.imagegen-eight-frames.6fps","down_left.7",7,1340,444,434,443,"178","359"],
-["monster.lantern-moth.idle","v1.placement-v1","frame.0",0,0,0,467,473,"166","452"],
-["monster.lantern-moth.idle","v1.placement-v1","frame.1",1,467,0,467,473,"166","452"],
-["monster.lantern-moth.idle","v1.placement-v1","frame.2",2,934,0,467,473,"161","452"],
-["monster.lantern-moth.idle","v1.placement-v1","frame.3",3,1401,0,467,473,"156","452"],
-["monster.lantern-moth.idle","v1.placement-v1","frame.4",4,0,473,467,460,"167","439"],
-["monster.lantern-moth.idle","v1.placement-v1","frame.5",5,467,473,467,460,"172","439"],
-["monster.lantern-moth.idle","v1.placement-v1","frame.6",6,934,473,467,460,"173","439"],
-["monster.lantern-moth.idle","v1.placement-v1","frame.7",7,1401,473,467,460,"176","439"],
-["monster.lantern-moth.ready","v1","frame.0",0,0,0,406,421,"202","446"],
-["monster.lantern-moth.ready","v1","frame.1",1,406,0,414,353,"204.66","373.22"],
-["monster.lantern-moth.ready","v1","frame.2",2,820,0,426,318,"215.23","326.46"],
-["monster.lantern-moth.ready","v1","frame.3",3,1246,0,452,268,"229","266.25"],
-["monster.lantern-moth.ready","v1","frame.4",4,0,421,427,313,"215.23","322.39"],
-["monster.lantern-moth.ready","v1","frame.5",5,427,421,407,353,"198.8","365.78"],
-["monster.lantern-moth.ready","v1","frame.6",6,834,421,396,378,"194.04","409.34"],
-["monster.lantern-moth.ready","v1","frame.7",7,1230,421,407,393,"203.58","426.71"]
-]},
-"sprite_markers":{"columns":["animation_id","sheet_version","clip_id","frame_index","marker_type","marker_order"],"rows":[
-
-]},
-"sprite_profiles":{"columns":["profile_id","actor_kind","display_name","artwork_direction","retired"],"rows":[
-["lantern-moth","monster","등불나방","down_left",false]
-]},
-"sprite_sheet_versions":{"columns":["animation_id","sheet_version","image_id","image_version","metadata_path","source_metadata","metadata_sha256","source_sha256","fps","has_markers"],"rows":[
-["monster.lantern-moth.attack","v1.edit-2026-12-14_20-56-10-7546e25f.edit-2026-12-14_21-00-23-01dcb97b.edit-2026-12-14_21-00-55-658e0154.edit-2026-12-14_21-07-31-f77248a2.edit-2026-12-14_21-23-18-5d5ca1a0","sprite.monster.lantern-moth.attack.v1.image","v1-edit-2026-12-14_20-56-10-7546e25f-edit-2026-12-14_21-00-23-01dcb97b-edit-2026-12-14_21-00-55-658e0154-edit-2026-12-14_21-07-31-f77248a2-edit-2026-12-14_21-23-18-5d5ca1a0","assets/sprites/monsters/registered/lantern-moth/attack-v1/sheet.animation.json",{"battleShadow":{"height":0.1,"opacity":0.45,"width":0.48},"gameBodyHeight":40,"referenceBodyHeight":354.75,"registration":{"managementId":"sprite.monster.lantern-moth.attack.v1.source","sha256":"45102120a4bad992573ae05803f0c0e9f3d9d354f60f2726da524943e300498d","source":{"repository":"openai-playground"},"version":"v1-edit-2026-12-14_20-56-10-7546e25f-edit-2026-12-14_21-00-23-01dcb97b-edit-2026-12-14_21-00-55-658e0154-edit-2026-12-14_21-07-31-f77248a2-edit-2026-12-14_21-23-18-5d5ca1a0"},"source":"openai-playground"},"6a2afe1351aadbad0d5e3f1b8efa35b949a77f816c654dbda4713db302eb8849","8091c31c786c0e4ebe875dffcac10214fed7e51267bd65985cb88db5c0df3114",6,true],
-["monster.lantern-moth.hurt","v1.edit-2026-12-14_21-02-36-d47eae27.edit-2026-12-14_21-03-00-bb06080d.edit-2026-12-14_21-07-53-5fe689b8.edit-2026-12-14_21-23-52-6e2d6808","sprite.monster.lantern-moth.hurt.v1.image","v1-edit-2026-12-14_21-02-36-d47eae27-edit-2026-12-14_21-03-00-bb06080d-edit-2026-12-14_21-07-53-5fe689b8-edit-2026-12-14_21-23-52-6e2d6808","assets/sprites/monsters/registered/lantern-moth/hurt-v1/sheet.animation.json",{"battleShadow":{"height":0.1,"opacity":0.45,"width":0.48},"registration":{"managementId":"sprite.monster.lantern-moth.hurt.v1.source","sha256":"b7712457d87955c1f6bb7759adf8737a892bd5d2f6b11e9c84b17ee92d490286","source":{"repository":"openai-playground"},"version":"v1-edit-2026-12-14_21-02-36-d47eae27-edit-2026-12-14_21-03-00-bb06080d-edit-2026-12-14_21-07-53-5fe689b8-edit-2026-12-14_21-23-52-6e2d6808"},"source":"openai-playground"},"4d39cec92583131a5121dd1232cc37cf5043842877e7d1946194c58f7b07cfb6","b482462be17ec87abad82c959e2759552af656ed700557842c7b19e9e803fc4a",6,true],
-["monster.lantern-moth.idle","2.imagegen-eight-frames.6fps","image.frontend.src.assets.monsters.standing-v1.lantern-moth-idle-v1.png","lantern-moth-idle-eight-frames-v2","assets/sprites/monsters/standing-v1/down-left-v1/lantern-moth-idle-v1.animation.json",{"bodyReference":{"frameId":"down_left.0","headY":316},"fieldShadow":{"height":0.3,"kind":"air","width":0.6},"gameBodyHeight":40,"referenceBodyHeight":333.0,"registration":{"managementId":"sprite.source.monster.lantern-moth.idle","sha256":"13b05d8c4949810c41797b58e7ae71cf14c7856296e8bec49fc18bfb246a99c6","source":{"animationId":"monster.lantern-moth.idle","referenceAnimationId":"monster.lantern-moth.idle","repository":"slime-assets"},"version":"v1-field-v1-ratio2-v1-anchor-v1"}},"ec8c95b316aacf8975774deeb1a9f2cc956df8931c57bd6ee783a9b414a102e4","59afa194fd1afeda1d182de0fc8edb054589e4f8d64917552ee3d1e9f0e28215",6,false],
-["monster.lantern-moth.idle","v1.placement-v1","sprite.monster.lantern-moth.idle.v1.image","v1","assets/sprites/monsters/registered/lantern-moth/idle-v1/sheet.animation.json",{"bodyReference":{"frameId":"frame.0","headY":278},"fieldShadow":{"height":0.3,"kind":"air","width":0.6},"gameBodyHeight":40,"referenceBodyHeight":354.75,"registration":{"managementId":"sprite.monster.lantern-moth.idle.v1.source","sha256":"ab557bcc50d043e3e1baa61b24feed75d93a8be015834d859798b456a17f2569","source":{"repository":"openai-playground"},"version":"v1-field-v1-ratio2-v1-anchor-v1"},"source":"openai-playground"},"ef9eb5c8aabaa937a3d6a5a8e44d7862d9312aa7f30242d0821bf5d49df53894","31bbc7ff14322a1d4033aa786cc7c8eeb0a6f11d381db0ee99fc68a6dde72ccd",6,false],
-["monster.lantern-moth.ready","v1","sprite.monster.lantern-moth.ready.v1.image","v1","assets/sprites/monsters/registered/lantern-moth/ready-v1/sheet.animation.json",{"registration":{"managementId":"sprite.monster.lantern-moth.ready.v1.source","sha256":"84b7e1b9905de0a98bfcb6e6eacb07454458afd19270d01602c409ae8bee8791","source":{"repository":"openai-playground"},"version":"v1"},"source":"openai-playground"},"0154db36936007c6020102525812af8c96fcbaefb2879ef9543f83ae6a741640","e55e2b6f0bf3131511378aef0809606612dd5c2b57cfb60358b9e472927812d9",6,false]
-]}
-}
+image_versions:
+  columns:
+    - image_id
+    - image_version
+    - source_path
+    - image_sha256
+    - image_width
+    - image_height
+    - published_path
+  rows:
+    - - image.frontend.src.assets.monsters.standing-v1.lantern-moth-idle-v1.png
+      - lantern-moth-idle-eight-frames-v2
+      - assets/sprites/monsters/standing-v1/down-left-v1/lantern-moth-idle-v1.png
+      - c9fd29b647c259e303c4228249cfb8d0b3ecc2a8b31db5829d20e33c7852b6f9
+      - 1774
+      - 887
+      - /registered-assets/assets/sprites/monsters/standing-v1/down-left-v1/lantern-moth-idle-v1.png
+    - - sprite.monster.lantern-moth.attack.v1.image
+      - v1-edit-2026-12-14_20-56-10-7546e25f-edit-2026-12-14_21-00-23-01dcb97b-edit-2026-12-14_21-00-55-658e0154-edit-2026-12-14_21-07-31-f77248a2-edit-2026-12-14_21-23-18-5d5ca1a0
+      - assets/sprites/monsters/registered/lantern-moth/attack-v1/sheet.png
+      - 931583e6f243e533eb42dbb908a34aafc524a537a43f385a39313aebcf92c438
+      - 1792
+      - 908
+      - /registered-assets/assets/sprites/monsters/registered/lantern-moth/attack-v1/sheet.png
+    - - sprite.monster.lantern-moth.hurt.v1.image
+      - v1-edit-2026-12-14_21-02-36-d47eae27-edit-2026-12-14_21-03-00-bb06080d-edit-2026-12-14_21-07-53-5fe689b8-edit-2026-12-14_21-23-52-6e2d6808
+      - assets/sprites/monsters/registered/lantern-moth/hurt-v1/sheet.png
+      - a57d2bff1fe0d84b903c3b9cbe08ec1650916aa1e6b8d7d2600a0f47feef4630
+      - 1491
+      - 765
+      - /registered-assets/assets/sprites/monsters/registered/lantern-moth/hurt-v1/sheet.png
+    - - sprite.monster.lantern-moth.idle.v1.image
+      - v1
+      - assets/sprites/monsters/registered/lantern-moth/idle-v1/sheet.png
+      - cc0780b440c693e4f48dcfef8a27eea26eb252d146e3bdf09a733207a1632a08
+      - 1868
+      - 933
+      - /registered-assets/assets/sprites/monsters/registered/lantern-moth/idle-v1/sheet.png
+    - - sprite.monster.lantern-moth.ready.v1.image
+      - v1
+      - assets/sprites/monsters/registered/lantern-moth/ready-v1/sheet.png
+      - 6622424984b2c3750b62c2d09d340a9bf0764022b67e59b2fd913af3bba95382
+      - 1698
+      - 814
+      - /registered-assets/assets/sprites/monsters/registered/lantern-moth/ready-v1/sheet.png
+sprite_action_bindings:
+  columns:
+    - profile_id
+    - context
+    - action
+    - animation_id
+    - sheet_version
+    - clip_id
+    - playback_fps
+    - body_height
+    - scale_ratio
+    - fixed_frame_index
+  rows:
+    - - lantern-moth
+      - battle
+      - attack
+      - monster.lantern-moth.attack
+      - v1.edit-2026-12-14_20-56-10-7546e25f.edit-2026-12-14_21-00-23-01dcb97b.edit-2026-12-14_21-00-55-658e0154.edit-2026-12-14_21-07-31-f77248a2.edit-2026-12-14_21-23-18-5d5ca1a0
+      - attack.down_left
+      - null
+      - '345'
+      - '1'
+      - null
+    - - lantern-moth
+      - battle
+      - hurt
+      - monster.lantern-moth.hurt
+      - v1.edit-2026-12-14_21-02-36-d47eae27.edit-2026-12-14_21-03-00-bb06080d.edit-2026-12-14_21-07-53-5fe689b8.edit-2026-12-14_21-23-52-6e2d6808
+      - hurt.down_left
+      - null
+      - '294.75'
+      - '1'
+      - null
+    - - lantern-moth
+      - battle
+      - ready
+      - monster.lantern-moth.ready
+      - v1
+      - ready.down_left
+      - null
+      - '315.75'
+      - '1'
+      - null
+    - - lantern-moth
+      - field
+      - idle
+      - monster.lantern-moth.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 6
+      - '354.75'
+      - '1'
+      - null
+sprite_clip_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - frame_id
+    - duration_ms
+  rows:
+    - - monster.lantern-moth.attack
+      - v1.edit-2026-12-14_20-56-10-7546e25f.edit-2026-12-14_21-00-23-01dcb97b.edit-2026-12-14_21-00-55-658e0154.edit-2026-12-14_21-07-31-f77248a2.edit-2026-12-14_21-23-18-5d5ca1a0
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.lantern-moth.attack
+      - v1.edit-2026-12-14_20-56-10-7546e25f.edit-2026-12-14_21-00-23-01dcb97b.edit-2026-12-14_21-00-55-658e0154.edit-2026-12-14_21-07-31-f77248a2.edit-2026-12-14_21-23-18-5d5ca1a0
+      - attack.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.lantern-moth.attack
+      - v1.edit-2026-12-14_20-56-10-7546e25f.edit-2026-12-14_21-00-23-01dcb97b.edit-2026-12-14_21-00-55-658e0154.edit-2026-12-14_21-07-31-f77248a2.edit-2026-12-14_21-23-18-5d5ca1a0
+      - attack.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.lantern-moth.attack
+      - v1.edit-2026-12-14_20-56-10-7546e25f.edit-2026-12-14_21-00-23-01dcb97b.edit-2026-12-14_21-00-55-658e0154.edit-2026-12-14_21-07-31-f77248a2.edit-2026-12-14_21-23-18-5d5ca1a0
+      - attack.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.lantern-moth.attack
+      - v1.edit-2026-12-14_20-56-10-7546e25f.edit-2026-12-14_21-00-23-01dcb97b.edit-2026-12-14_21-00-55-658e0154.edit-2026-12-14_21-07-31-f77248a2.edit-2026-12-14_21-23-18-5d5ca1a0
+      - attack.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.lantern-moth.attack
+      - v1.edit-2026-12-14_20-56-10-7546e25f.edit-2026-12-14_21-00-23-01dcb97b.edit-2026-12-14_21-00-55-658e0154.edit-2026-12-14_21-07-31-f77248a2.edit-2026-12-14_21-23-18-5d5ca1a0
+      - attack.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.lantern-moth.attack
+      - v1.edit-2026-12-14_20-56-10-7546e25f.edit-2026-12-14_21-00-23-01dcb97b.edit-2026-12-14_21-00-55-658e0154.edit-2026-12-14_21-07-31-f77248a2.edit-2026-12-14_21-23-18-5d5ca1a0
+      - attack.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.lantern-moth.attack
+      - v1.edit-2026-12-14_20-56-10-7546e25f.edit-2026-12-14_21-00-23-01dcb97b.edit-2026-12-14_21-00-55-658e0154.edit-2026-12-14_21-07-31-f77248a2.edit-2026-12-14_21-23-18-5d5ca1a0
+      - attack.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.lantern-moth.hurt
+      - v1.edit-2026-12-14_21-02-36-d47eae27.edit-2026-12-14_21-03-00-bb06080d.edit-2026-12-14_21-07-53-5fe689b8.edit-2026-12-14_21-23-52-6e2d6808
+      - hurt.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.lantern-moth.hurt
+      - v1.edit-2026-12-14_21-02-36-d47eae27.edit-2026-12-14_21-03-00-bb06080d.edit-2026-12-14_21-07-53-5fe689b8.edit-2026-12-14_21-23-52-6e2d6808
+      - hurt.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.lantern-moth.hurt
+      - v1.edit-2026-12-14_21-02-36-d47eae27.edit-2026-12-14_21-03-00-bb06080d.edit-2026-12-14_21-07-53-5fe689b8.edit-2026-12-14_21-23-52-6e2d6808
+      - hurt.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.lantern-moth.hurt
+      - v1.edit-2026-12-14_21-02-36-d47eae27.edit-2026-12-14_21-03-00-bb06080d.edit-2026-12-14_21-07-53-5fe689b8.edit-2026-12-14_21-23-52-6e2d6808
+      - hurt.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.lantern-moth.hurt
+      - v1.edit-2026-12-14_21-02-36-d47eae27.edit-2026-12-14_21-03-00-bb06080d.edit-2026-12-14_21-07-53-5fe689b8.edit-2026-12-14_21-23-52-6e2d6808
+      - hurt.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.lantern-moth.hurt
+      - v1.edit-2026-12-14_21-02-36-d47eae27.edit-2026-12-14_21-03-00-bb06080d.edit-2026-12-14_21-07-53-5fe689b8.edit-2026-12-14_21-23-52-6e2d6808
+      - hurt.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.lantern-moth.hurt
+      - v1.edit-2026-12-14_21-02-36-d47eae27.edit-2026-12-14_21-03-00-bb06080d.edit-2026-12-14_21-07-53-5fe689b8.edit-2026-12-14_21-23-52-6e2d6808
+      - hurt.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.lantern-moth.hurt
+      - v1.edit-2026-12-14_21-02-36-d47eae27.edit-2026-12-14_21-03-00-bb06080d.edit-2026-12-14_21-07-53-5fe689b8.edit-2026-12-14_21-23-52-6e2d6808
+      - hurt.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.lantern-moth.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 0
+      - down_left.0
+      - 167
+    - - monster.lantern-moth.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 1
+      - down_left.1
+      - 166
+    - - monster.lantern-moth.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 2
+      - down_left.2
+      - 167
+    - - monster.lantern-moth.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 3
+      - down_left.3
+      - 167
+    - - monster.lantern-moth.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 4
+      - down_left.4
+      - 166
+    - - monster.lantern-moth.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 5
+      - down_left.5
+      - 167
+    - - monster.lantern-moth.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 6
+      - down_left.6
+      - 167
+    - - monster.lantern-moth.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 7
+      - down_left.7
+      - 166
+    - - monster.lantern-moth.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.lantern-moth.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.lantern-moth.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.lantern-moth.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.lantern-moth.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.lantern-moth.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.lantern-moth.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.lantern-moth.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.lantern-moth.ready
+      - v1
+      - ready.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.lantern-moth.ready
+      - v1
+      - ready.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.lantern-moth.ready
+      - v1
+      - ready.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.lantern-moth.ready
+      - v1
+      - ready.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.lantern-moth.ready
+      - v1
+      - ready.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.lantern-moth.ready
+      - v1
+      - ready.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.lantern-moth.ready
+      - v1
+      - ready.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.lantern-moth.ready
+      - v1
+      - ready.down_left
+      - 7
+      - frame.7
+      - 166
+sprite_clips:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - clip_order
+    - action
+    - direction
+    - loop
+    - next_clip_id
+  rows:
+    - - monster.lantern-moth.attack
+      - v1.edit-2026-12-14_20-56-10-7546e25f.edit-2026-12-14_21-00-23-01dcb97b.edit-2026-12-14_21-00-55-658e0154.edit-2026-12-14_21-07-31-f77248a2.edit-2026-12-14_21-23-18-5d5ca1a0
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
+    - - monster.lantern-moth.hurt
+      - v1.edit-2026-12-14_21-02-36-d47eae27.edit-2026-12-14_21-03-00-bb06080d.edit-2026-12-14_21-07-53-5fe689b8.edit-2026-12-14_21-23-52-6e2d6808
+      - hurt.down_left
+      - 0
+      - hurt
+      - down_left
+      - false
+      - null
+    - - monster.lantern-moth.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 0
+      - idle
+      - down_left
+      - true
+      - null
+    - - monster.lantern-moth.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 0
+      - idle
+      - down_left
+      - true
+      - null
+    - - monster.lantern-moth.ready
+      - v1
+      - ready.down_left
+      - 0
+      - ready
+      - down_left
+      - true
+      - null
+sprite_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - frame_id
+    - frame_order
+    - rect_x
+    - rect_y
+    - width
+    - height
+    - anchor_x
+    - anchor_y
+  rows:
+    - - monster.lantern-moth.attack
+      - v1.edit-2026-12-14_20-56-10-7546e25f.edit-2026-12-14_21-00-23-01dcb97b.edit-2026-12-14_21-00-55-658e0154.edit-2026-12-14_21-07-31-f77248a2.edit-2026-12-14_21-23-18-5d5ca1a0
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 448
+      - 460
+      - '223'
+      - '439'
+    - - monster.lantern-moth.attack
+      - v1.edit-2026-12-14_20-56-10-7546e25f.edit-2026-12-14_21-00-23-01dcb97b.edit-2026-12-14_21-00-55-658e0154.edit-2026-12-14_21-07-31-f77248a2.edit-2026-12-14_21-23-18-5d5ca1a0
+      - frame.1
+      - 1
+      - 448
+      - 0
+      - 448
+      - 460
+      - '223'
+      - '439'
+    - - monster.lantern-moth.attack
+      - v1.edit-2026-12-14_20-56-10-7546e25f.edit-2026-12-14_21-00-23-01dcb97b.edit-2026-12-14_21-00-55-658e0154.edit-2026-12-14_21-07-31-f77248a2.edit-2026-12-14_21-23-18-5d5ca1a0
+      - frame.2
+      - 2
+      - 896
+      - 0
+      - 448
+      - 460
+      - '224'
+      - '439'
+    - - monster.lantern-moth.attack
+      - v1.edit-2026-12-14_20-56-10-7546e25f.edit-2026-12-14_21-00-23-01dcb97b.edit-2026-12-14_21-00-55-658e0154.edit-2026-12-14_21-07-31-f77248a2.edit-2026-12-14_21-23-18-5d5ca1a0
+      - frame.3
+      - 3
+      - 1344
+      - 0
+      - 448
+      - 460
+      - '224'
+      - '439'
+    - - monster.lantern-moth.attack
+      - v1.edit-2026-12-14_20-56-10-7546e25f.edit-2026-12-14_21-00-23-01dcb97b.edit-2026-12-14_21-00-55-658e0154.edit-2026-12-14_21-07-31-f77248a2.edit-2026-12-14_21-23-18-5d5ca1a0
+      - frame.4
+      - 4
+      - 0
+      - 460
+      - 448
+      - 448
+      - '224'
+      - '427'
+    - - monster.lantern-moth.attack
+      - v1.edit-2026-12-14_20-56-10-7546e25f.edit-2026-12-14_21-00-23-01dcb97b.edit-2026-12-14_21-00-55-658e0154.edit-2026-12-14_21-07-31-f77248a2.edit-2026-12-14_21-23-18-5d5ca1a0
+      - frame.5
+      - 5
+      - 448
+      - 460
+      - 448
+      - 448
+      - '224'
+      - '427'
+    - - monster.lantern-moth.attack
+      - v1.edit-2026-12-14_20-56-10-7546e25f.edit-2026-12-14_21-00-23-01dcb97b.edit-2026-12-14_21-00-55-658e0154.edit-2026-12-14_21-07-31-f77248a2.edit-2026-12-14_21-23-18-5d5ca1a0
+      - frame.6
+      - 6
+      - 896
+      - 460
+      - 448
+      - 448
+      - '224'
+      - '427'
+    - - monster.lantern-moth.attack
+      - v1.edit-2026-12-14_20-56-10-7546e25f.edit-2026-12-14_21-00-23-01dcb97b.edit-2026-12-14_21-00-55-658e0154.edit-2026-12-14_21-07-31-f77248a2.edit-2026-12-14_21-23-18-5d5ca1a0
+      - frame.7
+      - 7
+      - 1344
+      - 460
+      - 448
+      - 448
+      - '224'
+      - '427'
+    - - monster.lantern-moth.hurt
+      - v1.edit-2026-12-14_21-02-36-d47eae27.edit-2026-12-14_21-03-00-bb06080d.edit-2026-12-14_21-07-53-5fe689b8.edit-2026-12-14_21-23-52-6e2d6808
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 369
+      - 393
+      - '183.51'
+      - '431.99'
+    - - monster.lantern-moth.hurt
+      - v1.edit-2026-12-14_21-02-36-d47eae27.edit-2026-12-14_21-03-00-bb06080d.edit-2026-12-14_21-07-53-5fe689b8.edit-2026-12-14_21-23-52-6e2d6808
+      - frame.1
+      - 1
+      - 369
+      - 0
+      - 368
+      - 394
+      - '183.51'
+      - '432.99'
+    - - monster.lantern-moth.hurt
+      - v1.edit-2026-12-14_21-02-36-d47eae27.edit-2026-12-14_21-03-00-bb06080d.edit-2026-12-14_21-07-53-5fe689b8.edit-2026-12-14_21-23-52-6e2d6808
+      - frame.2
+      - 2
+      - 737
+      - 0
+      - 381
+      - 390
+      - '183.51'
+      - '432.99'
+    - - monster.lantern-moth.hurt
+      - v1.edit-2026-12-14_21-02-36-d47eae27.edit-2026-12-14_21-03-00-bb06080d.edit-2026-12-14_21-07-53-5fe689b8.edit-2026-12-14_21-23-52-6e2d6808
+      - frame.3
+      - 3
+      - 1118
+      - 0
+      - 363
+      - 359
+      - '183.51'
+      - '432.99'
+    - - monster.lantern-moth.hurt
+      - v1.edit-2026-12-14_21-02-36-d47eae27.edit-2026-12-14_21-03-00-bb06080d.edit-2026-12-14_21-07-53-5fe689b8.edit-2026-12-14_21-23-52-6e2d6808
+      - frame.4
+      - 4
+      - 0
+      - 394
+      - 371
+      - 370
+      - '183.51'
+      - '410.99'
+    - - monster.lantern-moth.hurt
+      - v1.edit-2026-12-14_21-02-36-d47eae27.edit-2026-12-14_21-03-00-bb06080d.edit-2026-12-14_21-07-53-5fe689b8.edit-2026-12-14_21-23-52-6e2d6808
+      - frame.5
+      - 5
+      - 371
+      - 394
+      - 365
+      - 361
+      - '184.51'
+      - '409.99'
+    - - monster.lantern-moth.hurt
+      - v1.edit-2026-12-14_21-02-36-d47eae27.edit-2026-12-14_21-03-00-bb06080d.edit-2026-12-14_21-07-53-5fe689b8.edit-2026-12-14_21-23-52-6e2d6808
+      - frame.6
+      - 6
+      - 736
+      - 394
+      - 370
+      - 364
+      - '184.51'
+      - '409.99'
+    - - monster.lantern-moth.hurt
+      - v1.edit-2026-12-14_21-02-36-d47eae27.edit-2026-12-14_21-03-00-bb06080d.edit-2026-12-14_21-07-53-5fe689b8.edit-2026-12-14_21-23-52-6e2d6808
+      - frame.7
+      - 7
+      - 1106
+      - 394
+      - 385
+      - 371
+      - '184.51'
+      - '409.99'
+    - - monster.lantern-moth.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.0
+      - 0
+      - 0
+      - 0
+      - 445
+      - 444
+      - '180'
+      - '395'
+    - - monster.lantern-moth.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.1
+      - 1
+      - 445
+      - 0
+      - 442
+      - 444
+      - '175'
+      - '395'
+    - - monster.lantern-moth.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.2
+      - 2
+      - 887
+      - 0
+      - 443
+      - 444
+      - '171'
+      - '395'
+    - - monster.lantern-moth.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.3
+      - 3
+      - 1330
+      - 0
+      - 444
+      - 444
+      - '170'
+      - '395'
+    - - monster.lantern-moth.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.4
+      - 4
+      - 0
+      - 444
+      - 480
+      - 443
+      - '200'
+      - '359'
+    - - monster.lantern-moth.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.5
+      - 5
+      - 480
+      - 444
+      - 430
+      - 443
+      - '155'
+      - '359'
+    - - monster.lantern-moth.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.6
+      - 6
+      - 910
+      - 444
+      - 430
+      - 443
+      - '160'
+      - '359'
+    - - monster.lantern-moth.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.7
+      - 7
+      - 1340
+      - 444
+      - 434
+      - 443
+      - '178'
+      - '359'
+    - - monster.lantern-moth.idle
+      - v1.placement-v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 467
+      - 473
+      - '166'
+      - '452'
+    - - monster.lantern-moth.idle
+      - v1.placement-v1
+      - frame.1
+      - 1
+      - 467
+      - 0
+      - 467
+      - 473
+      - '166'
+      - '452'
+    - - monster.lantern-moth.idle
+      - v1.placement-v1
+      - frame.2
+      - 2
+      - 934
+      - 0
+      - 467
+      - 473
+      - '161'
+      - '452'
+    - - monster.lantern-moth.idle
+      - v1.placement-v1
+      - frame.3
+      - 3
+      - 1401
+      - 0
+      - 467
+      - 473
+      - '156'
+      - '452'
+    - - monster.lantern-moth.idle
+      - v1.placement-v1
+      - frame.4
+      - 4
+      - 0
+      - 473
+      - 467
+      - 460
+      - '167'
+      - '439'
+    - - monster.lantern-moth.idle
+      - v1.placement-v1
+      - frame.5
+      - 5
+      - 467
+      - 473
+      - 467
+      - 460
+      - '172'
+      - '439'
+    - - monster.lantern-moth.idle
+      - v1.placement-v1
+      - frame.6
+      - 6
+      - 934
+      - 473
+      - 467
+      - 460
+      - '173'
+      - '439'
+    - - monster.lantern-moth.idle
+      - v1.placement-v1
+      - frame.7
+      - 7
+      - 1401
+      - 473
+      - 467
+      - 460
+      - '176'
+      - '439'
+    - - monster.lantern-moth.ready
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 406
+      - 421
+      - '202'
+      - '446'
+    - - monster.lantern-moth.ready
+      - v1
+      - frame.1
+      - 1
+      - 406
+      - 0
+      - 414
+      - 353
+      - '204.66'
+      - '373.22'
+    - - monster.lantern-moth.ready
+      - v1
+      - frame.2
+      - 2
+      - 820
+      - 0
+      - 426
+      - 318
+      - '215.23'
+      - '326.46'
+    - - monster.lantern-moth.ready
+      - v1
+      - frame.3
+      - 3
+      - 1246
+      - 0
+      - 452
+      - 268
+      - '229'
+      - '266.25'
+    - - monster.lantern-moth.ready
+      - v1
+      - frame.4
+      - 4
+      - 0
+      - 421
+      - 427
+      - 313
+      - '215.23'
+      - '322.39'
+    - - monster.lantern-moth.ready
+      - v1
+      - frame.5
+      - 5
+      - 427
+      - 421
+      - 407
+      - 353
+      - '198.8'
+      - '365.78'
+    - - monster.lantern-moth.ready
+      - v1
+      - frame.6
+      - 6
+      - 834
+      - 421
+      - 396
+      - 378
+      - '194.04'
+      - '409.34'
+    - - monster.lantern-moth.ready
+      - v1
+      - frame.7
+      - 7
+      - 1230
+      - 421
+      - 407
+      - 393
+      - '203.58'
+      - '426.71'
+sprite_markers:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - marker_type
+    - marker_order
+  rows: []
+sprite_profiles:
+  columns:
+    - profile_id
+    - actor_kind
+    - display_name
+    - artwork_direction
+    - retired
+  rows:
+    - - lantern-moth
+      - monster
+      - 등불나방
+      - down_left
+      - false
+sprite_sheet_versions:
+  columns:
+    - animation_id
+    - sheet_version
+    - image_id
+    - image_version
+    - metadata_path
+    - source_metadata
+    - metadata_sha256
+    - source_sha256
+    - fps
+    - has_markers
+  rows:
+    - - monster.lantern-moth.attack
+      - v1.edit-2026-12-14_20-56-10-7546e25f.edit-2026-12-14_21-00-23-01dcb97b.edit-2026-12-14_21-00-55-658e0154.edit-2026-12-14_21-07-31-f77248a2.edit-2026-12-14_21-23-18-5d5ca1a0
+      - sprite.monster.lantern-moth.attack.v1.image
+      - v1-edit-2026-12-14_20-56-10-7546e25f-edit-2026-12-14_21-00-23-01dcb97b-edit-2026-12-14_21-00-55-658e0154-edit-2026-12-14_21-07-31-f77248a2-edit-2026-12-14_21-23-18-5d5ca1a0
+      - assets/sprites/monsters/registered/lantern-moth/attack-v1/sheet.animation.json
+      - battleShadow:
+          height: 0.1
+          opacity: 0.45
+          width: 0.48
+        gameBodyHeight: 40
+        referenceBodyHeight: 354.75
+        registration:
+          managementId: sprite.monster.lantern-moth.attack.v1.source
+          sha256: 45102120a4bad992573ae05803f0c0e9f3d9d354f60f2726da524943e300498d
+          source:
+            repository: openai-playground
+          version: v1-edit-2026-12-14_20-56-10-7546e25f-edit-2026-12-14_21-00-23-01dcb97b-edit-2026-12-14_21-00-55-658e0154-edit-2026-12-14_21-07-31-f77248a2-edit-2026-12-14_21-23-18-5d5ca1a0
+        source: openai-playground
+      - 6a2afe1351aadbad0d5e3f1b8efa35b949a77f816c654dbda4713db302eb8849
+      - 8091c31c786c0e4ebe875dffcac10214fed7e51267bd65985cb88db5c0df3114
+      - 6
+      - true
+    - - monster.lantern-moth.hurt
+      - v1.edit-2026-12-14_21-02-36-d47eae27.edit-2026-12-14_21-03-00-bb06080d.edit-2026-12-14_21-07-53-5fe689b8.edit-2026-12-14_21-23-52-6e2d6808
+      - sprite.monster.lantern-moth.hurt.v1.image
+      - v1-edit-2026-12-14_21-02-36-d47eae27-edit-2026-12-14_21-03-00-bb06080d-edit-2026-12-14_21-07-53-5fe689b8-edit-2026-12-14_21-23-52-6e2d6808
+      - assets/sprites/monsters/registered/lantern-moth/hurt-v1/sheet.animation.json
+      - battleShadow:
+          height: 0.1
+          opacity: 0.45
+          width: 0.48
+        registration:
+          managementId: sprite.monster.lantern-moth.hurt.v1.source
+          sha256: b7712457d87955c1f6bb7759adf8737a892bd5d2f6b11e9c84b17ee92d490286
+          source:
+            repository: openai-playground
+          version: v1-edit-2026-12-14_21-02-36-d47eae27-edit-2026-12-14_21-03-00-bb06080d-edit-2026-12-14_21-07-53-5fe689b8-edit-2026-12-14_21-23-52-6e2d6808
+        source: openai-playground
+      - 4d39cec92583131a5121dd1232cc37cf5043842877e7d1946194c58f7b07cfb6
+      - b482462be17ec87abad82c959e2759552af656ed700557842c7b19e9e803fc4a
+      - 6
+      - true
+    - - monster.lantern-moth.idle
+      - 2.imagegen-eight-frames.6fps
+      - image.frontend.src.assets.monsters.standing-v1.lantern-moth-idle-v1.png
+      - lantern-moth-idle-eight-frames-v2
+      - assets/sprites/monsters/standing-v1/down-left-v1/lantern-moth-idle-v1.animation.json
+      - bodyReference:
+          frameId: down_left.0
+          headY: 316
+        fieldShadow:
+          height: 0.3
+          kind: air
+          width: 0.6
+        gameBodyHeight: 40
+        referenceBodyHeight: 333.0
+        registration:
+          managementId: sprite.source.monster.lantern-moth.idle
+          sha256: 13b05d8c4949810c41797b58e7ae71cf14c7856296e8bec49fc18bfb246a99c6
+          source:
+            animationId: monster.lantern-moth.idle
+            referenceAnimationId: monster.lantern-moth.idle
+            repository: slime-assets
+          version: v1-field-v1-ratio2-v1-anchor-v1
+      - ec8c95b316aacf8975774deeb1a9f2cc956df8931c57bd6ee783a9b414a102e4
+      - 59afa194fd1afeda1d182de0fc8edb054589e4f8d64917552ee3d1e9f0e28215
+      - 6
+      - false
+    - - monster.lantern-moth.idle
+      - v1.placement-v1
+      - sprite.monster.lantern-moth.idle.v1.image
+      - v1
+      - assets/sprites/monsters/registered/lantern-moth/idle-v1/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 278
+        fieldShadow:
+          height: 0.3
+          kind: air
+          width: 0.6
+        gameBodyHeight: 40
+        referenceBodyHeight: 354.75
+        registration:
+          managementId: sprite.monster.lantern-moth.idle.v1.source
+          sha256: ab557bcc50d043e3e1baa61b24feed75d93a8be015834d859798b456a17f2569
+          source:
+            repository: openai-playground
+          version: v1-field-v1-ratio2-v1-anchor-v1
+        source: openai-playground
+      - ef9eb5c8aabaa937a3d6a5a8e44d7862d9312aa7f30242d0821bf5d49df53894
+      - 31bbc7ff14322a1d4033aa786cc7c8eeb0a6f11d381db0ee99fc68a6dde72ccd
+      - 6
+      - false
+    - - monster.lantern-moth.ready
+      - v1
+      - sprite.monster.lantern-moth.ready.v1.image
+      - v1
+      - assets/sprites/monsters/registered/lantern-moth/ready-v1/sheet.animation.json
+      - registration:
+          managementId: sprite.monster.lantern-moth.ready.v1.source
+          sha256: 84b7e1b9905de0a98bfcb6e6eacb07454458afd19270d01602c409ae8bee8791
+          source:
+            repository: openai-playground
+          version: v1
+        source: openai-playground
+      - 0154db36936007c6020102525812af8c96fcbaefb2879ef9543f83ae6a741640
+      - e55e2b6f0bf3131511378aef0809606612dd5c2b57cfb60358b9e472927812d9
+      - 6
+      - false

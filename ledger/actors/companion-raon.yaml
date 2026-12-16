@@ -1,64 +1,472 @@
-{
-"image_versions":{"columns":["image_id","image_version","source_path","image_sha256","image_width","image_height","published_path"],"rows":[
-["sprite.image.characters.raon.field.v1","v1","assets/characters/raon/animations/field/field-v1.png","b7c29c1b86982d75d026ea8fc1ba5401b1bc1cc534fcd573b4c6c70c63dde727",2048,3072,"/registered-assets/assets/characters/raon/animations/field/field-v1.png"]
-]},
-"sprite_action_bindings":{"columns":["profile_id","context","action","animation_id","sheet_version","clip_id","playback_fps","body_height","scale_ratio","fixed_frame_index"],"rows":[
-["raon","story","idle","character.raon.field","v1","idle.down_right",3,"689","1",null],
-["raon","story","walk","character.raon.field","v1","walk.down_right",6,"489","1",null]
-]},
-"sprite_clip_frames":{"columns":["animation_id","sheet_version","clip_id","frame_index","frame_id","duration_ms"],"rows":[
-["character.raon.field","v1","idle.down_right",0,"idle.0",167],
-["character.raon.field","v1","idle.down_right",1,"idle.0",166],
-["character.raon.field","v1","idle.down_right",2,"idle.1",167],
-["character.raon.field","v1","idle.down_right",3,"idle.1",167],
-["character.raon.field","v1","idle.down_right",4,"idle.2",166],
-["character.raon.field","v1","idle.down_right",5,"idle.2",167],
-["character.raon.field","v1","idle.down_right",6,"idle.3",167],
-["character.raon.field","v1","idle.down_right",7,"idle.3",166],
-["character.raon.field","v1","idle.down_right",8,"idle.4",167],
-["character.raon.field","v1","idle.down_right",9,"idle.4",167],
-["character.raon.field","v1","idle.down_right",10,"idle.5",166],
-["character.raon.field","v1","idle.down_right",11,"idle.5",167],
-["character.raon.field","v1","walk.down_right",0,"walk.0",167],
-["character.raon.field","v1","walk.down_right",1,"walk.1",166],
-["character.raon.field","v1","walk.down_right",2,"walk.2",167],
-["character.raon.field","v1","walk.down_right",3,"walk.3",167],
-["character.raon.field","v1","walk.down_right",4,"walk.4",166],
-["character.raon.field","v1","walk.down_right",5,"walk.5",167],
-["character.raon.field","v1","walk.down_right",6,"walk.6",167],
-["character.raon.field","v1","walk.down_right",7,"walk.7",166],
-["character.raon.field","v1","walk.down_right",8,"walk.8",167],
-["character.raon.field","v1","walk.down_right",9,"walk.9",167]
-]},
-"sprite_clips":{"columns":["animation_id","sheet_version","clip_id","clip_order","action","direction","loop","next_clip_id"],"rows":[
-["character.raon.field","v1","idle.down_right",0,"idle","down_right",true,null],
-["character.raon.field","v1","walk.down_right",1,"walk","down_right",true,null]
-]},
-"sprite_frames":{"columns":["animation_id","sheet_version","frame_id","frame_order","rect_x","rect_y","width","height","anchor_x","anchor_y"],"rows":[
-["character.raon.field","v1","idle.0",0,0,0,512,768,"263","717"],
-["character.raon.field","v1","idle.1",1,512,0,512,768,"263","717"],
-["character.raon.field","v1","idle.2",2,1024,0,512,768,"263","717"],
-["character.raon.field","v1","idle.3",3,1536,0,512,768,"263","717"],
-["character.raon.field","v1","idle.4",4,0,768,512,768,"263","717"],
-["character.raon.field","v1","idle.5",5,512,768,512,768,"263","717"],
-["character.raon.field","v1","walk.0",6,1024,768,512,768,"256","592"],
-["character.raon.field","v1","walk.1",7,1536,768,512,768,"256","594"],
-["character.raon.field","v1","walk.2",8,0,1536,512,768,"256","599"],
-["character.raon.field","v1","walk.3",9,512,1536,512,768,"256","599"],
-["character.raon.field","v1","walk.4",10,1024,1536,512,768,"256","591"],
-["character.raon.field","v1","walk.5",11,1536,1536,512,768,"256","583"],
-["character.raon.field","v1","walk.6",12,0,2304,512,768,"256","602"],
-["character.raon.field","v1","walk.7",13,512,2304,512,768,"256","608"],
-["character.raon.field","v1","walk.8",14,1024,2304,512,768,"256","609"],
-["character.raon.field","v1","walk.9",15,1536,2304,512,768,"256","603"]
-]},
-"sprite_markers":{"columns":["animation_id","sheet_version","clip_id","frame_index","marker_type","marker_order"],"rows":[
-
-]},
-"sprite_profiles":{"columns":["profile_id","actor_kind","display_name","artwork_direction","retired"],"rows":[
-["raon","companion","라온","down_right",false]
-]},
-"sprite_sheet_versions":{"columns":["animation_id","sheet_version","image_id","image_version","metadata_path","source_metadata","metadata_sha256","source_sha256","fps","has_markers"],"rows":[
-["character.raon.field","v1","sprite.image.characters.raon.field.v1","v1","assets/characters/raon/animations/field/field-v1.animation.json",{"actorId":"raon","clips":{"idle":{"bodyHeight":689,"fps":3},"walk":{"bodyHeight":489,"fps":6}},"direction":"down_right","displayName":"라온","gameBodyHeight":80,"referenceBodyHeight":689,"registration":{"managementId":"sprite.source.characters.raon.field.v1","sha256":"a5c6d4770d59a904d4971fce13be5fc01a0ae0f8d7080af16096f012d6e315a8","source":{"operation":"동작별 기준 높이와 원본 프레임 번호","path":"assets/characters/raon/animations/field/field-v1.animation.json","repository":"slime-assets"},"version":"v1"},"sourceFrames":[12,20,28,36,44,52,12,16,20,24,28,32,36,40,44,48]},"587b74145570a9d64892034aa1381bde5f371f18286c412a8154a0f687e6e977","ea1a1ec77ddc30e7d8901d574bb4a8b6dfe8a2a991da0e064f332e2a1a7885d6",6,false]
-]}
-}
+image_versions:
+  columns:
+    - image_id
+    - image_version
+    - source_path
+    - image_sha256
+    - image_width
+    - image_height
+    - published_path
+  rows:
+    - - sprite.image.characters.raon.field.v1
+      - v1
+      - assets/characters/raon/animations/field/field-v1.png
+      - b7c29c1b86982d75d026ea8fc1ba5401b1bc1cc534fcd573b4c6c70c63dde727
+      - 2048
+      - 3072
+      - /registered-assets/assets/characters/raon/animations/field/field-v1.png
+sprite_action_bindings:
+  columns:
+    - profile_id
+    - context
+    - action
+    - animation_id
+    - sheet_version
+    - clip_id
+    - playback_fps
+    - body_height
+    - scale_ratio
+    - fixed_frame_index
+  rows:
+    - - raon
+      - story
+      - idle
+      - character.raon.field
+      - v1
+      - idle.down_right
+      - 3
+      - '689'
+      - '1'
+      - null
+    - - raon
+      - story
+      - walk
+      - character.raon.field
+      - v1
+      - walk.down_right
+      - 6
+      - '489'
+      - '1'
+      - null
+sprite_clip_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - frame_id
+    - duration_ms
+  rows:
+    - - character.raon.field
+      - v1
+      - idle.down_right
+      - 0
+      - idle.0
+      - 167
+    - - character.raon.field
+      - v1
+      - idle.down_right
+      - 1
+      - idle.0
+      - 166
+    - - character.raon.field
+      - v1
+      - idle.down_right
+      - 2
+      - idle.1
+      - 167
+    - - character.raon.field
+      - v1
+      - idle.down_right
+      - 3
+      - idle.1
+      - 167
+    - - character.raon.field
+      - v1
+      - idle.down_right
+      - 4
+      - idle.2
+      - 166
+    - - character.raon.field
+      - v1
+      - idle.down_right
+      - 5
+      - idle.2
+      - 167
+    - - character.raon.field
+      - v1
+      - idle.down_right
+      - 6
+      - idle.3
+      - 167
+    - - character.raon.field
+      - v1
+      - idle.down_right
+      - 7
+      - idle.3
+      - 166
+    - - character.raon.field
+      - v1
+      - idle.down_right
+      - 8
+      - idle.4
+      - 167
+    - - character.raon.field
+      - v1
+      - idle.down_right
+      - 9
+      - idle.4
+      - 167
+    - - character.raon.field
+      - v1
+      - idle.down_right
+      - 10
+      - idle.5
+      - 166
+    - - character.raon.field
+      - v1
+      - idle.down_right
+      - 11
+      - idle.5
+      - 167
+    - - character.raon.field
+      - v1
+      - walk.down_right
+      - 0
+      - walk.0
+      - 167
+    - - character.raon.field
+      - v1
+      - walk.down_right
+      - 1
+      - walk.1
+      - 166
+    - - character.raon.field
+      - v1
+      - walk.down_right
+      - 2
+      - walk.2
+      - 167
+    - - character.raon.field
+      - v1
+      - walk.down_right
+      - 3
+      - walk.3
+      - 167
+    - - character.raon.field
+      - v1
+      - walk.down_right
+      - 4
+      - walk.4
+      - 166
+    - - character.raon.field
+      - v1
+      - walk.down_right
+      - 5
+      - walk.5
+      - 167
+    - - character.raon.field
+      - v1
+      - walk.down_right
+      - 6
+      - walk.6
+      - 167
+    - - character.raon.field
+      - v1
+      - walk.down_right
+      - 7
+      - walk.7
+      - 166
+    - - character.raon.field
+      - v1
+      - walk.down_right
+      - 8
+      - walk.8
+      - 167
+    - - character.raon.field
+      - v1
+      - walk.down_right
+      - 9
+      - walk.9
+      - 167
+sprite_clips:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - clip_order
+    - action
+    - direction
+    - loop
+    - next_clip_id
+  rows:
+    - - character.raon.field
+      - v1
+      - idle.down_right
+      - 0
+      - idle
+      - down_right
+      - true
+      - null
+    - - character.raon.field
+      - v1
+      - walk.down_right
+      - 1
+      - walk
+      - down_right
+      - true
+      - null
+sprite_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - frame_id
+    - frame_order
+    - rect_x
+    - rect_y
+    - width
+    - height
+    - anchor_x
+    - anchor_y
+  rows:
+    - - character.raon.field
+      - v1
+      - idle.0
+      - 0
+      - 0
+      - 0
+      - 512
+      - 768
+      - '263'
+      - '717'
+    - - character.raon.field
+      - v1
+      - idle.1
+      - 1
+      - 512
+      - 0
+      - 512
+      - 768
+      - '263'
+      - '717'
+    - - character.raon.field
+      - v1
+      - idle.2
+      - 2
+      - 1024
+      - 0
+      - 512
+      - 768
+      - '263'
+      - '717'
+    - - character.raon.field
+      - v1
+      - idle.3
+      - 3
+      - 1536
+      - 0
+      - 512
+      - 768
+      - '263'
+      - '717'
+    - - character.raon.field
+      - v1
+      - idle.4
+      - 4
+      - 0
+      - 768
+      - 512
+      - 768
+      - '263'
+      - '717'
+    - - character.raon.field
+      - v1
+      - idle.5
+      - 5
+      - 512
+      - 768
+      - 512
+      - 768
+      - '263'
+      - '717'
+    - - character.raon.field
+      - v1
+      - walk.0
+      - 6
+      - 1024
+      - 768
+      - 512
+      - 768
+      - '256'
+      - '592'
+    - - character.raon.field
+      - v1
+      - walk.1
+      - 7
+      - 1536
+      - 768
+      - 512
+      - 768
+      - '256'
+      - '594'
+    - - character.raon.field
+      - v1
+      - walk.2
+      - 8
+      - 0
+      - 1536
+      - 512
+      - 768
+      - '256'
+      - '599'
+    - - character.raon.field
+      - v1
+      - walk.3
+      - 9
+      - 512
+      - 1536
+      - 512
+      - 768
+      - '256'
+      - '599'
+    - - character.raon.field
+      - v1
+      - walk.4
+      - 10
+      - 1024
+      - 1536
+      - 512
+      - 768
+      - '256'
+      - '591'
+    - - character.raon.field
+      - v1
+      - walk.5
+      - 11
+      - 1536
+      - 1536
+      - 512
+      - 768
+      - '256'
+      - '583'
+    - - character.raon.field
+      - v1
+      - walk.6
+      - 12
+      - 0
+      - 2304
+      - 512
+      - 768
+      - '256'
+      - '602'
+    - - character.raon.field
+      - v1
+      - walk.7
+      - 13
+      - 512
+      - 2304
+      - 512
+      - 768
+      - '256'
+      - '608'
+    - - character.raon.field
+      - v1
+      - walk.8
+      - 14
+      - 1024
+      - 2304
+      - 512
+      - 768
+      - '256'
+      - '609'
+    - - character.raon.field
+      - v1
+      - walk.9
+      - 15
+      - 1536
+      - 2304
+      - 512
+      - 768
+      - '256'
+      - '603'
+sprite_markers:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - marker_type
+    - marker_order
+  rows: []
+sprite_profiles:
+  columns:
+    - profile_id
+    - actor_kind
+    - display_name
+    - artwork_direction
+    - retired
+  rows:
+    - - raon
+      - companion
+      - 라온
+      - down_right
+      - false
+sprite_sheet_versions:
+  columns:
+    - animation_id
+    - sheet_version
+    - image_id
+    - image_version
+    - metadata_path
+    - source_metadata
+    - metadata_sha256
+    - source_sha256
+    - fps
+    - has_markers
+  rows:
+    - - character.raon.field
+      - v1
+      - sprite.image.characters.raon.field.v1
+      - v1
+      - assets/characters/raon/animations/field/field-v1.animation.json
+      - actorId: raon
+        clips:
+          idle:
+            bodyHeight: 689
+            fps: 3
+          walk:
+            bodyHeight: 489
+            fps: 6
+        direction: down_right
+        displayName: 라온
+        gameBodyHeight: 80
+        referenceBodyHeight: 689
+        registration:
+          managementId: sprite.source.characters.raon.field.v1
+          sha256: a5c6d4770d59a904d4971fce13be5fc01a0ae0f8d7080af16096f012d6e315a8
+          source:
+            operation: 동작별 기준 높이와 원본 프레임 번호
+            path: assets/characters/raon/animations/field/field-v1.animation.json
+            repository: slime-assets
+          version: v1
+        sourceFrames:
+        - 12
+        - 20
+        - 28
+        - 36
+        - 44
+        - 52
+        - 12
+        - 16
+        - 20
+        - 24
+        - 28
+        - 32
+        - 36
+        - 40
+        - 44
+        - 48
+      - 587b74145570a9d64892034aa1381bde5f371f18286c412a8154a0f687e6e977
+      - ea1a1ec77ddc30e7d8901d574bb4a8b6dfe8a2a991da0e064f332e2a1a7885d6
+      - 6
+      - false

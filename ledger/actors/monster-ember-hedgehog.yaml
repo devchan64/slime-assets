@@ -1,119 +1,947 @@
-{
-"image_versions":{"columns":["image_id","image_version","source_path","image_sha256","image_width","image_height","published_path"],"rows":[
-["image.monsters.ember-hedgehog.idle","v1","assets/sprites/monsters/standing-v1/down-left-v1/ember-hedgehog-idle-v1.png","732f29efdaf7d290f840532e4cbf06294888d1d5ba20ad0b4fa5a3970406b303",1774,887,"/registered-assets/assets/sprites/monsters/standing-v1/down-left-v1/ember-hedgehog-idle-v1.png"],
-["sprite.monster.ember-hedgehog.attack.v2.image","v2-edit-2026-12-13_22-26-28-3a605c0e-edit-2026-12-14_15-27-18-d066fcad","assets/sprites/monsters/registered/ember-hedgehog/attack-v2/sheet.png","e27a17d40f3aaedc36312fdc833e6e42f57c44fa09e6e8f78e83941ca9aa7225",1830,755,"/registered-assets/assets/sprites/monsters/registered/ember-hedgehog/attack-v2/sheet.png"],
-["sprite.monster.ember-hedgehog.hurt.v1.image","v1-edit-2026-12-14_15-27-20-bc07fd28","assets/sprites/monsters/registered/ember-hedgehog/hurt-v1/sheet.png","130f4e6ced7e1c8a5e0a85aed95c37dcd79e3dd4f0e890e57498380e5dca60dc",1960,907,"/registered-assets/assets/sprites/monsters/registered/ember-hedgehog/hurt-v1/sheet.png"],
-["sprite.monster.ember-hedgehog.idle.v1.image","v1","assets/sprites/monsters/registered/ember-hedgehog/idle-v1/sheet.png","67b9417c7c0b23f44907ce22ab47392d15b0f364e61190b8a402f0ae2d255bc5",1716,793,"/registered-assets/assets/sprites/monsters/registered/ember-hedgehog/idle-v1/sheet.png"],
-["sprite.monster.ember-hedgehog.ready.v1.image","v1-edit-2026-12-14_15-27-16-7a6ccc4d","assets/sprites/monsters/registered/ember-hedgehog/ready-v1/sheet.png","c5fd354f3fe43e649a5452217162a032191373582e16ce47182a7d0f7fe88ec5",1860,798,"/registered-assets/assets/sprites/monsters/registered/ember-hedgehog/ready-v1/sheet.png"]
-]},
-"sprite_action_bindings":{"columns":["profile_id","context","action","animation_id","sheet_version","clip_id","playback_fps","body_height","scale_ratio","fixed_frame_index"],"rows":[
-["ember-hedgehog","battle","attack","monster.ember-hedgehog.attack","v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad","attack.down_left",null,"283.5","1",null],
-["ember-hedgehog","battle","hurt","monster.ember-hedgehog.hurt","v1.edit-2026-12-14_15-27-20-bc07fd28","hurt.down_left",null,"339","1",null],
-["ember-hedgehog","battle","ready","monster.ember-hedgehog.ready","v1.edit-2026-12-14_15-27-16-7a6ccc4d","ready.down_left",null,"297","1",null],
-["ember-hedgehog","field","idle","monster.ember-hedgehog.idle","v1.placement-v1","idle.down_left",6,"300.75","1",null]
-]},
-"sprite_clip_frames":{"columns":["animation_id","sheet_version","clip_id","frame_index","frame_id","duration_ms"],"rows":[
-["monster.ember-hedgehog.attack","v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad","attack.down_left",0,"frame.0",167],
-["monster.ember-hedgehog.attack","v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad","attack.down_left",1,"frame.1",166],
-["monster.ember-hedgehog.attack","v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad","attack.down_left",2,"frame.2",167],
-["monster.ember-hedgehog.attack","v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad","attack.down_left",3,"frame.3",167],
-["monster.ember-hedgehog.attack","v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad","attack.down_left",4,"frame.4",166],
-["monster.ember-hedgehog.attack","v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad","attack.down_left",5,"frame.5",167],
-["monster.ember-hedgehog.attack","v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad","attack.down_left",6,"frame.6",167],
-["monster.ember-hedgehog.attack","v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad","attack.down_left",7,"frame.7",166],
-["monster.ember-hedgehog.hurt","v1.edit-2026-12-14_15-27-20-bc07fd28","hurt.down_left",0,"frame.0",167],
-["monster.ember-hedgehog.hurt","v1.edit-2026-12-14_15-27-20-bc07fd28","hurt.down_left",1,"frame.1",166],
-["monster.ember-hedgehog.hurt","v1.edit-2026-12-14_15-27-20-bc07fd28","hurt.down_left",2,"frame.2",167],
-["monster.ember-hedgehog.hurt","v1.edit-2026-12-14_15-27-20-bc07fd28","hurt.down_left",3,"frame.3",167],
-["monster.ember-hedgehog.hurt","v1.edit-2026-12-14_15-27-20-bc07fd28","hurt.down_left",4,"frame.4",166],
-["monster.ember-hedgehog.hurt","v1.edit-2026-12-14_15-27-20-bc07fd28","hurt.down_left",5,"frame.5",167],
-["monster.ember-hedgehog.hurt","v1.edit-2026-12-14_15-27-20-bc07fd28","hurt.down_left",6,"frame.6",167],
-["monster.ember-hedgehog.hurt","v1.edit-2026-12-14_15-27-20-bc07fd28","hurt.down_left",7,"frame.7",166],
-["monster.ember-hedgehog.idle","1.imagegen-eight-frames.6fps","idle.down_left",0,"down_left.0",167],
-["monster.ember-hedgehog.idle","1.imagegen-eight-frames.6fps","idle.down_left",1,"down_left.1",166],
-["monster.ember-hedgehog.idle","1.imagegen-eight-frames.6fps","idle.down_left",2,"down_left.2",167],
-["monster.ember-hedgehog.idle","1.imagegen-eight-frames.6fps","idle.down_left",3,"down_left.3",167],
-["monster.ember-hedgehog.idle","1.imagegen-eight-frames.6fps","idle.down_left",4,"down_left.4",166],
-["monster.ember-hedgehog.idle","1.imagegen-eight-frames.6fps","idle.down_left",5,"down_left.5",167],
-["monster.ember-hedgehog.idle","1.imagegen-eight-frames.6fps","idle.down_left",6,"down_left.6",167],
-["monster.ember-hedgehog.idle","1.imagegen-eight-frames.6fps","idle.down_left",7,"down_left.7",166],
-["monster.ember-hedgehog.idle","v1.placement-v1","idle.down_left",0,"frame.0",167],
-["monster.ember-hedgehog.idle","v1.placement-v1","idle.down_left",1,"frame.1",166],
-["monster.ember-hedgehog.idle","v1.placement-v1","idle.down_left",2,"frame.2",167],
-["monster.ember-hedgehog.idle","v1.placement-v1","idle.down_left",3,"frame.3",167],
-["monster.ember-hedgehog.idle","v1.placement-v1","idle.down_left",4,"frame.4",166],
-["monster.ember-hedgehog.idle","v1.placement-v1","idle.down_left",5,"frame.5",167],
-["monster.ember-hedgehog.idle","v1.placement-v1","idle.down_left",6,"frame.6",167],
-["monster.ember-hedgehog.idle","v1.placement-v1","idle.down_left",7,"frame.7",166],
-["monster.ember-hedgehog.ready","v1.edit-2026-12-14_15-27-16-7a6ccc4d","ready.down_left",0,"frame.0",167],
-["monster.ember-hedgehog.ready","v1.edit-2026-12-14_15-27-16-7a6ccc4d","ready.down_left",1,"frame.1",166],
-["monster.ember-hedgehog.ready","v1.edit-2026-12-14_15-27-16-7a6ccc4d","ready.down_left",2,"frame.2",167],
-["monster.ember-hedgehog.ready","v1.edit-2026-12-14_15-27-16-7a6ccc4d","ready.down_left",3,"frame.3",167],
-["monster.ember-hedgehog.ready","v1.edit-2026-12-14_15-27-16-7a6ccc4d","ready.down_left",4,"frame.4",166],
-["monster.ember-hedgehog.ready","v1.edit-2026-12-14_15-27-16-7a6ccc4d","ready.down_left",5,"frame.5",167],
-["monster.ember-hedgehog.ready","v1.edit-2026-12-14_15-27-16-7a6ccc4d","ready.down_left",6,"frame.6",167],
-["monster.ember-hedgehog.ready","v1.edit-2026-12-14_15-27-16-7a6ccc4d","ready.down_left",7,"frame.7",166]
-]},
-"sprite_clips":{"columns":["animation_id","sheet_version","clip_id","clip_order","action","direction","loop","next_clip_id"],"rows":[
-["monster.ember-hedgehog.attack","v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad","attack.down_left",0,"attack","down_left",false,null],
-["monster.ember-hedgehog.hurt","v1.edit-2026-12-14_15-27-20-bc07fd28","hurt.down_left",0,"hurt","down_left",false,null],
-["monster.ember-hedgehog.idle","1.imagegen-eight-frames.6fps","idle.down_left",0,"idle","down_left",true,null],
-["monster.ember-hedgehog.idle","v1.placement-v1","idle.down_left",0,"idle","down_left",true,null],
-["monster.ember-hedgehog.ready","v1.edit-2026-12-14_15-27-16-7a6ccc4d","ready.down_left",0,"ready","down_left",true,null]
-]},
-"sprite_frames":{"columns":["animation_id","sheet_version","frame_id","frame_order","rect_x","rect_y","width","height","anchor_x","anchor_y"],"rows":[
-["monster.ember-hedgehog.attack","v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad","frame.0",0,0,0,434,378,"243","357"],
-["monster.ember-hedgehog.attack","v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad","frame.1",1,434,0,446,340,"249","319"],
-["monster.ember-hedgehog.attack","v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad","frame.2",2,880,0,447,340,"249","319"],
-["monster.ember-hedgehog.attack","v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad","frame.3",3,1327,0,469,358,"260","337"],
-["monster.ember-hedgehog.attack","v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad","frame.4",4,0,378,488,347,"270","326"],
-["monster.ember-hedgehog.attack","v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad","frame.5",5,488,378,456,360,"254","339"],
-["monster.ember-hedgehog.attack","v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad","frame.6",6,944,378,450,369,"251","348"],
-["monster.ember-hedgehog.attack","v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad","frame.7",7,1394,378,436,377,"244","356"],
-["monster.ember-hedgehog.hurt","v1.edit-2026-12-14_15-27-20-bc07fd28","frame.0",0,0,0,501,452,"272.5","406"],
-["monster.ember-hedgehog.hurt","v1.edit-2026-12-14_15-27-20-bc07fd28","frame.1",1,501,0,493,441,"272.5","406"],
-["monster.ember-hedgehog.hurt","v1.edit-2026-12-14_15-27-20-bc07fd28","frame.2",2,994,0,476,451,"272.5","406"],
-["monster.ember-hedgehog.hurt","v1.edit-2026-12-14_15-27-20-bc07fd28","frame.3",3,1470,0,455,437,"272.5","406"],
-["monster.ember-hedgehog.hurt","v1.edit-2026-12-14_15-27-20-bc07fd28","frame.4",4,0,452,454,426,"272.5","409"],
-["monster.ember-hedgehog.hurt","v1.edit-2026-12-14_15-27-20-bc07fd28","frame.5",5,454,452,480,445,"272.5","409"],
-["monster.ember-hedgehog.hurt","v1.edit-2026-12-14_15-27-20-bc07fd28","frame.6",6,934,452,514,445,"272.5","409"],
-["monster.ember-hedgehog.hurt","v1.edit-2026-12-14_15-27-20-bc07fd28","frame.7",7,1448,452,512,455,"272.5","409"],
-["monster.ember-hedgehog.idle","1.imagegen-eight-frames.6fps","down_left.0",0,0,0,444,444,"244","408"],
-["monster.ember-hedgehog.idle","1.imagegen-eight-frames.6fps","down_left.1",1,444,0,443,444,"238.5","408"],
-["monster.ember-hedgehog.idle","1.imagegen-eight-frames.6fps","down_left.2",2,887,0,443,444,"230.5","408"],
-["monster.ember-hedgehog.idle","1.imagegen-eight-frames.6fps","down_left.3",3,1330,0,444,444,"235","408"],
-["monster.ember-hedgehog.idle","1.imagegen-eight-frames.6fps","down_left.4",4,0,444,444,443,"244","403"],
-["monster.ember-hedgehog.idle","1.imagegen-eight-frames.6fps","down_left.5",5,444,444,443,443,"239","403"],
-["monster.ember-hedgehog.idle","1.imagegen-eight-frames.6fps","down_left.6",6,887,444,443,443,"238","403"],
-["monster.ember-hedgehog.idle","1.imagegen-eight-frames.6fps","down_left.7",7,1330,444,444,443,"235","403"],
-["monster.ember-hedgehog.idle","v1.placement-v1","frame.0",0,0,0,429,401,"215","356"],
-["monster.ember-hedgehog.idle","v1.placement-v1","frame.1",1,429,0,429,401,"215","356"],
-["monster.ember-hedgehog.idle","v1.placement-v1","frame.2",2,858,0,429,401,"215","356"],
-["monster.ember-hedgehog.idle","v1.placement-v1","frame.3",3,1287,0,429,401,"215","356"],
-["monster.ember-hedgehog.idle","v1.placement-v1","frame.4",4,0,401,429,392,"215","347"],
-["monster.ember-hedgehog.idle","v1.placement-v1","frame.5",5,429,401,429,392,"215","347"],
-["monster.ember-hedgehog.idle","v1.placement-v1","frame.6",6,858,401,429,392,"215","347"],
-["monster.ember-hedgehog.idle","v1.placement-v1","frame.7",7,1287,401,429,392,"215","347"],
-["monster.ember-hedgehog.ready","v1.edit-2026-12-14_15-27-16-7a6ccc4d","frame.0",0,0,0,461,396,"248","365"],
-["monster.ember-hedgehog.ready","v1.edit-2026-12-14_15-27-16-7a6ccc4d","frame.1",1,461,0,458,397,"247.87","367"],
-["monster.ember-hedgehog.ready","v1.edit-2026-12-14_15-27-16-7a6ccc4d","frame.2",2,919,0,467,395,"253.93","364"],
-["monster.ember-hedgehog.ready","v1.edit-2026-12-14_15-27-16-7a6ccc4d","frame.3",3,1386,0,468,398,"250.84","369"],
-["monster.ember-hedgehog.ready","v1.edit-2026-12-14_15-27-16-7a6ccc4d","frame.4",4,0,398,465,394,"250.53","366"],
-["monster.ember-hedgehog.ready","v1.edit-2026-12-14_15-27-16-7a6ccc4d","frame.5",5,465,398,464,398,"248.42","368"],
-["monster.ember-hedgehog.ready","v1.edit-2026-12-14_15-27-16-7a6ccc4d","frame.6",6,929,398,466,396,"252.81","368"],
-["monster.ember-hedgehog.ready","v1.edit-2026-12-14_15-27-16-7a6ccc4d","frame.7",7,1395,398,465,400,"250.57","369"]
-]},
-"sprite_markers":{"columns":["animation_id","sheet_version","clip_id","frame_index","marker_type","marker_order"],"rows":[
-
-]},
-"sprite_profiles":{"columns":["profile_id","actor_kind","display_name","artwork_direction","retired"],"rows":[
-["ember-hedgehog","monster","불씨고슴도치","down_left",false]
-]},
-"sprite_sheet_versions":{"columns":["animation_id","sheet_version","image_id","image_version","metadata_path","source_metadata","metadata_sha256","source_sha256","fps","has_markers"],"rows":[
-["monster.ember-hedgehog.attack","v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad","sprite.monster.ember-hedgehog.attack.v2.image","v2-edit-2026-12-13_22-26-28-3a605c0e-edit-2026-12-14_15-27-18-d066fcad","assets/sprites/monsters/registered/ember-hedgehog/attack-v2/sheet.animation.json",{"gameBodyHeight":40,"referenceBodyHeight":300.75,"registration":{"managementId":"sprite.monster.ember-hedgehog.attack.v2.source","sha256":"7ac0f1ea92f2c1b2088dd0ec29a94f1b7c270c414b027e7eece268ab26f2990b","source":{"repository":"openai-playground"},"version":"v2-edit-2026-12-13_22-26-28-3a605c0e-edit-2026-12-14_15-27-18-d066fcad"},"source":"openai-playground"},"7d528659c4f2d7b877585c27606b258f0723eb2c1ce61cfe656d0cfe5c18ce7e","e08ad783fa36c2407d5ca28361f7e902b96aede8273d28c968e8a195dc8b0ad2",6,false],
-["monster.ember-hedgehog.hurt","v1.edit-2026-12-14_15-27-20-bc07fd28","sprite.monster.ember-hedgehog.hurt.v1.image","v1-edit-2026-12-14_15-27-20-bc07fd28","assets/sprites/monsters/registered/ember-hedgehog/hurt-v1/sheet.animation.json",{"registration":{"managementId":"sprite.monster.ember-hedgehog.hurt.v1.source","sha256":"2796a80412578bdaa1167442b7e0d2591d924a71e1f19c49b46997e74212d6e8","source":{"repository":"openai-playground"},"version":"v1-edit-2026-12-14_15-27-20-bc07fd28"},"source":"openai-playground"},"716a6a7129fd62e460a7efe7dbb6c0c7f77bac39cb9e39bc86f399d7f4021b3e","748eb4937716d412784efc895cf509b7a5cb43fcdee9065a4aeee533c23a26b4",6,false],
-["monster.ember-hedgehog.idle","1.imagegen-eight-frames.6fps","image.monsters.ember-hedgehog.idle","v1","assets/sprites/monsters/standing-v1/down-left-v1/ember-hedgehog-idle-v1.animation.json",{"bodyReference":{"frameId":"down_left.0","headY":192},"fieldShadow":{"height":0.45,"kind":"ground","width":0.9},"gameBodyHeight":40,"referenceBodyHeight":333.0,"registration":{"managementId":"sprite.source.monster.ember-hedgehog.idle","sha256":"5aeb60bec7b585f6eef7f7d1b9285437e207c28a58e1794820b5e1d0e2186d43","source":{"animationId":"monster.ember-hedgehog.idle","referenceAnimationId":"monster.ember-hedgehog.idle","repository":"slime-assets"},"version":"v1-field-v1-ratio2-v1-anchor-v1"}},"8c761192c763664ad550117b4673a7d60ed0712bb8376fd3c4902768fe5ad87d","a93ccc80e9774b3e41e5c9bbe7b1ca34f50b731d4fe80f8aeae0fb534c718088",6,false],
-["monster.ember-hedgehog.idle","v1.placement-v1","sprite.monster.ember-hedgehog.idle.v1.image","v1","assets/sprites/monsters/registered/ember-hedgehog/idle-v1/sheet.animation.json",{"bodyReference":{"frameId":"frame.0","headY":166},"fieldShadow":{"height":0.45,"kind":"ground","width":0.9},"gameBodyHeight":40,"referenceBodyHeight":300.75,"registration":{"managementId":"sprite.monster.ember-hedgehog.idle.v1.source","sha256":"09dc05e46b906755feaf75c13c0c4517488009057db140829da45de6ed8e28ae","source":{"repository":"openai-playground"},"version":"v1-ratio2-v1-anchor-v1-placement-v1"},"source":"openai-playground"},"d9aee27c5cfb9df695b3f0ab4063524bd7d558f398e706b5fa1ea0a4bce1f95f","451df7a58354fcdf12fe6d5dff4725aab923f9a3f688949b3ea2c787a6ec65ac",6,false],
-["monster.ember-hedgehog.ready","v1.edit-2026-12-14_15-27-16-7a6ccc4d","sprite.monster.ember-hedgehog.ready.v1.image","v1-edit-2026-12-14_15-27-16-7a6ccc4d","assets/sprites/monsters/registered/ember-hedgehog/ready-v1/sheet.animation.json",{"registration":{"managementId":"sprite.monster.ember-hedgehog.ready.v1.source","sha256":"f2cc2034042ea85141bcc5914ccf2717d5501d752684f9ce1e823e90c8b8f963","source":{"repository":"openai-playground"},"version":"v1-edit-2026-12-14_15-27-16-7a6ccc4d"},"source":"openai-playground"},"c7b912d880de02db1a46d4a9e62d535fd0e2cd225e44d0ebd9f9b081046b1bd2","56348bb73b44a2be4b7b3be2e4c1c824034d2f7d10d5f45c17e5092d9c0f7748",6,false]
-]}
-}
+image_versions:
+  columns:
+    - image_id
+    - image_version
+    - source_path
+    - image_sha256
+    - image_width
+    - image_height
+    - published_path
+  rows:
+    - - image.monsters.ember-hedgehog.idle
+      - v1
+      - assets/sprites/monsters/standing-v1/down-left-v1/ember-hedgehog-idle-v1.png
+      - 732f29efdaf7d290f840532e4cbf06294888d1d5ba20ad0b4fa5a3970406b303
+      - 1774
+      - 887
+      - /registered-assets/assets/sprites/monsters/standing-v1/down-left-v1/ember-hedgehog-idle-v1.png
+    - - sprite.monster.ember-hedgehog.attack.v2.image
+      - v2-edit-2026-12-13_22-26-28-3a605c0e-edit-2026-12-14_15-27-18-d066fcad
+      - assets/sprites/monsters/registered/ember-hedgehog/attack-v2/sheet.png
+      - e27a17d40f3aaedc36312fdc833e6e42f57c44fa09e6e8f78e83941ca9aa7225
+      - 1830
+      - 755
+      - /registered-assets/assets/sprites/monsters/registered/ember-hedgehog/attack-v2/sheet.png
+    - - sprite.monster.ember-hedgehog.hurt.v1.image
+      - v1-edit-2026-12-14_15-27-20-bc07fd28
+      - assets/sprites/monsters/registered/ember-hedgehog/hurt-v1/sheet.png
+      - 130f4e6ced7e1c8a5e0a85aed95c37dcd79e3dd4f0e890e57498380e5dca60dc
+      - 1960
+      - 907
+      - /registered-assets/assets/sprites/monsters/registered/ember-hedgehog/hurt-v1/sheet.png
+    - - sprite.monster.ember-hedgehog.idle.v1.image
+      - v1
+      - assets/sprites/monsters/registered/ember-hedgehog/idle-v1/sheet.png
+      - 67b9417c7c0b23f44907ce22ab47392d15b0f364e61190b8a402f0ae2d255bc5
+      - 1716
+      - 793
+      - /registered-assets/assets/sprites/monsters/registered/ember-hedgehog/idle-v1/sheet.png
+    - - sprite.monster.ember-hedgehog.ready.v1.image
+      - v1-edit-2026-12-14_15-27-16-7a6ccc4d
+      - assets/sprites/monsters/registered/ember-hedgehog/ready-v1/sheet.png
+      - c5fd354f3fe43e649a5452217162a032191373582e16ce47182a7d0f7fe88ec5
+      - 1860
+      - 798
+      - /registered-assets/assets/sprites/monsters/registered/ember-hedgehog/ready-v1/sheet.png
+sprite_action_bindings:
+  columns:
+    - profile_id
+    - context
+    - action
+    - animation_id
+    - sheet_version
+    - clip_id
+    - playback_fps
+    - body_height
+    - scale_ratio
+    - fixed_frame_index
+  rows:
+    - - ember-hedgehog
+      - battle
+      - attack
+      - monster.ember-hedgehog.attack
+      - v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad
+      - attack.down_left
+      - null
+      - '283.5'
+      - '1'
+      - null
+    - - ember-hedgehog
+      - battle
+      - hurt
+      - monster.ember-hedgehog.hurt
+      - v1.edit-2026-12-14_15-27-20-bc07fd28
+      - hurt.down_left
+      - null
+      - '339'
+      - '1'
+      - null
+    - - ember-hedgehog
+      - battle
+      - ready
+      - monster.ember-hedgehog.ready
+      - v1.edit-2026-12-14_15-27-16-7a6ccc4d
+      - ready.down_left
+      - null
+      - '297'
+      - '1'
+      - null
+    - - ember-hedgehog
+      - field
+      - idle
+      - monster.ember-hedgehog.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 6
+      - '300.75'
+      - '1'
+      - null
+sprite_clip_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - frame_id
+    - duration_ms
+  rows:
+    - - monster.ember-hedgehog.attack
+      - v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.ember-hedgehog.attack
+      - v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad
+      - attack.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.ember-hedgehog.attack
+      - v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad
+      - attack.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.ember-hedgehog.attack
+      - v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad
+      - attack.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.ember-hedgehog.attack
+      - v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad
+      - attack.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.ember-hedgehog.attack
+      - v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad
+      - attack.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.ember-hedgehog.attack
+      - v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad
+      - attack.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.ember-hedgehog.attack
+      - v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad
+      - attack.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.ember-hedgehog.hurt
+      - v1.edit-2026-12-14_15-27-20-bc07fd28
+      - hurt.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.ember-hedgehog.hurt
+      - v1.edit-2026-12-14_15-27-20-bc07fd28
+      - hurt.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.ember-hedgehog.hurt
+      - v1.edit-2026-12-14_15-27-20-bc07fd28
+      - hurt.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.ember-hedgehog.hurt
+      - v1.edit-2026-12-14_15-27-20-bc07fd28
+      - hurt.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.ember-hedgehog.hurt
+      - v1.edit-2026-12-14_15-27-20-bc07fd28
+      - hurt.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.ember-hedgehog.hurt
+      - v1.edit-2026-12-14_15-27-20-bc07fd28
+      - hurt.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.ember-hedgehog.hurt
+      - v1.edit-2026-12-14_15-27-20-bc07fd28
+      - hurt.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.ember-hedgehog.hurt
+      - v1.edit-2026-12-14_15-27-20-bc07fd28
+      - hurt.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.ember-hedgehog.idle
+      - 1.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 0
+      - down_left.0
+      - 167
+    - - monster.ember-hedgehog.idle
+      - 1.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 1
+      - down_left.1
+      - 166
+    - - monster.ember-hedgehog.idle
+      - 1.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 2
+      - down_left.2
+      - 167
+    - - monster.ember-hedgehog.idle
+      - 1.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 3
+      - down_left.3
+      - 167
+    - - monster.ember-hedgehog.idle
+      - 1.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 4
+      - down_left.4
+      - 166
+    - - monster.ember-hedgehog.idle
+      - 1.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 5
+      - down_left.5
+      - 167
+    - - monster.ember-hedgehog.idle
+      - 1.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 6
+      - down_left.6
+      - 167
+    - - monster.ember-hedgehog.idle
+      - 1.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 7
+      - down_left.7
+      - 166
+    - - monster.ember-hedgehog.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.ember-hedgehog.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.ember-hedgehog.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.ember-hedgehog.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.ember-hedgehog.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.ember-hedgehog.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.ember-hedgehog.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.ember-hedgehog.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.ember-hedgehog.ready
+      - v1.edit-2026-12-14_15-27-16-7a6ccc4d
+      - ready.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.ember-hedgehog.ready
+      - v1.edit-2026-12-14_15-27-16-7a6ccc4d
+      - ready.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.ember-hedgehog.ready
+      - v1.edit-2026-12-14_15-27-16-7a6ccc4d
+      - ready.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.ember-hedgehog.ready
+      - v1.edit-2026-12-14_15-27-16-7a6ccc4d
+      - ready.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.ember-hedgehog.ready
+      - v1.edit-2026-12-14_15-27-16-7a6ccc4d
+      - ready.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.ember-hedgehog.ready
+      - v1.edit-2026-12-14_15-27-16-7a6ccc4d
+      - ready.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.ember-hedgehog.ready
+      - v1.edit-2026-12-14_15-27-16-7a6ccc4d
+      - ready.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.ember-hedgehog.ready
+      - v1.edit-2026-12-14_15-27-16-7a6ccc4d
+      - ready.down_left
+      - 7
+      - frame.7
+      - 166
+sprite_clips:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - clip_order
+    - action
+    - direction
+    - loop
+    - next_clip_id
+  rows:
+    - - monster.ember-hedgehog.attack
+      - v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
+    - - monster.ember-hedgehog.hurt
+      - v1.edit-2026-12-14_15-27-20-bc07fd28
+      - hurt.down_left
+      - 0
+      - hurt
+      - down_left
+      - false
+      - null
+    - - monster.ember-hedgehog.idle
+      - 1.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 0
+      - idle
+      - down_left
+      - true
+      - null
+    - - monster.ember-hedgehog.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 0
+      - idle
+      - down_left
+      - true
+      - null
+    - - monster.ember-hedgehog.ready
+      - v1.edit-2026-12-14_15-27-16-7a6ccc4d
+      - ready.down_left
+      - 0
+      - ready
+      - down_left
+      - true
+      - null
+sprite_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - frame_id
+    - frame_order
+    - rect_x
+    - rect_y
+    - width
+    - height
+    - anchor_x
+    - anchor_y
+  rows:
+    - - monster.ember-hedgehog.attack
+      - v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 434
+      - 378
+      - '243'
+      - '357'
+    - - monster.ember-hedgehog.attack
+      - v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad
+      - frame.1
+      - 1
+      - 434
+      - 0
+      - 446
+      - 340
+      - '249'
+      - '319'
+    - - monster.ember-hedgehog.attack
+      - v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad
+      - frame.2
+      - 2
+      - 880
+      - 0
+      - 447
+      - 340
+      - '249'
+      - '319'
+    - - monster.ember-hedgehog.attack
+      - v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad
+      - frame.3
+      - 3
+      - 1327
+      - 0
+      - 469
+      - 358
+      - '260'
+      - '337'
+    - - monster.ember-hedgehog.attack
+      - v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad
+      - frame.4
+      - 4
+      - 0
+      - 378
+      - 488
+      - 347
+      - '270'
+      - '326'
+    - - monster.ember-hedgehog.attack
+      - v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad
+      - frame.5
+      - 5
+      - 488
+      - 378
+      - 456
+      - 360
+      - '254'
+      - '339'
+    - - monster.ember-hedgehog.attack
+      - v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad
+      - frame.6
+      - 6
+      - 944
+      - 378
+      - 450
+      - 369
+      - '251'
+      - '348'
+    - - monster.ember-hedgehog.attack
+      - v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad
+      - frame.7
+      - 7
+      - 1394
+      - 378
+      - 436
+      - 377
+      - '244'
+      - '356'
+    - - monster.ember-hedgehog.hurt
+      - v1.edit-2026-12-14_15-27-20-bc07fd28
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 501
+      - 452
+      - '272.5'
+      - '406'
+    - - monster.ember-hedgehog.hurt
+      - v1.edit-2026-12-14_15-27-20-bc07fd28
+      - frame.1
+      - 1
+      - 501
+      - 0
+      - 493
+      - 441
+      - '272.5'
+      - '406'
+    - - monster.ember-hedgehog.hurt
+      - v1.edit-2026-12-14_15-27-20-bc07fd28
+      - frame.2
+      - 2
+      - 994
+      - 0
+      - 476
+      - 451
+      - '272.5'
+      - '406'
+    - - monster.ember-hedgehog.hurt
+      - v1.edit-2026-12-14_15-27-20-bc07fd28
+      - frame.3
+      - 3
+      - 1470
+      - 0
+      - 455
+      - 437
+      - '272.5'
+      - '406'
+    - - monster.ember-hedgehog.hurt
+      - v1.edit-2026-12-14_15-27-20-bc07fd28
+      - frame.4
+      - 4
+      - 0
+      - 452
+      - 454
+      - 426
+      - '272.5'
+      - '409'
+    - - monster.ember-hedgehog.hurt
+      - v1.edit-2026-12-14_15-27-20-bc07fd28
+      - frame.5
+      - 5
+      - 454
+      - 452
+      - 480
+      - 445
+      - '272.5'
+      - '409'
+    - - monster.ember-hedgehog.hurt
+      - v1.edit-2026-12-14_15-27-20-bc07fd28
+      - frame.6
+      - 6
+      - 934
+      - 452
+      - 514
+      - 445
+      - '272.5'
+      - '409'
+    - - monster.ember-hedgehog.hurt
+      - v1.edit-2026-12-14_15-27-20-bc07fd28
+      - frame.7
+      - 7
+      - 1448
+      - 452
+      - 512
+      - 455
+      - '272.5'
+      - '409'
+    - - monster.ember-hedgehog.idle
+      - 1.imagegen-eight-frames.6fps
+      - down_left.0
+      - 0
+      - 0
+      - 0
+      - 444
+      - 444
+      - '244'
+      - '408'
+    - - monster.ember-hedgehog.idle
+      - 1.imagegen-eight-frames.6fps
+      - down_left.1
+      - 1
+      - 444
+      - 0
+      - 443
+      - 444
+      - '238.5'
+      - '408'
+    - - monster.ember-hedgehog.idle
+      - 1.imagegen-eight-frames.6fps
+      - down_left.2
+      - 2
+      - 887
+      - 0
+      - 443
+      - 444
+      - '230.5'
+      - '408'
+    - - monster.ember-hedgehog.idle
+      - 1.imagegen-eight-frames.6fps
+      - down_left.3
+      - 3
+      - 1330
+      - 0
+      - 444
+      - 444
+      - '235'
+      - '408'
+    - - monster.ember-hedgehog.idle
+      - 1.imagegen-eight-frames.6fps
+      - down_left.4
+      - 4
+      - 0
+      - 444
+      - 444
+      - 443
+      - '244'
+      - '403'
+    - - monster.ember-hedgehog.idle
+      - 1.imagegen-eight-frames.6fps
+      - down_left.5
+      - 5
+      - 444
+      - 444
+      - 443
+      - 443
+      - '239'
+      - '403'
+    - - monster.ember-hedgehog.idle
+      - 1.imagegen-eight-frames.6fps
+      - down_left.6
+      - 6
+      - 887
+      - 444
+      - 443
+      - 443
+      - '238'
+      - '403'
+    - - monster.ember-hedgehog.idle
+      - 1.imagegen-eight-frames.6fps
+      - down_left.7
+      - 7
+      - 1330
+      - 444
+      - 444
+      - 443
+      - '235'
+      - '403'
+    - - monster.ember-hedgehog.idle
+      - v1.placement-v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 429
+      - 401
+      - '215'
+      - '356'
+    - - monster.ember-hedgehog.idle
+      - v1.placement-v1
+      - frame.1
+      - 1
+      - 429
+      - 0
+      - 429
+      - 401
+      - '215'
+      - '356'
+    - - monster.ember-hedgehog.idle
+      - v1.placement-v1
+      - frame.2
+      - 2
+      - 858
+      - 0
+      - 429
+      - 401
+      - '215'
+      - '356'
+    - - monster.ember-hedgehog.idle
+      - v1.placement-v1
+      - frame.3
+      - 3
+      - 1287
+      - 0
+      - 429
+      - 401
+      - '215'
+      - '356'
+    - - monster.ember-hedgehog.idle
+      - v1.placement-v1
+      - frame.4
+      - 4
+      - 0
+      - 401
+      - 429
+      - 392
+      - '215'
+      - '347'
+    - - monster.ember-hedgehog.idle
+      - v1.placement-v1
+      - frame.5
+      - 5
+      - 429
+      - 401
+      - 429
+      - 392
+      - '215'
+      - '347'
+    - - monster.ember-hedgehog.idle
+      - v1.placement-v1
+      - frame.6
+      - 6
+      - 858
+      - 401
+      - 429
+      - 392
+      - '215'
+      - '347'
+    - - monster.ember-hedgehog.idle
+      - v1.placement-v1
+      - frame.7
+      - 7
+      - 1287
+      - 401
+      - 429
+      - 392
+      - '215'
+      - '347'
+    - - monster.ember-hedgehog.ready
+      - v1.edit-2026-12-14_15-27-16-7a6ccc4d
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 461
+      - 396
+      - '248'
+      - '365'
+    - - monster.ember-hedgehog.ready
+      - v1.edit-2026-12-14_15-27-16-7a6ccc4d
+      - frame.1
+      - 1
+      - 461
+      - 0
+      - 458
+      - 397
+      - '247.87'
+      - '367'
+    - - monster.ember-hedgehog.ready
+      - v1.edit-2026-12-14_15-27-16-7a6ccc4d
+      - frame.2
+      - 2
+      - 919
+      - 0
+      - 467
+      - 395
+      - '253.93'
+      - '364'
+    - - monster.ember-hedgehog.ready
+      - v1.edit-2026-12-14_15-27-16-7a6ccc4d
+      - frame.3
+      - 3
+      - 1386
+      - 0
+      - 468
+      - 398
+      - '250.84'
+      - '369'
+    - - monster.ember-hedgehog.ready
+      - v1.edit-2026-12-14_15-27-16-7a6ccc4d
+      - frame.4
+      - 4
+      - 0
+      - 398
+      - 465
+      - 394
+      - '250.53'
+      - '366'
+    - - monster.ember-hedgehog.ready
+      - v1.edit-2026-12-14_15-27-16-7a6ccc4d
+      - frame.5
+      - 5
+      - 465
+      - 398
+      - 464
+      - 398
+      - '248.42'
+      - '368'
+    - - monster.ember-hedgehog.ready
+      - v1.edit-2026-12-14_15-27-16-7a6ccc4d
+      - frame.6
+      - 6
+      - 929
+      - 398
+      - 466
+      - 396
+      - '252.81'
+      - '368'
+    - - monster.ember-hedgehog.ready
+      - v1.edit-2026-12-14_15-27-16-7a6ccc4d
+      - frame.7
+      - 7
+      - 1395
+      - 398
+      - 465
+      - 400
+      - '250.57'
+      - '369'
+sprite_markers:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - marker_type
+    - marker_order
+  rows: []
+sprite_profiles:
+  columns:
+    - profile_id
+    - actor_kind
+    - display_name
+    - artwork_direction
+    - retired
+  rows:
+    - - ember-hedgehog
+      - monster
+      - 불씨고슴도치
+      - down_left
+      - false
+sprite_sheet_versions:
+  columns:
+    - animation_id
+    - sheet_version
+    - image_id
+    - image_version
+    - metadata_path
+    - source_metadata
+    - metadata_sha256
+    - source_sha256
+    - fps
+    - has_markers
+  rows:
+    - - monster.ember-hedgehog.attack
+      - v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad
+      - sprite.monster.ember-hedgehog.attack.v2.image
+      - v2-edit-2026-12-13_22-26-28-3a605c0e-edit-2026-12-14_15-27-18-d066fcad
+      - assets/sprites/monsters/registered/ember-hedgehog/attack-v2/sheet.animation.json
+      - gameBodyHeight: 40
+        referenceBodyHeight: 300.75
+        registration:
+          managementId: sprite.monster.ember-hedgehog.attack.v2.source
+          sha256: 7ac0f1ea92f2c1b2088dd0ec29a94f1b7c270c414b027e7eece268ab26f2990b
+          source:
+            repository: openai-playground
+          version: v2-edit-2026-12-13_22-26-28-3a605c0e-edit-2026-12-14_15-27-18-d066fcad
+        source: openai-playground
+      - 7d528659c4f2d7b877585c27606b258f0723eb2c1ce61cfe656d0cfe5c18ce7e
+      - e08ad783fa36c2407d5ca28361f7e902b96aede8273d28c968e8a195dc8b0ad2
+      - 6
+      - false
+    - - monster.ember-hedgehog.hurt
+      - v1.edit-2026-12-14_15-27-20-bc07fd28
+      - sprite.monster.ember-hedgehog.hurt.v1.image
+      - v1-edit-2026-12-14_15-27-20-bc07fd28
+      - assets/sprites/monsters/registered/ember-hedgehog/hurt-v1/sheet.animation.json
+      - registration:
+          managementId: sprite.monster.ember-hedgehog.hurt.v1.source
+          sha256: 2796a80412578bdaa1167442b7e0d2591d924a71e1f19c49b46997e74212d6e8
+          source:
+            repository: openai-playground
+          version: v1-edit-2026-12-14_15-27-20-bc07fd28
+        source: openai-playground
+      - 716a6a7129fd62e460a7efe7dbb6c0c7f77bac39cb9e39bc86f399d7f4021b3e
+      - 748eb4937716d412784efc895cf509b7a5cb43fcdee9065a4aeee533c23a26b4
+      - 6
+      - false
+    - - monster.ember-hedgehog.idle
+      - 1.imagegen-eight-frames.6fps
+      - image.monsters.ember-hedgehog.idle
+      - v1
+      - assets/sprites/monsters/standing-v1/down-left-v1/ember-hedgehog-idle-v1.animation.json
+      - bodyReference:
+          frameId: down_left.0
+          headY: 192
+        fieldShadow:
+          height: 0.45
+          kind: ground
+          width: 0.9
+        gameBodyHeight: 40
+        referenceBodyHeight: 333.0
+        registration:
+          managementId: sprite.source.monster.ember-hedgehog.idle
+          sha256: 5aeb60bec7b585f6eef7f7d1b9285437e207c28a58e1794820b5e1d0e2186d43
+          source:
+            animationId: monster.ember-hedgehog.idle
+            referenceAnimationId: monster.ember-hedgehog.idle
+            repository: slime-assets
+          version: v1-field-v1-ratio2-v1-anchor-v1
+      - 8c761192c763664ad550117b4673a7d60ed0712bb8376fd3c4902768fe5ad87d
+      - a93ccc80e9774b3e41e5c9bbe7b1ca34f50b731d4fe80f8aeae0fb534c718088
+      - 6
+      - false
+    - - monster.ember-hedgehog.idle
+      - v1.placement-v1
+      - sprite.monster.ember-hedgehog.idle.v1.image
+      - v1
+      - assets/sprites/monsters/registered/ember-hedgehog/idle-v1/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 166
+        fieldShadow:
+          height: 0.45
+          kind: ground
+          width: 0.9
+        gameBodyHeight: 40
+        referenceBodyHeight: 300.75
+        registration:
+          managementId: sprite.monster.ember-hedgehog.idle.v1.source
+          sha256: 09dc05e46b906755feaf75c13c0c4517488009057db140829da45de6ed8e28ae
+          source:
+            repository: openai-playground
+          version: v1-ratio2-v1-anchor-v1-placement-v1
+        source: openai-playground
+      - d9aee27c5cfb9df695b3f0ab4063524bd7d558f398e706b5fa1ea0a4bce1f95f
+      - 451df7a58354fcdf12fe6d5dff4725aab923f9a3f688949b3ea2c787a6ec65ac
+      - 6
+      - false
+    - - monster.ember-hedgehog.ready
+      - v1.edit-2026-12-14_15-27-16-7a6ccc4d
+      - sprite.monster.ember-hedgehog.ready.v1.image
+      - v1-edit-2026-12-14_15-27-16-7a6ccc4d
+      - assets/sprites/monsters/registered/ember-hedgehog/ready-v1/sheet.animation.json
+      - registration:
+          managementId: sprite.monster.ember-hedgehog.ready.v1.source
+          sha256: f2cc2034042ea85141bcc5914ccf2717d5501d752684f9ce1e823e90c8b8f963
+          source:
+            repository: openai-playground
+          version: v1-edit-2026-12-14_15-27-16-7a6ccc4d
+        source: openai-playground
+      - c7b912d880de02db1a46d4a9e62d535fd0e2cd225e44d0ebd9f9b081046b1bd2
+      - 56348bb73b44a2be4b7b3be2e4c1c824034d2f7d10d5f45c17e5092d9c0f7748
+      - 6
+      - false

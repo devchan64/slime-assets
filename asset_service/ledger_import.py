@@ -87,8 +87,8 @@ def collect_source_hashes(current_repository_root, current_table_records):
         current_asset_path,current_asset_hash = current_sheet_record[4],current_sheet_record[6]
         if not current_asset_path.startswith(('assets/characters/', 'assets/sprites/monsters/registered/', 'assets/sprites/monsters/standing-v1/')):
             raise ValueError('스프라이트 메타데이터 경로 오류')
-        current_asset_path = resolve_version_source(current_repository_root,current_asset_path,current_asset_hash)
-        current_source_hashes[current_asset_path] = current_asset_hash
+        if '..' in current_asset_path.split('/') or not current_asset_path.endswith('.animation.json'):
+            raise ValueError('애니메이션 논리 경로 오류')
     if current_table_records.get('effect_assets'):
         from asset_service.ledger_source import LedgerUniqueLoader
         current_registry_bytes = resolve_ledger_path(current_repository_root,'asset-registry.yaml').read_bytes()
@@ -103,6 +103,11 @@ def collect_source_hashes(current_repository_root, current_table_records):
                     raise ValueError('이펙트 경로 오류')
                 current_source_hash, = [current_registry_entry['sha256'] for current_registry_entry in current_registry_entries
                     if current_registry_entry['path']==current_asset_path]
+                if current_path_field == 'animation':
+                    from asset_service.animation_projection import effect_bytes
+                    if hash_ledger_bytes(effect_bytes(current_document_record['animationData'])) != current_source_hash:
+                        raise ValueError('이펙트 애니메이션 해시 불일치')
+                    continue
                 if hash_ledger_bytes(resolve_ledger_path(current_repository_root,current_asset_path).read_bytes())!=current_source_hash:
                     raise ValueError('이펙트 원본 해시 불일치 ' + current_asset_id)
                 current_source_hashes[current_asset_path] = current_source_hash
@@ -113,8 +118,8 @@ def verify_sprite_tables(current_repository_root, current_table_records):
     from asset_service.sprite_ledger import split_sprite_sheet
     current_expected_rows = {current_table_name:{} for current_table_name in PUBLIC_TABLE_LAYOUTS}
     for current_sheet_record in current_table_records['sprite_sheet_versions'].values():
-        current_metadata_path = resolve_version_source(current_repository_root,current_sheet_record[4],current_sheet_record[6])
-        current_sheet_data = json.loads(resolve_ledger_path(current_repository_root,current_metadata_path).read_bytes())
+        from asset_service.animation_projection import restore_animation
+        current_sheet_data = json.loads(restore_animation(current_table_records, current_sheet_record))
         current_image_record = current_table_records['image_versions'][tuple(current_sheet_record[2:4])]
         split_sprite_sheet(current_expected_rows, current_sheet_data, [
             dict(zip(('managementId','version','path','sha256'),current_image_record[:4],strict=True)),

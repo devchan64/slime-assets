@@ -1,119 +1,947 @@
-{
-"image_versions":{"columns":["image_id","image_version","source_path","image_sha256","image_width","image_height","published_path"],"rows":[
-["image.monsters.sand-scorpion.idle","v1","assets/sprites/monsters/standing-v1/down-left-v1/sand-scorpion-idle-v1.png","6c763b5f4ad0ee455ddd8f752aa0439ba23441a375b10623f574192eab2246ec",1774,887,"/registered-assets/assets/sprites/monsters/standing-v1/down-left-v1/sand-scorpion-idle-v1.png"],
-["sprite.monster.sand-scorpion.attack.v2.image","v2-edit-2026-12-13_22-25-14-a57b8374-edit-2026-12-14_15-28-03-c70cb32a","assets/sprites/monsters/registered/sand-scorpion/attack-v2/sheet.png","843c36fc1d1d85c932ca7fd6e743d3af8b2e1195671f99b3991d2c72a00bfb59",1820,831,"/registered-assets/assets/sprites/monsters/registered/sand-scorpion/attack-v2/sheet.png"],
-["sprite.monster.sand-scorpion.hurt.v1.image","v1-edit-2026-12-14_15-28-05-e5d5a7e1","assets/sprites/monsters/registered/sand-scorpion/hurt-v1/sheet.png","21d3da484934bf04355ebc8f9aef85731076f5df64d267adbfb76af063da3daa",1854,834,"/registered-assets/assets/sprites/monsters/registered/sand-scorpion/hurt-v1/sheet.png"],
-["sprite.monster.sand-scorpion.idle.v1.image","v1","assets/sprites/monsters/registered/sand-scorpion/idle-v1/sheet.png","ad8c6826082f2d2359a12bde98090b53b37ba277cab6401b8c8bcf28613dec07",1692,824,"/registered-assets/assets/sprites/monsters/registered/sand-scorpion/idle-v1/sheet.png"],
-["sprite.monster.sand-scorpion.ready.v1.image","v1-edit-2026-12-14_15-28-01-290138b4","assets/sprites/monsters/registered/sand-scorpion/ready-v1/sheet.png","3a239f42d94999346eea34822db2b67ec17552106a168d30c67908dee348acf8",1841,809,"/registered-assets/assets/sprites/monsters/registered/sand-scorpion/ready-v1/sheet.png"]
-]},
-"sprite_action_bindings":{"columns":["profile_id","context","action","animation_id","sheet_version","clip_id","playback_fps","body_height","scale_ratio","fixed_frame_index"],"rows":[
-["sand-scorpion","battle","attack","monster.sand-scorpion.attack","v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a","attack.down_left",null,"285.75","1",null],
-["sand-scorpion","battle","hurt","monster.sand-scorpion.hurt","v1.edit-2026-12-14_15-28-05-e5d5a7e1","hurt.down_left",null,"291.75","1",null],
-["sand-scorpion","battle","ready","monster.sand-scorpion.ready","v1.edit-2026-12-14_15-28-01-290138b4","ready.down_left",null,"295.5","1",null],
-["sand-scorpion","field","idle","monster.sand-scorpion.idle","v1.placement-v1","idle.down_left",6,"309.75","1",null]
-]},
-"sprite_clip_frames":{"columns":["animation_id","sheet_version","clip_id","frame_index","frame_id","duration_ms"],"rows":[
-["monster.sand-scorpion.attack","v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a","attack.down_left",0,"frame.0",167],
-["monster.sand-scorpion.attack","v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a","attack.down_left",1,"frame.1",166],
-["monster.sand-scorpion.attack","v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a","attack.down_left",2,"frame.2",167],
-["monster.sand-scorpion.attack","v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a","attack.down_left",3,"frame.3",167],
-["monster.sand-scorpion.attack","v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a","attack.down_left",4,"frame.4",166],
-["monster.sand-scorpion.attack","v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a","attack.down_left",5,"frame.5",167],
-["monster.sand-scorpion.attack","v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a","attack.down_left",6,"frame.6",167],
-["monster.sand-scorpion.attack","v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a","attack.down_left",7,"frame.7",166],
-["monster.sand-scorpion.hurt","v1.edit-2026-12-14_15-28-05-e5d5a7e1","hurt.down_left",0,"frame.0",167],
-["monster.sand-scorpion.hurt","v1.edit-2026-12-14_15-28-05-e5d5a7e1","hurt.down_left",1,"frame.1",166],
-["monster.sand-scorpion.hurt","v1.edit-2026-12-14_15-28-05-e5d5a7e1","hurt.down_left",2,"frame.2",167],
-["monster.sand-scorpion.hurt","v1.edit-2026-12-14_15-28-05-e5d5a7e1","hurt.down_left",3,"frame.3",167],
-["monster.sand-scorpion.hurt","v1.edit-2026-12-14_15-28-05-e5d5a7e1","hurt.down_left",4,"frame.4",166],
-["monster.sand-scorpion.hurt","v1.edit-2026-12-14_15-28-05-e5d5a7e1","hurt.down_left",5,"frame.5",167],
-["monster.sand-scorpion.hurt","v1.edit-2026-12-14_15-28-05-e5d5a7e1","hurt.down_left",6,"frame.6",167],
-["monster.sand-scorpion.hurt","v1.edit-2026-12-14_15-28-05-e5d5a7e1","hurt.down_left",7,"frame.7",166],
-["monster.sand-scorpion.idle","1.imagegen-eight-frames.6fps","idle.down_left",0,"down_left.0",167],
-["monster.sand-scorpion.idle","1.imagegen-eight-frames.6fps","idle.down_left",1,"down_left.1",166],
-["monster.sand-scorpion.idle","1.imagegen-eight-frames.6fps","idle.down_left",2,"down_left.2",167],
-["monster.sand-scorpion.idle","1.imagegen-eight-frames.6fps","idle.down_left",3,"down_left.3",167],
-["monster.sand-scorpion.idle","1.imagegen-eight-frames.6fps","idle.down_left",4,"down_left.4",166],
-["monster.sand-scorpion.idle","1.imagegen-eight-frames.6fps","idle.down_left",5,"down_left.5",167],
-["monster.sand-scorpion.idle","1.imagegen-eight-frames.6fps","idle.down_left",6,"down_left.6",167],
-["monster.sand-scorpion.idle","1.imagegen-eight-frames.6fps","idle.down_left",7,"down_left.7",166],
-["monster.sand-scorpion.idle","v1.placement-v1","idle.down_left",0,"frame.0",167],
-["monster.sand-scorpion.idle","v1.placement-v1","idle.down_left",1,"frame.1",166],
-["monster.sand-scorpion.idle","v1.placement-v1","idle.down_left",2,"frame.2",167],
-["monster.sand-scorpion.idle","v1.placement-v1","idle.down_left",3,"frame.3",167],
-["monster.sand-scorpion.idle","v1.placement-v1","idle.down_left",4,"frame.4",166],
-["monster.sand-scorpion.idle","v1.placement-v1","idle.down_left",5,"frame.5",167],
-["monster.sand-scorpion.idle","v1.placement-v1","idle.down_left",6,"frame.6",167],
-["monster.sand-scorpion.idle","v1.placement-v1","idle.down_left",7,"frame.7",166],
-["monster.sand-scorpion.ready","v1.edit-2026-12-14_15-28-01-290138b4","ready.down_left",0,"frame.0",167],
-["monster.sand-scorpion.ready","v1.edit-2026-12-14_15-28-01-290138b4","ready.down_left",1,"frame.1",166],
-["monster.sand-scorpion.ready","v1.edit-2026-12-14_15-28-01-290138b4","ready.down_left",2,"frame.2",167],
-["monster.sand-scorpion.ready","v1.edit-2026-12-14_15-28-01-290138b4","ready.down_left",3,"frame.3",167],
-["monster.sand-scorpion.ready","v1.edit-2026-12-14_15-28-01-290138b4","ready.down_left",4,"frame.4",166],
-["monster.sand-scorpion.ready","v1.edit-2026-12-14_15-28-01-290138b4","ready.down_left",5,"frame.5",167],
-["monster.sand-scorpion.ready","v1.edit-2026-12-14_15-28-01-290138b4","ready.down_left",6,"frame.6",167],
-["monster.sand-scorpion.ready","v1.edit-2026-12-14_15-28-01-290138b4","ready.down_left",7,"frame.7",166]
-]},
-"sprite_clips":{"columns":["animation_id","sheet_version","clip_id","clip_order","action","direction","loop","next_clip_id"],"rows":[
-["monster.sand-scorpion.attack","v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a","attack.down_left",0,"attack","down_left",false,null],
-["monster.sand-scorpion.hurt","v1.edit-2026-12-14_15-28-05-e5d5a7e1","hurt.down_left",0,"hurt","down_left",false,null],
-["monster.sand-scorpion.idle","1.imagegen-eight-frames.6fps","idle.down_left",0,"idle","down_left",true,null],
-["monster.sand-scorpion.idle","v1.placement-v1","idle.down_left",0,"idle","down_left",true,null],
-["monster.sand-scorpion.ready","v1.edit-2026-12-14_15-28-01-290138b4","ready.down_left",0,"ready","down_left",true,null]
-]},
-"sprite_frames":{"columns":["animation_id","sheet_version","frame_id","frame_order","rect_x","rect_y","width","height","anchor_x","anchor_y"],"rows":[
-["monster.sand-scorpion.attack","v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a","frame.0",0,0,0,443,381,"262","360"],
-["monster.sand-scorpion.attack","v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a","frame.1",1,443,0,454,351,"268","329"],
-["monster.sand-scorpion.attack","v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a","frame.2",2,897,0,464,348,"273","327"],
-["monster.sand-scorpion.attack","v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a","frame.3",3,1361,0,459,439,"270","418"],
-["monster.sand-scorpion.attack","v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a","frame.4",4,0,439,461,313,"271","292"],
-["monster.sand-scorpion.attack","v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a","frame.5",5,461,439,441,357,"261","336"],
-["monster.sand-scorpion.attack","v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a","frame.6",6,902,439,449,385,"265","364"],
-["monster.sand-scorpion.attack","v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a","frame.7",7,1351,439,448,392,"265","370"],
-["monster.sand-scorpion.hurt","v1.edit-2026-12-14_15-28-05-e5d5a7e1","frame.0",0,0,0,455,389,"269.62","367"],
-["monster.sand-scorpion.hurt","v1.edit-2026-12-14_15-28-05-e5d5a7e1","frame.1",1,455,0,454,391,"268.62","369"],
-["monster.sand-scorpion.hurt","v1.edit-2026-12-14_15-28-05-e5d5a7e1","frame.2",2,909,0,473,407,"269.62","386"],
-["monster.sand-scorpion.hurt","v1.edit-2026-12-14_15-28-05-e5d5a7e1","frame.3",3,1382,0,472,393,"269.62","372"],
-["monster.sand-scorpion.hurt","v1.edit-2026-12-14_15-28-05-e5d5a7e1","frame.4",4,0,407,471,427,"268.62","406"],
-["monster.sand-scorpion.hurt","v1.edit-2026-12-14_15-28-05-e5d5a7e1","frame.5",5,471,407,462,392,"268.62","371"],
-["monster.sand-scorpion.hurt","v1.edit-2026-12-14_15-28-05-e5d5a7e1","frame.6",6,933,407,463,390,"268.62","368"],
-["monster.sand-scorpion.hurt","v1.edit-2026-12-14_15-28-05-e5d5a7e1","frame.7",7,1396,407,456,393,"269.62","371"],
-["monster.sand-scorpion.idle","1.imagegen-eight-frames.6fps","down_left.0",0,0,0,444,444,"223","405"],
-["monster.sand-scorpion.idle","1.imagegen-eight-frames.6fps","down_left.1",1,444,0,443,444,"219.5","406"],
-["monster.sand-scorpion.idle","1.imagegen-eight-frames.6fps","down_left.2",2,887,0,443,444,"225","407"],
-["monster.sand-scorpion.idle","1.imagegen-eight-frames.6fps","down_left.3",3,1330,0,444,444,"227","406"],
-["monster.sand-scorpion.idle","1.imagegen-eight-frames.6fps","down_left.4",4,0,444,444,443,"223.5","405"],
-["monster.sand-scorpion.idle","1.imagegen-eight-frames.6fps","down_left.5",5,444,444,443,443,"221.5","405"],
-["monster.sand-scorpion.idle","1.imagegen-eight-frames.6fps","down_left.6",6,887,444,443,443,"225","400"],
-["monster.sand-scorpion.idle","1.imagegen-eight-frames.6fps","down_left.7",7,1330,444,444,443,"223.5","400"],
-["monster.sand-scorpion.idle","v1.placement-v1","frame.0",0,0,0,423,413,"234","338"],
-["monster.sand-scorpion.idle","v1.placement-v1","frame.1",1,423,0,423,413,"236","338"],
-["monster.sand-scorpion.idle","v1.placement-v1","frame.2",2,846,0,423,413,"242","338"],
-["monster.sand-scorpion.idle","v1.placement-v1","frame.3",3,1269,0,423,413,"238","338"],
-["monster.sand-scorpion.idle","v1.placement-v1","frame.4",4,0,413,423,411,"235","336"],
-["monster.sand-scorpion.idle","v1.placement-v1","frame.5",5,423,413,423,411,"240","336"],
-["monster.sand-scorpion.idle","v1.placement-v1","frame.6",6,846,413,423,411,"240","336"],
-["monster.sand-scorpion.idle","v1.placement-v1","frame.7",7,1269,413,423,411,"241","336"],
-["monster.sand-scorpion.ready","v1.edit-2026-12-14_15-28-01-290138b4","frame.0",0,0,0,458,394,"271","366"],
-["monster.sand-scorpion.ready","v1.edit-2026-12-14_15-28-01-290138b4","frame.1",1,458,0,464,398,"273.01","369"],
-["monster.sand-scorpion.ready","v1.edit-2026-12-14_15-28-01-290138b4","frame.2",2,922,0,460,399,"272.41","368"],
-["monster.sand-scorpion.ready","v1.edit-2026-12-14_15-28-01-290138b4","frame.3",3,1382,0,459,405,"273.61","380"],
-["monster.sand-scorpion.ready","v1.edit-2026-12-14_15-28-01-290138b4","frame.4",4,0,405,455,404,"268.58","381"],
-["monster.sand-scorpion.ready","v1.edit-2026-12-14_15-28-01-290138b4","frame.5",5,455,405,455,401,"267.18","374"],
-["monster.sand-scorpion.ready","v1.edit-2026-12-14_15-28-01-290138b4","frame.6",6,910,405,461,393,"272.2","369"],
-["monster.sand-scorpion.ready","v1.edit-2026-12-14_15-28-01-290138b4","frame.7",7,1371,405,455,395,"267.98","366"]
-]},
-"sprite_markers":{"columns":["animation_id","sheet_version","clip_id","frame_index","marker_type","marker_order"],"rows":[
-
-]},
-"sprite_profiles":{"columns":["profile_id","actor_kind","display_name","artwork_direction","retired"],"rows":[
-["sand-scorpion","monster","모래집게전갈","down_left",false]
-]},
-"sprite_sheet_versions":{"columns":["animation_id","sheet_version","image_id","image_version","metadata_path","source_metadata","metadata_sha256","source_sha256","fps","has_markers"],"rows":[
-["monster.sand-scorpion.attack","v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a","sprite.monster.sand-scorpion.attack.v2.image","v2-edit-2026-12-13_22-25-14-a57b8374-edit-2026-12-14_15-28-03-c70cb32a","assets/sprites/monsters/registered/sand-scorpion/attack-v2/sheet.animation.json",{"gameBodyHeight":40,"referenceBodyHeight":309.75,"registration":{"managementId":"sprite.monster.sand-scorpion.attack.v2.source","sha256":"8330ffb8609125ed12b2d8c49ccb334ce6f8ab3b72603eb7667435c2cf40f067","source":{"repository":"openai-playground"},"version":"v2-edit-2026-12-13_22-25-14-a57b8374-edit-2026-12-14_15-28-03-c70cb32a"},"source":"openai-playground"},"991756eeb8b6129c9f2266ff83ffb06a343c7647fee6abf7dbe47b2a6bb79427","1e51514d8fee2a9135efcf3d7fead6d103299dc6bf377542ec5765cf7f752dd4",6,false],
-["monster.sand-scorpion.hurt","v1.edit-2026-12-14_15-28-05-e5d5a7e1","sprite.monster.sand-scorpion.hurt.v1.image","v1-edit-2026-12-14_15-28-05-e5d5a7e1","assets/sprites/monsters/registered/sand-scorpion/hurt-v1/sheet.animation.json",{"registration":{"managementId":"sprite.monster.sand-scorpion.hurt.v1.source","sha256":"758cb79e6e143bb8c173a7e9cd538c994f733dc2e49be686013bc7e21366988f","source":{"repository":"openai-playground"},"version":"v1-edit-2026-12-14_15-28-05-e5d5a7e1"},"source":"openai-playground"},"96588570e0d090432dd9ec9f3a42dbdfab29bc23a518918aab32523b6562fe4b","8ca6257e3e24fd1e91860c6439db3db9a51c9d836311f680423c8b9cfe1520bf",6,false],
-["monster.sand-scorpion.idle","1.imagegen-eight-frames.6fps","image.monsters.sand-scorpion.idle","v1","assets/sprites/monsters/standing-v1/down-left-v1/sand-scorpion-idle-v1.animation.json",{"bodyReference":{"frameId":"down_left.0","headY":210},"fieldShadow":{"height":0.55,"kind":"ground","width":1.1},"gameBodyHeight":40,"referenceBodyHeight":333.0,"registration":{"managementId":"sprite.source.monster.sand-scorpion.idle","sha256":"06330bb5db1d6aac5256c90bf8564b6d0f52abdc614ff54c61883442b2fe1d00","source":{"animationId":"monster.sand-scorpion.idle","referenceAnimationId":"monster.sand-scorpion.idle","repository":"slime-assets"},"version":"v1-field-v1-ratio2-v1-anchor-v1"}},"31381d487875fc2f965d20bbfe3e861cd2177b2a9fff3e24abb68ee698867d3a","cd3c4c1e007c6e7a44896fe1aff449005272a527d81983e60b2017277063a45d",6,false],
-["monster.sand-scorpion.idle","v1.placement-v1","sprite.monster.sand-scorpion.idle.v1.image","v1","assets/sprites/monsters/registered/sand-scorpion/idle-v1/sheet.animation.json",{"bodyReference":{"frameId":"frame.0","headY":196},"fieldShadow":{"height":0.55,"kind":"ground","width":1.1},"gameBodyHeight":40,"referenceBodyHeight":309.75,"registration":{"managementId":"sprite.monster.sand-scorpion.idle.v1.source","sha256":"e7fa6fafa77b4abaca87b2a859812a24ef5c9aff3264782792bb8c1af860d6f9","source":{"repository":"openai-playground"},"version":"v1-ratio2-v1-anchor-v1-placement-v1"},"source":"openai-playground"},"42fa78733ec9a11e5ddeaf4a5422acd9676951589bcd5d3a0527d0b7dd9c2b04","8e6112867d23531e06deb4080f0b2a57043044a4b554b9658a67792ddd89ba32",6,false],
-["monster.sand-scorpion.ready","v1.edit-2026-12-14_15-28-01-290138b4","sprite.monster.sand-scorpion.ready.v1.image","v1-edit-2026-12-14_15-28-01-290138b4","assets/sprites/monsters/registered/sand-scorpion/ready-v1/sheet.animation.json",{"registration":{"managementId":"sprite.monster.sand-scorpion.ready.v1.source","sha256":"cc786902b9ea95e9b24c7fcab093d68fde147a96b8454bbd577d2574db45109b","source":{"repository":"openai-playground"},"version":"v1-edit-2026-12-14_15-28-01-290138b4"},"source":"openai-playground"},"2d2f56052ab550eda016d4bb64978e1623500bf908a76a63d5019f3f03d4819e","9d4ef2e5fc7582a0039df0fb7bc3b7e0ea3dd72a6e883c31e7526c0abd5dd2b8",6,false]
-]}
-}
+image_versions:
+  columns:
+    - image_id
+    - image_version
+    - source_path
+    - image_sha256
+    - image_width
+    - image_height
+    - published_path
+  rows:
+    - - image.monsters.sand-scorpion.idle
+      - v1
+      - assets/sprites/monsters/standing-v1/down-left-v1/sand-scorpion-idle-v1.png
+      - 6c763b5f4ad0ee455ddd8f752aa0439ba23441a375b10623f574192eab2246ec
+      - 1774
+      - 887
+      - /registered-assets/assets/sprites/monsters/standing-v1/down-left-v1/sand-scorpion-idle-v1.png
+    - - sprite.monster.sand-scorpion.attack.v2.image
+      - v2-edit-2026-12-13_22-25-14-a57b8374-edit-2026-12-14_15-28-03-c70cb32a
+      - assets/sprites/monsters/registered/sand-scorpion/attack-v2/sheet.png
+      - 843c36fc1d1d85c932ca7fd6e743d3af8b2e1195671f99b3991d2c72a00bfb59
+      - 1820
+      - 831
+      - /registered-assets/assets/sprites/monsters/registered/sand-scorpion/attack-v2/sheet.png
+    - - sprite.monster.sand-scorpion.hurt.v1.image
+      - v1-edit-2026-12-14_15-28-05-e5d5a7e1
+      - assets/sprites/monsters/registered/sand-scorpion/hurt-v1/sheet.png
+      - 21d3da484934bf04355ebc8f9aef85731076f5df64d267adbfb76af063da3daa
+      - 1854
+      - 834
+      - /registered-assets/assets/sprites/monsters/registered/sand-scorpion/hurt-v1/sheet.png
+    - - sprite.monster.sand-scorpion.idle.v1.image
+      - v1
+      - assets/sprites/monsters/registered/sand-scorpion/idle-v1/sheet.png
+      - ad8c6826082f2d2359a12bde98090b53b37ba277cab6401b8c8bcf28613dec07
+      - 1692
+      - 824
+      - /registered-assets/assets/sprites/monsters/registered/sand-scorpion/idle-v1/sheet.png
+    - - sprite.monster.sand-scorpion.ready.v1.image
+      - v1-edit-2026-12-14_15-28-01-290138b4
+      - assets/sprites/monsters/registered/sand-scorpion/ready-v1/sheet.png
+      - 3a239f42d94999346eea34822db2b67ec17552106a168d30c67908dee348acf8
+      - 1841
+      - 809
+      - /registered-assets/assets/sprites/monsters/registered/sand-scorpion/ready-v1/sheet.png
+sprite_action_bindings:
+  columns:
+    - profile_id
+    - context
+    - action
+    - animation_id
+    - sheet_version
+    - clip_id
+    - playback_fps
+    - body_height
+    - scale_ratio
+    - fixed_frame_index
+  rows:
+    - - sand-scorpion
+      - battle
+      - attack
+      - monster.sand-scorpion.attack
+      - v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a
+      - attack.down_left
+      - null
+      - '285.75'
+      - '1'
+      - null
+    - - sand-scorpion
+      - battle
+      - hurt
+      - monster.sand-scorpion.hurt
+      - v1.edit-2026-12-14_15-28-05-e5d5a7e1
+      - hurt.down_left
+      - null
+      - '291.75'
+      - '1'
+      - null
+    - - sand-scorpion
+      - battle
+      - ready
+      - monster.sand-scorpion.ready
+      - v1.edit-2026-12-14_15-28-01-290138b4
+      - ready.down_left
+      - null
+      - '295.5'
+      - '1'
+      - null
+    - - sand-scorpion
+      - field
+      - idle
+      - monster.sand-scorpion.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 6
+      - '309.75'
+      - '1'
+      - null
+sprite_clip_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - frame_id
+    - duration_ms
+  rows:
+    - - monster.sand-scorpion.attack
+      - v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.sand-scorpion.attack
+      - v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a
+      - attack.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.sand-scorpion.attack
+      - v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a
+      - attack.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.sand-scorpion.attack
+      - v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a
+      - attack.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.sand-scorpion.attack
+      - v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a
+      - attack.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.sand-scorpion.attack
+      - v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a
+      - attack.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.sand-scorpion.attack
+      - v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a
+      - attack.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.sand-scorpion.attack
+      - v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a
+      - attack.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.sand-scorpion.hurt
+      - v1.edit-2026-12-14_15-28-05-e5d5a7e1
+      - hurt.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.sand-scorpion.hurt
+      - v1.edit-2026-12-14_15-28-05-e5d5a7e1
+      - hurt.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.sand-scorpion.hurt
+      - v1.edit-2026-12-14_15-28-05-e5d5a7e1
+      - hurt.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.sand-scorpion.hurt
+      - v1.edit-2026-12-14_15-28-05-e5d5a7e1
+      - hurt.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.sand-scorpion.hurt
+      - v1.edit-2026-12-14_15-28-05-e5d5a7e1
+      - hurt.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.sand-scorpion.hurt
+      - v1.edit-2026-12-14_15-28-05-e5d5a7e1
+      - hurt.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.sand-scorpion.hurt
+      - v1.edit-2026-12-14_15-28-05-e5d5a7e1
+      - hurt.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.sand-scorpion.hurt
+      - v1.edit-2026-12-14_15-28-05-e5d5a7e1
+      - hurt.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.sand-scorpion.idle
+      - 1.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 0
+      - down_left.0
+      - 167
+    - - monster.sand-scorpion.idle
+      - 1.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 1
+      - down_left.1
+      - 166
+    - - monster.sand-scorpion.idle
+      - 1.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 2
+      - down_left.2
+      - 167
+    - - monster.sand-scorpion.idle
+      - 1.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 3
+      - down_left.3
+      - 167
+    - - monster.sand-scorpion.idle
+      - 1.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 4
+      - down_left.4
+      - 166
+    - - monster.sand-scorpion.idle
+      - 1.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 5
+      - down_left.5
+      - 167
+    - - monster.sand-scorpion.idle
+      - 1.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 6
+      - down_left.6
+      - 167
+    - - monster.sand-scorpion.idle
+      - 1.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 7
+      - down_left.7
+      - 166
+    - - monster.sand-scorpion.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.sand-scorpion.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.sand-scorpion.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.sand-scorpion.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.sand-scorpion.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.sand-scorpion.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.sand-scorpion.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.sand-scorpion.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.sand-scorpion.ready
+      - v1.edit-2026-12-14_15-28-01-290138b4
+      - ready.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.sand-scorpion.ready
+      - v1.edit-2026-12-14_15-28-01-290138b4
+      - ready.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.sand-scorpion.ready
+      - v1.edit-2026-12-14_15-28-01-290138b4
+      - ready.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.sand-scorpion.ready
+      - v1.edit-2026-12-14_15-28-01-290138b4
+      - ready.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.sand-scorpion.ready
+      - v1.edit-2026-12-14_15-28-01-290138b4
+      - ready.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.sand-scorpion.ready
+      - v1.edit-2026-12-14_15-28-01-290138b4
+      - ready.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.sand-scorpion.ready
+      - v1.edit-2026-12-14_15-28-01-290138b4
+      - ready.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.sand-scorpion.ready
+      - v1.edit-2026-12-14_15-28-01-290138b4
+      - ready.down_left
+      - 7
+      - frame.7
+      - 166
+sprite_clips:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - clip_order
+    - action
+    - direction
+    - loop
+    - next_clip_id
+  rows:
+    - - monster.sand-scorpion.attack
+      - v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
+    - - monster.sand-scorpion.hurt
+      - v1.edit-2026-12-14_15-28-05-e5d5a7e1
+      - hurt.down_left
+      - 0
+      - hurt
+      - down_left
+      - false
+      - null
+    - - monster.sand-scorpion.idle
+      - 1.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 0
+      - idle
+      - down_left
+      - true
+      - null
+    - - monster.sand-scorpion.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 0
+      - idle
+      - down_left
+      - true
+      - null
+    - - monster.sand-scorpion.ready
+      - v1.edit-2026-12-14_15-28-01-290138b4
+      - ready.down_left
+      - 0
+      - ready
+      - down_left
+      - true
+      - null
+sprite_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - frame_id
+    - frame_order
+    - rect_x
+    - rect_y
+    - width
+    - height
+    - anchor_x
+    - anchor_y
+  rows:
+    - - monster.sand-scorpion.attack
+      - v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 443
+      - 381
+      - '262'
+      - '360'
+    - - monster.sand-scorpion.attack
+      - v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a
+      - frame.1
+      - 1
+      - 443
+      - 0
+      - 454
+      - 351
+      - '268'
+      - '329'
+    - - monster.sand-scorpion.attack
+      - v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a
+      - frame.2
+      - 2
+      - 897
+      - 0
+      - 464
+      - 348
+      - '273'
+      - '327'
+    - - monster.sand-scorpion.attack
+      - v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a
+      - frame.3
+      - 3
+      - 1361
+      - 0
+      - 459
+      - 439
+      - '270'
+      - '418'
+    - - monster.sand-scorpion.attack
+      - v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a
+      - frame.4
+      - 4
+      - 0
+      - 439
+      - 461
+      - 313
+      - '271'
+      - '292'
+    - - monster.sand-scorpion.attack
+      - v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a
+      - frame.5
+      - 5
+      - 461
+      - 439
+      - 441
+      - 357
+      - '261'
+      - '336'
+    - - monster.sand-scorpion.attack
+      - v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a
+      - frame.6
+      - 6
+      - 902
+      - 439
+      - 449
+      - 385
+      - '265'
+      - '364'
+    - - monster.sand-scorpion.attack
+      - v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a
+      - frame.7
+      - 7
+      - 1351
+      - 439
+      - 448
+      - 392
+      - '265'
+      - '370'
+    - - monster.sand-scorpion.hurt
+      - v1.edit-2026-12-14_15-28-05-e5d5a7e1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 455
+      - 389
+      - '269.62'
+      - '367'
+    - - monster.sand-scorpion.hurt
+      - v1.edit-2026-12-14_15-28-05-e5d5a7e1
+      - frame.1
+      - 1
+      - 455
+      - 0
+      - 454
+      - 391
+      - '268.62'
+      - '369'
+    - - monster.sand-scorpion.hurt
+      - v1.edit-2026-12-14_15-28-05-e5d5a7e1
+      - frame.2
+      - 2
+      - 909
+      - 0
+      - 473
+      - 407
+      - '269.62'
+      - '386'
+    - - monster.sand-scorpion.hurt
+      - v1.edit-2026-12-14_15-28-05-e5d5a7e1
+      - frame.3
+      - 3
+      - 1382
+      - 0
+      - 472
+      - 393
+      - '269.62'
+      - '372'
+    - - monster.sand-scorpion.hurt
+      - v1.edit-2026-12-14_15-28-05-e5d5a7e1
+      - frame.4
+      - 4
+      - 0
+      - 407
+      - 471
+      - 427
+      - '268.62'
+      - '406'
+    - - monster.sand-scorpion.hurt
+      - v1.edit-2026-12-14_15-28-05-e5d5a7e1
+      - frame.5
+      - 5
+      - 471
+      - 407
+      - 462
+      - 392
+      - '268.62'
+      - '371'
+    - - monster.sand-scorpion.hurt
+      - v1.edit-2026-12-14_15-28-05-e5d5a7e1
+      - frame.6
+      - 6
+      - 933
+      - 407
+      - 463
+      - 390
+      - '268.62'
+      - '368'
+    - - monster.sand-scorpion.hurt
+      - v1.edit-2026-12-14_15-28-05-e5d5a7e1
+      - frame.7
+      - 7
+      - 1396
+      - 407
+      - 456
+      - 393
+      - '269.62'
+      - '371'
+    - - monster.sand-scorpion.idle
+      - 1.imagegen-eight-frames.6fps
+      - down_left.0
+      - 0
+      - 0
+      - 0
+      - 444
+      - 444
+      - '223'
+      - '405'
+    - - monster.sand-scorpion.idle
+      - 1.imagegen-eight-frames.6fps
+      - down_left.1
+      - 1
+      - 444
+      - 0
+      - 443
+      - 444
+      - '219.5'
+      - '406'
+    - - monster.sand-scorpion.idle
+      - 1.imagegen-eight-frames.6fps
+      - down_left.2
+      - 2
+      - 887
+      - 0
+      - 443
+      - 444
+      - '225'
+      - '407'
+    - - monster.sand-scorpion.idle
+      - 1.imagegen-eight-frames.6fps
+      - down_left.3
+      - 3
+      - 1330
+      - 0
+      - 444
+      - 444
+      - '227'
+      - '406'
+    - - monster.sand-scorpion.idle
+      - 1.imagegen-eight-frames.6fps
+      - down_left.4
+      - 4
+      - 0
+      - 444
+      - 444
+      - 443
+      - '223.5'
+      - '405'
+    - - monster.sand-scorpion.idle
+      - 1.imagegen-eight-frames.6fps
+      - down_left.5
+      - 5
+      - 444
+      - 444
+      - 443
+      - 443
+      - '221.5'
+      - '405'
+    - - monster.sand-scorpion.idle
+      - 1.imagegen-eight-frames.6fps
+      - down_left.6
+      - 6
+      - 887
+      - 444
+      - 443
+      - 443
+      - '225'
+      - '400'
+    - - monster.sand-scorpion.idle
+      - 1.imagegen-eight-frames.6fps
+      - down_left.7
+      - 7
+      - 1330
+      - 444
+      - 444
+      - 443
+      - '223.5'
+      - '400'
+    - - monster.sand-scorpion.idle
+      - v1.placement-v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 423
+      - 413
+      - '234'
+      - '338'
+    - - monster.sand-scorpion.idle
+      - v1.placement-v1
+      - frame.1
+      - 1
+      - 423
+      - 0
+      - 423
+      - 413
+      - '236'
+      - '338'
+    - - monster.sand-scorpion.idle
+      - v1.placement-v1
+      - frame.2
+      - 2
+      - 846
+      - 0
+      - 423
+      - 413
+      - '242'
+      - '338'
+    - - monster.sand-scorpion.idle
+      - v1.placement-v1
+      - frame.3
+      - 3
+      - 1269
+      - 0
+      - 423
+      - 413
+      - '238'
+      - '338'
+    - - monster.sand-scorpion.idle
+      - v1.placement-v1
+      - frame.4
+      - 4
+      - 0
+      - 413
+      - 423
+      - 411
+      - '235'
+      - '336'
+    - - monster.sand-scorpion.idle
+      - v1.placement-v1
+      - frame.5
+      - 5
+      - 423
+      - 413
+      - 423
+      - 411
+      - '240'
+      - '336'
+    - - monster.sand-scorpion.idle
+      - v1.placement-v1
+      - frame.6
+      - 6
+      - 846
+      - 413
+      - 423
+      - 411
+      - '240'
+      - '336'
+    - - monster.sand-scorpion.idle
+      - v1.placement-v1
+      - frame.7
+      - 7
+      - 1269
+      - 413
+      - 423
+      - 411
+      - '241'
+      - '336'
+    - - monster.sand-scorpion.ready
+      - v1.edit-2026-12-14_15-28-01-290138b4
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 458
+      - 394
+      - '271'
+      - '366'
+    - - monster.sand-scorpion.ready
+      - v1.edit-2026-12-14_15-28-01-290138b4
+      - frame.1
+      - 1
+      - 458
+      - 0
+      - 464
+      - 398
+      - '273.01'
+      - '369'
+    - - monster.sand-scorpion.ready
+      - v1.edit-2026-12-14_15-28-01-290138b4
+      - frame.2
+      - 2
+      - 922
+      - 0
+      - 460
+      - 399
+      - '272.41'
+      - '368'
+    - - monster.sand-scorpion.ready
+      - v1.edit-2026-12-14_15-28-01-290138b4
+      - frame.3
+      - 3
+      - 1382
+      - 0
+      - 459
+      - 405
+      - '273.61'
+      - '380'
+    - - monster.sand-scorpion.ready
+      - v1.edit-2026-12-14_15-28-01-290138b4
+      - frame.4
+      - 4
+      - 0
+      - 405
+      - 455
+      - 404
+      - '268.58'
+      - '381'
+    - - monster.sand-scorpion.ready
+      - v1.edit-2026-12-14_15-28-01-290138b4
+      - frame.5
+      - 5
+      - 455
+      - 405
+      - 455
+      - 401
+      - '267.18'
+      - '374'
+    - - monster.sand-scorpion.ready
+      - v1.edit-2026-12-14_15-28-01-290138b4
+      - frame.6
+      - 6
+      - 910
+      - 405
+      - 461
+      - 393
+      - '272.2'
+      - '369'
+    - - monster.sand-scorpion.ready
+      - v1.edit-2026-12-14_15-28-01-290138b4
+      - frame.7
+      - 7
+      - 1371
+      - 405
+      - 455
+      - 395
+      - '267.98'
+      - '366'
+sprite_markers:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - marker_type
+    - marker_order
+  rows: []
+sprite_profiles:
+  columns:
+    - profile_id
+    - actor_kind
+    - display_name
+    - artwork_direction
+    - retired
+  rows:
+    - - sand-scorpion
+      - monster
+      - 모래집게전갈
+      - down_left
+      - false
+sprite_sheet_versions:
+  columns:
+    - animation_id
+    - sheet_version
+    - image_id
+    - image_version
+    - metadata_path
+    - source_metadata
+    - metadata_sha256
+    - source_sha256
+    - fps
+    - has_markers
+  rows:
+    - - monster.sand-scorpion.attack
+      - v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a
+      - sprite.monster.sand-scorpion.attack.v2.image
+      - v2-edit-2026-12-13_22-25-14-a57b8374-edit-2026-12-14_15-28-03-c70cb32a
+      - assets/sprites/monsters/registered/sand-scorpion/attack-v2/sheet.animation.json
+      - gameBodyHeight: 40
+        referenceBodyHeight: 309.75
+        registration:
+          managementId: sprite.monster.sand-scorpion.attack.v2.source
+          sha256: 8330ffb8609125ed12b2d8c49ccb334ce6f8ab3b72603eb7667435c2cf40f067
+          source:
+            repository: openai-playground
+          version: v2-edit-2026-12-13_22-25-14-a57b8374-edit-2026-12-14_15-28-03-c70cb32a
+        source: openai-playground
+      - 991756eeb8b6129c9f2266ff83ffb06a343c7647fee6abf7dbe47b2a6bb79427
+      - 1e51514d8fee2a9135efcf3d7fead6d103299dc6bf377542ec5765cf7f752dd4
+      - 6
+      - false
+    - - monster.sand-scorpion.hurt
+      - v1.edit-2026-12-14_15-28-05-e5d5a7e1
+      - sprite.monster.sand-scorpion.hurt.v1.image
+      - v1-edit-2026-12-14_15-28-05-e5d5a7e1
+      - assets/sprites/monsters/registered/sand-scorpion/hurt-v1/sheet.animation.json
+      - registration:
+          managementId: sprite.monster.sand-scorpion.hurt.v1.source
+          sha256: 758cb79e6e143bb8c173a7e9cd538c994f733dc2e49be686013bc7e21366988f
+          source:
+            repository: openai-playground
+          version: v1-edit-2026-12-14_15-28-05-e5d5a7e1
+        source: openai-playground
+      - 96588570e0d090432dd9ec9f3a42dbdfab29bc23a518918aab32523b6562fe4b
+      - 8ca6257e3e24fd1e91860c6439db3db9a51c9d836311f680423c8b9cfe1520bf
+      - 6
+      - false
+    - - monster.sand-scorpion.idle
+      - 1.imagegen-eight-frames.6fps
+      - image.monsters.sand-scorpion.idle
+      - v1
+      - assets/sprites/monsters/standing-v1/down-left-v1/sand-scorpion-idle-v1.animation.json
+      - bodyReference:
+          frameId: down_left.0
+          headY: 210
+        fieldShadow:
+          height: 0.55
+          kind: ground
+          width: 1.1
+        gameBodyHeight: 40
+        referenceBodyHeight: 333.0
+        registration:
+          managementId: sprite.source.monster.sand-scorpion.idle
+          sha256: 06330bb5db1d6aac5256c90bf8564b6d0f52abdc614ff54c61883442b2fe1d00
+          source:
+            animationId: monster.sand-scorpion.idle
+            referenceAnimationId: monster.sand-scorpion.idle
+            repository: slime-assets
+          version: v1-field-v1-ratio2-v1-anchor-v1
+      - 31381d487875fc2f965d20bbfe3e861cd2177b2a9fff3e24abb68ee698867d3a
+      - cd3c4c1e007c6e7a44896fe1aff449005272a527d81983e60b2017277063a45d
+      - 6
+      - false
+    - - monster.sand-scorpion.idle
+      - v1.placement-v1
+      - sprite.monster.sand-scorpion.idle.v1.image
+      - v1
+      - assets/sprites/monsters/registered/sand-scorpion/idle-v1/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 196
+        fieldShadow:
+          height: 0.55
+          kind: ground
+          width: 1.1
+        gameBodyHeight: 40
+        referenceBodyHeight: 309.75
+        registration:
+          managementId: sprite.monster.sand-scorpion.idle.v1.source
+          sha256: e7fa6fafa77b4abaca87b2a859812a24ef5c9aff3264782792bb8c1af860d6f9
+          source:
+            repository: openai-playground
+          version: v1-ratio2-v1-anchor-v1-placement-v1
+        source: openai-playground
+      - 42fa78733ec9a11e5ddeaf4a5422acd9676951589bcd5d3a0527d0b7dd9c2b04
+      - 8e6112867d23531e06deb4080f0b2a57043044a4b554b9658a67792ddd89ba32
+      - 6
+      - false
+    - - monster.sand-scorpion.ready
+      - v1.edit-2026-12-14_15-28-01-290138b4
+      - sprite.monster.sand-scorpion.ready.v1.image
+      - v1-edit-2026-12-14_15-28-01-290138b4
+      - assets/sprites/monsters/registered/sand-scorpion/ready-v1/sheet.animation.json
+      - registration:
+          managementId: sprite.monster.sand-scorpion.ready.v1.source
+          sha256: cc786902b9ea95e9b24c7fcab093d68fde147a96b8454bbd577d2574db45109b
+          source:
+            repository: openai-playground
+          version: v1-edit-2026-12-14_15-28-01-290138b4
+        source: openai-playground
+      - 2d2f56052ab550eda016d4bb64978e1623500bf908a76a63d5019f3f03d4819e
+      - 9d4ef2e5fc7582a0039df0fb7bc3b7e0ea3dd72a6e883c31e7526c0abd5dd2b8
+      - 6
+      - false

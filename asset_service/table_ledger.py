@@ -4,8 +4,10 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
+from textwrap import indent
 
 from psycopg import sql
+from asset_service.ledger_yaml import dump_yaml, load_yaml, table_yaml, table_rows
 
 from asset_service.content_asset_contracts import BILLBOARD_PROPERTY_COLUMN_NAMES
 from asset_service.content_map_documents import validate_public_map_path
@@ -74,7 +76,7 @@ def validate_table_record(current_table_name, current_row_values):
     if current_table_name == 'billboard_assets' and set(current_row_values[-1]) - PUBLIC_ASSET_METADATA_FIELDS:
         raise ValueError('빌보드 공개 메타데이터 필드 오류')
     if current_table_name == 'effect_assets':
-        if set(current_row_values[1]) - {'id','name','image','renderer','columns','rows','frames','animation','alignment'}:
+        if set(current_row_values[1]) - {'id','name','image','renderer','columns','rows','frames','animation','animationData','alignment'}:
             raise ValueError('이펙트 공개 메타데이터 필드 오류')
     reject_private_values(current_row_values)
 
@@ -102,7 +104,6 @@ def read_public_table(current_database_connection, current_table_name):
 
 def encode_table_rows(current_table_name, current_table_records):
     current_key_length, current_column_text = PUBLIC_TABLE_LAYOUTS[current_table_name]
-    current_header_bytes = b'{"columns":' + encode_ledger_value(current_column_text.split()) + b',"rows":[\n'
     current_encoded_rows = []
     current_content_digest = sha256()
     for current_record_key in sorted(current_table_records):
@@ -112,15 +113,15 @@ def encode_table_rows(current_table_name, current_table_records):
         validate_table_record(current_table_name, current_row_values)
         current_row_bytes = encode_ledger_value(current_row_values)
         current_content_digest.update(current_row_bytes + b'\n')
-        current_encoded_rows.append(current_row_bytes)
-    current_table_bytes = current_header_bytes + b',\n'.join(current_encoded_rows) + b'\n]}'
+        current_encoded_rows.append(current_row_values)
+    current_table_bytes = table_yaml(current_column_text.split(), current_encoded_rows)
     return {'count':len(current_table_records),'sha256':current_content_digest.hexdigest()}, current_table_bytes
 
 
 def build_table_files(current_table_name, current_table_records):
     current_descriptor, current_table_bytes = encode_table_rows(current_table_name,current_table_records)
     current_file_name = current_table_name+'.yaml'
-    current_file_bytes = current_table_bytes+b'\n'
+    current_file_bytes = current_table_bytes
     current_descriptor['files'] = {current_file_name:hash_ledger_bytes(current_file_bytes)}
     return current_descriptor, {current_file_name:current_file_bytes}
 
@@ -172,9 +173,9 @@ def build_actor_files(current_table_records):
     current_image_descriptor,current_files = build_table_files('image_versions',current_shared_images)
     current_actor_hashes = {}
     for current_file_name,current_actor_tables in current_actor_files.items():
-        current_file_bytes = b'{\n'+b',\n'.join(encode_ledger_value(current_table_name)+b':'+
-            encode_table_rows(current_table_name,current_actor_tables[current_table_name])[1]
-            for current_table_name in sorted(ACTOR_TABLE_NAMES))+b'\n}\n'
+        current_file_bytes = ''.join(
+            name + ':\n' + indent(encode_table_rows(name, current_actor_tables[name])[1].decode(), '  ')
+            for name in sorted(ACTOR_TABLE_NAMES)).encode()
         current_files[current_file_name] = current_file_bytes
         current_actor_hashes[current_file_name] = hash_ledger_bytes(current_file_bytes)
     for current_table_name,current_descriptor in current_descriptors.items():
@@ -201,7 +202,7 @@ def build_ledger_manifest(current_table_descriptors):
         current_manifest_tables[current_table_name] = current_descriptor
     current_manifest_record = {'schemaVersion': LEDGER_SCHEMA_VERSION, 'tables': current_manifest_tables, 'actors':current_actor_hashes}
     current_manifest_record['generation'] = hash_ledger_bytes(encode_ledger_value(current_manifest_record))
-    return encode_ledger_value(current_manifest_record) + b'\n'
+    return dump_yaml(current_manifest_record)
 
 
 def resolve_ledger_path(current_ledger_root, current_relative_path):
@@ -213,8 +214,23 @@ def resolve_ledger_path(current_ledger_root, current_relative_path):
 
 def read_ledger_manifest(current_ledger_root):
     current_manifest_bytes = resolve_ledger_path(current_ledger_root, LEDGER_MANIFEST_NAME).read_bytes()
-    current_manifest_record = json.loads(current_manifest_bytes)
+    current_manifest_record = load_yaml(current_manifest_bytes)
+    if not isinstance(current_manifest_record, dict) or set(current_manifest_record) != {'actors', 'tables', 'generation', 'schemaVersion'} or current_manifest_record['schemaVersion'] != LEDGER_SCHEMA_VERSION:
+        raise ValueError('원장 매니페스트 구조 오류')
     current_table_descriptors = current_manifest_record['tables']
+    if not isinstance(current_table_descriptors, dict) or set(current_table_descriptors) != set(PUBLIC_TABLE_LAYOUTS) or not isinstance(current_manifest_record['actors'], dict):
+        raise ValueError('공개 테이블 목록 오류')
+    def valid_hash(value):
+        return isinstance(value, str) and re.fullmatch('[0-9a-f]{64}', value)
+    if not all(valid_hash(value) for value in current_manifest_record['actors'].values()):
+        raise ValueError('캐릭터 원장 해시 형식 오류')
+    for name, descriptor in current_table_descriptors.items():
+        if not isinstance(descriptor, dict) or set(descriptor) != {'files', 'sha256', 'count'} or type(descriptor['count']) != int or descriptor['count'] < 0 or not isinstance(descriptor['files'], dict):
+            raise ValueError('원장 테이블 설명 오류')
+        expected_files = set() if name.startswith('sprite_') else {name + '.yaml'}
+        if (set(descriptor['files']) != expected_files or not valid_hash(descriptor['sha256'])
+                or not all(valid_hash(value) for value in descriptor['files'].values())):
+            raise ValueError('테이블 파일 목록 또는 해시 오류')
     for current_table_name in ACTOR_TABLE_NAMES:
         current_table_descriptors[current_table_name]['files'].update(current_manifest_record['actors'])
     if current_manifest_bytes != build_ledger_manifest(current_table_descriptors):
@@ -234,10 +250,18 @@ def load_actor_tables(current_ledger_root, current_descriptors):
         current_file_bytes = resolve_ledger_path(current_ledger_root,current_file_name).read_bytes()
         if hash_ledger_bytes(current_file_bytes)!=current_file_hash:
             raise ValueError('캐릭터 원장 파일 해시 불일치 '+current_file_name)
-        current_actor_document = json.loads(current_file_bytes)
+        current_actor_document = load_yaml(current_file_bytes)
         if current_file_name=='image_versions.yaml':
             current_actor_document = {'image_versions':current_actor_document}
+        expected = {'image_versions'} if current_file_name == 'image_versions.yaml' else ACTOR_TABLE_NAMES
+        if not isinstance(current_actor_document, dict) or set(current_actor_document) != expected:
+            raise ValueError('캐릭터 원장 테이블 목록 오류')
         for current_table_name,current_table_document in current_actor_document.items():
+            columns = PUBLIC_TABLE_LAYOUTS[current_table_name][1].split()
+            if not isinstance(current_table_document, dict) or set(current_table_document) != {'columns', 'rows'} or current_table_document['columns'] != columns or not isinstance(current_table_document['rows'], list):
+                raise ValueError('캐릭터 원장 열 오류')
+            if any(not isinstance(row, list) or len(row) != len(columns) for row in current_table_document['rows']):
+                raise ValueError('캐릭터 원장 행 크기 오류')
             current_key_length = PUBLIC_TABLE_LAYOUTS[current_table_name][0]
             for current_row_values in current_table_document['rows']:
                 current_record_key = tuple(current_row_values[:current_key_length])
@@ -262,7 +286,7 @@ def load_ledger_table(current_ledger_root, current_table_name, current_table_des
         current_file_bytes = resolve_ledger_path(current_ledger_root, current_file_name).read_bytes()
         if hash_ledger_bytes(current_file_bytes) != expected_file_hash:
             raise ValueError('원장 파일 해시 불일치 ' + current_file_name)
-        for current_row_values in json.loads(current_file_bytes)['rows']:
+        for current_row_values in table_rows(current_file_bytes, PUBLIC_TABLE_LAYOUTS[current_table_name][1].split()):
             current_primary_key = tuple(current_row_values[:current_key_length])
             if current_primary_key in current_table_records:
                 raise ValueError('원장 기본키 중복 ' + current_file_name)

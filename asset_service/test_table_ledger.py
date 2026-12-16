@@ -214,7 +214,8 @@ class TableLedgerTests(unittest.TestCase):
                 if current_file_path.exists():
                     previous_file_bytes=current_file_path.read_bytes()
                     (current_archive_root/(hash_ledger_bytes(previous_file_bytes)+current_file_path.suffix)).write_bytes(previous_file_bytes)
-                current_file_path.write_bytes(current_file_bytes)
+                if current_file_name == 'sheet.png':
+                    current_file_path.write_bytes(current_file_bytes)
                 current_registry_entries.append({'path':current_asset_prefix+current_file_name,'version':current_version_name,
                     'managementId':'bird.'+current_file_name,'source':{},'sha256':hash_ledger_bytes(current_file_bytes)})
             (current_fixture_root/'asset-registry.yaml').write_text(json.dumps({'assets':current_registry_entries}))
@@ -224,7 +225,7 @@ class TableLedgerTests(unittest.TestCase):
             previous_source_hash=hash_ledger_bytes(encode_ledger_value(current_source_metadata)) if previous_metadata_hash else None
             for current_replay_index in range(2):
                 current_ready_path.write_text(json.dumps({'metadata':current_asset_prefix+'sheet.animation.json',
-                    'before':previous_metadata_hash,'after':current_metadata_hash,'sourceMetadata':current_source_metadata,'beforeSource':previous_source_hash}))
+                    'animationText':json.dumps(current_animation_record),'before':previous_metadata_hash,'after':current_metadata_hash,'sourceMetadata':current_source_metadata,'beforeSource':previous_source_hash}))
                 consume_sprite_delivery(current_test_case.open_runtime_connection,current_fixture_root)
                 current_test_case.assertEqual(current_test_case.export_pending_changes(),not current_replay_index)
             previous_metadata_hash=current_metadata_hash

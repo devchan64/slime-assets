@@ -1,237 +1,3542 @@
-{"columns":["asset_id","anchor_x","anchor_y","footprint_columns","footprint_rows","display_height","blocks_movement","placement_anchor","anchor_mode","shadow_offset_column","shadow_offset_row","shadow_scale_column","shadow_scale_row","shadow_coordinate_version","shadow_size_version"],"rows":[
-["ash-edge-charred-regrowth-v1","0.02","-0.2",1,1,"84.12",false,null,"tile-intersection","0","0","1","1",2,2],
-["ash-edge-decomposer-log-v1","-0.02","-0.09",2,1,"76",false,null,"tile-intersection","0","0","0.71","0.71",2,2],
-["berry-shrub-v1","0","-0.38",1,1,"87.64",false,null,"tile-intersection","0","0","0.81","0.81",2,2],
-["berry-variant-1-v1","0.01","-0.5",1,1,"92.81",false,null,"tile-intersection","0","0","0.61","0.61",2,2],
-["berry-variant-2-v1","0","-0.24",1,1,"84.56",false,null,"tile-intersection","0","0","1","1",2,2],
-["berry-variant-3-v1","0","-0.41",1,1,"125.56",false,null,"tile-intersection","0","0","0.99","0.99",2,2],
-["bramble-clump-v1","0","-0.2",1,1,"67.69",false,null,"tile-intersection","0","0","0.8","0.8",2,2],
-["bramble-variant-1-v1","0.01","-0.2",1,1,"82.03",false,null,"tile-intersection","0","0","1","1",2,2],
-["brine-bank-carrying-buckets-v1","0","-0.2",1,1,"80",false,null,"tile-intersection","0.1","0.06","1.51","0.61",2,2],
-["brine-bank-painted-hill-v1","0","0",5,4,"460",true,null,"tile-intersection","0","0","0.4","0.4",2,2],
-["brine-bank-painted-low-bank-v1","0","0",5,4,"460",true,null,"tile-intersection","0","0","0.4","0.4",2,2],
-["brine-bank-painted-stones-v1","0","0.05",2,2,"180",true,null,"tile-intersection","-0.25","-0.25","0.8","0.8",2,2],
-["brine-bank-salt-crust-v1","0","0",2,2,"160",false,null,"tile-intersection","0","0","0.01","0.01",2,2],
-["brine-bank-saltbush-v1","0","-0.63",1,1,"65.63",false,null,"tile-intersection","-0.1","-0.1","0.76","0.76",2,2],
-["broadleaf-variant-2-v1","0","-0.71",1,1,"50",false,null,"tile-intersection","-0.29","-0.31","0.4","0.37",2,2],
-["broadleaf-weed-v1","-0.01","-0.67",1,1,"40",false,null,"tile-intersection","-0.28","-0.26","0.41","0.44",2,2],
-["cinder-path-ash-cargo-v1","0","-0.1",1,1,"100",false,null,"tile-intersection","0.1","0.1","1.21","0.71",2,2],
-["cinder-path-basalt-outcrop-v1","-0.02","0.5",2,2,"276.56",true,null,"tile-intersection","0","0","1.41","1.31",2,2],
-["cinder-path-buried-deadwood-v1","-0.04","-0.04",2,1,"87",false,null,"tile-intersection","0","0","0.71","0.71",2,2],
-["cinder-path-cooled-rocks-v1","0.02","-0.2",1,1,"74.38",false,null,"tile-intersection","0","0","1","1",2,2],
-["cinder-path-gray-green-shoots-v1","0.03","-0.77",1,1,"50",false,null,"tile-intersection","-0.35","-0.37","0.24","0.2",2,2],
-["cinder-path-split-stump-v1","0","-0.1",1,1,"94.53",false,null,"tile-intersection","0","0","0.74","0.74",2,2],
-["clover-bank-rabbit-burrow-v1","0","0.11",2,2,"122.03",true,null,"tile-intersection","0.05","0","0.81","0.81",2,2],
-["clover-clump-v1","0","-0.68",1,1,"40",false,null,"tile-intersection","-0.27","-0.29","0.44","0.39",2,2],
-["clover-variant-1-v1","0","-0.75",1,1,"40",false,null,"tile-intersection","-0.34","-0.34","0.26","0.26",2,2],
-["clover-variant-2-v1","-0.02","-0.66",1,1,"40",false,null,"tile-intersection","-0.28","-0.25","0.44","0.47",2,2],
-["clover-variant-3-v1","-0.01","-0.68",1,1,"60",false,null,"tile-intersection","-0.3","-0.29","0.36","0.39",2,2],
-["conifer-tree-compact-v1","-0.03","0.2",1,1,"520",true,null,"tile-intersection","0","0","3.34","3.34",2,2],
-["conifer-tree-open-v1","-0.05","0.2",1,1,"631.26",true,null,"tile-intersection","0","0","3.37","3.37",2,2],
-["crystal-cut-guide-1x2-medium-v1","0.01","0.17",1,2,"226.21",true,null,"tile-intersection","0","0","1.41","1.41",2,2],
-["crystal-cut-guide-1x3-medium-v1","0.22","0.19",1,3,"294.12",true,null,"tile-intersection","0","0","1.31","1.31",2,2],
-["crystal-cut-guide-2x1-medium-v1","0","0.21",2,1,"274.66",true,null,"tile-intersection","0","0","1.21","1.31",2,2],
-["crystal-cut-guide-2x2-low-v1","0","0.49",2,2,"155.82",false,null,"tile-intersection","0","0","1.11","1.11",2,2],
-["crystal-cut-guide-3x1-medium-v1","-0.26","0.13",3,1,"298",true,null,"tile-intersection","0","0","1.11","1.41",2,2],
-["crystal-cut-low-branch-2x1-v1","0.02","0.18",2,1,"151.46",false,null,"tile-intersection","0","0","1","1",2,2],
-["crystal-cut-low-lenses-3x1-v1","-0.19","0.2",3,1,"184.09",false,null,"tile-intersection","0.05","0","1","1",2,2],
-["crystal-cut-low-rubble-3x1-v1","-0.16","0.16",3,1,"161.65",false,null,"tile-intersection","0","0","1","1",2,2],
-["crystal-cut-low-split-2x1-v1","0.05","0.15",2,1,"143.42",false,null,"tile-intersection","0","0","1","1",2,2],
-["crystal-cut-medium-breccia-1x2-v1","0","0.19",1,2,"220",true,null,"tile-intersection","0.17","-0.17","1","1",2,2],
-["crystal-cut-medium-pockets-2x1-v1","0","0.19",2,1,"242.13",true,null,"tile-intersection","0","0","1","1",2,2],
-["crystal-cut-medium-strata-2x1-v1","0","0.2",2,1,"170",true,null,"tile-intersection","0","0","1.21","1.21",2,2],
-["crystal-cut-medium-tilted-1x2-v1","-0.03","0.12",1,2,"216",true,null,"tile-intersection","0","0","1.41","1.21",2,2],
-["crystal-cut-quartz-1x1-band-v1","0.01","-0.2",1,1,"101.87",true,null,"tile-intersection","0","0","1.41","1.31",2,2],
-["crystal-cut-quartz-1x1-branch-v1","0","0.1",1,1,"106.52",false,null,"tile-intersection","0","0","1.31","1.31",2,2],
-["crystal-cut-quartz-1x1-inclusions-v1","0","-0.1",1,1,"76.94",false,null,"tile-intersection","0","0","1.31","1.21",2,2],
-["crystal-cut-quartz-1x1-lens-v1","0.01","0",1,1,"123.83",true,null,"tile-intersection","0","0","1.41","1.41",2,2],
-["crystal-cut-quartz-1x1-paired-v1","0.01","0",1,1,"123.83",false,null,"tile-intersection","0","0","1.41","1.41",2,2],
-["crystal-cut-quartz-1x1-parallel-v1","0","0",1,1,"84.78",false,null,"tile-intersection","0","0","1.41","1.31",2,2],
-["crystal-cut-quartz-1x1-web-v1","0.01","-0.1",1,1,"76",false,null,"tile-intersection","0","0","1.14","1.14",2,2],
-["crystal-cut-quartz-detail-asymmetric-v1","0","-0.1",1,1,"110.94",true,null,"tile-intersection","0","0","1.21","1.21",2,2],
-["crystal-cut-quartz-detail-buried-v1","0.01","-0.23",1,1,"72.39",false,null,"tile-intersection","0","0","1.01","1.01",2,2],
-["crystal-cut-quartz-detail-hairline-v1","0","-0.1",1,1,"93.47",false,null,"tile-intersection","0","0","1.31","1.31",2,2],
-["crystal-cut-quartz-detail-scatter-v1","-0.02","0",1,1,"97",false,null,"tile-intersection","0","0","1","1",2,2],
-["crystal-cut-quartz-detail-scree-v1","0","-0.1",1,1,"80.49",false,null,"tile-intersection","0","0","1","1",2,2],
-["crystal-cut-quartz-detail-shelf-v1","-0.01","0",1,1,"85.28",false,null,"tile-intersection","0","0","1","1",2,2],
-["daisy-variant-1-v1","0.02","-0.72",1,1,"70",false,null,"tile-intersection","-0.28","-0.33","0.4","0.3",2,2],
-["daisy-variant-2-v1","0.02","-0.68",1,1,"60",false,null,"tile-intersection","-0.28","-0.3","0.4","0.36",2,2],
-["daisy-variant-3-v1","-0.01","-0.6",1,1,"80",false,null,"tile-intersection","-0.27","-0.26","0.44","0.48",2,2],
-["dandelion-variant-1-v1","0.05","-0.7",1,1,"60",false,null,"tile-intersection","-0.25","-0.32","0.47","0.33",2,2],
-["dandelion-variant-3-v1","0","-0.71",1,1,"50",false,null,"tile-intersection","-0.31","-0.32","0.34","0.32",2,2],
-["dawn-overlook-conifer-tree-medium-v2","-0.1","0.3",1,1,"567.18",true,null,"tile-intersection","0","0","3.81","3.81",2,2],
-["dawn-overlook-conifer-tree-tall-v2","0.01","0",1,1,"596.46",true,null,"tile-intersection","0","0","2.87","2.87",2,2],
-["dry-branches-v1","0.09","-0.27",1,1,"85.78",false,null,"tile-intersection","0","0","0.51","0.91",2,2],
-["dry-grass-v1","-0.01","-0.69",1,1,"60",false,null,"tile-intersection","-0.3","-0.29","0.36","0.37",2,2],
-["dry-grass-variant-1-v1","0","-0.62",1,1,"70",false,null,"tile-intersection","-0.26","-0.29","0.46","0.4",2,2],
-["dry-grass-variant-2-v1","-0.02","-0.67",1,1,"60",false,null,"tile-intersection","-0.29","-0.29","0.38","0.4",2,2],
-["dry-grass-variant-3-v1","-0.02","-0.59",1,1,"90",false,null,"tile-intersection","-0.26","-0.25","0.47","0.5",2,2],
-["dry-shrub-variant-1-v1","0","-0.4",1,1,"135.81",false,null,"tile-intersection","0","0","0.64","0.64",2,2],
-["dry-shrub-variant-3-v1","0","-0.5",1,1,"131.97",false,null,"tile-intersection","0","0","0.67","0.67",2,2],
-["fallen-apples-v1","0","-0.4",1,1,"54.69",false,null,"tile-intersection","0","0","0.63","0.63",2,2],
-["fallen-canopy-debris-branches-1x1-v1","0.01","-0.14",1,1,"75",false,null,"tile-intersection","0","0","1","1",2,2],
-["fallen-canopy-debris-flat-decay-1x1-v1","0.01","-0.27",1,1,"42",false,null,"tile-intersection","0.1","0.1","1","1",2,2],
-["fallen-canopy-debris-thick-break-1x1-v1","-0.02","-0.22",1,1,"53",false,null,"tile-intersection","0.1","0.1","1","1",2,2],
-["fallen-canopy-debris-thin-branches-1x1-v1","0.02","-0.16",1,1,"66",false,null,"tile-intersection","0","0","1","1",2,2],
-["fallen-canopy-giant-hollow-trunk-v1","-0.2","0.2",3,1,"236",true,null,"tile-intersection","0","0","1.16","1.16",2,2],
-["fallen-canopy-whole-fallen-tree-v1","0.5","0.18",1,4,"202",true,null,"tile-intersection","0","0","1","1",2,2],
-["fallen-leaves-v1","0","-0.4",1,1,"43.75",false,null,"tile-intersection","0","0","0.5","0.5",2,2],
-["fern-clump-v1","0.03","-0.62",1,1,"70",false,null,"tile-intersection","-0.2","-0.23","0.59","0.52",2,2],
-["fern-variant-1-v1","0.01","-0.73",1,1,"70",false,null,"tile-intersection","-0.32","-0.33","0.33","0.31",2,2],
-["fern-variant-2-v1","0.01","-0.61",1,1,"60",false,null,"tile-intersection","-0.22","-0.24","0.54","0.5",2,2],
-["fern-variant-3-v1","-0.07","-0.68",1,1,"90",false,null,"tile-intersection","-0.34","-0.29","0.28","0.4",2,2],
-["field-grove-cargo-crate-4-v1","-0.02","-0.19",1,1,"80.25",false,null,"tile-intersection","0.1","0.1","0.91","0.91",2,2],
-["field-grove-cargo-crate-5-v1","0","-0.26",1,1,"88.56",false,null,"tile-intersection","-0.01","0","0.91","0.81",2,2],
-["field-mill-ridge-weathered-stones-4-v1","0","0",1,1,"90.78",false,null,"tile-intersection","0","0","1","1",2,2],
-["field-mill-ridge-worn-millstone-1-v1","-0.01","-0.37",1,1,"91.2",false,null,"tile-intersection","-0.07","-0.04","0.81","0.81",2,2],
-["field-moss-clearing-boundary-stone-size-large-v1","0.04","-0.2",1,1,"149.37",false,null,"tile-intersection","0.03","-0.04","1.01","1.01",2,2],
-["field-pebble-shore-rope-coil-size-large-v1","-0.01","-0.61",1,1,"29.92",false,null,"tile-intersection","-0.2","-0.18","0.28","0.28",2,2],
-["field-salt-causeway-repair-stakes-2-v1","-0.01","-0.51",1,1,"100",false,null,"tile-intersection","-0.22","-0.21","0.55","0.55",2,2],
-["field-salt-flat-brine-barrel-1-v1","0","-0.43",1,1,"109.22",false,null,"tile-intersection","-0.14","-0.15","0.68","0.65",2,2],
-["granary-flats-ripe-wheat-v1","-0.02","-0.39",1,1,"130",false,null,"tile-intersection","-0.15","-0.16","0.71","0.68",2,2],
-["grass-clump-v1","-0.03","-0.68",1,1,"60",false,null,"tile-intersection","-0.31","-0.29","0.33","0.39",2,2],
-["hollow-log-v1","0.03","0.09",2,1,"132.95",false,null,"tile-intersection","0","0","1","1",2,2],
-["ivy-clump-v1","0.03","-0.66",1,1,"40",false,null,"tile-intersection","-0.2","-0.28","0.6","0.44",2,2],
-["ivy-variant-1-v1","0.02","-0.74",1,1,"70",false,null,"tile-intersection","-0.34","-0.35","0.29","0.26",2,2],
-["log-variant-1-v1","-0.02","-0.2",1,2,"103.69",true,null,"tile-intersection","0","0","0.71","0.71",2,2],
-["log-variant-2-v1","0.13","-0.3",1,1,"54.38",false,null,"tile-intersection","0","0","0.84","0.84",2,2],
-["meadow-daisy-fringe-v1","0","-0.28",1,1,"62",false,null,"tile-intersection","0","0","0.55","0.55",2,2],
-["meadow-daisy-groundcover-v1","0","-0.24",1,1,"74",false,null,"tile-intersection","0","0","0.65","0.65",2,2],
-["meadow-daisy-small-v1","0","-0.33",1,1,"48",false,null,"tile-intersection","0","0","0.38","0.38",2,2],
-["mill-ridge-rooted-grass-v1","0","-0.15",1,1,"140",false,null,"tile-intersection","0.2","0.2","0.91","0.77",2,2],
-["mill-ridge-weathered-rock-v1","0","-0.15",2,1,"140",true,null,"tile-intersection","0.2","0.2","0.65","0.55",2,2],
-["moss-clearing-ancient-stump-v1","0","0",6,6,"480",true,null,"tile-intersection","-1.05","-1.05","0.8","0.8",2,2],
-["mushroom-cluster-v1","0","-0.47",1,1,"82.34",false,null,"tile-intersection","0","0","0.55","0.55",2,2],
-["mushroom-variant-2-v1","0.01","-0.4",1,1,"89",false,null,"tile-intersection","0","0","0.79","0.79",2,2],
-["mushroom-variant-3-v1","0.01","-0.4",1,1,"86",false,null,"tile-intersection","0","0","0.57","0.57",2,2],
-["old-boundary-gate-pillar-left-v1","-0.38","0.12",2,2,"480",false,null,"tile-intersection","-0.65","-0.01","1.78","1.06",2,2],
-["old-boundary-gate-pillar-right-v1","-0.32","0",3,2,"400",false,null,"tile-intersection","-0.13","0","1.17","1.07",2,2],
-["old-stump-v1","0.01","-0.24",1,1,"81.25",false,null,"tile-intersection","0","0","0.8","0.8",2,2],
-["orchard-apple-tree-v2","0.01","0",1,1,"540",true,null,"tile-intersection","0","0","3.73","3.73",2,2],
-["orchard-apple-tree-variant-1-v2","-0.03","0.3",1,1,"497.82",true,null,"tile-intersection","-0.04","-0.02","4","4",2,2],
-["orchard-apple-tree-variant-2-v2","-0.04","0.1",1,1,"569.54",true,null,"tile-intersection","0","0","3.09","3.09",2,2],
-["orchard-autumn-tree-v2","0","0.1",1,1,"535.04",true,null,"tile-intersection","0","0","4","4",2,2],
-["orchard-autumn-tree-variant-1-v2","-0.03","0.2",1,1,"534.38",true,null,"tile-intersection","0","0","4","4",2,2],
-["orchard-autumn-tree-variant-2-v2","0.01","0.1",1,1,"588.28",true,null,"tile-intersection","0","0","3.93","3.93",2,2],
-["orchard-chunky-dryshrub-v1","0.01","-0.4",1,1,"114",false,null,"tile-intersection","0","0","0.86","0.86",2,2],
-["orchard-chunky-fern-v1","0.02","-0.61",1,1,"70",false,null,"tile-intersection","-0.16","-0.19","0.68","0.62",2,2],
-["orchard-chunky-flower-v1","-0.06","-0.75",1,1,"60",false,null,"tile-intersection","-0.36","-0.28","0.24","0.43",2,2],
-["orchard-chunky-grass-v1","0.02","-0.74",1,1,"60",false,null,"tile-intersection","-0.28","-0.3","0.4","0.37",2,2],
-["orchard-chunky-mushroom-v1","0.01","-0.4",1,1,"95.34",false,null,"tile-intersection","0","0","0.73","0.73",2,2],
-["orchard-chunky-shrub-v1","0.01","-0.4",1,1,"105.94",false,null,"tile-intersection","0","0","0.84","0.84",2,2],
-["orchard-dead-tree-v2","-0.08","-0.1",1,1,"340",true,null,"tile-intersection","0","0","2.24","2.24",2,2],
-["orchard-dead-tree-variant-1-v2","0.03","0",1,1,"300",true,null,"tile-intersection","0","0","2.31","2.31",2,2],
-["orchard-dead-tree-variant-2-v2","0.01","-0.1",1,1,"380",true,null,"tile-intersection","0","0","2","2",2,2],
-["orchard-old-tree-v2","-0.05","0.1",1,1,"508.36",true,null,"tile-intersection","0","0","3.57","3.57",2,2],
-["orchard-old-tree-variant-1-v2","-0.05","0.1",1,1,"539.06",true,null,"tile-intersection","0","0","4","4",2,2],
-["orchard-old-tree-variant-2-v2","0","0.2",1,1,"585.94",true,null,"tile-intersection","0","0","3.77","3.77",2,2],
-["orchard-young-tree-v2","0.01","0",1,1,"493.6",true,null,"tile-intersection","0","0","3.3","3.3",2,2],
-["orchard-young-tree-variant-1-v2","0","0",1,1,"555.46",true,null,"tile-intersection","0","0","4","4",2,2],
-["orchard-young-tree-variant-1-v3","-0.05","0.2",1,1,"485.7",true,null,"tile-intersection","0","0","2.87","2.87",2,2],
-["orchard-young-tree-variant-2-v2","-0.1","0.2",1,1,"567.18",true,null,"tile-intersection","0","0","3.43","3.43",2,2],
-["pebble-shore-pebble-scatter-v1","0","0",1,1,"70",false,null,"tile-intersection","0","0","0.01","0.01",2,2],
-["pebble-shore-rounded-boulders-v1","0","0.05",2,2,"180",true,null,"tile-intersection","-0.25","-0.25","0.8","0.8",2,2],
-["pebble-shore-rounded-pair-v1","0","0.05",3,3,"220",true,null,"tile-intersection","-0.25","-0.25","0.8","0.8",2,2],
-["quarry-broken-slabs-v1","-0.01","-0.1",1,1,"70",false,null,"tile-intersection","0.1","0.1","0.91","0.81",2,2],
-["quarry-collapse-fan-v1","0.1","0.5",1,1,"161.56",true,null,"tile-intersection","0","0","1.61","1.71",2,2],
-["quarry-crevice-plants-v1","0.01","-0.4",1,1,"80.27",false,null,"tile-intersection","0","0","0.74","0.74",2,2],
-["quarry-cut-blocks-v1","-0.01","0.1",2,2,"180",false,null,"tile-intersection","0.04","0.02","0.91","0.91",2,2],
-["quarry-fallen-limestone-v1","0.01","0.1",1,1,"158.82",true,null,"tile-intersection","0","0","2.61","2.31",2,2],
-["quarry-hand-winch-v1","0","0",2,2,"128",false,null,"tile-intersection","0.1","0.2","0.71","0.61",2,2],
-["quarry-mason-tools-v1","0","0",2,2,"130",false,null,"tile-intersection","0.01","0.02","0.75","0.49",2,2],
-["quarry-splitting-tools-v1","0","-0.3",1,1,"50",false,null,"tile-intersection","0.1","0","0.51","0.51",2,2],
-["quarry-stone-bearers-v1","0","0.1",2,2,"130",false,null,"tile-intersection","0","0","0.71","0.71",2,2],
-["quarry-weathered-boulders-v1","0","0.2",1,1,"242.19",true,null,"tile-intersection","0","0","2.31","2.21",2,2],
-["quarry-wooden-derrick-v1","-0.42","0.12",2,2,"320",false,null,"tile-intersection","-0.09","0.06","0.9","0.81",2,2],
-["sapling-variant-1-v1","0","-0.3",1,1,"151.88",false,null,"tile-intersection","0","0","0.8","0.8",2,2],
-["sapling-variant-2-v1","-0.02","-0.4",1,1,"154.69",false,null,"tile-intersection","0","0","0.62","0.62",2,2],
-["seed-grass-v1","0.02","-0.7",1,1,"80",false,null,"tile-intersection","-0.31","-0.35","0.35","0.25",2,2],
-["seed-grass-variant-1-v1","-0.02","-0.68",1,1,"60",false,null,"tile-intersection","-0.31","-0.29","0.37","0.38",2,2],
-["seed-grass-variant-2-v1","0.04","-0.58",1,1,"90",false,null,"tile-intersection","-0.23","-0.24","0.53","0.5",2,2],
-["seed-grass-variant-3-v1","-0.01","-0.6",1,1,"70",false,null,"tile-intersection","-0.25","-0.24","0.48","0.49",2,2],
-["silver-marsh-silver-reed-v1","-0.02","-0.29",1,1,"190",false,null,"tile-intersection","0","0","0.65","0.55",2,2],
-["sorrel-clump-v1","0.05","-0.69",1,1,"80",false,null,"tile-intersection","-0.23","-0.33","0.53","0.29",2,2],
-["sorrel-variant-1-v1","0","-0.66",1,1,"60",false,null,"tile-intersection","-0.27","-0.32","0.43","0.33",2,2],
-["sorrel-variant-2-v1","0","-0.68",1,1,"100",false,null,"tile-intersection","-0.29","-0.31","0.39","0.37",2,2],
-["stonewarm-limestone-outcrop-v1","0","0.1",2,2,"174",true,null,"tile-intersection","0","0","1","1",2,2],
-["stump-variant-1-v1","0.04","-0.3",1,1,"79.22",false,null,"tile-intersection","0","0","0.6","0.6",2,2],
-["stump-variant-2-v1","0.01","-0.3",1,1,"81.25",false,null,"tile-intersection","0","0","0.86","0.86",2,2],
-["town-charcoal-stack-v1","-0.01","-0.2",1,1,"80",false,null,"tile-intersection","0.05","0.09","0.81","0.73",2,2],
-["town-coastal-stall-v1","0.1","0.2",2,2,"230",false,null,"tile-intersection","0.19","-0.07","0.91","0.66",2,2],
-["town-delivery-crates-v1","0.01","-0.3",1,1,"100",false,null,"tile-intersection","-0.03","-0.09","0.86","0.72",2,2],
-["town-fish-rack-v1","-0.03","-0.1",2,1,"150",false,null,"tile-intersection","-0.05","-0.05","0.6","0.89",2,2],
-["town-food-stall-v1","0","0",2,1,"110",false,null,"tile-intersection","0.14","0.12","0.52","0.59",2,2],
-["town-grain-sacks-v1","0","-0.3",1,1,"100",false,null,"tile-intersection","-0.05","0","0.74","0.82",2,2],
-["town-grainstead-field-clover-cushion-v1","-0.02","-0.69",1,1,"50",false,null,"tile-intersection","-0.31","-0.3","0.35","0.35",2,2],
-["town-grainstead-golden-meadow-tuft-v1","-0.06","-0.53",1,1,"90",false,null,"tile-intersection","-0.22","-0.15","0.55","0.7",2,2],
-["town-grainstead-grain-drying-v1","-0.04","-0.1",2,1,"120",false,null,"tile-intersection","0.02","-0.02","0.58","1.14",2,2],
-["town-grainstead-hazel-leaf-shrub-v1","-0.01","-0.4",1,1,"132.42",false,null,"tile-intersection","0","0","1.04","1.04",2,2],
-["town-grainstead-milling-dispatch-v1","0","0",2,1,"130",false,null,"tile-intersection","0.2","0.03","0.47","0.82",2,2],
-["town-grainstead-white-field-daisy-v1","-0.03","-0.56",1,1,"80",false,null,"tile-intersection","-0.22","-0.19","0.56","0.62",2,2],
-["town-grindstone-v1","0","-0.2",1,1,"100",false,null,"tile-intersection","-0.02","-0.09","0.73","0.84",2,2],
-["town-ground-lantern-v1","-0.1","-0.3",1,1,"170",false,null,"tile-intersection","0","0.08","0.63","0.44",2,2],
-["town-handcart-v1","0","0",2,2,"130",false,null,"tile-intersection","0.15","0.23","0.53","0.56",2,2],
-["town-harvest-cart-v1","0","0",2,2,"140",false,null,"tile-intersection","0.21","0.16","0.69","0.47",2,2],
-["town-herb-planter-v1","0","-0.1",1,1,"99.61",false,null,"tile-intersection","0","0","0.79","0.79",2,2],
-["town-herb-rack-v1","0","-0.1",2,1,"140",false,null,"tile-intersection","0.01","0.01","0.55","0.79",2,2],
-["town-iseulon-jelly-counter-v1","-0.03","0",2,1,"130",false,null,"tile-intersection","0","0","0.81","0.77",2,2],
-["town-iseulon-lemon-herb-clump-v1","0.02","-0.64",1,1,"70",false,null,"tile-intersection","-0.26","-0.27","0.46","0.45",2,2],
-["town-iseulon-material-training-v1","0","0",2,2,"130",false,null,"tile-intersection","0.21","0.11","0.57","0.51",2,2],
-["town-iseulon-red-berry-bush-v1","-0.01","-0.3",1,1,"133.59",false,null,"tile-intersection","0","0","1.04","1.04",2,2],
-["town-iseulon-round-rose-shrub-v1","0.01","-0.3",1,1,"139.45",false,null,"tile-intersection","0","0","1.03","1.03",2,2],
-["town-iseulon-soft-fern-cluster-v1","-0.01","-0.55",1,1,"80",false,null,"tile-intersection","-0.18","-0.21","0.63","0.57",2,2],
-["town-iseulon-violet-garden-tuft-v1","-0.05","-0.68",1,1,"60",false,null,"tile-intersection","-0.3","-0.23","0.38","0.52",2,2],
-["town-iseulon-white-bloom-hedge-v1","0","-0.5",1,1,"121.88",false,null,"tile-intersection","0","0","1.05","1.05",2,2],
-["town-low-fence-v1","0","0",2,1,"160",false,null,"tile-intersection","-0.1","0","1.05","0.41",2,2],
-["town-low-reeds-v1","-0.05","-0.56",1,1,"100",false,null,"tile-intersection","-0.25","-0.23","0.48","0.51",2,2],
-["town-metal-bin-v1","0","0",2,1,"100",false,null,"tile-intersection","0.37","0.15","0.27","0.46",2,2],
-["town-notice-board-v1","0","-0.23",2,1,"200",false,null,"tile-intersection","-0.1","-0.1","0.62","0.63",2,2],
-["town-ore-basket-v1","0","-0.3",1,1,"80",false,null,"tile-intersection","0.05","-0.06","0.55","0.4",2,2],
-["town-record-chest-v1","0","-0.1",2,1,"100",false,null,"tile-intersection","0.21","0.08","0.31","0.48",2,2],
-["town-reed-bundles-v1","0.03","-0.4",1,1,"100",false,null,"tile-intersection","-0.1","-0.16","0.75","0.62",2,2],
-["town-reedhaven-blue-marsh-iris-v1","0.03","-0.39",1,1,"110",false,null,"tile-intersection","-0.06","-0.1","0.9","0.82",2,2],
-["town-reedhaven-broad-marsh-fern-v1","-0.01","-0.51",1,1,"90",false,null,"tile-intersection","-0.17","-0.2","0.67","0.62",2,2],
-["town-reedhaven-landing-pier-v1","0","0",4,3,"420",false,null,"tile-intersection","0","0","0.3","0.15",2,2],
-["town-reedhaven-reed-flower-clump-v1","-0.04","-0.31",1,1,"130",false,null,"tile-intersection","-0.04","-0.07","0.96","0.91",2,2],
-["town-reedhaven-reed-silver-v1","-0.02","-0.29",1,1,"160",false,null,"tile-intersection","-0.11","-0.12","0.79","0.78",2,2],
-["town-reedhaven-reed-tall-v1","0.03","-0.3",1,1,"170",false,null,"tile-intersection","-0.11","-0.13","0.83","0.75",2,2],
-["town-reedhaven-reed-windswept-v1","-0.04","-0.4",1,1,"140",false,null,"tile-intersection","-0.21","-0.13","0.57","0.78",2,2],
-["town-reedhaven-reed-young-v1","0","-0.46",1,1,"100",false,null,"tile-intersection","-0.15","-0.16","0.69","0.67",2,2],
-["town-reedhaven-river-sedge-tuft-v1","-0.03","-0.38",1,1,"110",false,null,"tile-intersection","-0.12","-0.14","0.78","0.74",2,2],
-["town-reedhaven-rowboat-v1","0","0",3,1,"280",false,null,"tile-intersection","0","0","0.3","0.15",2,2],
-["town-reedhaven-water-mint-bush-v1","0","-0.3",1,1,"107.81",false,null,"tile-intersection","0","0","0.87","0.87",2,2],
-["town-reedhaven-water-record-v1","0","-0.2",2,1,"190",false,null,"tile-intersection","-0.02","-0.07","0.71","0.64",2,2],
-["town-reedhaven-willow-leaf-shrub-v1","0.01","-0.4",1,1,"140.63",false,null,"tile-intersection","0","0","1.07","1.07",2,2],
-["town-repair-rack-v1","0","0",2,1,"140",false,null,"tile-intersection","0","0","0.91","0.71",2,2],
-["town-rope-crates-v1","0","-0.1",1,1,"100",false,null,"tile-intersection","0","0","1","1",2,2],
-["town-salt-barrels-v1","0","-0.1",1,1,"120",false,null,"tile-intersection","0.09","0.06","0.98","0.81",2,2],
-["town-saltford-cargo-weighing-v1","0","0",2,1,"170",false,null,"tile-intersection","0.06","0.03","0.63","1.04",2,2],
-["town-saltford-coastal-silver-shrub-v1","0","-0.3",1,1,"139.45",false,null,"tile-intersection","0","0","1.07","1.07",2,2],
-["town-saltford-grand-balance-v1","0","0.45",2,1,"160",true,null,"tile-intersection","0","0","0.7","0.7",2,2],
-["town-saltford-harvest-tools-v1","0","0.45",1,1,"140",true,null,"tile-intersection","0","0","0.7","0.7",2,2],
-["town-saltford-packing-canopy-v1","0","0.45",2,2,"170",true,null,"tile-intersection","0","0","0.7","0.7",2,2],
-["town-saltford-pale-coastal-heather-v1","0","-0.3",1,1,"123",false,null,"tile-intersection","0","0","0.92","0.92",2,2],
-["town-saltford-salt-marsh-grass-v1","0.03","-0.51",1,1,"90",false,null,"tile-intersection","-0.14","-0.2","0.73","0.6",2,2],
-["town-saltford-sea-lavender-clump-v1","-0.01","-0.57",1,1,"80",false,null,"tile-intersection","-0.21","-0.21","0.57","0.58",2,2],
-["town-saltford-shallow-drying-bed-v1","0","0",3,2,"200",true,null,"tile-intersection","0","0","0.75","0.75",2,2],
-["town-saltford-thick-leaf-bush-v1","0","-0.3",1,1,"109.69",false,null,"tile-intersection","0","0","0.83","0.83",2,2],
-["town-saltford-wet-cargo-drying-v1","0","0",2,2,"120",false,null,"tile-intersection","0.08","0.24","0.55","0.6",2,2],
-["town-saltford-wind-bent-sedge-v1","0","-0.48",1,1,"100",false,null,"tile-intersection","-0.2","-0.2","0.6","0.61",2,2],
-["town-stonewarm-copper-leaf-bush-v1","0","-0.3",1,1,"134.77",false,null,"tile-intersection","0","0","0.93","0.93",2,2],
-["town-stonewarm-dry-golden-grass-v1","-0.01","-0.57",1,1,"80",false,null,"tile-intersection","-0.22","-0.2","0.54","0.6",2,2],
-["town-stonewarm-repair-handover-v1","0","0",2,2,"180",false,null,"tile-intersection","0.12","0.09","0.76","0.58",2,2],
-["town-stonewarm-rust-heather-bush-v1","0","-0.4",1,1,"111.56",false,null,"tile-intersection","0","0","0.8","0.8",2,2],
-["town-stonewarm-silver-sage-shrub-v1","0","-0.4",1,1,"104.06",false,null,"tile-intersection","0","0","0.85","0.85",2,2],
-["town-stonewarm-stone-thyme-cushion-v1","0","-0.66",1,1,"60",false,null,"tile-intersection","-0.29","-0.29","0.38","0.39",2,2],
-["town-stonewarm-sturdy-juniper-shrub-v1","0","-0.3",1,1,"113.44",false,null,"tile-intersection","0","0","0.85","0.85",2,2],
-["town-straw-sheaves-v1","0","-0.2",1,1,"110",false,null,"tile-intersection","-0.02","0.01","0.71","0.65",2,2],
-["town-threshing-bench-v1","0","-0.2",1,1,"100",false,null,"tile-intersection","-0.03","-0.07","0.88","0.7",2,2],
-["town-wood-bench-v1","0","-0.2",1,1,"90",false,null,"tile-intersection","0.03","0.02","1.31","0.41",2,2],
-["white-daisies-v1","0.02","-0.71",1,1,"50",false,null,"tile-intersection","-0.31","-0.32","0.34","0.31",2,2],
-["wildflower-clump-v1","0","-0.65",1,1,"60",false,null,"tile-intersection","-0.27","-0.27","0.45","0.44",2,2],
-["wind-hills-low-stone-ridge-v1","-0.25","0",4,2,"160",true,null,"tile-intersection","0","0","0.65","0.55",2,2],
-["wind-hills-low-stone-ridge-variant-v1","-0.25","0",4,2,"120",true,null,"tile-intersection","0","0","0.65","0.55",2,2],
-["wind-hills-windswept-grass-v1","0.25","0",1,1,"130",false,null,"tile-intersection","0","0","0.65","0.55",2,2],
-["yellow-dandelions-v1","-0.05","-0.67",1,1,"60",false,null,"tile-intersection","-0.29","-0.21","0.4","0.57",2,2],
-["young-sapling-v1","0.01","-0.5",1,1,"107.81",false,null,"tile-intersection","0","0","0.52","0.52",2,2]
-]}
+columns:
+  - asset_id
+  - anchor_x
+  - anchor_y
+  - footprint_columns
+  - footprint_rows
+  - display_height
+  - blocks_movement
+  - placement_anchor
+  - anchor_mode
+  - shadow_offset_column
+  - shadow_offset_row
+  - shadow_scale_column
+  - shadow_scale_row
+  - shadow_coordinate_version
+  - shadow_size_version
+rows:
+  - - ash-edge-charred-regrowth-v1
+    - '0.02'
+    - '-0.2'
+    - 1
+    - 1
+    - '84.12'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1'
+    - '1'
+    - 2
+    - 2
+  - - ash-edge-decomposer-log-v1
+    - '-0.02'
+    - '-0.09'
+    - 2
+    - 1
+    - '76'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.71'
+    - '0.71'
+    - 2
+    - 2
+  - - berry-shrub-v1
+    - '0'
+    - '-0.38'
+    - 1
+    - 1
+    - '87.64'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.81'
+    - '0.81'
+    - 2
+    - 2
+  - - berry-variant-1-v1
+    - '0.01'
+    - '-0.5'
+    - 1
+    - 1
+    - '92.81'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.61'
+    - '0.61'
+    - 2
+    - 2
+  - - berry-variant-2-v1
+    - '0'
+    - '-0.24'
+    - 1
+    - 1
+    - '84.56'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1'
+    - '1'
+    - 2
+    - 2
+  - - berry-variant-3-v1
+    - '0'
+    - '-0.41'
+    - 1
+    - 1
+    - '125.56'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.99'
+    - '0.99'
+    - 2
+    - 2
+  - - bramble-clump-v1
+    - '0'
+    - '-0.2'
+    - 1
+    - 1
+    - '67.69'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.8'
+    - '0.8'
+    - 2
+    - 2
+  - - bramble-variant-1-v1
+    - '0.01'
+    - '-0.2'
+    - 1
+    - 1
+    - '82.03'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1'
+    - '1'
+    - 2
+    - 2
+  - - brine-bank-carrying-buckets-v1
+    - '0'
+    - '-0.2'
+    - 1
+    - 1
+    - '80'
+    - false
+    - null
+    - tile-intersection
+    - '0.1'
+    - '0.06'
+    - '1.51'
+    - '0.61'
+    - 2
+    - 2
+  - - brine-bank-painted-hill-v1
+    - '0'
+    - '0'
+    - 5
+    - 4
+    - '460'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.4'
+    - '0.4'
+    - 2
+    - 2
+  - - brine-bank-painted-low-bank-v1
+    - '0'
+    - '0'
+    - 5
+    - 4
+    - '460'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.4'
+    - '0.4'
+    - 2
+    - 2
+  - - brine-bank-painted-stones-v1
+    - '0'
+    - '0.05'
+    - 2
+    - 2
+    - '180'
+    - true
+    - null
+    - tile-intersection
+    - '-0.25'
+    - '-0.25'
+    - '0.8'
+    - '0.8'
+    - 2
+    - 2
+  - - brine-bank-salt-crust-v1
+    - '0'
+    - '0'
+    - 2
+    - 2
+    - '160'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.01'
+    - '0.01'
+    - 2
+    - 2
+  - - brine-bank-saltbush-v1
+    - '0'
+    - '-0.63'
+    - 1
+    - 1
+    - '65.63'
+    - false
+    - null
+    - tile-intersection
+    - '-0.1'
+    - '-0.1'
+    - '0.76'
+    - '0.76'
+    - 2
+    - 2
+  - - broadleaf-variant-2-v1
+    - '0'
+    - '-0.71'
+    - 1
+    - 1
+    - '50'
+    - false
+    - null
+    - tile-intersection
+    - '-0.29'
+    - '-0.31'
+    - '0.4'
+    - '0.37'
+    - 2
+    - 2
+  - - broadleaf-weed-v1
+    - '-0.01'
+    - '-0.67'
+    - 1
+    - 1
+    - '40'
+    - false
+    - null
+    - tile-intersection
+    - '-0.28'
+    - '-0.26'
+    - '0.41'
+    - '0.44'
+    - 2
+    - 2
+  - - cinder-path-ash-cargo-v1
+    - '0'
+    - '-0.1'
+    - 1
+    - 1
+    - '100'
+    - false
+    - null
+    - tile-intersection
+    - '0.1'
+    - '0.1'
+    - '1.21'
+    - '0.71'
+    - 2
+    - 2
+  - - cinder-path-basalt-outcrop-v1
+    - '-0.02'
+    - '0.5'
+    - 2
+    - 2
+    - '276.56'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1.41'
+    - '1.31'
+    - 2
+    - 2
+  - - cinder-path-buried-deadwood-v1
+    - '-0.04'
+    - '-0.04'
+    - 2
+    - 1
+    - '87'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.71'
+    - '0.71'
+    - 2
+    - 2
+  - - cinder-path-cooled-rocks-v1
+    - '0.02'
+    - '-0.2'
+    - 1
+    - 1
+    - '74.38'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1'
+    - '1'
+    - 2
+    - 2
+  - - cinder-path-gray-green-shoots-v1
+    - '0.03'
+    - '-0.77'
+    - 1
+    - 1
+    - '50'
+    - false
+    - null
+    - tile-intersection
+    - '-0.35'
+    - '-0.37'
+    - '0.24'
+    - '0.2'
+    - 2
+    - 2
+  - - cinder-path-split-stump-v1
+    - '0'
+    - '-0.1'
+    - 1
+    - 1
+    - '94.53'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.74'
+    - '0.74'
+    - 2
+    - 2
+  - - clover-bank-rabbit-burrow-v1
+    - '0'
+    - '0.11'
+    - 2
+    - 2
+    - '122.03'
+    - true
+    - null
+    - tile-intersection
+    - '0.05'
+    - '0'
+    - '0.81'
+    - '0.81'
+    - 2
+    - 2
+  - - clover-clump-v1
+    - '0'
+    - '-0.68'
+    - 1
+    - 1
+    - '40'
+    - false
+    - null
+    - tile-intersection
+    - '-0.27'
+    - '-0.29'
+    - '0.44'
+    - '0.39'
+    - 2
+    - 2
+  - - clover-variant-1-v1
+    - '0'
+    - '-0.75'
+    - 1
+    - 1
+    - '40'
+    - false
+    - null
+    - tile-intersection
+    - '-0.34'
+    - '-0.34'
+    - '0.26'
+    - '0.26'
+    - 2
+    - 2
+  - - clover-variant-2-v1
+    - '-0.02'
+    - '-0.66'
+    - 1
+    - 1
+    - '40'
+    - false
+    - null
+    - tile-intersection
+    - '-0.28'
+    - '-0.25'
+    - '0.44'
+    - '0.47'
+    - 2
+    - 2
+  - - clover-variant-3-v1
+    - '-0.01'
+    - '-0.68'
+    - 1
+    - 1
+    - '60'
+    - false
+    - null
+    - tile-intersection
+    - '-0.3'
+    - '-0.29'
+    - '0.36'
+    - '0.39'
+    - 2
+    - 2
+  - - conifer-tree-compact-v1
+    - '-0.03'
+    - '0.2'
+    - 1
+    - 1
+    - '520'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '3.34'
+    - '3.34'
+    - 2
+    - 2
+  - - conifer-tree-open-v1
+    - '-0.05'
+    - '0.2'
+    - 1
+    - 1
+    - '631.26'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '3.37'
+    - '3.37'
+    - 2
+    - 2
+  - - crystal-cut-guide-1x2-medium-v1
+    - '0.01'
+    - '0.17'
+    - 1
+    - 2
+    - '226.21'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1.41'
+    - '1.41'
+    - 2
+    - 2
+  - - crystal-cut-guide-1x3-medium-v1
+    - '0.22'
+    - '0.19'
+    - 1
+    - 3
+    - '294.12'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1.31'
+    - '1.31'
+    - 2
+    - 2
+  - - crystal-cut-guide-2x1-medium-v1
+    - '0'
+    - '0.21'
+    - 2
+    - 1
+    - '274.66'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1.21'
+    - '1.31'
+    - 2
+    - 2
+  - - crystal-cut-guide-2x2-low-v1
+    - '0'
+    - '0.49'
+    - 2
+    - 2
+    - '155.82'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1.11'
+    - '1.11'
+    - 2
+    - 2
+  - - crystal-cut-guide-3x1-medium-v1
+    - '-0.26'
+    - '0.13'
+    - 3
+    - 1
+    - '298'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1.11'
+    - '1.41'
+    - 2
+    - 2
+  - - crystal-cut-low-branch-2x1-v1
+    - '0.02'
+    - '0.18'
+    - 2
+    - 1
+    - '151.46'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1'
+    - '1'
+    - 2
+    - 2
+  - - crystal-cut-low-lenses-3x1-v1
+    - '-0.19'
+    - '0.2'
+    - 3
+    - 1
+    - '184.09'
+    - false
+    - null
+    - tile-intersection
+    - '0.05'
+    - '0'
+    - '1'
+    - '1'
+    - 2
+    - 2
+  - - crystal-cut-low-rubble-3x1-v1
+    - '-0.16'
+    - '0.16'
+    - 3
+    - 1
+    - '161.65'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1'
+    - '1'
+    - 2
+    - 2
+  - - crystal-cut-low-split-2x1-v1
+    - '0.05'
+    - '0.15'
+    - 2
+    - 1
+    - '143.42'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1'
+    - '1'
+    - 2
+    - 2
+  - - crystal-cut-medium-breccia-1x2-v1
+    - '0'
+    - '0.19'
+    - 1
+    - 2
+    - '220'
+    - true
+    - null
+    - tile-intersection
+    - '0.17'
+    - '-0.17'
+    - '1'
+    - '1'
+    - 2
+    - 2
+  - - crystal-cut-medium-pockets-2x1-v1
+    - '0'
+    - '0.19'
+    - 2
+    - 1
+    - '242.13'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1'
+    - '1'
+    - 2
+    - 2
+  - - crystal-cut-medium-strata-2x1-v1
+    - '0'
+    - '0.2'
+    - 2
+    - 1
+    - '170'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1.21'
+    - '1.21'
+    - 2
+    - 2
+  - - crystal-cut-medium-tilted-1x2-v1
+    - '-0.03'
+    - '0.12'
+    - 1
+    - 2
+    - '216'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1.41'
+    - '1.21'
+    - 2
+    - 2
+  - - crystal-cut-quartz-1x1-band-v1
+    - '0.01'
+    - '-0.2'
+    - 1
+    - 1
+    - '101.87'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1.41'
+    - '1.31'
+    - 2
+    - 2
+  - - crystal-cut-quartz-1x1-branch-v1
+    - '0'
+    - '0.1'
+    - 1
+    - 1
+    - '106.52'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1.31'
+    - '1.31'
+    - 2
+    - 2
+  - - crystal-cut-quartz-1x1-inclusions-v1
+    - '0'
+    - '-0.1'
+    - 1
+    - 1
+    - '76.94'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1.31'
+    - '1.21'
+    - 2
+    - 2
+  - - crystal-cut-quartz-1x1-lens-v1
+    - '0.01'
+    - '0'
+    - 1
+    - 1
+    - '123.83'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1.41'
+    - '1.41'
+    - 2
+    - 2
+  - - crystal-cut-quartz-1x1-paired-v1
+    - '0.01'
+    - '0'
+    - 1
+    - 1
+    - '123.83'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1.41'
+    - '1.41'
+    - 2
+    - 2
+  - - crystal-cut-quartz-1x1-parallel-v1
+    - '0'
+    - '0'
+    - 1
+    - 1
+    - '84.78'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1.41'
+    - '1.31'
+    - 2
+    - 2
+  - - crystal-cut-quartz-1x1-web-v1
+    - '0.01'
+    - '-0.1'
+    - 1
+    - 1
+    - '76'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1.14'
+    - '1.14'
+    - 2
+    - 2
+  - - crystal-cut-quartz-detail-asymmetric-v1
+    - '0'
+    - '-0.1'
+    - 1
+    - 1
+    - '110.94'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1.21'
+    - '1.21'
+    - 2
+    - 2
+  - - crystal-cut-quartz-detail-buried-v1
+    - '0.01'
+    - '-0.23'
+    - 1
+    - 1
+    - '72.39'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1.01'
+    - '1.01'
+    - 2
+    - 2
+  - - crystal-cut-quartz-detail-hairline-v1
+    - '0'
+    - '-0.1'
+    - 1
+    - 1
+    - '93.47'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1.31'
+    - '1.31'
+    - 2
+    - 2
+  - - crystal-cut-quartz-detail-scatter-v1
+    - '-0.02'
+    - '0'
+    - 1
+    - 1
+    - '97'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1'
+    - '1'
+    - 2
+    - 2
+  - - crystal-cut-quartz-detail-scree-v1
+    - '0'
+    - '-0.1'
+    - 1
+    - 1
+    - '80.49'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1'
+    - '1'
+    - 2
+    - 2
+  - - crystal-cut-quartz-detail-shelf-v1
+    - '-0.01'
+    - '0'
+    - 1
+    - 1
+    - '85.28'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1'
+    - '1'
+    - 2
+    - 2
+  - - daisy-variant-1-v1
+    - '0.02'
+    - '-0.72'
+    - 1
+    - 1
+    - '70'
+    - false
+    - null
+    - tile-intersection
+    - '-0.28'
+    - '-0.33'
+    - '0.4'
+    - '0.3'
+    - 2
+    - 2
+  - - daisy-variant-2-v1
+    - '0.02'
+    - '-0.68'
+    - 1
+    - 1
+    - '60'
+    - false
+    - null
+    - tile-intersection
+    - '-0.28'
+    - '-0.3'
+    - '0.4'
+    - '0.36'
+    - 2
+    - 2
+  - - daisy-variant-3-v1
+    - '-0.01'
+    - '-0.6'
+    - 1
+    - 1
+    - '80'
+    - false
+    - null
+    - tile-intersection
+    - '-0.27'
+    - '-0.26'
+    - '0.44'
+    - '0.48'
+    - 2
+    - 2
+  - - dandelion-variant-1-v1
+    - '0.05'
+    - '-0.7'
+    - 1
+    - 1
+    - '60'
+    - false
+    - null
+    - tile-intersection
+    - '-0.25'
+    - '-0.32'
+    - '0.47'
+    - '0.33'
+    - 2
+    - 2
+  - - dandelion-variant-3-v1
+    - '0'
+    - '-0.71'
+    - 1
+    - 1
+    - '50'
+    - false
+    - null
+    - tile-intersection
+    - '-0.31'
+    - '-0.32'
+    - '0.34'
+    - '0.32'
+    - 2
+    - 2
+  - - dawn-overlook-conifer-tree-medium-v2
+    - '-0.1'
+    - '0.3'
+    - 1
+    - 1
+    - '567.18'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '3.81'
+    - '3.81'
+    - 2
+    - 2
+  - - dawn-overlook-conifer-tree-tall-v2
+    - '0.01'
+    - '0'
+    - 1
+    - 1
+    - '596.46'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '2.87'
+    - '2.87'
+    - 2
+    - 2
+  - - dry-branches-v1
+    - '0.09'
+    - '-0.27'
+    - 1
+    - 1
+    - '85.78'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.51'
+    - '0.91'
+    - 2
+    - 2
+  - - dry-grass-v1
+    - '-0.01'
+    - '-0.69'
+    - 1
+    - 1
+    - '60'
+    - false
+    - null
+    - tile-intersection
+    - '-0.3'
+    - '-0.29'
+    - '0.36'
+    - '0.37'
+    - 2
+    - 2
+  - - dry-grass-variant-1-v1
+    - '0'
+    - '-0.62'
+    - 1
+    - 1
+    - '70'
+    - false
+    - null
+    - tile-intersection
+    - '-0.26'
+    - '-0.29'
+    - '0.46'
+    - '0.4'
+    - 2
+    - 2
+  - - dry-grass-variant-2-v1
+    - '-0.02'
+    - '-0.67'
+    - 1
+    - 1
+    - '60'
+    - false
+    - null
+    - tile-intersection
+    - '-0.29'
+    - '-0.29'
+    - '0.38'
+    - '0.4'
+    - 2
+    - 2
+  - - dry-grass-variant-3-v1
+    - '-0.02'
+    - '-0.59'
+    - 1
+    - 1
+    - '90'
+    - false
+    - null
+    - tile-intersection
+    - '-0.26'
+    - '-0.25'
+    - '0.47'
+    - '0.5'
+    - 2
+    - 2
+  - - dry-shrub-variant-1-v1
+    - '0'
+    - '-0.4'
+    - 1
+    - 1
+    - '135.81'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.64'
+    - '0.64'
+    - 2
+    - 2
+  - - dry-shrub-variant-3-v1
+    - '0'
+    - '-0.5'
+    - 1
+    - 1
+    - '131.97'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.67'
+    - '0.67'
+    - 2
+    - 2
+  - - fallen-apples-v1
+    - '0'
+    - '-0.4'
+    - 1
+    - 1
+    - '54.69'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.63'
+    - '0.63'
+    - 2
+    - 2
+  - - fallen-canopy-debris-branches-1x1-v1
+    - '0.01'
+    - '-0.14'
+    - 1
+    - 1
+    - '75'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1'
+    - '1'
+    - 2
+    - 2
+  - - fallen-canopy-debris-flat-decay-1x1-v1
+    - '0.01'
+    - '-0.27'
+    - 1
+    - 1
+    - '42'
+    - false
+    - null
+    - tile-intersection
+    - '0.1'
+    - '0.1'
+    - '1'
+    - '1'
+    - 2
+    - 2
+  - - fallen-canopy-debris-thick-break-1x1-v1
+    - '-0.02'
+    - '-0.22'
+    - 1
+    - 1
+    - '53'
+    - false
+    - null
+    - tile-intersection
+    - '0.1'
+    - '0.1'
+    - '1'
+    - '1'
+    - 2
+    - 2
+  - - fallen-canopy-debris-thin-branches-1x1-v1
+    - '0.02'
+    - '-0.16'
+    - 1
+    - 1
+    - '66'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1'
+    - '1'
+    - 2
+    - 2
+  - - fallen-canopy-giant-hollow-trunk-v1
+    - '-0.2'
+    - '0.2'
+    - 3
+    - 1
+    - '236'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1.16'
+    - '1.16'
+    - 2
+    - 2
+  - - fallen-canopy-whole-fallen-tree-v1
+    - '0.5'
+    - '0.18'
+    - 1
+    - 4
+    - '202'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1'
+    - '1'
+    - 2
+    - 2
+  - - fallen-leaves-v1
+    - '0'
+    - '-0.4'
+    - 1
+    - 1
+    - '43.75'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.5'
+    - '0.5'
+    - 2
+    - 2
+  - - fern-clump-v1
+    - '0.03'
+    - '-0.62'
+    - 1
+    - 1
+    - '70'
+    - false
+    - null
+    - tile-intersection
+    - '-0.2'
+    - '-0.23'
+    - '0.59'
+    - '0.52'
+    - 2
+    - 2
+  - - fern-variant-1-v1
+    - '0.01'
+    - '-0.73'
+    - 1
+    - 1
+    - '70'
+    - false
+    - null
+    - tile-intersection
+    - '-0.32'
+    - '-0.33'
+    - '0.33'
+    - '0.31'
+    - 2
+    - 2
+  - - fern-variant-2-v1
+    - '0.01'
+    - '-0.61'
+    - 1
+    - 1
+    - '60'
+    - false
+    - null
+    - tile-intersection
+    - '-0.22'
+    - '-0.24'
+    - '0.54'
+    - '0.5'
+    - 2
+    - 2
+  - - fern-variant-3-v1
+    - '-0.07'
+    - '-0.68'
+    - 1
+    - 1
+    - '90'
+    - false
+    - null
+    - tile-intersection
+    - '-0.34'
+    - '-0.29'
+    - '0.28'
+    - '0.4'
+    - 2
+    - 2
+  - - field-grove-cargo-crate-4-v1
+    - '-0.02'
+    - '-0.19'
+    - 1
+    - 1
+    - '80.25'
+    - false
+    - null
+    - tile-intersection
+    - '0.1'
+    - '0.1'
+    - '0.91'
+    - '0.91'
+    - 2
+    - 2
+  - - field-grove-cargo-crate-5-v1
+    - '0'
+    - '-0.26'
+    - 1
+    - 1
+    - '88.56'
+    - false
+    - null
+    - tile-intersection
+    - '-0.01'
+    - '0'
+    - '0.91'
+    - '0.81'
+    - 2
+    - 2
+  - - field-mill-ridge-weathered-stones-4-v1
+    - '0'
+    - '0'
+    - 1
+    - 1
+    - '90.78'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1'
+    - '1'
+    - 2
+    - 2
+  - - field-mill-ridge-worn-millstone-1-v1
+    - '-0.01'
+    - '-0.37'
+    - 1
+    - 1
+    - '91.2'
+    - false
+    - null
+    - tile-intersection
+    - '-0.07'
+    - '-0.04'
+    - '0.81'
+    - '0.81'
+    - 2
+    - 2
+  - - field-moss-clearing-boundary-stone-size-large-v1
+    - '0.04'
+    - '-0.2'
+    - 1
+    - 1
+    - '149.37'
+    - false
+    - null
+    - tile-intersection
+    - '0.03'
+    - '-0.04'
+    - '1.01'
+    - '1.01'
+    - 2
+    - 2
+  - - field-pebble-shore-rope-coil-size-large-v1
+    - '-0.01'
+    - '-0.61'
+    - 1
+    - 1
+    - '29.92'
+    - false
+    - null
+    - tile-intersection
+    - '-0.2'
+    - '-0.18'
+    - '0.28'
+    - '0.28'
+    - 2
+    - 2
+  - - field-salt-causeway-repair-stakes-2-v1
+    - '-0.01'
+    - '-0.51'
+    - 1
+    - 1
+    - '100'
+    - false
+    - null
+    - tile-intersection
+    - '-0.22'
+    - '-0.21'
+    - '0.55'
+    - '0.55'
+    - 2
+    - 2
+  - - field-salt-flat-brine-barrel-1-v1
+    - '0'
+    - '-0.43'
+    - 1
+    - 1
+    - '109.22'
+    - false
+    - null
+    - tile-intersection
+    - '-0.14'
+    - '-0.15'
+    - '0.68'
+    - '0.65'
+    - 2
+    - 2
+  - - granary-flats-ripe-wheat-v1
+    - '-0.02'
+    - '-0.39'
+    - 1
+    - 1
+    - '130'
+    - false
+    - null
+    - tile-intersection
+    - '-0.15'
+    - '-0.16'
+    - '0.71'
+    - '0.68'
+    - 2
+    - 2
+  - - grass-clump-v1
+    - '-0.03'
+    - '-0.68'
+    - 1
+    - 1
+    - '60'
+    - false
+    - null
+    - tile-intersection
+    - '-0.31'
+    - '-0.29'
+    - '0.33'
+    - '0.39'
+    - 2
+    - 2
+  - - hollow-log-v1
+    - '0.03'
+    - '0.09'
+    - 2
+    - 1
+    - '132.95'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1'
+    - '1'
+    - 2
+    - 2
+  - - ivy-clump-v1
+    - '0.03'
+    - '-0.66'
+    - 1
+    - 1
+    - '40'
+    - false
+    - null
+    - tile-intersection
+    - '-0.2'
+    - '-0.28'
+    - '0.6'
+    - '0.44'
+    - 2
+    - 2
+  - - ivy-variant-1-v1
+    - '0.02'
+    - '-0.74'
+    - 1
+    - 1
+    - '70'
+    - false
+    - null
+    - tile-intersection
+    - '-0.34'
+    - '-0.35'
+    - '0.29'
+    - '0.26'
+    - 2
+    - 2
+  - - log-variant-1-v1
+    - '-0.02'
+    - '-0.2'
+    - 1
+    - 2
+    - '103.69'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.71'
+    - '0.71'
+    - 2
+    - 2
+  - - log-variant-2-v1
+    - '0.13'
+    - '-0.3'
+    - 1
+    - 1
+    - '54.38'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.84'
+    - '0.84'
+    - 2
+    - 2
+  - - meadow-daisy-fringe-v1
+    - '0'
+    - '-0.28'
+    - 1
+    - 1
+    - '62'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.55'
+    - '0.55'
+    - 2
+    - 2
+  - - meadow-daisy-groundcover-v1
+    - '0'
+    - '-0.24'
+    - 1
+    - 1
+    - '74'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.65'
+    - '0.65'
+    - 2
+    - 2
+  - - meadow-daisy-small-v1
+    - '0'
+    - '-0.33'
+    - 1
+    - 1
+    - '48'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.38'
+    - '0.38'
+    - 2
+    - 2
+  - - mill-ridge-rooted-grass-v1
+    - '0'
+    - '-0.15'
+    - 1
+    - 1
+    - '140'
+    - false
+    - null
+    - tile-intersection
+    - '0.2'
+    - '0.2'
+    - '0.91'
+    - '0.77'
+    - 2
+    - 2
+  - - mill-ridge-weathered-rock-v1
+    - '0'
+    - '-0.15'
+    - 2
+    - 1
+    - '140'
+    - true
+    - null
+    - tile-intersection
+    - '0.2'
+    - '0.2'
+    - '0.65'
+    - '0.55'
+    - 2
+    - 2
+  - - moss-clearing-ancient-stump-v1
+    - '0'
+    - '0'
+    - 6
+    - 6
+    - '480'
+    - true
+    - null
+    - tile-intersection
+    - '-1.05'
+    - '-1.05'
+    - '0.8'
+    - '0.8'
+    - 2
+    - 2
+  - - mushroom-cluster-v1
+    - '0'
+    - '-0.47'
+    - 1
+    - 1
+    - '82.34'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.55'
+    - '0.55'
+    - 2
+    - 2
+  - - mushroom-variant-2-v1
+    - '0.01'
+    - '-0.4'
+    - 1
+    - 1
+    - '89'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.79'
+    - '0.79'
+    - 2
+    - 2
+  - - mushroom-variant-3-v1
+    - '0.01'
+    - '-0.4'
+    - 1
+    - 1
+    - '86'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.57'
+    - '0.57'
+    - 2
+    - 2
+  - - old-boundary-gate-pillar-left-v1
+    - '-0.38'
+    - '0.12'
+    - 2
+    - 2
+    - '480'
+    - false
+    - null
+    - tile-intersection
+    - '-0.65'
+    - '-0.01'
+    - '1.78'
+    - '1.06'
+    - 2
+    - 2
+  - - old-boundary-gate-pillar-right-v1
+    - '-0.32'
+    - '0'
+    - 3
+    - 2
+    - '400'
+    - false
+    - null
+    - tile-intersection
+    - '-0.13'
+    - '0'
+    - '1.17'
+    - '1.07'
+    - 2
+    - 2
+  - - old-stump-v1
+    - '0.01'
+    - '-0.24'
+    - 1
+    - 1
+    - '81.25'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.8'
+    - '0.8'
+    - 2
+    - 2
+  - - orchard-apple-tree-v2
+    - '0.01'
+    - '0'
+    - 1
+    - 1
+    - '540'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '3.73'
+    - '3.73'
+    - 2
+    - 2
+  - - orchard-apple-tree-variant-1-v2
+    - '-0.03'
+    - '0.3'
+    - 1
+    - 1
+    - '497.82'
+    - true
+    - null
+    - tile-intersection
+    - '-0.04'
+    - '-0.02'
+    - '4'
+    - '4'
+    - 2
+    - 2
+  - - orchard-apple-tree-variant-2-v2
+    - '-0.04'
+    - '0.1'
+    - 1
+    - 1
+    - '569.54'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '3.09'
+    - '3.09'
+    - 2
+    - 2
+  - - orchard-autumn-tree-v2
+    - '0'
+    - '0.1'
+    - 1
+    - 1
+    - '535.04'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '4'
+    - '4'
+    - 2
+    - 2
+  - - orchard-autumn-tree-variant-1-v2
+    - '-0.03'
+    - '0.2'
+    - 1
+    - 1
+    - '534.38'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '4'
+    - '4'
+    - 2
+    - 2
+  - - orchard-autumn-tree-variant-2-v2
+    - '0.01'
+    - '0.1'
+    - 1
+    - 1
+    - '588.28'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '3.93'
+    - '3.93'
+    - 2
+    - 2
+  - - orchard-chunky-dryshrub-v1
+    - '0.01'
+    - '-0.4'
+    - 1
+    - 1
+    - '114'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.86'
+    - '0.86'
+    - 2
+    - 2
+  - - orchard-chunky-fern-v1
+    - '0.02'
+    - '-0.61'
+    - 1
+    - 1
+    - '70'
+    - false
+    - null
+    - tile-intersection
+    - '-0.16'
+    - '-0.19'
+    - '0.68'
+    - '0.62'
+    - 2
+    - 2
+  - - orchard-chunky-flower-v1
+    - '-0.06'
+    - '-0.75'
+    - 1
+    - 1
+    - '60'
+    - false
+    - null
+    - tile-intersection
+    - '-0.36'
+    - '-0.28'
+    - '0.24'
+    - '0.43'
+    - 2
+    - 2
+  - - orchard-chunky-grass-v1
+    - '0.02'
+    - '-0.74'
+    - 1
+    - 1
+    - '60'
+    - false
+    - null
+    - tile-intersection
+    - '-0.28'
+    - '-0.3'
+    - '0.4'
+    - '0.37'
+    - 2
+    - 2
+  - - orchard-chunky-mushroom-v1
+    - '0.01'
+    - '-0.4'
+    - 1
+    - 1
+    - '95.34'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.73'
+    - '0.73'
+    - 2
+    - 2
+  - - orchard-chunky-shrub-v1
+    - '0.01'
+    - '-0.4'
+    - 1
+    - 1
+    - '105.94'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.84'
+    - '0.84'
+    - 2
+    - 2
+  - - orchard-dead-tree-v2
+    - '-0.08'
+    - '-0.1'
+    - 1
+    - 1
+    - '340'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '2.24'
+    - '2.24'
+    - 2
+    - 2
+  - - orchard-dead-tree-variant-1-v2
+    - '0.03'
+    - '0'
+    - 1
+    - 1
+    - '300'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '2.31'
+    - '2.31'
+    - 2
+    - 2
+  - - orchard-dead-tree-variant-2-v2
+    - '0.01'
+    - '-0.1'
+    - 1
+    - 1
+    - '380'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '2'
+    - '2'
+    - 2
+    - 2
+  - - orchard-old-tree-v2
+    - '-0.05'
+    - '0.1'
+    - 1
+    - 1
+    - '508.36'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '3.57'
+    - '3.57'
+    - 2
+    - 2
+  - - orchard-old-tree-variant-1-v2
+    - '-0.05'
+    - '0.1'
+    - 1
+    - 1
+    - '539.06'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '4'
+    - '4'
+    - 2
+    - 2
+  - - orchard-old-tree-variant-2-v2
+    - '0'
+    - '0.2'
+    - 1
+    - 1
+    - '585.94'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '3.77'
+    - '3.77'
+    - 2
+    - 2
+  - - orchard-young-tree-v2
+    - '0.01'
+    - '0'
+    - 1
+    - 1
+    - '493.6'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '3.3'
+    - '3.3'
+    - 2
+    - 2
+  - - orchard-young-tree-variant-1-v2
+    - '0'
+    - '0'
+    - 1
+    - 1
+    - '555.46'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '4'
+    - '4'
+    - 2
+    - 2
+  - - orchard-young-tree-variant-1-v3
+    - '-0.05'
+    - '0.2'
+    - 1
+    - 1
+    - '485.7'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '2.87'
+    - '2.87'
+    - 2
+    - 2
+  - - orchard-young-tree-variant-2-v2
+    - '-0.1'
+    - '0.2'
+    - 1
+    - 1
+    - '567.18'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '3.43'
+    - '3.43'
+    - 2
+    - 2
+  - - pebble-shore-pebble-scatter-v1
+    - '0'
+    - '0'
+    - 1
+    - 1
+    - '70'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.01'
+    - '0.01'
+    - 2
+    - 2
+  - - pebble-shore-rounded-boulders-v1
+    - '0'
+    - '0.05'
+    - 2
+    - 2
+    - '180'
+    - true
+    - null
+    - tile-intersection
+    - '-0.25'
+    - '-0.25'
+    - '0.8'
+    - '0.8'
+    - 2
+    - 2
+  - - pebble-shore-rounded-pair-v1
+    - '0'
+    - '0.05'
+    - 3
+    - 3
+    - '220'
+    - true
+    - null
+    - tile-intersection
+    - '-0.25'
+    - '-0.25'
+    - '0.8'
+    - '0.8'
+    - 2
+    - 2
+  - - quarry-broken-slabs-v1
+    - '-0.01'
+    - '-0.1'
+    - 1
+    - 1
+    - '70'
+    - false
+    - null
+    - tile-intersection
+    - '0.1'
+    - '0.1'
+    - '0.91'
+    - '0.81'
+    - 2
+    - 2
+  - - quarry-collapse-fan-v1
+    - '0.1'
+    - '0.5'
+    - 1
+    - 1
+    - '161.56'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1.61'
+    - '1.71'
+    - 2
+    - 2
+  - - quarry-crevice-plants-v1
+    - '0.01'
+    - '-0.4'
+    - 1
+    - 1
+    - '80.27'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.74'
+    - '0.74'
+    - 2
+    - 2
+  - - quarry-cut-blocks-v1
+    - '-0.01'
+    - '0.1'
+    - 2
+    - 2
+    - '180'
+    - false
+    - null
+    - tile-intersection
+    - '0.04'
+    - '0.02'
+    - '0.91'
+    - '0.91'
+    - 2
+    - 2
+  - - quarry-fallen-limestone-v1
+    - '0.01'
+    - '0.1'
+    - 1
+    - 1
+    - '158.82'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '2.61'
+    - '2.31'
+    - 2
+    - 2
+  - - quarry-hand-winch-v1
+    - '0'
+    - '0'
+    - 2
+    - 2
+    - '128'
+    - false
+    - null
+    - tile-intersection
+    - '0.1'
+    - '0.2'
+    - '0.71'
+    - '0.61'
+    - 2
+    - 2
+  - - quarry-mason-tools-v1
+    - '0'
+    - '0'
+    - 2
+    - 2
+    - '130'
+    - false
+    - null
+    - tile-intersection
+    - '0.01'
+    - '0.02'
+    - '0.75'
+    - '0.49'
+    - 2
+    - 2
+  - - quarry-splitting-tools-v1
+    - '0'
+    - '-0.3'
+    - 1
+    - 1
+    - '50'
+    - false
+    - null
+    - tile-intersection
+    - '0.1'
+    - '0'
+    - '0.51'
+    - '0.51'
+    - 2
+    - 2
+  - - quarry-stone-bearers-v1
+    - '0'
+    - '0.1'
+    - 2
+    - 2
+    - '130'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.71'
+    - '0.71'
+    - 2
+    - 2
+  - - quarry-weathered-boulders-v1
+    - '0'
+    - '0.2'
+    - 1
+    - 1
+    - '242.19'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '2.31'
+    - '2.21'
+    - 2
+    - 2
+  - - quarry-wooden-derrick-v1
+    - '-0.42'
+    - '0.12'
+    - 2
+    - 2
+    - '320'
+    - false
+    - null
+    - tile-intersection
+    - '-0.09'
+    - '0.06'
+    - '0.9'
+    - '0.81'
+    - 2
+    - 2
+  - - sapling-variant-1-v1
+    - '0'
+    - '-0.3'
+    - 1
+    - 1
+    - '151.88'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.8'
+    - '0.8'
+    - 2
+    - 2
+  - - sapling-variant-2-v1
+    - '-0.02'
+    - '-0.4'
+    - 1
+    - 1
+    - '154.69'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.62'
+    - '0.62'
+    - 2
+    - 2
+  - - seed-grass-v1
+    - '0.02'
+    - '-0.7'
+    - 1
+    - 1
+    - '80'
+    - false
+    - null
+    - tile-intersection
+    - '-0.31'
+    - '-0.35'
+    - '0.35'
+    - '0.25'
+    - 2
+    - 2
+  - - seed-grass-variant-1-v1
+    - '-0.02'
+    - '-0.68'
+    - 1
+    - 1
+    - '60'
+    - false
+    - null
+    - tile-intersection
+    - '-0.31'
+    - '-0.29'
+    - '0.37'
+    - '0.38'
+    - 2
+    - 2
+  - - seed-grass-variant-2-v1
+    - '0.04'
+    - '-0.58'
+    - 1
+    - 1
+    - '90'
+    - false
+    - null
+    - tile-intersection
+    - '-0.23'
+    - '-0.24'
+    - '0.53'
+    - '0.5'
+    - 2
+    - 2
+  - - seed-grass-variant-3-v1
+    - '-0.01'
+    - '-0.6'
+    - 1
+    - 1
+    - '70'
+    - false
+    - null
+    - tile-intersection
+    - '-0.25'
+    - '-0.24'
+    - '0.48'
+    - '0.49'
+    - 2
+    - 2
+  - - silver-marsh-silver-reed-v1
+    - '-0.02'
+    - '-0.29'
+    - 1
+    - 1
+    - '190'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.65'
+    - '0.55'
+    - 2
+    - 2
+  - - sorrel-clump-v1
+    - '0.05'
+    - '-0.69'
+    - 1
+    - 1
+    - '80'
+    - false
+    - null
+    - tile-intersection
+    - '-0.23'
+    - '-0.33'
+    - '0.53'
+    - '0.29'
+    - 2
+    - 2
+  - - sorrel-variant-1-v1
+    - '0'
+    - '-0.66'
+    - 1
+    - 1
+    - '60'
+    - false
+    - null
+    - tile-intersection
+    - '-0.27'
+    - '-0.32'
+    - '0.43'
+    - '0.33'
+    - 2
+    - 2
+  - - sorrel-variant-2-v1
+    - '0'
+    - '-0.68'
+    - 1
+    - 1
+    - '100'
+    - false
+    - null
+    - tile-intersection
+    - '-0.29'
+    - '-0.31'
+    - '0.39'
+    - '0.37'
+    - 2
+    - 2
+  - - stonewarm-limestone-outcrop-v1
+    - '0'
+    - '0.1'
+    - 2
+    - 2
+    - '174'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1'
+    - '1'
+    - 2
+    - 2
+  - - stump-variant-1-v1
+    - '0.04'
+    - '-0.3'
+    - 1
+    - 1
+    - '79.22'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.6'
+    - '0.6'
+    - 2
+    - 2
+  - - stump-variant-2-v1
+    - '0.01'
+    - '-0.3'
+    - 1
+    - 1
+    - '81.25'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.86'
+    - '0.86'
+    - 2
+    - 2
+  - - town-charcoal-stack-v1
+    - '-0.01'
+    - '-0.2'
+    - 1
+    - 1
+    - '80'
+    - false
+    - null
+    - tile-intersection
+    - '0.05'
+    - '0.09'
+    - '0.81'
+    - '0.73'
+    - 2
+    - 2
+  - - town-coastal-stall-v1
+    - '0.1'
+    - '0.2'
+    - 2
+    - 2
+    - '230'
+    - false
+    - null
+    - tile-intersection
+    - '0.19'
+    - '-0.07'
+    - '0.91'
+    - '0.66'
+    - 2
+    - 2
+  - - town-delivery-crates-v1
+    - '0.01'
+    - '-0.3'
+    - 1
+    - 1
+    - '100'
+    - false
+    - null
+    - tile-intersection
+    - '-0.03'
+    - '-0.09'
+    - '0.86'
+    - '0.72'
+    - 2
+    - 2
+  - - town-fish-rack-v1
+    - '-0.03'
+    - '-0.1'
+    - 2
+    - 1
+    - '150'
+    - false
+    - null
+    - tile-intersection
+    - '-0.05'
+    - '-0.05'
+    - '0.6'
+    - '0.89'
+    - 2
+    - 2
+  - - town-food-stall-v1
+    - '0'
+    - '0'
+    - 2
+    - 1
+    - '110'
+    - false
+    - null
+    - tile-intersection
+    - '0.14'
+    - '0.12'
+    - '0.52'
+    - '0.59'
+    - 2
+    - 2
+  - - town-grain-sacks-v1
+    - '0'
+    - '-0.3'
+    - 1
+    - 1
+    - '100'
+    - false
+    - null
+    - tile-intersection
+    - '-0.05'
+    - '0'
+    - '0.74'
+    - '0.82'
+    - 2
+    - 2
+  - - town-grainstead-field-clover-cushion-v1
+    - '-0.02'
+    - '-0.69'
+    - 1
+    - 1
+    - '50'
+    - false
+    - null
+    - tile-intersection
+    - '-0.31'
+    - '-0.3'
+    - '0.35'
+    - '0.35'
+    - 2
+    - 2
+  - - town-grainstead-golden-meadow-tuft-v1
+    - '-0.06'
+    - '-0.53'
+    - 1
+    - 1
+    - '90'
+    - false
+    - null
+    - tile-intersection
+    - '-0.22'
+    - '-0.15'
+    - '0.55'
+    - '0.7'
+    - 2
+    - 2
+  - - town-grainstead-grain-drying-v1
+    - '-0.04'
+    - '-0.1'
+    - 2
+    - 1
+    - '120'
+    - false
+    - null
+    - tile-intersection
+    - '0.02'
+    - '-0.02'
+    - '0.58'
+    - '1.14'
+    - 2
+    - 2
+  - - town-grainstead-hazel-leaf-shrub-v1
+    - '-0.01'
+    - '-0.4'
+    - 1
+    - 1
+    - '132.42'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1.04'
+    - '1.04'
+    - 2
+    - 2
+  - - town-grainstead-milling-dispatch-v1
+    - '0'
+    - '0'
+    - 2
+    - 1
+    - '130'
+    - false
+    - null
+    - tile-intersection
+    - '0.2'
+    - '0.03'
+    - '0.47'
+    - '0.82'
+    - 2
+    - 2
+  - - town-grainstead-white-field-daisy-v1
+    - '-0.03'
+    - '-0.56'
+    - 1
+    - 1
+    - '80'
+    - false
+    - null
+    - tile-intersection
+    - '-0.22'
+    - '-0.19'
+    - '0.56'
+    - '0.62'
+    - 2
+    - 2
+  - - town-grindstone-v1
+    - '0'
+    - '-0.2'
+    - 1
+    - 1
+    - '100'
+    - false
+    - null
+    - tile-intersection
+    - '-0.02'
+    - '-0.09'
+    - '0.73'
+    - '0.84'
+    - 2
+    - 2
+  - - town-ground-lantern-v1
+    - '-0.1'
+    - '-0.3'
+    - 1
+    - 1
+    - '170'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0.08'
+    - '0.63'
+    - '0.44'
+    - 2
+    - 2
+  - - town-handcart-v1
+    - '0'
+    - '0'
+    - 2
+    - 2
+    - '130'
+    - false
+    - null
+    - tile-intersection
+    - '0.15'
+    - '0.23'
+    - '0.53'
+    - '0.56'
+    - 2
+    - 2
+  - - town-harvest-cart-v1
+    - '0'
+    - '0'
+    - 2
+    - 2
+    - '140'
+    - false
+    - null
+    - tile-intersection
+    - '0.21'
+    - '0.16'
+    - '0.69'
+    - '0.47'
+    - 2
+    - 2
+  - - town-herb-planter-v1
+    - '0'
+    - '-0.1'
+    - 1
+    - 1
+    - '99.61'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.79'
+    - '0.79'
+    - 2
+    - 2
+  - - town-herb-rack-v1
+    - '0'
+    - '-0.1'
+    - 2
+    - 1
+    - '140'
+    - false
+    - null
+    - tile-intersection
+    - '0.01'
+    - '0.01'
+    - '0.55'
+    - '0.79'
+    - 2
+    - 2
+  - - town-iseulon-jelly-counter-v1
+    - '-0.03'
+    - '0'
+    - 2
+    - 1
+    - '130'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.81'
+    - '0.77'
+    - 2
+    - 2
+  - - town-iseulon-lemon-herb-clump-v1
+    - '0.02'
+    - '-0.64'
+    - 1
+    - 1
+    - '70'
+    - false
+    - null
+    - tile-intersection
+    - '-0.26'
+    - '-0.27'
+    - '0.46'
+    - '0.45'
+    - 2
+    - 2
+  - - town-iseulon-material-training-v1
+    - '0'
+    - '0'
+    - 2
+    - 2
+    - '130'
+    - false
+    - null
+    - tile-intersection
+    - '0.21'
+    - '0.11'
+    - '0.57'
+    - '0.51'
+    - 2
+    - 2
+  - - town-iseulon-red-berry-bush-v1
+    - '-0.01'
+    - '-0.3'
+    - 1
+    - 1
+    - '133.59'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1.04'
+    - '1.04'
+    - 2
+    - 2
+  - - town-iseulon-round-rose-shrub-v1
+    - '0.01'
+    - '-0.3'
+    - 1
+    - 1
+    - '139.45'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1.03'
+    - '1.03'
+    - 2
+    - 2
+  - - town-iseulon-soft-fern-cluster-v1
+    - '-0.01'
+    - '-0.55'
+    - 1
+    - 1
+    - '80'
+    - false
+    - null
+    - tile-intersection
+    - '-0.18'
+    - '-0.21'
+    - '0.63'
+    - '0.57'
+    - 2
+    - 2
+  - - town-iseulon-violet-garden-tuft-v1
+    - '-0.05'
+    - '-0.68'
+    - 1
+    - 1
+    - '60'
+    - false
+    - null
+    - tile-intersection
+    - '-0.3'
+    - '-0.23'
+    - '0.38'
+    - '0.52'
+    - 2
+    - 2
+  - - town-iseulon-white-bloom-hedge-v1
+    - '0'
+    - '-0.5'
+    - 1
+    - 1
+    - '121.88'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1.05'
+    - '1.05'
+    - 2
+    - 2
+  - - town-low-fence-v1
+    - '0'
+    - '0'
+    - 2
+    - 1
+    - '160'
+    - false
+    - null
+    - tile-intersection
+    - '-0.1'
+    - '0'
+    - '1.05'
+    - '0.41'
+    - 2
+    - 2
+  - - town-low-reeds-v1
+    - '-0.05'
+    - '-0.56'
+    - 1
+    - 1
+    - '100'
+    - false
+    - null
+    - tile-intersection
+    - '-0.25'
+    - '-0.23'
+    - '0.48'
+    - '0.51'
+    - 2
+    - 2
+  - - town-metal-bin-v1
+    - '0'
+    - '0'
+    - 2
+    - 1
+    - '100'
+    - false
+    - null
+    - tile-intersection
+    - '0.37'
+    - '0.15'
+    - '0.27'
+    - '0.46'
+    - 2
+    - 2
+  - - town-notice-board-v1
+    - '0'
+    - '-0.23'
+    - 2
+    - 1
+    - '200'
+    - false
+    - null
+    - tile-intersection
+    - '-0.1'
+    - '-0.1'
+    - '0.62'
+    - '0.63'
+    - 2
+    - 2
+  - - town-ore-basket-v1
+    - '0'
+    - '-0.3'
+    - 1
+    - 1
+    - '80'
+    - false
+    - null
+    - tile-intersection
+    - '0.05'
+    - '-0.06'
+    - '0.55'
+    - '0.4'
+    - 2
+    - 2
+  - - town-record-chest-v1
+    - '0'
+    - '-0.1'
+    - 2
+    - 1
+    - '100'
+    - false
+    - null
+    - tile-intersection
+    - '0.21'
+    - '0.08'
+    - '0.31'
+    - '0.48'
+    - 2
+    - 2
+  - - town-reed-bundles-v1
+    - '0.03'
+    - '-0.4'
+    - 1
+    - 1
+    - '100'
+    - false
+    - null
+    - tile-intersection
+    - '-0.1'
+    - '-0.16'
+    - '0.75'
+    - '0.62'
+    - 2
+    - 2
+  - - town-reedhaven-blue-marsh-iris-v1
+    - '0.03'
+    - '-0.39'
+    - 1
+    - 1
+    - '110'
+    - false
+    - null
+    - tile-intersection
+    - '-0.06'
+    - '-0.1'
+    - '0.9'
+    - '0.82'
+    - 2
+    - 2
+  - - town-reedhaven-broad-marsh-fern-v1
+    - '-0.01'
+    - '-0.51'
+    - 1
+    - 1
+    - '90'
+    - false
+    - null
+    - tile-intersection
+    - '-0.17'
+    - '-0.2'
+    - '0.67'
+    - '0.62'
+    - 2
+    - 2
+  - - town-reedhaven-landing-pier-v1
+    - '0'
+    - '0'
+    - 4
+    - 3
+    - '420'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.3'
+    - '0.15'
+    - 2
+    - 2
+  - - town-reedhaven-reed-flower-clump-v1
+    - '-0.04'
+    - '-0.31'
+    - 1
+    - 1
+    - '130'
+    - false
+    - null
+    - tile-intersection
+    - '-0.04'
+    - '-0.07'
+    - '0.96'
+    - '0.91'
+    - 2
+    - 2
+  - - town-reedhaven-reed-silver-v1
+    - '-0.02'
+    - '-0.29'
+    - 1
+    - 1
+    - '160'
+    - false
+    - null
+    - tile-intersection
+    - '-0.11'
+    - '-0.12'
+    - '0.79'
+    - '0.78'
+    - 2
+    - 2
+  - - town-reedhaven-reed-tall-v1
+    - '0.03'
+    - '-0.3'
+    - 1
+    - 1
+    - '170'
+    - false
+    - null
+    - tile-intersection
+    - '-0.11'
+    - '-0.13'
+    - '0.83'
+    - '0.75'
+    - 2
+    - 2
+  - - town-reedhaven-reed-windswept-v1
+    - '-0.04'
+    - '-0.4'
+    - 1
+    - 1
+    - '140'
+    - false
+    - null
+    - tile-intersection
+    - '-0.21'
+    - '-0.13'
+    - '0.57'
+    - '0.78'
+    - 2
+    - 2
+  - - town-reedhaven-reed-young-v1
+    - '0'
+    - '-0.46'
+    - 1
+    - 1
+    - '100'
+    - false
+    - null
+    - tile-intersection
+    - '-0.15'
+    - '-0.16'
+    - '0.69'
+    - '0.67'
+    - 2
+    - 2
+  - - town-reedhaven-river-sedge-tuft-v1
+    - '-0.03'
+    - '-0.38'
+    - 1
+    - 1
+    - '110'
+    - false
+    - null
+    - tile-intersection
+    - '-0.12'
+    - '-0.14'
+    - '0.78'
+    - '0.74'
+    - 2
+    - 2
+  - - town-reedhaven-rowboat-v1
+    - '0'
+    - '0'
+    - 3
+    - 1
+    - '280'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.3'
+    - '0.15'
+    - 2
+    - 2
+  - - town-reedhaven-water-mint-bush-v1
+    - '0'
+    - '-0.3'
+    - 1
+    - 1
+    - '107.81'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.87'
+    - '0.87'
+    - 2
+    - 2
+  - - town-reedhaven-water-record-v1
+    - '0'
+    - '-0.2'
+    - 2
+    - 1
+    - '190'
+    - false
+    - null
+    - tile-intersection
+    - '-0.02'
+    - '-0.07'
+    - '0.71'
+    - '0.64'
+    - 2
+    - 2
+  - - town-reedhaven-willow-leaf-shrub-v1
+    - '0.01'
+    - '-0.4'
+    - 1
+    - 1
+    - '140.63'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1.07'
+    - '1.07'
+    - 2
+    - 2
+  - - town-repair-rack-v1
+    - '0'
+    - '0'
+    - 2
+    - 1
+    - '140'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.91'
+    - '0.71'
+    - 2
+    - 2
+  - - town-rope-crates-v1
+    - '0'
+    - '-0.1'
+    - 1
+    - 1
+    - '100'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1'
+    - '1'
+    - 2
+    - 2
+  - - town-salt-barrels-v1
+    - '0'
+    - '-0.1'
+    - 1
+    - 1
+    - '120'
+    - false
+    - null
+    - tile-intersection
+    - '0.09'
+    - '0.06'
+    - '0.98'
+    - '0.81'
+    - 2
+    - 2
+  - - town-saltford-cargo-weighing-v1
+    - '0'
+    - '0'
+    - 2
+    - 1
+    - '170'
+    - false
+    - null
+    - tile-intersection
+    - '0.06'
+    - '0.03'
+    - '0.63'
+    - '1.04'
+    - 2
+    - 2
+  - - town-saltford-coastal-silver-shrub-v1
+    - '0'
+    - '-0.3'
+    - 1
+    - 1
+    - '139.45'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '1.07'
+    - '1.07'
+    - 2
+    - 2
+  - - town-saltford-grand-balance-v1
+    - '0'
+    - '0.45'
+    - 2
+    - 1
+    - '160'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.7'
+    - '0.7'
+    - 2
+    - 2
+  - - town-saltford-harvest-tools-v1
+    - '0'
+    - '0.45'
+    - 1
+    - 1
+    - '140'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.7'
+    - '0.7'
+    - 2
+    - 2
+  - - town-saltford-packing-canopy-v1
+    - '0'
+    - '0.45'
+    - 2
+    - 2
+    - '170'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.7'
+    - '0.7'
+    - 2
+    - 2
+  - - town-saltford-pale-coastal-heather-v1
+    - '0'
+    - '-0.3'
+    - 1
+    - 1
+    - '123'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.92'
+    - '0.92'
+    - 2
+    - 2
+  - - town-saltford-salt-marsh-grass-v1
+    - '0.03'
+    - '-0.51'
+    - 1
+    - 1
+    - '90'
+    - false
+    - null
+    - tile-intersection
+    - '-0.14'
+    - '-0.2'
+    - '0.73'
+    - '0.6'
+    - 2
+    - 2
+  - - town-saltford-sea-lavender-clump-v1
+    - '-0.01'
+    - '-0.57'
+    - 1
+    - 1
+    - '80'
+    - false
+    - null
+    - tile-intersection
+    - '-0.21'
+    - '-0.21'
+    - '0.57'
+    - '0.58'
+    - 2
+    - 2
+  - - town-saltford-shallow-drying-bed-v1
+    - '0'
+    - '0'
+    - 3
+    - 2
+    - '200'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.75'
+    - '0.75'
+    - 2
+    - 2
+  - - town-saltford-thick-leaf-bush-v1
+    - '0'
+    - '-0.3'
+    - 1
+    - 1
+    - '109.69'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.83'
+    - '0.83'
+    - 2
+    - 2
+  - - town-saltford-wet-cargo-drying-v1
+    - '0'
+    - '0'
+    - 2
+    - 2
+    - '120'
+    - false
+    - null
+    - tile-intersection
+    - '0.08'
+    - '0.24'
+    - '0.55'
+    - '0.6'
+    - 2
+    - 2
+  - - town-saltford-wind-bent-sedge-v1
+    - '0'
+    - '-0.48'
+    - 1
+    - 1
+    - '100'
+    - false
+    - null
+    - tile-intersection
+    - '-0.2'
+    - '-0.2'
+    - '0.6'
+    - '0.61'
+    - 2
+    - 2
+  - - town-stonewarm-copper-leaf-bush-v1
+    - '0'
+    - '-0.3'
+    - 1
+    - 1
+    - '134.77'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.93'
+    - '0.93'
+    - 2
+    - 2
+  - - town-stonewarm-dry-golden-grass-v1
+    - '-0.01'
+    - '-0.57'
+    - 1
+    - 1
+    - '80'
+    - false
+    - null
+    - tile-intersection
+    - '-0.22'
+    - '-0.2'
+    - '0.54'
+    - '0.6'
+    - 2
+    - 2
+  - - town-stonewarm-repair-handover-v1
+    - '0'
+    - '0'
+    - 2
+    - 2
+    - '180'
+    - false
+    - null
+    - tile-intersection
+    - '0.12'
+    - '0.09'
+    - '0.76'
+    - '0.58'
+    - 2
+    - 2
+  - - town-stonewarm-rust-heather-bush-v1
+    - '0'
+    - '-0.4'
+    - 1
+    - 1
+    - '111.56'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.8'
+    - '0.8'
+    - 2
+    - 2
+  - - town-stonewarm-silver-sage-shrub-v1
+    - '0'
+    - '-0.4'
+    - 1
+    - 1
+    - '104.06'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.85'
+    - '0.85'
+    - 2
+    - 2
+  - - town-stonewarm-stone-thyme-cushion-v1
+    - '0'
+    - '-0.66'
+    - 1
+    - 1
+    - '60'
+    - false
+    - null
+    - tile-intersection
+    - '-0.29'
+    - '-0.29'
+    - '0.38'
+    - '0.39'
+    - 2
+    - 2
+  - - town-stonewarm-sturdy-juniper-shrub-v1
+    - '0'
+    - '-0.3'
+    - 1
+    - 1
+    - '113.44'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.85'
+    - '0.85'
+    - 2
+    - 2
+  - - town-straw-sheaves-v1
+    - '0'
+    - '-0.2'
+    - 1
+    - 1
+    - '110'
+    - false
+    - null
+    - tile-intersection
+    - '-0.02'
+    - '0.01'
+    - '0.71'
+    - '0.65'
+    - 2
+    - 2
+  - - town-threshing-bench-v1
+    - '0'
+    - '-0.2'
+    - 1
+    - 1
+    - '100'
+    - false
+    - null
+    - tile-intersection
+    - '-0.03'
+    - '-0.07'
+    - '0.88'
+    - '0.7'
+    - 2
+    - 2
+  - - town-wood-bench-v1
+    - '0'
+    - '-0.2'
+    - 1
+    - 1
+    - '90'
+    - false
+    - null
+    - tile-intersection
+    - '0.03'
+    - '0.02'
+    - '1.31'
+    - '0.41'
+    - 2
+    - 2
+  - - white-daisies-v1
+    - '0.02'
+    - '-0.71'
+    - 1
+    - 1
+    - '50'
+    - false
+    - null
+    - tile-intersection
+    - '-0.31'
+    - '-0.32'
+    - '0.34'
+    - '0.31'
+    - 2
+    - 2
+  - - wildflower-clump-v1
+    - '0'
+    - '-0.65'
+    - 1
+    - 1
+    - '60'
+    - false
+    - null
+    - tile-intersection
+    - '-0.27'
+    - '-0.27'
+    - '0.45'
+    - '0.44'
+    - 2
+    - 2
+  - - wind-hills-low-stone-ridge-v1
+    - '-0.25'
+    - '0'
+    - 4
+    - 2
+    - '160'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.65'
+    - '0.55'
+    - 2
+    - 2
+  - - wind-hills-low-stone-ridge-variant-v1
+    - '-0.25'
+    - '0'
+    - 4
+    - 2
+    - '120'
+    - true
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.65'
+    - '0.55'
+    - 2
+    - 2
+  - - wind-hills-windswept-grass-v1
+    - '0.25'
+    - '0'
+    - 1
+    - 1
+    - '130'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.65'
+    - '0.55'
+    - 2
+    - 2
+  - - yellow-dandelions-v1
+    - '-0.05'
+    - '-0.67'
+    - 1
+    - 1
+    - '60'
+    - false
+    - null
+    - tile-intersection
+    - '-0.29'
+    - '-0.21'
+    - '0.4'
+    - '0.57'
+    - 2
+    - 2
+  - - young-sapling-v1
+    - '0.01'
+    - '-0.5'
+    - 1
+    - 1
+    - '107.81'
+    - false
+    - null
+    - tile-intersection
+    - '0'
+    - '0'
+    - '0.52'
+    - '0.52'
+    - 2
+    - 2

@@ -9,7 +9,7 @@ def seed_effect_asset_records(current_database_connection,current_effect_records
     current_seen_identifiers=set()
     for current_effect_record in current_effect_records:
         current_required_fields={'id','name','image','renderer','columns','rows','frames'}
-        if not isinstance(current_effect_record,dict) or not current_required_fields<=set(current_effect_record) or set(current_effect_record)-current_required_fields-{'animation','alignment'}:
+        if not isinstance(current_effect_record,dict) or not current_required_fields<=set(current_effect_record) or set(current_effect_record)-current_required_fields-{'animation','animationData','alignment'}:
             raise ValueError('이펙트 필드 오류')
         current_asset_identifier=current_effect_record['id']
         if not isinstance(current_asset_identifier,str) or not current_asset_identifier or current_asset_identifier in current_seen_identifiers:
@@ -65,7 +65,7 @@ def validate_new_effect_asset(current_effect_record):
     """신규 원장에 기록할 렌더러별 계약을 확인한다."""
     import re
     current_required_fields = {'id', 'name', 'image', 'renderer', 'columns', 'rows', 'frames'}
-    if not isinstance(current_effect_record, dict) or not current_required_fields <= set(current_effect_record) or set(current_effect_record) - current_required_fields - {'animation', 'alignment'}:
+    if not isinstance(current_effect_record, dict) or not current_required_fields <= set(current_effect_record) or set(current_effect_record) - current_required_fields - {'animation', 'animationData', 'alignment'}:
         raise ValueError('이펙트 등록 필드 오류')
     if not isinstance(current_effect_record['id'], str) or not re.fullmatch(r'[a-z][a-z0-9-]{0,95}', current_effect_record['id']):
         raise ValueError('이펙트 ID 오류')
@@ -78,6 +78,10 @@ def validate_new_effect_asset(current_effect_record):
         raise ValueError('이펙트 프레임 규격 오류')
     if current_renderer_name in ('swarm', 'billboard-glow', 'fog') and 'alignment' not in current_effect_record:
         raise ValueError('이 렌더러에는 발광 정렬이 필요합니다.')
+    if 'animationData' in current_effect_record:
+        data = current_effect_record['animationData']
+        if current_renderer_name != 'waypoint-animation' or not isinstance(data, dict) or not isinstance(data.get('frames'), list) or len(data['frames']) != current_effect_record['frames']:
+            raise ValueError('이펙트 애니메이션 데이터 오류')
     if current_renderer_name != 'waypoint-animation' and 'animation' in current_effect_record:
         raise ValueError('애니메이션 원본은 웨이포인트에만 사용할 수 있습니다.')
     if current_renderer_name in ('safe-barrier-aura', 'waypoint-animation') and 'alignment' in current_effect_record:

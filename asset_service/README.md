@@ -125,9 +125,28 @@ API는 전경 실행하며 Ctrl+C로 이번 실행의 API만 종료한다. DB는
 | `ledger/image_versions.yaml` | 캐릭터 전용 이미지 외 나머지와 공유 이미지의 버전·규격·해시·경로 |
 | `ledger/asset_types.yaml`, `billboard_assets.yaml`, `billboard_properties.yaml`, `building_properties.yaml`, `effect_assets.yaml` | 분류, 폐기 상태, 표시·배치·공용 이펙트 정보 |
 | `ledger/map_documents.yaml`, `map_grid_cells.yaml`, `map_object_records.yaml` | 공개 허용 경로의 맵 구조, 지형 셀, 배치. 전투판 시작 좌표를 포함하며 몬스터 스폰 정의는 제외한다. |
-| `ledger/manifest.yaml` | 버전 3 검증 색인. 각 파일 SHA-256, 테이블별 기본키 순 정규 행 SHA-256과 행 수, 전체 콘텐츠 세대를 기록한다. JSON 흐름 표기 YAML이며 numeric 열은 십진 문자열이다. |
+| `ledger/manifest.yaml` | 버전 3 검증 색인. 각 파일 SHA-256, 테이블별 기본키 순 정규 행 SHA-256과 행 수, 전체 콘텐츠 세대를 기록한다. 들여쓰기 기반 YAML이며 numeric 열은 십진 문자열이다. |
 
-`generations`, `change_receipts`, `snapshot_runs`, `ledger_changes`, `ledger_sync_state`, 마이그레이션 이력은 환경별 실행·감사 상태다. 공개 원장에 포함하지 않는다. 비밀·백업·미승인 시트·게임 상태를 공개 데이터에 넣지 않는다. PNG와 좌표·클립을 담은 `.animation.json`은 파일로 유지한다. 캐릭터와 몬스터의 별도 출처 파일은 제거했다. `sprite_sheet_versions.source_metadata`가 시트 버전별 신체 기준, 그림자, 제작 출처와 검수 메모를 소유한다. `source_sha256`은 이 JSON 객체를 키 순으로 정렬한 공백 없는 UTF-8 직렬화의 SHA-256이다. 이전 파일의 등록 ID, 버전, 출처, 원본 해시는 `source_metadata.registration`에 보존한다. 이미지 경로·규격·해시는 `image_versions`에서, 프레임 수는 해당 시트의 `sprite_frames`에서 확인한다. 편집기에서 같은 경로의 시트를 수정하면 기존 파일은 `assets/versions/<sha256>.<확장자>`로 보존한다. 원본, 등록부, 이전 버전 파일과 원장 전체의 변경을 함께 검토하고 Git에 반영한다.
+### 원장과 잠금 파일 검증
+
+원장은 들여쓰기 기반 YAML로 출력한다. 각 테이블의 `columns`가 열 순서를 정하고 `rows`의 각 항목은 그 순서를 따른다. 로더는 중복 키, 잘못된 열 순서, 행 길이와 기본키 중복을 검사한다. 원장의 숫자형 좌표 중 십진 문자열로 저장된 값은 그대로 보존한다.
+
+| 검증 값 | 계산 대상 | 확인할 곳 |
+|---|---|---|
+| 테이블 콘텐츠 해시 | 기본키 순으로 정렬한 각 행을 정규 JSON으로 직렬화하고 행마다 줄바꿈을 붙인 바이트 | `manifest.yaml`의 `tables.<테이블>.sha256` |
+| 파일 해시 | YAML 파일 전체 바이트 | `actors` 또는 각 테이블의 `files` |
+| 애니메이션 해시 | 원장으로 복원한 해당 버전의 애니메이션 바이트 | `metadata_sha256`, 등록부와 소비자 잠금 |
+
+YAML 표기만 바꿔도 파일 해시와 매니페스트 세대가 달라질 수 있다. 이때 테이블 콘텐츠 해시는 유지된다. 파일 해시를 직접 고치지 말고 발행된 원장을 기준으로 프런트엔드 잠금을 갱신한다.
+
+### 애니메이션 편집과 전달
+
+1. 등록 PNG는 이미지 파일로 유지한다. 등록부와 잠금 파일의 `.animation.json`은 버전을 찾는 논리 경로다. 이 경로에 별도 파일을 만들지 않는다.
+2. 캐릭터·동료·몬스터의 프레임, 앵커, 클립, 재생 순서, 마커는 배우별 원장에서 복원한다. 웨이포인트는 `effect_assets.yaml`의 `document.animationData`를 사용한다. [복원기](animation_projection.py)는 Python 3과 PyYAML을 사용한다.
+3. 편집기는 변경 내용을 로컬 전달 기록의 `animationText`에 넣는다. 워커는 등록 해시와 이전 버전을 확인하고 DB에 반영한다. 시트 출처·신체 기준·그림자는 `sprite_sheet_versions.source_metadata`에 저장한다. 이전 출처 파일의 등록 정보는 `source_metadata.registration`에 보존한다.
+4. 아래 상태 조회에서 발행 완료를 확인한다. 변경된 PNG, 이전 이미지 버전(`assets/versions/`), 등록부, 원장과 매니페스트를 함께 검토한다. 프런트엔드에서 `npm run prepare:sprite-assets`와 `npm run check:sprite-assets`를 순서대로 실행한다.
+
+DB의 `generations`, `change_receipts`, `snapshot_runs`, `ledger_changes`, `ledger_sync_state`와 마이그레이션 이력은 환경별 실행·감사 정보다. 공개 원장에 비밀, 백업, 미승인 시트, 게임 상태를 넣지 않는다.
 
 ### 복원과 충돌 처리
 

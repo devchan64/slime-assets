@@ -1,119 +1,955 @@
-{
-"image_versions":{"columns":["image_id","image_version","source_path","image_sha256","image_width","image_height","published_path"],"rows":[
-["image.frontend.src.assets.monsters.standing-v1.giant-idle-v1.png","giant-idle-v1-eight-frames-v2","assets/sprites/monsters/standing-v1/down-left-v1/giant-idle-v1.png","7c75b87711087da5bc94e04489d8458e12b2496def2aaad273ae89ebd5aaab97",1774,887,"/registered-assets/assets/sprites/monsters/standing-v1/down-left-v1/giant-idle-v1.png"],
-["sprite.monster.giant.attack.v3.image","v3-edit-2026-12-13_22-24-12-8c914d6c-edit-2026-12-14_15-27-30-34e032a3-edit-2026-12-14_21-48-45-bd4670b4-edit-2026-12-14_22-05-34-2510c754","assets/sprites/monsters/registered/giant/attack-v3/sheet.png","f3e6bcf93568bbbbc5c72c827ee405f320bfefe2ecf9e1a5164ba16871708b33",1452,835,"/registered-assets/assets/sprites/monsters/registered/giant/attack-v3/sheet.png"],
-["sprite.monster.giant.hurt.v1.image","v1-edit-2026-12-14_15-27-32-fedde685-edit-2026-12-14_21-49-16-569f65d3-edit-2026-12-14_22-05-55-66fc836f","assets/sprites/monsters/registered/giant/hurt-v1/sheet.png","c06879596634c237c2eb9f8dd7cdb41fdc9b67c508a63726e1b698904187e4e6",1528,914,"/registered-assets/assets/sprites/monsters/registered/giant/hurt-v1/sheet.png"],
-["sprite.monster.giant.idle.v1.image","v1","assets/sprites/monsters/registered/giant/idle-v1/sheet.png","91e994079a4514657d757a9c194dcefd9074ce09cab2c07477daa278ffcda8db",1864,871,"/registered-assets/assets/sprites/monsters/registered/giant/idle-v1/sheet.png"],
-["sprite.monster.giant.ready.v1.image","v1-edit-2026-12-14_15-27-28-d17bf771","assets/sprites/monsters/registered/giant/ready-v1/sheet.png","ccfea7a8c8c2e8fddf44ff6246438a27034027bbb08a0270a434fd012392b69e",1291,848,"/registered-assets/assets/sprites/monsters/registered/giant/ready-v1/sheet.png"]
-]},
-"sprite_action_bindings":{"columns":["profile_id","context","action","animation_id","sheet_version","clip_id","playback_fps","body_height","scale_ratio","fixed_frame_index"],"rows":[
-["giant","battle","attack","monster.giant.attack","v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754","attack.down_left",null,"292.5","1",null],
-["giant","battle","hurt","monster.giant.hurt","v1.edit-2026-12-14_15-27-32-fedde685.edit-2026-12-14_21-49-16-569f65d3.edit-2026-12-14_22-05-55-66fc836f","hurt.down_left",null,"342.75","0.8409638554216867",null],
-["giant","battle","ready","monster.giant.ready","v1.edit-2026-12-14_15-27-28-d17bf771","ready.down_left",null,"311.25","1",null],
-["giant","field","idle","monster.giant.idle","v1.placement-v1","idle.down_left",6,"330.75","1",null]
-]},
-"sprite_clip_frames":{"columns":["animation_id","sheet_version","clip_id","frame_index","frame_id","duration_ms"],"rows":[
-["monster.giant.attack","v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754","attack.down_left",0,"frame.0",167],
-["monster.giant.attack","v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754","attack.down_left",1,"frame.1",166],
-["monster.giant.attack","v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754","attack.down_left",2,"frame.2",167],
-["monster.giant.attack","v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754","attack.down_left",3,"frame.3",167],
-["monster.giant.attack","v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754","attack.down_left",4,"frame.4",166],
-["monster.giant.attack","v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754","attack.down_left",5,"frame.5",167],
-["monster.giant.attack","v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754","attack.down_left",6,"frame.6",167],
-["monster.giant.attack","v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754","attack.down_left",7,"frame.7",166],
-["monster.giant.hurt","v1.edit-2026-12-14_15-27-32-fedde685.edit-2026-12-14_21-49-16-569f65d3.edit-2026-12-14_22-05-55-66fc836f","hurt.down_left",0,"frame.0",167],
-["monster.giant.hurt","v1.edit-2026-12-14_15-27-32-fedde685.edit-2026-12-14_21-49-16-569f65d3.edit-2026-12-14_22-05-55-66fc836f","hurt.down_left",1,"frame.1",166],
-["monster.giant.hurt","v1.edit-2026-12-14_15-27-32-fedde685.edit-2026-12-14_21-49-16-569f65d3.edit-2026-12-14_22-05-55-66fc836f","hurt.down_left",2,"frame.2",167],
-["monster.giant.hurt","v1.edit-2026-12-14_15-27-32-fedde685.edit-2026-12-14_21-49-16-569f65d3.edit-2026-12-14_22-05-55-66fc836f","hurt.down_left",3,"frame.3",167],
-["monster.giant.hurt","v1.edit-2026-12-14_15-27-32-fedde685.edit-2026-12-14_21-49-16-569f65d3.edit-2026-12-14_22-05-55-66fc836f","hurt.down_left",4,"frame.4",166],
-["monster.giant.hurt","v1.edit-2026-12-14_15-27-32-fedde685.edit-2026-12-14_21-49-16-569f65d3.edit-2026-12-14_22-05-55-66fc836f","hurt.down_left",5,"frame.5",167],
-["monster.giant.hurt","v1.edit-2026-12-14_15-27-32-fedde685.edit-2026-12-14_21-49-16-569f65d3.edit-2026-12-14_22-05-55-66fc836f","hurt.down_left",6,"frame.6",167],
-["monster.giant.hurt","v1.edit-2026-12-14_15-27-32-fedde685.edit-2026-12-14_21-49-16-569f65d3.edit-2026-12-14_22-05-55-66fc836f","hurt.down_left",7,"frame.7",166],
-["monster.giant.idle","2.imagegen-eight-frames.6fps","idle.down_left",0,"down_left.0",167],
-["monster.giant.idle","2.imagegen-eight-frames.6fps","idle.down_left",1,"down_left.1",166],
-["monster.giant.idle","2.imagegen-eight-frames.6fps","idle.down_left",2,"down_left.2",167],
-["monster.giant.idle","2.imagegen-eight-frames.6fps","idle.down_left",3,"down_left.3",167],
-["monster.giant.idle","2.imagegen-eight-frames.6fps","idle.down_left",4,"down_left.4",166],
-["monster.giant.idle","2.imagegen-eight-frames.6fps","idle.down_left",5,"down_left.5",167],
-["monster.giant.idle","2.imagegen-eight-frames.6fps","idle.down_left",6,"down_left.6",167],
-["monster.giant.idle","2.imagegen-eight-frames.6fps","idle.down_left",7,"down_left.7",166],
-["monster.giant.idle","v1.placement-v1","idle.down_left",0,"frame.0",167],
-["monster.giant.idle","v1.placement-v1","idle.down_left",1,"frame.1",166],
-["monster.giant.idle","v1.placement-v1","idle.down_left",2,"frame.2",167],
-["monster.giant.idle","v1.placement-v1","idle.down_left",3,"frame.3",167],
-["monster.giant.idle","v1.placement-v1","idle.down_left",4,"frame.4",166],
-["monster.giant.idle","v1.placement-v1","idle.down_left",5,"frame.5",167],
-["monster.giant.idle","v1.placement-v1","idle.down_left",6,"frame.6",167],
-["monster.giant.idle","v1.placement-v1","idle.down_left",7,"frame.7",166],
-["monster.giant.ready","v1.edit-2026-12-14_15-27-28-d17bf771","ready.down_left",0,"frame.0",167],
-["monster.giant.ready","v1.edit-2026-12-14_15-27-28-d17bf771","ready.down_left",1,"frame.1",166],
-["monster.giant.ready","v1.edit-2026-12-14_15-27-28-d17bf771","ready.down_left",2,"frame.2",167],
-["monster.giant.ready","v1.edit-2026-12-14_15-27-28-d17bf771","ready.down_left",3,"frame.3",167],
-["monster.giant.ready","v1.edit-2026-12-14_15-27-28-d17bf771","ready.down_left",4,"frame.4",166],
-["monster.giant.ready","v1.edit-2026-12-14_15-27-28-d17bf771","ready.down_left",5,"frame.5",167],
-["monster.giant.ready","v1.edit-2026-12-14_15-27-28-d17bf771","ready.down_left",6,"frame.6",167],
-["monster.giant.ready","v1.edit-2026-12-14_15-27-28-d17bf771","ready.down_left",7,"frame.7",166]
-]},
-"sprite_clips":{"columns":["animation_id","sheet_version","clip_id","clip_order","action","direction","loop","next_clip_id"],"rows":[
-["monster.giant.attack","v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754","attack.down_left",0,"attack","down_left",false,null],
-["monster.giant.hurt","v1.edit-2026-12-14_15-27-32-fedde685.edit-2026-12-14_21-49-16-569f65d3.edit-2026-12-14_22-05-55-66fc836f","hurt.down_left",0,"hurt","down_left",false,null],
-["monster.giant.idle","2.imagegen-eight-frames.6fps","idle.down_left",0,"idle","down_left",true,null],
-["monster.giant.idle","v1.placement-v1","idle.down_left",0,"idle","down_left",true,null],
-["monster.giant.ready","v1.edit-2026-12-14_15-27-28-d17bf771","ready.down_left",0,"ready","down_left",true,null]
-]},
-"sprite_frames":{"columns":["animation_id","sheet_version","frame_id","frame_order","rect_x","rect_y","width","height","anchor_x","anchor_y"],"rows":[
-["monster.giant.attack","v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754","frame.0",0,0,0,265,390,"138","369"],
-["monster.giant.attack","v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754","frame.1",1,265,0,301,373,"156","352"],
-["monster.giant.attack","v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754","frame.2",2,566,0,337,390,"174","369"],
-["monster.giant.attack","v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754","frame.3",3,903,0,301,435,"156","413"],
-["monster.giant.attack","v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754","frame.4",4,0,435,400,394,"206","373"],
-["monster.giant.attack","v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754","frame.5",5,400,435,400,343,"206","322"],
-["monster.giant.attack","v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754","frame.6",6,800,435,383,373,"197","352"],
-["monster.giant.attack","v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754","frame.7",7,1183,435,269,400,"140","379"],
-["monster.giant.hurt","v1.edit-2026-12-14_15-27-32-fedde685.edit-2026-12-14_21-49-16-569f65d3.edit-2026-12-14_22-05-55-66fc836f","frame.0",0,0,0,325,457,"170","435"],
-["monster.giant.hurt","v1.edit-2026-12-14_15-27-32-fedde685.edit-2026-12-14_21-49-16-569f65d3.edit-2026-12-14_22-05-55-66fc836f","frame.1",1,325,0,346,440,"170","418"],
-["monster.giant.hurt","v1.edit-2026-12-14_15-27-32-fedde685.edit-2026-12-14_21-49-16-569f65d3.edit-2026-12-14_22-05-55-66fc836f","frame.2",2,671,0,389,451,"169","429"],
-["monster.giant.hurt","v1.edit-2026-12-14_15-27-32-fedde685.edit-2026-12-14_21-49-16-569f65d3.edit-2026-12-14_22-05-55-66fc836f","frame.3",3,1060,0,430,430,"170","408"],
-["monster.giant.hurt","v1.edit-2026-12-14_15-27-32-fedde685.edit-2026-12-14_21-49-16-569f65d3.edit-2026-12-14_22-05-55-66fc836f","frame.4",4,0,457,442,442,"169","421"],
-["monster.giant.hurt","v1.edit-2026-12-14_15-27-32-fedde685.edit-2026-12-14_21-49-16-569f65d3.edit-2026-12-14_22-05-55-66fc836f","frame.5",5,442,457,399,446,"170","425"],
-["monster.giant.hurt","v1.edit-2026-12-14_15-27-32-fedde685.edit-2026-12-14_21-49-16-569f65d3.edit-2026-12-14_22-05-55-66fc836f","frame.6",6,841,457,358,449,"169","427"],
-["monster.giant.hurt","v1.edit-2026-12-14_15-27-32-fedde685.edit-2026-12-14_21-49-16-569f65d3.edit-2026-12-14_22-05-55-66fc836f","frame.7",7,1199,457,329,457,"169","435"],
-["monster.giant.idle","2.imagegen-eight-frames.6fps","down_left.0",0,0,0,444,444,"229.5","443"],
-["monster.giant.idle","2.imagegen-eight-frames.6fps","down_left.1",1,444,0,443,444,"227.5","443"],
-["monster.giant.idle","2.imagegen-eight-frames.6fps","down_left.2",2,887,0,443,444,"217","443"],
-["monster.giant.idle","2.imagegen-eight-frames.6fps","down_left.3",3,1330,0,444,444,"210","442"],
-["monster.giant.idle","2.imagegen-eight-frames.6fps","down_left.4",4,0,444,444,443,"234","411"],
-["monster.giant.idle","2.imagegen-eight-frames.6fps","down_left.5",5,444,444,443,443,"225.5","411"],
-["monster.giant.idle","2.imagegen-eight-frames.6fps","down_left.6",6,887,444,443,443,"213.5","411"],
-["monster.giant.idle","2.imagegen-eight-frames.6fps","down_left.7",7,1330,444,444,443,"215","413"],
-["monster.giant.idle","v1.placement-v1","frame.0",0,0,0,466,441,"230","390"],
-["monster.giant.idle","v1.placement-v1","frame.1",1,466,0,466,441,"230","390"],
-["monster.giant.idle","v1.placement-v1","frame.2",2,932,0,466,441,"230","390"],
-["monster.giant.idle","v1.placement-v1","frame.3",3,1398,0,466,441,"230","390"],
-["monster.giant.idle","v1.placement-v1","frame.4",4,0,441,466,430,"230","379"],
-["monster.giant.idle","v1.placement-v1","frame.5",5,466,441,466,430,"229","379"],
-["monster.giant.idle","v1.placement-v1","frame.6",6,932,441,466,430,"229","379"],
-["monster.giant.idle","v1.placement-v1","frame.7",7,1398,441,466,430,"229","379"],
-["monster.giant.ready","v1.edit-2026-12-14_15-27-28-d17bf771","frame.0",0,0,0,320,415,"150","381"],
-["monster.giant.ready","v1.edit-2026-12-14_15-27-28-d17bf771","frame.1",1,320,0,323,418,"151.85","384"],
-["monster.giant.ready","v1.edit-2026-12-14_15-27-28-d17bf771","frame.2",2,643,0,323,424,"151.85","389"],
-["monster.giant.ready","v1.edit-2026-12-14_15-27-28-d17bf771","frame.3",3,966,0,325,424,"152.77","390"],
-["monster.giant.ready","v1.edit-2026-12-14_15-27-28-d17bf771","frame.4",4,0,424,322,424,"151.38","390"],
-["monster.giant.ready","v1.edit-2026-12-14_15-27-28-d17bf771","frame.5",5,322,424,322,416,"151.38","382"],
-["monster.giant.ready","v1.edit-2026-12-14_15-27-28-d17bf771","frame.6",6,644,424,324,416,"152.3","382"],
-["monster.giant.ready","v1.edit-2026-12-14_15-27-28-d17bf771","frame.7",7,968,424,321,416,"150.46","382"]
-]},
-"sprite_markers":{"columns":["animation_id","sheet_version","clip_id","frame_index","marker_type","marker_order"],"rows":[
-
-]},
-"sprite_profiles":{"columns":["profile_id","actor_kind","display_name","artwork_direction","retired"],"rows":[
-["giant","monster","고목 거인","down_left",false]
-]},
-"sprite_sheet_versions":{"columns":["animation_id","sheet_version","image_id","image_version","metadata_path","source_metadata","metadata_sha256","source_sha256","fps","has_markers"],"rows":[
-["monster.giant.attack","v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754","sprite.monster.giant.attack.v3.image","v3-edit-2026-12-13_22-24-12-8c914d6c-edit-2026-12-14_15-27-30-34e032a3-edit-2026-12-14_21-48-45-bd4670b4-edit-2026-12-14_22-05-34-2510c754","assets/sprites/monsters/registered/giant/attack-v3/sheet.animation.json",{"battleShadow":{"height":0.1,"opacity":0.45,"width":0.48},"gameBodyHeight":120,"referenceBodyHeight":330.75,"registration":{"managementId":"sprite.monster.giant.attack.v3.source","sha256":"2574a9322af7d80608065528052e1edbf21cb97d21497e2f340d4387ba25a4d5","source":{"repository":"openai-playground"},"version":"v3-edit-2026-12-13_22-24-12-8c914d6c-edit-2026-12-14_15-27-30-34e032a3-edit-2026-12-14_21-48-45-bd4670b4-edit-2026-12-14_22-05-34-2510c754"},"source":"openai-playground"},"882bab69ba4ab44afbbcd7322fdb57c2cfe2d0a0168214cd4b383379f8a17fb0","023f7c901ec5eef2209b5d9135af90ad74f5a2ecb754c7537107d75c4380a9c8",6,true],
-["monster.giant.hurt","v1.edit-2026-12-14_15-27-32-fedde685.edit-2026-12-14_21-49-16-569f65d3.edit-2026-12-14_22-05-55-66fc836f","sprite.monster.giant.hurt.v1.image","v1-edit-2026-12-14_15-27-32-fedde685-edit-2026-12-14_21-49-16-569f65d3-edit-2026-12-14_22-05-55-66fc836f","assets/sprites/monsters/registered/giant/hurt-v1/sheet.animation.json",{"battleShadow":{"height":0.1,"opacity":0.45,"width":0.48},"registration":{"managementId":"sprite.monster.giant.hurt.v1.source","sha256":"23a21258c6c8b07105c4adcff52e093ad8bb69810cd16316823eec75862b4faf","source":{"repository":"openai-playground"},"version":"v1-edit-2026-12-14_15-27-32-fedde685-edit-2026-12-14_21-49-16-569f65d3-edit-2026-12-14_22-05-55-66fc836f"},"source":"openai-playground"},"ca058e421c76f68608356347d8575f5733378f603b047667b8d0fc8f6d7d5f7e","ab5cc88f81cfadf4992f4fea5761e46448291b16880522ebb31518e88a3db72e",6,true],
-["monster.giant.idle","2.imagegen-eight-frames.6fps","image.frontend.src.assets.monsters.standing-v1.giant-idle-v1.png","giant-idle-v1-eight-frames-v2","assets/sprites/monsters/standing-v1/down-left-v1/giant-idle-v1.animation.json",{"bodyReference":{"frameId":"down_left.0","headY":86},"fieldShadow":{"height":0.475,"kind":"ground","width":0.95},"gameBodyHeight":120,"referenceBodyHeight":333.0,"registration":{"managementId":"sprite.source.monster.giant.idle","sha256":"337e79aa3bafc44009dbf21f226a6113aa72f2c61370e37d4cb0e29166e26b48","source":{"animationId":"monster.giant.idle","referenceAnimationId":"monster.giant.idle","repository":"slime-assets"},"version":"v1-field-v1-ratio2-v1-anchor-v1"}},"d3dcf98eff7b534e5c057d2a914be9e3b88e5ea7bef08ce6cfe090fe2a878900","412d3ca31c9f61c0f5a8dbc8b423215ff22d63e28326b8609f18b9f5be05d277",6,false],
-["monster.giant.idle","v1.placement-v1","sprite.monster.giant.idle.v1.image","v1","assets/sprites/monsters/registered/giant/idle-v1/sheet.animation.json",{"bodyReference":{"frameId":"frame.0","headY":66},"fieldShadow":{"height":0.475,"kind":"ground","width":0.95},"gameBodyHeight":120,"referenceBodyHeight":330.75,"registration":{"managementId":"sprite.monster.giant.idle.v1.source","sha256":"c851d6d9c9494478de4687525aa8fd5b78da883df5ab3178ca51c7e1fb9e270e","source":{"repository":"openai-playground"},"version":"v1-anchor-v1-placement-v1"},"source":"openai-playground"},"aaf43c34d8b567a90100a88cf5a1fa12241102c82282c1793513dd119ac3d675","53acbd0eea7e37bce3a25ab5d9ee2ac1f5fc0608f6b8ff23562585c7b28ff813",6,false],
-["monster.giant.ready","v1.edit-2026-12-14_15-27-28-d17bf771","sprite.monster.giant.ready.v1.image","v1-edit-2026-12-14_15-27-28-d17bf771","assets/sprites/monsters/registered/giant/ready-v1/sheet.animation.json",{"registration":{"managementId":"sprite.monster.giant.ready.v1.source","sha256":"32c109769c43707e76c72b70d9dae7938db6df88ba5b9c62af72a67048c577f3","source":{"repository":"openai-playground"},"version":"v1-edit-2026-12-14_15-27-28-d17bf771"},"source":"openai-playground"},"e6c9aee71430e352d5d093e026522bb97b58aefa058c731d02a18453f65992d6","45d4178e8114ae5b259e0667c7cdc83f77713afac160a08744b6aef49c9df982",6,false]
-]}
-}
+image_versions:
+  columns:
+    - image_id
+    - image_version
+    - source_path
+    - image_sha256
+    - image_width
+    - image_height
+    - published_path
+  rows:
+    - - image.frontend.src.assets.monsters.standing-v1.giant-idle-v1.png
+      - giant-idle-v1-eight-frames-v2
+      - assets/sprites/monsters/standing-v1/down-left-v1/giant-idle-v1.png
+      - 7c75b87711087da5bc94e04489d8458e12b2496def2aaad273ae89ebd5aaab97
+      - 1774
+      - 887
+      - /registered-assets/assets/sprites/monsters/standing-v1/down-left-v1/giant-idle-v1.png
+    - - sprite.monster.giant.attack.v3.image
+      - v3-edit-2026-12-13_22-24-12-8c914d6c-edit-2026-12-14_15-27-30-34e032a3-edit-2026-12-14_21-48-45-bd4670b4-edit-2026-12-14_22-05-34-2510c754
+      - assets/sprites/monsters/registered/giant/attack-v3/sheet.png
+      - f3e6bcf93568bbbbc5c72c827ee405f320bfefe2ecf9e1a5164ba16871708b33
+      - 1452
+      - 835
+      - /registered-assets/assets/sprites/monsters/registered/giant/attack-v3/sheet.png
+    - - sprite.monster.giant.hurt.v1.image
+      - v1-edit-2026-12-14_15-27-32-fedde685-edit-2026-12-14_21-49-16-569f65d3-edit-2026-12-14_22-05-55-66fc836f
+      - assets/sprites/monsters/registered/giant/hurt-v1/sheet.png
+      - c06879596634c237c2eb9f8dd7cdb41fdc9b67c508a63726e1b698904187e4e6
+      - 1528
+      - 914
+      - /registered-assets/assets/sprites/monsters/registered/giant/hurt-v1/sheet.png
+    - - sprite.monster.giant.idle.v1.image
+      - v1
+      - assets/sprites/monsters/registered/giant/idle-v1/sheet.png
+      - 91e994079a4514657d757a9c194dcefd9074ce09cab2c07477daa278ffcda8db
+      - 1864
+      - 871
+      - /registered-assets/assets/sprites/monsters/registered/giant/idle-v1/sheet.png
+    - - sprite.monster.giant.ready.v1.image
+      - v1-edit-2026-12-14_15-27-28-d17bf771
+      - assets/sprites/monsters/registered/giant/ready-v1/sheet.png
+      - ccfea7a8c8c2e8fddf44ff6246438a27034027bbb08a0270a434fd012392b69e
+      - 1291
+      - 848
+      - /registered-assets/assets/sprites/monsters/registered/giant/ready-v1/sheet.png
+sprite_action_bindings:
+  columns:
+    - profile_id
+    - context
+    - action
+    - animation_id
+    - sheet_version
+    - clip_id
+    - playback_fps
+    - body_height
+    - scale_ratio
+    - fixed_frame_index
+  rows:
+    - - giant
+      - battle
+      - attack
+      - monster.giant.attack
+      - v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754
+      - attack.down_left
+      - null
+      - '292.5'
+      - '1'
+      - null
+    - - giant
+      - battle
+      - hurt
+      - monster.giant.hurt
+      - v1.edit-2026-12-14_15-27-32-fedde685.edit-2026-12-14_21-49-16-569f65d3.edit-2026-12-14_22-05-55-66fc836f
+      - hurt.down_left
+      - null
+      - '342.75'
+      - '0.8409638554216867'
+      - null
+    - - giant
+      - battle
+      - ready
+      - monster.giant.ready
+      - v1.edit-2026-12-14_15-27-28-d17bf771
+      - ready.down_left
+      - null
+      - '311.25'
+      - '1'
+      - null
+    - - giant
+      - field
+      - idle
+      - monster.giant.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 6
+      - '330.75'
+      - '1'
+      - null
+sprite_clip_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - frame_id
+    - duration_ms
+  rows:
+    - - monster.giant.attack
+      - v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.giant.attack
+      - v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754
+      - attack.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.giant.attack
+      - v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754
+      - attack.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.giant.attack
+      - v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754
+      - attack.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.giant.attack
+      - v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754
+      - attack.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.giant.attack
+      - v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754
+      - attack.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.giant.attack
+      - v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754
+      - attack.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.giant.attack
+      - v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754
+      - attack.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.giant.hurt
+      - v1.edit-2026-12-14_15-27-32-fedde685.edit-2026-12-14_21-49-16-569f65d3.edit-2026-12-14_22-05-55-66fc836f
+      - hurt.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.giant.hurt
+      - v1.edit-2026-12-14_15-27-32-fedde685.edit-2026-12-14_21-49-16-569f65d3.edit-2026-12-14_22-05-55-66fc836f
+      - hurt.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.giant.hurt
+      - v1.edit-2026-12-14_15-27-32-fedde685.edit-2026-12-14_21-49-16-569f65d3.edit-2026-12-14_22-05-55-66fc836f
+      - hurt.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.giant.hurt
+      - v1.edit-2026-12-14_15-27-32-fedde685.edit-2026-12-14_21-49-16-569f65d3.edit-2026-12-14_22-05-55-66fc836f
+      - hurt.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.giant.hurt
+      - v1.edit-2026-12-14_15-27-32-fedde685.edit-2026-12-14_21-49-16-569f65d3.edit-2026-12-14_22-05-55-66fc836f
+      - hurt.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.giant.hurt
+      - v1.edit-2026-12-14_15-27-32-fedde685.edit-2026-12-14_21-49-16-569f65d3.edit-2026-12-14_22-05-55-66fc836f
+      - hurt.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.giant.hurt
+      - v1.edit-2026-12-14_15-27-32-fedde685.edit-2026-12-14_21-49-16-569f65d3.edit-2026-12-14_22-05-55-66fc836f
+      - hurt.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.giant.hurt
+      - v1.edit-2026-12-14_15-27-32-fedde685.edit-2026-12-14_21-49-16-569f65d3.edit-2026-12-14_22-05-55-66fc836f
+      - hurt.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.giant.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 0
+      - down_left.0
+      - 167
+    - - monster.giant.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 1
+      - down_left.1
+      - 166
+    - - monster.giant.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 2
+      - down_left.2
+      - 167
+    - - monster.giant.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 3
+      - down_left.3
+      - 167
+    - - monster.giant.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 4
+      - down_left.4
+      - 166
+    - - monster.giant.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 5
+      - down_left.5
+      - 167
+    - - monster.giant.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 6
+      - down_left.6
+      - 167
+    - - monster.giant.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 7
+      - down_left.7
+      - 166
+    - - monster.giant.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.giant.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.giant.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.giant.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.giant.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.giant.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.giant.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.giant.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.giant.ready
+      - v1.edit-2026-12-14_15-27-28-d17bf771
+      - ready.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.giant.ready
+      - v1.edit-2026-12-14_15-27-28-d17bf771
+      - ready.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.giant.ready
+      - v1.edit-2026-12-14_15-27-28-d17bf771
+      - ready.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.giant.ready
+      - v1.edit-2026-12-14_15-27-28-d17bf771
+      - ready.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.giant.ready
+      - v1.edit-2026-12-14_15-27-28-d17bf771
+      - ready.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.giant.ready
+      - v1.edit-2026-12-14_15-27-28-d17bf771
+      - ready.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.giant.ready
+      - v1.edit-2026-12-14_15-27-28-d17bf771
+      - ready.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.giant.ready
+      - v1.edit-2026-12-14_15-27-28-d17bf771
+      - ready.down_left
+      - 7
+      - frame.7
+      - 166
+sprite_clips:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - clip_order
+    - action
+    - direction
+    - loop
+    - next_clip_id
+  rows:
+    - - monster.giant.attack
+      - v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
+    - - monster.giant.hurt
+      - v1.edit-2026-12-14_15-27-32-fedde685.edit-2026-12-14_21-49-16-569f65d3.edit-2026-12-14_22-05-55-66fc836f
+      - hurt.down_left
+      - 0
+      - hurt
+      - down_left
+      - false
+      - null
+    - - monster.giant.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 0
+      - idle
+      - down_left
+      - true
+      - null
+    - - monster.giant.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 0
+      - idle
+      - down_left
+      - true
+      - null
+    - - monster.giant.ready
+      - v1.edit-2026-12-14_15-27-28-d17bf771
+      - ready.down_left
+      - 0
+      - ready
+      - down_left
+      - true
+      - null
+sprite_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - frame_id
+    - frame_order
+    - rect_x
+    - rect_y
+    - width
+    - height
+    - anchor_x
+    - anchor_y
+  rows:
+    - - monster.giant.attack
+      - v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 265
+      - 390
+      - '138'
+      - '369'
+    - - monster.giant.attack
+      - v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754
+      - frame.1
+      - 1
+      - 265
+      - 0
+      - 301
+      - 373
+      - '156'
+      - '352'
+    - - monster.giant.attack
+      - v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754
+      - frame.2
+      - 2
+      - 566
+      - 0
+      - 337
+      - 390
+      - '174'
+      - '369'
+    - - monster.giant.attack
+      - v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754
+      - frame.3
+      - 3
+      - 903
+      - 0
+      - 301
+      - 435
+      - '156'
+      - '413'
+    - - monster.giant.attack
+      - v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754
+      - frame.4
+      - 4
+      - 0
+      - 435
+      - 400
+      - 394
+      - '206'
+      - '373'
+    - - monster.giant.attack
+      - v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754
+      - frame.5
+      - 5
+      - 400
+      - 435
+      - 400
+      - 343
+      - '206'
+      - '322'
+    - - monster.giant.attack
+      - v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754
+      - frame.6
+      - 6
+      - 800
+      - 435
+      - 383
+      - 373
+      - '197'
+      - '352'
+    - - monster.giant.attack
+      - v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754
+      - frame.7
+      - 7
+      - 1183
+      - 435
+      - 269
+      - 400
+      - '140'
+      - '379'
+    - - monster.giant.hurt
+      - v1.edit-2026-12-14_15-27-32-fedde685.edit-2026-12-14_21-49-16-569f65d3.edit-2026-12-14_22-05-55-66fc836f
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 325
+      - 457
+      - '170'
+      - '435'
+    - - monster.giant.hurt
+      - v1.edit-2026-12-14_15-27-32-fedde685.edit-2026-12-14_21-49-16-569f65d3.edit-2026-12-14_22-05-55-66fc836f
+      - frame.1
+      - 1
+      - 325
+      - 0
+      - 346
+      - 440
+      - '170'
+      - '418'
+    - - monster.giant.hurt
+      - v1.edit-2026-12-14_15-27-32-fedde685.edit-2026-12-14_21-49-16-569f65d3.edit-2026-12-14_22-05-55-66fc836f
+      - frame.2
+      - 2
+      - 671
+      - 0
+      - 389
+      - 451
+      - '169'
+      - '429'
+    - - monster.giant.hurt
+      - v1.edit-2026-12-14_15-27-32-fedde685.edit-2026-12-14_21-49-16-569f65d3.edit-2026-12-14_22-05-55-66fc836f
+      - frame.3
+      - 3
+      - 1060
+      - 0
+      - 430
+      - 430
+      - '170'
+      - '408'
+    - - monster.giant.hurt
+      - v1.edit-2026-12-14_15-27-32-fedde685.edit-2026-12-14_21-49-16-569f65d3.edit-2026-12-14_22-05-55-66fc836f
+      - frame.4
+      - 4
+      - 0
+      - 457
+      - 442
+      - 442
+      - '169'
+      - '421'
+    - - monster.giant.hurt
+      - v1.edit-2026-12-14_15-27-32-fedde685.edit-2026-12-14_21-49-16-569f65d3.edit-2026-12-14_22-05-55-66fc836f
+      - frame.5
+      - 5
+      - 442
+      - 457
+      - 399
+      - 446
+      - '170'
+      - '425'
+    - - monster.giant.hurt
+      - v1.edit-2026-12-14_15-27-32-fedde685.edit-2026-12-14_21-49-16-569f65d3.edit-2026-12-14_22-05-55-66fc836f
+      - frame.6
+      - 6
+      - 841
+      - 457
+      - 358
+      - 449
+      - '169'
+      - '427'
+    - - monster.giant.hurt
+      - v1.edit-2026-12-14_15-27-32-fedde685.edit-2026-12-14_21-49-16-569f65d3.edit-2026-12-14_22-05-55-66fc836f
+      - frame.7
+      - 7
+      - 1199
+      - 457
+      - 329
+      - 457
+      - '169'
+      - '435'
+    - - monster.giant.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.0
+      - 0
+      - 0
+      - 0
+      - 444
+      - 444
+      - '229.5'
+      - '443'
+    - - monster.giant.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.1
+      - 1
+      - 444
+      - 0
+      - 443
+      - 444
+      - '227.5'
+      - '443'
+    - - monster.giant.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.2
+      - 2
+      - 887
+      - 0
+      - 443
+      - 444
+      - '217'
+      - '443'
+    - - monster.giant.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.3
+      - 3
+      - 1330
+      - 0
+      - 444
+      - 444
+      - '210'
+      - '442'
+    - - monster.giant.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.4
+      - 4
+      - 0
+      - 444
+      - 444
+      - 443
+      - '234'
+      - '411'
+    - - monster.giant.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.5
+      - 5
+      - 444
+      - 444
+      - 443
+      - 443
+      - '225.5'
+      - '411'
+    - - monster.giant.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.6
+      - 6
+      - 887
+      - 444
+      - 443
+      - 443
+      - '213.5'
+      - '411'
+    - - monster.giant.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.7
+      - 7
+      - 1330
+      - 444
+      - 444
+      - 443
+      - '215'
+      - '413'
+    - - monster.giant.idle
+      - v1.placement-v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 466
+      - 441
+      - '230'
+      - '390'
+    - - monster.giant.idle
+      - v1.placement-v1
+      - frame.1
+      - 1
+      - 466
+      - 0
+      - 466
+      - 441
+      - '230'
+      - '390'
+    - - monster.giant.idle
+      - v1.placement-v1
+      - frame.2
+      - 2
+      - 932
+      - 0
+      - 466
+      - 441
+      - '230'
+      - '390'
+    - - monster.giant.idle
+      - v1.placement-v1
+      - frame.3
+      - 3
+      - 1398
+      - 0
+      - 466
+      - 441
+      - '230'
+      - '390'
+    - - monster.giant.idle
+      - v1.placement-v1
+      - frame.4
+      - 4
+      - 0
+      - 441
+      - 466
+      - 430
+      - '230'
+      - '379'
+    - - monster.giant.idle
+      - v1.placement-v1
+      - frame.5
+      - 5
+      - 466
+      - 441
+      - 466
+      - 430
+      - '229'
+      - '379'
+    - - monster.giant.idle
+      - v1.placement-v1
+      - frame.6
+      - 6
+      - 932
+      - 441
+      - 466
+      - 430
+      - '229'
+      - '379'
+    - - monster.giant.idle
+      - v1.placement-v1
+      - frame.7
+      - 7
+      - 1398
+      - 441
+      - 466
+      - 430
+      - '229'
+      - '379'
+    - - monster.giant.ready
+      - v1.edit-2026-12-14_15-27-28-d17bf771
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 320
+      - 415
+      - '150'
+      - '381'
+    - - monster.giant.ready
+      - v1.edit-2026-12-14_15-27-28-d17bf771
+      - frame.1
+      - 1
+      - 320
+      - 0
+      - 323
+      - 418
+      - '151.85'
+      - '384'
+    - - monster.giant.ready
+      - v1.edit-2026-12-14_15-27-28-d17bf771
+      - frame.2
+      - 2
+      - 643
+      - 0
+      - 323
+      - 424
+      - '151.85'
+      - '389'
+    - - monster.giant.ready
+      - v1.edit-2026-12-14_15-27-28-d17bf771
+      - frame.3
+      - 3
+      - 966
+      - 0
+      - 325
+      - 424
+      - '152.77'
+      - '390'
+    - - monster.giant.ready
+      - v1.edit-2026-12-14_15-27-28-d17bf771
+      - frame.4
+      - 4
+      - 0
+      - 424
+      - 322
+      - 424
+      - '151.38'
+      - '390'
+    - - monster.giant.ready
+      - v1.edit-2026-12-14_15-27-28-d17bf771
+      - frame.5
+      - 5
+      - 322
+      - 424
+      - 322
+      - 416
+      - '151.38'
+      - '382'
+    - - monster.giant.ready
+      - v1.edit-2026-12-14_15-27-28-d17bf771
+      - frame.6
+      - 6
+      - 644
+      - 424
+      - 324
+      - 416
+      - '152.3'
+      - '382'
+    - - monster.giant.ready
+      - v1.edit-2026-12-14_15-27-28-d17bf771
+      - frame.7
+      - 7
+      - 968
+      - 424
+      - 321
+      - 416
+      - '150.46'
+      - '382'
+sprite_markers:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - marker_type
+    - marker_order
+  rows: []
+sprite_profiles:
+  columns:
+    - profile_id
+    - actor_kind
+    - display_name
+    - artwork_direction
+    - retired
+  rows:
+    - - giant
+      - monster
+      - 고목 거인
+      - down_left
+      - false
+sprite_sheet_versions:
+  columns:
+    - animation_id
+    - sheet_version
+    - image_id
+    - image_version
+    - metadata_path
+    - source_metadata
+    - metadata_sha256
+    - source_sha256
+    - fps
+    - has_markers
+  rows:
+    - - monster.giant.attack
+      - v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754
+      - sprite.monster.giant.attack.v3.image
+      - v3-edit-2026-12-13_22-24-12-8c914d6c-edit-2026-12-14_15-27-30-34e032a3-edit-2026-12-14_21-48-45-bd4670b4-edit-2026-12-14_22-05-34-2510c754
+      - assets/sprites/monsters/registered/giant/attack-v3/sheet.animation.json
+      - battleShadow:
+          height: 0.1
+          opacity: 0.45
+          width: 0.48
+        gameBodyHeight: 120
+        referenceBodyHeight: 330.75
+        registration:
+          managementId: sprite.monster.giant.attack.v3.source
+          sha256: 2574a9322af7d80608065528052e1edbf21cb97d21497e2f340d4387ba25a4d5
+          source:
+            repository: openai-playground
+          version: v3-edit-2026-12-13_22-24-12-8c914d6c-edit-2026-12-14_15-27-30-34e032a3-edit-2026-12-14_21-48-45-bd4670b4-edit-2026-12-14_22-05-34-2510c754
+        source: openai-playground
+      - 882bab69ba4ab44afbbcd7322fdb57c2cfe2d0a0168214cd4b383379f8a17fb0
+      - 023f7c901ec5eef2209b5d9135af90ad74f5a2ecb754c7537107d75c4380a9c8
+      - 6
+      - true
+    - - monster.giant.hurt
+      - v1.edit-2026-12-14_15-27-32-fedde685.edit-2026-12-14_21-49-16-569f65d3.edit-2026-12-14_22-05-55-66fc836f
+      - sprite.monster.giant.hurt.v1.image
+      - v1-edit-2026-12-14_15-27-32-fedde685-edit-2026-12-14_21-49-16-569f65d3-edit-2026-12-14_22-05-55-66fc836f
+      - assets/sprites/monsters/registered/giant/hurt-v1/sheet.animation.json
+      - battleShadow:
+          height: 0.1
+          opacity: 0.45
+          width: 0.48
+        registration:
+          managementId: sprite.monster.giant.hurt.v1.source
+          sha256: 23a21258c6c8b07105c4adcff52e093ad8bb69810cd16316823eec75862b4faf
+          source:
+            repository: openai-playground
+          version: v1-edit-2026-12-14_15-27-32-fedde685-edit-2026-12-14_21-49-16-569f65d3-edit-2026-12-14_22-05-55-66fc836f
+        source: openai-playground
+      - ca058e421c76f68608356347d8575f5733378f603b047667b8d0fc8f6d7d5f7e
+      - ab5cc88f81cfadf4992f4fea5761e46448291b16880522ebb31518e88a3db72e
+      - 6
+      - true
+    - - monster.giant.idle
+      - 2.imagegen-eight-frames.6fps
+      - image.frontend.src.assets.monsters.standing-v1.giant-idle-v1.png
+      - giant-idle-v1-eight-frames-v2
+      - assets/sprites/monsters/standing-v1/down-left-v1/giant-idle-v1.animation.json
+      - bodyReference:
+          frameId: down_left.0
+          headY: 86
+        fieldShadow:
+          height: 0.475
+          kind: ground
+          width: 0.95
+        gameBodyHeight: 120
+        referenceBodyHeight: 333.0
+        registration:
+          managementId: sprite.source.monster.giant.idle
+          sha256: 337e79aa3bafc44009dbf21f226a6113aa72f2c61370e37d4cb0e29166e26b48
+          source:
+            animationId: monster.giant.idle
+            referenceAnimationId: monster.giant.idle
+            repository: slime-assets
+          version: v1-field-v1-ratio2-v1-anchor-v1
+      - d3dcf98eff7b534e5c057d2a914be9e3b88e5ea7bef08ce6cfe090fe2a878900
+      - 412d3ca31c9f61c0f5a8dbc8b423215ff22d63e28326b8609f18b9f5be05d277
+      - 6
+      - false
+    - - monster.giant.idle
+      - v1.placement-v1
+      - sprite.monster.giant.idle.v1.image
+      - v1
+      - assets/sprites/monsters/registered/giant/idle-v1/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 66
+        fieldShadow:
+          height: 0.475
+          kind: ground
+          width: 0.95
+        gameBodyHeight: 120
+        referenceBodyHeight: 330.75
+        registration:
+          managementId: sprite.monster.giant.idle.v1.source
+          sha256: c851d6d9c9494478de4687525aa8fd5b78da883df5ab3178ca51c7e1fb9e270e
+          source:
+            repository: openai-playground
+          version: v1-anchor-v1-placement-v1
+        source: openai-playground
+      - aaf43c34d8b567a90100a88cf5a1fa12241102c82282c1793513dd119ac3d675
+      - 53acbd0eea7e37bce3a25ab5d9ee2ac1f5fc0608f6b8ff23562585c7b28ff813
+      - 6
+      - false
+    - - monster.giant.ready
+      - v1.edit-2026-12-14_15-27-28-d17bf771
+      - sprite.monster.giant.ready.v1.image
+      - v1-edit-2026-12-14_15-27-28-d17bf771
+      - assets/sprites/monsters/registered/giant/ready-v1/sheet.animation.json
+      - registration:
+          managementId: sprite.monster.giant.ready.v1.source
+          sha256: 32c109769c43707e76c72b70d9dae7938db6df88ba5b9c62af72a67048c577f3
+          source:
+            repository: openai-playground
+          version: v1-edit-2026-12-14_15-27-28-d17bf771
+        source: openai-playground
+      - e6c9aee71430e352d5d093e026522bb97b58aefa058c731d02a18453f65992d6
+      - 45d4178e8114ae5b259e0667c7cdc83f77713afac160a08744b6aef49c9df982
+      - 6
+      - false

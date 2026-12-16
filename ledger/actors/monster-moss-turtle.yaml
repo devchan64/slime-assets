@@ -1,119 +1,940 @@
-{
-"image_versions":{"columns":["image_id","image_version","source_path","image_sha256","image_width","image_height","published_path"],"rows":[
-["image.monsters.moss-turtle.idle","v1","assets/sprites/monsters/standing-v1/down-left-v1/moss-turtle-idle-v1.png","8cfd43954bb54499d56fb8b41383d57d4c3b4301bf45654e73d41b813f757011",1774,887,"/registered-assets/assets/sprites/monsters/standing-v1/down-left-v1/moss-turtle-idle-v1.png"],
-["sprite.monster.moss-turtle.attack.v3.image","v3-edit-2026-12-13_22-32-35-67487276-edit-2026-12-14_15-27-43-f1869a42","assets/sprites/monsters/registered/moss-turtle/attack-v3/sheet.png","9218d08b186ebbf52fc8798eb1416142eeddaac24907f2ef16b4d97c6a16bdbf",1824,749,"/registered-assets/assets/sprites/monsters/registered/moss-turtle/attack-v3/sheet.png"],
-["sprite.monster.moss-turtle.hurt.v1.image","v1-edit-2026-12-14_15-27-45-d5a5ad0d","assets/sprites/monsters/registered/moss-turtle/hurt-v1/sheet.png","c9f79f6fdded4ef57d2e9790beedd83d0d4cc3583779d35f80f4ad22eb2cfb4e",1793,784,"/registered-assets/assets/sprites/monsters/registered/moss-turtle/hurt-v1/sheet.png"],
-["sprite.monster.moss-turtle.idle.v1.image","v1","assets/sprites/monsters/registered/moss-turtle/idle-v1/sheet.png","0a2a6e26542ad2fe46f30880b62119cd22acc0b5e3925400a5b15ce149063656",1680,793,"/registered-assets/assets/sprites/monsters/registered/moss-turtle/idle-v1/sheet.png"],
-["sprite.monster.moss-turtle.ready.v1.image","v1-edit-2026-12-14_15-27-41-782f6310","assets/sprites/monsters/registered/moss-turtle/ready-v1/sheet.png","5f4cc52d092b624463045d8d0edd3b01a2d80e1807d691b59a5d798e73d9a0bd",1765,751,"/registered-assets/assets/sprites/monsters/registered/moss-turtle/ready-v1/sheet.png"]
-]},
-"sprite_action_bindings":{"columns":["profile_id","context","action","animation_id","sheet_version","clip_id","playback_fps","body_height","scale_ratio","fixed_frame_index"],"rows":[
-["moss-turtle","battle","attack","monster.moss-turtle.attack","v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42","attack.down_left",null,"274.5","1",null],
-["moss-turtle","battle","hurt","monster.moss-turtle.hurt","v1.edit-2026-12-14_15-27-45-d5a5ad0d","hurt.down_left",null,"293.25","1",null],
-["moss-turtle","battle","ready","monster.moss-turtle.ready","v1.edit-2026-12-14_15-27-41-782f6310","ready.down_left",null,"285.75","1",null],
-["moss-turtle","field","idle","monster.moss-turtle.idle","v1.placement-v1","idle.down_left",6,"300.75","1",null]
-]},
-"sprite_clip_frames":{"columns":["animation_id","sheet_version","clip_id","frame_index","frame_id","duration_ms"],"rows":[
-["monster.moss-turtle.attack","v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42","attack.down_left",0,"frame.0",167],
-["monster.moss-turtle.attack","v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42","attack.down_left",1,"frame.1",166],
-["monster.moss-turtle.attack","v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42","attack.down_left",2,"frame.2",167],
-["monster.moss-turtle.attack","v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42","attack.down_left",3,"frame.3",167],
-["monster.moss-turtle.attack","v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42","attack.down_left",4,"frame.4",166],
-["monster.moss-turtle.attack","v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42","attack.down_left",5,"frame.5",167],
-["monster.moss-turtle.attack","v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42","attack.down_left",6,"frame.6",167],
-["monster.moss-turtle.attack","v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42","attack.down_left",7,"frame.7",166],
-["monster.moss-turtle.hurt","v1.edit-2026-12-14_15-27-45-d5a5ad0d","hurt.down_left",0,"frame.0",167],
-["monster.moss-turtle.hurt","v1.edit-2026-12-14_15-27-45-d5a5ad0d","hurt.down_left",1,"frame.1",166],
-["monster.moss-turtle.hurt","v1.edit-2026-12-14_15-27-45-d5a5ad0d","hurt.down_left",2,"frame.2",167],
-["monster.moss-turtle.hurt","v1.edit-2026-12-14_15-27-45-d5a5ad0d","hurt.down_left",3,"frame.3",167],
-["monster.moss-turtle.hurt","v1.edit-2026-12-14_15-27-45-d5a5ad0d","hurt.down_left",4,"frame.4",166],
-["monster.moss-turtle.hurt","v1.edit-2026-12-14_15-27-45-d5a5ad0d","hurt.down_left",5,"frame.5",167],
-["monster.moss-turtle.hurt","v1.edit-2026-12-14_15-27-45-d5a5ad0d","hurt.down_left",6,"frame.6",167],
-["monster.moss-turtle.hurt","v1.edit-2026-12-14_15-27-45-d5a5ad0d","hurt.down_left",7,"frame.7",166],
-["monster.moss-turtle.idle","1.imagegen-eight-frames.6fps","idle.down_left",0,"down_left.0",167],
-["monster.moss-turtle.idle","1.imagegen-eight-frames.6fps","idle.down_left",1,"down_left.1",166],
-["monster.moss-turtle.idle","1.imagegen-eight-frames.6fps","idle.down_left",2,"down_left.2",167],
-["monster.moss-turtle.idle","1.imagegen-eight-frames.6fps","idle.down_left",3,"down_left.3",167],
-["monster.moss-turtle.idle","1.imagegen-eight-frames.6fps","idle.down_left",4,"down_left.4",166],
-["monster.moss-turtle.idle","1.imagegen-eight-frames.6fps","idle.down_left",5,"down_left.5",167],
-["monster.moss-turtle.idle","1.imagegen-eight-frames.6fps","idle.down_left",6,"down_left.6",167],
-["monster.moss-turtle.idle","1.imagegen-eight-frames.6fps","idle.down_left",7,"down_left.7",166],
-["monster.moss-turtle.idle","v1.placement-v1","idle.down_left",0,"frame.0",167],
-["monster.moss-turtle.idle","v1.placement-v1","idle.down_left",1,"frame.1",166],
-["monster.moss-turtle.idle","v1.placement-v1","idle.down_left",2,"frame.2",167],
-["monster.moss-turtle.idle","v1.placement-v1","idle.down_left",3,"frame.3",167],
-["monster.moss-turtle.idle","v1.placement-v1","idle.down_left",4,"frame.4",166],
-["monster.moss-turtle.idle","v1.placement-v1","idle.down_left",5,"frame.5",167],
-["monster.moss-turtle.idle","v1.placement-v1","idle.down_left",6,"frame.6",167],
-["monster.moss-turtle.idle","v1.placement-v1","idle.down_left",7,"frame.7",166],
-["monster.moss-turtle.ready","v1.edit-2026-12-14_15-27-41-782f6310","ready.down_left",0,"frame.0",167],
-["monster.moss-turtle.ready","v1.edit-2026-12-14_15-27-41-782f6310","ready.down_left",1,"frame.1",166],
-["monster.moss-turtle.ready","v1.edit-2026-12-14_15-27-41-782f6310","ready.down_left",2,"frame.2",167],
-["monster.moss-turtle.ready","v1.edit-2026-12-14_15-27-41-782f6310","ready.down_left",3,"frame.3",167],
-["monster.moss-turtle.ready","v1.edit-2026-12-14_15-27-41-782f6310","ready.down_left",4,"frame.4",166],
-["monster.moss-turtle.ready","v1.edit-2026-12-14_15-27-41-782f6310","ready.down_left",5,"frame.5",167],
-["monster.moss-turtle.ready","v1.edit-2026-12-14_15-27-41-782f6310","ready.down_left",6,"frame.6",167],
-["monster.moss-turtle.ready","v1.edit-2026-12-14_15-27-41-782f6310","ready.down_left",7,"frame.7",166]
-]},
-"sprite_clips":{"columns":["animation_id","sheet_version","clip_id","clip_order","action","direction","loop","next_clip_id"],"rows":[
-["monster.moss-turtle.attack","v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42","attack.down_left",0,"attack","down_left",false,null],
-["monster.moss-turtle.hurt","v1.edit-2026-12-14_15-27-45-d5a5ad0d","hurt.down_left",0,"hurt","down_left",false,null],
-["monster.moss-turtle.idle","1.imagegen-eight-frames.6fps","idle.down_left",0,"idle","down_left",true,null],
-["monster.moss-turtle.idle","v1.placement-v1","idle.down_left",0,"idle","down_left",true,null],
-["monster.moss-turtle.ready","v1.edit-2026-12-14_15-27-41-782f6310","ready.down_left",0,"ready","down_left",true,null]
-]},
-"sprite_frames":{"columns":["animation_id","sheet_version","frame_id","frame_order","rect_x","rect_y","width","height","anchor_x","anchor_y"],"rows":[
-["monster.moss-turtle.attack","v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42","frame.0",0,0,0,426,366,"236","345"],
-["monster.moss-turtle.attack","v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42","frame.1",1,426,0,432,344,"239","322"],
-["monster.moss-turtle.attack","v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42","frame.2",2,858,0,408,382,"227","360"],
-["monster.moss-turtle.attack","v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42","frame.3",3,1266,0,495,363,"270","341"],
-["monster.moss-turtle.attack","v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42","frame.4",4,0,382,499,339,"272","317"],
-["monster.moss-turtle.attack","v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42","frame.5",5,499,382,461,361,"253","340"],
-["monster.moss-turtle.attack","v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42","frame.6",6,960,382,436,366,"241","344"],
-["monster.moss-turtle.attack","v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42","frame.7",7,1396,382,428,367,"237","346"],
-["monster.moss-turtle.hurt","v1.edit-2026-12-14_15-27-45-d5a5ad0d","frame.0",0,0,0,467,391,"258.82","369"],
-["monster.moss-turtle.hurt","v1.edit-2026-12-14_15-27-45-d5a5ad0d","frame.1",1,467,0,455,391,"258.82","370"],
-["monster.moss-turtle.hurt","v1.edit-2026-12-14_15-27-45-d5a5ad0d","frame.2",2,922,0,418,393,"257.82","371"],
-["monster.moss-turtle.hurt","v1.edit-2026-12-14_15-27-45-d5a5ad0d","frame.3",3,1340,0,435,393,"257.82","372"],
-["monster.moss-turtle.hurt","v1.edit-2026-12-14_15-27-45-d5a5ad0d","frame.4",4,0,393,434,391,"258.82","370"],
-["monster.moss-turtle.hurt","v1.edit-2026-12-14_15-27-45-d5a5ad0d","frame.5",5,434,393,432,385,"258.82","364"],
-["monster.moss-turtle.hurt","v1.edit-2026-12-14_15-27-45-d5a5ad0d","frame.6",6,866,393,461,380,"257.82","359"],
-["monster.moss-turtle.hurt","v1.edit-2026-12-14_15-27-45-d5a5ad0d","frame.7",7,1327,393,466,382,"258.82","360"],
-["monster.moss-turtle.idle","1.imagegen-eight-frames.6fps","down_left.0",0,0,0,444,444,"223","403"],
-["monster.moss-turtle.idle","1.imagegen-eight-frames.6fps","down_left.1",1,444,0,443,444,"222.5","404"],
-["monster.moss-turtle.idle","1.imagegen-eight-frames.6fps","down_left.2",2,887,0,443,444,"222","404"],
-["monster.moss-turtle.idle","1.imagegen-eight-frames.6fps","down_left.3",3,1330,0,444,444,"222.5","404"],
-["monster.moss-turtle.idle","1.imagegen-eight-frames.6fps","down_left.4",4,0,444,444,443,"223","401"],
-["monster.moss-turtle.idle","1.imagegen-eight-frames.6fps","down_left.5",5,444,444,443,443,"222.5","401"],
-["monster.moss-turtle.idle","1.imagegen-eight-frames.6fps","down_left.6",6,887,444,443,443,"222","401"],
-["monster.moss-turtle.idle","1.imagegen-eight-frames.6fps","down_left.7",7,1330,444,444,443,"222.5","401"],
-["monster.moss-turtle.idle","v1.placement-v1","frame.0",0,0,0,420,401,"212","354"],
-["monster.moss-turtle.idle","v1.placement-v1","frame.1",1,420,0,420,401,"212","354"],
-["monster.moss-turtle.idle","v1.placement-v1","frame.2",2,840,0,420,401,"213","354"],
-["monster.moss-turtle.idle","v1.placement-v1","frame.3",3,1260,0,420,401,"212","354"],
-["monster.moss-turtle.idle","v1.placement-v1","frame.4",4,0,401,420,392,"212","345"],
-["monster.moss-turtle.idle","v1.placement-v1","frame.5",5,420,401,420,392,"212","345"],
-["monster.moss-turtle.idle","v1.placement-v1","frame.6",6,840,401,420,392,"213","345"],
-["monster.moss-turtle.idle","v1.placement-v1","frame.7",7,1260,401,420,392,"212","345"],
-["monster.moss-turtle.ready","v1.edit-2026-12-14_15-27-41-782f6310","frame.0",0,0,0,433,381,"246","352"],
-["monster.moss-turtle.ready","v1.edit-2026-12-14_15-27-41-782f6310","frame.1",1,433,0,432,363,"239.13","335"],
-["monster.moss-turtle.ready","v1.edit-2026-12-14_15-27-41-782f6310","frame.2",2,865,0,448,349,"248.81","321"],
-["monster.moss-turtle.ready","v1.edit-2026-12-14_15-27-41-782f6310","frame.3",3,1313,0,451,363,"251.86","339"],
-["monster.moss-turtle.ready","v1.edit-2026-12-14_15-27-41-782f6310","frame.4",4,0,381,443,353,"243.99","327"],
-["monster.moss-turtle.ready","v1.edit-2026-12-14_15-27-41-782f6310","frame.5",5,443,381,432,370,"241.63","342"],
-["monster.moss-turtle.ready","v1.edit-2026-12-14_15-27-41-782f6310","frame.6",6,875,381,449,367,"250.97","341"],
-["monster.moss-turtle.ready","v1.edit-2026-12-14_15-27-41-782f6310","frame.7",7,1324,381,441,367,"246.35","341"]
-]},
-"sprite_markers":{"columns":["animation_id","sheet_version","clip_id","frame_index","marker_type","marker_order"],"rows":[
-
-]},
-"sprite_profiles":{"columns":["profile_id","actor_kind","display_name","artwork_direction","retired"],"rows":[
-["moss-turtle","monster","이끼등거북","down_left",false]
-]},
-"sprite_sheet_versions":{"columns":["animation_id","sheet_version","image_id","image_version","metadata_path","source_metadata","metadata_sha256","source_sha256","fps","has_markers"],"rows":[
-["monster.moss-turtle.attack","v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42","sprite.monster.moss-turtle.attack.v3.image","v3-edit-2026-12-13_22-32-35-67487276-edit-2026-12-14_15-27-43-f1869a42","assets/sprites/monsters/registered/moss-turtle/attack-v3/sheet.animation.json",{"gameBodyHeight":40,"referenceBodyHeight":300.75,"registration":{"managementId":"sprite.monster.moss-turtle.attack.v3.source","sha256":"88517ce6ddc2617befb2481d186a0f953612f83527a48611e64c197d0576cf84","source":{"repository":"openai-playground"},"version":"v3-edit-2026-12-13_22-32-35-67487276-edit-2026-12-14_15-27-43-f1869a42"},"source":"openai-playground"},"50108d2908e9d8d13f3a6f8e49271523c7816d19ea25d6ccb4c2c8d3e263ef4e","aa25b3b449dff9d56cfc68d75a86e0c854d394181caa79b001e3b84fe8a9dd0d",6,false],
-["monster.moss-turtle.hurt","v1.edit-2026-12-14_15-27-45-d5a5ad0d","sprite.monster.moss-turtle.hurt.v1.image","v1-edit-2026-12-14_15-27-45-d5a5ad0d","assets/sprites/monsters/registered/moss-turtle/hurt-v1/sheet.animation.json",{"registration":{"managementId":"sprite.monster.moss-turtle.hurt.v1.source","sha256":"8fba31576efbe3b03651b16b1ebe67b1257733234f2c25930dbe15265c4cac93","source":{"repository":"openai-playground"},"version":"v1-edit-2026-12-14_15-27-45-d5a5ad0d"},"source":"openai-playground"},"61270fe10a8ad6b7bca0624e7e337edea8e3ef4daff2917362796de263e29a2e","a42feb2f8e5b67947d50509775959c84830ee2fdf5ac9f223e190718996b652b",6,false],
-["monster.moss-turtle.idle","1.imagegen-eight-frames.6fps","image.monsters.moss-turtle.idle","v1","assets/sprites/monsters/standing-v1/down-left-v1/moss-turtle-idle-v1.animation.json",{"gameBodyHeight":40,"referenceBodyHeight":333.0,"registration":{"managementId":"sprite.source.monster.moss-turtle.idle","sha256":"b3717abe0d69790ca487b56c1e28251cca3efb30eff2b0a4fd8e55069ea61ec4","source":{"animationId":"monster.moss-turtle.idle","referenceAnimationId":"monster.moss-turtle.idle","repository":"slime-assets"},"version":"v1"}},"f1be52113078fedafe4dea700a7a23d2eac4536b45f2d36273d69e107bdeea7e","d13867ed556942c99ba77e4dabfc78b36510293d4dea2478d84836ceba37c2ad",6,false],
-["monster.moss-turtle.idle","v1.placement-v1","sprite.monster.moss-turtle.idle.v1.image","v1","assets/sprites/monsters/registered/moss-turtle/idle-v1/sheet.animation.json",{"bodyReference":{"frameId":"frame.0","headY":222},"fieldShadow":{"height":0.625,"kind":"ground","width":1.25},"gameBodyHeight":40,"referenceBodyHeight":300.75,"registration":{"managementId":"sprite.monster.moss-turtle.idle.v1.source","sha256":"6dc08036d133065fd3e748ff3c7aaefb5d3af1625d5c1983bcac9c6841084e1a","source":{"repository":"openai-playground"},"version":"v1-field-v1-ratio2-v1-anchor-v1"},"source":"openai-playground"},"3b154893f96a484fbe54fcc29942a162651d3c94faafa4936d2b1fd08cef059b","02abb52808dc82c93eae6f3902b82cf646442ec5317ed5d17d8e9e73423a9327",6,false],
-["monster.moss-turtle.ready","v1.edit-2026-12-14_15-27-41-782f6310","sprite.monster.moss-turtle.ready.v1.image","v1-edit-2026-12-14_15-27-41-782f6310","assets/sprites/monsters/registered/moss-turtle/ready-v1/sheet.animation.json",{"registration":{"managementId":"sprite.monster.moss-turtle.ready.v1.source","sha256":"71bc2af28c948ae4f5ccbe4943aa6dce652cb9b7e7fb51f6a52d4b97bce84ba3","source":{"repository":"openai-playground"},"version":"v1-edit-2026-12-14_15-27-41-782f6310"},"source":"openai-playground"},"9976bac90498da686aa13f4db61a6ff454d69a245d65c8efa8fac37275b2eb22","d8b834a6ab5c23d52cf3c4a29479317532d95ff2b263143de10ae7c1fd39d826",6,false]
-]}
-}
+image_versions:
+  columns:
+    - image_id
+    - image_version
+    - source_path
+    - image_sha256
+    - image_width
+    - image_height
+    - published_path
+  rows:
+    - - image.monsters.moss-turtle.idle
+      - v1
+      - assets/sprites/monsters/standing-v1/down-left-v1/moss-turtle-idle-v1.png
+      - 8cfd43954bb54499d56fb8b41383d57d4c3b4301bf45654e73d41b813f757011
+      - 1774
+      - 887
+      - /registered-assets/assets/sprites/monsters/standing-v1/down-left-v1/moss-turtle-idle-v1.png
+    - - sprite.monster.moss-turtle.attack.v3.image
+      - v3-edit-2026-12-13_22-32-35-67487276-edit-2026-12-14_15-27-43-f1869a42
+      - assets/sprites/monsters/registered/moss-turtle/attack-v3/sheet.png
+      - 9218d08b186ebbf52fc8798eb1416142eeddaac24907f2ef16b4d97c6a16bdbf
+      - 1824
+      - 749
+      - /registered-assets/assets/sprites/monsters/registered/moss-turtle/attack-v3/sheet.png
+    - - sprite.monster.moss-turtle.hurt.v1.image
+      - v1-edit-2026-12-14_15-27-45-d5a5ad0d
+      - assets/sprites/monsters/registered/moss-turtle/hurt-v1/sheet.png
+      - c9f79f6fdded4ef57d2e9790beedd83d0d4cc3583779d35f80f4ad22eb2cfb4e
+      - 1793
+      - 784
+      - /registered-assets/assets/sprites/monsters/registered/moss-turtle/hurt-v1/sheet.png
+    - - sprite.monster.moss-turtle.idle.v1.image
+      - v1
+      - assets/sprites/monsters/registered/moss-turtle/idle-v1/sheet.png
+      - 0a2a6e26542ad2fe46f30880b62119cd22acc0b5e3925400a5b15ce149063656
+      - 1680
+      - 793
+      - /registered-assets/assets/sprites/monsters/registered/moss-turtle/idle-v1/sheet.png
+    - - sprite.monster.moss-turtle.ready.v1.image
+      - v1-edit-2026-12-14_15-27-41-782f6310
+      - assets/sprites/monsters/registered/moss-turtle/ready-v1/sheet.png
+      - 5f4cc52d092b624463045d8d0edd3b01a2d80e1807d691b59a5d798e73d9a0bd
+      - 1765
+      - 751
+      - /registered-assets/assets/sprites/monsters/registered/moss-turtle/ready-v1/sheet.png
+sprite_action_bindings:
+  columns:
+    - profile_id
+    - context
+    - action
+    - animation_id
+    - sheet_version
+    - clip_id
+    - playback_fps
+    - body_height
+    - scale_ratio
+    - fixed_frame_index
+  rows:
+    - - moss-turtle
+      - battle
+      - attack
+      - monster.moss-turtle.attack
+      - v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42
+      - attack.down_left
+      - null
+      - '274.5'
+      - '1'
+      - null
+    - - moss-turtle
+      - battle
+      - hurt
+      - monster.moss-turtle.hurt
+      - v1.edit-2026-12-14_15-27-45-d5a5ad0d
+      - hurt.down_left
+      - null
+      - '293.25'
+      - '1'
+      - null
+    - - moss-turtle
+      - battle
+      - ready
+      - monster.moss-turtle.ready
+      - v1.edit-2026-12-14_15-27-41-782f6310
+      - ready.down_left
+      - null
+      - '285.75'
+      - '1'
+      - null
+    - - moss-turtle
+      - field
+      - idle
+      - monster.moss-turtle.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 6
+      - '300.75'
+      - '1'
+      - null
+sprite_clip_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - frame_id
+    - duration_ms
+  rows:
+    - - monster.moss-turtle.attack
+      - v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.moss-turtle.attack
+      - v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42
+      - attack.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.moss-turtle.attack
+      - v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42
+      - attack.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.moss-turtle.attack
+      - v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42
+      - attack.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.moss-turtle.attack
+      - v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42
+      - attack.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.moss-turtle.attack
+      - v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42
+      - attack.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.moss-turtle.attack
+      - v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42
+      - attack.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.moss-turtle.attack
+      - v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42
+      - attack.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.moss-turtle.hurt
+      - v1.edit-2026-12-14_15-27-45-d5a5ad0d
+      - hurt.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.moss-turtle.hurt
+      - v1.edit-2026-12-14_15-27-45-d5a5ad0d
+      - hurt.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.moss-turtle.hurt
+      - v1.edit-2026-12-14_15-27-45-d5a5ad0d
+      - hurt.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.moss-turtle.hurt
+      - v1.edit-2026-12-14_15-27-45-d5a5ad0d
+      - hurt.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.moss-turtle.hurt
+      - v1.edit-2026-12-14_15-27-45-d5a5ad0d
+      - hurt.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.moss-turtle.hurt
+      - v1.edit-2026-12-14_15-27-45-d5a5ad0d
+      - hurt.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.moss-turtle.hurt
+      - v1.edit-2026-12-14_15-27-45-d5a5ad0d
+      - hurt.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.moss-turtle.hurt
+      - v1.edit-2026-12-14_15-27-45-d5a5ad0d
+      - hurt.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.moss-turtle.idle
+      - 1.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 0
+      - down_left.0
+      - 167
+    - - monster.moss-turtle.idle
+      - 1.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 1
+      - down_left.1
+      - 166
+    - - monster.moss-turtle.idle
+      - 1.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 2
+      - down_left.2
+      - 167
+    - - monster.moss-turtle.idle
+      - 1.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 3
+      - down_left.3
+      - 167
+    - - monster.moss-turtle.idle
+      - 1.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 4
+      - down_left.4
+      - 166
+    - - monster.moss-turtle.idle
+      - 1.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 5
+      - down_left.5
+      - 167
+    - - monster.moss-turtle.idle
+      - 1.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 6
+      - down_left.6
+      - 167
+    - - monster.moss-turtle.idle
+      - 1.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 7
+      - down_left.7
+      - 166
+    - - monster.moss-turtle.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.moss-turtle.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.moss-turtle.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.moss-turtle.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.moss-turtle.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.moss-turtle.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.moss-turtle.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.moss-turtle.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.moss-turtle.ready
+      - v1.edit-2026-12-14_15-27-41-782f6310
+      - ready.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.moss-turtle.ready
+      - v1.edit-2026-12-14_15-27-41-782f6310
+      - ready.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.moss-turtle.ready
+      - v1.edit-2026-12-14_15-27-41-782f6310
+      - ready.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.moss-turtle.ready
+      - v1.edit-2026-12-14_15-27-41-782f6310
+      - ready.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.moss-turtle.ready
+      - v1.edit-2026-12-14_15-27-41-782f6310
+      - ready.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.moss-turtle.ready
+      - v1.edit-2026-12-14_15-27-41-782f6310
+      - ready.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.moss-turtle.ready
+      - v1.edit-2026-12-14_15-27-41-782f6310
+      - ready.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.moss-turtle.ready
+      - v1.edit-2026-12-14_15-27-41-782f6310
+      - ready.down_left
+      - 7
+      - frame.7
+      - 166
+sprite_clips:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - clip_order
+    - action
+    - direction
+    - loop
+    - next_clip_id
+  rows:
+    - - monster.moss-turtle.attack
+      - v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
+    - - monster.moss-turtle.hurt
+      - v1.edit-2026-12-14_15-27-45-d5a5ad0d
+      - hurt.down_left
+      - 0
+      - hurt
+      - down_left
+      - false
+      - null
+    - - monster.moss-turtle.idle
+      - 1.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 0
+      - idle
+      - down_left
+      - true
+      - null
+    - - monster.moss-turtle.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 0
+      - idle
+      - down_left
+      - true
+      - null
+    - - monster.moss-turtle.ready
+      - v1.edit-2026-12-14_15-27-41-782f6310
+      - ready.down_left
+      - 0
+      - ready
+      - down_left
+      - true
+      - null
+sprite_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - frame_id
+    - frame_order
+    - rect_x
+    - rect_y
+    - width
+    - height
+    - anchor_x
+    - anchor_y
+  rows:
+    - - monster.moss-turtle.attack
+      - v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 426
+      - 366
+      - '236'
+      - '345'
+    - - monster.moss-turtle.attack
+      - v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42
+      - frame.1
+      - 1
+      - 426
+      - 0
+      - 432
+      - 344
+      - '239'
+      - '322'
+    - - monster.moss-turtle.attack
+      - v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42
+      - frame.2
+      - 2
+      - 858
+      - 0
+      - 408
+      - 382
+      - '227'
+      - '360'
+    - - monster.moss-turtle.attack
+      - v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42
+      - frame.3
+      - 3
+      - 1266
+      - 0
+      - 495
+      - 363
+      - '270'
+      - '341'
+    - - monster.moss-turtle.attack
+      - v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42
+      - frame.4
+      - 4
+      - 0
+      - 382
+      - 499
+      - 339
+      - '272'
+      - '317'
+    - - monster.moss-turtle.attack
+      - v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42
+      - frame.5
+      - 5
+      - 499
+      - 382
+      - 461
+      - 361
+      - '253'
+      - '340'
+    - - monster.moss-turtle.attack
+      - v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42
+      - frame.6
+      - 6
+      - 960
+      - 382
+      - 436
+      - 366
+      - '241'
+      - '344'
+    - - monster.moss-turtle.attack
+      - v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42
+      - frame.7
+      - 7
+      - 1396
+      - 382
+      - 428
+      - 367
+      - '237'
+      - '346'
+    - - monster.moss-turtle.hurt
+      - v1.edit-2026-12-14_15-27-45-d5a5ad0d
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 467
+      - 391
+      - '258.82'
+      - '369'
+    - - monster.moss-turtle.hurt
+      - v1.edit-2026-12-14_15-27-45-d5a5ad0d
+      - frame.1
+      - 1
+      - 467
+      - 0
+      - 455
+      - 391
+      - '258.82'
+      - '370'
+    - - monster.moss-turtle.hurt
+      - v1.edit-2026-12-14_15-27-45-d5a5ad0d
+      - frame.2
+      - 2
+      - 922
+      - 0
+      - 418
+      - 393
+      - '257.82'
+      - '371'
+    - - monster.moss-turtle.hurt
+      - v1.edit-2026-12-14_15-27-45-d5a5ad0d
+      - frame.3
+      - 3
+      - 1340
+      - 0
+      - 435
+      - 393
+      - '257.82'
+      - '372'
+    - - monster.moss-turtle.hurt
+      - v1.edit-2026-12-14_15-27-45-d5a5ad0d
+      - frame.4
+      - 4
+      - 0
+      - 393
+      - 434
+      - 391
+      - '258.82'
+      - '370'
+    - - monster.moss-turtle.hurt
+      - v1.edit-2026-12-14_15-27-45-d5a5ad0d
+      - frame.5
+      - 5
+      - 434
+      - 393
+      - 432
+      - 385
+      - '258.82'
+      - '364'
+    - - monster.moss-turtle.hurt
+      - v1.edit-2026-12-14_15-27-45-d5a5ad0d
+      - frame.6
+      - 6
+      - 866
+      - 393
+      - 461
+      - 380
+      - '257.82'
+      - '359'
+    - - monster.moss-turtle.hurt
+      - v1.edit-2026-12-14_15-27-45-d5a5ad0d
+      - frame.7
+      - 7
+      - 1327
+      - 393
+      - 466
+      - 382
+      - '258.82'
+      - '360'
+    - - monster.moss-turtle.idle
+      - 1.imagegen-eight-frames.6fps
+      - down_left.0
+      - 0
+      - 0
+      - 0
+      - 444
+      - 444
+      - '223'
+      - '403'
+    - - monster.moss-turtle.idle
+      - 1.imagegen-eight-frames.6fps
+      - down_left.1
+      - 1
+      - 444
+      - 0
+      - 443
+      - 444
+      - '222.5'
+      - '404'
+    - - monster.moss-turtle.idle
+      - 1.imagegen-eight-frames.6fps
+      - down_left.2
+      - 2
+      - 887
+      - 0
+      - 443
+      - 444
+      - '222'
+      - '404'
+    - - monster.moss-turtle.idle
+      - 1.imagegen-eight-frames.6fps
+      - down_left.3
+      - 3
+      - 1330
+      - 0
+      - 444
+      - 444
+      - '222.5'
+      - '404'
+    - - monster.moss-turtle.idle
+      - 1.imagegen-eight-frames.6fps
+      - down_left.4
+      - 4
+      - 0
+      - 444
+      - 444
+      - 443
+      - '223'
+      - '401'
+    - - monster.moss-turtle.idle
+      - 1.imagegen-eight-frames.6fps
+      - down_left.5
+      - 5
+      - 444
+      - 444
+      - 443
+      - 443
+      - '222.5'
+      - '401'
+    - - monster.moss-turtle.idle
+      - 1.imagegen-eight-frames.6fps
+      - down_left.6
+      - 6
+      - 887
+      - 444
+      - 443
+      - 443
+      - '222'
+      - '401'
+    - - monster.moss-turtle.idle
+      - 1.imagegen-eight-frames.6fps
+      - down_left.7
+      - 7
+      - 1330
+      - 444
+      - 444
+      - 443
+      - '222.5'
+      - '401'
+    - - monster.moss-turtle.idle
+      - v1.placement-v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 420
+      - 401
+      - '212'
+      - '354'
+    - - monster.moss-turtle.idle
+      - v1.placement-v1
+      - frame.1
+      - 1
+      - 420
+      - 0
+      - 420
+      - 401
+      - '212'
+      - '354'
+    - - monster.moss-turtle.idle
+      - v1.placement-v1
+      - frame.2
+      - 2
+      - 840
+      - 0
+      - 420
+      - 401
+      - '213'
+      - '354'
+    - - monster.moss-turtle.idle
+      - v1.placement-v1
+      - frame.3
+      - 3
+      - 1260
+      - 0
+      - 420
+      - 401
+      - '212'
+      - '354'
+    - - monster.moss-turtle.idle
+      - v1.placement-v1
+      - frame.4
+      - 4
+      - 0
+      - 401
+      - 420
+      - 392
+      - '212'
+      - '345'
+    - - monster.moss-turtle.idle
+      - v1.placement-v1
+      - frame.5
+      - 5
+      - 420
+      - 401
+      - 420
+      - 392
+      - '212'
+      - '345'
+    - - monster.moss-turtle.idle
+      - v1.placement-v1
+      - frame.6
+      - 6
+      - 840
+      - 401
+      - 420
+      - 392
+      - '213'
+      - '345'
+    - - monster.moss-turtle.idle
+      - v1.placement-v1
+      - frame.7
+      - 7
+      - 1260
+      - 401
+      - 420
+      - 392
+      - '212'
+      - '345'
+    - - monster.moss-turtle.ready
+      - v1.edit-2026-12-14_15-27-41-782f6310
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 433
+      - 381
+      - '246'
+      - '352'
+    - - monster.moss-turtle.ready
+      - v1.edit-2026-12-14_15-27-41-782f6310
+      - frame.1
+      - 1
+      - 433
+      - 0
+      - 432
+      - 363
+      - '239.13'
+      - '335'
+    - - monster.moss-turtle.ready
+      - v1.edit-2026-12-14_15-27-41-782f6310
+      - frame.2
+      - 2
+      - 865
+      - 0
+      - 448
+      - 349
+      - '248.81'
+      - '321'
+    - - monster.moss-turtle.ready
+      - v1.edit-2026-12-14_15-27-41-782f6310
+      - frame.3
+      - 3
+      - 1313
+      - 0
+      - 451
+      - 363
+      - '251.86'
+      - '339'
+    - - monster.moss-turtle.ready
+      - v1.edit-2026-12-14_15-27-41-782f6310
+      - frame.4
+      - 4
+      - 0
+      - 381
+      - 443
+      - 353
+      - '243.99'
+      - '327'
+    - - monster.moss-turtle.ready
+      - v1.edit-2026-12-14_15-27-41-782f6310
+      - frame.5
+      - 5
+      - 443
+      - 381
+      - 432
+      - 370
+      - '241.63'
+      - '342'
+    - - monster.moss-turtle.ready
+      - v1.edit-2026-12-14_15-27-41-782f6310
+      - frame.6
+      - 6
+      - 875
+      - 381
+      - 449
+      - 367
+      - '250.97'
+      - '341'
+    - - monster.moss-turtle.ready
+      - v1.edit-2026-12-14_15-27-41-782f6310
+      - frame.7
+      - 7
+      - 1324
+      - 381
+      - 441
+      - 367
+      - '246.35'
+      - '341'
+sprite_markers:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - marker_type
+    - marker_order
+  rows: []
+sprite_profiles:
+  columns:
+    - profile_id
+    - actor_kind
+    - display_name
+    - artwork_direction
+    - retired
+  rows:
+    - - moss-turtle
+      - monster
+      - 이끼등거북
+      - down_left
+      - false
+sprite_sheet_versions:
+  columns:
+    - animation_id
+    - sheet_version
+    - image_id
+    - image_version
+    - metadata_path
+    - source_metadata
+    - metadata_sha256
+    - source_sha256
+    - fps
+    - has_markers
+  rows:
+    - - monster.moss-turtle.attack
+      - v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42
+      - sprite.monster.moss-turtle.attack.v3.image
+      - v3-edit-2026-12-13_22-32-35-67487276-edit-2026-12-14_15-27-43-f1869a42
+      - assets/sprites/monsters/registered/moss-turtle/attack-v3/sheet.animation.json
+      - gameBodyHeight: 40
+        referenceBodyHeight: 300.75
+        registration:
+          managementId: sprite.monster.moss-turtle.attack.v3.source
+          sha256: 88517ce6ddc2617befb2481d186a0f953612f83527a48611e64c197d0576cf84
+          source:
+            repository: openai-playground
+          version: v3-edit-2026-12-13_22-32-35-67487276-edit-2026-12-14_15-27-43-f1869a42
+        source: openai-playground
+      - 50108d2908e9d8d13f3a6f8e49271523c7816d19ea25d6ccb4c2c8d3e263ef4e
+      - aa25b3b449dff9d56cfc68d75a86e0c854d394181caa79b001e3b84fe8a9dd0d
+      - 6
+      - false
+    - - monster.moss-turtle.hurt
+      - v1.edit-2026-12-14_15-27-45-d5a5ad0d
+      - sprite.monster.moss-turtle.hurt.v1.image
+      - v1-edit-2026-12-14_15-27-45-d5a5ad0d
+      - assets/sprites/monsters/registered/moss-turtle/hurt-v1/sheet.animation.json
+      - registration:
+          managementId: sprite.monster.moss-turtle.hurt.v1.source
+          sha256: 8fba31576efbe3b03651b16b1ebe67b1257733234f2c25930dbe15265c4cac93
+          source:
+            repository: openai-playground
+          version: v1-edit-2026-12-14_15-27-45-d5a5ad0d
+        source: openai-playground
+      - 61270fe10a8ad6b7bca0624e7e337edea8e3ef4daff2917362796de263e29a2e
+      - a42feb2f8e5b67947d50509775959c84830ee2fdf5ac9f223e190718996b652b
+      - 6
+      - false
+    - - monster.moss-turtle.idle
+      - 1.imagegen-eight-frames.6fps
+      - image.monsters.moss-turtle.idle
+      - v1
+      - assets/sprites/monsters/standing-v1/down-left-v1/moss-turtle-idle-v1.animation.json
+      - gameBodyHeight: 40
+        referenceBodyHeight: 333.0
+        registration:
+          managementId: sprite.source.monster.moss-turtle.idle
+          sha256: b3717abe0d69790ca487b56c1e28251cca3efb30eff2b0a4fd8e55069ea61ec4
+          source:
+            animationId: monster.moss-turtle.idle
+            referenceAnimationId: monster.moss-turtle.idle
+            repository: slime-assets
+          version: v1
+      - f1be52113078fedafe4dea700a7a23d2eac4536b45f2d36273d69e107bdeea7e
+      - d13867ed556942c99ba77e4dabfc78b36510293d4dea2478d84836ceba37c2ad
+      - 6
+      - false
+    - - monster.moss-turtle.idle
+      - v1.placement-v1
+      - sprite.monster.moss-turtle.idle.v1.image
+      - v1
+      - assets/sprites/monsters/registered/moss-turtle/idle-v1/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 222
+        fieldShadow:
+          height: 0.625
+          kind: ground
+          width: 1.25
+        gameBodyHeight: 40
+        referenceBodyHeight: 300.75
+        registration:
+          managementId: sprite.monster.moss-turtle.idle.v1.source
+          sha256: 6dc08036d133065fd3e748ff3c7aaefb5d3af1625d5c1983bcac9c6841084e1a
+          source:
+            repository: openai-playground
+          version: v1-field-v1-ratio2-v1-anchor-v1
+        source: openai-playground
+      - 3b154893f96a484fbe54fcc29942a162651d3c94faafa4936d2b1fd08cef059b
+      - 02abb52808dc82c93eae6f3902b82cf646442ec5317ed5d17d8e9e73423a9327
+      - 6
+      - false
+    - - monster.moss-turtle.ready
+      - v1.edit-2026-12-14_15-27-41-782f6310
+      - sprite.monster.moss-turtle.ready.v1.image
+      - v1-edit-2026-12-14_15-27-41-782f6310
+      - assets/sprites/monsters/registered/moss-turtle/ready-v1/sheet.animation.json
+      - registration:
+          managementId: sprite.monster.moss-turtle.ready.v1.source
+          sha256: 71bc2af28c948ae4f5ccbe4943aa6dce652cb9b7e7fb51f6a52d4b97bce84ba3
+          source:
+            repository: openai-playground
+          version: v1-edit-2026-12-14_15-27-41-782f6310
+        source: openai-playground
+      - 9976bac90498da686aa13f4db61a6ff454d69a245d65c8efa8fac37275b2eb22
+      - d8b834a6ab5c23d52cf3c4a29479317532d95ff2b263143de10ae7c1fd39d826
+      - 6
+      - false

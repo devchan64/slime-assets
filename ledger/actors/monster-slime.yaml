@@ -1,119 +1,1101 @@
-{
-"image_versions":{"columns":["image_id","image_version","source_path","image_sha256","image_width","image_height","published_path"],"rows":[
-["image.frontend.src.assets.monsters.standing-v1.slime-idle-v1.png","v1","assets/sprites/monsters/standing-v1/down-left-v1/slime-idle-v1.png","05f0dd9ad646d69afaf774532efde0663cb5f1dfc2b69278217bdb955896068c",1024,512,"/registered-assets/assets/sprites/monsters/standing-v1/down-left-v1/slime-idle-v1.png"],
-["sprite.monster.slime.attack.v2.image","v2-edit-2026-12-13_22-34-37-0fb295ad-edit-2026-12-14_15-16-50-f80394ee","assets/sprites/monsters/registered/slime/attack-v2/sheet.png","ad56eedb2aeb06f434f592084f22d556346211d0542ffbf0618700b1ed9b7cb5",1713,613,"/registered-assets/assets/sprites/monsters/registered/slime/attack-v2/sheet.png"],
-["sprite.monster.slime.hurt.v1.image","v1-edit-2026-12-13_22-36-22-ef36828f-edit-2026-12-14_15-16-52-c230b854","assets/sprites/monsters/registered/slime/hurt-v1/sheet.png","bfe6dec6b61712f4ad02461da01a995df6375605b266420d3150264aa528093e",1642,637,"/registered-assets/assets/sprites/monsters/registered/slime/hurt-v1/sheet.png"],
-["sprite.monster.slime.idle.v1.image","v1","assets/sprites/monsters/registered/slime/idle-v1/sheet.png","77a0249078d049d6852f0486256379840368ba89119e763a382b7137d2f575b9",1660,704,"/registered-assets/assets/sprites/monsters/registered/slime/idle-v1/sheet.png"],
-["sprite.monster.slime.ready.v1.image","v1-edit-2026-12-14_15-16-48-9c5c0ae9","assets/sprites/monsters/registered/slime/ready-v1/sheet.png","b846f4326d3bf8b2b2f432c1a9bd1a25c60092268c9d9c2a4baf23c89c46f38d",1735,646,"/registered-assets/assets/sprites/monsters/registered/slime/ready-v1/sheet.png"]
-]},
-"sprite_action_bindings":{"columns":["profile_id","context","action","animation_id","sheet_version","clip_id","playback_fps","body_height","scale_ratio","fixed_frame_index"],"rows":[
-["slime","battle","attack","monster.slime.attack","v2.edit-2026-12-13_22-34-37-0fb295ad.edit-2026-12-14_15-16-50-f80394ee","attack.down_left",null,"216.75","1",null],
-["slime","battle","hurt","monster.slime.hurt","v1.edit-2026-12-13_22-36-22-ef36828f.edit-2026-12-14_15-16-52-c230b854","hurt.down_left",null,"219.75","1",null],
-["slime","battle","ready","monster.slime.ready","v1.edit-2026-12-14_15-16-48-9c5c0ae9","ready.down_left",null,"226.5","1",null],
-["slime","field","idle","monster.slime.idle","v1.placement-v1","idle.down_left",6,"270.75","1",null]
-]},
-"sprite_clip_frames":{"columns":["animation_id","sheet_version","clip_id","frame_index","frame_id","duration_ms"],"rows":[
-["monster.slime.attack","v2.edit-2026-12-13_22-34-37-0fb295ad.edit-2026-12-14_15-16-50-f80394ee","attack.down_left",0,"frame.0",167],
-["monster.slime.attack","v2.edit-2026-12-13_22-34-37-0fb295ad.edit-2026-12-14_15-16-50-f80394ee","attack.down_left",1,"frame.1",166],
-["monster.slime.attack","v2.edit-2026-12-13_22-34-37-0fb295ad.edit-2026-12-14_15-16-50-f80394ee","attack.down_left",2,"frame.2",167],
-["monster.slime.attack","v2.edit-2026-12-13_22-34-37-0fb295ad.edit-2026-12-14_15-16-50-f80394ee","attack.down_left",3,"frame.3",167],
-["monster.slime.attack","v2.edit-2026-12-13_22-34-37-0fb295ad.edit-2026-12-14_15-16-50-f80394ee","attack.down_left",4,"frame.4",166],
-["monster.slime.attack","v2.edit-2026-12-13_22-34-37-0fb295ad.edit-2026-12-14_15-16-50-f80394ee","attack.down_left",5,"frame.5",167],
-["monster.slime.attack","v2.edit-2026-12-13_22-34-37-0fb295ad.edit-2026-12-14_15-16-50-f80394ee","attack.down_left",6,"frame.6",167],
-["monster.slime.attack","v2.edit-2026-12-13_22-34-37-0fb295ad.edit-2026-12-14_15-16-50-f80394ee","attack.down_left",7,"frame.7",166],
-["monster.slime.hurt","v1.edit-2026-12-13_22-36-22-ef36828f.edit-2026-12-14_15-16-52-c230b854","hurt.down_left",0,"frame.0",167],
-["monster.slime.hurt","v1.edit-2026-12-13_22-36-22-ef36828f.edit-2026-12-14_15-16-52-c230b854","hurt.down_left",1,"frame.1",166],
-["monster.slime.hurt","v1.edit-2026-12-13_22-36-22-ef36828f.edit-2026-12-14_15-16-52-c230b854","hurt.down_left",2,"frame.2",167],
-["monster.slime.hurt","v1.edit-2026-12-13_22-36-22-ef36828f.edit-2026-12-14_15-16-52-c230b854","hurt.down_left",3,"frame.3",167],
-["monster.slime.hurt","v1.edit-2026-12-13_22-36-22-ef36828f.edit-2026-12-14_15-16-52-c230b854","hurt.down_left",4,"frame.4",166],
-["monster.slime.hurt","v1.edit-2026-12-13_22-36-22-ef36828f.edit-2026-12-14_15-16-52-c230b854","hurt.down_left",5,"frame.5",167],
-["monster.slime.hurt","v1.edit-2026-12-13_22-36-22-ef36828f.edit-2026-12-14_15-16-52-c230b854","hurt.down_left",6,"frame.6",167],
-["monster.slime.hurt","v1.edit-2026-12-13_22-36-22-ef36828f.edit-2026-12-14_15-16-52-c230b854","hurt.down_left",7,"frame.7",166],
-["monster.slime.idle","1.6fps","idle.down_left",0,"down_left.0",167],
-["monster.slime.idle","1.6fps","idle.down_left",1,"down_left.1",166],
-["monster.slime.idle","1.6fps","idle.down_left",2,"down_left.2",167],
-["monster.slime.idle","1.6fps","idle.down_left",3,"down_left.3",167],
-["monster.slime.idle","1.6fps","idle.down_left",4,"down_left.4",166],
-["monster.slime.idle","1.6fps","idle.down_left",5,"down_left.5",167],
-["monster.slime.idle","1.6fps","idle.down_left",6,"down_left.6",167],
-["monster.slime.idle","1.6fps","idle.down_left",7,"down_left.7",166],
-["monster.slime.idle","v1.placement-v1","idle.down_left",0,"frame.0",167],
-["monster.slime.idle","v1.placement-v1","idle.down_left",1,"frame.1",166],
-["monster.slime.idle","v1.placement-v1","idle.down_left",2,"frame.2",167],
-["monster.slime.idle","v1.placement-v1","idle.down_left",3,"frame.3",167],
-["monster.slime.idle","v1.placement-v1","idle.down_left",4,"frame.4",166],
-["monster.slime.idle","v1.placement-v1","idle.down_left",5,"frame.5",167],
-["monster.slime.idle","v1.placement-v1","idle.down_left",6,"frame.6",167],
-["monster.slime.idle","v1.placement-v1","idle.down_left",7,"frame.7",166],
-["monster.slime.ready","v1.edit-2026-12-14_15-16-48-9c5c0ae9","ready.down_left",0,"frame.0",167],
-["monster.slime.ready","v1.edit-2026-12-14_15-16-48-9c5c0ae9","ready.down_left",1,"frame.1",166],
-["monster.slime.ready","v1.edit-2026-12-14_15-16-48-9c5c0ae9","ready.down_left",2,"frame.2",167],
-["monster.slime.ready","v1.edit-2026-12-14_15-16-48-9c5c0ae9","ready.down_left",3,"frame.3",167],
-["monster.slime.ready","v1.edit-2026-12-14_15-16-48-9c5c0ae9","ready.down_left",4,"frame.4",166],
-["monster.slime.ready","v1.edit-2026-12-14_15-16-48-9c5c0ae9","ready.down_left",5,"frame.5",167],
-["monster.slime.ready","v1.edit-2026-12-14_15-16-48-9c5c0ae9","ready.down_left",6,"frame.6",167],
-["monster.slime.ready","v1.edit-2026-12-14_15-16-48-9c5c0ae9","ready.down_left",7,"frame.7",166]
-]},
-"sprite_clips":{"columns":["animation_id","sheet_version","clip_id","clip_order","action","direction","loop","next_clip_id"],"rows":[
-["monster.slime.attack","v2.edit-2026-12-13_22-34-37-0fb295ad.edit-2026-12-14_15-16-50-f80394ee","attack.down_left",0,"attack","down_left",false,null],
-["monster.slime.hurt","v1.edit-2026-12-13_22-36-22-ef36828f.edit-2026-12-14_15-16-52-c230b854","hurt.down_left",0,"hurt","down_left",false,null],
-["monster.slime.idle","1.6fps","idle.down_left",0,"idle","down_left",true,null],
-["monster.slime.idle","v1.placement-v1","idle.down_left",0,"idle","down_left",true,null],
-["monster.slime.ready","v1.edit-2026-12-14_15-16-48-9c5c0ae9","ready.down_left",0,"ready","down_left",true,null]
-]},
-"sprite_frames":{"columns":["animation_id","sheet_version","frame_id","frame_order","rect_x","rect_y","width","height","anchor_x","anchor_y"],"rows":[
-["monster.slime.attack","v2.edit-2026-12-13_22-34-37-0fb295ad.edit-2026-12-14_15-16-50-f80394ee","frame.0",0,0,0,413,289,"199","268"],
-["monster.slime.attack","v2.edit-2026-12-13_22-34-37-0fb295ad.edit-2026-12-14_15-16-50-f80394ee","frame.1",1,413,0,437,255,"211","234"],
-["monster.slime.attack","v2.edit-2026-12-13_22-34-37-0fb295ad.edit-2026-12-14_15-16-50-f80394ee","frame.2",2,850,0,394,313,"190","292"],
-["monster.slime.attack","v2.edit-2026-12-13_22-34-37-0fb295ad.edit-2026-12-14_15-16-50-f80394ee","frame.3",3,1244,0,442,300,"214","279"],
-["monster.slime.attack","v2.edit-2026-12-13_22-34-37-0fb295ad.edit-2026-12-14_15-16-50-f80394ee","frame.4",4,0,313,464,263,"225","242"],
-["monster.slime.attack","v2.edit-2026-12-13_22-34-37-0fb295ad.edit-2026-12-14_15-16-50-f80394ee","frame.5",5,464,313,415,298,"200","277"],
-["monster.slime.attack","v2.edit-2026-12-13_22-34-37-0fb295ad.edit-2026-12-14_15-16-50-f80394ee","frame.6",6,879,313,416,296,"201","275"],
-["monster.slime.attack","v2.edit-2026-12-13_22-34-37-0fb295ad.edit-2026-12-14_15-16-50-f80394ee","frame.7",7,1295,313,418,300,"202","279"],
-["monster.slime.hurt","v1.edit-2026-12-13_22-36-22-ef36828f.edit-2026-12-14_15-16-52-c230b854","frame.0",0,0,0,413,293,"202","272"],
-["monster.slime.hurt","v1.edit-2026-12-13_22-36-22-ef36828f.edit-2026-12-14_15-16-52-c230b854","frame.1",1,413,0,385,298,"188","277"],
-["monster.slime.hurt","v1.edit-2026-12-13_22-36-22-ef36828f.edit-2026-12-14_15-16-52-c230b854","frame.2",2,798,0,413,277,"202","256"],
-["monster.slime.hurt","v1.edit-2026-12-13_22-36-22-ef36828f.edit-2026-12-14_15-16-52-c230b854","frame.3",3,1211,0,403,322,"197","301"],
-["monster.slime.hurt","v1.edit-2026-12-13_22-36-22-ef36828f.edit-2026-12-14_15-16-52-c230b854","frame.4",4,0,322,401,315,"196","294"],
-["monster.slime.hurt","v1.edit-2026-12-13_22-36-22-ef36828f.edit-2026-12-14_15-16-52-c230b854","frame.5",5,401,322,411,306,"201","285"],
-["monster.slime.hurt","v1.edit-2026-12-13_22-36-22-ef36828f.edit-2026-12-14_15-16-52-c230b854","frame.6",6,812,322,415,299,"203","278"],
-["monster.slime.hurt","v1.edit-2026-12-13_22-36-22-ef36828f.edit-2026-12-14_15-16-52-c230b854","frame.7",7,1227,322,415,299,"203","278"],
-["monster.slime.idle","1.6fps","down_left.0",0,0,0,256,256,"128","232"],
-["monster.slime.idle","1.6fps","down_left.1",1,256,0,256,256,"128","232"],
-["monster.slime.idle","1.6fps","down_left.2",2,512,0,256,256,"128","232"],
-["monster.slime.idle","1.6fps","down_left.3",3,768,0,256,256,"128","232"],
-["monster.slime.idle","1.6fps","down_left.4",4,0,256,256,256,"128","232"],
-["monster.slime.idle","1.6fps","down_left.5",5,256,256,256,256,"128","232"],
-["monster.slime.idle","1.6fps","down_left.6",6,512,256,256,256,"128","232"],
-["monster.slime.idle","1.6fps","down_left.7",7,768,256,256,256,"128","232"],
-["monster.slime.idle","v1.placement-v1","frame.0",0,0,0,415,361,"207","328"],
-["monster.slime.idle","v1.placement-v1","frame.1",1,415,0,415,361,"207","328"],
-["monster.slime.idle","v1.placement-v1","frame.2",2,830,0,415,361,"207","328"],
-["monster.slime.idle","v1.placement-v1","frame.3",3,1245,0,415,361,"207","328"],
-["monster.slime.idle","v1.placement-v1","frame.4",4,0,361,415,343,"207","310"],
-["monster.slime.idle","v1.placement-v1","frame.5",5,415,361,415,343,"207","310"],
-["monster.slime.idle","v1.placement-v1","frame.6",6,830,361,415,343,"207","310"],
-["monster.slime.idle","v1.placement-v1","frame.7",7,1245,361,415,343,"207","310"],
-["monster.slime.ready","v1.edit-2026-12-14_15-16-48-9c5c0ae9","frame.0",0,0,0,431,302,"203","271"],
-["monster.slime.ready","v1.edit-2026-12-14_15-16-48-9c5c0ae9","frame.1",1,431,0,431,311,"201.3","280"],
-["monster.slime.ready","v1.edit-2026-12-14_15-16-48-9c5c0ae9","frame.2",2,862,0,430,319,"200.05","285"],
-["monster.slime.ready","v1.edit-2026-12-14_15-16-48-9c5c0ae9","frame.3",3,1292,0,429,326,"200.05","295"],
-["monster.slime.ready","v1.edit-2026-12-14_15-16-48-9c5c0ae9","frame.4",4,0,326,431,320,"201.26","292"],
-["monster.slime.ready","v1.edit-2026-12-14_15-16-48-9c5c0ae9","frame.5",5,431,326,432,313,"203.38","284"],
-["monster.slime.ready","v1.edit-2026-12-14_15-16-48-9c5c0ae9","frame.6",6,863,326,436,307,"205.08","280"],
-["monster.slime.ready","v1.edit-2026-12-14_15-16-48-9c5c0ae9","frame.7",7,1299,326,436,298,"202.93","271"]
-]},
-"sprite_markers":{"columns":["animation_id","sheet_version","clip_id","frame_index","marker_type","marker_order"],"rows":[
-
-]},
-"sprite_profiles":{"columns":["profile_id","actor_kind","display_name","artwork_direction","retired"],"rows":[
-["slime","monster","슬라임","down_left",false]
-]},
-"sprite_sheet_versions":{"columns":["animation_id","sheet_version","image_id","image_version","metadata_path","source_metadata","metadata_sha256","source_sha256","fps","has_markers"],"rows":[
-["monster.slime.attack","v2.edit-2026-12-13_22-34-37-0fb295ad.edit-2026-12-14_15-16-50-f80394ee","sprite.monster.slime.attack.v2.image","v2-edit-2026-12-13_22-34-37-0fb295ad-edit-2026-12-14_15-16-50-f80394ee","assets/sprites/monsters/registered/slime/attack-v2/sheet.animation.json",{"bodyReference":{"frameId":"frame.0","headY":23},"gameBodyHeight":40,"referenceBodyHeight":270.75,"registration":{"managementId":"sprite.monster.slime.attack.v2.source","sha256":"162499d19f6b7c381f4ec11931ba6ec36435b9194849959bc64c578130af952e","source":{"repository":"openai-playground"},"version":"v2-edit-2026-12-13_22-34-37-0fb295ad-edit-2026-12-14_15-16-50-f80394ee"},"source":"openai-playground"},"1e9e64865ca3a03bf4ed8b655454657eb66d3fc4e9c8b2e00c2a015639fb770d","743ec639c646ed146c0c5ab8a54b8c40bc4a4253fd2004f4361bc097135e8f24",6,false],
-["monster.slime.hurt","v1.edit-2026-12-13_22-36-22-ef36828f.edit-2026-12-14_15-16-52-c230b854","sprite.monster.slime.hurt.v1.image","v1-edit-2026-12-13_22-36-22-ef36828f-edit-2026-12-14_15-16-52-c230b854","assets/sprites/monsters/registered/slime/hurt-v1/sheet.animation.json",{"bodyReference":{"frameId":"frame.0","headY":26},"gameBodyHeight":40,"referenceBodyHeight":270.75,"registration":{"managementId":"sprite.monster.slime.hurt.v1.source","sha256":"d2019a69ec01483b978515672ca7e34eace8f4e04b0eb545fda1880ceb47d157","source":{"repository":"openai-playground"},"version":"v1-edit-2026-12-13_22-36-22-ef36828f-edit-2026-12-14_15-16-52-c230b854"},"source":"openai-playground"},"ae0e86070c63c5315fb314d857c28c2c867523e5b489f718eee4a6b8f5125587","b39907fc98c1b1f9fda6ba25eba60e559d2afd4c8d39c71d1aab6cef1fbcf032",6,false],
-["monster.slime.idle","1.6fps","image.frontend.src.assets.monsters.standing-v1.slime-idle-v1.png","v1","assets/sprites/monsters/standing-v1/down-left-v1/slime-idle-v1.animation.json",{"gameBodyHeight":40,"referenceBodyHeight":192.0,"registration":{"managementId":"sprite.source.monster.slime.idle","sha256":"4043ef80b02e61c9e56476a01c2bb86c20a528b4dc4a6caa3750e67d402e3294","source":{"animationId":"monster.slime.idle","referenceAnimationId":"monster.slime.idle","repository":"slime-assets"},"version":"v1"}},"76fefebffb8b72b78c8d986cd57a338d1768e2014bae190a6c682720a55181cf","2f433d4adda0869219b20732fb597b015bc677352a8f046600879f3e68ba9a36",6,false],
-["monster.slime.idle","v1.placement-v1","sprite.monster.slime.idle.v1.image","v1","assets/sprites/monsters/registered/slime/idle-v1/sheet.animation.json",{"bodyReference":{"frameId":"frame.0","headY":96},"fieldShadow":{"height":0.55,"kind":"ground","width":1.1},"gameBodyHeight":40,"referenceBodyHeight":270.75,"registration":{"managementId":"sprite.monster.slime.idle.v1.source","sha256":"72bae67871d31d6cbd64fb02f0dbfff91810b9babb0bbd00d522999592567e29","source":{"repository":"openai-playground"},"version":"v1-field-v1-ratio2-v1-anchor-v1"},"source":"openai-playground"},"d263ba42404930454204b1455c2813d1f5f768ba01c8be79644bca29042bd178","32c3f080c83f0c55f6641fee9990a5007f68c8b0a62cfbdc3fdd3c5fcc91753b",6,false],
-["monster.slime.ready","v1.edit-2026-12-14_15-16-48-9c5c0ae9","sprite.monster.slime.ready.v1.image","v1-edit-2026-12-14_15-16-48-9c5c0ae9","assets/sprites/monsters/registered/slime/ready-v1/sheet.animation.json",{"registration":{"managementId":"sprite.monster.slime.ready.v1.source","sha256":"16b40bf99fd4e78e05fac07c67ed5867220d79bf60a9be227f8875457735a490","source":{"repository":"openai-playground"},"version":"v1-edit-2026-12-14_15-16-48-9c5c0ae9"},"source":"openai-playground"},"491533dfede545a93432913b77b92747620c6455731a2b3e945f57b6ac9c4ee5","48eabeeea1144601695275e8e0c7193383711e582ecf07acf111445dffedd134",6,false]
-]}
-}
+image_versions:
+  columns:
+    - image_id
+    - image_version
+    - source_path
+    - image_sha256
+    - image_width
+    - image_height
+    - published_path
+  rows:
+    - - image.frontend.src.assets.monsters.standing-v1.slime-idle-v1.png
+      - v1
+      - assets/sprites/monsters/standing-v1/down-left-v1/slime-idle-v1.png
+      - 05f0dd9ad646d69afaf774532efde0663cb5f1dfc2b69278217bdb955896068c
+      - 1024
+      - 512
+      - /registered-assets/assets/sprites/monsters/standing-v1/down-left-v1/slime-idle-v1.png
+    - - sprite.monster.slime.attack.v2.image
+      - v2-edit-2026-12-13_22-34-37-0fb295ad-edit-2026-12-14_15-16-50-f80394ee
+      - assets/sprites/monsters/registered/slime/attack-v2/sheet.png
+      - ad56eedb2aeb06f434f592084f22d556346211d0542ffbf0618700b1ed9b7cb5
+      - 1713
+      - 613
+      - /registered-assets/assets/sprites/monsters/registered/slime/attack-v2/sheet.png
+    - - sprite.monster.slime.hurt.v1.image
+      - v1-edit-2026-12-13_22-36-22-ef36828f-edit-2026-12-14_15-16-52-c230b854
+      - assets/sprites/monsters/registered/slime/hurt-v1/sheet.png
+      - bfe6dec6b61712f4ad02461da01a995df6375605b266420d3150264aa528093e
+      - 1642
+      - 637
+      - /registered-assets/assets/sprites/monsters/registered/slime/hurt-v1/sheet.png
+    - - sprite.monster.slime.idle.archive.v2.image
+      - v2
+      - assets/sprites/monsters/standing-v1/down-left-v1/slime-idle-v2.png
+      - e1f502d736925c3230bcc17c692753a1ed569f50ce17264df3d71d1906451aa9
+      - 1024
+      - 512
+      - /registered-assets/assets/sprites/monsters/standing-v1/down-left-v1/slime-idle-v2.png
+    - - sprite.monster.slime.idle.v1.image
+      - v1
+      - assets/sprites/monsters/registered/slime/idle-v1/sheet.png
+      - 77a0249078d049d6852f0486256379840368ba89119e763a382b7137d2f575b9
+      - 1660
+      - 704
+      - /registered-assets/assets/sprites/monsters/registered/slime/idle-v1/sheet.png
+    - - sprite.monster.slime.ready.v1.image
+      - v1-edit-2026-12-14_15-16-48-9c5c0ae9
+      - assets/sprites/monsters/registered/slime/ready-v1/sheet.png
+      - b846f4326d3bf8b2b2f432c1a9bd1a25c60092268c9d9c2a4baf23c89c46f38d
+      - 1735
+      - 646
+      - /registered-assets/assets/sprites/monsters/registered/slime/ready-v1/sheet.png
+sprite_action_bindings:
+  columns:
+    - profile_id
+    - context
+    - action
+    - animation_id
+    - sheet_version
+    - clip_id
+    - playback_fps
+    - body_height
+    - scale_ratio
+    - fixed_frame_index
+  rows:
+    - - slime
+      - battle
+      - attack
+      - monster.slime.attack
+      - v2.edit-2026-12-13_22-34-37-0fb295ad.edit-2026-12-14_15-16-50-f80394ee
+      - attack.down_left
+      - null
+      - '216.75'
+      - '1'
+      - null
+    - - slime
+      - battle
+      - hurt
+      - monster.slime.hurt
+      - v1.edit-2026-12-13_22-36-22-ef36828f.edit-2026-12-14_15-16-52-c230b854
+      - hurt.down_left
+      - null
+      - '219.75'
+      - '1'
+      - null
+    - - slime
+      - battle
+      - ready
+      - monster.slime.ready
+      - v1.edit-2026-12-14_15-16-48-9c5c0ae9
+      - ready.down_left
+      - null
+      - '226.5'
+      - '1'
+      - null
+    - - slime
+      - field
+      - idle
+      - monster.slime.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 6
+      - '270.75'
+      - '1'
+      - null
+sprite_clip_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - frame_id
+    - duration_ms
+  rows:
+    - - monster.slime.attack
+      - v2.edit-2026-12-13_22-34-37-0fb295ad.edit-2026-12-14_15-16-50-f80394ee
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.slime.attack
+      - v2.edit-2026-12-13_22-34-37-0fb295ad.edit-2026-12-14_15-16-50-f80394ee
+      - attack.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.slime.attack
+      - v2.edit-2026-12-13_22-34-37-0fb295ad.edit-2026-12-14_15-16-50-f80394ee
+      - attack.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.slime.attack
+      - v2.edit-2026-12-13_22-34-37-0fb295ad.edit-2026-12-14_15-16-50-f80394ee
+      - attack.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.slime.attack
+      - v2.edit-2026-12-13_22-34-37-0fb295ad.edit-2026-12-14_15-16-50-f80394ee
+      - attack.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.slime.attack
+      - v2.edit-2026-12-13_22-34-37-0fb295ad.edit-2026-12-14_15-16-50-f80394ee
+      - attack.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.slime.attack
+      - v2.edit-2026-12-13_22-34-37-0fb295ad.edit-2026-12-14_15-16-50-f80394ee
+      - attack.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.slime.attack
+      - v2.edit-2026-12-13_22-34-37-0fb295ad.edit-2026-12-14_15-16-50-f80394ee
+      - attack.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.slime.hurt
+      - v1.edit-2026-12-13_22-36-22-ef36828f.edit-2026-12-14_15-16-52-c230b854
+      - hurt.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.slime.hurt
+      - v1.edit-2026-12-13_22-36-22-ef36828f.edit-2026-12-14_15-16-52-c230b854
+      - hurt.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.slime.hurt
+      - v1.edit-2026-12-13_22-36-22-ef36828f.edit-2026-12-14_15-16-52-c230b854
+      - hurt.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.slime.hurt
+      - v1.edit-2026-12-13_22-36-22-ef36828f.edit-2026-12-14_15-16-52-c230b854
+      - hurt.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.slime.hurt
+      - v1.edit-2026-12-13_22-36-22-ef36828f.edit-2026-12-14_15-16-52-c230b854
+      - hurt.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.slime.hurt
+      - v1.edit-2026-12-13_22-36-22-ef36828f.edit-2026-12-14_15-16-52-c230b854
+      - hurt.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.slime.hurt
+      - v1.edit-2026-12-13_22-36-22-ef36828f.edit-2026-12-14_15-16-52-c230b854
+      - hurt.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.slime.hurt
+      - v1.edit-2026-12-13_22-36-22-ef36828f.edit-2026-12-14_15-16-52-c230b854
+      - hurt.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.slime.idle
+      - 1.6fps
+      - idle.down_left
+      - 0
+      - down_left.0
+      - 167
+    - - monster.slime.idle
+      - 1.6fps
+      - idle.down_left
+      - 1
+      - down_left.1
+      - 166
+    - - monster.slime.idle
+      - 1.6fps
+      - idle.down_left
+      - 2
+      - down_left.2
+      - 167
+    - - monster.slime.idle
+      - 1.6fps
+      - idle.down_left
+      - 3
+      - down_left.3
+      - 167
+    - - monster.slime.idle
+      - 1.6fps
+      - idle.down_left
+      - 4
+      - down_left.4
+      - 166
+    - - monster.slime.idle
+      - 1.6fps
+      - idle.down_left
+      - 5
+      - down_left.5
+      - 167
+    - - monster.slime.idle
+      - 1.6fps
+      - idle.down_left
+      - 6
+      - down_left.6
+      - 167
+    - - monster.slime.idle
+      - 1.6fps
+      - idle.down_left
+      - 7
+      - down_left.7
+      - 166
+    - - monster.slime.idle
+      - 2.6fps
+      - idle.down_left
+      - 0
+      - down_left.0
+      - 167
+    - - monster.slime.idle
+      - 2.6fps
+      - idle.down_left
+      - 1
+      - down_left.1
+      - 166
+    - - monster.slime.idle
+      - 2.6fps
+      - idle.down_left
+      - 2
+      - down_left.2
+      - 167
+    - - monster.slime.idle
+      - 2.6fps
+      - idle.down_left
+      - 3
+      - down_left.3
+      - 167
+    - - monster.slime.idle
+      - 2.6fps
+      - idle.down_left
+      - 4
+      - down_left.4
+      - 166
+    - - monster.slime.idle
+      - 2.6fps
+      - idle.down_left
+      - 5
+      - down_left.5
+      - 167
+    - - monster.slime.idle
+      - 2.6fps
+      - idle.down_left
+      - 6
+      - down_left.6
+      - 167
+    - - monster.slime.idle
+      - 2.6fps
+      - idle.down_left
+      - 7
+      - down_left.7
+      - 166
+    - - monster.slime.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.slime.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.slime.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.slime.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.slime.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.slime.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.slime.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.slime.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.slime.ready
+      - v1.edit-2026-12-14_15-16-48-9c5c0ae9
+      - ready.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.slime.ready
+      - v1.edit-2026-12-14_15-16-48-9c5c0ae9
+      - ready.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.slime.ready
+      - v1.edit-2026-12-14_15-16-48-9c5c0ae9
+      - ready.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.slime.ready
+      - v1.edit-2026-12-14_15-16-48-9c5c0ae9
+      - ready.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.slime.ready
+      - v1.edit-2026-12-14_15-16-48-9c5c0ae9
+      - ready.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.slime.ready
+      - v1.edit-2026-12-14_15-16-48-9c5c0ae9
+      - ready.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.slime.ready
+      - v1.edit-2026-12-14_15-16-48-9c5c0ae9
+      - ready.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.slime.ready
+      - v1.edit-2026-12-14_15-16-48-9c5c0ae9
+      - ready.down_left
+      - 7
+      - frame.7
+      - 166
+sprite_clips:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - clip_order
+    - action
+    - direction
+    - loop
+    - next_clip_id
+  rows:
+    - - monster.slime.attack
+      - v2.edit-2026-12-13_22-34-37-0fb295ad.edit-2026-12-14_15-16-50-f80394ee
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
+    - - monster.slime.hurt
+      - v1.edit-2026-12-13_22-36-22-ef36828f.edit-2026-12-14_15-16-52-c230b854
+      - hurt.down_left
+      - 0
+      - hurt
+      - down_left
+      - false
+      - null
+    - - monster.slime.idle
+      - 1.6fps
+      - idle.down_left
+      - 0
+      - idle
+      - down_left
+      - true
+      - null
+    - - monster.slime.idle
+      - 2.6fps
+      - idle.down_left
+      - 0
+      - idle
+      - down_left
+      - true
+      - null
+    - - monster.slime.idle
+      - v1.placement-v1
+      - idle.down_left
+      - 0
+      - idle
+      - down_left
+      - true
+      - null
+    - - monster.slime.ready
+      - v1.edit-2026-12-14_15-16-48-9c5c0ae9
+      - ready.down_left
+      - 0
+      - ready
+      - down_left
+      - true
+      - null
+sprite_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - frame_id
+    - frame_order
+    - rect_x
+    - rect_y
+    - width
+    - height
+    - anchor_x
+    - anchor_y
+  rows:
+    - - monster.slime.attack
+      - v2.edit-2026-12-13_22-34-37-0fb295ad.edit-2026-12-14_15-16-50-f80394ee
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 413
+      - 289
+      - '199'
+      - '268'
+    - - monster.slime.attack
+      - v2.edit-2026-12-13_22-34-37-0fb295ad.edit-2026-12-14_15-16-50-f80394ee
+      - frame.1
+      - 1
+      - 413
+      - 0
+      - 437
+      - 255
+      - '211'
+      - '234'
+    - - monster.slime.attack
+      - v2.edit-2026-12-13_22-34-37-0fb295ad.edit-2026-12-14_15-16-50-f80394ee
+      - frame.2
+      - 2
+      - 850
+      - 0
+      - 394
+      - 313
+      - '190'
+      - '292'
+    - - monster.slime.attack
+      - v2.edit-2026-12-13_22-34-37-0fb295ad.edit-2026-12-14_15-16-50-f80394ee
+      - frame.3
+      - 3
+      - 1244
+      - 0
+      - 442
+      - 300
+      - '214'
+      - '279'
+    - - monster.slime.attack
+      - v2.edit-2026-12-13_22-34-37-0fb295ad.edit-2026-12-14_15-16-50-f80394ee
+      - frame.4
+      - 4
+      - 0
+      - 313
+      - 464
+      - 263
+      - '225'
+      - '242'
+    - - monster.slime.attack
+      - v2.edit-2026-12-13_22-34-37-0fb295ad.edit-2026-12-14_15-16-50-f80394ee
+      - frame.5
+      - 5
+      - 464
+      - 313
+      - 415
+      - 298
+      - '200'
+      - '277'
+    - - monster.slime.attack
+      - v2.edit-2026-12-13_22-34-37-0fb295ad.edit-2026-12-14_15-16-50-f80394ee
+      - frame.6
+      - 6
+      - 879
+      - 313
+      - 416
+      - 296
+      - '201'
+      - '275'
+    - - monster.slime.attack
+      - v2.edit-2026-12-13_22-34-37-0fb295ad.edit-2026-12-14_15-16-50-f80394ee
+      - frame.7
+      - 7
+      - 1295
+      - 313
+      - 418
+      - 300
+      - '202'
+      - '279'
+    - - monster.slime.hurt
+      - v1.edit-2026-12-13_22-36-22-ef36828f.edit-2026-12-14_15-16-52-c230b854
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 413
+      - 293
+      - '202'
+      - '272'
+    - - monster.slime.hurt
+      - v1.edit-2026-12-13_22-36-22-ef36828f.edit-2026-12-14_15-16-52-c230b854
+      - frame.1
+      - 1
+      - 413
+      - 0
+      - 385
+      - 298
+      - '188'
+      - '277'
+    - - monster.slime.hurt
+      - v1.edit-2026-12-13_22-36-22-ef36828f.edit-2026-12-14_15-16-52-c230b854
+      - frame.2
+      - 2
+      - 798
+      - 0
+      - 413
+      - 277
+      - '202'
+      - '256'
+    - - monster.slime.hurt
+      - v1.edit-2026-12-13_22-36-22-ef36828f.edit-2026-12-14_15-16-52-c230b854
+      - frame.3
+      - 3
+      - 1211
+      - 0
+      - 403
+      - 322
+      - '197'
+      - '301'
+    - - monster.slime.hurt
+      - v1.edit-2026-12-13_22-36-22-ef36828f.edit-2026-12-14_15-16-52-c230b854
+      - frame.4
+      - 4
+      - 0
+      - 322
+      - 401
+      - 315
+      - '196'
+      - '294'
+    - - monster.slime.hurt
+      - v1.edit-2026-12-13_22-36-22-ef36828f.edit-2026-12-14_15-16-52-c230b854
+      - frame.5
+      - 5
+      - 401
+      - 322
+      - 411
+      - 306
+      - '201'
+      - '285'
+    - - monster.slime.hurt
+      - v1.edit-2026-12-13_22-36-22-ef36828f.edit-2026-12-14_15-16-52-c230b854
+      - frame.6
+      - 6
+      - 812
+      - 322
+      - 415
+      - 299
+      - '203'
+      - '278'
+    - - monster.slime.hurt
+      - v1.edit-2026-12-13_22-36-22-ef36828f.edit-2026-12-14_15-16-52-c230b854
+      - frame.7
+      - 7
+      - 1227
+      - 322
+      - 415
+      - 299
+      - '203'
+      - '278'
+    - - monster.slime.idle
+      - 1.6fps
+      - down_left.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '232'
+    - - monster.slime.idle
+      - 1.6fps
+      - down_left.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '232'
+    - - monster.slime.idle
+      - 1.6fps
+      - down_left.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '232'
+    - - monster.slime.idle
+      - 1.6fps
+      - down_left.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '232'
+    - - monster.slime.idle
+      - 1.6fps
+      - down_left.4
+      - 4
+      - 0
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '232'
+    - - monster.slime.idle
+      - 1.6fps
+      - down_left.5
+      - 5
+      - 256
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '232'
+    - - monster.slime.idle
+      - 1.6fps
+      - down_left.6
+      - 6
+      - 512
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '232'
+    - - monster.slime.idle
+      - 1.6fps
+      - down_left.7
+      - 7
+      - 768
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '232'
+    - - monster.slime.idle
+      - 2.6fps
+      - down_left.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '232'
+    - - monster.slime.idle
+      - 2.6fps
+      - down_left.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '232'
+    - - monster.slime.idle
+      - 2.6fps
+      - down_left.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '232'
+    - - monster.slime.idle
+      - 2.6fps
+      - down_left.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '232'
+    - - monster.slime.idle
+      - 2.6fps
+      - down_left.4
+      - 4
+      - 0
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '232'
+    - - monster.slime.idle
+      - 2.6fps
+      - down_left.5
+      - 5
+      - 256
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '232'
+    - - monster.slime.idle
+      - 2.6fps
+      - down_left.6
+      - 6
+      - 512
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '232'
+    - - monster.slime.idle
+      - 2.6fps
+      - down_left.7
+      - 7
+      - 768
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '232'
+    - - monster.slime.idle
+      - v1.placement-v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 415
+      - 361
+      - '207'
+      - '328'
+    - - monster.slime.idle
+      - v1.placement-v1
+      - frame.1
+      - 1
+      - 415
+      - 0
+      - 415
+      - 361
+      - '207'
+      - '328'
+    - - monster.slime.idle
+      - v1.placement-v1
+      - frame.2
+      - 2
+      - 830
+      - 0
+      - 415
+      - 361
+      - '207'
+      - '328'
+    - - monster.slime.idle
+      - v1.placement-v1
+      - frame.3
+      - 3
+      - 1245
+      - 0
+      - 415
+      - 361
+      - '207'
+      - '328'
+    - - monster.slime.idle
+      - v1.placement-v1
+      - frame.4
+      - 4
+      - 0
+      - 361
+      - 415
+      - 343
+      - '207'
+      - '310'
+    - - monster.slime.idle
+      - v1.placement-v1
+      - frame.5
+      - 5
+      - 415
+      - 361
+      - 415
+      - 343
+      - '207'
+      - '310'
+    - - monster.slime.idle
+      - v1.placement-v1
+      - frame.6
+      - 6
+      - 830
+      - 361
+      - 415
+      - 343
+      - '207'
+      - '310'
+    - - monster.slime.idle
+      - v1.placement-v1
+      - frame.7
+      - 7
+      - 1245
+      - 361
+      - 415
+      - 343
+      - '207'
+      - '310'
+    - - monster.slime.ready
+      - v1.edit-2026-12-14_15-16-48-9c5c0ae9
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 431
+      - 302
+      - '203'
+      - '271'
+    - - monster.slime.ready
+      - v1.edit-2026-12-14_15-16-48-9c5c0ae9
+      - frame.1
+      - 1
+      - 431
+      - 0
+      - 431
+      - 311
+      - '201.3'
+      - '280'
+    - - monster.slime.ready
+      - v1.edit-2026-12-14_15-16-48-9c5c0ae9
+      - frame.2
+      - 2
+      - 862
+      - 0
+      - 430
+      - 319
+      - '200.05'
+      - '285'
+    - - monster.slime.ready
+      - v1.edit-2026-12-14_15-16-48-9c5c0ae9
+      - frame.3
+      - 3
+      - 1292
+      - 0
+      - 429
+      - 326
+      - '200.05'
+      - '295'
+    - - monster.slime.ready
+      - v1.edit-2026-12-14_15-16-48-9c5c0ae9
+      - frame.4
+      - 4
+      - 0
+      - 326
+      - 431
+      - 320
+      - '201.26'
+      - '292'
+    - - monster.slime.ready
+      - v1.edit-2026-12-14_15-16-48-9c5c0ae9
+      - frame.5
+      - 5
+      - 431
+      - 326
+      - 432
+      - 313
+      - '203.38'
+      - '284'
+    - - monster.slime.ready
+      - v1.edit-2026-12-14_15-16-48-9c5c0ae9
+      - frame.6
+      - 6
+      - 863
+      - 326
+      - 436
+      - 307
+      - '205.08'
+      - '280'
+    - - monster.slime.ready
+      - v1.edit-2026-12-14_15-16-48-9c5c0ae9
+      - frame.7
+      - 7
+      - 1299
+      - 326
+      - 436
+      - 298
+      - '202.93'
+      - '271'
+sprite_markers:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - marker_type
+    - marker_order
+  rows: []
+sprite_profiles:
+  columns:
+    - profile_id
+    - actor_kind
+    - display_name
+    - artwork_direction
+    - retired
+  rows:
+    - - slime
+      - monster
+      - 슬라임
+      - down_left
+      - false
+sprite_sheet_versions:
+  columns:
+    - animation_id
+    - sheet_version
+    - image_id
+    - image_version
+    - metadata_path
+    - source_metadata
+    - metadata_sha256
+    - source_sha256
+    - fps
+    - has_markers
+  rows:
+    - - monster.slime.attack
+      - v2.edit-2026-12-13_22-34-37-0fb295ad.edit-2026-12-14_15-16-50-f80394ee
+      - sprite.monster.slime.attack.v2.image
+      - v2-edit-2026-12-13_22-34-37-0fb295ad-edit-2026-12-14_15-16-50-f80394ee
+      - assets/sprites/monsters/registered/slime/attack-v2/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 23
+        gameBodyHeight: 40
+        referenceBodyHeight: 270.75
+        registration:
+          managementId: sprite.monster.slime.attack.v2.source
+          sha256: 162499d19f6b7c381f4ec11931ba6ec36435b9194849959bc64c578130af952e
+          source:
+            repository: openai-playground
+          version: v2-edit-2026-12-13_22-34-37-0fb295ad-edit-2026-12-14_15-16-50-f80394ee
+        source: openai-playground
+      - 1e9e64865ca3a03bf4ed8b655454657eb66d3fc4e9c8b2e00c2a015639fb770d
+      - 743ec639c646ed146c0c5ab8a54b8c40bc4a4253fd2004f4361bc097135e8f24
+      - 6
+      - false
+    - - monster.slime.hurt
+      - v1.edit-2026-12-13_22-36-22-ef36828f.edit-2026-12-14_15-16-52-c230b854
+      - sprite.monster.slime.hurt.v1.image
+      - v1-edit-2026-12-13_22-36-22-ef36828f-edit-2026-12-14_15-16-52-c230b854
+      - assets/sprites/monsters/registered/slime/hurt-v1/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 26
+        gameBodyHeight: 40
+        referenceBodyHeight: 270.75
+        registration:
+          managementId: sprite.monster.slime.hurt.v1.source
+          sha256: d2019a69ec01483b978515672ca7e34eace8f4e04b0eb545fda1880ceb47d157
+          source:
+            repository: openai-playground
+          version: v1-edit-2026-12-13_22-36-22-ef36828f-edit-2026-12-14_15-16-52-c230b854
+        source: openai-playground
+      - ae0e86070c63c5315fb314d857c28c2c867523e5b489f718eee4a6b8f5125587
+      - b39907fc98c1b1f9fda6ba25eba60e559d2afd4c8d39c71d1aab6cef1fbcf032
+      - 6
+      - false
+    - - monster.slime.idle
+      - 1.6fps
+      - image.frontend.src.assets.monsters.standing-v1.slime-idle-v1.png
+      - v1
+      - assets/sprites/monsters/standing-v1/down-left-v1/slime-idle-v1.animation.json
+      - gameBodyHeight: 40
+        referenceBodyHeight: 192.0
+        registration:
+          managementId: sprite.source.monster.slime.idle
+          sha256: 4043ef80b02e61c9e56476a01c2bb86c20a528b4dc4a6caa3750e67d402e3294
+          source:
+            animationId: monster.slime.idle
+            referenceAnimationId: monster.slime.idle
+            repository: slime-assets
+          version: v1
+      - 76fefebffb8b72b78c8d986cd57a338d1768e2014bae190a6c682720a55181cf
+      - 2f433d4adda0869219b20732fb597b015bc677352a8f046600879f3e68ba9a36
+      - 6
+      - false
+    - - monster.slime.idle
+      - 2.6fps
+      - sprite.monster.slime.idle.archive.v2.image
+      - v2
+      - assets/sprites/monsters/standing-v1/down-left-v1/slime-idle-v2.animation.json
+      - status: archived
+      - 3157663f09139b1270a448a0e8342aa58ab9e904e99cda39d9839504ec46ccb1
+      - b729e78091e313bb83330a46561d617142c5d33b897cb144098f55c651d6216a
+      - 6
+      - false
+    - - monster.slime.idle
+      - v1.placement-v1
+      - sprite.monster.slime.idle.v1.image
+      - v1
+      - assets/sprites/monsters/registered/slime/idle-v1/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 96
+        fieldShadow:
+          height: 0.55
+          kind: ground
+          width: 1.1
+        gameBodyHeight: 40
+        referenceBodyHeight: 270.75
+        registration:
+          managementId: sprite.monster.slime.idle.v1.source
+          sha256: 72bae67871d31d6cbd64fb02f0dbfff91810b9babb0bbd00d522999592567e29
+          source:
+            repository: openai-playground
+          version: v1-field-v1-ratio2-v1-anchor-v1
+        source: openai-playground
+      - d263ba42404930454204b1455c2813d1f5f768ba01c8be79644bca29042bd178
+      - 32c3f080c83f0c55f6641fee9990a5007f68c8b0a62cfbdc3fdd3c5fcc91753b
+      - 6
+      - false
+    - - monster.slime.ready
+      - v1.edit-2026-12-14_15-16-48-9c5c0ae9
+      - sprite.monster.slime.ready.v1.image
+      - v1-edit-2026-12-14_15-16-48-9c5c0ae9
+      - assets/sprites/monsters/registered/slime/ready-v1/sheet.animation.json
+      - registration:
+          managementId: sprite.monster.slime.ready.v1.source
+          sha256: 16b40bf99fd4e78e05fac07c67ed5867220d79bf60a9be227f8875457735a490
+          source:
+            repository: openai-playground
+          version: v1-edit-2026-12-14_15-16-48-9c5c0ae9
+        source: openai-playground
+      - 491533dfede545a93432913b77b92747620c6455731a2b3e945f57b6ac9c4ee5
+      - 48eabeeea1144601695275e8e0c7193383711e582ecf07acf111445dffedd134
+      - 6
+      - false

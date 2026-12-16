@@ -13,7 +13,7 @@ from asset_service.table_ledger import PUBLIC_TABLE_LAYOUTS, hash_ledger_bytes, 
 def read_sprite_delivery(current_repository_root, current_delivery_path):
     current_delivery_record = json.loads(current_delivery_path.read_bytes())
     current_metadata_path = current_delivery_record['metadata']
-    if not current_metadata_path.startswith(('assets/characters/', 'assets/sprites/monsters/registered/', 'assets/sprites/monsters/standing-v1/')) or not current_metadata_path.endswith('.animation.json'):
+    if not current_metadata_path.startswith(('assets/characters/', 'assets/sprites/monsters/registered/', 'assets/sprites/monsters/standing-v1/', 'assets/sprites/effects/')) or not current_metadata_path.endswith('.animation.json'):
         raise ValueError('편집 시트 경로 오류')
     current_registry_document = yaml.load(resolve_ledger_path(current_repository_root,'asset-registry.yaml').read_bytes(), Loader=LedgerUniqueLoader)
     current_sheet_prefix = current_metadata_path.removesuffix('.animation.json')
@@ -23,7 +23,7 @@ def read_sprite_delivery(current_repository_root, current_delivery_path):
     for current_sheet_path in current_sheet_paths:
         current_file_entry, = [current_asset_record for current_asset_record in current_registry_document['assets']
                                if current_asset_record['path']==current_sheet_path]
-        current_file_bytes = resolve_ledger_path(current_repository_root,current_sheet_path).read_bytes()
+        current_file_bytes = (current_delivery_record['animationText'].encode() if current_sheet_path == current_metadata_path and 'animationText' in current_delivery_record else resolve_ledger_path(current_repository_root,current_sheet_path).read_bytes())
         if (hash_ledger_bytes(current_file_bytes)!=current_file_entry['sha256'] or
                 current_file_entry['source'].get('lifecycle_status')=='retired'):
             raise ValueError('편집 시트 등록부 불일치')
@@ -32,6 +32,11 @@ def read_sprite_delivery(current_repository_root, current_delivery_path):
     if current_sheet_entries[1]['sha256']!=current_delivery_record['after']:
         raise LedgerMergeConflict('편집 완료 후 시트 변경')
     current_sheet_data = json.loads(current_sheet_bytes[1])
+    if current_metadata_path.startswith('assets/sprites/effects/'):
+        from asset_service.animation_projection import effect_bytes
+        if effect_bytes(current_sheet_data) != current_sheet_bytes[1]:
+            raise ValueError('이펙트 애니메이션 형식 불일치')
+        return current_delivery_record, None, current_sheet_data, None
     current_source_data = current_delivery_record['sourceMetadata']
     if not isinstance(current_source_data,dict):
         raise ValueError('편집 시트 출처는 객체여야 합니다.')
@@ -40,6 +45,8 @@ def read_sprite_delivery(current_repository_root, current_delivery_path):
     split_sprite_sheet(current_table_rows, current_sheet_data, current_sheet_entries)
     from asset_service.table_ledger import build_table_files
     build_table_files('sprite_sheet_versions',current_table_rows['sprite_sheet_versions'])
+    from asset_service.ledger_import import verify_sprite_tables
+    verify_sprite_tables(current_repository_root, current_table_rows)
     collect_source_hashes(current_repository_root, current_table_rows)
     return current_delivery_record, current_table_rows, current_sheet_data, current_source_data
 
@@ -48,6 +55,22 @@ def apply_sprite_delivery(current_database_connection, current_delivery_data):
     current_delivery_record, current_table_rows, current_sheet_data, current_source_data = current_delivery_data
     current_database_connection.execute('SET TRANSACTION ISOLATION LEVEL SERIALIZABLE')
     current_database_connection.execute('SELECT singleton FROM content.generations FOR UPDATE')
+    if current_table_rows is None:
+        from asset_service.animation_projection import effect_bytes
+        from psycopg.types.json import Jsonb
+        record, = current_database_connection.execute(
+            "SELECT asset_id,document FROM content.effect_assets WHERE document->>'animation'=%s FOR UPDATE",
+            (current_delivery_record['metadata'],)).fetchall()
+        document = record['document']
+        previous = hash_ledger_bytes(effect_bytes(document['animationData']))
+        if previous == current_delivery_record['after']:
+            return
+        if previous != current_delivery_record['before'] or len(current_sheet_data['frames']) != document['frames']:
+            raise LedgerMergeConflict('이펙트 편집 충돌')
+        document['animationData'] = current_sheet_data
+        current_database_connection.execute('UPDATE content.effect_assets SET document=%s WHERE asset_id=%s',
+                                            (Jsonb(document), record['asset_id']))
+        return
     previous_database_tables = {current_table_name:read_public_table(current_database_connection,current_table_name)
         if current_table_name.startswith('sprite_') or current_table_name=='image_versions' else {}
         for current_table_name in PUBLIC_TABLE_LAYOUTS}

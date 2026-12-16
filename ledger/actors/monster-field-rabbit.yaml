@@ -1,119 +1,948 @@
-{
-"image_versions":{"columns":["image_id","image_version","source_path","image_sha256","image_width","image_height","published_path"],"rows":[
-["image.frontend.src.assets.monsters.standing-v1.field-rabbit-idle-v1.png","rabbit-idle-eight-frames-v2","assets/sprites/monsters/standing-v1/down-left-v1/field-rabbit-idle-v1.png","4ff8d76dfa9d4674a6fbdbfa0cb618e8377ab693af377a553c585531977cf3a1",1774,887,"/registered-assets/assets/sprites/monsters/standing-v1/down-left-v1/field-rabbit-idle-v1.png"],
-["sprite.monster.field-rabbit.attack.v2.image","v2-edit-2026-12-13_22-57-54-260843d8-edit-2026-12-14_15-27-24-8b0f53a6","assets/sprites/monsters/registered/field-rabbit/attack-v2/sheet.png","4bba8e7f1c2b07af2c47379d72a87712df586a57bb67e668f8d78d27704c5f0a",1626,846,"/registered-assets/assets/sprites/monsters/registered/field-rabbit/attack-v2/sheet.png"],
-["sprite.monster.field-rabbit.hurt.v1.image","v1-edit-2026-12-13_22-50-45-ed1e092b-edit-2026-12-13_22-58-15-ad53f28c-edit-2026-12-14_15-27-26-c963fba7","assets/sprites/monsters/registered/field-rabbit/hurt-v1/sheet.png","42b9046ac65ec6a82663bfefb3fff2f8df44c94041681d7968ba8e3bbac06b06",1522,853,"/registered-assets/assets/sprites/monsters/registered/field-rabbit/hurt-v1/sheet.png"],
-["sprite.monster.field-rabbit.idle.v1.image","v1-edit-2026-12-13_21-05-02-07e1bba4","assets/sprites/monsters/registered/field-rabbit/idle-v1/sheet.png","5c508fcc8a717539d84c10886c2801a2d8469d93358562a3a05d6a0238bf3390",1576,858,"/registered-assets/assets/sprites/monsters/registered/field-rabbit/idle-v1/sheet.png"],
-["sprite.monster.field-rabbit.ready.v1.image","v1-edit-2026-12-14_15-27-22-c401783e","assets/sprites/monsters/registered/field-rabbit/ready-v1/sheet.png","582142a2a69de33fb7f49713300336f7e0b19213a5d7b79623df44f901c65ddd",1597,877,"/registered-assets/assets/sprites/monsters/registered/field-rabbit/ready-v1/sheet.png"]
-]},
-"sprite_action_bindings":{"columns":["profile_id","context","action","animation_id","sheet_version","clip_id","playback_fps","body_height","scale_ratio","fixed_frame_index"],"rows":[
-["field-rabbit","battle","attack","monster.field-rabbit.attack","v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6","attack.down_left",null,"317.25","1",null],
-["field-rabbit","battle","hurt","monster.field-rabbit.hurt","v1.edit-2026-12-13_22-50-45-ed1e092b.edit-2026-12-13_22-58-15-ad53f28c.edit-2026-12-14_15-27-26-c963fba7","hurt.down_left",null,"319.5","1",null],
-["field-rabbit","battle","ready","monster.field-rabbit.ready","v1.edit-2026-12-14_15-27-22-c401783e","ready.down_left",null,"329.25","1",null],
-["field-rabbit","field","idle","monster.field-rabbit.idle","v1.edit-2026-12-13_21-05-02-07e1bba4","idle.down_left",6,"324.75","1",null]
-]},
-"sprite_clip_frames":{"columns":["animation_id","sheet_version","clip_id","frame_index","frame_id","duration_ms"],"rows":[
-["monster.field-rabbit.attack","v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6","attack.down_left",0,"frame.0",167],
-["monster.field-rabbit.attack","v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6","attack.down_left",1,"frame.1",166],
-["monster.field-rabbit.attack","v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6","attack.down_left",2,"frame.2",167],
-["monster.field-rabbit.attack","v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6","attack.down_left",3,"frame.3",167],
-["monster.field-rabbit.attack","v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6","attack.down_left",4,"frame.4",166],
-["monster.field-rabbit.attack","v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6","attack.down_left",5,"frame.5",167],
-["monster.field-rabbit.attack","v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6","attack.down_left",6,"frame.6",167],
-["monster.field-rabbit.attack","v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6","attack.down_left",7,"frame.7",166],
-["monster.field-rabbit.hurt","v1.edit-2026-12-13_22-50-45-ed1e092b.edit-2026-12-13_22-58-15-ad53f28c.edit-2026-12-14_15-27-26-c963fba7","hurt.down_left",0,"frame.0",167],
-["monster.field-rabbit.hurt","v1.edit-2026-12-13_22-50-45-ed1e092b.edit-2026-12-13_22-58-15-ad53f28c.edit-2026-12-14_15-27-26-c963fba7","hurt.down_left",1,"frame.1",166],
-["monster.field-rabbit.hurt","v1.edit-2026-12-13_22-50-45-ed1e092b.edit-2026-12-13_22-58-15-ad53f28c.edit-2026-12-14_15-27-26-c963fba7","hurt.down_left",2,"frame.2",167],
-["monster.field-rabbit.hurt","v1.edit-2026-12-13_22-50-45-ed1e092b.edit-2026-12-13_22-58-15-ad53f28c.edit-2026-12-14_15-27-26-c963fba7","hurt.down_left",3,"frame.3",167],
-["monster.field-rabbit.hurt","v1.edit-2026-12-13_22-50-45-ed1e092b.edit-2026-12-13_22-58-15-ad53f28c.edit-2026-12-14_15-27-26-c963fba7","hurt.down_left",4,"frame.4",166],
-["monster.field-rabbit.hurt","v1.edit-2026-12-13_22-50-45-ed1e092b.edit-2026-12-13_22-58-15-ad53f28c.edit-2026-12-14_15-27-26-c963fba7","hurt.down_left",5,"frame.5",167],
-["monster.field-rabbit.hurt","v1.edit-2026-12-13_22-50-45-ed1e092b.edit-2026-12-13_22-58-15-ad53f28c.edit-2026-12-14_15-27-26-c963fba7","hurt.down_left",6,"frame.6",167],
-["monster.field-rabbit.hurt","v1.edit-2026-12-13_22-50-45-ed1e092b.edit-2026-12-13_22-58-15-ad53f28c.edit-2026-12-14_15-27-26-c963fba7","hurt.down_left",7,"frame.7",166],
-["monster.field-rabbit.idle","2.imagegen-eight-frames.6fps","idle.down_left",0,"down_left.0",167],
-["monster.field-rabbit.idle","2.imagegen-eight-frames.6fps","idle.down_left",1,"down_left.1",166],
-["monster.field-rabbit.idle","2.imagegen-eight-frames.6fps","idle.down_left",2,"down_left.2",167],
-["monster.field-rabbit.idle","2.imagegen-eight-frames.6fps","idle.down_left",3,"down_left.3",167],
-["monster.field-rabbit.idle","2.imagegen-eight-frames.6fps","idle.down_left",4,"down_left.4",166],
-["monster.field-rabbit.idle","2.imagegen-eight-frames.6fps","idle.down_left",5,"down_left.5",167],
-["monster.field-rabbit.idle","2.imagegen-eight-frames.6fps","idle.down_left",6,"down_left.6",167],
-["monster.field-rabbit.idle","2.imagegen-eight-frames.6fps","idle.down_left",7,"down_left.7",166],
-["monster.field-rabbit.idle","v1.edit-2026-12-13_21-05-02-07e1bba4","idle.down_left",0,"frame.0",167],
-["monster.field-rabbit.idle","v1.edit-2026-12-13_21-05-02-07e1bba4","idle.down_left",1,"frame.1",166],
-["monster.field-rabbit.idle","v1.edit-2026-12-13_21-05-02-07e1bba4","idle.down_left",2,"frame.2",167],
-["monster.field-rabbit.idle","v1.edit-2026-12-13_21-05-02-07e1bba4","idle.down_left",3,"frame.3",167],
-["monster.field-rabbit.idle","v1.edit-2026-12-13_21-05-02-07e1bba4","idle.down_left",4,"frame.4",166],
-["monster.field-rabbit.idle","v1.edit-2026-12-13_21-05-02-07e1bba4","idle.down_left",5,"frame.5",167],
-["monster.field-rabbit.idle","v1.edit-2026-12-13_21-05-02-07e1bba4","idle.down_left",6,"frame.6",167],
-["monster.field-rabbit.idle","v1.edit-2026-12-13_21-05-02-07e1bba4","idle.down_left",7,"frame.7",166],
-["monster.field-rabbit.ready","v1.edit-2026-12-14_15-27-22-c401783e","ready.down_left",0,"frame.0",167],
-["monster.field-rabbit.ready","v1.edit-2026-12-14_15-27-22-c401783e","ready.down_left",1,"frame.1",166],
-["monster.field-rabbit.ready","v1.edit-2026-12-14_15-27-22-c401783e","ready.down_left",2,"frame.2",167],
-["monster.field-rabbit.ready","v1.edit-2026-12-14_15-27-22-c401783e","ready.down_left",3,"frame.3",167],
-["monster.field-rabbit.ready","v1.edit-2026-12-14_15-27-22-c401783e","ready.down_left",4,"frame.4",166],
-["monster.field-rabbit.ready","v1.edit-2026-12-14_15-27-22-c401783e","ready.down_left",5,"frame.5",167],
-["monster.field-rabbit.ready","v1.edit-2026-12-14_15-27-22-c401783e","ready.down_left",6,"frame.6",167],
-["monster.field-rabbit.ready","v1.edit-2026-12-14_15-27-22-c401783e","ready.down_left",7,"frame.7",166]
-]},
-"sprite_clips":{"columns":["animation_id","sheet_version","clip_id","clip_order","action","direction","loop","next_clip_id"],"rows":[
-["monster.field-rabbit.attack","v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6","attack.down_left",0,"attack","down_left",false,null],
-["monster.field-rabbit.hurt","v1.edit-2026-12-13_22-50-45-ed1e092b.edit-2026-12-13_22-58-15-ad53f28c.edit-2026-12-14_15-27-26-c963fba7","hurt.down_left",0,"hurt","down_left",false,null],
-["monster.field-rabbit.idle","2.imagegen-eight-frames.6fps","idle.down_left",0,"idle","down_left",true,null],
-["monster.field-rabbit.idle","v1.edit-2026-12-13_21-05-02-07e1bba4","idle.down_left",0,"idle","down_left",true,null],
-["monster.field-rabbit.ready","v1.edit-2026-12-14_15-27-22-c401783e","ready.down_left",0,"ready","down_left",true,null]
-]},
-"sprite_frames":{"columns":["animation_id","sheet_version","frame_id","frame_order","rect_x","rect_y","width","height","anchor_x","anchor_y"],"rows":[
-["monster.field-rabbit.attack","v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6","frame.0",0,0,0,385,423,"190","402"],
-["monster.field-rabbit.attack","v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6","frame.1",1,385,0,377,368,"204","347"],
-["monster.field-rabbit.attack","v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6","frame.2",2,762,0,370,406,"200","386"],
-["monster.field-rabbit.attack","v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6","frame.3",3,1132,0,465,395,"252","406"],
-["monster.field-rabbit.attack","v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6","frame.4",4,0,423,481,416,"261","427"],
-["monster.field-rabbit.attack","v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6","frame.5",5,481,423,366,413,"198","392"],
-["monster.field-rabbit.attack","v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6","frame.6",6,847,423,383,392,"208","371"],
-["monster.field-rabbit.attack","v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6","frame.7",7,1230,423,396,423,"215","402"],
-["monster.field-rabbit.hurt","v1.edit-2026-12-13_22-50-45-ed1e092b.edit-2026-12-13_22-58-15-ad53f28c.edit-2026-12-14_15-27-26-c963fba7","frame.0",0,0,0,378,426,"175","406"],
-["monster.field-rabbit.hurt","v1.edit-2026-12-13_22-50-45-ed1e092b.edit-2026-12-13_22-58-15-ad53f28c.edit-2026-12-14_15-27-26-c963fba7","frame.1",1,378,0,354,410,"192","390"],
-["monster.field-rabbit.hurt","v1.edit-2026-12-13_22-50-45-ed1e092b.edit-2026-12-13_22-58-15-ad53f28c.edit-2026-12-14_15-27-26-c963fba7","frame.2",2,732,0,372,404,"202","383"],
-["monster.field-rabbit.hurt","v1.edit-2026-12-13_22-50-45-ed1e092b.edit-2026-12-13_22-58-15-ad53f28c.edit-2026-12-14_15-27-26-c963fba7","frame.3",3,1104,0,400,330,"220","310"],
-["monster.field-rabbit.hurt","v1.edit-2026-12-13_22-50-45-ed1e092b.edit-2026-12-13_22-58-15-ad53f28c.edit-2026-12-14_15-27-26-c963fba7","frame.4",4,0,426,374,389,"205","368"],
-["monster.field-rabbit.hurt","v1.edit-2026-12-13_22-50-45-ed1e092b.edit-2026-12-13_22-58-15-ad53f28c.edit-2026-12-14_15-27-26-c963fba7","frame.5",5,374,426,378,415,"207","394"],
-["monster.field-rabbit.hurt","v1.edit-2026-12-13_22-50-45-ed1e092b.edit-2026-12-13_22-58-15-ad53f28c.edit-2026-12-14_15-27-26-c963fba7","frame.6",6,752,426,382,427,"207","406"],
-["monster.field-rabbit.hurt","v1.edit-2026-12-13_22-50-45-ed1e092b.edit-2026-12-13_22-58-15-ad53f28c.edit-2026-12-14_15-27-26-c963fba7","frame.7",7,1134,426,388,427,"211","406"],
-["monster.field-rabbit.idle","2.imagegen-eight-frames.6fps","down_left.0",0,0,0,444,444,"245.5","435"],
-["monster.field-rabbit.idle","2.imagegen-eight-frames.6fps","down_left.1",1,444,0,443,444,"239.5","436"],
-["monster.field-rabbit.idle","2.imagegen-eight-frames.6fps","down_left.2",2,887,0,443,444,"230.5","437"],
-["monster.field-rabbit.idle","2.imagegen-eight-frames.6fps","down_left.3",3,1330,0,444,444,"225.5","437"],
-["monster.field-rabbit.idle","2.imagegen-eight-frames.6fps","down_left.4",4,0,444,444,443,"247.5","405"],
-["monster.field-rabbit.idle","2.imagegen-eight-frames.6fps","down_left.5",5,444,444,443,443,"241.5","405"],
-["monster.field-rabbit.idle","2.imagegen-eight-frames.6fps","down_left.6",6,887,444,443,443,"235.5","407"],
-["monster.field-rabbit.idle","2.imagegen-eight-frames.6fps","down_left.7",7,1330,444,444,443,"237","406"],
-["monster.field-rabbit.idle","v1.edit-2026-12-13_21-05-02-07e1bba4","frame.0",0,0,0,394,433,"220","360"],
-["monster.field-rabbit.idle","v1.edit-2026-12-13_21-05-02-07e1bba4","frame.1",1,394,0,394,433,"219","360"],
-["monster.field-rabbit.idle","v1.edit-2026-12-13_21-05-02-07e1bba4","frame.2",2,788,0,394,433,"219","360"],
-["monster.field-rabbit.idle","v1.edit-2026-12-13_21-05-02-07e1bba4","frame.3",3,1182,0,394,433,"220","360"],
-["monster.field-rabbit.idle","v1.edit-2026-12-13_21-05-02-07e1bba4","frame.4",4,0,433,394,425,"219","352"],
-["monster.field-rabbit.idle","v1.edit-2026-12-13_21-05-02-07e1bba4","frame.5",5,394,433,394,425,"219","352"],
-["monster.field-rabbit.idle","v1.edit-2026-12-13_21-05-02-07e1bba4","frame.6",6,788,433,394,425,"220","352"],
-["monster.field-rabbit.idle","v1.edit-2026-12-13_21-05-02-07e1bba4","frame.7",7,1182,433,394,425,"220","352"],
-["monster.field-rabbit.ready","v1.edit-2026-12-14_15-27-22-c401783e","frame.0",0,0,0,401,439,"213","409"],
-["monster.field-rabbit.ready","v1.edit-2026-12-14_15-27-22-c401783e","frame.1",1,401,0,406,431,"214.51","407"],
-["monster.field-rabbit.ready","v1.edit-2026-12-14_15-27-22-c401783e","frame.2",2,807,0,394,437,"212.06","411"],
-["monster.field-rabbit.ready","v1.edit-2026-12-14_15-27-22-c401783e","frame.3",3,1201,0,396,436,"213.49","412"],
-["monster.field-rabbit.ready","v1.edit-2026-12-14_15-27-22-c401783e","frame.4",4,0,439,391,436,"212.5","413"],
-["monster.field-rabbit.ready","v1.edit-2026-12-14_15-27-22-c401783e","frame.5",5,391,439,393,438,"213.49","411"],
-["monster.field-rabbit.ready","v1.edit-2026-12-14_15-27-22-c401783e","frame.6",6,784,439,396,431,"213.99","407"],
-["monster.field-rabbit.ready","v1.edit-2026-12-14_15-27-22-c401783e","frame.7",7,1180,439,396,427,"212.5","403"]
-]},
-"sprite_markers":{"columns":["animation_id","sheet_version","clip_id","frame_index","marker_type","marker_order"],"rows":[
-
-]},
-"sprite_profiles":{"columns":["profile_id","actor_kind","display_name","artwork_direction","retired"],"rows":[
-["field-rabbit","monster","들토끼","down_left",false]
-]},
-"sprite_sheet_versions":{"columns":["animation_id","sheet_version","image_id","image_version","metadata_path","source_metadata","metadata_sha256","source_sha256","fps","has_markers"],"rows":[
-["monster.field-rabbit.attack","v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6","sprite.monster.field-rabbit.attack.v2.image","v2-edit-2026-12-13_22-57-54-260843d8-edit-2026-12-14_15-27-24-8b0f53a6","assets/sprites/monsters/registered/field-rabbit/attack-v2/sheet.animation.json",{"bodyReference":{"frameId":"frame.0","headY":19},"gameBodyHeight":40,"referenceBodyHeight":324.75,"registration":{"managementId":"sprite.monster.field-rabbit.attack.v2.source","sha256":"41e9726a2fec157c7e20a37285bde94061871866b50f4016cbf0b8235b8e4bf6","source":{"repository":"openai-playground"},"version":"v2-edit-2026-12-13_22-57-54-260843d8-edit-2026-12-14_15-27-24-8b0f53a6"},"source":"openai-playground"},"0984cf92d2790538945698901644bc0e3820f1e751d4017ab1a62afbff498729","b05d08639deefa1288e0e6f5688b58b32a3a9238d41b1e160fdba13884a35658",6,false],
-["monster.field-rabbit.hurt","v1.edit-2026-12-13_22-50-45-ed1e092b.edit-2026-12-13_22-58-15-ad53f28c.edit-2026-12-14_15-27-26-c963fba7","sprite.monster.field-rabbit.hurt.v1.image","v1-edit-2026-12-13_22-50-45-ed1e092b-edit-2026-12-13_22-58-15-ad53f28c-edit-2026-12-14_15-27-26-c963fba7","assets/sprites/monsters/registered/field-rabbit/hurt-v1/sheet.animation.json",{"bodyReference":{"frameId":"frame.0","headY":25},"gameBodyHeight":40,"referenceBodyHeight":324.75,"registration":{"managementId":"sprite.monster.field-rabbit.hurt.v1.source","sha256":"88a9e7a7367a82043931199fbf046a425571f83e264be88397e6aa86a9ae37bf","source":{"repository":"openai-playground"},"version":"v1-edit-2026-12-13_22-50-45-ed1e092b-edit-2026-12-13_22-58-15-ad53f28c-edit-2026-12-14_15-27-26-c963fba7"},"source":"openai-playground"},"b3c08b3d4dc8fb48f646a8d9b01f2704327fea99d5ab5209ce567adfac73bbef","0a91fba84119b144fc355c7b8769b32332918df27311c098c4799e8a4c40d8bc",6,false],
-["monster.field-rabbit.idle","2.imagegen-eight-frames.6fps","image.frontend.src.assets.monsters.standing-v1.field-rabbit-idle-v1.png","rabbit-idle-eight-frames-v2","assets/sprites/monsters/standing-v1/down-left-v1/field-rabbit-idle-v1.animation.json",{"gameBodyHeight":40,"referenceBodyHeight":333.0,"registration":{"managementId":"sprite.source.monster.field-rabbit.idle","sha256":"9ed444496ff2a16b5b52ffb51642f386dd144cff3ea474f2b93dfb1f765374a6","source":{"animationId":"monster.field-rabbit.idle","referenceAnimationId":"monster.field-rabbit.idle","repository":"slime-assets"},"version":"v1"}},"47b0c16f9cdf87b7c2428ea9965fab5b406dcf81ab3fb43935c59d1091932a8f","1c4de3ca28232d80af92c659f81a444e71d383fcc4b23f69a61e262d00a5de01",6,false],
-["monster.field-rabbit.idle","v1.edit-2026-12-13_21-05-02-07e1bba4","sprite.monster.field-rabbit.idle.v1.image","v1-edit-2026-12-13_21-05-02-07e1bba4","assets/sprites/monsters/registered/field-rabbit/idle-v1/sheet.animation.json",{"bodyReference":{"frameId":"frame.0","headY":180},"fieldShadow":{"height":0.55,"kind":"ground","width":1.1},"gameBodyHeight":40,"referenceBodyHeight":324.75,"registration":{"managementId":"sprite.monster.field-rabbit.idle.v1.source","sha256":"8fe956d863593a28f6cdc4f6f97b818dd5705b4f4c372c0a67516c8a6217f13c","source":{"repository":"openai-playground"},"version":"v1-field-v1-ratio2-v1-anchor-v1-edit-2026-12-13_21-05-02-07e1bba4"},"source":"openai-playground"},"0495b23fc00a9b6c43f210a85f1ad686af7d3dd2d292e23894cfe63a63b3d089","19753705994c7979a20a2af295223c30647b30cb5d08636174822a08d71cfd79",6,false],
-["monster.field-rabbit.ready","v1.edit-2026-12-14_15-27-22-c401783e","sprite.monster.field-rabbit.ready.v1.image","v1-edit-2026-12-14_15-27-22-c401783e","assets/sprites/monsters/registered/field-rabbit/ready-v1/sheet.animation.json",{"registration":{"managementId":"sprite.monster.field-rabbit.ready.v1.source","sha256":"f77ff7819bd217b7bc2eba2eb7ca0a1d39bdca4e7dc456af690d9e4c744f5fd3","source":{"repository":"openai-playground"},"version":"v1-edit-2026-12-14_15-27-22-c401783e"},"source":"openai-playground"},"92876a21f64f23f0e9da3bf37d71b55559b86521063c6c7124fe1b71d4449f9a","d355e9c18636717891e72e3e83c39a4e3d4c59b87c78a3ac5266b94d21a1ffdc",6,false]
-]}
-}
+image_versions:
+  columns:
+    - image_id
+    - image_version
+    - source_path
+    - image_sha256
+    - image_width
+    - image_height
+    - published_path
+  rows:
+    - - image.frontend.src.assets.monsters.standing-v1.field-rabbit-idle-v1.png
+      - rabbit-idle-eight-frames-v2
+      - assets/sprites/monsters/standing-v1/down-left-v1/field-rabbit-idle-v1.png
+      - 4ff8d76dfa9d4674a6fbdbfa0cb618e8377ab693af377a553c585531977cf3a1
+      - 1774
+      - 887
+      - /registered-assets/assets/sprites/monsters/standing-v1/down-left-v1/field-rabbit-idle-v1.png
+    - - sprite.monster.field-rabbit.attack.v2.image
+      - v2-edit-2026-12-13_22-57-54-260843d8-edit-2026-12-14_15-27-24-8b0f53a6
+      - assets/sprites/monsters/registered/field-rabbit/attack-v2/sheet.png
+      - 4bba8e7f1c2b07af2c47379d72a87712df586a57bb67e668f8d78d27704c5f0a
+      - 1626
+      - 846
+      - /registered-assets/assets/sprites/monsters/registered/field-rabbit/attack-v2/sheet.png
+    - - sprite.monster.field-rabbit.hurt.v1.image
+      - v1-edit-2026-12-13_22-50-45-ed1e092b-edit-2026-12-13_22-58-15-ad53f28c-edit-2026-12-14_15-27-26-c963fba7
+      - assets/sprites/monsters/registered/field-rabbit/hurt-v1/sheet.png
+      - 42b9046ac65ec6a82663bfefb3fff2f8df44c94041681d7968ba8e3bbac06b06
+      - 1522
+      - 853
+      - /registered-assets/assets/sprites/monsters/registered/field-rabbit/hurt-v1/sheet.png
+    - - sprite.monster.field-rabbit.idle.v1.image
+      - v1-edit-2026-12-13_21-05-02-07e1bba4
+      - assets/sprites/monsters/registered/field-rabbit/idle-v1/sheet.png
+      - 5c508fcc8a717539d84c10886c2801a2d8469d93358562a3a05d6a0238bf3390
+      - 1576
+      - 858
+      - /registered-assets/assets/sprites/monsters/registered/field-rabbit/idle-v1/sheet.png
+    - - sprite.monster.field-rabbit.ready.v1.image
+      - v1-edit-2026-12-14_15-27-22-c401783e
+      - assets/sprites/monsters/registered/field-rabbit/ready-v1/sheet.png
+      - 582142a2a69de33fb7f49713300336f7e0b19213a5d7b79623df44f901c65ddd
+      - 1597
+      - 877
+      - /registered-assets/assets/sprites/monsters/registered/field-rabbit/ready-v1/sheet.png
+sprite_action_bindings:
+  columns:
+    - profile_id
+    - context
+    - action
+    - animation_id
+    - sheet_version
+    - clip_id
+    - playback_fps
+    - body_height
+    - scale_ratio
+    - fixed_frame_index
+  rows:
+    - - field-rabbit
+      - battle
+      - attack
+      - monster.field-rabbit.attack
+      - v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6
+      - attack.down_left
+      - null
+      - '317.25'
+      - '1'
+      - null
+    - - field-rabbit
+      - battle
+      - hurt
+      - monster.field-rabbit.hurt
+      - v1.edit-2026-12-13_22-50-45-ed1e092b.edit-2026-12-13_22-58-15-ad53f28c.edit-2026-12-14_15-27-26-c963fba7
+      - hurt.down_left
+      - null
+      - '319.5'
+      - '1'
+      - null
+    - - field-rabbit
+      - battle
+      - ready
+      - monster.field-rabbit.ready
+      - v1.edit-2026-12-14_15-27-22-c401783e
+      - ready.down_left
+      - null
+      - '329.25'
+      - '1'
+      - null
+    - - field-rabbit
+      - field
+      - idle
+      - monster.field-rabbit.idle
+      - v1.edit-2026-12-13_21-05-02-07e1bba4
+      - idle.down_left
+      - 6
+      - '324.75'
+      - '1'
+      - null
+sprite_clip_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - frame_id
+    - duration_ms
+  rows:
+    - - monster.field-rabbit.attack
+      - v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.field-rabbit.attack
+      - v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6
+      - attack.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.field-rabbit.attack
+      - v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6
+      - attack.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.field-rabbit.attack
+      - v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6
+      - attack.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.field-rabbit.attack
+      - v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6
+      - attack.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.field-rabbit.attack
+      - v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6
+      - attack.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.field-rabbit.attack
+      - v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6
+      - attack.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.field-rabbit.attack
+      - v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6
+      - attack.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.field-rabbit.hurt
+      - v1.edit-2026-12-13_22-50-45-ed1e092b.edit-2026-12-13_22-58-15-ad53f28c.edit-2026-12-14_15-27-26-c963fba7
+      - hurt.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.field-rabbit.hurt
+      - v1.edit-2026-12-13_22-50-45-ed1e092b.edit-2026-12-13_22-58-15-ad53f28c.edit-2026-12-14_15-27-26-c963fba7
+      - hurt.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.field-rabbit.hurt
+      - v1.edit-2026-12-13_22-50-45-ed1e092b.edit-2026-12-13_22-58-15-ad53f28c.edit-2026-12-14_15-27-26-c963fba7
+      - hurt.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.field-rabbit.hurt
+      - v1.edit-2026-12-13_22-50-45-ed1e092b.edit-2026-12-13_22-58-15-ad53f28c.edit-2026-12-14_15-27-26-c963fba7
+      - hurt.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.field-rabbit.hurt
+      - v1.edit-2026-12-13_22-50-45-ed1e092b.edit-2026-12-13_22-58-15-ad53f28c.edit-2026-12-14_15-27-26-c963fba7
+      - hurt.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.field-rabbit.hurt
+      - v1.edit-2026-12-13_22-50-45-ed1e092b.edit-2026-12-13_22-58-15-ad53f28c.edit-2026-12-14_15-27-26-c963fba7
+      - hurt.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.field-rabbit.hurt
+      - v1.edit-2026-12-13_22-50-45-ed1e092b.edit-2026-12-13_22-58-15-ad53f28c.edit-2026-12-14_15-27-26-c963fba7
+      - hurt.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.field-rabbit.hurt
+      - v1.edit-2026-12-13_22-50-45-ed1e092b.edit-2026-12-13_22-58-15-ad53f28c.edit-2026-12-14_15-27-26-c963fba7
+      - hurt.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.field-rabbit.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 0
+      - down_left.0
+      - 167
+    - - monster.field-rabbit.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 1
+      - down_left.1
+      - 166
+    - - monster.field-rabbit.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 2
+      - down_left.2
+      - 167
+    - - monster.field-rabbit.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 3
+      - down_left.3
+      - 167
+    - - monster.field-rabbit.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 4
+      - down_left.4
+      - 166
+    - - monster.field-rabbit.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 5
+      - down_left.5
+      - 167
+    - - monster.field-rabbit.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 6
+      - down_left.6
+      - 167
+    - - monster.field-rabbit.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 7
+      - down_left.7
+      - 166
+    - - monster.field-rabbit.idle
+      - v1.edit-2026-12-13_21-05-02-07e1bba4
+      - idle.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.field-rabbit.idle
+      - v1.edit-2026-12-13_21-05-02-07e1bba4
+      - idle.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.field-rabbit.idle
+      - v1.edit-2026-12-13_21-05-02-07e1bba4
+      - idle.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.field-rabbit.idle
+      - v1.edit-2026-12-13_21-05-02-07e1bba4
+      - idle.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.field-rabbit.idle
+      - v1.edit-2026-12-13_21-05-02-07e1bba4
+      - idle.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.field-rabbit.idle
+      - v1.edit-2026-12-13_21-05-02-07e1bba4
+      - idle.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.field-rabbit.idle
+      - v1.edit-2026-12-13_21-05-02-07e1bba4
+      - idle.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.field-rabbit.idle
+      - v1.edit-2026-12-13_21-05-02-07e1bba4
+      - idle.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.field-rabbit.ready
+      - v1.edit-2026-12-14_15-27-22-c401783e
+      - ready.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.field-rabbit.ready
+      - v1.edit-2026-12-14_15-27-22-c401783e
+      - ready.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.field-rabbit.ready
+      - v1.edit-2026-12-14_15-27-22-c401783e
+      - ready.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.field-rabbit.ready
+      - v1.edit-2026-12-14_15-27-22-c401783e
+      - ready.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.field-rabbit.ready
+      - v1.edit-2026-12-14_15-27-22-c401783e
+      - ready.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.field-rabbit.ready
+      - v1.edit-2026-12-14_15-27-22-c401783e
+      - ready.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.field-rabbit.ready
+      - v1.edit-2026-12-14_15-27-22-c401783e
+      - ready.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.field-rabbit.ready
+      - v1.edit-2026-12-14_15-27-22-c401783e
+      - ready.down_left
+      - 7
+      - frame.7
+      - 166
+sprite_clips:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - clip_order
+    - action
+    - direction
+    - loop
+    - next_clip_id
+  rows:
+    - - monster.field-rabbit.attack
+      - v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
+    - - monster.field-rabbit.hurt
+      - v1.edit-2026-12-13_22-50-45-ed1e092b.edit-2026-12-13_22-58-15-ad53f28c.edit-2026-12-14_15-27-26-c963fba7
+      - hurt.down_left
+      - 0
+      - hurt
+      - down_left
+      - false
+      - null
+    - - monster.field-rabbit.idle
+      - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 0
+      - idle
+      - down_left
+      - true
+      - null
+    - - monster.field-rabbit.idle
+      - v1.edit-2026-12-13_21-05-02-07e1bba4
+      - idle.down_left
+      - 0
+      - idle
+      - down_left
+      - true
+      - null
+    - - monster.field-rabbit.ready
+      - v1.edit-2026-12-14_15-27-22-c401783e
+      - ready.down_left
+      - 0
+      - ready
+      - down_left
+      - true
+      - null
+sprite_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - frame_id
+    - frame_order
+    - rect_x
+    - rect_y
+    - width
+    - height
+    - anchor_x
+    - anchor_y
+  rows:
+    - - monster.field-rabbit.attack
+      - v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 385
+      - 423
+      - '190'
+      - '402'
+    - - monster.field-rabbit.attack
+      - v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6
+      - frame.1
+      - 1
+      - 385
+      - 0
+      - 377
+      - 368
+      - '204'
+      - '347'
+    - - monster.field-rabbit.attack
+      - v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6
+      - frame.2
+      - 2
+      - 762
+      - 0
+      - 370
+      - 406
+      - '200'
+      - '386'
+    - - monster.field-rabbit.attack
+      - v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6
+      - frame.3
+      - 3
+      - 1132
+      - 0
+      - 465
+      - 395
+      - '252'
+      - '406'
+    - - monster.field-rabbit.attack
+      - v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6
+      - frame.4
+      - 4
+      - 0
+      - 423
+      - 481
+      - 416
+      - '261'
+      - '427'
+    - - monster.field-rabbit.attack
+      - v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6
+      - frame.5
+      - 5
+      - 481
+      - 423
+      - 366
+      - 413
+      - '198'
+      - '392'
+    - - monster.field-rabbit.attack
+      - v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6
+      - frame.6
+      - 6
+      - 847
+      - 423
+      - 383
+      - 392
+      - '208'
+      - '371'
+    - - monster.field-rabbit.attack
+      - v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6
+      - frame.7
+      - 7
+      - 1230
+      - 423
+      - 396
+      - 423
+      - '215'
+      - '402'
+    - - monster.field-rabbit.hurt
+      - v1.edit-2026-12-13_22-50-45-ed1e092b.edit-2026-12-13_22-58-15-ad53f28c.edit-2026-12-14_15-27-26-c963fba7
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 378
+      - 426
+      - '175'
+      - '406'
+    - - monster.field-rabbit.hurt
+      - v1.edit-2026-12-13_22-50-45-ed1e092b.edit-2026-12-13_22-58-15-ad53f28c.edit-2026-12-14_15-27-26-c963fba7
+      - frame.1
+      - 1
+      - 378
+      - 0
+      - 354
+      - 410
+      - '192'
+      - '390'
+    - - monster.field-rabbit.hurt
+      - v1.edit-2026-12-13_22-50-45-ed1e092b.edit-2026-12-13_22-58-15-ad53f28c.edit-2026-12-14_15-27-26-c963fba7
+      - frame.2
+      - 2
+      - 732
+      - 0
+      - 372
+      - 404
+      - '202'
+      - '383'
+    - - monster.field-rabbit.hurt
+      - v1.edit-2026-12-13_22-50-45-ed1e092b.edit-2026-12-13_22-58-15-ad53f28c.edit-2026-12-14_15-27-26-c963fba7
+      - frame.3
+      - 3
+      - 1104
+      - 0
+      - 400
+      - 330
+      - '220'
+      - '310'
+    - - monster.field-rabbit.hurt
+      - v1.edit-2026-12-13_22-50-45-ed1e092b.edit-2026-12-13_22-58-15-ad53f28c.edit-2026-12-14_15-27-26-c963fba7
+      - frame.4
+      - 4
+      - 0
+      - 426
+      - 374
+      - 389
+      - '205'
+      - '368'
+    - - monster.field-rabbit.hurt
+      - v1.edit-2026-12-13_22-50-45-ed1e092b.edit-2026-12-13_22-58-15-ad53f28c.edit-2026-12-14_15-27-26-c963fba7
+      - frame.5
+      - 5
+      - 374
+      - 426
+      - 378
+      - 415
+      - '207'
+      - '394'
+    - - monster.field-rabbit.hurt
+      - v1.edit-2026-12-13_22-50-45-ed1e092b.edit-2026-12-13_22-58-15-ad53f28c.edit-2026-12-14_15-27-26-c963fba7
+      - frame.6
+      - 6
+      - 752
+      - 426
+      - 382
+      - 427
+      - '207'
+      - '406'
+    - - monster.field-rabbit.hurt
+      - v1.edit-2026-12-13_22-50-45-ed1e092b.edit-2026-12-13_22-58-15-ad53f28c.edit-2026-12-14_15-27-26-c963fba7
+      - frame.7
+      - 7
+      - 1134
+      - 426
+      - 388
+      - 427
+      - '211'
+      - '406'
+    - - monster.field-rabbit.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.0
+      - 0
+      - 0
+      - 0
+      - 444
+      - 444
+      - '245.5'
+      - '435'
+    - - monster.field-rabbit.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.1
+      - 1
+      - 444
+      - 0
+      - 443
+      - 444
+      - '239.5'
+      - '436'
+    - - monster.field-rabbit.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.2
+      - 2
+      - 887
+      - 0
+      - 443
+      - 444
+      - '230.5'
+      - '437'
+    - - monster.field-rabbit.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.3
+      - 3
+      - 1330
+      - 0
+      - 444
+      - 444
+      - '225.5'
+      - '437'
+    - - monster.field-rabbit.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.4
+      - 4
+      - 0
+      - 444
+      - 444
+      - 443
+      - '247.5'
+      - '405'
+    - - monster.field-rabbit.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.5
+      - 5
+      - 444
+      - 444
+      - 443
+      - 443
+      - '241.5'
+      - '405'
+    - - monster.field-rabbit.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.6
+      - 6
+      - 887
+      - 444
+      - 443
+      - 443
+      - '235.5'
+      - '407'
+    - - monster.field-rabbit.idle
+      - 2.imagegen-eight-frames.6fps
+      - down_left.7
+      - 7
+      - 1330
+      - 444
+      - 444
+      - 443
+      - '237'
+      - '406'
+    - - monster.field-rabbit.idle
+      - v1.edit-2026-12-13_21-05-02-07e1bba4
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 394
+      - 433
+      - '220'
+      - '360'
+    - - monster.field-rabbit.idle
+      - v1.edit-2026-12-13_21-05-02-07e1bba4
+      - frame.1
+      - 1
+      - 394
+      - 0
+      - 394
+      - 433
+      - '219'
+      - '360'
+    - - monster.field-rabbit.idle
+      - v1.edit-2026-12-13_21-05-02-07e1bba4
+      - frame.2
+      - 2
+      - 788
+      - 0
+      - 394
+      - 433
+      - '219'
+      - '360'
+    - - monster.field-rabbit.idle
+      - v1.edit-2026-12-13_21-05-02-07e1bba4
+      - frame.3
+      - 3
+      - 1182
+      - 0
+      - 394
+      - 433
+      - '220'
+      - '360'
+    - - monster.field-rabbit.idle
+      - v1.edit-2026-12-13_21-05-02-07e1bba4
+      - frame.4
+      - 4
+      - 0
+      - 433
+      - 394
+      - 425
+      - '219'
+      - '352'
+    - - monster.field-rabbit.idle
+      - v1.edit-2026-12-13_21-05-02-07e1bba4
+      - frame.5
+      - 5
+      - 394
+      - 433
+      - 394
+      - 425
+      - '219'
+      - '352'
+    - - monster.field-rabbit.idle
+      - v1.edit-2026-12-13_21-05-02-07e1bba4
+      - frame.6
+      - 6
+      - 788
+      - 433
+      - 394
+      - 425
+      - '220'
+      - '352'
+    - - monster.field-rabbit.idle
+      - v1.edit-2026-12-13_21-05-02-07e1bba4
+      - frame.7
+      - 7
+      - 1182
+      - 433
+      - 394
+      - 425
+      - '220'
+      - '352'
+    - - monster.field-rabbit.ready
+      - v1.edit-2026-12-14_15-27-22-c401783e
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 401
+      - 439
+      - '213'
+      - '409'
+    - - monster.field-rabbit.ready
+      - v1.edit-2026-12-14_15-27-22-c401783e
+      - frame.1
+      - 1
+      - 401
+      - 0
+      - 406
+      - 431
+      - '214.51'
+      - '407'
+    - - monster.field-rabbit.ready
+      - v1.edit-2026-12-14_15-27-22-c401783e
+      - frame.2
+      - 2
+      - 807
+      - 0
+      - 394
+      - 437
+      - '212.06'
+      - '411'
+    - - monster.field-rabbit.ready
+      - v1.edit-2026-12-14_15-27-22-c401783e
+      - frame.3
+      - 3
+      - 1201
+      - 0
+      - 396
+      - 436
+      - '213.49'
+      - '412'
+    - - monster.field-rabbit.ready
+      - v1.edit-2026-12-14_15-27-22-c401783e
+      - frame.4
+      - 4
+      - 0
+      - 439
+      - 391
+      - 436
+      - '212.5'
+      - '413'
+    - - monster.field-rabbit.ready
+      - v1.edit-2026-12-14_15-27-22-c401783e
+      - frame.5
+      - 5
+      - 391
+      - 439
+      - 393
+      - 438
+      - '213.49'
+      - '411'
+    - - monster.field-rabbit.ready
+      - v1.edit-2026-12-14_15-27-22-c401783e
+      - frame.6
+      - 6
+      - 784
+      - 439
+      - 396
+      - 431
+      - '213.99'
+      - '407'
+    - - monster.field-rabbit.ready
+      - v1.edit-2026-12-14_15-27-22-c401783e
+      - frame.7
+      - 7
+      - 1180
+      - 439
+      - 396
+      - 427
+      - '212.5'
+      - '403'
+sprite_markers:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - marker_type
+    - marker_order
+  rows: []
+sprite_profiles:
+  columns:
+    - profile_id
+    - actor_kind
+    - display_name
+    - artwork_direction
+    - retired
+  rows:
+    - - field-rabbit
+      - monster
+      - 들토끼
+      - down_left
+      - false
+sprite_sheet_versions:
+  columns:
+    - animation_id
+    - sheet_version
+    - image_id
+    - image_version
+    - metadata_path
+    - source_metadata
+    - metadata_sha256
+    - source_sha256
+    - fps
+    - has_markers
+  rows:
+    - - monster.field-rabbit.attack
+      - v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6
+      - sprite.monster.field-rabbit.attack.v2.image
+      - v2-edit-2026-12-13_22-57-54-260843d8-edit-2026-12-14_15-27-24-8b0f53a6
+      - assets/sprites/monsters/registered/field-rabbit/attack-v2/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 19
+        gameBodyHeight: 40
+        referenceBodyHeight: 324.75
+        registration:
+          managementId: sprite.monster.field-rabbit.attack.v2.source
+          sha256: 41e9726a2fec157c7e20a37285bde94061871866b50f4016cbf0b8235b8e4bf6
+          source:
+            repository: openai-playground
+          version: v2-edit-2026-12-13_22-57-54-260843d8-edit-2026-12-14_15-27-24-8b0f53a6
+        source: openai-playground
+      - 0984cf92d2790538945698901644bc0e3820f1e751d4017ab1a62afbff498729
+      - b05d08639deefa1288e0e6f5688b58b32a3a9238d41b1e160fdba13884a35658
+      - 6
+      - false
+    - - monster.field-rabbit.hurt
+      - v1.edit-2026-12-13_22-50-45-ed1e092b.edit-2026-12-13_22-58-15-ad53f28c.edit-2026-12-14_15-27-26-c963fba7
+      - sprite.monster.field-rabbit.hurt.v1.image
+      - v1-edit-2026-12-13_22-50-45-ed1e092b-edit-2026-12-13_22-58-15-ad53f28c-edit-2026-12-14_15-27-26-c963fba7
+      - assets/sprites/monsters/registered/field-rabbit/hurt-v1/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 25
+        gameBodyHeight: 40
+        referenceBodyHeight: 324.75
+        registration:
+          managementId: sprite.monster.field-rabbit.hurt.v1.source
+          sha256: 88a9e7a7367a82043931199fbf046a425571f83e264be88397e6aa86a9ae37bf
+          source:
+            repository: openai-playground
+          version: v1-edit-2026-12-13_22-50-45-ed1e092b-edit-2026-12-13_22-58-15-ad53f28c-edit-2026-12-14_15-27-26-c963fba7
+        source: openai-playground
+      - b3c08b3d4dc8fb48f646a8d9b01f2704327fea99d5ab5209ce567adfac73bbef
+      - 0a91fba84119b144fc355c7b8769b32332918df27311c098c4799e8a4c40d8bc
+      - 6
+      - false
+    - - monster.field-rabbit.idle
+      - 2.imagegen-eight-frames.6fps
+      - image.frontend.src.assets.monsters.standing-v1.field-rabbit-idle-v1.png
+      - rabbit-idle-eight-frames-v2
+      - assets/sprites/monsters/standing-v1/down-left-v1/field-rabbit-idle-v1.animation.json
+      - gameBodyHeight: 40
+        referenceBodyHeight: 333.0
+        registration:
+          managementId: sprite.source.monster.field-rabbit.idle
+          sha256: 9ed444496ff2a16b5b52ffb51642f386dd144cff3ea474f2b93dfb1f765374a6
+          source:
+            animationId: monster.field-rabbit.idle
+            referenceAnimationId: monster.field-rabbit.idle
+            repository: slime-assets
+          version: v1
+      - 47b0c16f9cdf87b7c2428ea9965fab5b406dcf81ab3fb43935c59d1091932a8f
+      - 1c4de3ca28232d80af92c659f81a444e71d383fcc4b23f69a61e262d00a5de01
+      - 6
+      - false
+    - - monster.field-rabbit.idle
+      - v1.edit-2026-12-13_21-05-02-07e1bba4
+      - sprite.monster.field-rabbit.idle.v1.image
+      - v1-edit-2026-12-13_21-05-02-07e1bba4
+      - assets/sprites/monsters/registered/field-rabbit/idle-v1/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 180
+        fieldShadow:
+          height: 0.55
+          kind: ground
+          width: 1.1
+        gameBodyHeight: 40
+        referenceBodyHeight: 324.75
+        registration:
+          managementId: sprite.monster.field-rabbit.idle.v1.source
+          sha256: 8fe956d863593a28f6cdc4f6f97b818dd5705b4f4c372c0a67516c8a6217f13c
+          source:
+            repository: openai-playground
+          version: v1-field-v1-ratio2-v1-anchor-v1-edit-2026-12-13_21-05-02-07e1bba4
+        source: openai-playground
+      - 0495b23fc00a9b6c43f210a85f1ad686af7d3dd2d292e23894cfe63a63b3d089
+      - 19753705994c7979a20a2af295223c30647b30cb5d08636174822a08d71cfd79
+      - 6
+      - false
+    - - monster.field-rabbit.ready
+      - v1.edit-2026-12-14_15-27-22-c401783e
+      - sprite.monster.field-rabbit.ready.v1.image
+      - v1-edit-2026-12-14_15-27-22-c401783e
+      - assets/sprites/monsters/registered/field-rabbit/ready-v1/sheet.animation.json
+      - registration:
+          managementId: sprite.monster.field-rabbit.ready.v1.source
+          sha256: f77ff7819bd217b7bc2eba2eb7ca0a1d39bdca4e7dc456af690d9e4c744f5fd3
+          source:
+            repository: openai-playground
+          version: v1-edit-2026-12-14_15-27-22-c401783e
+        source: openai-playground
+      - 92876a21f64f23f0e9da3bf37d71b55559b86521063c6c7124fe1b71d4449f9a
+      - d355e9c18636717891e72e3e83c39a4e3d4c59b87c78a3ac5266b94d21a1ffdc
+      - 6
+      - false
