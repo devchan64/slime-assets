@@ -49,6 +49,31 @@ terrain/battlefields/boar-ridge-field-5.yaml:
       - 6
     - - 9
       - 5
+    groundOverrides:
+    - position:
+        column: 7
+        row: 6
+      textureKey: grass
+    - position:
+        column: 8
+        row: 6
+      textureKey: grass
+    - position:
+        column: 8
+        row: 7
+      textureKey: grass
+    - position:
+        column: 5
+        row: 9
+      textureKey: grass
+    - position:
+        column: 5
+        row: 10
+      textureKey: grass
+    - position:
+        column: 6
+        row: 10
+      textureKey: grass
     name: 강모 능선 · 관목이 있는 능선길 5
     objects:
     - blockedCells:
@@ -70,7 +95,7 @@ terrain/battlefields/boar-ridge-field-5.yaml:
         column: 7
         row: 6
       role: obstacle
-      textureKey: dry-shrub-variant-1-v1
+      textureKey: orchard-chunky-dryshrub-v1
     - blockedCells:
       - - 5
         - 9
@@ -80,7 +105,7 @@ terrain/battlefields/boar-ridge-field-5.yaml:
         column: 5
         row: 9
       role: obstacle
-      textureKey: stump-variant-1-v1
+      textureKey: berry-shrub-v1
     - id: ridge-scenery-1
       kind: decoration
       position:
@@ -122,11 +147,11 @@ terrain/battlefields/boar-ridge-field-5.yaml:
     - RRRlllglgRRR
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.boar-ridge-field-5
-  revision: 7
+  revision: 8
 registrations:
 - managementId: config.terrain.battlefields.boar-ridge-field-5
   path: assets/maps/terrain/battlefields/boar-ridge-field-5.yaml
-  sha256: 13f6f766d879fb5d885dc248fbce5c67d9441737e6daa00ba0449dd6d5ba1daa
+  sha256: 0eca6738321206c3551fbf49d7e1d50477815cc875daf12a67504e4b2aaa836d
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/boar-ridge-field-5.yaml

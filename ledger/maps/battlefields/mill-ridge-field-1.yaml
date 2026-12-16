@@ -357,7 +357,7 @@ terrain/battlefields/mill-ridge-field-1.yaml:
     - position:
         column: 8
         row: 6
-      textureKey: ash
+      textureKey: grass
     - position:
         column: 9
         row: 6
@@ -405,7 +405,7 @@ terrain/battlefields/mill-ridge-field-1.yaml:
     - position:
         column: 8
         row: 7
-      textureKey: ash
+      textureKey: grass
     - position:
         column: 9
         row: 7
@@ -627,23 +627,15 @@ terrain/battlefields/mill-ridge-field-1.yaml:
     - blockedCells:
       - - 7
         - 6
+      - - 8
+        - 6
       id: mill-ridge-obstacle-2
       kind: decoration
       position:
         column: 7
         row: 6
       role: obstacle
-      textureKey: field-mill-ridge-weathered-stones-4-v1
-    - blockedCells:
-      - - 8
-        - 6
-      id: mill-ridge-obstacle-3
-      kind: decoration
-      position:
-        column: 8
-        row: 6
-      role: obstacle
-      textureKey: field-mill-ridge-worn-millstone-1-v1
+      textureKey: mill-ridge-weathered-rock-v1
     - id: mill-ridge-scenery-1
       kind: decoration
       position:
@@ -685,11 +677,11 @@ terrain/battlefields/mill-ridge-field-1.yaml:
     - BBBBCCCCCCCC
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.mill-ridge-field-1
-  revision: 8
+  revision: 9
 registrations:
 - managementId: config.terrain.battlefields.mill-ridge-field-1
   path: assets/maps/terrain/battlefields/mill-ridge-field-1.yaml
-  sha256: ea12387eeadf65143baf3af7bea96627ef7dfb44bf7d838e22bce7a1af7ad9bf
+  sha256: aa63412743434485a2ff33b2180b858621f8015376b6299717a04006e9da32b3
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/mill-ridge-field-1.yaml
