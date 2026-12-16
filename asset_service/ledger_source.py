@@ -73,7 +73,9 @@ class AssetLedgerSource:
         if set(current_property_document) != {'managementId', 'data'}:
             raise ValueError('공용 속성 원장 필드 오류')
         current_property_records = current_property_document['data']
-        current_registry_document = current_ledger_source.read_ledger_document('asset-registry.yaml')
+        from asset_service.registrations import read_catalog
+        current_ledger_source.read_ledger_bytes('ledger/manifest.yaml')
+        current_registry_document = read_catalog(current_ledger_source.current_repository_root)
         if set(current_registry_document) != {'schema_version', 'assets'} or current_registry_document['schema_version'] != 1 or not isinstance(current_registry_document['assets'], list):
             raise ValueError('에셋 등록부 필드·버전·자료형 오류')
         current_registry_records = {}

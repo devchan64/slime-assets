@@ -2868,3 +2868,119 @@ sprite_sheet_versions:
       - 28a301e55c33af4a4756b83c8507ee887958ec6e0a03449d33814e74821d8307
       - 6
       - true
+registrations:
+- image: original
+  managementId: image.character.default.idle-v6.sheet
+  source:
+    operation: 라이트아머 대기 26프레임, 6fps, 2px 경계 보존 및 내부 누락 보완, 공통 앵커 (257, 722), 외곽 2~8px 알파 감쇠
+    path: assets/characters/default/animations/light-leather/idle/idle-26frames-v1.png
+    previous_sha256: f7c7f1d24136747a2274b8027fdf374b22663ef326e1b3d3b7901316cde0074a
+    previous_version: light-leather-idle-19frames-v1-edit-2026-12-13_18-14-31-fdc8c1a4-edit-2026-12-13_18-14-47-1026e512
+    repository: slime-assets
+  version: light-leather-idle-26frames-v1-edit-2026-12-16_13-33-29-bfdd24f7
+- image: original
+  managementId: image.character.default.light-leather.boxing-v1
+  source:
+    operation: 라이트아머 적용 및 8프레임 접지 앵커 정렬
+    path: baseline/player/default/default-boxing-8frames-v1.png
+    repository: slime-workflow
+  version: boxing-light-armor-20261112-v1-edit-2026-11-12_23-33-13-a056a339-edit-2026-12-13_21-23-43-5f3d3027
+- frontend_path: src/assets/characters/default/rest-v2/rest-v2.png
+  image: original
+  managementId: image.frontend.src.assets.characters.character-default-white-shirt-rest-v2.rest-v2.png
+  source:
+    generationId: 2026-12-15_07-00-40-c6bb6181
+    operation: 라이트아머 휴식 영상의 6fps 레이어 분리 시트 채택
+    repository: slime-workflow
+  version: light-armor-rest-32frames-v1-edit-2026-12-16_13-30-45-6cd128d2
+- frontend_path: src/assets/characters/default/cutins/default-punch-v1.png
+  managementId: image.frontend.src.assets.cutins.characters.default-punch-v1.png
+  path: assets/characters/default/battle-cutins/default-punch-v1.png
+  sha256: a62577881f3ccbead5890553750f461015b1b519664a3f1d0782891c1dceaa1b
+  source:
+    commit: 5ae07ea2f4b69c1a7376967d8dea450f72569936
+    lifecycle_status: retired
+    path: src/assets/characters/default/cutins/default-punch-v1.png
+    repository: slime-frontend
+    retirement_reason: 전투 컷인 시스템 폐기에 따라 신규 제작 및 런타임 사용 종료
+  version: 2.512px
+- managementId: sprite.animation.characters.default.light-leather.boxing-v1
+  sheet:
+  - character.default.light-leather.boxing
+  - boxing-light-armor-20261112-v1.edit-2026-11-12_23-33-13-a056a339.edit-2026-12-13_21-23-43-5f3d3027
+  source:
+    operation: 라이트아머 적용 및 8프레임 접지 앵커 정렬
+    path: baseline/player/default/default-boxing-8frames-v1.png
+    repository: slime-workflow
+  version: boxing-light-armor-20261112-v1-edit-2026-11-12_23-33-13-a056a339-edit-2026-12-13_21-23-43-5f3d3027
+- managementId: sprite.animation.characters.default.light-leather.longsword-ready.v1
+  sheet:
+  - character.default.light-leather.longsword-ready
+  - v1
+  source:
+    operation: 사용자 선택 라이트아머 롱소드 준비 자세 15프레임 반복 시트
+    path: assets/characters/default/animations/light-leather/longsword-ready/ready-v1.png
+    repository: slime-assets
+  version: v1
+- managementId: sprite.animation.characters.default.light-leather.longsword-slash.v1
+  sheet:
+  - character.default.light-leather.longsword-slash
+  - v1.edit-2026-12-13_21-24-11-16eebe7f
+  source:
+    commit: af1c8bc1422c2921e2377fccb91511ea025fbc58
+    operation: 사용자 선택 베기 시트의 프레임 크롭 및 앵커 정렬
+    path: baseline/player/default/sprite-sheets/default-longsword-slash-return-left-12fps-v1-p01.png
+    repository: slime-workflow
+  version: v1-edit-2026-12-13_21-24-11-16eebe7f
+- managementId: sprite.animation.characters.default.light-leather.walk-cropped.v1
+  sheet:
+  - character.default.light-leather.walk-cropped
+  - light-leather-walk-9frames-v1
+  source:
+    operation: 라이트아머 걷기 9프레임 투명 시트, 8·9번 부츠 원본 기반 복원, 외곽 2~8px 알파 감쇠
+    path: baseline/player/default/sprite-sheets/default-walk-front-right-38frames-v1.png
+    repository: slime-workflow
+  version: light-leather-walk-9frames-v1
+- image: dimensions
+  managementId: sprite.image.characters.default.light-leather.longsword-ready.v1
+  source:
+    operation: 사용자 선택 라이트아머 롱소드 준비 자세 15프레임 반복 시트
+    path: assets/characters/default/animations/light-leather/longsword-ready/ready-v1.png
+    repository: slime-assets
+  version: v1
+- image: dimensions
+  managementId: sprite.image.characters.default.light-leather.longsword-slash.v1
+  source:
+    commit: af1c8bc1422c2921e2377fccb91511ea025fbc58
+    operation: 사용자 선택 베기 시트의 프레임 크롭 및 앵커 정렬
+    path: baseline/player/default/sprite-sheets/default-longsword-slash-return-left-12fps-v1-p01.png
+    repository: slime-workflow
+  version: v1-edit-2026-12-13_21-24-11-16eebe7f
+- image: dimensions
+  managementId: sprite.image.characters.default.light-leather.walk-cropped.v1
+  source:
+    operation: 라이트아머 걷기 9프레임 투명 시트, 8·9번 부츠 원본 기반 복원, 외곽 2~8px 알파 감쇠
+    path: baseline/player/default/sprite-sheets/default-walk-front-right-38frames-v1.png
+    repository: slime-workflow
+  version: light-leather-walk-9frames-v1
+- managementId: sprite.metadata.characters.default.idle-v6.anchor-v3
+  sheet:
+  - character.default.white-shirt.idle
+  - light-leather-idle-26frames-v1.edit-2026-12-16_13-33-29-bfdd24f7
+  source:
+    operation: 라이트아머 대기 26프레임, 6fps, 2px 경계 보존 및 내부 누락 보완, 공통 앵커 (257, 722), 외곽 2~8px 알파 감쇠
+    path: assets/characters/default/animations/light-leather/idle/idle-26frames-v1.png
+    previous_sha256: 14da5a72f7a619203835aa54612c6560c239eb30ee3626ed5712f58e82dc659b
+    previous_version: light-leather-idle-19frames-v1-edit-2026-12-13_18-14-31-fdc8c1a4-edit-2026-12-13_18-14-47-1026e512
+    repository: slime-assets
+  version: light-leather-idle-26frames-v1-edit-2026-12-16_13-33-29-bfdd24f7
+- frontend_path: src/assets/characters/default/rest-v2/rest-v2.animation.json
+  managementId: sprite.metadata.characters.default.rest-v2.rest-v2.animation.json
+  sheet:
+  - character.default.white-shirt.rest
+  - light-armor-rest-32frames-v1.edit-2026-12-16_13-30-45-6cd128d2
+  source:
+    generationId: 2026-12-15_07-00-40-c6bb6181
+    operation: 라이트아머 휴식 영상의 6fps 레이어 분리 시트 채택
+    repository: slime-workflow
+  version: light-armor-rest-32frames-v1-edit-2026-12-16_13-30-45-6cd128d2

@@ -945,3 +945,79 @@ sprite_sheet_versions:
       - 2da92985ce75e9a7e978cd61673721b0da421cf6ada9d583fffe7a542ed5f422
       - 6
       - false
+registrations:
+- frontend_path: src/assets/monsters/standing-v1/reed-crawler-idle-v1.png
+  image: original
+  managementId: image.frontend.src.assets.monsters.standing-v1.reed-crawler-idle-v1.png
+  source:
+    fps: 8
+    frames: 8
+    generationId: reed-crawler-idle-v1-imagegen/2026-09-30_23-50-50
+    generator: imagegen
+    previousSha256: 5025646a7340a0bdde43c0043a4154a3fa40f7cab3101560ad6b13959107a87e
+    referenceSha256: 5025646a7340a0bdde43c0043a4154a3fa40f7cab3101560ad6b13959107a87e
+    repository: slime-workflow
+  version: reed-crawler-idle-v1-eight-frames-v2
+- frontend_path: src/assets/monsters/standing-v1/reed-crawler-idle-v1.animation.json
+  managementId: sprite.metadata.monsters.standing-v1.reed-crawler-idle-v1.animation.json
+  sheet:
+  - monster.reed-crawler.idle
+  - 2.imagegen-eight-frames.6fps
+  source:
+    fps: 8
+    frames: 8
+    generationId: reed-crawler-idle-v1-imagegen/2026-09-30_23-50-50
+    generator: imagegen
+    playback_fps: 6
+    previousSha256: d44d02de48bbf906e2eec982d7a6d096c4b15cad50271d4caa31fabc7f09ac5d
+    referenceSha256: 5025646a7340a0bdde43c0043a4154a3fa40f7cab3101560ad6b13959107a87e
+    repository: slime-workflow
+  version: reed-crawler-idle-v1-eight-frames-v2-6fps
+- managementId: sprite.monster.reed-crawler.attack.v3.animation
+  sheet:
+  - monster.reed-crawler.attack
+  - v3.edit-2026-12-13_22-26-55-8ce2c999.edit-2026-12-14_15-27-49-f8cafefd
+  source:
+    repository: openai-playground
+  version: v3-edit-2026-12-13_22-26-55-8ce2c999-edit-2026-12-14_15-27-49-f8cafefd
+- image: original
+  managementId: sprite.monster.reed-crawler.attack.v3.image
+  source:
+    repository: openai-playground
+  version: v3-edit-2026-12-13_22-26-55-8ce2c999-edit-2026-12-14_15-27-49-f8cafefd
+- managementId: sprite.monster.reed-crawler.hurt.v1.animation
+  sheet:
+  - monster.reed-crawler.hurt
+  - v1.edit-2026-12-14_15-27-52-30c4a279
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-14_15-27-52-30c4a279
+- image: original
+  managementId: sprite.monster.reed-crawler.hurt.v1.image
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-14_15-27-52-30c4a279
+- managementId: sprite.monster.reed-crawler.idle.v1.animation
+  sheet:
+  - monster.reed-crawler.idle
+  - v1.placement-v1
+  source:
+    repository: openai-playground
+  version: v1-placement-v1
+- image: original
+  managementId: sprite.monster.reed-crawler.idle.v1.image
+  source:
+    repository: openai-playground
+  version: v1
+- managementId: sprite.monster.reed-crawler.ready.v1.animation
+  sheet:
+  - monster.reed-crawler.ready
+  - v1.edit-2026-12-14_15-27-47-7c6a6edf
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-14_15-27-47-7c6a6edf
+- image: original
+  managementId: sprite.monster.reed-crawler.ready.v1.image
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-14_15-27-47-7c6a6edf

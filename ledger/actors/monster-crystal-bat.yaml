@@ -948,3 +948,73 @@ sprite_sheet_versions:
       - 80b9185d96b436503b7b46fc60c0b55b588004236587ad89d0bc89b000fcf01e
       - 6
       - false
+registrations:
+- image: original
+  managementId: image.monsters.crystal-bat.idle
+  source:
+    fps: 8
+    frames: 8
+    generationId: new-monster-species/2026-10-01_11-53-13/crystal-bat
+    generator: imagegen
+    repository: slime-workflow
+  version: v1
+- managementId: sprite.metadata.monsters.crystal-bat.idle
+  sheet:
+  - monster.crystal-bat.idle
+  - 1.imagegen-eight-frames.6fps
+  source:
+    fps: 8
+    frames: 8
+    generationId: new-monster-species/2026-10-01_11-53-13/crystal-bat
+    generator: imagegen
+    playback_fps: 6
+    repository: slime-workflow
+  version: v1-6fps
+- managementId: sprite.monster.crystal-bat.attack.v2.animation
+  sheet:
+  - monster.crystal-bat.attack
+  - v2.edit-2026-12-13_22-24-44-dcbd1e24.edit-2026-12-14_15-27-11-52690df4
+  source:
+    repository: openai-playground
+  version: v2-edit-2026-12-13_22-24-44-dcbd1e24-edit-2026-12-14_15-27-11-52690df4
+- image: original
+  managementId: sprite.monster.crystal-bat.attack.v2.image
+  source:
+    repository: openai-playground
+  version: v2-edit-2026-12-13_22-24-44-dcbd1e24-edit-2026-12-14_15-27-11-52690df4
+- managementId: sprite.monster.crystal-bat.hurt.v1.animation
+  sheet:
+  - monster.crystal-bat.hurt
+  - v1.edit-2026-12-14_15-27-13-171aa203
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-14_15-27-13-171aa203
+- image: original
+  managementId: sprite.monster.crystal-bat.hurt.v1.image
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-14_15-27-13-171aa203
+- managementId: sprite.monster.crystal-bat.idle.v1.animation
+  sheet:
+  - monster.crystal-bat.idle
+  - v1.placement-v1
+  source:
+    repository: openai-playground
+  version: v1-placement-v1
+- image: original
+  managementId: sprite.monster.crystal-bat.idle.v1.image
+  source:
+    repository: openai-playground
+  version: v1
+- managementId: sprite.monster.crystal-bat.ready.v1.animation
+  sheet:
+  - monster.crystal-bat.ready
+  - v1.edit-2026-12-14_15-27-10-7b0f5ff2
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-14_15-27-10-7b0f5ff2
+- image: original
+  managementId: sprite.monster.crystal-bat.ready.v1.image
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-14_15-27-10-7b0f5ff2

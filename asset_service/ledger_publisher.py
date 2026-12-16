@@ -1,6 +1,8 @@
 """커밋된 테이블 변경을 읽어 검증된 원장 세대만 게시한다."""
 from contextlib import contextmanager
 import ctypes
+from copy import deepcopy
+from asset_service.registrations import TABLE, attach_sections
 import fcntl
 import json
 import os
@@ -136,7 +138,7 @@ def export_committed_tables(current_connection_factory, current_repository_root)
                     raise ValueError('Git 원장이 변경되었습니다. DB와 병합한 뒤 출력하세요.')
             if not previous_table_descriptors:
                 current_dirty_tables = set(PUBLIC_TABLE_LAYOUTS)
-            updated_table_descriptors = previous_table_descriptors.copy()
+            updated_table_descriptors = deepcopy(previous_table_descriptors)
             updated_file_bytes = {}
             if current_dirty_tables & ACTOR_TABLE_NAMES:
                 current_actor_descriptors,current_actor_files = build_actor_files({
@@ -150,17 +152,25 @@ def export_committed_tables(current_connection_factory, current_repository_root)
                     for current_table_name in MAP_TABLE_NAMES})
                 updated_table_descriptors.update(current_map_descriptors)
                 updated_file_bytes.update(current_map_files)
-            for current_table_name in sorted(current_dirty_tables - ACTOR_TABLE_NAMES - MAP_TABLE_NAMES):
+            for current_table_name in sorted(current_dirty_tables - ACTOR_TABLE_NAMES - MAP_TABLE_NAMES - {TABLE}):
                 current_table_records = read_public_table(current_database_connection, current_table_name)
                 current_table_descriptor, current_table_files = build_table_files(current_table_name, current_table_records)
                 updated_table_descriptors[current_table_name] = current_table_descriptor
                 updated_file_bytes.update(current_table_files)
+            registrations = read_public_table(current_database_connection, TABLE)
+            if TABLE in current_dirty_tables and registrations:
+                from asset_service.registration_store import reference_tables
+                from asset_service.registrations import expand_entries, split_entries
+                references = reference_tables(current_database_connection)
+                if split_entries(expand_entries(registrations, references), references) != registrations:
+                    raise ValueError('등록 정보 소유자 또는 참조 불일치')
+            attach_sections(current_ledger_root, updated_table_descriptors, updated_file_bytes, registrations)
             if current_dirty_tables.intersection({'image_versions','effect_assets','sprite_sheet_versions','sprite_frames',
                                                   'sprite_clips','sprite_clip_frames','sprite_markers'}):
                 from asset_service.ledger_import import collect_source_hashes, verify_sprite_tables
                 from asset_service.table_ledger import IMMUTABLE_TABLE_NAMES
                 current_source_tables = {current_table_name:read_public_table(current_database_connection,current_table_name)
-                    for current_table_name in IMMUTABLE_TABLE_NAMES | {'effect_assets'}}
+                    for current_table_name in IMMUTABLE_TABLE_NAMES | {'effect_assets', TABLE}}
                 collect_source_hashes(current_repository_root,current_source_tables)
                 verify_sprite_tables(current_repository_root,current_source_tables)
             publish_table_files(current_repository_root, current_lock_directory, previous_table_descriptors,

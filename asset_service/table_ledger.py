@@ -7,6 +7,7 @@ import re
 from textwrap import indent
 
 from psycopg import sql
+from asset_service.registrations import CATALOG, TABLE, split_file, read_rows
 from asset_service.map_ledger import MAP_FILE_PATTERN, MAP_TABLE_NAMES, decode_map_files, encode_map_files
 from asset_service.ledger_yaml import dump_yaml, load_yaml, table_yaml, table_rows
 
@@ -16,6 +17,7 @@ from asset_service.content_snapshots import PUBLIC_ASSET_METADATA_FIELDS
 
 # 앞쪽 열이 기본키이고 테이블 순서는 부모 → 자식이다. 새 DB 열은 검토 전까지 공개하지 않는다.
 PUBLIC_TABLE_LAYOUTS = {
+    TABLE: (2, 'management_id version owner_file document'),
     'asset_types': (1, 'asset_type display_name'),
     'image_versions': (2, 'image_id image_version source_path image_sha256 image_width image_height published_path'),
     'billboard_assets': (1, 'asset_id asset_type display_name image_id image_version asset_revision retired metadata'),
@@ -158,7 +160,7 @@ def load_map_tables(current_ledger_root, current_table_descriptors):
         current_file_bytes = resolve_ledger_path(current_ledger_root, current_file_name).read_bytes()
         if hash_ledger_bytes(current_file_bytes) != current_file_hash:
             raise ValueError('맵 원장 해시 불일치 ' + current_file_name)
-        current_map_files[current_file_name] = current_file_bytes
+        current_map_files[current_file_name] = split_file(current_file_bytes)[0]
     current_map_tables = decode_map_files(current_map_files)
     current_map_descriptors = describe_map_tables(current_map_tables)
     current_map_descriptors['map_documents']['files'] = current_file_hashes
@@ -270,6 +272,8 @@ def read_ledger_manifest(current_ledger_root):
         if not isinstance(descriptor, dict) or set(descriptor) != {'files', 'sha256', 'count'} or type(descriptor['count']) != int or descriptor['count'] < 0 or not isinstance(descriptor['files'], dict):
             raise ValueError('원장 테이블 설명 오류')
         expected_files = set() if name.startswith('sprite_') else {name + '.yaml'}
+        if name == TABLE:
+            expected_files = {path for path in descriptor['files'] if CATALOG.fullmatch(path)}
         if name in MAP_TABLE_NAMES and uses_map_files(current_table_descriptors):
             expected_files = {current_file_name for current_file_name in descriptor['files']
                               if name == 'map_documents' and MAP_FILE_PATTERN.fullmatch(current_file_name)}
@@ -282,6 +286,8 @@ def read_ledger_manifest(current_ledger_root):
         raise ValueError('원장 manifest 버전·해시 불일치')
     for current_table_name, current_table_descriptor in current_table_descriptors.items():
         for current_file_name in current_table_descriptor['files']:
+            if current_table_name == TABLE and CATALOG.fullmatch(current_file_name):
+                continue
             if current_table_name == 'map_documents' and MAP_FILE_PATTERN.fullmatch(current_file_name):
                 continue
             if current_table_name in ACTOR_TABLE_NAMES and ACTOR_FILE_PATTERN.fullmatch(current_file_name):
@@ -292,12 +298,15 @@ def read_ledger_manifest(current_ledger_root):
 
 
 def load_actor_tables(current_ledger_root, current_descriptors):
+    body_hashes = {}
     current_actor_rows = {current_table_name:{} for current_table_name in ACTOR_TABLE_NAMES}
     for current_file_name,current_file_hash in current_descriptors['image_versions']['files'].items():
         current_file_bytes = resolve_ledger_path(current_ledger_root,current_file_name).read_bytes()
         if hash_ledger_bytes(current_file_bytes)!=current_file_hash:
             raise ValueError('캐릭터 원장 파일 해시 불일치 '+current_file_name)
-        current_actor_document = load_yaml(current_file_bytes)
+        body = split_file(current_file_bytes)[0]
+        body_hashes[current_file_name] = hash_ledger_bytes(body)
+        current_actor_document = load_yaml(body)
         if current_file_name=='image_versions.yaml':
             current_actor_document = {'image_versions':current_actor_document}
         expected = {'image_versions'} if current_file_name == 'image_versions.yaml' else ACTOR_TABLE_NAMES
@@ -315,13 +324,19 @@ def load_actor_tables(current_ledger_root, current_descriptors):
                 if current_record_key in current_actor_rows[current_table_name]:
                     raise ValueError('캐릭터 원장 행 중복')
                 current_actor_rows[current_table_name][current_record_key] = current_row_values
-    if build_actor_files(current_actor_rows)[0]!={current_table_name:current_descriptors[current_table_name]
-                                                 for current_table_name in ACTOR_TABLE_NAMES}:
+    expected_descriptors = {name: dict(current_descriptors[name], files={
+        path: body_hashes[path] for path in current_descriptors[name]['files']}) for name in ACTOR_TABLE_NAMES}
+    if build_actor_files(current_actor_rows)[0] != expected_descriptors:
         raise ValueError('캐릭터 원장 소유자·해시·행 수 불일치')
     return current_actor_rows
 
 
 def load_ledger_table(current_ledger_root, current_table_name, current_table_descriptor):
+    if current_table_name == TABLE:
+        descriptors = read_ledger_manifest(current_ledger_root)
+        if descriptors[TABLE] != current_table_descriptor:
+            raise ValueError('등록 원장 세대 변경')
+        return read_rows(current_ledger_root, {'actors': {}, 'tables': descriptors})[0]
     if current_table_name in MAP_TABLE_NAMES and current_table_name + '.yaml' not in current_table_descriptor['files']:
         current_descriptors = read_ledger_manifest(current_ledger_root)
         if current_descriptors[current_table_name] != current_table_descriptor:
@@ -338,7 +353,9 @@ def load_ledger_table(current_ledger_root, current_table_name, current_table_des
         current_file_bytes = resolve_ledger_path(current_ledger_root, current_file_name).read_bytes()
         if hash_ledger_bytes(current_file_bytes) != expected_file_hash:
             raise ValueError('원장 파일 해시 불일치 ' + current_file_name)
-        for current_row_values in table_rows(current_file_bytes, PUBLIC_TABLE_LAYOUTS[current_table_name][1].split()):
+        body = split_file(current_file_bytes)[0]
+        current_table_descriptor = dict(current_table_descriptor, files={current_file_name: hash_ledger_bytes(body)})
+        for current_row_values in table_rows(body, PUBLIC_TABLE_LAYOUTS[current_table_name][1].split()):
             current_primary_key = tuple(current_row_values[:current_key_length])
             if current_primary_key in current_table_records:
                 raise ValueError('원장 기본키 중복 ' + current_file_name)

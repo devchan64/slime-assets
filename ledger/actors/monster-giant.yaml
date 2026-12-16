@@ -953,3 +953,79 @@ sprite_sheet_versions:
       - 45d4178e8114ae5b259e0667c7cdc83f77713afac160a08744b6aef49c9df982
       - 6
       - false
+registrations:
+- frontend_path: src/assets/monsters/standing-v1/giant-idle-v1.png
+  image: original
+  managementId: image.frontend.src.assets.monsters.standing-v1.giant-idle-v1.png
+  source:
+    fps: 8
+    frames: 8
+    generationId: giant-idle-v1-imagegen/2026-09-30_23-50-46
+    generator: imagegen
+    previousSha256: e254d0751cfd5d37a07db1213b93a3f6d305f62eea14c2e4f8bb04c2974dfcbe
+    referenceSha256: e254d0751cfd5d37a07db1213b93a3f6d305f62eea14c2e4f8bb04c2974dfcbe
+    repository: slime-workflow
+  version: giant-idle-v1-eight-frames-v2
+- frontend_path: src/assets/monsters/standing-v1/giant-idle-v1.animation.json
+  managementId: sprite.metadata.monsters.standing-v1.giant-idle-v1.animation.json
+  sheet:
+  - monster.giant.idle
+  - 2.imagegen-eight-frames.6fps
+  source:
+    fps: 8
+    frames: 8
+    generationId: giant-idle-v1-imagegen/2026-09-30_23-50-46
+    generator: imagegen
+    playback_fps: 6
+    previousSha256: ce0dd8df57cf28a8541dec46502cd2e06ffac85c06916b1760ca2c0480da2d1e
+    referenceSha256: e254d0751cfd5d37a07db1213b93a3f6d305f62eea14c2e4f8bb04c2974dfcbe
+    repository: slime-workflow
+  version: giant-idle-v1-eight-frames-v2-6fps
+- managementId: sprite.monster.giant.attack.v3.animation
+  sheet:
+  - monster.giant.attack
+  - v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754
+  source:
+    repository: openai-playground
+  version: v3-edit-2026-12-13_22-24-12-8c914d6c-edit-2026-12-14_15-27-30-34e032a3-edit-2026-12-14_21-48-45-bd4670b4-edit-2026-12-14_22-05-34-2510c754
+- image: original
+  managementId: sprite.monster.giant.attack.v3.image
+  source:
+    repository: openai-playground
+  version: v3-edit-2026-12-13_22-24-12-8c914d6c-edit-2026-12-14_15-27-30-34e032a3-edit-2026-12-14_21-48-45-bd4670b4-edit-2026-12-14_22-05-34-2510c754
+- managementId: sprite.monster.giant.hurt.v1.animation
+  sheet:
+  - monster.giant.hurt
+  - v1.edit-2026-12-14_15-27-32-fedde685.edit-2026-12-14_21-49-16-569f65d3.edit-2026-12-14_22-05-55-66fc836f
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-14_15-27-32-fedde685-edit-2026-12-14_21-49-16-569f65d3-edit-2026-12-14_22-05-55-66fc836f
+- image: original
+  managementId: sprite.monster.giant.hurt.v1.image
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-14_15-27-32-fedde685-edit-2026-12-14_21-49-16-569f65d3-edit-2026-12-14_22-05-55-66fc836f
+- managementId: sprite.monster.giant.idle.v1.animation
+  sheet:
+  - monster.giant.idle
+  - v1.placement-v1
+  source:
+    repository: openai-playground
+  version: v1-placement-v1
+- image: original
+  managementId: sprite.monster.giant.idle.v1.image
+  source:
+    repository: openai-playground
+  version: v1
+- managementId: sprite.monster.giant.ready.v1.animation
+  sheet:
+  - monster.giant.ready
+  - v1.edit-2026-12-14_15-27-28-d17bf771
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-14_15-27-28-d17bf771
+- image: original
+  managementId: sprite.monster.giant.ready.v1.image
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-14_15-27-28-d17bf771

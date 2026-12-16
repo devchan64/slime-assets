@@ -13,7 +13,7 @@
 
 ## 정보의 소유권
 
-- 이미지 경로·해시·원본 크기: `asset-registry.yaml`.
+- 이미지 경로·해시·원본 크기: `ledger/billboard_assets.yaml`의 등록 정보와 `image_versions` 참조.
 - 표시 높이·접지·앵커·통행 차단: `assets/maps/sprite-display-properties.yaml`.
 - 에셋별 용도·배치 지침: 이 카탈로그의 `modeling`. 실제 검수 결과에 따라 수동으로 구체화한다. 자동 초안의 `basis`는 등록 명칭·계열 기반임을 표시하며 이미지 육안 검수 완료를 뜻하지 않는다.
 - 사용 맵: `assets/maps/`의 실제 `textureKey` 참조.

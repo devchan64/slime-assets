@@ -92,7 +92,7 @@ def project_ledger(root):
     result = {}
     for name, digest in manifest['actors'].items():
         document = checked(name, digest)
-        tables = {key: {i: row for i, row in enumerate(table['rows'])} for key, table in document.items()}
+        tables = {key: {i: row for i, row in enumerate(table['rows'])} for key, table in document.items() if key != 'registrations'}
         tables['image_versions'] = shared_images | {tuple(row[:2]): row for row in document['image_versions']['rows']}
         for sheet in document['sprite_sheet_versions']['rows']:
             path = sheet[4]

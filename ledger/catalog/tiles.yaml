@@ -1,0 +1,856 @@
+registrations:
+- managementId: catalog.ground-decals
+  path: assets/tiles/decals/catalog.yaml
+  sha256: d99cde7c1bbc02815406cd42e02555182d26c434b24aa9e27209f4cbd2821925
+  source:
+    operation: 멧돼지 발자국 데칼 3종 사용 기준 등록
+    repository: slime-workflow
+  version: v1
+- height: 1254
+  managementId: image.decal.boar-hoof-pair-v1
+  name: 멧돼지 발자국 선명한 한 쌍
+  path: assets/tiles/decals/boar-hoof-pair-v1.png
+  sha256: 202ffc7b187b547c9963d07ee9274a5c39f97ee1e0876d03f0e541a5f71f124d
+  source:
+    operation: 내장 imagegen 생성, 투명 원본 채택
+    path: .tmp/boar-decals-20261021/boar-hoof-pair-v1.png
+    repository: slime-workflow
+  version: v1
+  width: 1254
+- height: 1254
+  managementId: image.decal.boar-hoof-trail-v1
+  name: 멧돼지 발자국 짧은 보행 동선
+  path: assets/tiles/decals/boar-hoof-trail-v1.png
+  sha256: 990329a8f7d46c12ad9eb1feb7880ab3eb37f1d5feadf2fcab2944ab995ac1fe
+  source:
+    operation: 내장 imagegen 생성, 투명 원본 채택
+    path: .tmp/boar-decals-20261021/boar-hoof-trail-v1.png
+    repository: slime-workflow
+  version: v1
+  width: 1254
+- height: 1254
+  managementId: image.decal.boar-hoof-worn-v1
+  name: 멧돼지 발자국 마모된 오래된 흔적
+  path: assets/tiles/decals/boar-hoof-worn-v1.png
+  sha256: 87343310d2a95082da7f9441591527bb02b50c1f9e1dd5d813a9390d6f9434fe
+  source:
+    operation: 내장 imagegen 생성, 투명 원본 채택
+    path: .tmp/boar-decals-20261021/boar-hoof-worn-v1.png
+    repository: slime-workflow
+  version: v1
+  width: 1254
+- height: 512
+  managementId: image.terrain.brine-bank-gravel-sheet-a-v1
+  path: assets/tiles/terrain/non-road/brine-bank-gravel-sheet-a-v1.png
+  sha256: 3a443d80ec6d7e4e09009cfce3d4197fdbf1dc9456f8236aed85771ccf692717
+  source:
+    operation: ImageGen 자갈 시트 생성 및 512×512 정규화
+    path: generated_images/exec-2b3308ae-f4d1-42f0-a0c0-1f5927d8425e.png
+    repository: slime-workflow
+  version: v1
+  width: 512
+- height: 512
+  managementId: image.terrain.brine-bank-gravel-sheet-b-v1
+  path: assets/tiles/terrain/non-road/brine-bank-gravel-sheet-b-v1.png
+  sha256: b00e92e4543c3e845d011682b8d31a2b785a6f9b8b5639ddb044781ea981accd
+  source:
+    operation: ImageGen 자갈 시트 생성 및 512×512 정규화
+    path: generated_images/exec-d6b8630b-7c71-4da3-99ce-ab554370372e.png
+    repository: slime-workflow
+  version: v1
+  width: 512
+- height: 512
+  managementId: image.terrain.brine-bank-gravel-sparse-sheet-v1
+  path: assets/tiles/terrain/non-road/brine-bank-gravel-sparse-sheet-v1.png
+  sha256: 531b68ff99f779f1b6e9847e1692f7ea3f89178f8577e6c82ee18335ca9bd8a0
+  source:
+    operation: ImageGen 희소 굵은 자갈 시트 생성 및 512 크기 조정
+    repository: slime-workflow
+  version: v1
+  width: 512
+- height: 1024
+  managementId: image.terrain.brine-bank-gravel-wide-sheet-v1
+  path: assets/tiles/terrain/non-road/brine-bank-gravel-wide-sheet-v1.png
+  sha256: 971d3fcc5ab5efaf5bd0321c3a501600dae3e9da88be31a0976e1be576393ee8
+  source:
+    operation: ImageGen 넓은 자갈 시트 생성 및 1024 크기 조정
+    repository: slime-workflow
+  version: v1
+  width: 1024
+- height: 512
+  managementId: image.terrain.brine-bank-road-sheet-v1
+  path: assets/tiles/terrain/road/brine-bank-road-sheet-v1.png
+  sha256: 30668647fc720cf78c5e3f1b726f1cf09c5f3e54fdc78b27e96b5b9946448c6c
+  source:
+    operation: ImageGen 회화풍 자갈길 생성 및 512 크기 조정
+    repository: slime-workflow
+  version: v1
+  width: 512
+- height: 128
+  managementId: image.terrain.brine-bank-saline-gravel-v1
+  path: assets/tiles/terrain/non-road/brine-bank-saline-gravel-v1.png
+  sha256: 57d66bf47af2ea477017ab0063ac1d0d5f3a8007366a7bd645bac1cc261290f9
+  source:
+    operation: ImageGen 굵은 자갈 반복 패턴 생성. 128x128 LANCZOS 축소.
+    original_path_sha256: f1e5adc94f2670f1d668814e801aa88252a67ecbd6975ffd030107618dc0bc34
+    path: generated_images/01a0e5f3-61d6-71b3-be62-d48436ea51cb/exec-e69dd4b2-b425-4623-8f71-1076b653cea9.png
+    repository: slime-workflow
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.terrain.brine-bank-saline-gravel-variant-v1
+  path: assets/tiles/terrain/non-road/brine-bank-saline-gravel-variant-v1.png
+  sha256: 00a53bb9dd31d000bc4070961d39a0087758abf8b54281bd12ef95f49033725e
+  source:
+    operation: ImageGen 굵은 자갈 반복 패턴 생성. 128x128 LANCZOS 축소.
+    original_path_sha256: e494a3a99df551369b57ff05c7283ff96f0540a9de304886b1c268abc403d96a
+    path: generated_images/01a0e5f3-61d6-71b3-be62-d48436ea51cb/exec-5adf4fbb-2704-4f31-8176-1cb7e55edd5d.png
+    repository: slime-workflow
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.terrain.brine-bank-shallow-water-v1
+  path: assets/tiles/terrain/blocked/brine-bank-shallow-water-v1.png
+  sha256: bbd5bb64e7cd9eb93523d4657dc48e5bcb8731f97e7d9129b361dfd799092af0
+  source:
+    operation: ImageGen 염수 변형 생성 및 128 크기 조정
+    repository: slime-workflow
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.terrain.cliff-rock-face-v1
+  name: 고도 측면 암벽
+  path: assets/tiles/terrain/blocked/cliff-rock-face-v1.png
+  sha256: 3d3ec95162c9eba8341bab748784256cc41f57511341ddc2163aae82a2cb7a1a
+  source:
+    brightness_input_sha256: 42de9289c265b6c7dbb30d8042f489d9ceff783c38438ab9d7868cee452d4fab
+    brightness_operation: 사용자 복구 원본 기준 밝기 0.5배 조정
+    generationId: exec-37ae7c4b-05fa-4d27-8ffc-2a2ee42d500a
+    generator: OpenAI built-in imagegen
+    normalization:
+      input_sha256: 60c356ed38d511f56656c5d5ab380ea5ad59a082affc5338143803edaa27afbf
+      input_size:
+      - 1254
+      - 1254
+      operation: resize
+      output_size:
+      - 256
+      - 256
+      resampling: LANCZOS
+    repository: slime-workflow
+    resize_64_input_sha256: eb1328182be97db1d4a2fff140903574ca332e4c07675be8de799504eeeefd93
+    resize_64_operation: 사용자 지정 지형 측벽·계단 원본 64×64 Lanczos 축소
+    restore_128_input_sha256: eb1328182be97db1d4a2fff140903574ca332e4c07675be8de799504eeeefd93
+    restore_128_operation: 축소 전 원본에서 128×128 복원 및 밝기 50% 적용
+    restored_git_commit: 3609f820ec72814cd7ec6a8e186a38b585addcc9
+    restored_git_operation: Git 고해상도 원본을 128px로 축소 및 밝기 50% 적용
+    user_edit_operation: 사용자가 수정한 암벽 이미지의 원본 해시 재등록
+    user_edit_previous_sha256: 951c7a90bb3ba9912a34277447daec58b5bbe112fd31020d2f3bd74efbbf34fe
+    wall_update_git_commit: e0c4b79
+  version: v3-user-edit-20261019
+  width: 128
+- height: 128
+  managementId: image.terrain.clustered-boulder-ground-v1
+  name: 바위 지면
+  path: assets/tiles/terrain/blocked/clustered-boulder-ground-v1.png
+  sha256: f42a9ab7fb056fb31ea831f6c20c50d0ebae7f07e1f11ad312592ccbead7854b
+  source:
+    generationId: 2026-10-10_21-25-16-3b3030a8
+    operation: 사용자 승인 생성 결과를 128×128 Lanczos 축소
+    output: result.png
+    repository: slime-workflow
+    sha256: ce6d561211b65c3c39aceed811e412dc5cbfa19f752da79b5800dce91383aa5e
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.terrain.dark-basalt-paver-road-v1
+  name: 어두운 현무암 포장석 도로 타일
+  path: assets/tiles/terrain/road/dark-basalt-paver-road-v1.png
+  sha256: 46c617f921a2d70ceda48ad1777964f764c5e16db893282d802d0a4426bd2122
+  source:
+    approval: 사용자 어두운 현무암 포장석 도로 타일 등록 승인
+    artifact: result.png
+    generation_id: 2026-10-09_21-12-50-c6ea8c74
+    input_sha256: 25eafeeb9858e3d31a5abec2b8876494dd8205939bb4c9216d015d52bb9f7f8a
+    lifecycle_status: retired
+    normalization:
+      input_size:
+      - 512
+      - 512
+      operation: resize
+      output_size:
+      - 128
+      - 128
+      resampling: LANCZOS
+    repository: slime-workflow
+    retirement_reason: 사용자 요청으로 미사용 타일 폐기
+  version: 2026-10-09_21-12-50-c6ea8c74-128
+  width: 128
+- height: 1254
+  managementId: image.terrain.dry-creek-eroded-sand-v1
+  path: assets/tiles/terrain/non-road/dry-creek-eroded-sand-v1.png
+  sha256: d1796bb516bb9212251b509479217ab771926271597a958a7b61ed3d57739652
+  source:
+    operation: ImageGen 마른 개울 침식 모래 지면 생성.
+    repository: slime-workflow
+  version: v1
+  width: 1254
+- height: 128
+  managementId: image.terrain.frost-ground-v1
+  path: assets/tiles/terrain/non-road/frost-ground-v1.png
+  sha256: 5339ea9c6f7db3626ff58ac8c46e5174f69fcbcc028ce827d91e45a434945792
+  source:
+    lifecycle_status: retired
+    operation: ImageGen 생성 원본을 128x128 LANCZOS 축소, 사용자 맵 적용 승인
+    path: .tmp/test/terrain-base-materials/2026-10-17/frost-ground-v1-source.png
+    repository: slime-workflow
+    retirement_reason: 사용자 요청으로 미사용 타일 폐기
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.terrain.granite-slab-road-v1
+  name: 화강암 석판 도로 타일
+  path: assets/tiles/terrain/road/granite-slab-road-v1.png
+  sha256: 6fe50deab581a2dccd9752acfbe8f83865ae8b9e1c65cb9343148cc38e462a89
+  source:
+    approval: 사용자 화강암 석판 도로 타일 등록 승인
+    artifact: result.png
+    generation_id: 2026-10-09_21-12-50-524f3c16
+    input_sha256: 96a96c6bdc26ece0c2632fc16e1610e218b5a6d22acc14e1c59523c8ed1d3d79
+    normalization:
+      input_size:
+      - 512
+      - 512
+      operation: resize
+      output_size:
+      - 128
+      - 128
+      resampling: LANCZOS
+    repository: slime-workflow
+  version: 2026-10-09_21-12-50-524f3c16-128
+  width: 128
+- height: 128
+  managementId: image.terrain.limestone-mosaic-road-v1
+  name: 대형 석회석 모자이크 도로 타일
+  path: assets/tiles/terrain/road/limestone-mosaic-road-v1.png
+  sha256: dc9ef4bcfe81e4e2bf8348c04ff211cc84e4fcfed7434cf49a5c0b86eacce12f
+  source:
+    approval: 사용자 승인 대형 석회석 모자이크 도로 타일 등록
+    artifact: result.png
+    generation_id: 2026-10-09_21-36-37-139d9808
+    input_sha256: f8670c3a35fa93d44ced15e576669cafd362bc9c60c3e6d85a15cc742962a6a3
+    lifecycle_status: retired
+    normalization:
+      input_size:
+      - 512
+      - 512
+      operation: resize
+      output_size:
+      - 128
+      - 128
+      resampling: LANCZOS
+    repository: slime-workflow
+    retirement_reason: 사용자 요청으로 미사용 타일 폐기
+  version: 2026-10-09_21-36-37-139d9808-128
+  width: 128
+- height: 128
+  managementId: image.terrain.limestone-road
+  name: 어두운 석회석 도로
+  path: assets/tiles/terrain/road/limestone-road-v3.png
+  sha256: 01b4a77f291c059096420a7a5af8deb30008c7f74a4d5a4efb9854ed96c6ef05
+  source:
+    approval: 사용자 석회석 도로 타일 교체 승인
+    generationId: 2026-10-07_19-24-03-1c71d9b7
+    normalization:
+      input_sha256: 046f42636a80c9bcbdc3a72ba2c5d9239eb049d6f4673307ea6386f8ef3e3fec
+      input_size:
+      - 512
+      - 512
+      operation: resize
+      output_size:
+      - 128
+      - 128
+      resampling: LANCZOS
+    output: result.png
+    replaces:
+      management_id: image.terrain.limestone-road-v2-retired
+    repository: slime-workflow
+    resize_64_input_sha256: 01b4a77f291c059096420a7a5af8deb30008c7f74a4d5a4efb9854ed96c6ef05
+    resize_64_operation: 사용자 지정 맵 타일 원본 64×64 Lanczos 축소
+    restore_128_input_sha256: 01b4a77f291c059096420a7a5af8deb30008c7f74a4d5a4efb9854ed96c6ef05
+    restore_128_operation: 축소 전 원본에서 128×128 복원
+    restored_git_commit: d25414308753bec8dc58af83f78e48ff06d64d7f
+    restored_git_operation: Git 128×128 원본 바이트 복원
+  version: v3-128-restored
+  width: 128
+- height: 128
+  managementId: image.terrain.marble-circular-road
+  name: 원형 패턴 대리석 도로
+  path: assets/tiles/terrain/road/marble-circular-road-v1.png
+  sha256: 4816d6fd3795932f02755099cb28f6d260224e0194ebd7e00c7dfa23c76ff0fc
+  source:
+    approval: 사용자 대리석 도로 타일 등록 승인
+    generationId: 2026-10-07_13-09-49-2844afc8
+    normalization:
+      input_sha256: 73349e7e1365c120353477c0b58ceaa1f84c560d03642f9179b26903730efb98
+      input_size:
+      - 512
+      - 512
+      operation: resize
+      output_size:
+      - 256
+      - 256
+      resampling: LANCZOS
+    output: result.png
+    processing: 원형 세그먼트 대리석, 탑뷰·반복 패턴·부드러운 음영 보정 적용
+    repository: slime-workflow
+    resize_128_operation: 바닥 타일 원본 128×128 Lanczos 축소
+    resize_128_origin:
+      sha256: f5b7581639ec24f778ce0576caa976245d4f4b3306997d0ba7f0fd7c510cfd79
+      size:
+      - 256
+      - 256
+      version: v1
+    resize_64_input_sha256: 4816d6fd3795932f02755099cb28f6d260224e0194ebd7e00c7dfa23c76ff0fc
+    resize_64_operation: 사용자 지정 맵 타일 원본 64×64 Lanczos 축소
+    restore_128_input_sha256: 4816d6fd3795932f02755099cb28f6d260224e0194ebd7e00c7dfa23c76ff0fc
+    restore_128_operation: 축소 전 원본에서 128×128 복원
+    restored_git_commit: 0ea8af262aaa5a81c158e14256b7016b6d7dfbea
+    restored_git_operation: Git 128×128 원본 바이트 복원
+  version: v1-128-restored
+  width: 128
+- height: 1254
+  managementId: image.terrain.mist-lake-deep-water-v1
+  path: assets/tiles/terrain/blocked/mist-lake-deep-water-v1.png
+  sha256: 079fb5871187a7e4f9399485ae2b88b019a8f83ba362b293e1c30118fd20fbcf
+  source:
+    operation: ImageGen 안개 호수 깊은 물 수면 생성.
+    repository: slime-workflow
+  version: v1
+  width: 1254
+- height: 128
+  managementId: image.terrain.mist-lake-moss-bank-wall-v1
+  path: assets/tiles/terrain/blocked/mist-lake-moss-bank-wall-v1.png
+  sha256: 82522c7314e8512c8216151fcc6044a7d9eb2ce7b08a5e4a5a447984873e66a2
+  source:
+    operation: ImageGen 안개호수 이끼 둔덕 벽면 생성 및 128px 정규화.
+    repository: slime-workflow
+  version: v1
+  width: 128
+- height: 1254
+  managementId: image.terrain.mist-lake-silver-water-v2
+  path: assets/tiles/terrain/blocked/mist-lake-silver-water-v2.png
+  sha256: 1ae0c0fd61b41fca5fd5eaa591af4996e2f42a5efbab196d23023ac59071ff5a
+  source:
+    operation: ImageGen 안개 호수 청회색 수면 생성.
+    repository: slime-workflow
+  version: v2
+  width: 1254
+- height: 128
+  managementId: image.terrain.murky-swamp-water-v2
+  name: 탁한 늪지대 수면
+  path: assets/tiles/terrain/blocked/swamp-water-v2.png
+  sha256: 21efb8b2ec0b733c3265e432d10c78dd80132db3c8117eac7724000785edbe2a
+  source:
+    approval: 사용자 늪지대 바닥 타일 v2 등록 승인
+    artifact: result.png
+    generation_id: 2026-10-09_15-35-29-1b67f210
+    input_sha256: c1ca54aaf72e7a2a81601bfc45bcbc81cf3dd6fa1fdf6ecde5a8a56e6290a476
+    lifecycle_status: retired
+    normalization:
+      input_size:
+      - 512
+      - 512
+      operation: resize
+      output_size:
+      - 128
+      - 128
+      resampling: LANCZOS
+    repository: slime-workflow
+    retirement_reason: 사용자 요청으로 미사용 타일 폐기
+  version: 2026-10-09_15-35-29-1b67f210-128
+  width: 128
+- height: 128
+  managementId: image.terrain.ochre-pebble-road
+  name: 황토 다색 조약돌 도로
+  path: assets/tiles/terrain/road/ochre-pebble-road-v1.png
+  sha256: 8a5706ccdb7ca4ffe01cdfe14f2756a7ab3050dc58aba80b530a2bfc6a6e1406
+  source:
+    approval: 사용자 현재 이미지 128×128 축소 및 새 버전 등록 승인
+    generationId: 2026-10-07_19-15-18-54af4832
+    normalization:
+      input_sha256: 0cc201f147a6b4af4dd1e6e08617ae46017d5f4d7f91039090465409cdd3587b
+      input_size:
+      - 512
+      - 512
+      operation: resize
+      output_size:
+      - 128
+      - 128
+      resampling: LANCZOS
+    output: result.png
+    repository: slime-workflow
+    resize_64_input_sha256: 8a5706ccdb7ca4ffe01cdfe14f2756a7ab3050dc58aba80b530a2bfc6a6e1406
+    resize_64_operation: 사용자 지정 맵 타일 원본 64×64 Lanczos 축소
+    restore_128_input_sha256: 8a5706ccdb7ca4ffe01cdfe14f2756a7ab3050dc58aba80b530a2bfc6a6e1406
+    restore_128_operation: 축소 전 원본에서 128×128 복원
+    restored_git_commit: 24c7189ab085d556a71547ecf6e2c0da7b93fe67
+    restored_git_operation: Git 128×128 원본 바이트 복원
+  version: v2-128-restored
+  width: 128
+- height: 128
+  managementId: image.terrain.opaque-deep-water-v2
+  name: 불투명 깊은 물
+  path: assets/tiles/terrain/blocked/transparent-deep-water-v2.png
+  sha256: 3982b3fac2ddf0145b2bac111b37b7b7a029344f05834c0c23ac59612e9091b3
+  source:
+    approval: 사용자 바닥이 보이지 않는 깊은 물 타일 대체 승인
+    artifact: result.png
+    generation_id: 2026-10-07_21-34-08-cacfb621
+    input_sha256: 0da98a0e730bcff8d8e8e49477452270ce3605f3f29d87d8bc8a1012bd855a65
+    normalization:
+      input_size:
+      - 512
+      - 512
+      operation: resize
+      output_size:
+      - 128
+      - 128
+      resampling: LANCZOS
+    repository: slime-workflow
+  version: 2026-10-07_21-34-08-cacfb621-128
+  width: 128
+- managementId: image.terrain.orchard-grass-soil-v1
+  path: assets/tiles/terrain/non-road/orchard-grass-soil-v1.png
+  sha256: f896d071283929c1c599b029c335fb9bdcb263e741a9f639839976d86256b331
+  source:
+    artifact: orchard-grass-soil-v1-source.png
+    operation: 사용자 채택 공용 지면 128×128
+    repository: codex-imagegen
+  version: v1
+- managementId: image.terrain.orchard-grass-v1
+  path: assets/tiles/terrain/non-road/orchard-grass-v1.png
+  sha256: 35d1c4decda530d9c19cb28fa96c12a30d77004f83ff0c0b7bf30652c1923be1
+  source:
+    artifact: orchard-grass-v1-source.png
+    operation: 사용자 채택 공용 지면 128×128
+    repository: codex-imagegen
+  version: v1
+- managementId: image.terrain.orchard-soil-v1
+  path: assets/tiles/terrain/non-road/orchard-soil-v1.png
+  sha256: dd2ab7b120d9abfea5c74fb3536b0591cd1cf03caf6bd4675220870e43b75c74
+  source:
+    artifact: orchard-soil-v1-source.png
+    operation: 사용자 채택 공용 지면 128×128
+    repository: codex-imagegen
+  version: v1
+- height: 128
+  managementId: image.terrain.pebble-coarse-0-v1
+  path: assets/tiles/terrain/non-road/pebble-coarse-0-v1.png
+  sha256: 464d5deeaef7a1242f2f9f18c7e68903cdfbebfe616e5cc5c9fe2d0b950f9963
+  source:
+    operation: ImageGen 굵은 자갈 반복 패턴 생성. 128x128 LANCZOS 축소.
+    path: output/imagegen/pebble-shore-ground/../pebble-repeat/coarse-pebbles-base.png
+    repository: slime-workflow
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.terrain.pebble-coarse-1-v1
+  path: assets/tiles/terrain/non-road/pebble-coarse-1-v1.png
+  sha256: fe3a7940d2dff131310e31ced325b8d20c64713acf641bf329eb353deaf230e3
+  source:
+    operation: ImageGen 굵은 자갈 반복 패턴 생성. 128x128 LANCZOS 축소.
+    path: output/imagegen/pebble-shore-ground/../pebble-repeat/coarse-pebbles-variant-1.png
+    repository: slime-workflow
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.terrain.pebble-coarse-2-v1
+  path: assets/tiles/terrain/non-road/pebble-coarse-2-v1.png
+  sha256: edb3acdb21a0e6c920b684ac6d9310f647f0fb4525a3f5d32d56200c44337043
+  source:
+    operation: ImageGen 굵은 자갈 반복 패턴 생성. 128x128 LANCZOS 축소.
+    path: output/imagegen/pebble-shore-ground/../pebble-repeat/coarse-pebbles-variant-2.png
+    repository: slime-workflow
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.terrain.pebble-lake-blue-v1
+  path: assets/tiles/terrain/blocked/pebble-lake-blue-v1.png
+  sha256: ba13b05831fc068f49df8c4a1e5f808ec5674aefd77e5bbd75e8169f599cabaf
+  source:
+    operation: ImageGen 낮은 대비의 잔잔한 호수 수면 생성. 128x128 LANCZOS 축소.
+    path: output/imagegen/pebble-shore-ground/pebble-lake-blue-candidate.png
+    repository: slime-workflow
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.terrain.pebble-lake-calm-v1
+  path: assets/tiles/terrain/blocked/pebble-lake-calm-v1.png
+  sha256: 47a8e66161c3dc9794a8da7647570fe777ec770796324afe41f1c15909ebe085
+  source:
+    operation: ImageGen 낮은 대비의 잔잔한 호수 수면 생성. 128x128 LANCZOS 축소.
+    path: output/imagegen/pebble-shore-ground/pebble-lake-calm-candidate.png
+    repository: slime-workflow
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.terrain.pebble-lake-clear-v1
+  path: assets/tiles/terrain/blocked/pebble-lake-clear-v1.png
+  sha256: 35303b436eb994fe25fcab18602336c37b3aaeb4d5ae5196f4bdf106caa131cd
+  source:
+    operation: ImageGen 수중 자갈 제거 후 동일 계열의 비어 있는 얕은 호수 생성. 128x128 LANCZOS 축소.
+    path: output/imagegen/pebble-shore-ground/pebble-lake-clear-candidate.png
+    repository: slime-workflow
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.terrain.pebble-lake-shallow-v1
+  path: assets/tiles/terrain/blocked/pebble-lake-shallow-v1.png
+  sha256: e3a83bcf7c7269c49ac4e53e7e253d023ad010d64e24b18f72d10f03df3fba1d
+  source:
+    operation: ImageGen 큰 수중 자갈 3개와 모래 바탕의 얕은 호수 생성. 128x128 LANCZOS 축소.
+    path: output/imagegen/pebble-shore-ground/pebble-lake-shallow-candidate.png
+    repository: slime-workflow
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.terrain.pebble-natural-rounded-v1
+  path: assets/tiles/terrain/non-road/pebble-natural-rounded-v1.png
+  sha256: 5991709ff8112d78d76a39bf4d68b1e703e9ec0d1d6fbc5171a27b9c4e58a2cb
+  source:
+    operation: ImageGen 불규칙 자연석 생성·명암 보정. 128x128 LANCZOS 축소.
+    path: output/imagegen/pebble-natural/natural-rounded-pebbles-balanced.png
+    repository: slime-workflow
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.terrain.pebble-sand-base-v1
+  path: assets/tiles/terrain/non-road/pebble-sand-base-v1.png
+  sha256: 9fe022645c4ef8989762c662bfe15a3da7893d86ca9532387d95c41ee4358fa8
+  source:
+    operation: ImageGen 자갈 타일에서 돌을 제거하여 동일 모래 배경 생성. 128x128 LANCZOS 축소.
+    path: output/imagegen/pebble-shore-ground/pebble-sand-base-candidate.png
+    repository: slime-workflow
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.terrain.pebble-sand-medium-v1
+  path: assets/tiles/terrain/non-road/pebble-sand-medium-v1.png
+  sha256: 113d680c2c787f6f278775c02ffa7d76a0069bc5e2e27b15a2aa508d93b6b22b
+  source:
+    operation: ImageGen 모래 질감·색상 통일 및 자갈 불규칙 배치 보정, 128x128 LANCZOS 축소.
+    path: output/imagegen/pebble-shore-ground/pebble-sand-large-three-candidate.png
+    repository: slime-workflow
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.terrain.pebble-sand-scattered-v1
+  path: assets/tiles/terrain/non-road/pebble-sand-scattered-v1.png
+  sha256: c8c268336d7c02377fda41e1febf41f1c9054b0895ae8c431a060761f5ad336e
+  source:
+    operation: ImageGen 모래 질감·색상 통일 및 자갈 불규칙 배치 보정, 128x128 LANCZOS 축소.
+    path: output/imagegen/pebble-shore-ground/pebble-sand-neutral-candidate.png
+    repository: slime-workflow
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.terrain.pebble-sand-sparse-v1
+  path: assets/tiles/terrain/non-road/pebble-sand-sparse-v1.png
+  sha256: 8c4eaf9537fa9c5d2f47383245d1947ff86fdbbc61fd108aaf347cb353cfcbea
+  source:
+    operation: ImageGen 모래 질감·색상 통일 및 자갈 불규칙 배치 보정, 128x128 LANCZOS 축소.
+    path: output/imagegen/pebble-shore-ground/pebble-sand-large-two-candidate.png
+    repository: slime-workflow
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.terrain.pebble-submerged-rounded-v1
+  path: assets/tiles/terrain/blocked/pebble-submerged-rounded-v1.png
+  sha256: 193de4275623b3dcdca74340dc90f774222087205ab5d95460b74a34f2d57e74
+  source:
+    operation: ImageGen 기존 자갈과 호수 참조 수중 자갈 생성·색 보정. 128x128 LANCZOS 축소.
+    path: output/imagegen/pebble-underwater/balanced-submerged-pebbles.png
+    repository: slime-workflow
+  version: v1
+  width: 128
+- height: 256
+  managementId: image.terrain.pebble-submerged-stones-v1
+  path: assets/tiles/decals/pebble-submerged-stones-v1.png
+  sha256: 9690897f1c0b09ce9ad930237304d0c84c4bb9904457a5596a7239c7443581f8
+  source:
+    operation: ImageGen 투명 수중 돌 생성 · 알파 여백 크롭 · 비율 유지 256px 패딩
+    path: .tmp/test/pebble-water-decal/source.png
+    repository: slime-workflow
+  version: v1
+  width: 256
+- height: 128
+  managementId: image.terrain.quartz-dust-road-v1
+  name: 석영 쇄석 흙길
+  path: assets/tiles/terrain/road/quartz-dust-road-v1.png
+  sha256: 27e5335ef0d65d02b9bd5ee602f06db5cd886cd0fd750cdd9ba567932d0129b0
+  source:
+    artifact: exec-6bdee42f-1357-4217-be3e-8f2817210781.png
+    original_sha256: 7d6be53dd35c7aeda9a4e6fb321e0d3b6baa969dcad41a26d650f9be823f2aaf
+    processing: 사용자 채택. 현행 바닥 원본 128px 규격으로 비율 유지 축소.
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- managementId: image.terrain.ramp-earth-stone-wall-v1
+  path: assets/tiles/terrain/blocked/ramp-earth-stone-wall-v1.png
+  sha256: 908700bc55fae722eaa8ca98a42be0a48099e3026880159bcb5d09a72dc9262f
+  source:
+    generation_id: 91708760-e584-4b9a-bfde-5d110f6d1256
+    operation: ImageGen 경사로 벽면 텍스처·256px 사용자 채택
+    path: .tmp/test/map-ramp-texture/2026-10-03_10-27-50/ramp-earth-stone-256.png
+    repository: slime-workflow
+    resize_64_input_sha256: 7a5a0cb33ee79f4b482b4f60a71e5ac2fa6488381310c7728e47db091808db14
+    resize_64_operation: 사용자 지정 지형 측벽·계단 원본 64×64 Lanczos 축소
+    restore_128_input_sha256: 7a5a0cb33ee79f4b482b4f60a71e5ac2fa6488381310c7728e47db091808db14
+    restore_128_operation: 축소 전 원본에서 128×128 복원
+    restored_git_commit: 8e902b46037026565c9d7c52e150f15e413d5feb
+    restored_git_operation: Git 고해상도 원본을 128px로 축소
+  version: v1-128-restored
+- height: 1254
+  managementId: image.terrain.reed-crossing-calm-water-v1
+  path: assets/tiles/terrain/blocked/reed-crossing-calm-water-v1.png
+  sha256: e37377303a310049a7bc032a9bfd1a173f6c6dcf4d2107b4306c14eb78d18d14
+  source:
+    operation: ImageGen 청록색 잔잔한 습지 수면 생성.
+    repository: slime-workflow
+  version: v1
+  width: 1254
+- height: 128
+  managementId: image.terrain.rock-ground-v1
+  path: assets/tiles/terrain/non-road/rock-ground-v1.png
+  sha256: 09f354a88d5f22476d0ef339d52c4f13c790c528294dc11b61567f95541cdbe1
+  source:
+    operation: ImageGen 생성 원본을 128x128 LANCZOS 축소, 사용자 맵 적용 승인
+    path: .tmp/test/terrain-base-materials/2026-10-17/rock-ground-v1-source.png
+    repository: slime-workflow
+  version: v1
+  width: 128
+- height: 1254
+  managementId: image.terrain.salt-flat-calm-brine-v1
+  path: assets/tiles/terrain/blocked/salt-flat-calm-brine-v1.png
+  sha256: 8c5e53b52b5b4804b05f8485b87f83c41a680e7aaaed898a219ac4f1c454d947
+  source:
+    operation: ImageGen 흰소금벌 얕은 염수 수면 생성.
+    repository: slime-workflow
+  version: v1
+  width: 1254
+- height: 1254
+  managementId: image.terrain.salt-flat-crust-v2
+  path: assets/tiles/terrain/non-road/salt-flat-crust-v2.png
+  sha256: 7448a5f067191129b49ec46c96597720c5dfa65b0ce9affc55e4b4ec449dfd29
+  source:
+    operation: ImageGen 흰소금벌 소금 지면 생성.
+    repository: slime-workflow
+  version: v2
+  width: 1254
+- height: 1254
+  managementId: image.terrain.salt-flat-mixed-soil-v1
+  path: assets/tiles/terrain/non-road/salt-flat-mixed-soil-v1.png
+  sha256: 3beb170c383c41ebc93781a38a8b42ea71cabf47d9faaf2e663f90d9b11ea419
+  source:
+    operation: ImageGen 흰소금벌 염분 섞인 마른 지면 생성.
+    repository: slime-workflow
+  version: v1
+  width: 1254
+- height: 128
+  managementId: image.terrain.sand-cactus-type-a
+  name: 모래 선인장 타일 A
+  path: assets/tiles/terrain/blocked/sand-cactus-type-a-v1.png
+  sha256: c14562779139b4bed2bcdab30a319b32247b77e343c076acc27ccd5e3b34784c
+  source:
+    approval: 사용자 모래 선인장 타일 A 등록 승인
+    generationId: 2026-10-02_23-41-02-8836a3e5
+    lifecycle_status: retired
+    normalization:
+      input_sha256: c509621a23635cbacb9e5a84ae7714c8340e56cfd39528d9084267f153013e23
+      input_size:
+      - 512
+      - 512
+      operation: resize
+      output_size:
+      - 256
+      - 256
+      resampling: LANCZOS
+    output: result.png
+    repository: slime-workflow
+    resize_128_operation: 바닥 타일 원본 128×128 Lanczos 축소
+    resize_128_origin:
+      sha256: f82e5a9da5a48472e8a6d5084403cf4d9a19fd5760fd6cd352cf2d817b9c1b4a
+      size:
+      - 256
+      - 256
+      version: v1
+    resize_64_input_sha256: c14562779139b4bed2bcdab30a319b32247b77e343c076acc27ccd5e3b34784c
+    resize_64_operation: 사용자 지정 맵 타일 원본 64×64 Lanczos 축소
+    restore_128_input_sha256: c14562779139b4bed2bcdab30a319b32247b77e343c076acc27ccd5e3b34784c
+    restore_128_operation: 축소 전 원본에서 128×128 복원
+    restored_git_commit: 0ea8af262aaa5a81c158e14256b7016b6d7dfbea
+    restored_git_operation: Git 128×128 원본 바이트 복원
+    retirement_reason: 사용자 요청으로 타일 사용 중단
+  version: v1-128-restored
+  width: 128
+- height: 128
+  managementId: image.terrain.sand-cactus-type-b
+  name: 모래 선인장 타일 B
+  path: assets/tiles/terrain/blocked/sand-cactus-type-b-v1.png
+  sha256: 8ac15925fcca64933cbc62778d1cc54d38f0ae5c73a187416de5cb7c71851426
+  source:
+    approval: 사용자 모래 선인장 타일 B 등록 승인
+    generationId: 2026-10-02_23-42-49-c6775d5b
+    lifecycle_status: retired
+    normalization:
+      input_sha256: 0296d84ebef8b705a99b242eaae8ee1dbb0dd9f2b657414361d6d0bb6fc7d8ae
+      input_size:
+      - 512
+      - 512
+      operation: resize
+      output_size:
+      - 256
+      - 256
+      resampling: LANCZOS
+    output: result.png
+    repository: slime-workflow
+    resize_128_operation: 바닥 타일 원본 128×128 Lanczos 축소
+    resize_128_origin:
+      sha256: b594dffa97b0f4a5b362278b9dd1cb150167817d17d599df0720ff7e542b35c1
+      size:
+      - 256
+      - 256
+      version: v1
+    resize_64_input_sha256: 8ac15925fcca64933cbc62778d1cc54d38f0ae5c73a187416de5cb7c71851426
+    resize_64_operation: 사용자 지정 맵 타일 원본 64×64 Lanczos 축소
+    restore_128_input_sha256: 8ac15925fcca64933cbc62778d1cc54d38f0ae5c73a187416de5cb7c71851426
+    restore_128_operation: 축소 전 원본에서 128×128 복원
+    restored_git_commit: 0ea8af262aaa5a81c158e14256b7016b6d7dfbea
+    restored_git_operation: Git 128×128 원본 바이트 복원
+    retirement_reason: 사용자 요청으로 미사용 타일 폐기
+  version: v1-128-restored
+  width: 128
+- height: 128
+  managementId: image.terrain.sand-ground-v1
+  path: assets/tiles/terrain/non-road/sand-ground-v1.png
+  sha256: 3ffe6179ec7eec62c58ee141c9db54c8662763165e1bf0218716f7170025b59d
+  source:
+    operation: ImageGen 생성 원본을 128x128 LANCZOS 축소, 사용자 맵 적용 승인
+    path: .tmp/test/terrain-base-materials/2026-10-17/sand-ground-v1-source.png
+    repository: slime-workflow
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.terrain.silver-marsh-muddy-grass-v1
+  path: assets/tiles/terrain/non-road/silver-marsh-muddy-grass-v1.png
+  sha256: f259ec4f526ddb1889bb3b6569a1a99e6cb3a020aec6853b4f4748df94baf9b4
+  source:
+    operation: ImageGen 습지 진흙과 초지 혼합 지면 생성 후 128px 축소.
+    repository: slime-workflow
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.terrain.transparent-shallow-water-v2
+  name: 돌 바닥이 비치는 얕은물
+  path: assets/tiles/terrain/blocked/transparent-shallow-water-v2.png
+  sha256: 9fdeafcd40e45787b964f0ddf49f7ff2dddad96470942f7c6a52afba5515f106
+  source:
+    approval: 사용자 얕은물 타일 등록 및 기존 타일 대체 승인
+    generationId: 2026-10-07_21-06-53-7eaba9de
+    input_sha256: 0885f78467dc41fbb554d412b9cf38d3176528728dd72928811f568b3e33b89b
+    input_size:
+    - 512
+    - 512
+    normalization:
+      operation: resize
+      output_size:
+      - 128
+      - 128
+      resampling: LANCZOS
+    output: result.png
+    repository: slime-workflow
+  version: v2-128
+  width: 128
+- height: 128
+  managementId: image.terrain.wet-soil-ground-v1
+  path: assets/tiles/terrain/non-road/wet-soil-ground-v1.png
+  sha256: 64cddc94618a7bf89dbb477fe80f46f557b8345e03d634c409c00e468457d2d0
+  source:
+    operation: ImageGen 생성 원본을 128x128 LANCZOS 축소, 사용자 맵 적용 승인
+    path: .tmp/test/terrain-base-materials/2026-10-17/wet-soil-ground-v1-source.png
+    repository: slime-workflow
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.tile.cinder-ash-ground
+  name: 차가운 잿빛 지면
+  path: assets/tiles/terrain/non-road/cinder-ash-ground-v1.png
+  sha256: eb62eca43a044c4c09ffc0f32ed54beae74d2777c410d7ff21aa04e1e92a0fd1
+  source:
+    artifact: exec-0d3923de-fa83-4dd9-8026-9178aa5345eb.png
+    processing: 현행 게임 지형 규격 128px RGBA·Lanczos 축소
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.tile.cinder-ash-trail
+  name: 밝은 잿가루 길
+  path: assets/tiles/terrain/road/cinder-ash-trail-v1.png
+  sha256: 05c4e4869ad7403a16d3267f912216091bc2be130bc205b9c4c394eabcd4e0db
+  source:
+    artifact: exec-8f503bdf-eeeb-4bb6-939b-7d0c5347082a.png
+    processing: 현행 게임 지형 규격 128px RGBA·Lanczos 축소
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.tile.cinder-basalt-wall-v1
+  path: assets/tiles/terrain/blocked/cinder-basalt-wall-v1.png
+  sha256: 6f1d1bc3a49ff00221de040fb1b8703ddf797b53f1f1d7bf49596ad50b6e2d29
+  source:
+    generation_id: exec-f2876a78-d30d-4de5-8d99-ac038c60cbd9
+    note: 식은 잿길 수직 벽면용 현무암 재질. 생성 원본을 128×128로 정규화.
+    type: imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.tile.quarry-limestone-wall-v1
+  path: assets/tiles/terrain/blocked/quarry-limestone-wall-v1.png
+  sha256: e944ab0eefc3a6f43cb63ecc5133e965b326313bc6f146b3cc891c389ed7d4eb
+  source:
+    generation_id: exec-e6b2cc49-ae3b-454c-93dc-06aec931f99e
+    note: 채석장 수직 벽면용 석회암 재질. 생성 원본을 128×128로 정규화.
+    type: imagegen
+  version: v1
+  width: 128
+- height: 1254
+  managementId: image.tile.saltford-ashlar-wall-v1
+  path: assets/tiles/terrain/blocked/saltford-ashlar-wall-v1.png
+  sha256: 555febd4e6b2e7c2fed6eab7ea9857689a69e7e9ea2642ef1d940b37cbea4811
+  source:
+    generation_id: exec-e67ed28c-658e-49a3-9620-cbd06a0d192f
+    note: 소금여울 돌둑용 큰 크림색 석재 블록. 생성 원본 그대로 등록.
+    type: imagegen
+  version: v1
+  width: 1254
+- height: 128
+  managementId: image.tile.saltford-calcareous-earth-v1
+  path: assets/tiles/terrain/non-road/saltford-calcareous-earth-v1.png
+  sha256: 6466ed58b318cb0b1cf9774d83daa368fd529826700e9c1e185815e79635f7aa
+  source:
+    generation_id: exec-5adf2838-73fa-474c-b7b9-073b7cd3e1b0
+    note: 소금여울 저채도 석회질 흙 지면. 생성 원본.
+    type: imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.tile.saltford-cream-paving-v1
+  path: assets/tiles/terrain/road/saltford-cream-paving-v1.png
+  sha256: d92997e6872abea1feb32bee7b39d29e6244e7b65a46754f758c4ff116c53936
+  source:
+    generation_id: exec-a587652d-6ec0-481f-8107-8031f939706d
+    note: 소금여울 밝은 대형 석회암 판석 도로. 생성 원본.
+    type: imagegen
+  version: v1
+  width: 128

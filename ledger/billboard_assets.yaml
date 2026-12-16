@@ -10520,3 +10520,2737 @@ rows:
           scope: 형태·색상·구성·화면상 방향. 정밀 알파 경계와 게임 접지 판정은 별도 검수.
           source_sha256: 4f28e4fadf3a6fec7c94978a9cfa752aed1e9ba97e4e6702ef16af86a3096efc
           status: 원본 이미지 육안 확인
+registrations:
+- height: 256
+  managementId: image.billboards.brine-bank-gravel-slope-v1
+  name: 짠물둔덕의 완만한 자갈 언덕
+  path: assets/billboards/brine-bank-gravel-slope-v1.png
+  sha256: a3e4448d4f6325ee58d3daaff678b01a7be10f20619831e9becae7116a9aad41
+  source:
+    artifact: gravel-hill-candidate.png
+    lifecycle_status: retired
+    original_sha256: a3e4448d4f6325ee58d3daaff678b01a7be10f20619831e9becae7116a9aad41
+    processing: ImageGen 투명 원본을 512px 이하로 축소.
+    repository: codex-imagegen
+  version: v1
+  width: 512
+- image: dimensions
+  managementId: image.billboards.brine-bank-painted-hill-v1
+  name: 짠물둔덕의 회화풍 자갈 둔덕
+  source:
+    artifact: painted-full-hill.png
+    original_sha256: a177e079b1bd8d7fc2ffc3e431e2b9c8fedc5052fc7818bcaf52979791a37cf2
+    processing: ImageGen 투명 원본을 512px 이하로 축소.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.billboards.brine-bank-painted-low-bank-v1
+  name: 짠물둔덕의 낮은 자갈 경사
+  source:
+    artifact: painted-gravel-bank.png
+    original_sha256: 04fccf5c3fd1719fb92062107c5d82b8848dbe92799146b22e625e96de7bf2e7
+    processing: ImageGen 투명 원본을 512px 이하로 축소.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.billboards.brine-bank-painted-stones-v1
+  name: 짠물둔덕의 회화풍 둥근 돌 군락
+  source:
+    artifact: painted-rock-mound.png
+    original_sha256: 2c87a0f6f411dcb4c01ca44df48cdd706695accfab84b2959e512827fb7eb92a
+    processing: ImageGen 투명 원본을 512px 이하로 축소.
+    repository: codex-imagegen
+  version: v1
+- height: 256
+  managementId: image.billboards.brine-bank-saline-pebble-mound-v1
+  name: 짠물둔덕의 밝은 자갈 무더기
+  path: assets/billboards/brine-bank-saline-pebble-mound-v1.png
+  sha256: cbfdd219a0ccf0ffba2fb04dbbeabedc32a0a7772ad83bf8529fc1750f06e3c7
+  source:
+    artifact: mound-512.png
+    lifecycle_status: retired
+    original_sha256: cbfdd219a0ccf0ffba2fb04dbbeabedc32a0a7772ad83bf8529fc1750f06e3c7
+    processing: ImageGen 투명 원본을 512px 이하로 축소.
+    repository: codex-imagegen
+  version: v1
+  width: 512
+- image: dimensions
+  managementId: image.billboards.brine-bank-salt-crust-v1
+  name: 짠물둔덕의 소금 결정 퇴적
+  source:
+    artifact: painted-salt-crust.png
+    original_sha256: f9d13b30241e7f1aa4c17833fb602a7305b9c80ffafd5ab91cd91486955a67f0
+    processing: ImageGen 투명 원본을 512px 이하로 축소.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.billboards.meadow-daisy-fringe-v1
+  name: 성긴 데이지 가장자리 군락
+  source:
+    artifact: meadow-daisy-fringe-v2.png
+    original_sha256: ef9a1595234f0cd7e2f9f2a60d5c9fb5beec2506d06a2ed7c2c44c763309a602
+    processing: 알파 64 기준 투명 여백 크롭 (436, 272, 1350, 690), 비율 유지 최대 512px. 내부 알파 보존.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.billboards.meadow-daisy-groundcover-v1
+  name: 낮은 데이지 중심 군락
+  source:
+    artifact: meadow-daisy-groundcover-v2.png
+    original_sha256: 74a243049d9b425569f297efdc6e20b1d6cc10d99b846090207176de982c914e
+    processing: 알파 64 기준 투명 여백 크롭 (404, 242, 1370, 681), 비율 유지 최대 512px. 내부 알파 보존.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.billboards.meadow-daisy-small-v1
+  name: 작은 비대칭 데이지 군락
+  source:
+    artifact: meadow-daisy-small-v2.png
+    original_sha256: 094d00ac90737407251af03904de7557dd4eb7d34f46acf95f6e4ca5045e9c7e
+    processing: 알파 64 기준 투명 여백 크롭 (559, 265, 1237, 677), 비율 유지 최대 512px. 내부 알파 보존.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.billboards.mill-ridge-rooted-grass-v1
+  name: 뿌리 분포 마른 풀 군락
+  source:
+    artifact: rooted-grass.png
+    original_sha256: 2a93550358867b16e3fcbebc1ed8cd6ff00e7bc88e7c1476116667b7bbf0eb6d
+    processing: 알파 51 기준 투명 여백 크롭 (235, 244, 1032, 988), 비율 유지 최대 512px. 내부 알파 보존.
+    repository: codex-imagegen
+  version: source-sha256-6f8a7f43bcefb7940d00574763c7bc4a3722044bf9f277676b1b5f04d9372875
+- image: dimensions
+  managementId: image.billboards.mill-ridge-weathered-rock-v1
+  name: 자연 풍화 석회암
+  source:
+    artifact: weathered-rock.png
+    original_sha256: de72320679c4b22c1111a2d59d8db513d70181a6750264d7672d1ab2e14749cc
+    processing: 알파 64 기준 투명 여백 크롭 (156, 203, 1380, 874), 비율 유지 최대 512px. 내부 알파 보존.
+    repository: codex-imagegen
+  version: source-sha256-a83d2b092218042847820a758c3c856ceb2beaf8f2c1fb09b8d511f96faffcfa
+- height: 160
+  managementId: image.billboards.mill-ridge-weathered-shelf-v1
+  name: 낮고 넓은 풍화 암반
+  path: assets/billboards/mill-ridge-weathered-shelf-v1.png
+  sha256: c55e4aef2ef5ca79b7096e89da8bb4ec7040db011184aa9177bf0573df86f14d
+  source:
+    artifact: mill-ridge-weathered-shelf-v1.png
+    lifecycle_status: retired
+    original_sha256: 802a153eda12a21552be1cd3adcc29e60969c381e6fa8418e5c1ea2ae3b48033
+    processing: 알파 64 기준 투명 여백 크롭 (22, 27, 2144, 691), 비율 유지 최대 512px. 내부 알파 보존.
+    repository: codex-imagegen
+  version: v1
+  width: 512
+- image: dimensions
+  managementId: image.billboards.moss-clearing-ancient-stump-v1
+  name: 이끼 공터의 오래된 큰 그루터기
+  source:
+    artifact: moss-clearing-ancient-stump-v1.png
+    original_sha256: c6b1413c012262a1513d6d661a2f5b3121a7bf8484df9ce68ca8df7fbe3e14d9
+    processing: 투명 PNG 원본 보존. 2x2 타일 가이드 참조 제작.
+    repository: codex-imagegen
+  version: source-sha256-319cb7607f22d390f9da5083e9039c8473e16c2ee0dc1a8ae8d60cbc52b20809
+- height: 247
+  managementId: image.billboards.pebble-shore-pebble-carpet-v1
+  name: 조약돌 물가의 넓은 밝은 자갈밭
+  path: assets/billboards/pebble-shore-pebble-carpet-v1.png
+  sha256: bd4e68736ebe380dc15eb2fc13185711a19b9f3c77a7a840d62056863150d554
+  source:
+    artifact: pebble-carpet-ragged-candidate.png
+    lifecycle_status: retired
+    original_sha256: d0f4edaed34f442876c7f08f69f3afd02328c079f9ec530e08ff6cb632e36df9
+    processing: ImageGen 저면 투영 보정. 알파 16 경계 크롭, 최대 512px 축소.
+    repository: codex-imagegen
+  version: v1
+  width: 512
+- height: 347
+  managementId: image.billboards.pebble-shore-pebble-crescent-v1
+  name: 조약돌 물가의 굽은 자갈 퇴적 군락
+  path: assets/billboards/pebble-shore-pebble-crescent-v1.png
+  sha256: 194396affebb7a809a3db55654f438a7c36e1ae5270f2d961b23682552a782a1
+  source:
+    artifact: pebble-crescent-clean.png
+    lifecycle_status: retired
+    original_sha256: 00e5076229874aea162735e5b076191896ea3e208e51ed465c10c69dacc89248
+    processing: ImageGen 3x2 저면 투영 지정 제작. 알파 경계 크롭 후 최대 512px 축소.
+    repository: codex-imagegen
+  version: v1
+  width: 512
+- image: dimensions
+  managementId: image.billboards.pebble-shore-pebble-scatter-v1
+  name: 조약돌 물가의 낮은 조약돌 군락
+  source:
+    artifact: pebble-shore-pebble-scatter-v1.png
+    original_sha256: 4e9e13e7b2d9ae53c12357dfb183af90c15f86c1b0ca947be14c37b75600cc14
+    processing: ImageGen 2x2 타일 가이드 참조 제작. 알파 경계 크롭 후 최대 512px 축소.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.billboards.pebble-shore-rounded-boulders-v1
+  name: 조약돌 물가의 둥근 호숫돌 군집
+  source:
+    artifact: pebble-shore-rounded-boulders-v1.png
+    original_sha256: 2bc396534c92cc27c27ca0414aaa6330bbe062276f04da100007a61d9e017b0e
+    processing: ImageGen 2x2 타일 가이드 참조 제작. 알파 경계 크롭 후 최대 512px 축소.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.billboards.pebble-shore-rounded-pair-v1
+  name: 조약돌 물가의 큰 둥근 호숫돌 두 개
+  source:
+    artifact: pebble-shore-rounded-pair-candidate.png
+    original_sha256: a04b51c40cc62fa6a81d85eec18f294d178e3dff80d35f10f42d6e1658fa00eb
+    processing: ImageGen 2x2 타일 가이드 참조 제작. 알파 경계 크롭 후 최대 512px 축소.
+    repository: codex-imagegen
+  version: v1
+- height: 341
+  managementId: image.billboards.salt-causeway-stone-embankment-v1
+  name: 소금둑길의 밝은 돌둑
+  path: assets/billboards/salt-causeway-stone-embankment-v1.png
+  sha256: d0e953bba94b2d1de60fcb02bbbd3f357c7a527c0c896ff51fb20503554857e6
+  source:
+    artifact: stone-causeway-candidate-v1.png
+    lifecycle_status: retired
+    original_sha256: 769dba92608e40c3374e4dec245967704481644656c0f78ac162861f18aea82f
+    processing: 투명 원본을 긴 변 512px로 정규화.
+    repository: codex-imagegen
+  version: v2
+  width: 512
+- image: dimensions
+  managementId: image.billboards.silver-marsh-silver-reed-v1
+  name: 은빛 습지의 은백색 갈대 군락
+  source:
+    artifact: exec-f89cb3fa-5de4-4121-ac3d-4b371da6d266.png
+    original_sha256: 654b29cc7e0f3ff63bddd0b8469bf452df0896e1b9798a44b9f7359181955207
+    processing: ImageGen 은백색 이삭과 녹색 잎의 습지 갈대 제작. 알파 경계 크롭 후 최대 512px 축소.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.billboards.wind-hills-low-stone-ridge-v1
+  name: 바람구릉의 낮은 돌 능선
+  source:
+    artifact: wind-ridge-cropped-candidate.png
+    original_sha256: 685508fa5cc14393ef7dbd38a2027a743fd989347341db4187c989d6abe7fc1b
+    processing: ImageGen 풍화 암석 능선 생성 후 알파 경계 크롭과 최대 512px 축소.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.billboards.wind-hills-low-stone-ridge-variant-v1
+  name: 바람구릉의 낮은 돌 능선 변형
+  source:
+    artifact: wind-ridge-variant-cropped.png
+    original_sha256: c2f50fffd43d03886f6967417a7385765b83c7dfa33d27b5220d028ea844053a
+    processing: ImageGen 풍화 암석 능선 생성 후 알파 경계 크롭과 최대 512px 축소.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.billboards.wind-hills-windswept-grass-v1
+  name: 바람구릉의 바람에 기운 황록색 긴 풀
+  source:
+    artifact: exec-eca8bdb8-8ba6-46af-9f47-dcce3dc85917.png
+    processing: 기존 실루엣 유지, 자연스러운 올리브·황록색으로 색감 보정. 투명 배경 512×350 축소.
+    repository: codex-imagegen
+  version: source-sha256-7bebe06d09eeb0f0c1d683c943b953a400696a514759bc818eafcc8406f64afa
+- height: 68
+  managementId: image.scenery.apples-variant-1-v1
+  path: assets/billboards/apples-variant-1-v1.png
+  sha256: 118169c83222280207d0847ed315f4b34d63aca03218ac6dab54e3ff6e9f8106
+  source:
+    artifact: exec-559199df-57ff-4484-9dd1-c67c11857eb8.png
+    lifecycle_status: retired
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+  width: 96
+- height: 75
+  managementId: image.scenery.apples-variant-2-v1
+  path: assets/billboards/apples-variant-2-v1.png
+  sha256: 7bd1bbfff874e8806e8cf0bb46dccb68ebe1c2c76b89183815a2f2894c780554
+  source:
+    artifact: exec-53297e51-4f44-45aa-acc0-e610bd8ae386.png
+    lifecycle_status: retired
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+  width: 96
+- height: 85
+  managementId: image.scenery.apples-variant-3-v1
+  path: assets/billboards/apples-variant-3-v1.png
+  sha256: 2558acdc352de7a84d3795fd1e51b11c0066c0a3eb987ea395b1315a3792d65a
+  source:
+    artifact: exec-d6fdd346-4870-4358-8db3-9a3d43ef5399.png
+    lifecycle_status: retired
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+  width: 91
+- image: dimensions
+  managementId: image.scenery.ash-edge-charred-regrowth-v1
+  name: 탄화 그루터기와 새순
+  source:
+    operation: 사용자 채택 이미지젠 결과, 비율·알파 유지하여 긴 변 512px 축소
+    path: output/imagegen/ash-edge-20261018/ash-edge-charred-regrowth-v1.png
+    repository: slime-workflow
+  version: v1
+- image: dimensions
+  managementId: image.scenery.ash-edge-decomposer-log-v1
+  name: 분해 버섯이 붙은 탄 고목
+  source:
+    operation: 사용자 채택 이미지젠 결과, 비율·알파 유지하여 긴 변 512px 축소
+    path: output/imagegen/ash-edge-20261018/ash-edge-decomposer-log-v1.png
+    repository: slime-workflow
+  version: v1
+- height: 73
+  managementId: image.scenery.ash-edge-scorched-waystone-v1
+  name: 한쪽이 검어진 돌 이정표
+  path: assets/billboards/ash-edge-scorched-waystone-v1.png
+  sha256: 465532e9233770a50bab247847f8a7ec2ffe086bcce5274eac46370b095ecd93
+  source:
+    lifecycle_status: retired
+    operation: 사용자 채택 이미지젠 결과, 비율·알파 유지하여 긴 변 512px 축소
+    path: output/imagegen/ash-edge-20261018/ash-edge-scorched-waystone-v1.png
+    repository: slime-workflow
+  version: v1
+  width: 41
+- image: dimensions
+  managementId: image.scenery.berry-shrub-v1
+  source:
+    artifact: exec-33fdd721-d7bd-4820-ac98-4ebeb7391a66.png
+    operation: 바닥 참조 식생 빌보드, 사용자 승인 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.berry-variant-1-v1
+  source:
+    artifact: exec-9c774ad9-397e-4c9f-b06b-35c11fda206a.png
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.berry-variant-2-v1
+  source:
+    artifact: exec-ba94e235-34b3-4066-91da-d480568b3f11.png
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.berry-variant-3-v1
+  source:
+    artifact: exec-bd940f7a-302a-4a16-b450-f08dbc3a3ad2.png
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+- height: 80
+  managementId: image.scenery.blue-flower-variant-1-v1
+  path: assets/billboards/blue-flower-variant-1-v1.png
+  sha256: 03685098f5b3c0cf1fd53a03e08b64e7792cfaa1af47ca12519e606bb7bef33e
+  source:
+    artifact: exec-6d517afd-43d8-4247-b1ac-87ffa20bf7d9.png
+    lifecycle_status: retired
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+  width: 67
+- height: 116
+  managementId: image.scenery.blue-flower-variant-2-v1
+  path: assets/billboards/blue-flower-variant-2-v1.png
+  sha256: d6e68a0828d69e68bd2ef6d9035963aaf1f591b835650da7ad03f00099dc2249
+  source:
+    artifact: exec-986fbe76-d596-42d0-8988-db2a3b38d870.png
+    lifecycle_status: retired
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+  width: 63
+- height: 76
+  managementId: image.scenery.blue-flower-variant-3-v1
+  path: assets/billboards/blue-flower-variant-3-v1.png
+  sha256: 11481916ee99dff93bf0f470b8ca7827843d6b24c8adf08020149f47cd68cc61
+  source:
+    artifact: exec-23c51e8f-82b7-4e0e-9f0a-092a9a986283.png
+    lifecycle_status: retired
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+  width: 112
+- height: 68
+  managementId: image.scenery.blue-wildflowers-v1
+  path: assets/billboards/blue-wildflowers-v1.png
+  sha256: 2b0e2fb89899eb0d73d85aabc7c3cb50982ec65110df5e6d1bb97cddf148da4d
+  source:
+    artifact: exec-a4737301-f774-47ad-a3a0-1d2216de40e8.png
+    lifecycle_status: retired
+    operation: 바닥 참조 식생 빌보드, 사용자 승인 128×128
+    repository: codex-imagegen
+  version: v1
+  width: 76
+- image: dimensions
+  managementId: image.scenery.bramble-clump-v1
+  source:
+    artifact: exec-73f6880f-5f64-433f-ab7a-727c4243aa38.png
+    operation: 바닥 참조 식생 빌보드, 사용자 승인 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.bramble-variant-1-v1
+  source:
+    artifact: exec-f2533f4b-d774-42b8-b505-724f1011aa59.png
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+- height: 102
+  managementId: image.scenery.bramble-variant-2-v1
+  path: assets/billboards/bramble-variant-2-v1.png
+  sha256: 5e0b4130276b698c43477408f63b343864898a4cd055a50e2bee56dbf6b72727
+  source:
+    artifact: exec-454c70f1-f23b-4562-be8d-4f666ae8f142.png
+    lifecycle_status: retired
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+  width: 83
+- height: 116
+  managementId: image.scenery.bramble-variant-3-v1
+  path: assets/billboards/bramble-variant-3-v1.png
+  sha256: 6c02254e6d427ce39a64ecbdc2649df8c03ede81bfd5bd1b13dd54f453ade590
+  source:
+    artifact: exec-0b735b3d-b0ba-4db5-9ed9-15af05ec6d72.png
+    lifecycle_status: retired
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+  width: 113
+- image: dimensions
+  managementId: image.scenery.brine-bank-carrying-buckets-v1
+  name: 염수 운반 물통
+  source:
+    artifact: exec-14904e4d-29f9-4a36-a143-9a5739589d7a.png
+    processing: 이미지젠 제작; 투명 여백 정리, 비율 유지 256px 이내 축소 및 8px 여백
+    repository: codex-imagegen
+  version: v1
+- height: 157
+  managementId: image.scenery.brine-bank-salt-drying-rack-v1
+  name: 소금 건조대
+  path: assets/billboards/brine-bank-salt-drying-rack-v1.png
+  sha256: b96d53518fb788d074b10ea0cd660292c3704834b2136e9783da457d1f036d0a
+  source:
+    artifact: exec-cea7ea3b-9f0c-49e8-b081-efca1c4289d4.png
+    lifecycle_status: retired
+    processing: 이미지젠 제작; 투명 여백 정리, 비율 유지 256px 이내 축소 및 8px 여백
+    repository: codex-imagegen
+  version: v1
+  width: 236
+- image: dimensions
+  managementId: image.scenery.brine-bank-saltbush-v1
+  name: 염생 관목
+  source:
+    artifact: exec-8486944b-3247-467b-a1fe-c48c2427e2b1.png
+    processing: 자연물 규격 128×128 RGBA, 비율 유지 축소 및 투명 여백
+    repository: codex-imagegen
+  version: v1
+- height: 84
+  managementId: image.scenery.broadleaf-variant-1-v1
+  path: assets/billboards/broadleaf-variant-1-v1.png
+  sha256: a7e71003c9bb3d3f2d629c54e74a3bf79be28a08e077034f0357fde31026ca2c
+  source:
+    artifact: exec-dd893d0c-3e3a-4ed1-ae5f-1473cae9e127.png
+    lifecycle_status: retired
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+  width: 84
+- image: dimensions
+  managementId: image.scenery.broadleaf-variant-2-v1
+  source:
+    artifact: exec-0009a7b8-69ae-41d6-a2b0-5e7fc53297e6.png
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+- height: 121
+  managementId: image.scenery.broadleaf-variant-3-v1
+  path: assets/billboards/broadleaf-variant-3-v1.png
+  sha256: 81992ea0201d51352e4dbac596ecfc65b570be6bb01d29885cd10d08b23229b5
+  source:
+    artifact: exec-d717eaa9-310b-4c05-b1aa-fb566c6e4e4d.png
+    lifecycle_status: retired
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+  width: 66
+- image: dimensions
+  managementId: image.scenery.broadleaf-weed-v1
+  source:
+    artifact: exec-b13bcf87-84c9-457e-b885-eac92fdccc5f.png
+    operation: 바닥 참조 식생 빌보드, 사용자 승인 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.cinder-path-ash-cargo-v1
+  name: 잿가루 운송 짐꾸러미
+  source:
+    artifact: exec-6dc97b7a-ff4c-4f95-af4e-269fc8e578c9.png
+    processing: RGBA 투명도 보존, 비율 유지 축소 및 투명 여백
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.cinder-path-basalt-outcrop-v1
+  name: 식은 층상 현무암
+  source:
+    artifact: exec-222bbad8-e1b8-4e99-a74a-22eb9d894dc1.png
+    processing: 자연물 규격 128×128 RGBA, Lanczos 축소·투명도 보존
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.cinder-path-buried-deadwood-v1
+  name: 재에 묻힌 고사목
+  source:
+    artifact: exec-3cadd60a-7f2b-4f00-a5a5-b13ba36dc876.png
+    processing: RGBA 투명도 보존, 비율 유지 축소 및 투명 여백
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.cinder-path-cooled-rocks-v1
+  name: 식은 검은 암석
+  source:
+    artifact: exec-bbccf41c-ad4e-4d10-b52f-7d5add6694ff.png
+    processing: RGBA 투명도 보존, 비율 유지 축소 및 투명 여백
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.cinder-path-gray-green-shoots-v1
+  name: 회녹색 새순
+  source:
+    artifact: exec-7f86773a-03e6-48ad-8251-655b8893105b.png
+    processing: RGBA 투명도 보존, 비율 유지 축소 및 투명 여백
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.cinder-path-split-stump-v1
+  name: 갈라진 그루터기
+  source:
+    artifact: vegetation-generator/2026-10-20_07-06-17-8aefc31a/result.png
+    processing: 생성 RGBA 원본의 비율·투명도 유지, 자연물 표준 128×128 축소
+    repository: slime-workflow
+  version: v1
+- image: dimensions
+  managementId: image.scenery.clover-bank-rabbit-burrow-v1
+  name: 토끼풀 토끼굴 둔덕
+  source:
+    artifact: exec-3ede7fe1-b2dc-4aba-9780-1ceb35d7cfec.png
+    processing: 자연물 규격 128×128 RGBA; 비율 유지 Lanczos 축소·투명 패딩
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.clover-clump-v1
+  source:
+    artifact: exec-bb176593-6b4b-41ed-ba2a-73b27fa6fa5f.png
+    operation: 바닥 참조 식생 빌보드, 사용자 승인 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.clover-variant-1-v1
+  source:
+    artifact: exec-58299f70-72bd-41ab-bba6-78059b531d43.png
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.clover-variant-2-v1
+  source:
+    artifact: exec-f64777f7-0d8e-48dc-a756-077d54eef0a9.png
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.clover-variant-3-v1
+  source:
+    artifact: exec-c74264b8-5c26-4550-88fa-f157320b6595.png
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.conifer-tree-compact-v1
+  name: 낮고 풍성한 침엽수
+  source:
+    original_sha256: 43a6d5aad2158a6983a954b766038ca44c5096cd3f2c102d05143e500d43217c
+    processing: 사용자 채택. RGBA·비율 유지, Lanczos 긴 변 512px 축소.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.conifer-tree-open-v1
+  name: 가지 사이가 열린 침엽수
+  source:
+    original_sha256: 525a650f8bb5783806e0e407fab610e449afdf9e89943a8e611fa2c31a6838fb
+    processing: 사용자 채택. RGBA·비율 유지, Lanczos 긴 변 512px 축소.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.crystal-cut-guide-1x2-medium-v1
+  name: 중간 분기맥 암벽
+  source:
+    artifact: exec-cfcd0ded-2f08-41a4-911c-2917f11daf00.png
+    original_sha256: 230300c4b8df83b33eef61ce99252e43a2326650860aff7b427b46c52f9653f9
+    processing: 사용자 요청으로 생성·등록. 비율 유지 512px 축소, 투명 알파 보존.
+    repository: codex-imagegen
+  version: v1
+- height: 384
+  managementId: image.scenery.crystal-cut-guide-1x2-tall-v1
+  name: 석영 절개 1x2 벽면형
+  path: assets/billboards/crystal-cut-guide-1x2-tall-v1.png
+  sha256: fd6b4d810b3ad1b85f7a4b4b33f94f5ef04b841d0f6c7ba62b499660f6d678ff
+  source:
+    artifact: exec-ad3da8e0-f22a-411c-ba57-6887e9840b5e.png
+    lifecycle_status: retired
+    original_sha256: f1a9b3c4577004d03823b06e1e8647c1705f40c56ac4bb4ea329ae2c96ec5768
+    processing: 사용자 카탈로그 추가 승인. 가이드 기반 재생성 원본 PNG와 투명 알파 보존.
+    repository: codex-imagegen
+  version: v1
+  width: 274
+- image: dimensions
+  managementId: image.scenery.crystal-cut-guide-1x3-medium-v1
+  name: 중간 렌즈맥 암벽
+  source:
+    artifact: exec-fe0f7f09-675d-40f9-a5e4-316ce2cb029a.png
+    original_sha256: 144e76eace371730dd581cd94368e96ca4a492cda02e3d8eae374bacda8cbffb
+    processing: 사용자 요청으로 생성·등록. 비율 유지 512px 축소, 투명 알파 보존.
+    repository: codex-imagegen
+  version: v1
+- height: 384
+  managementId: image.scenery.crystal-cut-guide-1x3-tall-v1
+  name: 석영 절개 1x3 벽면형
+  path: assets/billboards/crystal-cut-guide-1x3-tall-v1.png
+  sha256: cfaba87cc2e3d51f625302617713e99ae58a2937c0257c040bee76e97d6c9330
+  source:
+    artifact: exec-471e578d-c892-4476-908d-7973c0258fcb.png
+    lifecycle_status: retired
+    original_sha256: dcdcdec3b534c8ca181f43ee041465fe9802b9cb07788688013c3e7e38314e39
+    processing: 사용자 카탈로그 추가 승인. 가이드 기반 재생성 원본 PNG와 투명 알파 보존.
+    repository: codex-imagegen
+  version: v1
+  width: 336
+- image: dimensions
+  managementId: image.scenery.crystal-cut-guide-2x1-medium-v1
+  name: 중간 석영 포켓 암벽
+  source:
+    artifact: exec-1d6b2d2a-4de7-469b-946d-a1e42b8d1929.png
+    original_sha256: f34888015a045bd7f12dbe2a0efbed6b8d26ac7015f1b603d82ba386b649282a
+    processing: 사용자 요청으로 생성·등록. 비율 유지 512px 축소, 투명 알파 보존.
+    repository: codex-imagegen
+  version: v1
+- height: 384
+  managementId: image.scenery.crystal-cut-guide-2x1-tall-v1
+  name: 석영 절개 2x1 벽면형
+  path: assets/billboards/crystal-cut-guide-2x1-tall-v1.png
+  sha256: 046b91da0592c2ce986a310c42833c2ac8d1cb92c26f8081070b6170fb08d3b6
+  source:
+    artifact: exec-a7766dcb-5873-4cbc-b4e0-e55730898d6a.png
+    lifecycle_status: retired
+    original_sha256: 67aab72cea94b8dde7a35d21689a6deeb256c68fa753ac90e6644372143bb447
+    processing: 사용자 카탈로그 추가 승인. 가이드 기반 재생성 원본 PNG와 투명 알파 보존.
+    repository: codex-imagegen
+  version: v1
+  width: 286
+- image: dimensions
+  managementId: image.scenery.crystal-cut-guide-2x2-low-v1
+  name: 석영 절개 2x2 바닥형
+  source:
+    artifact: exec-1fd1e7bc-be52-4b87-b1c8-d8adf633e556.png
+    original_sha256: 66e967df5e91a9326ded4923f56a4e841bd8ed00fdc9fa18bfd253225c3b397d
+    processing: 사용자 카탈로그 추가 승인. 가이드 기반 재생성 원본 PNG와 투명 알파 보존.
+    repository: codex-imagegen
+  version: v1
+- height: 258
+  managementId: image.scenery.crystal-cut-guide-2x3-low-v1
+  name: 석영 절개 2x3 바닥형
+  path: assets/billboards/crystal-cut-guide-2x3-low-v1.png
+  sha256: e99a10b1d7c7ea205b36a09d9b677ac9f9855626bb1e47b271ef9073b6de17fb
+  source:
+    artifact: exec-44f6173d-fc8a-414f-8d64-333d36517d2b.png
+    lifecycle_status: retired
+    original_sha256: b9424cc88f8d52b334fd7d45a9efaccf06b1ea6bd20a6716ba3373f4e0038092
+    processing: 사용자 카탈로그 추가 승인. 가이드 기반 재생성 원본 PNG와 투명 알파 보존.
+    repository: codex-imagegen
+  version: v1
+  width: 384
+- image: dimensions
+  managementId: image.scenery.crystal-cut-guide-3x1-medium-v1
+  name: 중간 사선 석영 암벽
+  source:
+    artifact: exec-5908cf9e-a5a3-46bd-9c7a-bdea133a3e62.png
+    original_sha256: a45e8540a7fbf0224cb1afa0d8cbb64573700d3d175416acce9204d03af8b6ec
+    processing: 사용자 요청으로 생성·등록. 비율 유지 512px 축소, 투명 알파 보존.
+    repository: codex-imagegen
+  version: v1
+- height: 384
+  managementId: image.scenery.crystal-cut-guide-3x1-tall-v1
+  name: 석영 절개 3x1 벽면형
+  path: assets/billboards/crystal-cut-guide-3x1-tall-v1.png
+  sha256: 3b3fa631a2d26fe444148667a6fa08c0217ad326f1344cbe598e90d608adcd8b
+  source:
+    artifact: exec-ef603443-7a3c-4cd8-8ed9-77ed4c4a5e74.png
+    lifecycle_status: retired
+    original_sha256: 584ad05b87317d9bd4d87ad474ad93ed33a7487a39f66415b062d5591084d443
+    processing: 사용자 카탈로그 추가 승인. 가이드 기반 재생성 원본 PNG와 투명 알파 보존.
+    repository: codex-imagegen
+  version: v1
+  width: 350
+- height: 253
+  managementId: image.scenery.crystal-cut-guide-3x2-low-v1
+  name: 석영 절개 3x2 바닥형
+  path: assets/billboards/crystal-cut-guide-3x2-low-v1.png
+  sha256: 541a5774fb67d39c60b6c49887fad0e02b4c5c1f1132b3559487eec5ae0c9706
+  source:
+    artifact: exec-2b1bd3c8-a6e4-4b61-a51d-9ad66f67cd24.png
+    lifecycle_status: retired
+    original_sha256: 71d0fa89edec84e626b85be872c28a9df692d56e96e5ce2efefe3dc36649d0bd
+    processing: 사용자 카탈로그 추가 승인. 가이드 기반 재생성 원본 PNG와 투명 알파 보존.
+    repository: codex-imagegen
+  version: v1
+  width: 384
+- image: dimensions
+  managementId: image.scenery.crystal-cut-low-branch-2x1-v1
+  name: 낮은 분기 석영 판형
+  source:
+    artifact: exec-7461ef9f-b72f-4a41-bc35-96636744f404.png
+    original_sha256: 373af8625b373c5d945e3c5ee98a2e99d0b1f177937696967752677ad3e1a80f
+    processing: 사용자 요청으로 생성·등록. 비율 유지 512px 축소, 투명 알파 보존.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.crystal-cut-low-lenses-3x1-v1
+  name: 낮은 렌즈 석영 판형
+  source:
+    artifact: exec-1cc33751-1523-44aa-9ebe-e46050583426.png
+    original_sha256: 78bb9977fdc21ad7f4236464cea907f707bd6d4651e3f0faf25fa916aa485d45
+    processing: 사용자 요청으로 생성·등록. 비율 유지 512px 축소, 투명 알파 보존.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.crystal-cut-low-rubble-3x1-v1
+  name: 낮은 석영 파쇄 판형
+  source:
+    artifact: exec-04cf2bb4-3e1b-41fd-8aa3-3c17dfbcb448.png
+    original_sha256: 2068c183826c3cb0f19028348ca2d3a397829cffae981a71ca36dfb6fd66a1dc
+    processing: 사용자 요청으로 생성·등록. 비율 유지 512px 축소, 투명 알파 보존.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.crystal-cut-low-split-2x1-v1
+  name: 낮은 절리 석영 판형
+  source:
+    artifact: exec-6e09d1b5-caf4-41fa-be83-71d29c544774.png
+    original_sha256: fd16070232a13da3bad75e1357512b5aebc31b5853ecfb27e5508e04dd18942a
+    processing: 사용자 요청으로 생성·등록. 비율 유지 512px 축소, 투명 알파 보존.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.crystal-cut-medium-breccia-1x2-v1
+  name: 중간 파쇄면 석영 암반
+  source:
+    artifact: exec-ef54eae1-541e-4543-acb8-1fe907644946.png
+    original_sha256: 945e694b66ea716789cb58db9fcaa13a6b3a414b8a4c57c49395af5fed0def47
+    processing: 사용자 요청으로 생성·등록. 비율 유지 512px 축소, 투명 알파 보존.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.crystal-cut-medium-pockets-2x1-v1
+  name: 중간 분리 석영맥 암반
+  source:
+    artifact: exec-82e266cf-48bd-4447-8f4b-4e168ad21c5d.png
+    original_sha256: 94a16f226940ccaa7a43ea0869d7bb0124f14a7c06cc6bfb1f77055657fd118b
+    processing: 사용자 요청으로 생성·등록. 비율 유지 512px 축소, 투명 알파 보존.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.crystal-cut-medium-strata-2x1-v1
+  name: 중간 층상 석영 암반
+  source:
+    artifact: exec-cad9afb6-d0c6-4ab2-8d57-af695078e418.png
+    original_sha256: ad1e1781818ec3cf23c6ce474bdadd2448b90edbeef43b1e7e4b0ca244503427
+    processing: 사용자 요청으로 생성·등록. 비율 유지 512px 축소, 투명 알파 보존.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.crystal-cut-medium-tilted-1x2-v1
+  name: 중간 경사 절리 암반
+  source:
+    artifact: exec-c730a570-8ce8-457b-9dec-818b53ac2943.png
+    original_sha256: 9e7a17d9907d816554cacb9342af106ea1afaba0585bca992d158511568836ab
+    processing: 사용자 요청으로 생성·등록. 비율 유지 512px 축소, 투명 알파 보존.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.crystal-cut-quartz-1x1-band-v1
+  name: 수평맥 석영 바위
+  source:
+    artifact: exec-ea00ce94-3bd7-4de4-863a-53c5617e2f16.png
+    original_sha256: 5ee480f286214019e7613422686ae1100c70e552f940d169c77cab242fbf49e4
+    processing: 사용자 요청으로 생성·등록. 비율 유지 512px 축소, 투명 알파 보존.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.crystal-cut-quartz-1x1-branch-v1
+  name: 분기 석영 판석
+  source:
+    artifact: exec-83955d0f-8765-4b75-9181-49103235ea70.png
+    original_sha256: f510b69bcacc73de5d35e85af49c3580312b47cb92ba2516d05db722ec40babd
+    processing: 사용자 요청으로 생성·등록. 비율 유지 512px 축소, 투명 알파 보존.
+    repository: codex-imagegen
+  version: v1
+- height: 256
+  managementId: image.scenery.crystal-cut-quartz-1x1-fissure-v1
+  name: 틈새 석영 암주
+  path: assets/billboards/crystal-cut-quartz-1x1-fissure-v1.png
+  sha256: 23c55a17f82d4f1ea944a599f569a1e507d10ed821bdc3c071e19b2877e98d1c
+  source:
+    artifact: exec-3097dc5b-8d1e-4e2c-96b1-8fd2c5db731d.png
+    lifecycle_status: retired
+    original_sha256: 08350785f6d498e68ad97e44909803f941cd6a77acae142760eca3e98a649cda
+    processing: 사용자 요청으로 생성·등록. 비율 유지 512px 축소, 투명 알파 보존.
+    repository: codex-imagegen
+  version: v1
+  width: 176
+- image: dimensions
+  managementId: image.scenery.crystal-cut-quartz-1x1-inclusions-v1
+  name: 점상 석영 각력암
+  source:
+    artifact: exec-84127967-ff48-4bc7-8462-b6afa5a7b528.png
+    original_sha256: a7725bcc00339d1bf8fa49634daed9b7a190950b4c73507f827091415618fe29
+    processing: 사용자 요청으로 생성·등록. 비율 유지 512px 축소, 투명 알파 보존.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.crystal-cut-quartz-1x1-lens-v1
+  name: 렌즈 석영 바위
+  source:
+    artifact: exec-9efac3e7-c891-4413-bd3c-4007f68a366b.png
+    original_sha256: 7c5728bf1c0a06618026c432ac34f8c130685462edff46a4dac3fac2c56906fb
+    processing: 사용자 요청으로 생성·등록. 비율 유지 512px 축소, 투명 알파 보존.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.crystal-cut-quartz-1x1-paired-v1
+  name: 쌍봉 석영 바위
+  source:
+    artifact: exec-5f34cecb-9b40-44eb-b650-51c7b1c88d60.png
+    original_sha256: 5a9cf7920559afea9cdde71eed1974d0dae3d81a601245d6a1f0c3357ee6332b
+    processing: 사용자 요청으로 생성·등록. 비율 유지 512px 축소, 투명 알파 보존.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.crystal-cut-quartz-1x1-parallel-v1
+  name: 가는 평행맥 판석
+  source:
+    artifact: exec-ad188b83-5535-4083-a82b-fdfaa5411041.png
+    original_sha256: 06b593ce8296c5a86ab1408f6d62ca8b6851f975906172e4ac298fbfbf628da8
+    processing: 사용자 요청으로 생성·등록. 비율 유지 512px 축소, 투명 알파 보존.
+    repository: codex-imagegen
+  version: v1
+- height: 467
+  managementId: image.scenery.crystal-cut-quartz-1x1-patches-v1
+  name: 반점 석영 암주
+  path: assets/billboards/crystal-cut-quartz-1x1-patches-v1.png
+  sha256: 793d44445848a568e0217f7db4a06e7e5402e80cb53a83af98003e812759e8b5
+  source:
+    artifact: exec-6845f365-563d-47c0-8a53-786011d350df.png
+    lifecycle_status: retired
+    original_sha256: 280a775ca9864f889c1570b9482ccaa1bfd17d3010059a7e8e94dbe0efe629b6
+    processing: 사용자 요청으로 생성·등록. 비율 유지 512px 축소, 투명 알파 보존.
+    repository: codex-imagegen
+  version: v1
+  width: 334
+- height: 256
+  managementId: image.scenery.crystal-cut-quartz-1x1-vertical-v1
+  name: 수직맥 석영 암주
+  path: assets/billboards/crystal-cut-quartz-1x1-vertical-v1.png
+  sha256: 899f840a55704e0b91e98ed2cdabc5665463ca48b6ebbb189523f698cf93a641
+  source:
+    artifact: exec-aa0cafe4-d408-436d-9144-91909219e355.png
+    lifecycle_status: retired
+    original_sha256: b3bee4253b65596cbd97dba1017781b1df432ce1b67a4f72716b45a8ab357f84
+    processing: 사용자 요청으로 생성·등록. 비율 유지 512px 축소, 투명 알파 보존.
+    repository: codex-imagegen
+  version: v1
+  width: 228
+- image: dimensions
+  managementId: image.scenery.crystal-cut-quartz-1x1-web-v1
+  name: 망상맥 오목 암반
+  source:
+    artifact: exec-c6bb86ee-4324-4759-9354-04bc7efcd1a5.png
+    original_sha256: 18cfcedeca91c00e5ec5dfadc6a87cea43af3a4e35124939f2666964503d9ad6
+    processing: 사용자 요청으로 생성·등록. 비율 유지 512px 축소, 투명 알파 보존.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.crystal-cut-quartz-detail-asymmetric-v1
+  name: 편측 석영 비대칭 바위
+  source:
+    artifact: exec-d400bc0f-0c1e-42ae-ae98-dff09c7d54fa.png
+    original_sha256: 43717d536e8c8ee940f140a6dade40255caf59dbd6845858f4e7e5b6aef36b22
+    processing: 사용자 요청으로 생성·등록. 비율 유지 512px 축소, 투명 알파 보존.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.crystal-cut-quartz-detail-buried-v1
+  name: 얕은 석영 노출부
+  source:
+    artifact: exec-0fbe5223-97fb-42b5-8206-e4ba83929736.png
+    original_sha256: 1db2963dae6140884d0d4d34068b731afff6d3299b879fa8a188e0fe71d74588
+    processing: 사용자 요청으로 생성·등록. 비율 유지 512px 축소, 투명 알파 보존.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.crystal-cut-quartz-detail-hairline-v1
+  name: 가는 단절맥 바위
+  source:
+    artifact: exec-1b9fe862-987b-45d7-8f94-ca65f6a025b2.png
+    original_sha256: d7ceba6b773b1eef8cf5ebeaa79c79800aacfd50414d551f83e5182f87c7e0e3
+    processing: 사용자 요청으로 생성·등록. 비율 유지 512px 축소, 투명 알파 보존.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.crystal-cut-quartz-detail-scatter-v1
+  name: 흩어진 석영 파편
+  source:
+    artifact: exec-af0c69c3-5754-4552-a391-9c6ded96bd74.png
+    original_sha256: 97fbee5d1154aa916a849502dab2bfcbe9eaa3ea53528cbd25313ed2d41dec38
+    processing: 사용자 요청으로 생성·등록. 비율 유지 512px 축소, 투명 알파 보존.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.crystal-cut-quartz-detail-scree-v1
+  name: 석영 파쇄암 더미
+  source:
+    artifact: exec-b376eb6c-9560-4c97-ba74-8ec2125ab86a.png
+    original_sha256: 240f7f484d1b544ab6de58786225e5202ba15ae1cdb6964fcf1dc276e6681d46
+    processing: 사용자 요청으로 생성·등록. 비율 유지 512px 축소, 투명 알파 보존.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.crystal-cut-quartz-detail-shelf-v1
+  name: 낮은 석영 노출 암반
+  source:
+    artifact: exec-bc02bb78-b6cf-4a24-9124-ba7e956b4cb0.png
+    original_sha256: 2f490f4072021062f178c64c64b4c5e77421bc719f8d359e847ca080079d0d40
+    processing: 사용자 요청으로 생성·등록. 비율 유지 512px 축소, 투명 알파 보존.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.daisy-variant-1-v1
+  source:
+    artifact: exec-d0b50787-6722-465a-b31e-7c05b3df11ad.png
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.daisy-variant-2-v1
+  source:
+    artifact: exec-688c39d3-9566-4b19-a556-2fafbe726c26.png
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.daisy-variant-3-v1
+  source:
+    artifact: exec-31bd14f3-eefc-4a58-a4c6-28b1bff5d45d.png
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.dandelion-variant-1-v1
+  source:
+    artifact: exec-f52da1ea-1327-48cd-98a4-3c0067e85f91.png
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+- height: 111
+  managementId: image.scenery.dandelion-variant-2-v1
+  path: assets/billboards/dandelion-variant-2-v1.png
+  sha256: c186e6877d755ac339c690e1c2048e0323f3adf883ab5363789b22af3500d757
+  source:
+    artifact: exec-d36806a5-5f6e-454d-89fb-36bc7cc1d86d.png
+    lifecycle_status: retired
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+  width: 69
+- image: dimensions
+  managementId: image.scenery.dandelion-variant-3-v1
+  source:
+    artifact: exec-54677f0e-2034-472c-b14e-77ccf33be85d.png
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.dawn-overlook-conifer-tree-medium-v2
+  name: 넓은 수관의 중간 침엽수
+  source:
+    original_sha256: 751aa233f39d326255fa04cb41b7b1b6b5628c8b0a2aa85cc411254345160125
+    processing: 사용자 채택. RGBA·비율 유지, Lanczos 긴 변 512px 축소.
+    repository: codex-imagegen
+  version: v2
+- image: dimensions
+  managementId: image.scenery.dawn-overlook-conifer-tree-tall-v2
+  name: 층진 수관의 높은 침엽수
+  source:
+    original_sha256: 6be38bff36dbb3584738654e89d9f07ab9003c6ab80ad0a7e668573451b8c961
+    processing: 사용자 채택. RGBA·비율 유지, Lanczos 긴 변 512px 축소.
+    repository: codex-imagegen
+  version: v2
+- height: 173
+  managementId: image.scenery.dawn-overlook-pine-tree-windswept-v1
+  name: 바람에 기운 낮은 소나무
+  path: assets/billboards/dawn-overlook-pine-tree-windswept-v1.png
+  sha256: 818406347680ac247e80ea4033601381dc6d0de5e2723d33ecd9e57480597353
+  source:
+    artifact: exec-2446b7d5-b02c-4338-bdc6-65a940c99c12.png
+    lifecycle_status: retired
+    original_sha256: 3d8d9e467512bbc4338a4f5e8f956d38b6149448c30b57d729fdccdd215dc6ac
+    processing: 사용자 등록 요청. 투명도·비율 유지 긴 변 512px 정규화. 생성 원본은 워크플로우에 별도 보존.
+    repository: codex-imagegen
+  version: v1
+  width: 200
+- height: 126
+  managementId: image.scenery.dawn-overlook-split-granite-v1
+  name: 갈라진 화강암 입석
+  path: assets/billboards/dawn-overlook-split-granite-v1.png
+  sha256: efd944582724c757d679bb20e98bf0c535abd44acf51d030fe2c3bef30acf6ec
+  source:
+    artifact: exec-bd61753e-6067-4fcf-b9f6-fe2ef3c7a544.png
+    lifecycle_status: retired
+    processing: 128×128 RGBA; 비율 유지 Lanczos 축소·하단 정렬 투명 패딩
+    repository: codex-imagegen
+  version: v1
+  width: 98
+- image: dimensions
+  managementId: image.scenery.dry-branches-v1
+  source:
+    artifact: dry-branches-v1-source.png
+    operation: 사용자 채택 투명 스프라이트 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.dry-grass-v1
+  source:
+    artifact: exec-e045b8ee-55eb-4d39-ab97-c648f4e9abb8.png
+    operation: 바닥 참조 식생 빌보드, 사용자 승인 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.dry-grass-variant-1-v1
+  source:
+    artifact: exec-a6a278a4-9f44-40e5-acc3-9cd52bd790e6.png
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.dry-grass-variant-2-v1
+  source:
+    artifact: exec-fd9e86e3-04ce-44c1-a52a-004773dcba72.png
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.dry-grass-variant-3-v1
+  source:
+    artifact: exec-6c6a54fc-dd14-4f82-bb01-e466c4715053.png
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.dry-shrub-variant-1-v1
+  source:
+    artifact: exec-77217aa7-fad6-41a9-aade-14f2149c1116.png
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+- height: 73
+  managementId: image.scenery.dry-shrub-variant-2-v1
+  path: assets/billboards/dry-shrub-variant-2-v1.png
+  sha256: 9e07536bda9788ffef4201b8e7d9b84fdbb354ffbedde41074ac6f41a5462519
+  source:
+    artifact: exec-8d261341-cc5e-4867-ad68-6ca8e69ae8a2.png
+    lifecycle_status: retired
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+  width: 109
+- image: dimensions
+  managementId: image.scenery.dry-shrub-variant-3-v1
+  source:
+    artifact: exec-2d6ddbfa-b7b0-4e06-b468-bc96f091a372.png
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.fallen-apples-v1
+  source:
+    artifact: exec-35599789-02f2-4e25-b811-995f2eed5967.png
+    operation: 바닥 참조 식생 빌보드, 사용자 승인 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.fallen-canopy-debris-branches-1x1-v1
+  name: 짧게 부러진 가지 잔해
+  source:
+    artifact: fallen-canopy-debris-branches-1x1-v1.png
+    original_sha256: 4158526c924abbb427d97d1e37fabed60851e3fce19960d586cd650cd66c0c80
+    processing: 사용자 갱신 승인. 알파·비율 유지 긴 변 512px 전달용 축소.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.fallen-canopy-debris-flat-decay-1x1-v1
+  name: 납작한 부후목 잔해
+  source:
+    artifact: fallen-canopy-debris-flat-decay-1x1-v1.png
+    original_sha256: eddc7b166ad82b778d17aed07222dbe394172ed0314116658afae25920bb3b1a
+    processing: 사용자 갱신 승인. 알파·비율 유지 긴 변 512px 전달용 축소.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.fallen-canopy-debris-thick-break-1x1-v1
+  name: 굵은 파단 가지 잔해
+  source:
+    artifact: fallen-canopy-debris-thick-break-1x1-v1.png
+    original_sha256: 619c1de0067295398822cc9e6bd3be751a9b4313e35a3f03fee8337cedb36d38
+    processing: 사용자 갱신 승인. 알파·비율 유지 긴 변 512px 전달용 축소.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.fallen-canopy-debris-thin-branches-1x1-v1
+  name: 성긴 짧은 가지 잔해
+  source:
+    artifact: fallen-canopy-debris-thin-branches-1x1-v1.png
+    original_sha256: 8c134c88b0310786563ccb286bcd1d602fc0d6e1fb510f25b944c1f9b41d466b
+    processing: 사용자 갱신 승인. 알파·비율 유지 긴 변 512px 전달용 축소.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.fallen-canopy-giant-hollow-trunk-v1
+  name: 이끼 낀 거대 속빈 도복목
+  source:
+    artifact: fallen-canopy-giant-hollow-trunk-v1-original.png
+    original_sha256: 03ebe13196ae91a54a6e0727b52487a2b8c51d164cb6f712873702825bed349a
+    processing: 투명 여백 알파 5 기준 크롭·긴 변 512px 비율 유지 축소
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.fallen-canopy-whole-fallen-tree-v1
+  name: 뿌리째 쓰러진 긴 부후목
+  source:
+    artifact: fallen-canopy-whole-fallen-tree-v1.png
+    original_sha256: 17bccaca8ce09d77f0eb963d3fd0e65c78505c25cb1853f8af229a1ec88a4df8
+    processing: 사용자 갱신 승인. 알파·비율 유지 긴 변 512px 전달용 축소.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.fallen-leaves-v1
+  source:
+    artifact: exec-c64b4736-cdf3-448d-8370-375fef1fb63b.png
+    operation: 바닥 참조 식생 빌보드, 사용자 승인 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.fern-clump-v1
+  source:
+    artifact: exec-a3078947-b80c-4685-96b5-87fed7e87f40.png
+    operation: 바닥 참조 식생 빌보드, 사용자 승인 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.fern-variant-1-v1
+  source:
+    artifact: exec-46680398-b7b2-4867-98c6-c6d5a8f40eaa.png
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.fern-variant-2-v1
+  source:
+    artifact: exec-123f7990-666b-4026-9293-c8cdd79c7c50.png
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.fern-variant-3-v1
+  source:
+    artifact: exec-6f083b57-2155-4d89-b586-8be88b989641.png
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.field-grove-cargo-crate-4-v1
+  name: 푸른 숲 · 운송 상자 · 변형 4/5
+  source:
+    artifact: prop-generator/2026-10-20_09-33-32-0ce263b1/result.png
+    processing: RGBA 비율·알파 유지 256×256 축소. 미세 배경 잔여물 허용 기준 재검수.
+    repository: slime-workflow
+  version: source-sha256-379c6a0d12e285ef165f20815fd3668a856e11cefb8fc65a8746b7a601b216a3
+- image: dimensions
+  managementId: image.scenery.field-grove-cargo-crate-5-v1
+  name: 푸른 숲 · 운송 상자 · 변형 5/5
+  source:
+    artifact: prop-generator/2026-10-20_09-33-39-21d6532f/result.png
+    processing: RGBA 비율·알파 유지 256×256 축소. 미세 배경 잔여물 허용 기준 재검수.
+    repository: slime-workflow
+  version: source-sha256-9951ee1bd5a2b6a63d4c6e69a70fd6891ac79d13ca1d9fa44e83c406efb7add2
+- height: 214
+  managementId: image.scenery.field-grove-cargo-crate-size-large-v1
+  name: 푸른 숲 · 운송 상자 · 대형 보완
+  path: assets/billboards/field-grove-cargo-crate-size-large-v1.png
+  sha256: e9f00e26ca9d008e958127445b307a7cd24f3f1c196abe00856c3ea678cf0069
+  source:
+    artifact: prop-generator/2026-10-20_17-17-32-167b6e54/result.png
+    lifecycle_status: retired
+    processing: RGBA 알파와 비율 유지 256×256 해상도 정규화. 경미한 배경 잔여물 허용 검수.
+    repository: slime-workflow
+  version: source-sha256-e9f00e26ca9d008e958127445b307a7cd24f3f1c196abe00856c3ea678cf0069
+  width: 198
+- height: 242
+  managementId: image.scenery.field-lantern-wood-lantern-stand-4-v1
+  name: 등불 숲 · 등불 받침 · 변형 4/5
+  path: assets/billboards/field-lantern-wood-lantern-stand-4-v1.png
+  sha256: f23118357ab49955d7fd730344f96a70a55a1dddb7a24f43fca5e7527fd750ee
+  source:
+    artifact: prop-generator/2026-10-20_09-33-34-cf746b59/result.png
+    lifecycle_status: retired
+    processing: RGBA 비율·알파 유지 256×256 축소. 미세 배경 잔여물 허용 기준 재검수.
+    repository: slime-workflow
+  version: source-sha256-f23118357ab49955d7fd730344f96a70a55a1dddb7a24f43fca5e7527fd750ee
+  width: 184
+- height: 248
+  managementId: image.scenery.field-lantern-wood-lantern-stand-size-large-v1
+  name: 등불 숲 · 등불 받침 · 대형 보완
+  path: assets/billboards/field-lantern-wood-lantern-stand-size-large-v1.png
+  sha256: 4a65e9d251cb571d26738a698525e5ec09420cc76c3561029fec78424e221a45
+  source:
+    artifact: prop-generator/2026-10-20_17-17-32-08283704/result.png
+    lifecycle_status: retired
+    processing: RGBA 알파와 비율 유지 256×256 해상도 정규화. 경미한 배경 잔여물 허용 검수.
+    repository: slime-workflow
+  version: source-sha256-4a65e9d251cb571d26738a698525e5ec09420cc76c3561029fec78424e221a45
+  width: 150
+- height: 233
+  managementId: image.scenery.field-lantern-wood-lantern-stand-size-small-v1
+  name: 등불 숲 · 등불 받침 · 소형 보완
+  path: assets/billboards/field-lantern-wood-lantern-stand-size-small-v1.png
+  sha256: 7d227bf27973d867b255dd51859df48575c98e96487aa26d5f70104df0654038
+  source:
+    artifact: prop-generator/2026-10-20_09-37-24-c994d10f/result.png
+    lifecycle_status: retired
+    processing: RGBA 비율·알파 유지 256×256 축소. 미세 배경 잔여물 허용 기준 재검수.
+    repository: slime-workflow
+  version: source-sha256-7d227bf27973d867b255dd51859df48575c98e96487aa26d5f70104df0654038
+  width: 174
+- image: dimensions
+  managementId: image.scenery.field-mill-ridge-weathered-stones-4-v1
+  name: 맷돌등성이 · 풍화 돌무더기 · 변형 4/5
+  source:
+    artifact: vegetation-generator/2026-10-20_09-33-37-59a08ee1/result.png
+    processing: RGBA 비율·알파 유지 128×128 축소. 미세 배경 잔여물 허용 기준 재검수.
+    repository: slime-workflow
+  version: v1
+- image: dimensions
+  managementId: image.scenery.field-mill-ridge-worn-millstone-1-v1
+  name: 맷돌등성이 · 마모 맷돌 · 변형 1/5
+  source:
+    artifact: prop-generator/2026-10-20_09-33-18-6c512543/result.png
+    processing: RGBA 비율·알파 유지 256×256 축소. 미세 배경 잔여물 허용 기준 재검수.
+    repository: slime-workflow
+  version: source-sha256-9b43094aa3ef46a1f143be3e6b7591aeed1eafe76e441b42228aa91a1f333077
+- height: 141
+  managementId: image.scenery.field-mist-lake-mooring-stone-1-v1
+  name: 안개 호수 · 계류석 · 변형 1/5
+  path: assets/billboards/field-mist-lake-mooring-stone-1-v1.png
+  sha256: fd441c17578bbeea22149c54f939a450212f7dad9aaaf952936b2909f442486a
+  source:
+    artifact: prop-generator/2026-10-20_17-17-30-7d28ca25/result.png
+    lifecycle_status: retired
+    processing: RGBA 알파와 비율 유지 256×256 해상도 정규화. 경미한 배경 잔여물 허용 검수.
+    repository: slime-workflow
+  version: source-sha256-fd441c17578bbeea22149c54f939a450212f7dad9aaaf952936b2909f442486a
+  width: 221
+- height: 191
+  managementId: image.scenery.field-mist-lake-mooring-stone-4-v1
+  name: 안개 호수 · 계류석 · 변형 4/5
+  path: assets/billboards/field-mist-lake-mooring-stone-4-v1.png
+  sha256: b886ef3befeb9c36903921ee4a6874245b70475c33500882899f91cbaa3d9740
+  source:
+    artifact: prop-generator/2026-10-20_17-17-31-c2c6fde4/result.png
+    lifecycle_status: retired
+    processing: RGBA 알파와 비율 유지 256×256 해상도 정규화. 경미한 배경 잔여물 허용 검수.
+    repository: slime-workflow
+  version: source-sha256-b886ef3befeb9c36903921ee4a6874245b70475c33500882899f91cbaa3d9740
+  width: 214
+- height: 156
+  managementId: image.scenery.field-mist-lake-mooring-stone-size-large-v1
+  name: 안개 호수 · 계류석 · 대형 보완
+  path: assets/billboards/field-mist-lake-mooring-stone-size-large-v1.png
+  sha256: 2f29801300aad7f5c95d446324434293bb45290ae13563fd2eaf1d549d38be5c
+  source:
+    artifact: prop-generator/2026-10-20_09-37-26-a84a09d6/result.png
+    lifecycle_status: retired
+    processing: RGBA 비율·알파 유지 256×256 축소. 미세 배경 잔여물 허용 기준 재검수.
+    repository: slime-workflow
+  version: source-sha256-2f29801300aad7f5c95d446324434293bb45290ae13563fd2eaf1d549d38be5c
+  width: 175
+- image: dimensions
+  managementId: image.scenery.field-moss-clearing-boundary-stone-size-large-v1
+  name: 이끼 공터 · 경계석 · 대형 보완
+  source:
+    artifact: prop-generator/2026-10-20_09-37-22-34674a93/result.png
+    processing: RGBA 비율·알파 유지 256×256 축소. 미세 배경 잔여물 허용 기준 재검수.
+    repository: slime-workflow
+  version: source-sha256-834cd3a526115f774c56488c1ab0485c87bfc025248a2a5e5b71b6d38ff38ddf
+- image: dimensions
+  managementId: image.scenery.field-pebble-shore-rope-coil-size-large-v1
+  name: 조약돌 물가 · 해진 밧줄 · 대형 보완
+  source:
+    artifact: prop-generator/2026-10-20_09-37-31-78fc23a2/result.png
+    processing: RGBA 알파와 비율 유지 256×256 해상도 정규화. 경미한 배경 잔여물 허용 검수.
+    repository: slime-workflow
+  version: source-sha256-ade565f141affc951edfbce862d160d35d6e7145f4336d3ead8ed7b1f03ba40f
+- height: 246
+  managementId: image.scenery.field-root-trail-rooted-tree-1-v1
+  name: 뿌리 오솔길 · 뿌리 나무 · 변형 1/5
+  path: assets/billboards/field-root-trail-rooted-tree-1-v1.png
+  sha256: f928116c0b242c39263b350cdda73faa9b4d9ddf3258950fff33dbe561b5ee11
+  source:
+    artifact: imagegen/call_c3990a0aa5774462b7782d030e877295/result.png
+    lifecycle_status: retired
+    processing: RGBA 알파와 비율 유지 256×256 해상도 정규화. 경미한 배경 잔여물 허용 검수.
+    repository: slime-workflow
+  version: v1
+  width: 179
+- height: 184
+  managementId: image.scenery.field-root-trail-wagon-wheel-4-v1
+  name: 뿌리 오솔길 · 파손 수레바퀴 · 변형 4/5
+  path: assets/billboards/field-root-trail-wagon-wheel-4-v1.png
+  sha256: f52618c4efbaf12fc656fc38b45cce9adf08af5b007b84b613000698ada33a7b
+  source:
+    artifact: prop-generator/2026-10-20_17-17-30-bc9a87c2/result.png
+    lifecycle_status: retired
+    processing: RGBA 알파와 비율 유지 256×256 해상도 정규화. 경미한 배경 잔여물 허용 검수.
+    repository: slime-workflow
+  version: source-sha256-f52618c4efbaf12fc656fc38b45cce9adf08af5b007b84b613000698ada33a7b
+  width: 141
+- height: 226
+  managementId: image.scenery.field-salt-causeway-repair-stakes-1-v1
+  name: 소금둑길 · 보수 말뚝 · 변형 1/5
+  path: assets/billboards/field-salt-causeway-repair-stakes-1-v1.png
+  sha256: b787c9629de9960a9cb65fc9203893028e21bd2441119e87a366fa08f1d96542
+  source:
+    artifact: prop-generator/2026-10-20_09-33-19-ef5de023/result.png
+    lifecycle_status: retired
+    processing: RGBA 비율·알파 유지 256×256 축소. 미세 배경 잔여물 허용 기준 재검수.
+    repository: slime-workflow
+  version: v1
+  width: 249
+- image: dimensions
+  managementId: image.scenery.field-salt-causeway-repair-stakes-2-v1
+  name: 소금둑길 · 보수 말뚝 · 변형 2/5
+  source:
+    artifact: prop-generator/2026-10-20_16-08-24-b4a150b5/result.png
+    processing: RGBA 알파와 비율 유지 256×256 해상도 정규화. 경미한 배경 잔여물 허용 검수.
+    repository: slime-workflow
+  version: source-sha256-b27c79e3b18d69070a4d34bb1a0cb371cddf65dfab1e3aff2c8c50f0ee1def54
+- image: dimensions
+  managementId: image.scenery.field-salt-flat-brine-barrel-1-v1
+  name: 흰소금벌 · 염수 나무통 · 변형 1/5
+  source:
+    artifact: prop-generator/2026-10-20_09-33-19-027f9ecd/result.png
+    processing: RGBA 비율·알파 유지 256×256 축소. 미세 배경 잔여물 허용 기준 재검수.
+    repository: slime-workflow
+  version: source-sha256-3b1004ea882c0dfe35e2ae85afa9ffb9e1b065fae4b284f5e74198796be8e1ae
+- height: 236
+  managementId: image.scenery.field-wind-hills-rope-waymark-4-v1
+  name: 바람 구릉 · 보강 길표식 · 변형 4/5
+  path: assets/billboards/field-wind-hills-rope-waymark-4-v1.png
+  sha256: 29dca958ea92c4cf8ecf32187309c3fa4c725199ade41ba28699366f2d2c689f
+  source:
+    artifact: prop-generator/2026-10-20_17-17-31-02d89bcd/result.png
+    lifecycle_status: retired
+    processing: RGBA 알파와 비율 유지 256×256 해상도 정규화. 경미한 배경 잔여물 허용 검수.
+    repository: slime-workflow
+  version: source-sha256-29dca958ea92c4cf8ecf32187309c3fa4c725199ade41ba28699366f2d2c689f
+  width: 169
+- image: dimensions
+  managementId: image.scenery.granary-flats-ripe-wheat-v1
+  name: 곡창들 익은 밀 군락
+  source:
+    artifact: exec-d1debb00-e701-4229-9ce2-f94d4ec9e913.png
+    processing: 투명 배경 생성 원본
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.grass-clump-v1
+  source:
+    artifact: grass-clump-v1-source.png
+    operation: 사용자 채택 투명 스프라이트 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.hollow-log-v1
+  source:
+    artifact: exec-68afc473-aece-4c4c-99c3-ffe350446a1f.png
+    operation: 바닥 참조 식생 빌보드, 사용자 승인 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.ivy-clump-v1
+  source:
+    artifact: exec-3ec1f46f-a4fb-4218-a08a-015fb749878b.png
+    operation: 바닥 참조 식생 빌보드, 사용자 승인 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.ivy-variant-1-v1
+  source:
+    artifact: exec-4fcba43a-6ac2-4aa8-a357-2b0ba588bdc1.png
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+- height: 63
+  managementId: image.scenery.ivy-variant-2-v1
+  path: assets/billboards/ivy-variant-2-v1.png
+  sha256: b410911c7d55a1ad545a5484163600b5ef967b3f74d5767dcdf1d5cf08c1319e
+  source:
+    artifact: exec-00432668-368b-45a7-afc9-03481e2b3c8b.png
+    lifecycle_status: retired
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+  width: 111
+- height: 119
+  managementId: image.scenery.ivy-variant-3-v1
+  path: assets/billboards/ivy-variant-3-v1.png
+  sha256: 25b7dfe572220bc465ed390eee2c606c8cf2b5d35d2c5601867b58ec87d43e37
+  source:
+    artifact: exec-6fab5ca0-2861-4f8d-82db-7baf889b9325.png
+    lifecycle_status: retired
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+  width: 68
+- height: 62
+  managementId: image.scenery.leaves-variant-1-v1
+  path: assets/billboards/leaves-variant-1-v1.png
+  sha256: 5cb6d6cc94be3d664b1844dbc069cfc8bc3e5dcaec9167c5b5572277751393a1
+  source:
+    artifact: exec-213c1642-acab-42d9-b606-1dc0956e401c.png
+    lifecycle_status: retired
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+  width: 106
+- height: 72
+  managementId: image.scenery.leaves-variant-2-v1
+  path: assets/billboards/leaves-variant-2-v1.png
+  sha256: 167a1ddf093b74a6d7f2fce4b83364a0c7886e936ccae11fe5c128bed96898f4
+  source:
+    artifact: exec-c15d340e-417c-4410-941f-57de5269c3c0.png
+    lifecycle_status: retired
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+  width: 104
+- height: 71
+  managementId: image.scenery.leaves-variant-3-v1
+  path: assets/billboards/leaves-variant-3-v1.png
+  sha256: fc3c5366f4161c5b1aaedcd57ef3bb2891fc2f21e6d2ba532c885c46154ad26f
+  source:
+    artifact: exec-395fe003-aab2-4daf-8628-d53da583e97f.png
+    lifecycle_status: retired
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+  width: 118
+- image: dimensions
+  managementId: image.scenery.log-variant-1-v1
+  source:
+    artifact: exec-e583adda-c5f4-41f7-a96f-9e1650c26c2e.png
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.log-variant-2-v1
+  source:
+    artifact: exec-c53c4036-d8fd-4f6f-b026-170e38b63531.png
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+- height: 92
+  managementId: image.scenery.log-variant-3-v1
+  path: assets/billboards/log-variant-3-v1.png
+  sha256: 4403f57988b6fae7a128cc85e1ae2f62c7eee676df091c7069b96f889265f1a1
+  source:
+    artifact: exec-eb336508-c22d-463c-a77c-2f7fe46a824c.png
+    lifecycle_status: retired
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+  width: 92
+- image: dimensions
+  managementId: image.scenery.mushroom-cluster-v1
+  source:
+    artifact: exec-c1d457c3-d940-4011-96d3-a15fd8e46020.png
+    operation: 바닥 참조 식생 빌보드, 사용자 승인 128×128
+    repository: codex-imagegen
+  version: source-sha256-6f43b13042e16ab9dd143e0f3a5ce892a21e0a75c181fe3902ce8d8f61e4f016
+- image: dimensions
+  managementId: image.scenery.mushroom-variant-2-v1
+  source:
+    artifact: exec-cbd9f0ab-a8dc-48f9-aaa4-cf9126ab55d8.png
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.mushroom-variant-3-v1
+  source:
+    artifact: exec-e904a7ff-8326-4038-a04c-914aa28b2646.png
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: source-sha256-8024a3049573ad06bee5aec74973c97d36dc4024fe1a7fd3bea7452ffdbec3e5
+- image: dimensions
+  managementId: image.scenery.old-boundary-gate-pillar-left-v1
+  name: 옛 경계문터 왼쪽 높은 문기둥
+  source:
+    operation: 사용자 첨부 원본 좌우 분리, 알파 5 이하 외곽 크롭, 비율 유지 긴 변 512px 축소
+    path: .tmp/test/old-boundary-gate-pillars/reference.png
+    repository: slime-workflow
+  version: v1
+- image: dimensions
+  managementId: image.scenery.old-boundary-gate-pillar-right-v1
+  name: 옛 경계문터 오른쪽 낮은 문기둥
+  source:
+    operation: 사용자 첨부 원본 좌우 분리, 알파 5 이하 외곽 크롭, 비율 유지 긴 변 512px 축소
+    path: .tmp/test/old-boundary-gate-pillars/reference.png
+    repository: slime-workflow
+  version: v1
+- image: dimensions
+  managementId: image.scenery.old-stump-v1
+  source:
+    artifact: exec-5dcdae82-0c7c-4f54-b0e4-63eeee75a57a.png
+    operation: 바닥 참조 식생 빌보드, 사용자 승인 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.orchard-apple-tree-v2
+  name: 과수원 apple 큰 형태 나무 1
+  source:
+    generationId: codex-imagegen-chunky-trees-2026-10-17
+    operation: 채택된 큰 형태 디자인으로 나무 교체
+    output: orchard-apple-tree-chunky-v1.png
+    repository: slime-workflow
+    sha256: 820dce156ac98a2596c970dd0969c731b7d1ff841eafa1a90876eba21e20a9d8
+  version: v2
+- image: dimensions
+  managementId: image.scenery.orchard-apple-tree-variant-1-v2
+  name: 과수원 apple 큰 형태 나무 2
+  source:
+    generationId: codex-imagegen-chunky-trees-2026-10-17
+    operation: 채택된 큰 형태 디자인으로 나무 교체
+    output: exec-952ac051-9b1c-4660-a87b-ae1a8c14f0f8.png
+    repository: slime-workflow
+    sha256: 4a8e3ba39e327909b0ad401382ff29009ce93104d656bac2a02d8c9a56dd061e
+  version: v2
+- image: dimensions
+  managementId: image.scenery.orchard-apple-tree-variant-2-v2
+  name: 과수원 apple 큰 형태 나무 3
+  source:
+    generationId: codex-imagegen-chunky-trees-2026-10-17
+    operation: 채택된 큰 형태 디자인으로 나무 교체
+    output: exec-07090f04-503f-4fa4-84fc-5b5eec2898c3.png
+    repository: slime-workflow
+    sha256: b6881ce4497abf3f033937aa1a30cc4ebd377924558812dd6c11b2e0c228dec4
+  version: v2
+- image: dimensions
+  managementId: image.scenery.orchard-autumn-tree-v2
+  name: 과수원 autumn 큰 형태 나무 1
+  source:
+    generationId: codex-imagegen-chunky-trees-2026-10-17
+    operation: 채택된 큰 형태 디자인으로 나무 교체
+    output: exec-46542726-2274-41f8-934a-b144a756ff12.png
+    repository: slime-workflow
+    sha256: 75869a01ae22a33f7213891e4193c16982aca5dfcae959f6bf68aaa5beb2f78e
+  version: v2
+- image: dimensions
+  managementId: image.scenery.orchard-autumn-tree-variant-1-v2
+  name: 과수원 autumn 큰 형태 나무 2
+  source:
+    generationId: codex-imagegen-chunky-trees-2026-10-17
+    operation: 채택된 큰 형태 디자인으로 나무 교체
+    output: exec-44e15188-e4cf-47c6-a1b2-3a1fb39ca3d2.png
+    repository: slime-workflow
+    sha256: 09aa0dd0e3805314248f8b2f6f70150464078257e119e07678215d097e437372
+  version: v2
+- image: dimensions
+  managementId: image.scenery.orchard-autumn-tree-variant-2-v2
+  name: 과수원 autumn 큰 형태 나무 3
+  source:
+    generationId: codex-imagegen-chunky-trees-2026-10-17
+    operation: 채택된 큰 형태 디자인으로 나무 교체
+    output: exec-3e14ebbc-fdb7-43e0-95e3-a0aad601dabe.png
+    repository: slime-workflow
+    sha256: 9a6fab35344312394efd04fe058a2d99519dba68257af9321735b0bc52e114ab
+  version: v2
+- image: dimensions
+  managementId: image.scenery.orchard-chunky-dryshrub-v1
+  name: 과수원 큰 형태 식생 dryshrub
+  source:
+    generationId: codex-imagegen-chunky-vegetation-2026-10-17
+    operation: 큰 형태 식생 빌보드 보강
+    output: exec-f5dbd863-e5c2-4f21-82f5-c27bf328a8bd.png
+    repository: slime-workflow
+    sha256: f3f6fd0cf8603b0326108a63a6a972031e3feeaf9e77a7ba0dd324c9f15d01ef
+  version: v1
+- image: dimensions
+  managementId: image.scenery.orchard-chunky-fern-v1
+  name: 과수원 큰 형태 식생 fern
+  source:
+    generationId: codex-imagegen-chunky-vegetation-2026-10-17
+    operation: 큰 형태 식생 빌보드 보강
+    output: exec-131f15b4-5ce1-4aa4-a07a-86c96ccbb69b.png
+    repository: slime-workflow
+    sha256: 773ad050e283b9fe4f1bff514413e1c1028d59b380eb0cae70a46a0fea80140b
+  version: v1
+- image: dimensions
+  managementId: image.scenery.orchard-chunky-flower-v1
+  name: 과수원 큰 형태 식생 flower
+  source:
+    generationId: codex-imagegen-chunky-vegetation-2026-10-17
+    operation: 큰 형태 식생 빌보드 보강
+    output: exec-1d90b43f-d442-4c6f-8de9-1b2d4cb3cbbf.png
+    repository: slime-workflow
+    sha256: 1f88d7bc55e72d47e1e3e7226b3f500c313fdbdda448a13b89d5c6d034de4cce
+  version: v1
+- image: dimensions
+  managementId: image.scenery.orchard-chunky-grass-v1
+  name: 과수원 큰 형태 식생 grass
+  source:
+    generationId: codex-imagegen-chunky-vegetation-2026-10-17
+    operation: 큰 형태 식생 빌보드 보강
+    output: exec-74186c6c-a421-4293-bf90-f9a9a166aef3.png
+    repository: slime-workflow
+    sha256: c90a7693caeff26808fd4ccf1fc530f24629b4362724a6639f63c48b7a7323f7
+  version: v1
+- image: dimensions
+  managementId: image.scenery.orchard-chunky-mushroom-v1
+  name: 과수원 큰 형태 식생 mushroom
+  source:
+    generationId: codex-imagegen-chunky-vegetation-2026-10-17
+    operation: 큰 형태 식생 빌보드 보강
+    output: exec-e004e13f-40ce-4bd6-8f5f-8af50fc99d25.png
+    repository: slime-workflow
+    sha256: 366cd4ed2fc79e4da3367600cf6d61e53c3accab60c854c80b120efccee87caa
+  version: v1
+- image: dimensions
+  managementId: image.scenery.orchard-chunky-shrub-v1
+  name: 과수원 큰 형태 식생 shrub
+  source:
+    generationId: codex-imagegen-chunky-vegetation-2026-10-17
+    operation: 큰 형태 식생 빌보드 보강
+    output: exec-0f8cb3f4-01ad-4d5e-859f-c2a52a323872.png
+    repository: slime-workflow
+    sha256: 1639ed40f42ba94fb0090edc490e9b5881168053e1138d3c2a5776df416ad76d
+  version: v1
+- height: 230
+  managementId: image.scenery.orchard-dead-tree-v1
+  name: 고사목
+  path: assets/billboards/orchard-dead-tree-v1.png
+  sha256: 3f25d3d79d2f4e087a14956f4ff269ad1865c8d79b7b2288d4e729c4c6f3371f
+  source:
+    generationId: 2026-10-10_17-31-46-dca9147c
+    lifecycle_status: retired
+    operation: 사용자 승인 투명 원본 그대로 등록
+    output: result.png
+    repository: slime-workflow
+    sha256: 7f6d32a9f666a1ba21afb62124da500764d1145df9f68e6a9d183e9e2048ac74
+  version: v1
+  width: 249
+- image: dimensions
+  managementId: image.scenery.orchard-dead-tree-v2
+  name: 과수원 dead 큰 형태 나무 1
+  source:
+    generationId: codex-imagegen-chunky-trees-2026-10-17
+    operation: 채택된 큰 형태 디자인으로 나무 교체
+    output: exec-96b90736-a24e-4ca2-9734-559b7d43adef.png
+    repository: slime-workflow
+    sha256: c08e253c7ff485b8b0e7140d6b810ce08a2df750ade554248b204dcba99e905a
+  version: v2
+- image: dimensions
+  managementId: image.scenery.orchard-dead-tree-variant-1-v2
+  name: 과수원 dead 큰 형태 나무 2
+  source:
+    generationId: codex-imagegen-chunky-trees-2026-10-17
+    operation: 채택된 큰 형태 디자인으로 나무 교체
+    output: exec-8df85e3e-3a39-4bba-a26b-7042cd7c4fe6.png
+    repository: slime-workflow
+    sha256: de0066f4a86e3ebdb630d89f20bec99ebac994a4594629aa3465a4c7d22436cc
+  version: v2
+- image: dimensions
+  managementId: image.scenery.orchard-dead-tree-variant-2-v2
+  name: 과수원 dead 큰 형태 나무 3
+  source:
+    generationId: codex-imagegen-chunky-trees-2026-10-17
+    operation: 채택된 큰 형태 디자인으로 나무 교체
+    output: exec-6fa12feb-eeec-45af-81c9-c16c06ecf102.png
+    repository: slime-workflow
+    sha256: 00d9334c6b2829646a4c89db167f57647627351bf97e5692c580866139fac5d9
+  version: v2
+- image: dimensions
+  managementId: image.scenery.orchard-old-tree-v2
+  name: 과수원 old 큰 형태 나무 1
+  source:
+    generationId: codex-imagegen-chunky-trees-2026-10-17
+    operation: 채택된 큰 형태 디자인으로 나무 교체
+    output: exec-fd831b75-91fe-42e7-abfc-98d51ac407a2.png
+    repository: slime-workflow
+    sha256: 0070af77025bc941a5a004cb8a096cad2840e8d25107e61d4f0dab248152642e
+  version: v2
+- image: dimensions
+  managementId: image.scenery.orchard-old-tree-variant-1-v2
+  name: 과수원 old 큰 형태 나무 2
+  source:
+    generationId: codex-imagegen-chunky-trees-2026-10-17
+    operation: 채택된 큰 형태 디자인으로 나무 교체
+    output: exec-0031fac2-0816-4172-b544-3df194441080.png
+    repository: slime-workflow
+    sha256: b2e3153996e3af468832e5d74cbabd15ab79f53f89ebc89039b006f78753a843
+  version: v2
+- image: dimensions
+  managementId: image.scenery.orchard-old-tree-variant-2-v2
+  name: 과수원 old 큰 형태 나무 3
+  source:
+    generationId: codex-imagegen-chunky-trees-2026-10-17
+    operation: 채택된 큰 형태 디자인으로 나무 교체
+    output: exec-c43260ea-1703-47db-b0f3-18cb767356c4.png
+    repository: slime-workflow
+    sha256: 0eccc3a29a4b71c60d90851fd827eaffc739018af8fdc541a5bb9473c533c90d
+  version: v2
+- image: dimensions
+  managementId: image.scenery.orchard-young-tree-v2
+  name: 과수원 young 큰 형태 나무 1
+  source:
+    generationId: codex-imagegen-chunky-trees-2026-10-17
+    operation: 채택된 큰 형태 디자인으로 나무 교체
+    output: exec-5ea12950-a762-4133-8f88-c2d0e6693756.png
+    repository: slime-workflow
+    sha256: 74c80fec87418fca95b06dceaad94832615c95447aa29433eb483278b8572cce
+  version: v2
+- image: dimensions
+  managementId: image.scenery.orchard-young-tree-variant-1-v2
+  name: 과수원 young 큰 형태 나무 2
+  source:
+    generationId: codex-imagegen-chunky-trees-2026-10-17
+    operation: 채택된 큰 형태 디자인으로 나무 교체
+    output: exec-b4c51bd6-2955-4916-98c5-4fce2225658f.png
+    repository: slime-workflow
+    sha256: 62ce6740f7dad603123881d70aa05022b81bc44847cbe31f57baa17c3911880f
+  version: v2
+- image: dimensions
+  managementId: image.scenery.orchard-young-tree-variant-1-v3
+  name: 잎 무리가 선명한 어린 과수
+  source:
+    original_sha256: 2ad9fb28ed3922b750cef82dbb36186f9abda1b1e403330d842e782760d7df7e
+    processing: 사용자 채택. RGBA·비율 유지, Lanczos 긴 변 512px 축소.
+    repository: codex-imagegen
+  version: v3
+- image: dimensions
+  managementId: image.scenery.orchard-young-tree-variant-2-v2
+  name: 과수원 young 큰 형태 나무 3
+  source:
+    generationId: codex-imagegen-chunky-trees-2026-10-17
+    operation: 채택된 큰 형태 디자인으로 나무 교체
+    output: exec-cb755c25-d377-4e89-a58f-e61dd9019245.png
+    repository: slime-workflow
+    sha256: fb84b98df1b0e43cefc05a302e9180966a020c023aa7b3de8bc67ec6fb77e8cf
+  version: v2
+- image: dimensions
+  managementId: image.scenery.quarry-broken-slabs-v1
+  name: 깨진 채석 판석
+  source:
+    artifact: exec-8ff3e9dd-7481-427f-8713-bb44d4f3146b.png
+    processing: 투명 배경 생성 원본을 알파 보존하여 128×128로 축소
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.quarry-collapse-fan-v1
+  name: 채석장 붕락 잔해
+  source:
+    artifact: exec-ff7d925d-a46e-45ed-a629-6aac9491abe4.png
+    processing: 투명 배경 생성 원본을 알파 보존하여 128×128로 축소
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.quarry-crevice-plants-v1
+  name: 바위틈 마른 풀·백리향
+  source:
+    artifact: exec-99fc0979-22e4-4791-a30f-58fec31a6057.png
+    original_sha256: 38e399562efe8da9777d8cca9722dc0a14ad302d00842979c3392c09cde8ca6c
+    processing: 사용자 등록 요청. 비율 유지 해상도 정규화; 식생 128px 투명 캔버스. 외곽 후광 잔여물 존재; 원본 별도 보존.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.quarry-cut-blocks-v1
+  name: 절단 석재 적치
+  source:
+    artifact: exec-08310da7-cf19-471d-b3a5-8689886d2095.png
+    processing: 투명 배경 생성 원본을 알파 보존하여 128×128로 축소
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.quarry-fallen-limestone-v1
+  name: 붕락 석회암
+  source:
+    artifact: exec-e2fbe576-55d7-4663-898c-827e5577f0c0.png
+    original_sha256: 1c5b28bba7534d8c32555c4807868e155e422a682944fec5a4a0380eba849e96
+    processing: 사용자 등록 요청. 비율 유지 해상도 정규화; 식생 128px 투명 캔버스. 외곽 후광 잔여물 존재; 원본 별도 보존.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.quarry-hand-winch-v1
+  name: 낡은 채석 수동 권양기
+  source:
+    artifact: exec-70be52a2-e1e4-46ba-9751-71e2c0ff1428.png
+    processing: 사용자 요청 생성·등록; 투명 배경 유지, 긴 변 256px 축소
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.quarry-mason-tools-v1
+  name: 채석 석공 도구대
+  source:
+    artifact: exec-d5b679a0-e81f-4baa-b176-084dcbd2448e.png
+    processing: 사용자 요청 생성·등록; 투명 배경 유지, 긴 변 256px 축소
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.quarry-splitting-tools-v1
+  name: 망치·끌·쐐기 묶음
+  source:
+    artifact: exec-afa02961-d9bb-473b-8201-ee56ca469a84.png
+    processing: 이미지젠 원본 보존, 비율 유지 512px 이내 해상도 정규화. 사용자 등록 요청; 석재·도구 외곽 저알파 잔여물 포함.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.quarry-stone-bearers-v1
+  name: 받침 위 반가공 석재
+  source:
+    artifact: exec-b8365c8e-e605-4905-8ec1-5539e2ebc24b.png
+    processing: 이미지젠 원본 보존, 비율 유지 512px 이내 해상도 정규화. 사용자 등록 요청; 석재·도구 외곽 저알파 잔여물 포함.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.quarry-weathered-boulders-v1
+  name: 풍화된 채석장 암괴
+  source:
+    artifact: exec-e73f4f80-f993-4055-a44b-fadc7bbe16fb.png
+    processing: 투명 배경 생성 원본을 알파 보존하여 128×128로 축소
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.quarry-wooden-derrick-v1
+  name: 목재 인양틀·도르래
+  source:
+    artifact: exec-b460a91c-56da-4d2b-aa45-a3a18b7f45c5.png
+    processing: 이미지젠 원본 보존, 비율 유지 512px 이내 해상도 정규화. 사용자 등록 요청; 석재·도구 외곽 저알파 잔여물 포함.
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.sapling-variant-1-v1
+  source:
+    artifact: exec-c21b7628-0260-4e8c-a4f9-6fab102d8e47.png
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.sapling-variant-2-v1
+  source:
+    artifact: exec-17a708df-36d2-45c1-955a-398e42d6df6d.png
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+- height: 97
+  managementId: image.scenery.sapling-variant-3-v1
+  path: assets/billboards/sapling-variant-3-v1.png
+  sha256: bc2b7ec516d023c08c4e1437cc0d1cc9d859765d4d46b118987b1d525f5737ab
+  source:
+    artifact: exec-8dae9152-1033-43ec-abb2-ada4da51aa3e.png
+    lifecycle_status: retired
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+  width: 84
+- image: dimensions
+  managementId: image.scenery.seed-grass-v1
+  source:
+    artifact: exec-00f57056-762e-4d7a-a6e5-cb888d98a27b.png
+    operation: 바닥 참조 식생 빌보드, 사용자 승인 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.seed-grass-variant-1-v1
+  source:
+    artifact: exec-f4a25c9d-1326-4526-bba1-49e68f27aa80.png
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.seed-grass-variant-2-v1
+  source:
+    artifact: exec-320c8f34-86c4-4bd6-9d1c-1eac4b66aa97.png
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.seed-grass-variant-3-v1
+  source:
+    artifact: exec-3be6324c-f685-4ab6-adfc-22f12938ed2c.png
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.sorrel-clump-v1
+  source:
+    artifact: exec-2fa01353-1498-4b21-ae1e-feb424c5e100.png
+    operation: 바닥 참조 식생 빌보드, 사용자 승인 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.sorrel-variant-1-v1
+  source:
+    artifact: exec-26070eb0-4f44-40ce-be79-47a569a45a9a.png
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.sorrel-variant-2-v1
+  source:
+    artifact: exec-b2dc5e5b-041f-4d82-8f60-11d27784ddc6.png
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+- height: 113
+  managementId: image.scenery.sorrel-variant-3-v1
+  path: assets/billboards/sorrel-variant-3-v1.png
+  sha256: 66ff5d9b3aea49873ad0e1b24b63a926ef07886ed46b860246c5caec038617c8
+  source:
+    artifact: exec-6b6add4a-807e-4af7-a150-0f7d935bcf68.png
+    lifecycle_status: retired
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+  width: 107
+- image: dimensions
+  managementId: image.scenery.stonewarm-limestone-outcrop-v1
+  source:
+    operation: ImageGen · 돌온재 썸네일 및 2x2 구도 가이드 참조
+    repository: slime-workflow
+    tool: image_gen
+  version: source-sha256-1329b464bdb65ebce28536fa767615d97d0255d3dce9962a86e651e8f3b1227d
+- height: 256
+  managementId: image.scenery.stonewarm-limestone-outcrop-v1
+  path: assets/billboards/stonewarm-limestone-outcrop-v1.png
+  sha256: 1329b464bdb65ebce28536fa767615d97d0255d3dce9962a86e651e8f3b1227d
+  source:
+    lifecycle_status: retired
+    operation: ImageGen · 돌온재 썸네일 및 2x2 구도 가이드 참조
+    repository: slime-workflow
+    tool: image_gen
+  version: v1
+  width: 512
+- image: dimensions
+  managementId: image.scenery.stump-variant-1-v1
+  source:
+    artifact: exec-8976a225-23c4-4cdf-b23f-87285b37baa9.png
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.stump-variant-2-v1
+  source:
+    artifact: exec-38b3c7a2-b216-46ed-91e8-b4436df74890.png
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+- height: 103
+  managementId: image.scenery.stump-variant-3-v1
+  path: assets/billboards/stump-variant-3-v1.png
+  sha256: f767066543a7ba82cc22ba15d12b3f1d3bae2610ec8583010f3af763b90ee529
+  source:
+    artifact: exec-e9346820-30f7-4633-812b-ef7a8e49ee4b.png
+    lifecycle_status: retired
+    operation: 과수원 식생 80종 확장, 128×128
+    repository: codex-imagegen
+  version: v1
+  width: 52
+- image: dimensions
+  managementId: image.scenery.town-charcoal-stack-v1
+  name: 숯 자루와 장작
+  source:
+    artifact: exec-48bb6fd3-bed1-4632-8cee-89a001606f1a.png
+    processing: 투명 배경 생성 원본; 마을 공용 빌보드
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-coastal-stall-v1
+  name: 해안 소형 진열대
+  source:
+    artifact: exec-224cfe6b-bc7e-4453-aa1f-bd7de56ff0ad.png
+    processing: 투명 배경 생성 원본; 마을 공용 빌보드
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-delivery-crates-v1
+  name: 납품 상자와 바구니
+  source:
+    artifact: exec-6de1a13b-adad-4584-b43c-f2bfb65e828f.png
+    processing: 투명 배경 생성 원본; 마을 공용 빌보드
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-fish-rack-v1
+  name: 보존식 건조대
+  source:
+    artifact: exec-e0802bac-7e23-4900-88f8-6b4cbd0393ab.png
+    processing: 투명 배경 생성 원본; 마을 공용 빌보드
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-food-stall-v1
+  name: 식량 진열대
+  source:
+    artifact: exec-8c37bcc6-4c5e-4c0b-8941-4d87b2bedc84.png
+    processing: 투명 배경 생성 원본; 마을 공용 빌보드
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-grain-sacks-v1
+  name: 곡물 자루
+  source:
+    artifact: exec-d010d755-61b8-4025-aa55-dbf7be76c0bc.png
+    processing: 투명 배경 생성 원본; 마을 공용 빌보드
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-grainstead-field-clover-cushion-v1
+  name: 클로버 꽃밭
+  source:
+    artifact: exec-66614cc0-4ba6-46f6-b33d-a6bc6d52d331.png
+    operation: 마을 식생·관목 투명 스프라이트 생성
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-grainstead-golden-meadow-tuft-v1
+  name: 금빛 들풀
+  source:
+    artifact: exec-d04b4ebc-e191-47b7-b45b-1fcf834ec1a2.png
+    operation: 마을 식생·관목 투명 스프라이트 생성
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-grainstead-grain-drying-v1
+  name: 곡온벌 곡물 건조대
+  source:
+    artifact: exec-8c7922ac-cbe9-4fc1-9016-e1486079f590.png
+    processing: 세계관 생활 장면 전용 투명 빌보드 원본
+    repository: codex-imagegen
+  version: v1
+- height: 117
+  managementId: image.scenery.town-grainstead-green-field-hedge-v1
+  name: 초록 들울타리
+  path: assets/billboards/town-grainstead-green-field-hedge-v1.png
+  sha256: b3f01d86b83fd8aa3657daeabfc942f0dc1c96b1ce77c33a70508087b3c40d09
+  source:
+    artifact: exec-40f98685-f7a7-45dd-8873-2bd7affc2b98.png
+    lifecycle_status: retired
+    operation: 마을 식생·관목 투명 스프라이트 생성
+    repository: codex-imagegen
+  version: v1
+  width: 123
+- image: dimensions
+  managementId: image.scenery.town-grainstead-hazel-leaf-shrub-v1
+  name: 개암잎 관목
+  source:
+    artifact: exec-3ebec34a-27f7-4f61-a4e8-58e305035b25.png
+    operation: 마을 식생·관목 투명 스프라이트 생성
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-grainstead-milling-dispatch-v1
+  name: 곡온벌 제분·출고대
+  source:
+    artifact: exec-5f686798-f75f-4e29-80de-bfba253541af.png
+    processing: 세계관 생활 장면 전용 투명 빌보드 원본
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-grainstead-white-field-daisy-v1
+  name: 흰 들국화
+  source:
+    artifact: exec-8f4446d6-c5f9-4ec1-bce1-42649a6ba195.png
+    operation: 마을 식생·관목 투명 스프라이트 생성
+    repository: codex-imagegen
+  version: v1
+- height: 125
+  managementId: image.scenery.town-grainstead-wild-raspberry-bush-v1
+  name: 산딸기 관목
+  path: assets/billboards/town-grainstead-wild-raspberry-bush-v1.png
+  sha256: c7a48fdb0a971279c101033c25a9888c18865515b2708b92c2167218f0eae6d2
+  source:
+    artifact: exec-2c773152-6419-463e-b2bc-9c91346a896f.png
+    lifecycle_status: retired
+    operation: 마을 식생·관목 투명 스프라이트 생성
+    repository: codex-imagegen
+  version: v1
+  width: 124
+- image: dimensions
+  managementId: image.scenery.town-grindstone-v1
+  name: 수동 숫돌 작업대
+  source:
+    artifact: exec-9669625a-9de0-4099-a28c-825850f6531d.png
+    processing: 투명 배경 생성 원본; 마을 공용 빌보드
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-ground-lantern-v1
+  name: 지면 설치 등불
+  source:
+    artifact: exec-85c82b5f-85e0-4337-80a6-4f592b81f4a0.png
+    processing: 투명 배경 생성 원본; 마을 공용 빌보드
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-handcart-v1
+  name: 작은 손수레
+  source:
+    artifact: exec-4a8b9523-a5d0-4ab5-acc4-cf70f849e82b.png
+    processing: 투명 배경 생성 원본; 마을 공용 빌보드
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-harvest-cart-v1
+  name: 수확 운반 수레
+  source:
+    artifact: exec-eca0f8d6-deef-4d72-89c5-389412315223.png
+    processing: 투명 배경 생성 원본; 마을 공용 빌보드
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-herb-planter-v1
+  name: 꽃과 약초 화분
+  source:
+    artifact: exec-fcb240fe-3474-4565-ab8b-2e9429dcd1e3.png
+    processing: 투명 배경 생성 원본; 마을 공용 빌보드
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-herb-rack-v1
+  name: 약초 건조대
+  source:
+    artifact: exec-411b0315-bfba-45c8-8fe0-edd9bd7750a4.png
+    processing: 투명 배경 생성 원본; 마을 공용 빌보드
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-iseulon-jelly-counter-v1
+  name: 이슬온 젤리 조리·검수대
+  source:
+    artifact: exec-dd71a950-6f60-4fab-a794-ac6ca8ba668a.png
+    processing: 세계관 생활 장면 전용 투명 빌보드 원본
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-iseulon-lemon-herb-clump-v1
+  name: 넓은잎 허브
+  source:
+    artifact: exec-b68e9a6b-9991-4e3a-89f5-591949dcb10f.png
+    operation: 마을 식생·관목 투명 스프라이트 생성
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-iseulon-material-training-v1
+  name: 이슬온 회수 재료 교육대
+  source:
+    artifact: exec-9c9133e4-f071-4cd1-a22a-7aefc9b4289b.png
+    processing: 세계관 생활 장면 전용 투명 빌보드 원본
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-iseulon-red-berry-bush-v1
+  name: 붉은 열매 관목
+  source:
+    artifact: exec-858a98df-f7df-4b4e-a3c5-a873524ecc4b.png
+    operation: 마을 식생·관목 투명 스프라이트 생성
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-iseulon-round-rose-shrub-v1
+  name: 분홍 장미 관목
+  source:
+    artifact: exec-b2f2d755-4d4c-4c60-a409-40adec91030e.png
+    operation: 마을 식생·관목 투명 스프라이트 생성
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-iseulon-soft-fern-cluster-v1
+  name: 연녹색 고사리
+  source:
+    artifact: exec-2fee95cd-b5aa-4bae-a123-52f7d602f439.png
+    operation: 마을 식생·관목 투명 스프라이트 생성
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-iseulon-violet-garden-tuft-v1
+  name: 보랏빛 정원 꽃
+  source:
+    artifact: exec-2a9f4eb4-ad27-4ded-9e24-a31a5148ed01.png
+    operation: 마을 식생·관목 투명 스프라이트 생성
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-iseulon-white-bloom-hedge-v1
+  name: 흰꽃 생울타리
+  source:
+    artifact: exec-30876c33-e4df-4d06-9ccf-fdd78064fc6f.png
+    operation: 마을 식생·관목 투명 스프라이트 생성
+    repository: codex-imagegen
+  version: v1
+- height: 107
+  managementId: image.scenery.town-layered-sign-v1
+  name: 겹친 기록 안내판
+  path: assets/billboards/town-layered-sign-v1.png
+  sha256: dd14a16347a1e05a84e3342b6efc6a1b2a832849a98eae32381e838f6ee516c9
+  source:
+    artifact: exec-2d2bbdc8-a75f-4661-96bc-9c3293ff4672.png
+    lifecycle_status: retired
+    processing: 투명 배경 생성 원본; 마을 공용 빌보드
+    repository: codex-imagegen
+  version: v1
+  width: 78
+- image: dimensions
+  managementId: image.scenery.town-low-fence-v1
+  name: 낮은 목재 울타리
+  source:
+    artifact: exec-7cf1c345-3609-4d06-82ef-f831c09e3e7c.png
+    processing: 투명 배경 생성 원본; 마을 공용 빌보드
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-low-reeds-v1
+  name: 낮은 갈대 군락
+  source:
+    artifact: exec-bf4b140b-1df2-4372-88bb-a1018b057c4e.png
+    processing: 투명 배경 생성 원본; 마을 공용 빌보드
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-metal-bin-v1
+  name: 금속 재료 분류함
+  source:
+    artifact: exec-8dc500c7-f71f-40b2-b9bc-e6922ddf7ac1.png
+    processing: 투명 배경 생성 원본; 마을 공용 빌보드
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-notice-board-v1
+  name: 목재 의뢰 게시판
+  source:
+    artifact: exec-7de0d998-fdc8-47f5-9993-0869fc40e273.png
+    processing: 투명 배경 생성 원본; 마을 공용 빌보드
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-ore-basket-v1
+  name: 광석 선별 바구니
+  source:
+    artifact: exec-dfaf8ae8-886e-44fa-8738-1cd09b3cf97f.png
+    processing: 투명 배경 생성 원본; 마을 공용 빌보드
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-record-chest-v1
+  name: 기록 보관 상자
+  source:
+    artifact: exec-dbe1dec8-e651-4ae7-874a-9175053e5f6e.png
+    processing: 투명 배경 생성 원본; 마을 공용 빌보드
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-reed-bundles-v1
+  name: 갈대 섬유 묶음
+  source:
+    artifact: exec-44a14772-2643-4918-a95b-b6c247a23448.png
+    processing: 투명 배경 생성 원본; 마을 공용 빌보드
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-reedhaven-blue-marsh-iris-v1
+  name: 푸른 습지 붓꽃
+  source:
+    artifact: exec-356dea05-720a-475a-b299-2de04d1a9c56.png
+    operation: 마을 식생·관목 투명 스프라이트 생성
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-reedhaven-broad-marsh-fern-v1
+  name: 넓은잎 습지 고사리
+  source:
+    artifact: exec-876ba3cb-bf8b-4607-aebd-77604551b10a.png
+    operation: 마을 식생·관목 투명 스프라이트 생성
+    repository: codex-imagegen
+  version: v1
+- height: 105
+  managementId: image.scenery.town-reedhaven-fiber-workbench-v1
+  name: 갈대나루 갈대섬유 작업대
+  path: assets/billboards/town-reedhaven-fiber-workbench-v1.png
+  sha256: a308f9676a707dc93d35a749ac87f34325489d2be448649aa53ea15809489898
+  source:
+    artifact: exec-4ef345fe-9e67-441d-80fb-fe11d49a0af0.png
+    lifecycle_status: retired
+    processing: 갈대 가공 작업대로 디자인 교체 · 투명 알파 유지 · 128px 축소
+    repository: codex-imagegen
+  version: v1
+  width: 99
+- image: dimensions
+  managementId: image.scenery.town-reedhaven-landing-pier-v1
+  name: 갈대나루 목재 나루터
+  source:
+    operation: ImageGen · 갈대나루 목재 접안대 생성
+    repository: slime-workflow
+  version: '1'
+- height: 126
+  managementId: image.scenery.town-reedhaven-reed-autumn-v1
+  name: 가을빛 갈대 군락
+  path: assets/billboards/town-reedhaven-reed-autumn-v1.png
+  sha256: f475f87bb50301ea5995368ba97282d2f72d6865fc514865192d63645d30678f
+  source:
+    artifact: exec-ced7bd3a-054f-4154-8b0e-8f39fe0a2e8d.png
+    lifecycle_status: retired
+    operation: 갈대나루 수변 갈대 빌보드 생성
+    repository: codex-imagegen
+  version: v1
+  width: 97
+- image: dimensions
+  managementId: image.scenery.town-reedhaven-reed-flower-clump-v1
+  name: 크림빛 갈대꽃
+  source:
+    artifact: exec-d60359f7-99fe-4ad9-9c02-9721a57c2940.png
+    operation: 마을 식생·관목 투명 스프라이트 생성
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-reedhaven-reed-silver-v1
+  name: 은빛 이삭 갈대
+  source:
+    artifact: exec-7fae1700-b0f7-4c0d-8b5b-157e4264c4e1.png
+    operation: 갈대나루 수변 갈대 빌보드 생성
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-reedhaven-reed-tall-v1
+  name: 키 큰 황금 갈대
+  source:
+    artifact: exec-56839227-bdc7-44d6-8516-04ab13235976.png
+    operation: 갈대나루 수변 갈대 빌보드 생성
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-reedhaven-reed-windswept-v1
+  name: 바람에 기운 갈대
+  source:
+    artifact: exec-ca8e1c1e-8858-4690-943e-fb3ca85c0ce9.png
+    operation: 갈대나루 수변 갈대 빌보드 생성
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-reedhaven-reed-young-v1
+  name: 어린 녹색 갈대 군락
+  source:
+    artifact: exec-a469f024-6d50-434f-9786-b6d098514f82.png
+    operation: 갈대나루 수변 갈대 빌보드 생성
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-reedhaven-river-sedge-tuft-v1
+  name: 물가 사초
+  source:
+    artifact: exec-e904f9eb-d34e-4af9-b5d6-3c650a381eef.png
+    operation: 마을 식생·관목 투명 스프라이트 생성
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-reedhaven-rowboat-v1
+  name: 갈대나루 교역 목선
+  source:
+    operation: ImageGen · 갈대나루 목선 생성
+    repository: slime-workflow
+  version: '1'
+- image: dimensions
+  managementId: image.scenery.town-reedhaven-water-mint-bush-v1
+  name: 물가 박하 관목
+  source:
+    artifact: exec-197c71c9-7c0d-4a93-bcec-074dbf9137ca.png
+    operation: 마을 식생·관목 투명 스프라이트 생성
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-reedhaven-water-record-v1
+  name: 갈대나루 물길 기록 벽
+  source:
+    artifact: exec-c655f35a-6ac1-4314-a0b4-d4e29bba35ac.png
+    processing: 세계관 생활 장면 전용 투명 빌보드 원본
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-reedhaven-willow-leaf-shrub-v1
+  name: 버들잎 관목
+  source:
+    artifact: exec-54e30392-305d-4a9b-b7eb-1f972f346c40.png
+    operation: 마을 식생·관목 투명 스프라이트 생성
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-repair-rack-v1
+  name: 수리 도구 거치대
+  source:
+    artifact: exec-a1b9b2de-771a-4722-8ab4-390ff9ab2d72.png
+    processing: 투명 배경 생성 원본; 마을 공용 빌보드
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-rope-crates-v1
+  name: 밧줄과 운반 상자
+  source:
+    artifact: exec-b48b526c-2b2e-460a-a2f4-e0e49d8ad76a.png
+    processing: 투명 배경 생성 원본; 마을 공용 빌보드
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-salt-barrels-v1
+  name: 소금 자루와 통
+  source:
+    artifact: exec-f2062a84-9c7f-4299-b492-d83acd56fc6f.png
+    processing: 투명 배경 생성 원본; 마을 공용 빌보드
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-saltford-cargo-weighing-v1
+  name: 소금여울 화물 계량대
+  source:
+    artifact: exec-da6f37e5-a1a9-479a-840f-ee68dddbfa39.png
+    processing: 세계관 생활 장면 전용 투명 빌보드 원본
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-saltford-coastal-silver-shrub-v1
+  name: 해안 은빛 관목
+  source:
+    artifact: exec-d075eb79-a86b-43e0-9309-c915d4c1170e.png
+    operation: 마을 식생·관목 투명 스프라이트 생성
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-saltford-grand-balance-v1
+  name: 소금여울 광장 대형 양팔저울
+  source:
+    artifact: exec-af854964-20a2-4990-997f-14d85cbd903f.png
+    processing: 투명 원본 보존, 공용 크기 조절로 512px 전달
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-saltford-harvest-tools-v1
+  name: 소금여울 소금 더미·바구니·긁개
+  source:
+    artifact: exec-b3c2c433-c198-44e4-a621-8afe4b9fa9d9.png
+    processing: 투명 원본 보존, 공용 크기 조절로 512px 전달
+    repository: codex-imagegen
+  version: v1
+- height: 344
+  managementId: image.scenery.town-saltford-limestone-parapet-v1
+  name: 소금여울 낮은 석재 난간
+  path: assets/billboards/versions/cc39fda5fadd2e22bb96c1597e9ac757c090dddc22f03f4c140156bc998bba74.png
+  sha256: cc39fda5fadd2e22bb96c1597e9ac757c090dddc22f03f4c140156bc998bba74
+  source:
+    artifact: exec-9fe163d1-9e33-4b22-ac58-d18d58a3ef29.png
+    lifecycle_status: retired
+    processing: 알파 5 이하 외곽 여백만 크롭, 내부 픽셀 보존
+    repository: codex-imagegen
+  version: source-sha256-cc39fda5fadd2e22bb96c1597e9ac757c090dddc22f03f4c140156bc998bba74
+  width: 512
+- height: 344
+  managementId: image.scenery.town-saltford-limestone-parapet-v1
+  name: 소금여울 낮은 석재 난간
+  path: assets/billboards/town-saltford-limestone-parapet-v1.png
+  sha256: cc39fda5fadd2e22bb96c1597e9ac757c090dddc22f03f4c140156bc998bba74
+  source:
+    artifact: exec-9fe163d1-9e33-4b22-ac58-d18d58a3ef29.png
+    processing: 알파 5 이하 외곽 여백만 크롭, 내부 픽셀 보존
+    repository: codex-imagegen
+  version: v1
+  width: 512
+- image: dimensions
+  managementId: image.scenery.town-saltford-packing-canopy-v1
+  name: 소금여울 차양 포장 작업대
+  source:
+    artifact: exec-512db154-a51d-4123-8e6a-c97fd4bdf329.png
+    processing: 투명 원본 보존, 공용 크기 조절로 512px 전달
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-saltford-pale-coastal-heather-v1
+  name: 연분홍 해안 헤더
+  source:
+    artifact: exec-6a840a18-c941-4099-ab94-8fd3a2e50459.png
+    operation: 마을 식생·관목 투명 스프라이트 생성
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-saltford-salt-marsh-grass-v1
+  name: 염습지 풀
+  source:
+    artifact: exec-e2871284-c805-439d-975c-f58aec89a5f1.png
+    operation: 마을 식생·관목 투명 스프라이트 생성
+    repository: codex-imagegen
+  version: v1
+- height: 484
+  managementId: image.scenery.town-saltford-salt-packing-bench-v1
+  name: 소금여울 소금 계량 포장대
+  path: assets/billboards/versions/bb12484127e5e1ed9b647c26ade98932bed8d4624d36efee083c59cb6fe03e90.png
+  sha256: bb12484127e5e1ed9b647c26ade98932bed8d4624d36efee083c59cb6fe03e90
+  source:
+    artifact: exec-b6e4a9e4-5321-4fde-a67c-6363c9d9a8cf.png
+    lifecycle_status: retired
+    processing: 알파 5 이하 외곽 여백만 크롭, 내부 픽셀 보존
+    repository: codex-imagegen
+  version: source-sha256-bb12484127e5e1ed9b647c26ade98932bed8d4624d36efee083c59cb6fe03e90
+  width: 512
+- height: 484
+  managementId: image.scenery.town-saltford-salt-packing-bench-v1
+  name: 소금여울 소금 계량 포장대
+  path: assets/billboards/town-saltford-salt-packing-bench-v1.png
+  sha256: bb12484127e5e1ed9b647c26ade98932bed8d4624d36efee083c59cb6fe03e90
+  source:
+    artifact: exec-b6e4a9e4-5321-4fde-a67c-6363c9d9a8cf.png
+    processing: 알파 5 이하 외곽 여백만 크롭, 내부 픽셀 보존
+    repository: codex-imagegen
+  version: v1
+  width: 512
+- image: dimensions
+  managementId: image.scenery.town-saltford-sea-lavender-clump-v1
+  name: 해안 보라꽃
+  source:
+    artifact: exec-3baf3008-d8d5-4b9d-a704-727353b5f104.png
+    operation: 마을 식생·관목 투명 스프라이트 생성
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-saltford-shallow-drying-bed-v1
+  name: 소금여울 낮은 소금 건조판
+  source:
+    artifact: exec-f5ee4376-72de-499c-b9f4-d066655c1458.png
+    processing: 투명 원본 보존, 공용 크기 조절로 512px 전달
+    repository: codex-imagegen
+  version: source-sha256-22fa534935b97546792d12a2f57242e7046bcd9f6f82962a79433672dad5aa1b
+- height: 341
+  managementId: image.scenery.town-saltford-shallow-drying-bed-v1
+  name: 소금여울 낮은 소금 건조판
+  path: assets/billboards/town-saltford-shallow-drying-bed-v1.png
+  sha256: 092a0f4fd63397c3d4f89b29bc0928e2105410dea9a39ee31878582a522ee827
+  source:
+    artifact: exec-f5ee4376-72de-499c-b9f4-d066655c1458.png
+    processing: 투명 원본 보존, 공용 크기 조절로 512px 전달
+    repository: codex-imagegen
+  version: v1
+  width: 512
+- height: 284
+  managementId: image.scenery.town-saltford-stone-salt-bed-v1
+  name: 소금여울 낮은 석재 건조판
+  path: assets/billboards/versions/709a8b97eba192f88f80060991e889ac21d422b2122c786b99bc28d3c43f553e.png
+  sha256: 709a8b97eba192f88f80060991e889ac21d422b2122c786b99bc28d3c43f553e
+  source:
+    artifact: exec-c5f72de8-8969-455a-b877-1268ba40a4d4.png
+    lifecycle_status: retired
+    processing: 알파 5 이하 외곽 여백만 크롭, 내부 픽셀 보존
+    repository: codex-imagegen
+  version: source-sha256-709a8b97eba192f88f80060991e889ac21d422b2122c786b99bc28d3c43f553e
+  width: 512
+- height: 284
+  managementId: image.scenery.town-saltford-stone-salt-bed-v1
+  name: 소금여울 낮은 석재 건조판
+  path: assets/billboards/town-saltford-stone-salt-bed-v1.png
+  sha256: 709a8b97eba192f88f80060991e889ac21d422b2122c786b99bc28d3c43f553e
+  source:
+    artifact: exec-c5f72de8-8969-455a-b877-1268ba40a4d4.png
+    processing: 알파 5 이하 외곽 여백만 크롭, 내부 픽셀 보존
+    repository: codex-imagegen
+  version: v1
+  width: 512
+- image: dimensions
+  managementId: image.scenery.town-saltford-thick-leaf-bush-v1
+  name: 두꺼운잎 관목
+  source:
+    artifact: exec-fbaaedab-5223-4616-80ba-77cac0f484bb.png
+    operation: 마을 식생·관목 투명 스프라이트 생성
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-saltford-wet-cargo-drying-v1
+  name: 소금여울 젖은 포대 건조대
+  source:
+    artifact: exec-aa6158f5-fd04-4c95-981b-224657aaf30a.png
+    processing: 세계관 생활 장면 전용 투명 빌보드 원본
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-saltford-wind-bent-sedge-v1
+  name: 바람결 사초
+  source:
+    artifact: exec-8bd01166-c586-40ff-91b5-c71698a87632.png
+    operation: 마을 식생·관목 투명 스프라이트 생성
+    repository: codex-imagegen
+  version: v1
+- height: 81
+  managementId: image.scenery.town-saltmarsh-plants-v1
+  name: 염생식물 군락
+  path: assets/billboards/town-saltmarsh-plants-v1.png
+  sha256: 065f51b3882311f7840bc3eb9a1faa00db323a0f63ad379e5dfb9c399ed98eb4
+  source:
+    artifact: exec-36e85fac-2339-4c58-9eab-07e0a8773bec.png
+    lifecycle_status: retired
+    processing: 투명 배경 생성 원본; 마을 공용 빌보드
+    repository: codex-imagegen
+  version: v1
+  width: 101
+- image: dimensions
+  managementId: image.scenery.town-stonewarm-copper-leaf-bush-v1
+  name: 구릿빛 잎 관목
+  source:
+    artifact: exec-dd0e92e4-52a5-4304-8f62-a12bb36d2a1e.png
+    operation: 마을 식생·관목 투명 스프라이트 생성
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-stonewarm-dry-golden-grass-v1
+  name: 마른 금빛 풀
+  source:
+    artifact: exec-fba809f4-f934-4b0a-b50f-cb89f142640b.png
+    operation: 마을 식생·관목 투명 스프라이트 생성
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-stonewarm-repair-handover-v1
+  name: 돌온재 수리품 인계 선반
+  source:
+    artifact: exec-bbcc31d3-ebb1-44b0-a813-8e007de3ae3f.png
+    processing: 세계관 생활 장면 전용 투명 빌보드 원본
+    repository: codex-imagegen
+  version: v1
+- height: 232
+  managementId: image.scenery.town-stonewarm-repair-process-v1
+  name: 돌온재 수리 공정대
+  path: assets/billboards/town-stonewarm-repair-process-v1.png
+  sha256: 8fe2c734ad40f8d5bc0ba985e01621e1159ce092b49ee0d0cc407e57787fa3d4
+  source:
+    artifact: exec-40c50e60-9277-4a76-b89a-8e6f4deb6c4d.png
+    lifecycle_status: retired
+    processing: 세계관 생활 장면 전용 투명 빌보드 원본
+    repository: codex-imagegen
+  version: v1
+  width: 231
+- image: dimensions
+  managementId: image.scenery.town-stonewarm-rust-heather-bush-v1
+  name: 갈색 헤더
+  source:
+    artifact: exec-578b65b3-0297-4929-996e-913180afa86a.png
+    operation: 마을 식생·관목 투명 스프라이트 생성
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-stonewarm-silver-sage-shrub-v1
+  name: 은빛 세이지
+  source:
+    artifact: exec-689d576a-de8c-4d9b-aa60-21d9fa6a3b70.png
+    operation: 마을 식생·관목 투명 스프라이트 생성
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-stonewarm-stone-thyme-cushion-v1
+  name: 낮은 백리향
+  source:
+    artifact: exec-0c713038-ecc4-4f4a-b1ca-4b7484bd8bb1.png
+    operation: 마을 식생·관목 투명 스프라이트 생성
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-stonewarm-sturdy-juniper-shrub-v1
+  name: 작은 향나무 관목
+  source:
+    artifact: exec-7a56c101-55df-495a-a850-4ec0b0f58599.png
+    operation: 마을 식생·관목 투명 스프라이트 생성
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-straw-sheaves-v1
+  name: 볏단 묶음
+  source:
+    artifact: exec-fdf53963-5d50-4983-b686-a7195d35b3c5.png
+    processing: 투명 배경 생성 원본; 마을 공용 빌보드
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-threshing-bench-v1
+  name: 수동 탈곡 작업대
+  source:
+    artifact: exec-72c73726-450a-44ab-847a-eca5d780b664.png
+    processing: 투명 배경 생성 원본; 마을 공용 빌보드
+    repository: codex-imagegen
+  version: v1
+- height: 85
+  managementId: image.scenery.town-vegetable-planter-v1
+  name: 채소 재배 상자
+  path: assets/billboards/town-vegetable-planter-v1.png
+  sha256: 3bb66c775c9eff31f9e4c0d2ed14234488778c62e4e15ca19bcfb78e3c510a33
+  source:
+    artifact: exec-78ca3a06-ab00-4770-bf2f-4a208c446b34.png
+    lifecycle_status: retired
+    processing: 투명 배경 생성 원본; 마을 공용 빌보드
+    repository: codex-imagegen
+  version: v1
+  width: 110
+- image: dimensions
+  managementId: image.scenery.town-wood-bench-v1
+  name: 목재 벤치
+  source:
+    artifact: exec-85e30b06-0bdd-4879-9d6f-c7a86728978b.png
+    processing: 투명 배경 생성 원본; 마을 공용 빌보드
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.white-daisies-v1
+  source:
+    artifact: exec-1fc60795-697a-4664-9011-6d6aaafe5361.png
+    operation: 바닥 참조 식생 빌보드, 사용자 승인 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.wildflower-clump-v1
+  source:
+    artifact: wildflower-clump-v1-source.png
+    operation: 사용자 채택 투명 스프라이트 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.yellow-dandelions-v1
+  source:
+    artifact: exec-64716960-7049-41a2-a85d-2a714a531e64.png
+    operation: 바닥 참조 식생 빌보드, 사용자 승인 128×128
+    repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.young-sapling-v1
+  source:
+    artifact: exec-13d542ef-659b-4283-9d3f-43d8ae98df69.png
+    operation: 바닥 참조 식생 빌보드, 사용자 승인 128×128
+    repository: codex-imagegen
+  version: v1

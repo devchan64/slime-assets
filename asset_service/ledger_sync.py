@@ -39,7 +39,7 @@ def is_initial_migration_state(current_database_connection, current_generation_r
     current_tower_records = current_database_connection.execute('SELECT asset_id, anchor_x, anchor_y, display_adjustments FROM content.building_properties').fetchall()
     if current_tower_records != [{'asset_id': 'ward-tower-v1', 'anchor_x': Decimal('0.5'), 'anchor_y': Decimal('0.8203125'), 'display_adjustments': {}}]:
         return False
-    for current_table_name in ('asset_types', 'image_versions', 'billboard_assets', 'billboard_properties', 'map_documents', 'map_grid_cells', 'map_object_records', 'effect_assets', 'sprite_profiles', 'change_receipts', 'snapshot_runs'):
+    for current_table_name in ('asset_registrations', 'asset_types', 'image_versions', 'billboard_assets', 'billboard_properties', 'map_documents', 'map_grid_cells', 'map_object_records', 'effect_assets', 'sprite_profiles', 'change_receipts', 'snapshot_runs'):
         if current_database_connection.execute(sql.SQL('SELECT 1 FROM content.{} LIMIT 1').format(sql.Identifier(current_table_name))).fetchone():
             return False
     return True

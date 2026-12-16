@@ -1099,3 +1099,100 @@ sprite_sheet_versions:
       - 48eabeeea1144601695275e8e0c7193383711e582ecf07acf111445dffedd134
       - 6
       - false
+registrations:
+- frontend_path: src/assets/monsters/standing-v1/slime-idle-v1.png
+  image: original
+  managementId: image.frontend.src.assets.monsters.standing-v1.slime-idle-v1.png
+  source:
+    artifact: exec-8d30fc7b-f27a-4ea3-97ba-478ddebf3c63.png
+    generatedSha256: b62de1d1ad8c7fd0c0bf51e46f1e753136719f950f2ce3293e69a0baabc6ee52
+    generator: ImageGen
+    operation: 256px 셀 8프레임 바닥 정렬
+    playback_fps: 6
+    referenceSha256: d87abeb19b851fee58960158648ae638b596e8be7a95f5ee961cfb3d56f05906
+  version: v1
+- frontend_path: src/assets/monsters/standing-v1/slime-idle-v1.animation.json
+  managementId: sprite.metadata.monsters.standing-v1.slime-idle-v1.animation.json
+  sheet:
+  - monster.slime.idle
+  - 1.6fps
+  source:
+    artifact: exec-8d30fc7b-f27a-4ea3-97ba-478ddebf3c63.png
+    generatedSha256: b62de1d1ad8c7fd0c0bf51e46f1e753136719f950f2ce3293e69a0baabc6ee52
+    generator: ImageGen
+    operation: 256px 셀 8프레임 바닥 정렬
+    playback_fps: 6
+    referenceSha256: d87abeb19b851fee58960158648ae638b596e8be7a95f5ee961cfb3d56f05906
+  version: v1
+- managementId: sprite.monster.slime.attack.v1.animation
+  path: assets/sprites/monsters/registered/slime/attack-v1/sheet.animation.json
+  sha256: ada9387599017720455134452391ea2b1668ceb43807b43cb3dbd3d13568bc35
+  source:
+    lifecycle_status: retired
+    repository: openai-playground
+    retirement_reason: 새로운 슬라임 공격 시트로 교체
+  version: v1-edit-2026-12-13_21-56-35-a0c22941
+- managementId: sprite.monster.slime.attack.v1.image
+  path: assets/sprites/monsters/registered/slime/attack-v1/sheet.png
+  sha256: b6baea866b5621da383e267c319c66bb8d7d8433c27935963949f466c5416a7c
+  source:
+    lifecycle_status: retired
+    repository: openai-playground
+    retirement_reason: 새로운 슬라임 공격 시트로 교체
+  version: v1-edit-2026-12-13_21-56-35-a0c22941
+- managementId: sprite.monster.slime.attack.v1.source
+  path: assets/sprites/monsters/registered/slime/attack-v1/sheet.source.yaml
+  sha256: 0e6339fafe97c052eb8301c9a3a95475f3ca483a7fd25624681742bc2edd680b
+  source:
+    lifecycle_status: retired
+    repository: openai-playground
+    retirement_reason: 새로운 슬라임 공격 시트로 교체
+  version: v1-edit-2026-12-13_21-56-35-a0c22941
+- managementId: sprite.monster.slime.attack.v2.animation
+  sheet:
+  - monster.slime.attack
+  - v2.edit-2026-12-13_22-34-37-0fb295ad.edit-2026-12-14_15-16-50-f80394ee
+  source:
+    repository: openai-playground
+  version: v2-edit-2026-12-13_22-34-37-0fb295ad-edit-2026-12-14_15-16-50-f80394ee
+- image: original
+  managementId: sprite.monster.slime.attack.v2.image
+  source:
+    repository: openai-playground
+  version: v2-edit-2026-12-13_22-34-37-0fb295ad-edit-2026-12-14_15-16-50-f80394ee
+- managementId: sprite.monster.slime.hurt.v1.animation
+  sheet:
+  - monster.slime.hurt
+  - v1.edit-2026-12-13_22-36-22-ef36828f.edit-2026-12-14_15-16-52-c230b854
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-13_22-36-22-ef36828f-edit-2026-12-14_15-16-52-c230b854
+- image: original
+  managementId: sprite.monster.slime.hurt.v1.image
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-13_22-36-22-ef36828f-edit-2026-12-14_15-16-52-c230b854
+- managementId: sprite.monster.slime.idle.v1.animation
+  sheet:
+  - monster.slime.idle
+  - v1.placement-v1
+  source:
+    repository: openai-playground
+  version: v1-placement-v1
+- image: original
+  managementId: sprite.monster.slime.idle.v1.image
+  source:
+    repository: openai-playground
+  version: v1
+- managementId: sprite.monster.slime.ready.v1.animation
+  sheet:
+  - monster.slime.ready
+  - v1.edit-2026-12-14_15-16-48-9c5c0ae9
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-14_15-16-48-9c5c0ae9
+- image: original
+  managementId: sprite.monster.slime.ready.v1.image
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-14_15-16-48-9c5c0ae9

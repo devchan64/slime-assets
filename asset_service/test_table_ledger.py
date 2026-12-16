@@ -139,13 +139,13 @@ class TableLedgerTests(unittest.TestCase):
         shutil.copytree(current_source_root/'ledger', current_test_case.ledger_root)
         current_descriptors = read_ledger_manifest(current_test_case.ledger_root)
         current_source_records = {current_table_name:load_ledger_table(current_test_case.ledger_root,
-            current_table_name,current_descriptors[current_table_name]) for current_table_name in ('image_versions','sprite_sheet_versions','effect_assets')}
+            current_table_name,current_descriptors[current_table_name]) for current_table_name in ('image_versions','sprite_sheet_versions','effect_assets','asset_registrations')}
         for current_relative_path in collect_source_hashes(current_source_root,current_source_records):
             current_target_path = current_fixture_root/current_relative_path
             current_target_path.parent.mkdir(exist_ok=True,parents=True)
             shutil.copyfile(current_source_root/current_relative_path,current_target_path)
         subprocess.run(['git','init','-q'],cwd=current_fixture_root,check=True)
-        subprocess.run(['git','add','assets','asset-registry.yaml'],cwd=current_fixture_root,check=True)
+        subprocess.run(['git','add','assets'],cwd=current_fixture_root,check=True)
         current_test_case.commit_test_ledger()
         with TemporaryDirectory() as current_clone_directory:
             current_clone_root = Path(current_clone_directory)
@@ -204,6 +204,7 @@ class TableLedgerTests(unittest.TestCase):
                       'frames':[{'frameId':'cell','durationMs':120}]}],
             'markers':[{'clipId':'waiting','frameIndex':0,'type':'hit'}]}
         previous_metadata_hash = None
+        previous_entries = []
         for current_version_name in ('v1','v1.edit-1'):
             current_animation_record['version']=current_version_name
             current_registry_entries=[]
@@ -218,17 +219,18 @@ class TableLedgerTests(unittest.TestCase):
                     current_file_path.write_bytes(current_file_bytes)
                 current_registry_entries.append({'path':current_asset_prefix+current_file_name,'version':current_version_name,
                     'managementId':'bird.'+current_file_name,'source':{},'sha256':hash_ledger_bytes(current_file_bytes)})
-            (current_fixture_root/'asset-registry.yaml').write_text(json.dumps({'assets':current_registry_entries}))
             current_metadata_hash=current_registry_entries[1]['sha256']
             current_source_metadata={'source':'test','gameBodyHeight':80}
             from asset_service.table_ledger import encode_ledger_value
             previous_source_hash=hash_ledger_bytes(encode_ledger_value(current_source_metadata)) if previous_metadata_hash else None
             for current_replay_index in range(2):
                 current_ready_path.write_text(json.dumps({'metadata':current_asset_prefix+'sheet.animation.json',
+                    'registrations':current_registry_entries,'previousRegistrations':previous_entries,
                     'animationText':json.dumps(current_animation_record),'before':previous_metadata_hash,'after':current_metadata_hash,'sourceMetadata':current_source_metadata,'beforeSource':previous_source_hash}))
                 consume_sprite_delivery(current_test_case.open_runtime_connection,current_fixture_root)
                 current_test_case.assertEqual(current_test_case.export_pending_changes(),not current_replay_index)
             previous_metadata_hash=current_metadata_hash
+            previous_entries=current_registry_entries
         current_descriptors=read_ledger_manifest(current_test_case.ledger_root)
         current_test_case.assertEqual(current_descriptors['sprite_markers']['count'],2)
         current_test_case.assertEqual(current_descriptors['image_versions']['count'],2)
@@ -271,3 +273,37 @@ class TableLedgerTests(unittest.TestCase):
                 import_committed_ledger(current_test_case.open_runtime_connection,current_test_case.repository_root)
             current_test_case.assertIsNone(current_database_connection.execute('SELECT base_commit FROM content.ledger_sync_state').fetchone()[0])
             current_test_case.assertEqual(current_database_connection.execute('SELECT display_name FROM content.sprite_profiles').fetchone()[0],'까마귀')
+
+    def test_owner_registration_publication(self):
+        from asset_service.registration_store import update_entries
+        from asset_service.registrations import read_catalog
+        from hashlib import sha256
+        entries = []
+        for group in ('tiles', 'audio'):
+            path = 'assets/' + group + '/test.bin'
+            target = self.repository_root / path
+            target.parent.mkdir(parents=True)
+            target.write_bytes(b'test')
+            entries.append(dict(managementId=group, version='v1', path=path, name=group,
+                                source={}, sha256=sha256(b'test').hexdigest()))
+        with TableLedgerWorker(self.open_runtime_connection, self.repository_root):
+            with self.open_runtime_connection() as conn:
+                update_entries(conn, [], entries)
+            self.wait_for_delivery()
+            def generation():
+                return {p.relative_to(self.ledger_root).as_posix():p.stat().st_ino for p in self.ledger_root.rglob('*.yaml')}
+            before = generation()
+            changed = dict(entries[0], name='changed')
+            with self.open_runtime_connection() as conn:
+                update_entries(conn, entries[:1], [changed])
+            self.wait_for_delivery()
+            after = generation()
+            self.assertEqual({name for name in before if before[name]!=after[name]}, {'catalog/tiles.yaml','manifest.yaml'})
+            self.assertEqual(read_catalog(self.repository_root)['assets'], [entries[1],changed])
+            with self.open_runtime_connection() as conn:
+                update_entries(conn, entries[:1], [changed])
+                conn.execute('UPDATE content.asset_registrations SET document=document')
+            self.wait_for_delivery()
+            self.assertEqual(generation(), after)
+            with self.assertRaises(ValueError), self.open_runtime_connection() as conn:
+                update_entries(conn, entries[:1], [dict(changed, name='stale')])

@@ -4757,3 +4757,44 @@ terrain/maps/pebble-shore.yaml:
     terrainMovementVersion: 2
   managementId: config.terrain.maps.pebble-shore
   revision: 2
+registrations:
+- managementId: config.field-tiles.pebble-shore
+  path: assets/maps/field_tiles/pebble-shore.yaml
+  sha256: 208b54221dabfdd8c92f213d1e8afe1518aea617feebff3cb1d1ee1044b23ce4
+  source:
+    operation: 도시·필드 확장 및 양방향 관문 연결
+    path: assets/maps/field_tiles/pebble-shore.yaml
+    repository: slime-assets
+  version: field-objects-v1
+- managementId: config.field-waypoints.pebble-shore
+  path: assets/maps/field_waypoints/pebble-shore.yaml
+  sha256: 386a47f318ede09b9eab990ecdb30e04e79bc3b024e707b008a4df11a5cdac23
+  source:
+    operation: 도시·필드 확장 및 양방향 관문 연결
+    path: assets/maps/field_waypoints/pebble-shore.yaml
+    repository: slime-assets
+  version: v2
+- managementId: config.map-names.pebble-shore
+  path: assets/maps/map_names/pebble-shore.yaml
+  sha256: 7d314c51e4e32053e3e12773cc0a7f74f46822c3dbddda67e5f0e9b1bc3ba3da
+  source:
+    operation: 맵 배치·통행 원본 이전
+    path: config/map_names/pebble-shore.yaml
+    repository: slime-server-private
+  version: v1
+- managementId: config.map-spawns.pebble-shore
+  path: assets/maps/map_spawns/pebble-shore.yaml
+  sha256: 23d5258ac12a31a6e442fde2c352c052ff7a3bb12ccd93c8273c7c7fb7d9b521
+  source:
+    operation: 맵 배치·통행 원본 이전
+    path: config/map_spawns/pebble-shore.yaml
+    repository: slime-server-private
+  version: ward-radius-reduced-v1
+- managementId: config.terrain.maps.pebble-shore
+  path: assets/maps/terrain/maps/pebble-shore.yaml
+  sha256: 4efb42399862687c39e0f7c35b02e6d30dcb0b1b6320fcfdab7c0a91bb8b5329
+  source:
+    operation: 맵 배치·통행 원본 이전
+    path: config/terrain/maps/pebble-shore.yaml
+    repository: slime-server-private
+  version: v1

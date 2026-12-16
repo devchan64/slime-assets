@@ -953,3 +953,111 @@ sprite_sheet_versions:
       - e55e2b6f0bf3131511378aef0809606612dd5c2b57cfb60358b9e472927812d9
       - 6
       - false
+registrations:
+- managementId: config.monsters.lantern-moth.attack-v1
+  path: assets/sprites/monsters/attack-v1/lantern-moth/attack-v1.animation.json
+  sha256: cabead6bcc86953a819f1520e328dcc2464b263f29dacde43e16af64be8c77f6
+  source:
+    generatedSha256: 7597b8a9faa682670e40a6fc6112b40774b90bb5706f2a559c4a6c5e3f6602c4
+    lifecycle_status: retired
+    processing: 키 포즈 4개와 앵커 기반 전환 포즈 4개, 6fps, 투명 여백 4px, 프레임별 접지 앵커
+    referenceSha256: c9fd29b647c259e303c4228249cfb8d0b3ecc2a8b31db5829d20e33c7852b6f9
+    repository: codex-imagegen
+    retirement_reason: 사용자 요청으로 등록된 다른 등불나방 공격 시트를 채택하고 이 시트를 삭제
+  version: v1
+- frontend_path: src/assets/monsters/standing-v1/lantern-moth-idle-v1.png
+  image: original
+  managementId: image.frontend.src.assets.monsters.standing-v1.lantern-moth-idle-v1.png
+  source:
+    fps: 8
+    frames: 8
+    generationId: lantern-moth-idle-imagegen/2026-09-30_23-41-34
+    generator: imagegen
+    previousSha256: 81eb01f08df97df7475e74b9fcd3be6e36eb30abddffe29f3609fef98729f2bd
+    referenceSha256: 81eb01f08df97df7475e74b9fcd3be6e36eb30abddffe29f3609fef98729f2bd
+    repository: slime-workflow
+  version: lantern-moth-idle-eight-frames-v2
+- managementId: image.monsters.lantern-moth.attack-v1
+  path: assets/sprites/monsters/attack-v1/lantern-moth/attack-v1.png
+  sha256: 726eb20a4db4b381e5ceaa3d944a63978abe44e30d327e8239e5d01ac765869f
+  source:
+    generatedSha256: 7597b8a9faa682670e40a6fc6112b40774b90bb5706f2a559c4a6c5e3f6602c4
+    lifecycle_status: retired
+    processing: 키 포즈 4개와 앵커 기반 전환 포즈 4개, 6fps, 투명 여백 4px, 프레임별 접지 앵커
+    referenceSha256: c9fd29b647c259e303c4228249cfb8d0b3ecc2a8b31db5829d20e33c7852b6f9
+    repository: codex-imagegen
+    retirement_reason: 사용자 요청으로 등록된 다른 등불나방 공격 시트를 채택하고 이 시트를 삭제
+  version: v1
+- frontend_path: src/assets/monsters/standing-v1/lantern-moth-idle-v1.animation.json
+  managementId: sprite.metadata.monsters.standing-v1.lantern-moth-idle-v1.animation.json
+  sheet:
+  - monster.lantern-moth.idle
+  - 2.imagegen-eight-frames.6fps
+  source:
+    fps: 8
+    frames: 8
+    generationId: lantern-moth-idle-imagegen/2026-09-30_23-41-34
+    generator: imagegen
+    playback_fps: 6
+    previousSha256: b7eef55efdbdf2da02dce720c55d5b2c5445574c8e56c0380d21078e4d4fc73e
+    referenceSha256: 81eb01f08df97df7475e74b9fcd3be6e36eb30abddffe29f3609fef98729f2bd
+    repository: slime-workflow
+  version: lantern-moth-idle-eight-frames-v2-6fps
+- managementId: sprite.monster.lantern-moth.attack.v1.animation
+  sheet:
+  - monster.lantern-moth.attack
+  - v1.edit-2026-12-14_20-56-10-7546e25f.edit-2026-12-14_21-00-23-01dcb97b.edit-2026-12-14_21-00-55-658e0154.edit-2026-12-14_21-07-31-f77248a2.edit-2026-12-14_21-23-18-5d5ca1a0
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-14_20-56-10-7546e25f-edit-2026-12-14_21-00-23-01dcb97b-edit-2026-12-14_21-00-55-658e0154-edit-2026-12-14_21-07-31-f77248a2-edit-2026-12-14_21-23-18-5d5ca1a0
+- image: original
+  managementId: sprite.monster.lantern-moth.attack.v1.image
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-14_20-56-10-7546e25f-edit-2026-12-14_21-00-23-01dcb97b-edit-2026-12-14_21-00-55-658e0154-edit-2026-12-14_21-07-31-f77248a2-edit-2026-12-14_21-23-18-5d5ca1a0
+- managementId: sprite.monster.lantern-moth.hurt.v1.animation
+  sheet:
+  - monster.lantern-moth.hurt
+  - v1.edit-2026-12-14_21-02-36-d47eae27.edit-2026-12-14_21-03-00-bb06080d.edit-2026-12-14_21-07-53-5fe689b8.edit-2026-12-14_21-23-52-6e2d6808
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-14_21-02-36-d47eae27-edit-2026-12-14_21-03-00-bb06080d-edit-2026-12-14_21-07-53-5fe689b8-edit-2026-12-14_21-23-52-6e2d6808
+- image: original
+  managementId: sprite.monster.lantern-moth.hurt.v1.image
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-14_21-02-36-d47eae27-edit-2026-12-14_21-03-00-bb06080d-edit-2026-12-14_21-07-53-5fe689b8-edit-2026-12-14_21-23-52-6e2d6808
+- managementId: sprite.monster.lantern-moth.idle.v1.animation
+  sheet:
+  - monster.lantern-moth.idle
+  - v1.placement-v1
+  source:
+    repository: openai-playground
+  version: v1-placement-v1
+- image: original
+  managementId: sprite.monster.lantern-moth.idle.v1.image
+  source:
+    repository: openai-playground
+  version: v1
+- managementId: sprite.monster.lantern-moth.ready.v1.animation
+  sheet:
+  - monster.lantern-moth.ready
+  - v1
+  source:
+    repository: openai-playground
+  version: v1
+- image: original
+  managementId: sprite.monster.lantern-moth.ready.v1.image
+  source:
+    repository: openai-playground
+  version: v1
+- managementId: sprite.source.monster.lantern-moth.attack
+  path: assets/sprites/monsters/attack-v1/lantern-moth/attack-v1.source.yaml
+  sha256: bd46431101989dbc3ecb687f0423775b13ce443b5210eed536c70ddfb2c4ce8c
+  source:
+    animationId: monster.lantern-moth.attack
+    lifecycle_status: retired
+    referenceAnimationId: monster.lantern-moth.idle
+    repository: slime-assets
+    retirement_reason: 사용자 요청으로 등록된 다른 등불나방 공격 시트를 채택하고 이 시트를 삭제
+  version: v1

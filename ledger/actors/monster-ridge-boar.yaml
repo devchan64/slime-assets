@@ -945,3 +945,135 @@ sprite_sheet_versions:
       - b62372a1746797a7fb31ebbf2492346bd144afe957bbd207253e2d4512a1903e
       - 6
       - false
+registrations:
+- managementId: config.monsters.ridge-boar.attack-v1
+  path: assets/sprites/monsters/attack-v1/ridge-boar/attack-v1.animation.json
+  sha256: 08eda1566e2f076c7655e747c2077955e678836be22bc2c3fd97b7816ab11d1d
+  source:
+    generatedSha256: 3edb7ffc6fd5bf3ca8fbecd0a6c5d4bcc31359517db7efd68eeebf534fd66586
+    lifecycle_status: retired
+    processing: 키 포즈 4개와 앵커 기반 전환 포즈 4개, 6fps, 투명 여백 4px, 프레임별 접지 앵커
+    referenceSha256: 8b3fe6f30b81e984e923af0f1d32422306e2eef19de20d24e24cf5e33f8fa618
+    repository: codex-imagegen
+    retirement_reason: 사용자 요청으로 측면 공격 시트를 새로 채택하고 기존 시트 삭제
+  version: v1
+- frontend_path: src/assets/monsters/standing-v1/ridge-boar-idle-v1.png
+  image: original
+  managementId: image.frontend.src.assets.monsters.standing-v1.ridge-boar-idle-v1.png
+  source:
+    fps: 8
+    frames: 8
+    generationId: ridge-boar-idle-v1-imagegen/2026-09-30_23-50-55
+    generator: imagegen
+    previousSha256: 1c0c964d7f604fadec490681a476d6c251409e7ababa78c3e1c0913695fb17fd
+    referenceSha256: 1c0c964d7f604fadec490681a476d6c251409e7ababa78c3e1c0913695fb17fd
+    repository: slime-workflow
+  version: ridge-boar-idle-v1-eight-frames-v2
+- managementId: image.monsters.ridge-boar.attack-v1
+  path: assets/sprites/monsters/attack-v1/ridge-boar/attack-v1.png
+  sha256: afea0e45c13151cbfd41f1de30feeb2ea3a0b9a6159372aca920721bb7336e90
+  source:
+    generatedSha256: 3edb7ffc6fd5bf3ca8fbecd0a6c5d4bcc31359517db7efd68eeebf534fd66586
+    lifecycle_status: retired
+    processing: 키 포즈 4개와 앵커 기반 전환 포즈 4개, 6fps, 투명 여백 4px, 프레임별 접지 앵커
+    referenceSha256: 8b3fe6f30b81e984e923af0f1d32422306e2eef19de20d24e24cf5e33f8fa618
+    repository: codex-imagegen
+    retirement_reason: 사용자 요청으로 측면 공격 시트를 새로 채택하고 기존 시트 삭제
+  version: v1
+- frontend_path: src/assets/monsters/standing-v1/ridge-boar-idle-v1.animation.json
+  managementId: sprite.metadata.monsters.standing-v1.ridge-boar-idle-v1.animation.json
+  sheet:
+  - monster.ridge-boar.idle
+  - 2.imagegen-eight-frames.6fps
+  source:
+    fps: 8
+    frames: 8
+    generationId: ridge-boar-idle-v1-imagegen/2026-09-30_23-50-55
+    generator: imagegen
+    playback_fps: 6
+    previousSha256: da37bf15438e1baf48becc6e3ec68b4ecf98ce7c5819a8a11ae7b444b46387e8
+    referenceSha256: 1c0c964d7f604fadec490681a476d6c251409e7ababa78c3e1c0913695fb17fd
+    repository: slime-workflow
+  version: ridge-boar-idle-v1-eight-frames-v2-6fps
+- managementId: sprite.monster.ridge-boar.attack.v1.animation
+  path: assets/sprites/monsters/registered/ridge-boar/attack-v1/sheet.animation.json
+  sha256: 50229fe5a2b794d7de3ca4515d303af4e2684190db0098b39cdfe1b8b586eb66
+  source:
+    lifecycle_status: retired
+    repository: openai-playground
+    retirement_reason: 사용자 요청으로 측면 공격 시트를 새로 채택하고 기존 시트 삭제
+  version: v1
+- managementId: sprite.monster.ridge-boar.attack.v1.image
+  path: assets/sprites/monsters/registered/ridge-boar/attack-v1/sheet.png
+  sha256: 710ef277c079d780c10d11371f7669883bbd5f17cd2ba4b0d20e9bf051690498
+  source:
+    lifecycle_status: retired
+    repository: openai-playground
+    retirement_reason: 사용자 요청으로 측면 공격 시트를 새로 채택하고 기존 시트 삭제
+  version: v1
+- managementId: sprite.monster.ridge-boar.attack.v1.source
+  path: assets/sprites/monsters/registered/ridge-boar/attack-v1/sheet.source.yaml
+  sha256: 31ab564cad21683170c877901632ebe0956ef3b88f37c6a166604a99e8b5c0d2
+  source:
+    lifecycle_status: retired
+    repository: openai-playground
+    retirement_reason: 사용자 요청으로 측면 공격 시트를 새로 채택하고 기존 시트 삭제
+  version: v1
+- managementId: sprite.monster.ridge-boar.attack.v2.animation
+  sheet:
+  - monster.ridge-boar.attack
+  - v2.edit-2026-12-13_22-22-56-80e61b82.edit-2026-12-14_15-27-56-f9f6b11c
+  source:
+    repository: openai-playground
+  version: v2-edit-2026-12-13_22-22-56-80e61b82-edit-2026-12-14_15-27-56-f9f6b11c
+- image: original
+  managementId: sprite.monster.ridge-boar.attack.v2.image
+  source:
+    repository: openai-playground
+  version: v2-edit-2026-12-13_22-22-56-80e61b82-edit-2026-12-14_15-27-56-f9f6b11c
+- managementId: sprite.monster.ridge-boar.hurt.v1.animation
+  sheet:
+  - monster.ridge-boar.hurt
+  - v1.edit-2026-12-14_15-27-59-1d0a3443
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-14_15-27-59-1d0a3443
+- image: original
+  managementId: sprite.monster.ridge-boar.hurt.v1.image
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-14_15-27-59-1d0a3443
+- managementId: sprite.monster.ridge-boar.idle.v1.animation
+  sheet:
+  - monster.ridge-boar.idle
+  - v1.placement-v1
+  source:
+    repository: openai-playground
+  version: v1-placement-v1
+- image: original
+  managementId: sprite.monster.ridge-boar.idle.v1.image
+  source:
+    repository: openai-playground
+  version: v1
+- managementId: sprite.monster.ridge-boar.ready.v1.animation
+  sheet:
+  - monster.ridge-boar.ready
+  - v1.edit-2026-12-14_15-27-54-6615ab60
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-14_15-27-54-6615ab60
+- image: original
+  managementId: sprite.monster.ridge-boar.ready.v1.image
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-14_15-27-54-6615ab60
+- managementId: sprite.source.monster.ridge-boar.attack
+  path: assets/sprites/monsters/attack-v1/ridge-boar/attack-v1.source.yaml
+  sha256: 6c7e80012d559fd1b81d05744e2ea22782f71151e15107f48da8a725ad8300df
+  source:
+    animationId: monster.ridge-boar.attack
+    lifecycle_status: retired
+    referenceAnimationId: monster.ridge-boar.idle
+    repository: slime-assets
+    retirement_reason: 사용자 요청으로 측면 공격 시트를 새로 채택하고 기존 시트 삭제
+  version: v1

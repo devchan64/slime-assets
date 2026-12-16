@@ -34,6 +34,7 @@ def synchronize_table_startup(current_connection_factory, current_repository_roo
                 current_descriptors = read_ledger_manifest(current_ledger_root)
                 current_source_rows = load_actor_tables(current_ledger_root,current_descriptors)
                 current_source_rows['effect_assets'] = load_ledger_table(current_ledger_root,'effect_assets',current_descriptors['effect_assets'])
+                current_source_rows['asset_registrations'] = load_ledger_table(current_ledger_root,'asset_registrations',current_descriptors['asset_registrations'])
                 collect_source_hashes(current_repository_root,current_source_rows)
                 verify_sprite_tables(current_repository_root,current_source_rows)
             return {'localOutput':current_manifest_hash, 'pending':current_sync_record['pending']}

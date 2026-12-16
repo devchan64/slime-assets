@@ -2,10 +2,8 @@
 import fcntl
 import json
 from pathlib import Path
-import yaml
 
 from asset_service.ledger_import import apply_table_changes, collect_source_hashes, LedgerMergeConflict
-from asset_service.ledger_source import LedgerUniqueLoader
 from asset_service.sprite_ledger import split_sprite_sheet, decimal_sprite_value
 from asset_service.table_ledger import PUBLIC_TABLE_LAYOUTS, hash_ledger_bytes, read_public_table, resolve_ledger_path
 
@@ -15,9 +13,13 @@ def read_sprite_delivery(current_repository_root, current_delivery_path):
     current_metadata_path = current_delivery_record['metadata']
     if not current_metadata_path.startswith(('assets/characters/', 'assets/sprites/monsters/registered/', 'assets/sprites/monsters/standing-v1/', 'assets/sprites/effects/')) or not current_metadata_path.endswith('.animation.json'):
         raise ValueError('편집 시트 경로 오류')
-    current_registry_document = yaml.load(resolve_ledger_path(current_repository_root,'asset-registry.yaml').read_bytes(), Loader=LedgerUniqueLoader)
+    from asset_service.registrations import validate_entries
+    current_registry_document = {'assets': validate_entries(current_delivery_record['registrations'])}
     current_sheet_prefix = current_metadata_path.removesuffix('.animation.json')
     current_sheet_paths = [current_sheet_prefix+'.png', current_metadata_path]
+    if ({entry['path'] for entry in current_registry_document['assets']} != set(current_sheet_paths)
+            or any(entry['path'] not in current_sheet_paths for entry in validate_entries(current_delivery_record['previousRegistrations']))):
+        raise ValueError('편집 시트 외 등록 변경을 거절합니다.')
     current_sheet_entries = []
     current_sheet_bytes = []
     for current_sheet_path in current_sheet_paths:
@@ -53,8 +55,6 @@ def read_sprite_delivery(current_repository_root, current_delivery_path):
 
 def apply_sprite_delivery(current_database_connection, current_delivery_data):
     current_delivery_record, current_table_rows, current_sheet_data, current_source_data = current_delivery_data
-    current_database_connection.execute('SET TRANSACTION ISOLATION LEVEL SERIALIZABLE')
-    current_database_connection.execute('SELECT singleton FROM content.generations FOR UPDATE')
     if current_table_rows is None:
         from asset_service.animation_projection import effect_bytes
         from psycopg.types.json import Jsonb
@@ -166,5 +166,12 @@ def consume_sprite_delivery(current_connection_factory, current_repository_root)
             return
         current_delivery_data = read_sprite_delivery(current_repository_root, current_delivery_path)
         with current_connection_factory() as current_database_connection:
+            from asset_service.registration_store import update_entries, reference_tables
+            current_database_connection.execute('SET TRANSACTION ISOLATION LEVEL SERIALIZABLE')
+            current_database_connection.execute('SELECT singleton FROM content.generations FOR UPDATE')
+            current_database_connection.execute('SELECT singleton FROM content.ledger_sync_state WHERE singleton FOR UPDATE')
+            previous_tables = reference_tables(current_database_connection) if current_delivery_data[1] is None else None
+            delivery = current_delivery_data[0]
             apply_sprite_delivery(current_database_connection, current_delivery_data)
+            update_entries(current_database_connection, delivery['previousRegistrations'], delivery['registrations'], previous_tables=previous_tables)
         current_delivery_path.unlink()

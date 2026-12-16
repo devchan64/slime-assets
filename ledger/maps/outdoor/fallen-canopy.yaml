@@ -3402,3 +3402,44 @@ terrain/maps/fallen-canopy.yaml:
     terrainMovementVersion: 2
   managementId: config.terrain.maps.fallen-canopy
   revision: 2
+registrations:
+- managementId: config.field-tiles.fallen-canopy
+  path: assets/maps/field_tiles/fallen-canopy.yaml
+  sha256: 667e04c035ab2cc46cbc2bc00932b495a86383a0a159d11c3555115f366d0232
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    path: config/field_tiles/fallen-canopy.yaml
+    repository: slime-server-private
+    retirement_reason: '사용자 요청: 역사적 세계관에 부적합하여 월드맵에서 폐기. 원본 보관.'
+  version: retire-stump-v1-canopy-v1
+- managementId: config.field-waypoints.fallen-canopy
+  path: assets/maps/field_waypoints/fallen-canopy.yaml
+  sha256: 975647106197a6749b37e43891d54bdc9f25845c654042f9bbbd1931724ee4ec
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    path: config/field_waypoints/fallen-canopy.yaml
+    repository: slime-server-private
+    retirement_reason: '사용자 요청: 역사적 세계관에 부적합하여 월드맵에서 폐기. 원본 보관.'
+  version: v1
+- managementId: config.map-spawns.fallen-canopy
+  path: assets/maps/map_spawns/fallen-canopy.yaml
+  sha256: aa42cd913a6740547bf3d3381926d8669f6f633027d152ede5ab9d93893fe7d9
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    path: config/map_spawns/fallen-canopy.yaml
+    repository: slime-server-private
+    retirement_reason: '사용자 요청: 역사적 세계관에 부적합하여 월드맵에서 폐기. 원본 보관.'
+  version: ward-radius-reduced-v1
+- managementId: config.terrain.maps.fallen-canopy
+  path: assets/maps/terrain/maps/fallen-canopy.yaml
+  sha256: d12d5227603a2e852fcbb0e579387ab4c561c68653646895b1f4504b72f55e67
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    path: config/terrain/maps/fallen-canopy.yaml
+    repository: slime-server-private
+    retirement_reason: '사용자 요청: 역사적 세계관에 부적합하여 월드맵에서 폐기. 원본 보관.'
+  version: v1-canopy-v1

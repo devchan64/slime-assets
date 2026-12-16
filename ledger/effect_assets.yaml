@@ -422,3 +422,272 @@ rows:
       name: 웨이포인트 안내
       renderer: waypoint-animation
       rows: 2
+registrations:
+- effect: waypoint-guide-v4
+  managementId: animation.scenery.waypoint-guide
+  source:
+    artifact: waypoint-droplet-ring-8-frame-candidate.png
+    operation: 사용자가 선택한 8프레임 원본 및 프레임 좌표 등록
+    repository: codex-imagegen
+  version: v4
+- managementId: catalog.effects
+  path: assets/sprites/effects/catalog.yaml
+  sha256: 29c42ead05c92b15d82b729d433459a71da1b6a8ff8eaeb9cdfd142587966118
+  source:
+    operation: 웨이포인트·결계탑 오라를 빌보드와 분리
+  version: v1
+- height: 1254
+  managementId: image.effects.battle.healing-v1
+  name: 전투 회복 빛 리본 효과
+  path: assets/sprites/effects/battle/healing-v1.png
+  sha256: 871563e3c3703f0b3cf41ee06e3ff353b4c22d6ed05896cfd95d6d0b6fcae8b0
+  source:
+    artifact: exec-9bae230f-932b-4cb1-b255-c5c6fcc3c9ea.png
+    processing: 투명 단일 이미지 원본; 회복 마커에서 부드럽게 확대·상승·소멸
+    reference: assets/sprites/effects/rest/rest-recovery-v1-source.png
+    repository: codex-imagegen
+  version: v1
+  width: 1254
+- height: 256
+  managementId: image.effects.battle.impact-burst-v1
+  name: 전투 충돌 섬광
+  path: assets/sprites/effects/battle/impact-burst-v1.png
+  sha256: 735881e9eed20a33cbc33cb7e9e5c83d3864a33b725d3cb9eae90e9b15aac874
+  source:
+    generationId: exec-4fca0b9c-1ec7-4355-837b-c43a7e6c8d6d
+    generator: OpenAI built-in imagegen
+    normalization:
+      input_sha256: 46911983ec7f8b067bc324c20b5fc4e5342df55e23e34c64d6563561a331ce87
+      input_size:
+      - 1254
+      - 1254
+      operation: resize
+      output_size:
+      - 256
+      - 256
+      resampling: LANCZOS
+    repository: slime-workflow
+  version: v1
+  width: 256
+- height: 1254
+  managementId: image.effects.battle.impact-v1
+  name: 전투 피격 금빛 접촉광 효과
+  path: assets/sprites/effects/battle/impact-v1.png
+  sha256: aea607be3a8fe50713c0dda1b4477b8dbe5cc44231cffdd6128f738ca4b1a9e8
+  source:
+    artifact: exec-8f7ba954-71a5-43cd-8e84-b7073c669ceb.png
+    processing: 투명 단일 이미지 원본; 확정 타격 마커에서 확대·소멸
+    repository: codex-imagegen
+  version: v1
+  width: 1254
+- height: 1254
+  managementId: image.effects.field-battle.field-battle-active-v1
+  path: assets/sprites/effects/field-battle/field-battle-active-v1.png
+  sha256: 797a2ae0cf59ddc53531e974f762ea74c429d8768dbe45f13dac0a8562a9c863
+  source:
+    operation: 필드 전투 상태·종료 소멸 이펙트 생성
+    repository: slime-workflow
+    tool: image_gen
+  version: v1
+  width: 1254
+- height: 1202
+  managementId: image.effects.field-battle.field-monster-vanish-v1
+  path: assets/sprites/effects/field-battle/field-monster-vanish-v1.png
+  sha256: 8c83316fbccd839e954b98ed352c14774223a3b2f01db254795c45fb27c6e178
+  source:
+    operation: 필드 전투 상태·종료 소멸 이펙트 생성
+    repository: slime-workflow
+    tool: image_gen
+  version: v1
+  width: 1308
+- height: 1254
+  managementId: image.effects.field.rest-recovery-v1-source
+  name: 필드 휴식 회복 효과 원본 시트
+  path: assets/sprites/effects/rest/rest-recovery-v1-source.png
+  sha256: 5ebc13e35891bbc6c2541388fa670c02d5e50e7aeeed3d711641c542ea8d992f
+  source:
+    artifact: exec-f16b3c83-0b89-4aa6-9be4-2132a919a0da.png
+    processing: 4x4 16프레임 휴식 효과 원본; 런타임 표시는 64x64px 프레임 계약을 따른다
+    repository: codex-imagegen
+  version: source-v1
+  width: 1254
+- height: 887
+  managementId: image.effects.field.safe-barrier-aura-v1-source
+  name: 타워 안전지대 오러 벽 원본 시트
+  path: assets/sprites/effects/safe-barrier/safe-barrier-aura-v1-source.png
+  sha256: a1094133b25aacc8768fee1d77bae736b87c027f3d144782d2620dcfc2043d35
+  source:
+    artifact: exec-2096a56b-9055-4555-90ef-73b22b585ba4.png
+    processing: 4x2 8프레임 안전 경계 오러 벽 원본; 런타임 표시는 64x64px 프레임·25px 높이 계약을 따른다
+    repository: codex-imagegen
+  version: source-v1
+  width: 1774
+- height: 222
+  managementId: image.effects.field.safe-barrier-aura-v2-source
+  name: 타워 안전지대 연속 오러 벽 시트
+  path: assets/sprites/effects/safe-barrier/safe-barrier-aura-v2-source.png
+  sha256: 11540dbeba073140fc427826cc434d1f77492b92cf23ddb365d1a80d0a186a1e
+  source:
+    artifact: exec-48f2920f-f688-4997-be98-aa9070ee1175.png
+    processing: 4x2 8프레임 수직 오러 벽; 표시 높이와 불투명도는 공용 렌더러 프로필에서 관리
+    repository: codex-imagegen
+  version: source-v2
+  width: 444
+- height: 887
+  managementId: image.effects.lake-fog-sheet-v1
+  path: assets/sprites/effects/terrain/lake-fog-sheet-v1.png
+  sha256: 242f7b116a1a571d3e6bfe3170bb8b306233b813c24db37f30e9004b5a62d4bb
+  source:
+    operation: ImageGen 호수 안개 8프레임 시트 생성
+    repository: slime-workflow
+  version: v1
+  width: 1774
+- height: 887
+  managementId: image.effects.lake-fog-sheet-v2
+  path: assets/sprites/effects/terrain/lake-fog-sheet-v2.png
+  sha256: f0c85c42282e6467a5e01d60d53d57381660aa18312c6ad70a779efd37d15a91
+  source:
+    operation: ImageGen 안개 시트 재생성 · 프레임 여백 보정
+    repository: slime-workflow
+  version: v2
+  width: 1774
+- height: 887
+  managementId: image.effects.terrain.firefly-swarm-v1
+  name: 반딧불 무리 8프레임 시트
+  path: assets/sprites/effects/terrain/firefly-swarm-sheet-v1.png
+  sha256: 5613408c992483707bc1ed296228d3deab8f9fd0a7a6b52f2a7a094c2b29183e
+  source:
+    operation: 내장 imagegen 생성·사용자 적용 승인
+    path: .tmp/2026-10-28_firefly-redesign/firefly-swarm-sheet.png
+    repository: slime-workflow
+  version: source-v1
+  width: 1774
+- height: 887
+  managementId: image.effects.terrain.glow-core-cyan-v1
+  name: 갓 발광 8프레임 시트
+  path: assets/sprites/effects/terrain/glow-core-cyan-sheet-v1.png
+  sha256: 6b4aaedb6ce24bd55c02a5cab6d4c61176a2e3356aeeacc068c44fd8aed962dc
+  source:
+    operation: 내장 imagegen 생성·사용자 적용 요청
+    path: .tmp/lantern-wood-effects/sheets/glow-core-cyan-sheet-v1.png
+    repository: slime-workflow
+  version: source-v1
+  width: 1774
+- height: 887
+  managementId: image.effects.terrain.glow-halo-lime-v1
+  name: 군락 후광 8프레임 시트
+  path: assets/sprites/effects/terrain/glow-halo-lime-sheet-v1.png
+  sha256: 3c0dabc0e8f5604c50ebdd6055c5b75a8de1ab5f7aa07e75fc7b04f0aba79c37
+  source:
+    operation: 내장 imagegen 생성·사용자 적용 요청
+    path: .tmp/lantern-wood-effects/sheets/glow-halo-lime-sheet-v1.png
+    repository: slime-workflow
+  version: source-v1
+  width: 1774
+- height: 887
+  managementId: image.effects.terrain.glow-mushroom-cluster-v1
+  name: 버섯 참조 발광 cluster 8프레임
+  path: assets/sprites/effects/terrain/glow-mushroom-cluster-sheet-v1.png
+  sha256: 76f3c9dcf2833887c5f877a87f7397db6dbb8ccde568c6a172818823b11c9d9f
+  source:
+    artifact: exec-99806418-85ba-4262-bb5c-b6b6897c1533.png
+    repository: codex-imagegen
+  version: source-v1
+  width: 1774
+- height: 1024
+  managementId: image.effects.terrain.glow-mushroom-group-v1
+  name: 버섯 참조 발광 group 8프레임
+  path: assets/sprites/effects/terrain/glow-mushroom-group-sheet-v1.png
+  sha256: e8e40188be507d1798173acc16d9503f6edc8859ff9afdb40063525c8e40d03f
+  source:
+    artifact: exec-6d78f2cd-d061-4a9e-9d9f-6971fb1514b7.png
+    repository: codex-imagegen
+  version: source-v1
+  width: 2048
+- height: 812
+  managementId: image.effects.terrain.glow-mushroom-single-v1
+  name: 버섯 참조 발광 single 8프레임
+  path: assets/sprites/effects/terrain/glow-mushroom-single-sheet-v1.png
+  sha256: b58b5cd8fd5a8e845cdd700194db85f8d517b73bb9f70d3f3b38b1289ef52269
+  source:
+    artifact: exec-ce6d11e6-c94c-4dc4-8d00-8553cec964fc.png
+    repository: codex-imagegen
+  version: source-v1
+  width: 1938
+- height: 887
+  managementId: image.effects.terrain.glow-spore-amber-v1
+  name: 포자광 8프레임 시트
+  path: assets/sprites/effects/terrain/glow-spore-amber-sheet-v1.png
+  sha256: 5146b7e1f735846cefb34a37dbafb82d703f24f79d1ee4d4f70dfbfdcf2ceb2e
+  source:
+    operation: 내장 imagegen 생성·사용자 적용 요청
+    path: .tmp/lantern-wood-effects/sheets/glow-spore-amber-sheet-v1.png
+    repository: slime-workflow
+  version: source-v1
+  width: 1774
+- height: 887
+  managementId: image.effects.terrain.moth-swarm-v1
+  name: 나방 무리 8프레임 시트
+  path: assets/sprites/effects/terrain/moth-swarm-sheet-v1.png
+  sha256: 8a0cc4f84f9468989dd88c34a4be92e9ecd5302c1a4aaa83935b394f2e637387
+  source:
+    operation: 내장 imagegen 생성·사용자 적용 승인
+    path: .tmp/2026-10-28_moth-redesign/moth-swarm-glow-sheet.png
+    repository: slime-workflow
+  version: source-v1
+  width: 1774
+- height: 112
+  managementId: image.field-route.dandelion-drift
+  path: assets/sprites/effects/field-route/dandelion-drift-v1.webp
+  sha256: 3933791d7114559e80a1b4a6fe0c015a5e8e5a7904bc3176e27006ff336a51fc
+  source:
+    artifact: exec-1427b1a9-e3c0-4db9-b4b9-e87d8f29347e.png
+    repository: codex-imagegen
+  version: v1
+  width: 384
+- height: 112
+  managementId: image.field-route.destination
+  path: assets/sprites/effects/field-route/destination-v2.webp
+  sha256: e53d1b76a1060ec1ec11e0dfcb80f58dfa12f53a8ac7a1b632e373cf07ed4cb1
+  source:
+    artifact: exec-fc700823-9b4c-4e05-b185-d097a2db1d0e.png
+    repository: codex-imagegen
+  version: v2
+  width: 384
+- height: 106
+  managementId: image.field-route.footprint
+  path: assets/sprites/effects/field-route/footprint-v1.webp
+  sha256: 6c2cbc0196f1b30db01a3eee7ee9790defdf48da1a1e3d5b15a8c190e4ff9e5c
+  source:
+    artifact: exec-ab389431-b7ff-40f0-a809-77b4be081fe6.png
+    repository: codex-imagegen
+  version: v1
+  width: 51
+- height: 112
+  managementId: image.field-route.meadow-wind
+  path: assets/sprites/effects/field-route/meadow-wind-v1.webp
+  sha256: 67f4d32ed124db320c50b7a92bbd4d0c114758b69ecfb90971b3866ed039e3a9
+  source:
+    artifact: exec-547e4646-c6f8-417c-9cfe-0201c8434249.png
+    repository: codex-imagegen
+  version: v1
+  width: 384
+- height: 288
+  managementId: image.field-route.selection-ripple
+  path: assets/sprites/effects/field-route/selection-ripple-v1.webp
+  sha256: df9bcc56ff4d1f8aba27787a6eb24ebae76f5c79f829ab48d12450209a14bc6c
+  source:
+    artifact: exec-14f4d13e-2ed9-48c0-9810-9415859f1a66.png
+    repository: codex-imagegen
+  version: v1
+  width: 768
+- height: 887
+  managementId: image.scenery.waypoint-guide-v1
+  path: assets/sprites/effects/waypoint/waypoint-guide-v4.png
+  sha256: f22883719e1b1b084984be21ad76af203851681bdef3000032ca312a929c59fc
+  source:
+    artifact: waypoint-droplet-ring-8-frame-candidate.png
+    operation: 사용자가 선택한 8프레임 원본 및 프레임 좌표 등록
+    repository: codex-imagegen
+  version: v4
+  width: 1774

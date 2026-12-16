@@ -946,3 +946,135 @@ sprite_sheet_versions:
       - d355e9c18636717891e72e3e83c39a4e3d4c59b87c78a3ac5266b94d21a1ffdc
       - 6
       - false
+registrations:
+- managementId: config.monsters.field-rabbit.attack-v1
+  path: assets/sprites/monsters/attack-v1/field-rabbit/attack-v1.animation.json
+  sha256: 3c641cb814630eaeab375a96c6923f4eda80992e81bc76b1c8a21dddf6d2df94
+  source:
+    generatedSha256: 9b879e0a7e290c976027b55593be432f0a692646a47b065068b0eb82e5440782
+    lifecycle_status: retired
+    processing: 키 포즈 4개와 앵커 기반 전환 포즈 4개, 6fps, 투명 여백 4px, 프레임별 접지 앵커
+    referenceSha256: 4ff8d76dfa9d4674a6fbdbfa0cb618e8377ab693af377a553c585531977cf3a1
+    repository: codex-imagegen
+    retirement_reason: 사용자 요청으로 기존 들토끼 공격 시트 폐기
+  version: v1-edit-2026-12-13_21-17-26-85e85787
+- frontend_path: src/assets/monsters/standing-v1/field-rabbit-idle-v1.png
+  image: original
+  managementId: image.frontend.src.assets.monsters.standing-v1.field-rabbit-idle-v1.png
+  source:
+    fps: 8
+    frames: 8
+    generationId: rabbit-idle-imagegen/2026-09-30_23-39-03
+    generator: imagegen
+    previousSha256: 39d82a92d76888a40207a77e03a32e939c45373d3ffe8023b877ab92e628715a
+    referenceSha256: 39d82a92d76888a40207a77e03a32e939c45373d3ffe8023b877ab92e628715a
+    repository: slime-workflow
+  version: rabbit-idle-eight-frames-v2
+- managementId: image.monsters.field-rabbit.attack-v1
+  path: assets/sprites/monsters/attack-v1/field-rabbit/attack-v1.png
+  sha256: 89657d4aa14616c691d5332f352971d2ff88e1819a291eb58af69fb5f67ac59a
+  source:
+    generatedSha256: 9b879e0a7e290c976027b55593be432f0a692646a47b065068b0eb82e5440782
+    lifecycle_status: retired
+    processing: 키 포즈 4개와 앵커 기반 전환 포즈 4개, 6fps, 투명 여백 4px, 프레임별 접지 앵커
+    referenceSha256: 4ff8d76dfa9d4674a6fbdbfa0cb618e8377ab693af377a553c585531977cf3a1
+    repository: codex-imagegen
+    retirement_reason: 사용자 요청으로 기존 들토끼 공격 시트 폐기
+  version: v1-edit-2026-12-13_21-17-26-85e85787
+- frontend_path: src/assets/monsters/standing-v1/field-rabbit-idle-v1.animation.json
+  managementId: sprite.metadata.monsters.standing-v1.field-rabbit-idle-v1.animation.json
+  sheet:
+  - monster.field-rabbit.idle
+  - 2.imagegen-eight-frames.6fps
+  source:
+    fps: 8
+    frames: 8
+    generationId: rabbit-idle-imagegen/2026-09-30_23-39-03
+    generator: imagegen
+    playback_fps: 6
+    previousSha256: 2bea583a599f33447ae99395b51c32db91b94c9886344153d1b604b44f791eb5
+    referenceSha256: 39d82a92d76888a40207a77e03a32e939c45373d3ffe8023b877ab92e628715a
+    repository: slime-workflow
+  version: rabbit-idle-eight-frames-v2-6fps
+- managementId: sprite.monster.field-rabbit.attack.v1.animation
+  path: assets/sprites/monsters/registered/field-rabbit/attack-v1/sheet.animation.json
+  sha256: 632174223aa847e28ed7cd52889ffbd06aff06b40359d3487de5619c0d2479ac
+  source:
+    lifecycle_status: retired
+    repository: openai-playground
+    retirement_reason: 사용자 요청으로 다른 토끼 공격 시트를 채택하고 이 시트를 삭제
+  version: v1-edit-2026-12-13_21-19-13-aa9261ed-edit-2026-12-13_21-19-45-6490925d
+- managementId: sprite.monster.field-rabbit.attack.v1.image
+  path: assets/sprites/monsters/registered/field-rabbit/attack-v1/sheet.png
+  sha256: 796788e9e1eac13d799e08bcf31406fc8c6002f27e07589c3cebac115e47ccff
+  source:
+    lifecycle_status: retired
+    repository: openai-playground
+    retirement_reason: 사용자 요청으로 다른 토끼 공격 시트를 채택하고 이 시트를 삭제
+  version: v1-edit-2026-12-13_21-19-13-aa9261ed-edit-2026-12-13_21-19-45-6490925d
+- managementId: sprite.monster.field-rabbit.attack.v1.source
+  path: assets/sprites/monsters/registered/field-rabbit/attack-v1/sheet.source.yaml
+  sha256: 698727972e16b59dadbfaf10846098753a5fe51706c218baa4687e77d35c6d2b
+  source:
+    lifecycle_status: retired
+    repository: openai-playground
+    retirement_reason: 사용자 요청으로 다른 토끼 공격 시트를 채택하고 이 시트를 삭제
+  version: v1-edit-2026-12-13_21-19-13-aa9261ed-edit-2026-12-13_21-19-45-6490925d
+- managementId: sprite.monster.field-rabbit.attack.v2.animation
+  sheet:
+  - monster.field-rabbit.attack
+  - v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6
+  source:
+    repository: openai-playground
+  version: v2-edit-2026-12-13_22-57-54-260843d8-edit-2026-12-14_15-27-24-8b0f53a6
+- image: original
+  managementId: sprite.monster.field-rabbit.attack.v2.image
+  source:
+    repository: openai-playground
+  version: v2-edit-2026-12-13_22-57-54-260843d8-edit-2026-12-14_15-27-24-8b0f53a6
+- managementId: sprite.monster.field-rabbit.hurt.v1.animation
+  sheet:
+  - monster.field-rabbit.hurt
+  - v1.edit-2026-12-13_22-50-45-ed1e092b.edit-2026-12-13_22-58-15-ad53f28c.edit-2026-12-14_15-27-26-c963fba7
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-13_22-50-45-ed1e092b-edit-2026-12-13_22-58-15-ad53f28c-edit-2026-12-14_15-27-26-c963fba7
+- image: original
+  managementId: sprite.monster.field-rabbit.hurt.v1.image
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-13_22-50-45-ed1e092b-edit-2026-12-13_22-58-15-ad53f28c-edit-2026-12-14_15-27-26-c963fba7
+- managementId: sprite.monster.field-rabbit.idle.v1.animation
+  sheet:
+  - monster.field-rabbit.idle
+  - v1.edit-2026-12-13_21-05-02-07e1bba4
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-13_21-05-02-07e1bba4
+- image: original
+  managementId: sprite.monster.field-rabbit.idle.v1.image
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-13_21-05-02-07e1bba4
+- managementId: sprite.monster.field-rabbit.ready.v1.animation
+  sheet:
+  - monster.field-rabbit.ready
+  - v1.edit-2026-12-14_15-27-22-c401783e
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-14_15-27-22-c401783e
+- image: original
+  managementId: sprite.monster.field-rabbit.ready.v1.image
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-14_15-27-22-c401783e
+- managementId: sprite.source.monster.field-rabbit.attack
+  path: assets/sprites/monsters/attack-v1/field-rabbit/attack-v1.source.yaml
+  sha256: 722ade6dbbed23badca9239e45591dc2879291f0455681fb304ca7626e03b3ed
+  source:
+    animationId: monster.field-rabbit.attack
+    lifecycle_status: retired
+    referenceAnimationId: monster.field-rabbit.idle
+    repository: slime-assets
+    retirement_reason: 사용자 요청으로 기존 들토끼 공격 시트 폐기
+  version: v1-edit-2026-12-13_21-17-26-85e85787

@@ -1,0 +1,214 @@
+"""소유자 YAML 원장에 분산된 에셋 등록 정보를 메모리에서 조합한다."""
+from collections import defaultdict
+from hashlib import sha256
+import json
+from pathlib import Path, PurePosixPath
+import re
+
+from asset_service.ledger_yaml import dump_yaml, load_yaml
+
+TABLE = 'asset_registrations'
+CATALOG = re.compile(r'catalog/[a-z][a-z0-9_-]*\.yaml')
+SECTION = b'registrations:\n'
+REQUIRED = {'managementId', 'version', 'path', 'sha256', 'source'}
+OPTIONAL = {'frontend_path', 'name', 'width', 'height', 'license'}
+
+
+def canonical(value):
+    return json.dumps(value, sort_keys=True, ensure_ascii=False, allow_nan=False, separators=(',', ':')).encode()
+
+
+def validate_entries(entries):
+    seen = set()
+    paths = set()
+    for entry in entries:
+        if not isinstance(entry, dict) or not REQUIRED <= entry.keys() or entry.keys() - REQUIRED - OPTIONAL:
+            raise ValueError('에셋 등록 필드 오류')
+        if not isinstance(entry['source'], dict) or any(not isinstance(entry[k], str) or not entry[k] for k in REQUIRED - {'source'}):
+            raise ValueError('에셋 등록 값 오류')
+        key = (entry['managementId'], entry['version'])
+        path = entry['path']
+        if key in seen or path in paths:
+            raise ValueError('에셋 등록 키 또는 경로 중복 ' + path)
+        seen.add(key)
+        paths.add(path)
+        if (not path.startswith('assets/') or str(PurePosixPath(path)) != path or '..' in path.split('/')
+                or '\\' in path or not re.fullmatch('[a-f0-9]{64}', entry['sha256'])):
+            raise ValueError('에셋 경로 또는 해시 오류 ' + path)
+        if ('width' in entry) != ('height' in entry) or any(type(entry[k]) is not int or entry[k] <= 0 for k in ('width','height') if k in entry):
+            raise ValueError('에셋 규격 오류 ' + path)
+    return entries
+
+
+def split_entries(entries, tables):
+    from asset_service.map_ledger import map_owner_path
+    from asset_service.table_ledger import reject_private_values
+    profiles = {row[0]: 'actors/' + row[1] + '-' + row[0] + '.yaml' for row in tables['sprite_profiles'].values()}
+    sheets = {(row[4], row[6]): row[:2] for row in tables['sprite_sheet_versions'].values()}
+    maps = {row[0]: row[1] for row in tables['map_documents'].values()}
+    effects = {row[1]['animation']: row[0] for row in tables['effect_assets'].values() if 'animation' in row[1]}
+    rows = {}
+    for entry in validate_entries(entries):
+        reject_private_values(entry)
+        data = entry.copy()
+        key = data.pop('managementId'), data.pop('version')
+        path = entry['path']
+        parts = path.split('/')
+        category = parts[1]
+        owner = 'catalog/' + category + '.yaml'
+        if category == 'characters' and parts[2] in profiles:
+            owner = profiles[parts[2]]
+        elif path.startswith('assets/sprites/monsters/') and len(parts) > 4:
+            ident = parts[4] if parts[3] != 'standing-v1' else parts[-1].split('-idle-')[0]
+            owner = profiles.get(ident, owner)
+        elif path.startswith('assets/sprites/effects/'):
+            owner = 'effect_assets.yaml'
+        elif category == 'billboards':
+            owner = 'billboard_assets.yaml'
+        elif category == 'buildings':
+            owner = 'building_properties.yaml'
+        elif category == 'maps' and path[12:] in maps:
+            if maps[path[12:]] != key[0]:
+                raise ValueError('맵 관리 ID 불일치 ' + path)
+            owner = map_owner_path(path[12:], maps)
+        image = tables['image_versions'].get(key)
+        if image:
+            if image[2:4] != [path, entry['sha256']] or ('width' in entry and image[4:6] != [entry['width'], entry['height']]):
+                raise ValueError('불변 이미지 등록 충돌 ' + path)
+            data['image'] = 'dimensions' if 'width' in data else 'original'
+            for field in ('path','sha256','width','height'):
+                data.pop(field, None)
+        elif (path, entry['sha256']) in sheets:
+            data['sheet'] = sheets[path, entry['sha256']]
+            del data['path'], data['sha256']
+        elif path in effects:
+            data['effect'] = effects[path]
+            del data['path'], data['sha256']
+        elif path.endswith('.animation.json') and entry['source'].get('lifecycle_status') != 'retired':
+            raise ValueError('시트 또는 이펙트 참조 누락 ' + path)
+        rows[key] = [*key, owner, data]
+    return rows
+
+
+def expand_entries(rows, tables):
+    from asset_service.animation_projection import effect_bytes
+    entries = []
+    for key, (management_id, version, owner, attributes) in sorted(rows.items()):
+        data = dict(attributes, managementId=management_id, version=version)
+        if 'image' in data:
+            image = tables['image_versions'][key]
+            data.update(path=image[2], sha256=image[3])
+            if data.pop('image') == 'dimensions':
+                data.update(width=image[4], height=image[5])
+        elif 'sheet' in data:
+            sheet = tables['sprite_sheet_versions'][tuple(data.pop('sheet'))]
+            data.update(path=sheet[4], sha256=sheet[6])
+        elif 'effect' in data:
+            effect = tables['effect_assets'][(data.pop('effect'),)][1]
+            data.update(path=effect['animation'], sha256=sha256(effect_bytes(effect['animationData'])).hexdigest())
+        order = ('managementId', 'version', 'path', 'name', 'width', 'height', 'sha256', 'source')
+        entries.append({field:data[field] for field in (*order, *sorted(data.keys() - set(order))) if field in data})
+    return validate_entries(entries)
+
+
+def split_file(raw):
+    if raw.startswith(SECTION):
+        return b'', raw
+    offset = raw.find(b'\n' + SECTION)
+    return (raw, b'') if offset < 0 else (raw[:offset+1], raw[offset+1:])
+
+
+def sections(rows):
+    owners = defaultdict(list)
+    for key, (identifier, version, owner, data) in sorted(rows.items()):
+        owners[owner].append(dict(managementId=identifier, version=version, **data))
+    return {name: dump_yaml({'registrations': entries}) for name, entries in owners.items()}
+
+
+def read_rows(root, manifest, include_sources=False):
+    descriptor = manifest['tables'][TABLE]
+    files = dict(manifest['actors'])
+    for table in manifest['tables'].values():
+        files.update(table['files'])
+    rows = {}
+    sources = {name: {} for name in ('image_versions', 'sprite_sheet_versions', 'effect_assets')}
+    for name, digest in files.items():
+        path = root / name
+        if not path.resolve().is_relative_to(root.resolve()) or path.resolve() != path.absolute():
+            raise ValueError('등록 원장 경로 오류')
+        raw = path.read_bytes()
+        if sha256(raw).hexdigest() != digest:
+            raise ValueError('등록 원장 해시 불일치 ' + name)
+        body, appendix = split_file(raw)
+        if include_sources and (name.startswith('actors/') or name in ('effect_assets.yaml', 'image_versions.yaml')):
+            doc = load_yaml(body)
+            if not name.startswith('actors/'):
+                doc = {path.stem:doc}
+            for table in sources.keys() & doc.keys():
+                for row in doc[table]['rows']:
+                    key = tuple(row[:1 if table == 'effect_assets' else 2])
+                    if key in sources[table]:
+                        raise ValueError('에셋 참조 중복')
+                    sources[table][key] = row
+        if not appendix:
+            continue
+        section = load_yaml(appendix)
+        if set(section) != {'registrations'} or not isinstance(section['registrations'], list):
+            raise ValueError('등록 원장 구조 오류')
+        for data in section['registrations']:
+            key = data.pop('managementId'), data.pop('version')
+            if key in rows:
+                raise ValueError('등록 키 중복')
+            rows[key] = [*key, name, data]
+    content = sha256()
+    for key in sorted(rows):
+        content.update(canonical(rows[key]) + b'\n')
+    if len(rows) != descriptor['count'] or content.hexdigest() != descriptor['sha256']:
+        raise ValueError('등록 원장 행 수 또는 해시 불일치')
+    return rows, sources
+
+
+def read_catalog(repository):
+    root = Path(repository).resolve() / 'ledger'
+    raw = (root / 'manifest.yaml').read_bytes()
+    manifest = load_yaml(raw)
+    generation = manifest.pop('generation')
+    if manifest['schemaVersion'] != 3 or sha256(canonical(manifest)).hexdigest() != generation:
+        raise ValueError('등록 원장 매니페스트 오류')
+    rows, sources = read_rows(root, manifest, True)
+    if raw != (root / 'manifest.yaml').read_bytes():
+        raise ValueError('등록 원장 세대 변경')
+    return {'schema_version': 1, 'assets': expand_entries(rows, sources)}
+
+
+if __name__ == '__main__':
+    import sys
+    print(json.dumps(read_catalog(Path(sys.argv[1]) if len(sys.argv) > 1 else Path.cwd()), ensure_ascii=False))
+
+
+def attach_sections(root, descriptors, files, rows):
+    from asset_service.table_ledger import encode_table_rows
+    descriptor = encode_table_rows(TABLE, rows, include_table_yaml=False)[0]
+    descriptor['files'] = {}
+    descriptors[TABLE] = descriptor
+    pending = sections(rows)
+    owners = defaultdict(list)
+    for table in descriptors.values():
+        for name in table['files']:
+            owners[name].append(table['files'])
+    for name, references in owners.items():
+        if name in files:
+            body = files[name]
+        else:
+            body = split_file((root / name).read_bytes())[0]
+        raw = body + pending.pop(name, b'')
+        digest = sha256(raw).hexdigest()
+        if digest != references[0][name]:
+            files[name] = raw
+        for mapping in references:
+            mapping[name] = digest
+    for name, raw in pending.items():
+        if not CATALOG.fullmatch(name):
+            raise ValueError('에셋 등록 소유자 누락 ' + name)
+        files[name] = raw
+        descriptor['files'][name] = sha256(raw).hexdigest()

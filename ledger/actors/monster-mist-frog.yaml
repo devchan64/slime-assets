@@ -938,3 +938,73 @@ sprite_sheet_versions:
       - f8a33d75ed6f4fcd13c28b4c677626cfd110b191e0da5d5077534cd07f4ae361
       - 6
       - false
+registrations:
+- image: original
+  managementId: image.monsters.mist-frog.idle
+  source:
+    fps: 8
+    frames: 8
+    generationId: new-monster-species/2026-10-01_11-53-13/mist-frog
+    generator: imagegen
+    repository: slime-workflow
+  version: v1
+- managementId: sprite.metadata.monsters.mist-frog.idle
+  sheet:
+  - monster.mist-frog.idle
+  - 1.imagegen-eight-frames.6fps
+  source:
+    fps: 8
+    frames: 8
+    generationId: new-monster-species/2026-10-01_11-53-13/mist-frog
+    generator: imagegen
+    playback_fps: 6
+    repository: slime-workflow
+  version: v1-6fps
+- managementId: sprite.monster.mist-frog.attack.v3.animation
+  sheet:
+  - monster.mist-frog.attack
+  - v3.edit-2026-12-13_22-32-55-b0f52d4e.edit-2026-12-14_15-27-36-1a70d9f9
+  source:
+    repository: openai-playground
+  version: v3-edit-2026-12-13_22-32-55-b0f52d4e-edit-2026-12-14_15-27-36-1a70d9f9
+- image: original
+  managementId: sprite.monster.mist-frog.attack.v3.image
+  source:
+    repository: openai-playground
+  version: v3-edit-2026-12-13_22-32-55-b0f52d4e-edit-2026-12-14_15-27-36-1a70d9f9
+- managementId: sprite.monster.mist-frog.hurt.v1.animation
+  sheet:
+  - monster.mist-frog.hurt
+  - v1.edit-2026-12-14_15-27-38-e7e48d6d
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-14_15-27-38-e7e48d6d
+- image: original
+  managementId: sprite.monster.mist-frog.hurt.v1.image
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-14_15-27-38-e7e48d6d
+- managementId: sprite.monster.mist-frog.idle.v1.animation
+  sheet:
+  - monster.mist-frog.idle
+  - v1.placement-v1
+  source:
+    repository: openai-playground
+  version: v1-placement-v1
+- image: original
+  managementId: sprite.monster.mist-frog.idle.v1.image
+  source:
+    repository: openai-playground
+  version: v1
+- managementId: sprite.monster.mist-frog.ready.v1.animation
+  sheet:
+  - monster.mist-frog.ready
+  - v1.edit-2026-12-14_15-27-34-b29f4fea
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-14_15-27-34-b29f4fea
+- image: original
+  managementId: sprite.monster.mist-frog.ready.v1.image
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-14_15-27-34-b29f4fea

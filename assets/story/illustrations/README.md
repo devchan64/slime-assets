@@ -22,7 +22,7 @@
 
 ## 게임에 연결하는 순서
 
-1. 에셋 저장소 루트의 `asset-registry.yaml`에 실제 WebP의 저장소 상대 경로, 관리 ID, 버전, SHA-256, 가로·세로 크기와 출처를 등록한다.
+1. `content.asset_registrations`에 실제 WebP의 저장소 상대 경로, 관리 ID, 버전, SHA-256, 가로·세로 크기와 출처를 등록한다.
 2. 서버 개발 저장소의 `config/main-story/illustrations.yaml`에 같은 관리 ID·버전·경로·해시를 등록한다. 조회 식별자는 파일명에서 마지막 `.webp`를 뺀 값이다.
 3. 조사 삽화는 `config/main-story/dialogue.ko.yaml`의 해당 장면에서 `prop.asset`으로 식별자를 참조하고, 대체 설명과 표시할 대사 구간을 지정한다. 서버의 허용 식별자에도 등록한다.
 4. 예를 들어 `reed-landing-v1.webp`는 게임에서 `/v1/game/story/illustrations/reed-landing-v1`로 요청한다. 개발 서버 응답의 해시를 등록값과 대조하고 해당 장면에서 그림과 대체 설명을 확인한다.

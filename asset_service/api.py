@@ -255,6 +255,23 @@ def create_asset_service(current_connection_factory=None, current_ledger_root=No
         with current_connection_factory() as current_database_connection:
             return save_building_anchor_values(current_database_connection,current_asset_identifier,current_request_payload)
 
+    @current_service_application.post('/internal/v1/content/registrations')
+    def edit_registrations(payload: dict):
+        from asset_service.registration_store import update_entries
+        from asset_service.ledger_publisher import export_committed_tables
+        from asset_service.table_ledger import hash_ledger_bytes
+        if not current_ledger_root or set(payload) != {'before','after','manifest'} or not all(
+                isinstance(payload[field], list) for field in ('before','after')):
+            raise ValueError('등록 편집 요청 오류')
+        manifest = FileSystemPath(current_ledger_root)/'ledger/manifest.yaml'
+        with current_connection_factory() as connection:
+            state = connection.execute('SELECT published_hash FROM content.ledger_sync_state WHERE singleton FOR UPDATE').fetchone()
+            if state['published_hash'] != payload['manifest'] or hash_ledger_bytes(manifest.read_bytes()) != payload['manifest']:
+                raise ValueError('등록 원장 세대 변경')
+            update_entries(connection, payload['before'], payload['after'])
+        export_committed_tables(current_connection_factory, current_ledger_root)
+        return {'published':hash_ledger_bytes(manifest.read_bytes())}
+
     @current_service_application.post('/internal/v1/content/map-changes')
     def save_asset_map_documents(current_request_payload: dict):
         with current_connection_factory() as current_database_connection:

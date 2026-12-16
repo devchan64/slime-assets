@@ -945,3 +945,135 @@ sprite_sheet_versions:
       - 086f0c49c151d762fbe2540caad2dd2ac802facee52850a200348eed05971410
       - 6
       - false
+registrations:
+- managementId: config.monsters.stone-crab.attack-v1
+  path: assets/sprites/monsters/attack-v1/stone-crab/attack-v1.animation.json
+  sha256: e83b1e840d5377493a41ce377155041443bf74c95ce39f98e780fdfb0a2e527a
+  source:
+    generatedSha256: ea89fe3e8cb4c30e09007f7690840e389602157d0677be727efde1ab7621a3f1
+    lifecycle_status: retired
+    processing: 키 포즈 4개와 앵커 기반 전환 포즈 4개, 6fps, 투명 여백 4px, 프레임별 접지 앵커
+    referenceSha256: e09280a5bea57b83888c146ab550683bab52261af6d4bee35a33cd66f09941a0
+    repository: codex-imagegen
+    retirement_reason: 사용자 요청으로 측면 공격 시트를 새로 채택하고 기존 시트 삭제
+  version: v1
+- frontend_path: src/assets/monsters/standing-v1/stone-crab-idle-v1.png
+  image: original
+  managementId: image.frontend.src.assets.monsters.standing-v1.stone-crab-idle-v1.png
+  source:
+    fps: 8
+    frames: 8
+    generationId: stone-crab-idle-v1-imagegen/2026-09-30_23-50-59
+    generator: imagegen
+    previousSha256: 1ba301e88e9f73435a8c49658f039fb010e56c3779393ddda10bc31a2bced39e
+    referenceSha256: 1ba301e88e9f73435a8c49658f039fb010e56c3779393ddda10bc31a2bced39e
+    repository: slime-workflow
+  version: stone-crab-idle-v1-eight-frames-v2
+- managementId: image.monsters.stone-crab.attack-v1
+  path: assets/sprites/monsters/attack-v1/stone-crab/attack-v1.png
+  sha256: 994437cfd42baee50bc5738468bab7d725858674848107dde98a36baed4a68ba
+  source:
+    generatedSha256: ea89fe3e8cb4c30e09007f7690840e389602157d0677be727efde1ab7621a3f1
+    lifecycle_status: retired
+    processing: 키 포즈 4개와 앵커 기반 전환 포즈 4개, 6fps, 투명 여백 4px, 프레임별 접지 앵커
+    referenceSha256: e09280a5bea57b83888c146ab550683bab52261af6d4bee35a33cd66f09941a0
+    repository: codex-imagegen
+    retirement_reason: 사용자 요청으로 측면 공격 시트를 새로 채택하고 기존 시트 삭제
+  version: v1
+- frontend_path: src/assets/monsters/standing-v1/stone-crab-idle-v1.animation.json
+  managementId: sprite.metadata.monsters.standing-v1.stone-crab-idle-v1.animation.json
+  sheet:
+  - monster.stone-crab.idle
+  - 2.imagegen-eight-frames.6fps
+  source:
+    fps: 8
+    frames: 8
+    generationId: stone-crab-idle-v1-imagegen/2026-09-30_23-50-59
+    generator: imagegen
+    playback_fps: 6
+    previousSha256: b46cd6b078a6c303d16cee9bd74c512867df8e7dbefb945aadd878c4244bc919
+    referenceSha256: 1ba301e88e9f73435a8c49658f039fb010e56c3779393ddda10bc31a2bced39e
+    repository: slime-workflow
+  version: stone-crab-idle-v1-eight-frames-v2-6fps
+- managementId: sprite.monster.stone-crab.attack.v1.animation
+  path: assets/sprites/monsters/registered/stone-crab/attack-v1/sheet.animation.json
+  sha256: 3524cb33859e386fa0d2864bac3ea4bd5bb1330c39ee590e0c4c0c352b45b604
+  source:
+    lifecycle_status: retired
+    repository: openai-playground
+    retirement_reason: 사용자 요청으로 측면 공격 시트를 새로 채택하고 기존 시트 삭제
+  version: v1
+- managementId: sprite.monster.stone-crab.attack.v1.image
+  path: assets/sprites/monsters/registered/stone-crab/attack-v1/sheet.png
+  sha256: 5657c8cfcc5e4bbb63e3f8fe5f8f850ee847c4d1f84a2c8a0a38d3b407d10207
+  source:
+    lifecycle_status: retired
+    repository: openai-playground
+    retirement_reason: 사용자 요청으로 측면 공격 시트를 새로 채택하고 기존 시트 삭제
+  version: v1
+- managementId: sprite.monster.stone-crab.attack.v1.source
+  path: assets/sprites/monsters/registered/stone-crab/attack-v1/sheet.source.yaml
+  sha256: 0336b9fdbc4d6228b8fd0f205eb9264f62564fdfb1966fa07e0ed95dd629d7ca
+  source:
+    lifecycle_status: retired
+    repository: openai-playground
+    retirement_reason: 사용자 요청으로 측면 공격 시트를 새로 채택하고 기존 시트 삭제
+  version: v1
+- managementId: sprite.monster.stone-crab.attack.v2.animation
+  sheet:
+  - monster.stone-crab.attack
+  - v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f
+  source:
+    repository: openai-playground
+  version: v2-edit-2026-12-13_22-19-52-8057008e-edit-2026-12-14_15-28-09-d56a6a7f
+- image: original
+  managementId: sprite.monster.stone-crab.attack.v2.image
+  source:
+    repository: openai-playground
+  version: v2-edit-2026-12-13_22-19-52-8057008e-edit-2026-12-14_15-28-09-d56a6a7f
+- managementId: sprite.monster.stone-crab.hurt.v1.animation
+  sheet:
+  - monster.stone-crab.hurt
+  - v1.edit-2026-12-14_15-28-11-ee5c1a48
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-14_15-28-11-ee5c1a48
+- image: original
+  managementId: sprite.monster.stone-crab.hurt.v1.image
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-14_15-28-11-ee5c1a48
+- managementId: sprite.monster.stone-crab.idle.v1.animation
+  sheet:
+  - monster.stone-crab.idle
+  - v1.placement-v1
+  source:
+    repository: openai-playground
+  version: v1-placement-v1
+- image: original
+  managementId: sprite.monster.stone-crab.idle.v1.image
+  source:
+    repository: openai-playground
+  version: v1
+- managementId: sprite.monster.stone-crab.ready.v1.animation
+  sheet:
+  - monster.stone-crab.ready
+  - v1.edit-2026-12-14_15-28-07-de6069ba
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-14_15-28-07-de6069ba
+- image: original
+  managementId: sprite.monster.stone-crab.ready.v1.image
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-14_15-28-07-de6069ba
+- managementId: sprite.source.monster.stone-crab.attack
+  path: assets/sprites/monsters/attack-v1/stone-crab/attack-v1.source.yaml
+  sha256: 0ad29d2eec6b37841169a34ebb82bf5503e35fa4834f599efce0e2304e541eeb
+  source:
+    animationId: monster.stone-crab.attack
+    lifecycle_status: retired
+    referenceAnimationId: monster.stone-crab.idle
+    repository: slime-assets
+    retirement_reason: 사용자 요청으로 측면 공격 시트를 새로 채택하고 기존 시트 삭제
+  version: v1

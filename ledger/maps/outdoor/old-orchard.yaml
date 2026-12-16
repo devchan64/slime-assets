@@ -6932,3 +6932,44 @@ terrain/maps/old-orchard.yaml:
     terrainMovementVersion: 2
   managementId: config.terrain.maps.old-orchard
   revision: 2
+registrations:
+- managementId: config.field-tiles.old-orchard
+  path: assets/maps/field_tiles/old-orchard.yaml
+  sha256: 73ee1fdef50ab39a8c16ecd983979b8aab25b33c5ac180fa15131f081c8dfda5
+  source:
+    operation: 도시·필드 확장 및 양방향 관문 연결
+    path: assets/maps/field_tiles/old-orchard.yaml
+    repository: slime-assets
+  version: retire-stump-v1
+- managementId: config.field-waypoints.old-orchard
+  path: assets/maps/field_waypoints/old-orchard.yaml
+  sha256: fedaa9f3f951fdc792411767b0f733774a2396fe9dcc6b05257f4c64401336e7
+  source:
+    operation: 도시·필드 확장 및 양방향 관문 연결
+    path: assets/maps/field_waypoints/old-orchard.yaml
+    repository: slime-assets
+  version: v2
+- managementId: config.map-names.old-orchard
+  path: assets/maps/map_names/old-orchard.yaml
+  sha256: 2e023edec0860003c823791b6896cbdf4d433bb4268bbabcb7868ba2e7238414
+  source:
+    operation: 맵 배치·통행 원본 이전
+    path: config/map_names/old-orchard.yaml
+    repository: slime-server-private
+  version: v1
+- managementId: config.map-spawns.old-orchard
+  path: assets/maps/map_spawns/old-orchard.yaml
+  sha256: c474cd51dd96687d9e67978241e30c7021b7787c959b1a0983a2b7acda5c3a16
+  source:
+    operation: 맵 배치·통행 원본 이전
+    path: config/map_spawns/old-orchard.yaml
+    repository: slime-server-private
+  version: ward-radius-reduced-v1
+- managementId: config.terrain.maps.old-orchard
+  path: assets/maps/terrain/maps/old-orchard.yaml
+  sha256: 89e59279337e88c59ab799cd6b155d824d3c84ced4c01d802e6545cb16c3fceb
+  source:
+    operation: 맵 배치·통행 원본 이전
+    path: config/terrain/maps/old-orchard.yaml
+    repository: slime-server-private
+  version: v1

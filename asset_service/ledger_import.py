@@ -3,7 +3,6 @@ from hashlib import new as new_digest
 from pathlib import Path
 import json
 import struct
-import yaml
 import subprocess
 
 from psycopg import sql
@@ -36,12 +35,12 @@ def read_git_commit(current_repository_root):
 
 def verify_committed_files(current_repository_root, current_commit_id, current_file_hashes):
     current_index_changes = read_git_output(current_repository_root,'diff','--cached','--no-renames','--name-only',
-                                             '-z',current_commit_id,'--','ledger','assets','asset-registry.yaml')
+                                             '-z',current_commit_id,'--','ledger','assets')
     for current_index_path in current_index_changes.decode().split('\0'):
         if current_index_path.startswith('ledger/') or current_index_path in current_file_hashes:
             raise LedgerMergeConflict('스테이징된 변경을 먼저 보존하세요. '+current_index_path)
     current_git_files = {}
-    for current_tree_item in read_git_output(current_repository_root, 'ls-tree', '-rz', current_commit_id, '--', 'ledger', 'assets', 'asset-registry.yaml').split(b'\0'):
+    for current_tree_item in read_git_output(current_repository_root, 'ls-tree', '-rz', current_commit_id, '--', 'ledger', 'assets').split(b'\0'):
         if current_tree_item:
             current_file_header, current_path_name = current_tree_item.split(b'\t', 1)
             current_file_mode, current_object_type, current_object_id = current_file_header.decode().split()
@@ -90,10 +89,8 @@ def collect_source_hashes(current_repository_root, current_table_records):
         if '..' in current_asset_path.split('/') or not current_asset_path.endswith('.animation.json'):
             raise ValueError('애니메이션 논리 경로 오류')
     if current_table_records.get('effect_assets'):
-        from asset_service.ledger_source import LedgerUniqueLoader
-        current_registry_bytes = resolve_ledger_path(current_repository_root,'asset-registry.yaml').read_bytes()
-        current_source_hashes['asset-registry.yaml'] = hash_ledger_bytes(current_registry_bytes)
-        current_registry_entries = yaml.load(current_registry_bytes, Loader=LedgerUniqueLoader)['assets']
+        from asset_service.registrations import TABLE, expand_entries
+        current_registry_entries = expand_entries(current_table_records[TABLE], current_table_records)
         for current_asset_id, current_document_record in current_table_records['effect_assets'].values():
             for current_path_field in ('image','animation'):
                 if current_path_field not in current_document_record:
@@ -111,6 +108,12 @@ def collect_source_hashes(current_repository_root, current_table_records):
                 if hash_ledger_bytes(resolve_ledger_path(current_repository_root,current_asset_path).read_bytes())!=current_source_hash:
                     raise ValueError('이펙트 원본 해시 불일치 ' + current_asset_id)
                 current_source_hashes[current_asset_path] = current_source_hash
+    if 'asset_registrations' in current_table_records:
+        from asset_service.registrations import expand_entries
+        for entry in expand_entries(current_table_records['asset_registrations'], current_table_records):
+            if entry['source'].get('lifecycle_status') == 'retired' or entry['path'].endswith('.animation.json'):
+                continue
+            current_source_hashes[entry['path']] = entry['sha256']
     return current_source_hashes
 
 
@@ -216,6 +219,10 @@ def import_committed_ledger(current_connection_factory, current_repository_root,
             for current_table_name, current_table_descriptor in incoming_table_descriptors.items() if current_table_name not in ACTOR_TABLE_NAMES | MAP_TABLE_NAMES}
         incoming_file_tables.update(load_map_tables(current_ledger_root, incoming_table_descriptors))
         incoming_file_tables.update(load_actor_tables(current_ledger_root,incoming_table_descriptors))
+        from asset_service.registrations import TABLE, expand_entries, split_entries
+        entries = expand_entries(incoming_file_tables[TABLE], incoming_file_tables)
+        if split_entries(entries, incoming_file_tables) != incoming_file_tables[TABLE]:
+            raise ValueError('등록 정보 소유자 또는 참조 오류')
         current_input_hashes = {'ledger/'+current_file_name: current_file_hash for current_file_name,current_file_hash in current_manifest_hashes.items()}
         current_input_hashes.update(collect_source_hashes(current_repository_root, incoming_file_tables))
         verify_committed_files(current_repository_root, current_commit_id, current_input_hashes)

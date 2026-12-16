@@ -466,7 +466,7 @@ asyncio.run(verify_receipt_result())'''
             with tempfile.TemporaryDirectory() as current_directory_name:
                 current_asset_root=Path(current_directory_name)
                 (current_asset_root/'assets/buildings').mkdir(parents=True)
-                current_registry_path=current_asset_root/'asset-registry.yaml'
+                current_registry_path=current_asset_root/'registration-fixture.yaml'
                 current_registry_path.write_text('assets: []\n')
                 current_image_value=Image.new('RGBA',(8,8),(0,0,0,0))
                 current_image_value.putpixel((4,4),(1,2,3,255))
@@ -482,7 +482,7 @@ asyncio.run(verify_receipt_result())'''
                             current_lost_responses[current_action_name]=False
                             raise OSError('응답 유실 모의')
                     return current_response_record
-                with patch.dict(os.environ,{'SLIME_CONTENT_SERVICE_ORIGIN':'http://127.0.0.1:'+str(current_service_port)}),patch.object(building_editor,'load_registered_tiles',return_value=(current_asset_root,{})),patch.object(building_editor,'execute_content_api_request',side_effect=execute_and_lose_response):
+                with patch.object(building_editor.RegistrationEdit,'open',return_value=current_registry_path),patch.dict(os.environ,{'SLIME_CONTENT_SERVICE_ORIGIN':'http://127.0.0.1:'+str(current_service_port)}),patch.object(building_editor,'load_registered_tiles',return_value=(current_asset_root,{})),patch.object(building_editor,'execute_content_api_request',side_effect=execute_and_lose_response):
                     with current_test_case.assertRaisesRegex(RuntimeError,'DB 등록을 확인하지 못했습니다'):
                         building_editor.execute_building_lifecycle(current_register_payload,'register')
                     current_register_result=building_editor.execute_building_lifecycle(current_register_payload,'register')

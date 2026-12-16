@@ -945,3 +945,73 @@ sprite_sheet_versions:
       - 9d4ef2e5fc7582a0039df0fb7bc3b7e0ea3dd72a6e883c31e7526c0abd5dd2b8
       - 6
       - false
+registrations:
+- image: original
+  managementId: image.monsters.sand-scorpion.idle
+  source:
+    fps: 8
+    frames: 8
+    generationId: new-monster-species/2026-10-01_11-53-13/sand-scorpion
+    generator: imagegen
+    repository: slime-workflow
+  version: v1
+- managementId: sprite.metadata.monsters.sand-scorpion.idle
+  sheet:
+  - monster.sand-scorpion.idle
+  - 1.imagegen-eight-frames.6fps
+  source:
+    fps: 8
+    frames: 8
+    generationId: new-monster-species/2026-10-01_11-53-13/sand-scorpion
+    generator: imagegen
+    playback_fps: 6
+    repository: slime-workflow
+  version: v1-6fps
+- managementId: sprite.monster.sand-scorpion.attack.v2.animation
+  sheet:
+  - monster.sand-scorpion.attack
+  - v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a
+  source:
+    repository: openai-playground
+  version: v2-edit-2026-12-13_22-25-14-a57b8374-edit-2026-12-14_15-28-03-c70cb32a
+- image: original
+  managementId: sprite.monster.sand-scorpion.attack.v2.image
+  source:
+    repository: openai-playground
+  version: v2-edit-2026-12-13_22-25-14-a57b8374-edit-2026-12-14_15-28-03-c70cb32a
+- managementId: sprite.monster.sand-scorpion.hurt.v1.animation
+  sheet:
+  - monster.sand-scorpion.hurt
+  - v1.edit-2026-12-14_15-28-05-e5d5a7e1
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-14_15-28-05-e5d5a7e1
+- image: original
+  managementId: sprite.monster.sand-scorpion.hurt.v1.image
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-14_15-28-05-e5d5a7e1
+- managementId: sprite.monster.sand-scorpion.idle.v1.animation
+  sheet:
+  - monster.sand-scorpion.idle
+  - v1.placement-v1
+  source:
+    repository: openai-playground
+  version: v1-placement-v1
+- image: original
+  managementId: sprite.monster.sand-scorpion.idle.v1.image
+  source:
+    repository: openai-playground
+  version: v1
+- managementId: sprite.monster.sand-scorpion.ready.v1.animation
+  sheet:
+  - monster.sand-scorpion.ready
+  - v1.edit-2026-12-14_15-28-01-290138b4
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-14_15-28-01-290138b4
+- image: original
+  managementId: sprite.monster.sand-scorpion.ready.v1.image
+  source:
+    repository: openai-playground
+  version: v1-edit-2026-12-14_15-28-01-290138b4
