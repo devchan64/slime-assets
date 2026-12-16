@@ -548,13 +548,58 @@ assert inspect_hermes_map_sources(root, Path(os.environ['SLIME_MAP_CONSUMER_LOCK
 assert execute_content_snapshot_cycle(None)['ledgerSynced']
 assert result['saved'] and result['ledgerSynced'] and result['revisions'][name] == 2
 assert yaml.safe_load((root / 'assets/maps' / name).read_text()) == document
-print('public map editor save and automatic ledger passed')'''
+# 다음 편집은 원본과 잠금을 쓴 뒤 등록 요청이 서버에 도달하기 전에 끊는다.
+document['data']['ko'] = '재시작 복구 호수'
+request.update(requestId=str(uuid.uuid4()), expectedGeneration=result['generation'])
+request['documents'][0]['revision'] = 2
+with patch('workflow.common.asset_registrations.submit_registration', side_effect=ConnectionError('전송 실패')):
+    try:
+        save_published_map_changes(root, 'mist-lake', request)
+    except RuntimeError as error:
+        assert '등록 반영 확인 대기' in str(error), error
+    else:
+        raise AssertionError('전송 실패 누락')
+assert (root/'.local/content-ledger/registration-pending.json').is_file()
+assert yaml.safe_load((root / 'assets/maps' / name).read_text()) == document'''
                         current_environment = dict(os.environ, SLIME_CONTENT_STORAGE='database',
                             SLIME_ASSETS_ROOT=str(current_asset_root), SLIME_MAP_CONSUMER_LOCK=str(current_lock_path),
                             SLIME_CONTENT_SERVICE_ORIGIN='http://127.0.0.1:' + str(current_http_port))
                         current_result = subprocess.run([current_workflow_python, '-c', current_program], cwd=current_workflow_root,
                             env=current_environment, capture_output=True, text=True, timeout=180)
                         current_test_case.assertEqual(current_result.returncode, 0, current_result.stdout + current_result.stderr)
+                        # 다른 테이블이 발행된 뒤 새 프로세스가 이전 요청만 다시 전송한다.
+                        with current_test_case.open_runtime_connection() as connection:
+                            connection.execute("INSERT INTO content.sprite_profiles VALUES ('retry-bird','monster','새','down_left',false)")
+                        export_committed_tables(current_test_case.open_runtime_connection, current_asset_root)
+                        recovery = '''import json, os, yaml
+from pathlib import Path
+from hashlib import sha256
+from workflow.common.asset_registrations import recover_registration
+from workflow.domains.map_assets.database_snapshot import execute_content_snapshot_cycle
+from workflow.domains.map_assets.source_consistency import inspect_hermes_map_sources
+from workflow.common.map_ledger import read_map_ledger
+root = Path(os.environ['SLIME_ASSETS_ROOT'])
+manifest = root/'ledger/manifest.yaml'
+pending = root/'.local/content-ledger/registration-pending.json'
+assert json.loads(pending.read_bytes())['manifest'] != sha256(manifest.read_bytes()).hexdigest()
+assert recover_registration(root)
+assert not pending.exists() and not recover_registration(root)
+assert execute_content_snapshot_cycle(None)['ledgerSynced']
+assert inspect_hermes_map_sources(root, Path(os.environ['SLIME_MAP_CONSUMER_LOCK']))['status'] == 'matched'
+name = 'map_names/mist-lake.yaml'
+documents, revisions, _ = read_map_ledger(root)
+assert revisions[name] == 3 and documents[name]['data']['ko'] == '재시작 복구 호수'
+assert yaml.safe_load((root/'assets/maps'/name).read_bytes()) == documents[name]
+assert (root/'ledger/actors/monster-retry-bird.yaml').exists()'''
+                        result = subprocess.run([current_workflow_python, '-c', recovery], cwd=current_workflow_root,
+                            env=current_environment, capture_output=True, text=True, timeout=180)
+                        current_test_case.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                        from asset_service.registration_store import reference_tables
+                        from asset_service.registrations import TABLE, expand_entries, read_catalog
+                        with current_test_case.open_runtime_connection() as connection:
+                            tables = reference_tables(connection)
+                            current_test_case.assertEqual(expand_entries(tables[TABLE], tables), read_catalog(current_asset_root)['assets'])
+                            current_test_case.assertEqual(connection.execute('SELECT count(*) AS n FROM content.ledger_changes').fetchone()['n'], 0)
                         current_test_case.assertFalse((Path(current_directory_name) / 'slime-server-private').exists())
                     finally:
                         current_server.should_exit = True

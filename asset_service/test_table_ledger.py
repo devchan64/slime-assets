@@ -311,6 +311,9 @@ class TableLedgerTests(unittest.TestCase):
                 conn.execute('UPDATE content.asset_registrations SET document=document')
             self.wait_for_delivery()
             self.assertEqual(generation(), after)
+            with self.assertRaisesRegex(ValueError, '다른 편집'), self.open_runtime_connection() as conn:
+                update_entries(conn, entries, [changed, dict(entries[1], name='partial')], root=self.repository_root)
+            self.assertEqual(read_catalog(self.repository_root)['assets'], [entries[1], changed])
             with self.assertRaises(ValueError), self.open_runtime_connection() as conn:
                 update_entries(conn, entries[:1], [dict(changed, name='stale')], root=self.repository_root)
 

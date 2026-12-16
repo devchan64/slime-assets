@@ -21,15 +21,17 @@ def update_entries(connection, previous, updated, *, root, previous_tables=None)
     # 이펙트의 해시는 편집한 본문에서 파생되므로 충돌 검사는 편집 전 참조로 한다.
     baseline = previous_tables if previous_tables is not None else tables
     current = {entry['path']: entry for entry in expand_entries(baseline[TABLE], baseline)}
-    for path in original.keys() | desired.keys():
-        if original.get(path) == desired.get(path) or current.get(path) == desired.get(path):
-            continue
-        if current.get(path) != original.get(path):
-            raise ValueError('다른 편집에서 등록 정보가 변경되었습니다. ' + path)
-        if path in desired:
-            current[path] = desired[path]
-        else:
-            del current[path]
+    changed = {path for path in original.keys() | desired.keys() if original.get(path) != desired.get(path)}
+    # 원장 발행 전의 DB에도 일부 행만 반영됐을 수 있다. 요청 전체가 한 상태여야 한다.
+    if not all(current.get(path) == desired.get(path) for path in changed):
+        conflicts = [path for path in changed if current.get(path) != original.get(path)]
+        if conflicts:
+            raise ValueError('다른 편집에서 등록 정보가 변경되었습니다. ' + ', '.join(sorted(conflicts)))
+        for path in changed:
+            if path in desired:
+                current[path] = desired[path]
+            else:
+                del current[path]
     rows = split_entries(list(current.values()), tables)
     if expand_entries(rows, tables) != sorted(current.values(), key=lambda entry: (entry['managementId'], entry['version'])):
         raise ValueError('등록 정보 역변환 불일치')
