@@ -134,6 +134,13 @@ print('battlefield validation, save and automatic publication passed')'''
             current_generation = current_seed_result.json()['generation']
             current_request_record = {'requestId': 'scenery-check', 'expectedGeneration': current_generation,
                 'documents': [{'path': current_document_path, 'revision': 1, 'document': current_document_record}]}
+            for invalid in (dict(terrain=['ggwg','gggg','gggg']),dict(terrain=['ggbg','gggg','gggg']),
+                            dict(groundOverrides=[dict(position=dict(column=0,row=0),textureKey='mist-lake-deep-water-v1')])):
+                with current_test_case.subTest(invalid=invalid):
+                    candidate = dict(current_document_record, data=current_document_record['data'] | invalid)
+                    request = dict(current_request_record, documents=[dict(path=current_document_path, revision=1, document=candidate)])
+                    response = current_api_client.post('/internal/v1/content/map-changes',json=request)
+                    current_test_case.assertEqual(response.status_code,422,response.text)
             current_document_record['data']['columns'] = 5
             current_response = current_api_client.post('/internal/v1/content/map-changes', json=current_request_record)
             current_test_case.assertEqual(current_response.status_code, 422, current_response.text)

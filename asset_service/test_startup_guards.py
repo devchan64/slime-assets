@@ -40,7 +40,15 @@ class StartupGuardTests(unittest.TestCase):
         for current_invalid_values in (dict(obstacleLayout='automatic'), dict(bridges=[{}]), dict(enemySpawns=[[3,2],[2,2],[3,1],[0,2]])):
             with current_test_case.subTest(change=current_invalid_values), current_test_case.assertRaises(ValueError):
                 validate_battlefield_registered_objects({'data': current_document_record['data'] | current_invalid_values}, current_property_catalog)
-        current_object_record['role'] = 'obstacle'
+        for code in 'whqbrtxyk':
+            with current_test_case.subTest(code=code), current_test_case.assertRaises(ValueError):
+                validate_battlefield_registered_objects(dict(data=current_document_record['data'] |
+                    dict(terrain=['ggg'+code,'gggg','gggg'])),current_property_catalog)
+        with current_test_case.assertRaisesRegex(ValueError, '지면 외형'):
+            validate_battlefield_registered_objects(dict(data=current_document_record['data'] |
+                dict(groundOverrides=[dict(textureKey='mist-lake-deep-water-v1')])),current_property_catalog)
+        current_object_record.update(role='obstacle',blockedCells=[[2,0]],position=dict(column=2,row=0))
+        current_document_record['data']['terrain'][0]='ggbg'
         validate_battlefield_registered_objects(current_document_record,
             {'fern': current_property_record | {'blocks_movement': True}})
 
@@ -77,10 +85,10 @@ class StartupGuardTests(unittest.TestCase):
 
         current_document_path = 'terrain/battlefields/example.yaml'
         current_document_record = {'managementId': 'example', 'data': {
-            'columns': 4, 'rows': 3, 'terrain': ['bbbb'] * 3, 'obstacleLayout': 'explicit',
+            'columns': 4, 'rows': 3, 'terrain': ['ggbb','gggg','gggg'], 'obstacleLayout': 'explicit',
             'allySpawns': [[0,0],[1,0],[0,1],[1,1]], 'enemySpawns': [[3,2],[2,2],[3,1],[2,1]],
             'objects': [{'id': 'rock', 'kind': 'decoration', 'textureKey': 'rock',
-                'position': {'column': 0, 'row': 0}, 'role': 'obstacle', 'blockedCells': [[0,0],[1,0]]}]}}
+                'position': {'column': 2, 'row': 0}, 'role': 'obstacle', 'blockedCells': [[2,0],[3,0]]}]}}
         current_request_record = {'requestId': 'footprint-check', 'expectedGeneration': 1,
             'documents': [{'path': current_document_path, 'revision': 1, 'document': current_document_record}]}
         current_database_connection = Mock()
