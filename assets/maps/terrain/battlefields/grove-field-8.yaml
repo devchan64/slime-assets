@@ -1,36 +1,4 @@
-managementId: config.terrain.battlefields.grove-field-8
 data:
-  columns: 12
-  rows: 12
-  terrainMovementVersion: 2
-  elevations:
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  name: 푸른 숲 · 이끼 낀 숲 공터 8
-  description: 이끼 낀 바닥의 그루터기 주변에 고사리가 자란다.
-  terrain:
-  - llllllmmmmll
-  - mlllllllmlll
-  - mmmlllllllll
-  - mmmmmllllmml
-  - llmmmllllmml
-  - lllmlllllmml
-  - lllmmmlllmml
-  - llllmmlllmmm
-  - llllmmlymmmm
-  - mlllmmlmllmm
-  - mlllmmlllllm
-  - mlllmmmlllll
   allySpawns:
   - - 1
     - 3
@@ -48,6 +16,21 @@ data:
     - 5
   - - 2
     - 6
+  columns: 12
+  description: 이끼 낀 바닥의 그루터기 주변에 고사리가 자란다.
+  elevations:
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
   enemySpawns:
   - - 10
     - 8
@@ -65,18 +48,31 @@ data:
     - 6
   - - 9
     - 5
-  obstacleLayout: explicit
+  groundOverrides:
+  - position:
+      column: 6
+      row: 8
+    textureKey: grass
+  - position:
+      column: 7
+      row: 8
+    textureKey: grass
+  - position:
+      column: 7
+      row: 9
+    textureKey: grass
+  name: 푸른 숲 · 이끼 낀 숲 공터 8
   objects:
-  - id: grove-obstacle-2
+  - blockedCells:
+    - - 7
+      - 8
+    id: grove-obstacle-2
     kind: decoration
     position:
       column: 7
       row: 8
-    textureKey: old-stump-v1
     role: obstacle
-    blockedCells:
-    - - 7
-      - 8
+    textureKey: old-stump-v1
   - id: grove-scenery-1
     kind: decoration
     position:
@@ -107,3 +103,20 @@ data:
       column: 4
       row: 11
     textureKey: broadleaf-weed-v1
+  obstacleLayout: explicit
+  rows: 12
+  terrain:
+  - llllllmmmmll
+  - mlllllllmlll
+  - mmmlllllllll
+  - mmmmmllllmml
+  - llmmmllllmml
+  - lllmlllllmml
+  - lllmmmlllmml
+  - llllmmlllmmm
+  - llllmmlymmmm
+  - mlllmmlmllmm
+  - mlllmmlllllm
+  - mlllmmmlllll
+  terrainMovementVersion: 2
+managementId: config.terrain.battlefields.grove-field-8

@@ -163,3 +163,18 @@ print('battlefield validation, save and automatic publication passed')'''
             current_response = current_api_client.post('/internal/v1/content/map-changes', json=current_request_record)
             current_test_case.assertEqual(current_response.status_code, 200, current_response.text)
             current_test_case.assertEqual(current_response.json()['revisions'][current_document_path], 2)
+
+            override = dict(position=dict(column=0, row=0), textureKey='dirt-road')
+            change = current_request_record['documents'][0]
+            for revision, values in [(2, [override, override]), (2, [dict(override, position=dict(column=4, row=0))]),
+                                     (2, [override]), (3, None)]:
+                change['revision'] = revision
+                if values is None:
+                    del current_document_record['data']['groundOverrides']
+                else:
+                    current_document_record['data']['groundOverrides'] = values
+                request = dict(current_request_record, requestId=f'ground-check-{revision}',
+                               expectedGeneration=current_generation + revision - 1)
+                response = current_api_client.post('/internal/v1/content/map-changes', json=request)
+                expected = 200 if values is None or values == [override] else 422
+                current_test_case.assertEqual(response.status_code, expected, response.text)

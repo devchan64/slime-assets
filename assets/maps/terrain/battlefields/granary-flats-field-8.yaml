@@ -1,36 +1,4 @@
-managementId: config.terrain.battlefields.granary-flats-field-8
 data:
-  columns: 12
-  rows: 12
-  terrainMovementVersion: 2
-  elevations:
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  name: 곡창들 · 열린 밭길 8
-  description: 굽은 흙길 양옆으로 익은 밭과 풀이 이어진다.
-  terrain:
-  - FFFFHHDDDDDD
-  - FFFFHHDDDDDD
-  - FFFFHHDDDDDD
-  - FFFFFHHDDDDD
-  - FFFFFHHDDDDD
-  - FFFFFFHHDDDD
-  - FFFFFFHHDDDD
-  - FFFFFFFHHDDD
-  - FFFFFFFHHDDD
-  - FFFFFFHHDDDD
-  - FFFFFHHDDDDD
-  - FFFFHHDDDDDD
   allySpawns:
   - - 1
     - 3
@@ -48,6 +16,21 @@ data:
     - 5
   - - 2
     - 6
+  columns: 12
+  description: 굽은 흙길 양옆으로 익은 밭과 풀이 이어진다.
+  elevations:
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
   enemySpawns:
   - - 10
     - 8
@@ -65,7 +48,40 @@ data:
     - 6
   - - 9
     - 5
-  obstacleLayout: explicit
+  groundOverrides:
+  - position:
+      column: 6
+      row: 2
+    textureKey: dirt-road
+  - position:
+      column: 4
+      row: 3
+    textureKey: dirt-road
+  - position:
+      column: 5
+      row: 5
+    textureKey: dirt-road
+  - position:
+      column: 8
+      row: 6
+    textureKey: dirt-road
+  - position:
+      column: 6
+      row: 7
+    textureKey: dirt-road
+  - position:
+      column: 8
+      row: 9
+    textureKey: dirt-road
+  - position:
+      column: 7
+      row: 10
+    textureKey: dirt-road
+  - position:
+      column: 6
+      row: 11
+    textureKey: dirt-road
+  name: 곡창들 · 열린 밭길 8
   objects:
   - id: granary-scenery-1
     kind: decoration
@@ -115,3 +131,20 @@ data:
       column: 1
       row: 9
     textureKey: granary-flats-ripe-wheat-v1
+  obstacleLayout: explicit
+  rows: 12
+  terrain:
+  - FFFFHHDDDDDD
+  - FFFFHHDDDDDD
+  - FFFFHHDDDDDD
+  - FFFFFHHDDDDD
+  - FFFFFHHDDDDD
+  - FFFFFFHHDDDD
+  - FFFFFFHHDDDD
+  - FFFFFFFHHDDD
+  - FFFFFFFHHDDD
+  - FFFFFFHHDDDD
+  - FFFFFHHDDDDD
+  - FFFFHHDDDDDD
+  terrainMovementVersion: 2
+managementId: config.terrain.battlefields.granary-flats-field-8

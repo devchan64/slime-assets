@@ -1,36 +1,4 @@
-managementId: config.terrain.battlefields.lantern-wood-field-1
 data:
-  columns: 12
-  rows: 12
-  terrainMovementVersion: 2
-  elevations:
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  name: 등불 숲 · 버섯과 묵은 그루터기 1
-  description: 낙엽 숲의 그루터기 곁에 버섯과 고사리가 자란다.
-  terrain:
-  - llllllllllll
-  - llllllllllll
-  - lllllyllllll
-  - llllllllllll
-  - llllllllllll
-  - llllllllllll
-  - llllllylllll
-  - llllllllllll
-  - llllllllllll
-  - llllllllllll
-  - llllllllllll
-  - llllllllllll
   allySpawns:
   - - 1
     - 3
@@ -48,6 +16,21 @@ data:
     - 5
   - - 2
     - 6
+  columns: 12
+  description: 낙엽 숲의 그루터기 곁에 버섯과 고사리가 자란다.
+  elevations:
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
   enemySpawns:
   - - 10
     - 8
@@ -65,28 +48,28 @@ data:
     - 6
   - - 9
     - 5
-  obstacleLayout: explicit
+  name: 등불 숲 · 버섯과 묵은 그루터기 1
   objects:
-  - id: lantern-wood-obstacle-1
+  - blockedCells:
+    - - 5
+      - 2
+    id: lantern-wood-obstacle-1
     kind: decoration
     position:
       column: 5
       row: 2
-    textureKey: old-stump-v1
     role: obstacle
-    blockedCells:
-    - - 5
-      - 2
-  - id: lantern-wood-obstacle-2
+    textureKey: old-stump-v1
+  - blockedCells:
+    - - 6
+      - 6
+    id: lantern-wood-obstacle-2
     kind: decoration
     position:
       column: 6
       row: 6
-    textureKey: stump-variant-2-v1
     role: obstacle
-    blockedCells:
-    - - 6
-      - 6
+    textureKey: stump-variant-2-v1
   - id: lantern-wood-scenery-1
     kind: decoration
     position:
@@ -104,10 +87,27 @@ data:
     position:
       column: 10
       row: 0
-    textureKey: mushroom-variant-2-v1
+    textureKey: ivy-clump-v1
   - id: lantern-wood-scenery-4
     kind: decoration
     position:
       column: 2
       row: 10
     textureKey: fern-clump-v1
+  obstacleLayout: explicit
+  rows: 12
+  terrain:
+  - llllllllllll
+  - llllllllllll
+  - lllllyllllll
+  - llllllllllll
+  - llllllllllll
+  - llllllllllll
+  - llllllylllll
+  - llllllllllll
+  - llllllllllll
+  - llllllllllll
+  - llllllllllll
+  - llllllllllll
+  terrainMovementVersion: 2
+managementId: config.terrain.battlefields.lantern-wood-field-1

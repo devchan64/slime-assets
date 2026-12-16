@@ -68,7 +68,9 @@ def save_content_map_documents(current_database_connection,current_request_paylo
         split_map_document_records(current_document_path,current_document_record)
         current_before_record=read_map_document_records(current_database_connection,current_document_path)
         current_optional_fields={'cliffOverrides'}
-        if current_document_path.startswith('field_tiles/') and current_document_path not in ('field_tiles/index.yaml','field_tiles/codes.yaml'):
+        # 전투필드도 기본 지면만 쓰다가 개별 외형을 처음 추가하거나 마지막 외형을 제거할 수 있다.
+        if (current_document_path.startswith('terrain/battlefields/') or
+                (current_document_path.startswith('field_tiles/') and current_document_path not in ('field_tiles/index.yaml','field_tiles/codes.yaml'))):
             current_optional_fields.add('groundOverrides')
         if current_document_path.startswith('terrain/maps/'):
             current_optional_fields.update({'bridges', 'terrainEffects', 'ambientTint'})

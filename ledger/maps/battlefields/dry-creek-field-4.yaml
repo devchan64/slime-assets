@@ -49,6 +49,51 @@ terrain/battlefields/dry-creek-field-4.yaml:
       - 6
     - - 9
       - 5
+    groundOverrides:
+    - position:
+        column: 2
+        row: 1
+      textureKey: dirt-road
+    - position:
+        column: 0
+        row: 3
+      textureKey: dirt-road
+    - position:
+        column: 1
+        row: 4
+      textureKey: dirt-road
+    - position:
+        column: 2
+        row: 5
+      textureKey: dirt-road
+    - position:
+        column: 6
+        row: 5
+      textureKey: dirt-road
+    - position:
+        column: 7
+        row: 6
+      textureKey: dirt-road
+    - position:
+        column: 8
+        row: 7
+      textureKey: dirt-road
+    - position:
+        column: 9
+        row: 7
+      textureKey: dirt-road
+    - position:
+        column: 9
+        row: 8
+      textureKey: dirt-road
+    - position:
+        column: 7
+        row: 10
+      textureKey: dirt-road
+    - position:
+        column: 8
+        row: 11
+      textureKey: dirt-road
     name: 마른 개울 · 넓게 열린 마른 길 4
     objects:
     - id: dry-creek-scenery-1
@@ -62,7 +107,7 @@ terrain/battlefields/dry-creek-field-4.yaml:
       position:
         column: 7
         row: 0
-      textureKey: field-mill-ridge-weathered-stones-4-v1
+      textureKey: pebble-shore-pebble-scatter-v1
     - id: dry-creek-scenery-3
       kind: decoration
       position:
@@ -104,11 +149,11 @@ terrain/battlefields/dry-creek-field-4.yaml:
     - RRRRRRRRRHHH
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.dry-creek-field-4
-  revision: 8
+  revision: 10
 registrations:
 - managementId: config.terrain.battlefields.dry-creek-field-4
   path: assets/maps/terrain/battlefields/dry-creek-field-4.yaml
-  sha256: 90594b0fbaebdaf546e5f51b20d2b524e8f6b96683406d98dbc77d94f4fbdb24
+  sha256: 6f782492ee4d3cba9e94d1114d084e35f4ce7da8cc572756a1a401795890dff8
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/dry-creek-field-4.yaml

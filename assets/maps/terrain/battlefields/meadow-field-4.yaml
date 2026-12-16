@@ -1,36 +1,4 @@
-managementId: config.terrain.battlefields.meadow-field-4
 data:
-  columns: 12
-  rows: 12
-  terrainMovementVersion: 2
-  elevations:
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  name: 이슬 초원 · 두 수풀의 꽃밭 4
-  description: 초원 언덕의 수풀 둘 사이로 열린 길이 이어진다.
-  terrain:
-  - gffggggffggg
-  - fffgggffgggg
-  - ffggtfffgggf
-  - fgfffffgggff
-  - fgfffffgggff
-  - fggffffgggff
-  - ffgfggfgggff
-  - ffgfggfgtgff
-  - gffggffgggff
-  - gffgggfgffff
-  - gffgggggffff
-  - gffgggffffgf
   allySpawns:
   - - 1
     - 3
@@ -48,6 +16,21 @@ data:
     - 5
   - - 2
     - 6
+  columns: 12
+  description: 초원 언덕의 수풀 둘 사이로 열린 길이 이어진다.
+  elevations:
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
   enemySpawns:
   - - 10
     - 8
@@ -65,28 +48,28 @@ data:
     - 6
   - - 9
     - 5
-  obstacleLayout: explicit
+  name: 이슬 초원 · 두 수풀의 꽃밭 4
   objects:
-  - id: meadow-obstacle-1
+  - blockedCells:
+    - - 4
+      - 2
+    id: meadow-obstacle-1
     kind: decoration
     position:
       column: 4
       row: 2
-    textureKey: orchard-chunky-shrub-v1
     role: obstacle
-    blockedCells:
-    - - 4
-      - 2
-  - id: meadow-obstacle-2
+    textureKey: town-grainstead-hazel-leaf-shrub-v1
+  - blockedCells:
+    - - 8
+      - 7
+    id: meadow-obstacle-2
     kind: decoration
     position:
       column: 8
       row: 7
-    textureKey: berry-shrub-v1
     role: obstacle
-    blockedCells:
-    - - 8
-      - 7
+    textureKey: berry-variant-3-v1
   - id: meadow-scenery-1
     kind: decoration
     position:
@@ -117,3 +100,20 @@ data:
       column: 6
       row: 10
     textureKey: meadow-daisy-fringe-v1
+  obstacleLayout: explicit
+  rows: 12
+  terrain:
+  - gffggggffggg
+  - fffgggffgggg
+  - ffggtfffgggf
+  - fgfffffgggff
+  - fgfffffgggff
+  - fggffffgggff
+  - ffgfggfgggff
+  - ffgfggfgtgff
+  - gffggffgggff
+  - gffgggfgffff
+  - gffgggggffff
+  - gffgggffffgf
+  terrainMovementVersion: 2
+managementId: config.terrain.battlefields.meadow-field-4

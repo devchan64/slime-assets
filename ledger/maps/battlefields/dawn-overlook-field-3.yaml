@@ -49,6 +49,39 @@ terrain/battlefields/dawn-overlook-field-3.yaml:
       - 6
     - - 9
       - 5
+    groundOverrides:
+    - position:
+        column: 3
+        row: 1
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 3
+        row: 2
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 4
+        row: 2
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 4
+        row: 3
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 6
+        row: 5
+      textureKey: grass
+    - position:
+        column: 7
+        row: 5
+      textureKey: grass
+    - position:
+        column: 7
+        row: 6
+      textureKey: grass
+    - position:
+        column: 8
+        row: 6
+      textureKey: grass
     name: 새벽 전망대 · 암반과 떨어진 돌 3
     objects:
     - blockedCells:
@@ -116,11 +149,11 @@ terrain/battlefields/dawn-overlook-field-3.yaml:
     - AAAAAAAJJJJJ
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.dawn-overlook-field-3
-  revision: 6
+  revision: 7
 registrations:
 - managementId: config.terrain.battlefields.dawn-overlook-field-3
   path: assets/maps/terrain/battlefields/dawn-overlook-field-3.yaml
-  sha256: e8d09539ab7ce241104834927598ef67cd9e15d2b7ff7b70cf6e1c5a1840cd7c
+  sha256: 7d08397a254393200570e3bf090941d0446c327f0cbe950985f25753b2a4fe0d
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/dawn-overlook-field-3.yaml

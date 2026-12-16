@@ -1,36 +1,4 @@
-managementId: config.terrain.battlefields.windrow-road-field-1
 data:
-  columns: 12
-  rows: 12
-  terrainMovementVersion: 2
-  elevations:
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  name: 이삭바람길 · 이삭밭의 운반 짐 1
-  description: 익은 밀밭 곁에 곡식 포대와 상자가 놓여 있다.
-  terrain:
-  - DDDDDggggDDD
-  - DDDDDggggDDD
-  - DDDDDbgggDDD
-  - DDDDDggggDDD
-  - DDDDDDggDDDD
-  - DDDDDDgbDDDD
-  - DDDDDDggDDDD
-  - DDDDDDggDDDD
-  - DDDDDggggDDD
-  - DDDDDggggDDD
-  - DDDDDggggDDD
-  - DDDDDggggDDD
   allySpawns:
   - - 1
     - 3
@@ -48,6 +16,21 @@ data:
     - 5
   - - 2
     - 6
+  columns: 12
+  description: 익은 밀밭 곁에 곡식 포대와 상자가 놓여 있다.
+  elevations:
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
   enemySpawns:
   - - 10
     - 8
@@ -65,28 +48,28 @@ data:
     - 6
   - - 9
     - 5
-  obstacleLayout: explicit
+  name: 이삭바람길 · 이삭밭의 운반 짐 1
   objects:
-  - id: windrow-obstacle-1
+  - blockedCells:
+    - - 5
+      - 2
+    id: windrow-obstacle-1
     kind: decoration
     position:
       column: 5
       row: 2
-    textureKey: town-grain-sacks-v1
     role: obstacle
-    blockedCells:
-    - - 5
-      - 2
-  - id: windrow-obstacle-2
+    textureKey: town-grain-sacks-v1
+  - blockedCells:
+    - - 7
+      - 5
+    id: windrow-obstacle-2
     kind: decoration
     position:
       column: 7
       row: 5
-    textureKey: field-grove-cargo-crate-4-v1
     role: obstacle
-    blockedCells:
-    - - 7
-      - 5
+    textureKey: field-grove-cargo-crate-4-v1
   - id: windrow-scenery-1
     kind: decoration
     position:
@@ -116,13 +99,13 @@ data:
     position:
       column: 0
       row: 2
-    textureKey: granary-flats-ripe-wheat-v1
+    textureKey: town-grainstead-field-clover-cushion-v1
   - id: windrow-extra-1-2
     kind: decoration
     position:
       column: 3
       row: 1
-    textureKey: granary-flats-ripe-wheat-v1
+    textureKey: town-grainstead-field-clover-cushion-v1
   - id: windrow-extra-1-3
     kind: decoration
     position:
@@ -135,3 +118,20 @@ data:
       column: 4
       row: 10
     textureKey: granary-flats-ripe-wheat-v1
+  obstacleLayout: explicit
+  rows: 12
+  terrain:
+  - DDDDDggggDDD
+  - DDDDDggggDDD
+  - DDDDDbgggDDD
+  - DDDDDggggDDD
+  - DDDDDDggDDDD
+  - DDDDDDgbDDDD
+  - DDDDDDggDDDD
+  - DDDDDDggDDDD
+  - DDDDDggggDDD
+  - DDDDDggggDDD
+  - DDDDDggggDDD
+  - DDDDDggggDDD
+  terrainMovementVersion: 2
+managementId: config.terrain.battlefields.windrow-road-field-1

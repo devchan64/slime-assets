@@ -1,36 +1,4 @@
-managementId: config.terrain.battlefields.dawn-overlook-field-3
 data:
-  columns: 12
-  rows: 12
-  terrainMovementVersion: 2
-  elevations:
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  name: 새벽 전망대 · 암반과 떨어진 돌 3
-  description: 갈라진 암반 위에 떨어진 돌과 은빛 관목이 있다.
-  terrain:
-  - JJJJJJJJJJJA
-  - JJJJJJJJJJJA
-  - JJJJbJJJJJJA
-  - JJJJJJJJJJJA
-  - JJJJJJJJJJJA
-  - AJJJJJJbJJJJ
-  - AAAJJJJJJJJJ
-  - AAAAJJJJJJJJ
-  - AAAAAJJJJJJJ
-  - AAAAAAJJJJJJ
-  - AAAAbAAJJJJJ
-  - AAAAAAAJJJJJ
   allySpawns:
   - - 1
     - 3
@@ -48,6 +16,21 @@ data:
     - 5
   - - 2
     - 6
+  columns: 12
+  description: 갈라진 암반 위에 떨어진 돌과 은빛 관목이 있다.
+  elevations:
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
   enemySpawns:
   - - 10
     - 8
@@ -65,38 +48,71 @@ data:
     - 6
   - - 9
     - 5
-  obstacleLayout: explicit
+  groundOverrides:
+  - position:
+      column: 3
+      row: 1
+    textureKey: dry-creek-eroded-sand-v1
+  - position:
+      column: 3
+      row: 2
+    textureKey: dry-creek-eroded-sand-v1
+  - position:
+      column: 4
+      row: 2
+    textureKey: dry-creek-eroded-sand-v1
+  - position:
+      column: 4
+      row: 3
+    textureKey: dry-creek-eroded-sand-v1
+  - position:
+      column: 6
+      row: 5
+    textureKey: grass
+  - position:
+      column: 7
+      row: 5
+    textureKey: grass
+  - position:
+      column: 7
+      row: 6
+    textureKey: grass
+  - position:
+      column: 8
+      row: 6
+    textureKey: grass
+  name: 새벽 전망대 · 암반과 떨어진 돌 3
   objects:
-  - id: dawn-obstacle-1
+  - blockedCells:
+    - - 4
+      - 2
+    id: dawn-obstacle-1
     kind: decoration
     position:
       column: 4
       row: 2
-    textureKey: quarry-collapse-fan-v1
     role: obstacle
-    blockedCells:
-    - - 4
-      - 2
-  - id: dawn-obstacle-2
+    textureKey: quarry-collapse-fan-v1
+  - blockedCells:
+    - - 7
+      - 5
+    id: dawn-obstacle-2
     kind: decoration
     position:
       column: 7
       row: 5
-    textureKey: town-stonewarm-silver-sage-shrub-v1
     role: obstacle
-    blockedCells:
-    - - 7
-      - 5
-  - id: dawn-obstacle-3
+    textureKey: town-stonewarm-silver-sage-shrub-v1
+  - blockedCells:
+    - - 4
+      - 10
+    id: dawn-obstacle-3
     kind: decoration
     position:
       column: 4
       row: 10
-    textureKey: field-mill-ridge-weathered-stones-4-v1
     role: obstacle
-    blockedCells:
-    - - 4
-      - 10
+    textureKey: field-mill-ridge-weathered-stones-4-v1
   - id: dawn-scenery-2
     kind: decoration
     position:
@@ -115,3 +131,20 @@ data:
       column: 2
       row: 10
     textureKey: town-reedhaven-river-sedge-tuft-v1
+  obstacleLayout: explicit
+  rows: 12
+  terrain:
+  - JJJJJJJJJJJA
+  - JJJJJJJJJJJA
+  - JJJJbJJJJJJA
+  - JJJJJJJJJJJA
+  - JJJJJJJJJJJA
+  - AJJJJJJbJJJJ
+  - AAAJJJJJJJJJ
+  - AAAAJJJJJJJJ
+  - AAAAAJJJJJJJ
+  - AAAAAAJJJJJJ
+  - AAAAbAAJJJJJ
+  - AAAAAAAJJJJJ
+  terrainMovementVersion: 2
+managementId: config.terrain.battlefields.dawn-overlook-field-3

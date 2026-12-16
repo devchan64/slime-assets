@@ -1,36 +1,4 @@
-managementId: config.terrain.battlefields.boar-ridge-field-3
 data:
-  columns: 12
-  rows: 12
-  terrainMovementVersion: 2
-  elevations:
-  - '000000111111'
-  - '000000111111'
-  - '000000111110'
-  - '000000111110'
-  - '000001111110'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  name: 강모 능선 · 수풀과 그루터기 3
-  description: 수풀과 그루터기 주변으로 식생이 자라는 능선 가장자리다.
-  terrain:
-  - lllllRRsssss
-  - lllllRRssssR
-  - glllbRRsssRR
-  - ggllRRRsssRR
-  - gggRRRsssRRR
-  - gggRRRRRRRRR
-  - gggRRRRRRRRR
-  - gggRRRRbRRRR
-  - RRgRRRRRRRRR
-  - RRRRRRRRRRRR
-  - RRRRRRRRRRRR
-  - ggRRRRRRRRRR
   allySpawns:
   - - 1
     - 3
@@ -48,6 +16,21 @@ data:
     - 5
   - - 2
     - 6
+  columns: 12
+  description: 수풀과 그루터기 주변으로 식생이 자라는 능선 가장자리다.
+  elevations:
+  - '000000111111'
+  - '000000111111'
+  - '000000111110'
+  - '000000111110'
+  - '000001111110'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
   enemySpawns:
   - - 10
     - 8
@@ -65,28 +48,28 @@ data:
     - 6
   - - 9
     - 5
-  obstacleLayout: explicit
+  name: 강모 능선 · 수풀과 그루터기 3
   objects:
-  - id: ridge-obstacle-1
+  - blockedCells:
+    - - 4
+      - 2
+    id: ridge-obstacle-1
     kind: decoration
     position:
       column: 4
       row: 2
-    textureKey: berry-shrub-v1
     role: obstacle
-    blockedCells:
-    - - 4
-      - 2
-  - id: ridge-obstacle-2
+    textureKey: berry-variant-3-v1
+  - blockedCells:
+    - - 7
+      - 7
+    id: ridge-obstacle-2
     kind: decoration
     position:
       column: 7
       row: 7
-    textureKey: stump-variant-1-v1
     role: obstacle
-    blockedCells:
-    - - 7
-      - 7
+    textureKey: stump-variant-1-v1
   - id: ridge-scenery-1
     kind: decoration
     position:
@@ -104,10 +87,27 @@ data:
     position:
       column: 8
       row: 0
-    textureKey: sapling-variant-1-v1
+    textureKey: fern-variant-2-v1
   - id: ridge-scenery-4
     kind: decoration
     position:
       column: 2
       row: 10
     textureKey: orchard-chunky-grass-v1
+  obstacleLayout: explicit
+  rows: 12
+  terrain:
+  - lllllRRsssss
+  - lllllRRssssR
+  - glllbRRsssRR
+  - ggllRRRsssRR
+  - gggRRRsssRRR
+  - gggRRRRRRRRR
+  - gggRRRRRRRRR
+  - gggRRRRbRRRR
+  - RRgRRRRRRRRR
+  - RRRRRRRRRRRR
+  - RRRRRRRRRRRR
+  - ggRRRRRRRRRR
+  terrainMovementVersion: 2
+managementId: config.terrain.battlefields.boar-ridge-field-3

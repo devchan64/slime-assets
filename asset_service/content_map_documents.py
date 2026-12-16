@@ -31,13 +31,27 @@ def validate_battlefield_registered_objects(current_document_record, current_reg
     allowed_ground = {
         'salt-flat-crust-v2', 'salt-flat-mixed-soil-v1', 'dry-creek-eroded-sand-v1', 'quartz-dust-road-v1',
         'cinder-ash-trail-v1', 'pebble-natural-rounded-v1', 'pebble-coarse-0-v1', 'pebble-coarse-1-v1',
-        'pebble-coarse-2-v1', 'pebble-sand-scattered-v1', 'pebble-sand-medium-v1', 'grass', 'ash',
+        'pebble-coarse-2-v1', 'pebble-sand-scattered-v1', 'pebble-sand-medium-v1', 'grass', 'ash', 'dirt-road',
         'silver-marsh-muddy-grass-v1',
     }
     if any(set(row) - set('gdfprtabvlmucesyxkRABCDEFGHIJK') for row in current_terrain_rows):
         raise ValueError('전투필드에 물 또는 미등록 지형이 있습니다.')
-    if any(item.get('textureKey') not in allowed_ground for item in current_field_data.get('groundOverrides', [])):
-        raise ValueError('전투필드에 허용되지 않은 지면 외형입니다.')
+    overrides = current_field_data.get('groundOverrides', [])
+    if not isinstance(overrides, list):
+        raise ValueError('전투필드 지면 외형은 목록이어야 합니다.')
+    positions = set()
+    for item in overrides:
+        if (not isinstance(item, dict) or set(item) != {'position', 'textureKey'}
+                or not isinstance(item['textureKey'], str) or item['textureKey'] not in allowed_ground):
+            raise ValueError('전투필드에 허용되지 않은 지면 외형입니다.')
+        position = item['position']
+        if not isinstance(position, dict) or set(position) != {'column', 'row'}:
+            raise ValueError('전투필드 지면 외형 좌표 오류')
+        x, y = position['column'], position['row']
+        if (type(x) is not int or type(y) is not int or not 0 <= x < current_column_count
+                or not 0 <= y < current_row_count or (x, y) in positions):
+            raise ValueError('전투필드 지면 외형 좌표 범위 오류 또는 중복')
+        positions.add((x, y))
     blocked = {(x, y) for y, row in enumerate(current_terrain_rows) for x, code in enumerate(row) if code in 'brtxyk'}
     covered = set()
     current_spawn_positions = []
