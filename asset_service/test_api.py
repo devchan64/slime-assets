@@ -399,6 +399,40 @@ asyncio.run(verify_receipt_result())'''
             current_test_case.assertEqual(current_register_response.status_code,200,current_register_response.text)
             current_replace_response=current_api_client.post('/internal/v1/content/effects/isolated-ledger-waypoint-old/replace',json={'requestId':str(uuid4()),'expectedRevision':hash_effect_asset_document(current_waypoint_original),'effect':current_waypoint_replacement})
             current_test_case.assertEqual(current_replace_response.status_code,200,current_replace_response.text)
+            current_map_path = 'map_names/mist-lake.yaml'
+            current_expected_maps = json.loads(json.dumps(current_seed_bundle['maps']['documents']))
+            current_expected_maps[current_map_path]['data']['ko'] = '격리 검증 호수'
+            current_status_response = current_api_client.get('/internal/v1/content/status')
+            current_test_case.assertEqual(current_status_response.status_code, 200, current_status_response.text)
+            import socket
+            import time
+            import httpx
+            import uvicorn
+            current_map_request = {'requestId': str(uuid4()), 'expectedGeneration': current_status_response.json()['generation'],
+                'documents': [{'path': current_map_path, 'revision': 1, 'document': current_expected_maps[current_map_path]}]}
+            with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as current_http_socket:
+                current_http_socket.bind(('127.0.0.1', 0))
+                current_http_socket.listen(128)
+                current_http_port = current_http_socket.getsockname()[1]
+                current_http_server = uvicorn.Server(uvicorn.Config(create_asset_service(current_test_case.open_runtime_connection),
+                                                                     log_level='error', ws='none'))
+                current_http_thread = threading.Thread(target=current_http_server.run, kwargs={'sockets': [current_http_socket]}, daemon=True)
+                current_http_thread.start()
+                try:
+                    current_start_deadline = time.monotonic() + 10
+                    while not current_http_server.started:
+                        if not current_http_thread.is_alive() or time.monotonic() > current_start_deadline:
+                            raise RuntimeError('격리 에셋 HTTP 서버 시작 실패')
+                        time.sleep(0.05)
+                    current_map_response = httpx.post(f'http://127.0.0.1:{current_http_port}/internal/v1/content/map-changes',
+                        headers={'Host': 'localhost', 'Authorization': 'Bearer isolated-test-service-token'},
+                        json=current_map_request, timeout=30)
+                finally:
+                    current_http_server.should_exit = True
+                    current_http_thread.join(timeout=10)
+                    current_test_case.assertFalse(current_http_thread.is_alive(), '격리 에셋 HTTP 서버 종료 실패')
+            current_test_case.assertEqual(current_map_response.status_code, 200, current_map_response.text)
+            current_test_case.assertEqual(current_map_response.json()['revisions'][current_map_path], 2)
             current_export_response=current_api_client.post('/internal/v1/content/snapshots/export',json={})
             current_test_case.assertEqual(current_export_response.status_code,200,current_export_response.text)
             current_export_payload=current_export_response.json()['payload']
@@ -408,20 +442,117 @@ asyncio.run(verify_receipt_result())'''
                 import subprocess
                 current_workflow_root=Path(os.environ['ASSET_TEST_WORKFLOW_ROOT']).resolve()
                 with tempfile.TemporaryDirectory() as current_directory_name:
+                    import shutil
+                    from asset_service.ledger_publisher import export_committed_tables
+                    current_source_root = Path(os.environ['ASSET_TEST_LEDGER_SOURCE_ROOT']).resolve()
+                    current_published_root = Path(current_directory_name) / 'published-assets'
+                    current_published_root.mkdir()
+                    from asset_service.registration_store import update_entries
+                    from asset_service.registrations import read_catalog
+                    with current_test_case.open_runtime_connection() as conn:
+                        update_entries(conn, [], [entry for entry in read_catalog(current_source_root)['assets'] if entry['path'].startswith(('assets/maps/', 'assets/billboards/', 'assets/buildings/', 'assets/sprites/effects/'))])
+                    for current_source_name in ('assets/maps', 'assets/billboards', 'assets/sprites/effects'):
+                        shutil.copytree(current_source_root / current_source_name, current_published_root / current_source_name)
+                    export_committed_tables(current_test_case.open_runtime_connection, current_published_root)
                     current_export_path=Path(current_directory_name)/'export.json'
                     current_export_path.write_text(json.dumps(current_export_payload))
                     current_environment_values=os.environ.copy()
                     current_environment_values.update(ASSET_LEDGER_EXPORT_FILE=str(current_export_path),
-                        ASSET_LEDGER_SOURCE_ROOT=os.environ['ASSET_TEST_LEDGER_SOURCE_ROOT'])
+                        ASSET_LEDGER_SOURCE_ROOT=os.environ['ASSET_TEST_LEDGER_SOURCE_ROOT'],
+                        ASSET_LEDGER_CHANGED_MAP=current_map_path,
+                        ASSET_LEDGER_DB_EXPORT_ROOT=str(current_published_root))
                     current_workflow_python=os.environ.get('ASSET_TEST_WORKFLOW_PYTHON',str(current_workflow_root/'.venv/bin/python'))
                     current_test_result=subprocess.run([current_workflow_python,'-m','unittest',
                         'workflow.tests.test_asset_ledger_roundtrip','-v'],cwd=current_workflow_root,
                         env=current_environment_values,capture_output=True,text=True,timeout=240)
                     current_test_case.assertEqual(current_test_result.returncode,0,current_test_result.stdout+current_test_result.stderr)
-            current_test_case.assertEqual(current_export_payload['mapDocuments'],current_seed_bundle['maps']['documents'])
+            current_test_case.assertEqual(current_export_payload['mapDocuments'],current_expected_maps)
+            current_test_case.assertEqual(current_export_payload['mapRevisions'][current_map_path], 2)
             current_test_case.assertEqual(len(current_export_payload['assets']),len(current_seed_bundle['billboards']['assets']))
             current_test_case.assertEqual(current_api_client.post('/internal/v1/content/seed/bundle',json=current_seed_bundle).json(),current_seed_response.json())
             current_test_case.assertEqual(current_api_client.post('/internal/v1/content/seed/bundle',content=b'x'*(ASSET_SEED_MAXIMUM_BYTES+1)).status_code,413)
+
+    @unittest.skipUnless(os.environ.get('ASSET_TEST_WORKFLOW_ROOT'), '관리도구 HTTP 검증 저장소를 명시해야 합니다.')
+    def test_public_map_editor_save_with_automatic_ledger(current_test_case):
+        import shutil
+        import socket
+        import time
+        import uvicorn
+        from asset_service.ledger_publisher import export_committed_tables
+
+        if not os.environ.get('ASSET_TEST_SEED_FILE') or not os.environ.get('ASSET_TEST_LEDGER_SOURCE_ROOT'):
+            current_test_case.skipTest('실제 시드와 공개 에셋 원본이 필요합니다.')
+        AssetDatabaseMigrationTests.setUp(current_test_case)
+        apply_asset_migrations(current_test_case.current_database_connection)
+        current_seed_bundle = json.loads(Path(os.environ['ASSET_TEST_SEED_FILE']).read_text())
+        with current_test_case.open_asset_test_client() as current_api_client:
+            current_invalid_bundle = json.loads(json.dumps(current_seed_bundle))
+            current_invalid_bundle['registrations'][0]['sha256'] = 'invalid'
+            current_test_case.assertEqual(current_api_client.post('/internal/v1/content/seed/bundle', json=current_invalid_bundle).status_code, 422)
+            with current_test_case.open_runtime_connection() as current_database_connection:
+                current_test_case.assertEqual(current_database_connection.execute('SELECT count(*) AS count FROM content.asset_registrations').fetchone()['count'], 0)
+                current_test_case.assertEqual(current_database_connection.execute('SELECT count(*) AS count FROM content.image_versions').fetchone()['count'], 0)
+            current_seed_response = current_api_client.post('/internal/v1/content/seed/bundle', json=current_seed_bundle)
+            current_test_case.assertEqual(current_seed_response.status_code, 200, current_seed_response.text)
+            current_test_case.assertEqual(current_api_client.post('/internal/v1/content/seed/bundle', json=current_seed_bundle).json(), current_seed_response.json())
+            with current_test_case.open_runtime_connection() as current_database_connection:
+                current_test_case.assertEqual(current_database_connection.execute('SELECT count(*) AS count FROM content.asset_registrations').fetchone()['count'], len(current_seed_bundle['registrations']))
+        current_source_root = Path(os.environ['ASSET_TEST_LEDGER_SOURCE_ROOT']).resolve()
+        current_workflow_root = Path(os.environ['ASSET_TEST_WORKFLOW_ROOT']).resolve()
+        current_workflow_python = os.environ.get('ASSET_TEST_WORKFLOW_PYTHON', str(current_workflow_root / '.venv/bin/python'))
+        with tempfile.TemporaryDirectory() as current_directory_name:
+            current_asset_root = Path(current_directory_name) / 'slime-assets'
+            current_asset_root.mkdir()
+            for current_source_name in ('assets/maps', 'assets/billboards', 'assets/sprites', 'assets/characters', 'assets/versions'):
+                shutil.copytree(current_source_root / current_source_name, current_asset_root / current_source_name)
+            export_committed_tables(current_test_case.open_runtime_connection, current_asset_root)
+            current_lock_path = Path(current_directory_name) / 'public-consumer.lock.yaml'
+            subprocess.run([current_workflow_python, '-m', 'workflow.maintenance.create_map_consumer_lock',
+                            '--asset-root', str(current_asset_root), '--output', str(current_lock_path)],
+                           cwd=current_workflow_root, check=True, text=True)
+            with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as current_http_socket:
+                current_http_socket.bind(('127.0.0.1', 0))
+                current_http_socket.listen(128)
+                current_http_port = current_http_socket.getsockname()[1]
+                with patch.dict(os.environ, {'ASSET_SERVICE_ALLOWED_HOSTS': '127.0.0.1'}):
+                    current_server = uvicorn.Server(uvicorn.Config(
+                        create_asset_service(current_test_case.open_runtime_connection, current_asset_root), log_level='error', ws='none'))
+                    current_thread = threading.Thread(target=current_server.run, kwargs={'sockets': [current_http_socket]}, daemon=True)
+                    current_thread.start()
+                    try:
+                        current_start_deadline = time.monotonic() + 10
+                        while not current_server.started:
+                            if not current_thread.is_alive() or time.monotonic() > current_start_deadline:
+                                raise RuntimeError('격리 에셋 서버 시작 실패')
+                            time.sleep(0.05)
+                        current_program = '''import json, os, uuid, yaml
+from pathlib import Path
+from workflow.domains.map_assets.database_client import execute_content_api_request
+from workflow.domains.map_assets.database_snapshot import execute_content_snapshot_cycle
+from workflow.domains.map_assets.map_ledger_save import save_published_map_changes
+root = Path(os.environ['SLIME_ASSETS_ROOT'])
+assert execute_content_snapshot_cycle(None)['ledgerSynced']
+name = 'map_names/mist-lake.yaml'
+document = yaml.safe_load((root / 'assets/maps' / name).read_text())
+document['data']['ko'] = '공개 소비자 검증 호수'
+status = execute_content_api_request('GET', '/internal/v1/content/status')
+request = {'requestId': str(uuid.uuid4()), 'expectedGeneration': status['generation'],
+           'documents': [{'path': name, 'revision': 1, 'document': document}]}
+result = save_published_map_changes(root, 'mist-lake', request)
+assert result['saved'] and result['ledgerSynced'] and result['revisions'][name] == 2
+assert yaml.safe_load((root / 'assets/maps' / name).read_text()) == document
+print('public map editor save and automatic ledger passed')'''
+                        current_environment = dict(os.environ, SLIME_CONTENT_STORAGE='database',
+                            SLIME_ASSETS_ROOT=str(current_asset_root), SLIME_MAP_CONSUMER_LOCK=str(current_lock_path),
+                            SLIME_CONTENT_SERVICE_ORIGIN='http://127.0.0.1:' + str(current_http_port))
+                        current_result = subprocess.run([current_workflow_python, '-c', current_program], cwd=current_workflow_root,
+                            env=current_environment, capture_output=True, text=True, timeout=180)
+                        current_test_case.assertEqual(current_result.returncode, 0, current_result.stdout + current_result.stderr)
+                        current_test_case.assertFalse((Path(current_directory_name) / 'slime-server-private').exists())
+                    finally:
+                        current_server.should_exit = True
+                        current_thread.join(timeout=15)
+                        current_test_case.assertFalse(current_thread.is_alive(), '격리 에셋 서버 종료 실패')
 
     @unittest.skipUnless(os.environ.get('ASSET_TEST_WORKFLOW_ROOT'), '관리도구 HTTP 검증 저장소를 명시해야 합니다.')
     def test_building_management_recovers_lost_responses_over_http(current_test_case):

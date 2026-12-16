@@ -30,7 +30,7 @@ token 모드에서는 모든 경로에 `Authorization: Bearer <서비스 토큰>
 | GET `/billboards/{id}` | 속성·이미지 참조 조회 |
 | PATCH `/billboards/{id}` | expectedRevision·requestId 기반 속성 편집 |
 | POST `/seed/billboards` | 빌보드 최초 적재·동일 입력 재전송 |
-| POST `/seed/bundle` | 빈 DB에 빌보드·맵·선택 이펙트 원자 적재 |
+| POST `/seed/bundle` | 빈 DB에 빌보드·맵·이펙트와 등록부·스프라이트 참조를 원자 적재 |
 | GET `/effects` | 이펙트 원장 조회 |
 | POST `/effects` | 신규 이펙트 등록, ID·발광 연결 중복 방지 |
 | POST `/effects/reviewed` | 빌보드 리비전을 DB 트랜잭션에서 확인한 발광 등록 |
@@ -66,6 +66,8 @@ token 모드에서는 모든 경로에 `Authorization: Bearer <서비스 토큰>
 일괄 속성 편집은 에셋 ID·요청 ID 중복을 거절하고 한 항목 실패 시 같은 요청의 변경 전체를 롤백한다. 이미지 API는 등록 메타데이터를 저장하며 파일 업로드·이미지 생성은 수행하지 않는다. 같은 이미지 ID·버전의 내용을 바꿀 수 없으며 이전 버전도 보존한다. 폐기는 확인 시점의 세대를 다시 검사하여 빌보드를 비활성화하고 맵 배치와 문서 revision을 함께 변경한다. 이미지 원본은 삭제하지 않는다. 전체 게임 검증은 여전히 별도 전환 대상이다.
 
 초기 적재 경로(seed/bundle, seed/billboards, seed/maps)는 요청 본문 최대 16MiB, 일반 경로는 1MiB다. 프록시도 해당 크기를 수용하도록 설정한다. 공개 맵 루트 문서는 world-map.yaml(표시 배치), battlefield_encounters.yaml(전장 지형 매핑)만 명시적으로 허용한다. 몹 스폰 정의를 허용하는 예외가 아니다.
+
+전체 등록부를 포함하는 최초 적재 묶음은 `billboards`, `maps`, `effects`, `registrations`, `spriteTables`를 함께 전달한다. `spriteTables`에는 이미지 버전과 모든 스프라이트 공개 테이블의 행을 넣는다. 기존 빌보드 이미지와 같은 키의 내용이 다르거나 등록 항목의 참조가 빠지면 전체 트랜잭션이 롤백된다. 동일한 묶음 재요청은 최초 적재 영수증을 반환하며, 내용이 다른 재요청은 거절한다. 이전 형식의 빌보드·맵·선택 이펙트 묶음은 호환성을 위해 계속 허용하지만 등록부를 초기화하지 않으므로 자동 원장 발행에 필요한 전체 적재로 취급하지 않는다.
 
 현재 원장 검증은 관리도구의 기존 시드 생성기로 전달 JSON을 준비한 뒤 `ASSET_TEST_SEED_FILE`에 그 파일의 절대 경로를 지정해 격리 API 검사를 실행한다. 미지정 시 해당 검사는 건너뛰며 일반 fixture 검사만 수행한다. 테스트 자료는 원장 사본이며 공개 저장소에 추가하지 않는다.
 

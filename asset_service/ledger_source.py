@@ -74,8 +74,14 @@ class AssetLedgerSource:
             raise ValueError('공용 속성 원장 필드 오류')
         current_property_records = current_property_document['data']
         from asset_service.registrations import read_catalog
+        from asset_service.table_ledger import ACTOR_TABLE_NAMES, load_actor_tables, read_ledger_manifest
         current_ledger_source.read_ledger_bytes('ledger/manifest.yaml')
         current_registry_document = read_catalog(current_ledger_source.current_repository_root)
+        current_ledger_root = current_ledger_source.current_repository_root / 'ledger'
+        current_ledger_descriptors = read_ledger_manifest(current_ledger_root)
+        for current_ledger_file in {name for descriptor in current_ledger_descriptors.values() for name in descriptor['files']}:
+            current_ledger_source.read_ledger_bytes('ledger/' + current_ledger_file)
+        current_actor_tables = load_actor_tables(current_ledger_root, current_ledger_descriptors)
         if set(current_registry_document) != {'schema_version', 'assets'} or current_registry_document['schema_version'] != 1 or not isinstance(current_registry_document['assets'], list):
             raise ValueError('에셋 등록부 필드·버전·자료형 오류')
         current_registry_records = {}
@@ -149,4 +155,6 @@ class AssetLedgerSource:
                     effect['animationData'] = source['animationData']
         return {'billboards': current_billboard_bundle, 'maps': {'documents': current_map_documents,
             'buildingProperties': {current_asset_identifier: current_property_values for current_asset_identifier, current_property_values in current_property_records.items()
-                                   if current_asset_identifier not in current_billboard_identifiers}}, 'effects': current_effect_document['effects']}
+                                   if current_asset_identifier not in current_billboard_identifiers}}, 'effects': current_effect_document['effects'],
+            'registrations': current_registry_document['assets'],
+            'spriteTables': {name: list(current_actor_tables[name].values()) for name in sorted(ACTOR_TABLE_NAMES)}}
