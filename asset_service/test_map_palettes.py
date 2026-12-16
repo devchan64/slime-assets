@@ -65,3 +65,52 @@ class MapPaletteApiTests(unittest.TestCase):
             current_map_change['revision'] = 2
             current_request_payload.update(expectedGeneration=current_generation_number + 1, requestId='legacy-save')
             current_test_case.assertEqual(current_api_client.post(current_save_path, json=current_request_payload).status_code, 409)
+            current_map_change['preservePalette'] = True
+            current_map_document['data']['terrainRows'] = ['gp']
+            current_test_case.assertEqual(current_api_client.post(current_save_path, json=current_request_payload).status_code, 422)
+            current_map_document['data']['columns'] = 3
+            current_map_document['data']['terrainRows'] = ['ggg']
+            current_saved_response = current_api_client.post(current_save_path, json=current_request_payload)
+            current_test_case.assertEqual(current_saved_response.status_code, 200, current_saved_response.text)
+            current_usage_records = current_api_client.get(current_palette_path + '?id=land&version=1').json()['usage']
+            current_test_case.assertEqual(len(current_usage_records[current_document_path]['base.grass']), 3)
+
+    def test_moved_billboard_preserves_selected_alias(current_test_case):
+        from asset_service.content_map_documents import insert_map_document_records
+        from asset_service.content_map_store import save_content_map_documents
+        from asset_service.map_palettes import encode_map_palette_document
+        from asset_service.palette_store import read_map_palette_catalog, register_map_palette_version
+        current_document_path = 'city_layouts/garden.yaml'
+        current_object_record = dict(id='plant', kind='decoration', textureKey='test-grass', position=dict(column=0, row=0))
+        current_map_document = dict(managementId='map.garden', data=dict(terrainRows=['gg'], rows=1, columns=2,
+                                                                      objects=[current_object_record]))
+        current_tile_binding = dict(id='land', version=1)
+        current_plant_binding = dict(id='plants', version=1)
+        current_edit_document = encode_map_palette_document(current_map_document, 'city', {'g': 'grass'}, {
+            ('terrain', 'grass'): ('land', current_tile_binding, 'grass'),
+            ('billboard', 'test-grass'): ('plants', current_plant_binding, 'garden')})
+        with current_test_case.open_runtime_connection() as current_database_connection:
+            insert_map_document_records(current_database_connection, 'field_tiles/codes.yaml', dict(managementId='map.codes', data={'g':'grass'}))
+            insert_map_document_records(current_database_connection, current_document_path, current_map_document)
+            current_generation_number = read_map_palette_catalog(current_database_connection)['generation']
+            for current_palette_record in (
+                    dict(**current_tile_binding, kind='tile', entries=dict(grass=dict(layer='terrain', terrainId='grass'))),
+                    dict(**current_plant_binding, kind='billboard', entries=dict(
+                        wild=dict(textureKey='test-grass'), garden=dict(textureKey='test-grass')))):
+                current_generation_number = register_map_palette_version(current_database_connection,
+                    dict(expectedGeneration=current_generation_number, palette=current_palette_record))['generation']
+            current_attach_result = save_content_map_documents(current_database_connection, dict(requestId='attach',
+                expectedGeneration=current_generation_number, documents=[dict(path=current_document_path, revision=1,
+                    document=current_map_document, paletteDocument=current_edit_document)]))
+            current_object_record['position']['column'] = 1
+            current_move_request = dict(requestId='move', expectedGeneration=current_attach_result['generation'],
+                documents=[dict(path=current_document_path, revision=2, document=current_map_document, preservePalette=True)])
+            save_content_map_documents(current_database_connection, current_move_request)
+            current_usage_records = read_map_palette_catalog(current_database_connection, 'plants', 1)['usage'][current_document_path]
+            current_test_case.assertEqual(current_usage_records, {'plants.garden': [dict(
+                id='plant', layer='billboard', position=dict(column=1, row=0))]})
+            current_object_record['id'] = 'new-plant'
+            current_move_request.update(requestId='replace', expectedGeneration=current_attach_result['generation'] + 1)
+            current_move_request['documents'][0]['revision'] = 3
+            with current_test_case.assertRaisesRegex(ValueError, '하나로 결정'):
+                save_content_map_documents(current_database_connection, current_move_request)

@@ -147,3 +147,59 @@ def read_palette_terrain_codes(current_database_connection, current_map_kind):
     elif current_map_kind == 'battle':
         current_terrain_codes = dict(current_terrain_codes, r='rock', t='thicket', e='reed-bed', y='tree-base', R='dry-soil-branches')
     return current_terrain_codes
+
+
+def reconcile_palette_edit(current_database_connection, current_document_path, current_map_document):
+    """배치 ID와 좌표를 기준으로 기존 별칭을 보존하고 새 재료는 유일한 후보만 연결한다."""
+    from copy import deepcopy
+    from asset_service.map_palettes import MAP_GRID_BY_KIND, iterate_map_texture_slots
+
+    current_saved_row = current_database_connection.execute(
+        'SELECT document FROM content.map_palette_documents WHERE document_path=%s', (current_document_path,)).fetchone()
+    if not current_saved_row:
+        raise ContentRevisionConflict('편집할 팔레트 문서가 없습니다.')
+    current_previous_edit = current_saved_row['document']
+    current_map_kind = MAP_KIND_BY_DIRECTORY[str(PurePosixPath(current_document_path).parent)]
+    current_terrain_codes = read_palette_terrain_codes(current_database_connection, current_map_kind)
+    current_reference_choices = {}
+    for current_alias_name, current_binding_record in current_previous_edit['bindings'].items():
+        current_palette_row = current_database_connection.execute(
+            'SELECT document FROM content.palette_versions WHERE palette_id=%s AND palette_version=%s',
+            (current_binding_record['id'], current_binding_record['version'])).fetchone()
+        if not current_palette_row:
+            raise ValueError('연결된 팔레트 버전이 없습니다.')
+        for current_entry_name, current_entry_data in current_palette_row['document']['entries'].items():
+            current_layer_name = current_entry_data.get('layer', 'billboard')
+            current_asset_key = current_entry_data.get('terrainId', current_entry_data.get('textureKey'))
+            current_reference_choices.setdefault((current_layer_name, current_asset_key), []).append(
+                current_alias_name + '.' + current_entry_name)
+
+    def resolve_existing_reference(current_layer_name, current_asset_key, current_previous_reference):
+        current_matching_entries = current_reference_choices.get((current_layer_name, current_asset_key), [])
+        if current_previous_reference in current_matching_entries:
+            return current_previous_reference
+        if len(current_matching_entries) != 1:
+            raise ValueError('연결된 팔레트에서 항목을 하나로 결정할 수 없습니다: ' + str(current_asset_key))
+        return current_matching_entries[0]
+
+    def identify_texture_slot(current_layer_name, current_target_record):
+        if 'id' in current_target_record:
+            return current_layer_name, current_target_record['id']
+        current_cell_position = current_target_record.get('position', {})
+        return current_layer_name, current_cell_position.get('column'), current_cell_position.get('row')
+
+    current_previous_slots = {identify_texture_slot(current_layer_name, current_target_record): current_target_record[current_reference_field]
+        for current_target_record, _, current_reference_field, current_layer_name in
+        iterate_map_texture_slots(current_previous_edit['document']['data'])}
+    current_edit_document = deepcopy(current_map_document)
+    current_map_data = current_edit_document['data']
+    current_terrain_legend = {}
+    for current_grid_code in sorted(set(''.join(current_map_data[MAP_GRID_BY_KIND[current_map_kind]]))):
+        current_terrain_legend[current_grid_code] = resolve_existing_reference(
+            'terrain', current_terrain_codes.get(current_grid_code), current_previous_edit['terrainLegend'].get(current_grid_code))
+    for current_target_record, current_texture_field, current_reference_field, current_layer_name in iterate_map_texture_slots(current_map_data):
+        current_slot_key = identify_texture_slot(current_layer_name, current_target_record)
+        current_target_record[current_reference_field] = resolve_existing_reference(
+            current_layer_name, current_target_record.pop(current_texture_field, None), current_previous_slots.get(current_slot_key))
+    return dict(schemaVersion=2, bindings=current_previous_edit['bindings'], terrainLegend=current_terrain_legend,
+                document=current_edit_document)

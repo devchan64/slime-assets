@@ -3,7 +3,7 @@ import hashlib
 import json
 import re
 from psycopg.types.json import Jsonb
-from asset_service.palette_store import validate_palette_map_change
+from asset_service.palette_store import reconcile_palette_edit, validate_palette_map_change
 from asset_service.content_asset_store import ContentRevisionConflict
 from asset_service.content_map_documents import insert_map_document_records, read_map_document_records, split_map_document_records, validate_public_map_path, validate_battlefield_registered_objects
 
@@ -45,13 +45,20 @@ def save_content_map_documents(current_database_connection,current_request_paylo
     current_after_records={}
     current_revision_records={}
     for current_change_record in current_document_changes:
-        if not isinstance(current_change_record,dict) or set(current_change_record) not in ({'path','revision','document'}, {'path','revision','document','paletteDocument'}):raise ValueError('맵 변경 필드 오류')
+        current_required_fields = {'path', 'revision', 'document'}
+        if (not isinstance(current_change_record, dict) or set(current_change_record) not in (
+                current_required_fields, current_required_fields | {'paletteDocument'}, current_required_fields | {'preservePalette'})
+                or current_change_record.get('preservePalette', True) is not True):
+            raise ValueError('맵 변경 필드 오류')
         current_document_path=current_change_record['path']
         validate_public_map_path(current_document_path)
         if current_document_path in current_before_records:raise ValueError('맵 문서 중복')
         current_old_record=current_database_connection.execute('SELECT *, EXISTS(SELECT 1 FROM content.map_palette_documents p WHERE p.document_path=map_documents.document_path) AS has_palette FROM content.map_documents WHERE document_path=%s FOR UPDATE',(current_document_path,)).fetchone()
         if current_old_record is None or type(current_change_record['revision']) is not int or current_old_record['document_revision']!=current_change_record['revision']:
             raise ContentRevisionConflict('맵 문서 revision 불일치: '+current_document_path)
+        if current_old_record.get('has_palette') and current_change_record.get('preservePalette'):
+            current_change_record = dict(current_change_record, paletteDocument=reconcile_palette_edit(
+                current_database_connection, current_document_path, current_change_record['document']))
         if 'paletteDocument' in current_change_record:
             validate_palette_map_change(current_database_connection, current_change_record)
             current_palette_edits[current_document_path] = current_change_record['paletteDocument']
