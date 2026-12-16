@@ -1,36 +1,4 @@
-managementId: config.terrain.battlefields.wind-hills-field-2
 data:
-  columns: 12
-  rows: 12
-  terrainMovementVersion: 2
-  elevations:
-  - '000011100000'
-  - '001111111000'
-  - '011112111100'
-  - '011222221100'
-  - '011222221100'
-  - '112222222110'
-  - '112222222110'
-  - '112222222110'
-  - '112222222110'
-  - '112222222110'
-  - '011222221100'
-  - '011222221100'
-  name: 바람 구릉 · 열린 바람 구릉 2
-  description: 바람에 눕는 풀이 자라는 열린 구릉이다.
-  terrain:
-  - AAAAAAAAAAAA
-  - AAAAAAAAAAAA
-  - AAAAAAAAAAAA
-  - AAAAAAAAAAAA
-  - AAAAAAAAAAAA
-  - AAAAAAAAAAAA
-  - AAAAAAAAAAAA
-  - AAAAAAAAAAAA
-  - AAAAAAAAAAAA
-  - AAAAAAAAAAAA
-  - AAAAAAAAAAAA
-  - AAAAAAAAAAAA
   allySpawns:
   - - 1
     - 3
@@ -48,6 +16,21 @@ data:
     - 5
   - - 2
     - 6
+  columns: 12
+  description: 바람에 눕는 풀이 자라는 열린 구릉이다.
+  elevations:
+  - '000011100000'
+  - '001111111000'
+  - '011112111100'
+  - '011222221100'
+  - '011222221100'
+  - '112222222110'
+  - '112222222110'
+  - '112222222110'
+  - '112222222110'
+  - '112222222110'
+  - '011222221100'
+  - '011222221100'
   enemySpawns:
   - - 10
     - 8
@@ -65,7 +48,7 @@ data:
     - 6
   - - 9
     - 5
-  obstacleLayout: explicit
+  name: 바람 구릉 · 열린 바람 구릉 2
   objects:
   - id: wind-scenery-1
     kind: decoration
@@ -82,8 +65,8 @@ data:
   - id: wind-scenery-3
     kind: decoration
     position:
-      column: 10
-      row: 2
+      column: 8
+      row: 3
     textureKey: town-saltford-wind-bent-sedge-v1
   - id: wind-scenery-4
     kind: decoration
@@ -103,3 +86,20 @@ data:
       column: 10
       row: 11
     textureKey: wind-hills-windswept-grass-v1
+  obstacleLayout: explicit
+  rows: 12
+  terrain:
+  - AAAAAAAAAAAA
+  - AAAAAAAAAAAA
+  - AAAAAAAAAAAA
+  - AAAAAAAAAAAA
+  - AAAAAAAAAAAA
+  - AAAAAAAAAAAA
+  - AAAAAAAAAAAA
+  - AAAAAAAAAAAA
+  - AAAAAAAAAAAA
+  - AAAAAAAAAAAA
+  - AAAAAAAAAAAA
+  - AAAAAAAAAAAA
+  terrainMovementVersion: 2
+managementId: config.terrain.battlefields.wind-hills-field-2
