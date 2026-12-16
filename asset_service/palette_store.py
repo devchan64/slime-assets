@@ -81,3 +81,45 @@ def read_map_palette_catalog(current_database_connection, current_palette_identi
     if read_content_generation_state(current_database_connection)['generation'] != current_generation_number:
         raise ContentRevisionConflict('팔레트 조회 중 콘텐츠 세대가 변경되었습니다.')
     return dict(generation=current_generation_number, palettes=current_palette_records, usage=current_map_usage)
+
+
+def validate_palette_map_change(current_database_connection, current_change_record):
+    """기존 관리도구가 검증한 실행 문서와 DB 팔레트로 복원한 문서가 같아야 한다."""
+    import re
+    from asset_service.map_palettes import expand_map_palette_document
+
+    current_document_path = current_change_record['path']
+    current_map_kind = MAP_KIND_BY_DIRECTORY.get(str(PurePosixPath(current_document_path).parent))
+    current_edit_record = current_change_record['paletteDocument']
+    if not current_map_kind or not isinstance(current_edit_record, dict) or not isinstance(current_edit_record.get('bindings'), dict):
+        raise ValueError('팔레트 적용 대상 또는 참조 형식 오류')
+    current_registered_layers = read_palette_registration_layers(current_database_connection)
+    current_palette_versions = {}
+    for current_alias_name, current_binding_record in current_edit_record['bindings'].items():
+        if (not isinstance(current_alias_name, str) or not re.fullmatch(r'[a-z][a-z0-9_-]*', current_alias_name)
+                or not isinstance(current_binding_record, dict) or set(current_binding_record) != {'id', 'version'}
+                or not isinstance(current_binding_record['id'], str) or type(current_binding_record['version']) is not int):
+            raise ValueError('팔레트 별칭 또는 버전 오류')
+        current_version_key = (current_binding_record['id'], current_binding_record['version'])
+        current_version_row = current_database_connection.execute(
+            'SELECT document FROM content.palette_versions WHERE palette_id=%s AND palette_version=%s',
+            current_version_key).fetchone()
+        if not current_version_row:
+            raise ValueError('등록되지 않은 팔레트 버전')
+        validate_palette_version_record(current_version_row['document'], current_registered_layers)
+        current_palette_versions[current_version_key] = current_version_row['document']
+    # 편집 범례의 의미만 확인한다. 실제 통행·비용은 게임 서버가 판정한다.
+    current_terrain_codes = read_map_document_records(current_database_connection, 'field_tiles/codes.yaml')['data']
+    if current_map_kind == 'city':
+        current_terrain_codes = dict(d='dry-soil-branches', s='stone', g='grass', p='paving', w='water',
+                                     h='shallow-water', q='deep-water', r='reed-bed', v='gravel', b='boulder')
+    elif current_map_kind == 'battle':
+        current_terrain_codes = dict(current_terrain_codes, r='rock', t='thicket', e='reed-bed', y='tree-base', R='dry-soil-branches')
+    try:
+        current_expanded_document = expand_map_palette_document(current_edit_record, current_map_kind,
+                                                               current_terrain_codes, current_palette_versions)
+    except (KeyError, TypeError, AttributeError) as current_input_error:
+        raise ValueError('팔레트 편집 문서 구조 오류') from current_input_error
+    from asset_service.registrations import canonical
+    if canonical(current_expanded_document) != canonical(current_change_record['document']):
+        raise ValueError('팔레트 복원 결과와 실행 맵이 다릅니다.')

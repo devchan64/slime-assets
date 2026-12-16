@@ -277,6 +277,21 @@ def create_asset_service(current_connection_factory=None, current_ledger_root=No
         except Exception as error:
             raise HTTPException(status_code=503, detail='등록 커밋 완료, 원장 발행 재시도 중') from error
 
+    @current_service_application.get('/internal/v1/content/map-palette-document')
+    def read_asset_palette_document(current_document_path: Annotated[str, Query(alias='path')]):
+        from asset_service.content_map_documents import validate_public_map_path
+        validate_public_map_path(current_document_path)
+        with current_connection_factory() as current_database_connection:
+            current_document_row = current_database_connection.execute(
+                """SELECT g.current_generation,m.document_revision,p.document
+                   FROM content.map_documents m CROSS JOIN content.generations g
+                   LEFT JOIN content.map_palette_documents p ON p.document_path=m.document_path
+                   WHERE g.singleton AND m.document_path=%s""", (current_document_path,)).fetchone()
+            if current_document_row is None:
+                raise HTTPException(status_code=404, detail='맵 문서가 없습니다.')
+            return dict(generation=current_document_row['current_generation'], revision=current_document_row['document_revision'],
+                        paletteDocument=current_document_row['document'])
+
     @current_service_application.get('/internal/v1/content/map-palettes')
     def read_asset_map_palettes(current_palette_identifier: Annotated[str | None, Query(alias='id')]=None,
                                 current_palette_version: Annotated[int | None, Query(alias='version', ge=1)]=None):

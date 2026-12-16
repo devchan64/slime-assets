@@ -3,8 +3,9 @@ import hashlib
 import json
 import re
 from psycopg.types.json import Jsonb
+from asset_service.palette_store import validate_palette_map_change
 from asset_service.content_asset_store import ContentRevisionConflict
-from asset_service.content_map_documents import insert_map_document_records, read_map_document_records, split_map_document_records, validate_public_map_path
+from asset_service.content_map_documents import insert_map_document_records, read_map_document_records, split_map_document_records, validate_public_map_path, validate_battlefield_registered_objects
 
 
 def read_content_map_receipt(current_database_connection,current_request_identifier,current_expected_hash):
@@ -39,17 +40,23 @@ def save_content_map_documents(current_database_connection,current_request_paylo
         raise ContentRevisionConflict('맵 또는 공용 에셋 속성이 변경되었습니다. 다시 검증하세요.')
     current_document_changes=current_request_payload['documents']
     if not isinstance(current_document_changes,list) or not 1<=len(current_document_changes)<=10:raise ValueError('맵 문서 변경 수 오류')
+    current_palette_edits = {}
     current_before_records={}
     current_after_records={}
     current_revision_records={}
     for current_change_record in current_document_changes:
-        if not isinstance(current_change_record,dict) or set(current_change_record)!={'path','revision','document'}:raise ValueError('맵 변경 필드 오류')
+        if not isinstance(current_change_record,dict) or set(current_change_record) not in ({'path','revision','document'}, {'path','revision','document','paletteDocument'}):raise ValueError('맵 변경 필드 오류')
         current_document_path=current_change_record['path']
         validate_public_map_path(current_document_path)
         if current_document_path in current_before_records:raise ValueError('맵 문서 중복')
-        current_old_record=current_database_connection.execute('SELECT * FROM content.map_documents WHERE document_path=%s FOR UPDATE',(current_document_path,)).fetchone()
+        current_old_record=current_database_connection.execute('SELECT *, EXISTS(SELECT 1 FROM content.map_palette_documents p WHERE p.document_path=map_documents.document_path) AS has_palette FROM content.map_documents WHERE document_path=%s FOR UPDATE',(current_document_path,)).fetchone()
         if current_old_record is None or type(current_change_record['revision']) is not int or current_old_record['document_revision']!=current_change_record['revision']:
             raise ContentRevisionConflict('맵 문서 revision 불일치: '+current_document_path)
+        if 'paletteDocument' in current_change_record:
+            validate_palette_map_change(current_database_connection, current_change_record)
+            current_palette_edits[current_document_path] = current_change_record['paletteDocument']
+        elif current_old_record.get('has_palette'):
+            raise ContentRevisionConflict('팔레트 참조가 필요한 맵입니다. 편집 문서를 다시 조회하세요.')
         current_document_record=current_change_record['document']
         split_map_document_records(current_document_path,current_document_record)
         current_before_record=read_map_document_records(current_database_connection,current_document_path)
@@ -69,6 +76,18 @@ def save_content_map_documents(current_database_connection,current_request_paylo
         current_revision_records[current_document_path]=current_change_record['revision']+1
     from asset_service.terrain_effects import validate_terrain_effect_records
     for current_document_path, current_document_record in current_after_records.items():
+        if current_document_path.startswith('terrain/battlefields/'):
+            current_registered_rows = current_database_connection.execute('''SELECT b.asset_id,b.retired,
+                p.footprint_columns,p.footprint_rows,p.blocks_movement FROM content.billboard_assets b
+                LEFT JOIN content.billboard_properties p ON p.asset_id=b.asset_id''').fetchall()
+            validate_battlefield_registered_objects(current_document_record,
+                {current_asset_record['asset_id']: current_asset_record for current_asset_record in current_registered_rows})
+            # 구조 검사에서 허용한 최대 크기 대신 등록된 실제 점유 범위로 차단 좌표를 재검증한다.
+            current_registered_footprints = {
+                current_asset_record['asset_id']: (current_asset_record['footprint_columns'], current_asset_record['footprint_rows'])
+                for current_asset_record in current_registered_rows if current_asset_record['footprint_columns'] is not None
+            }
+            split_map_document_records(current_document_path, current_document_record, current_registered_footprints)
         if current_document_path.startswith('terrain/maps/'):
             current_map_data = current_document_record['data']
             from asset_service.terrain_ambient import validate_terrain_ambient_tint
@@ -93,6 +112,11 @@ def save_content_map_documents(current_database_connection,current_request_paylo
         insert_map_document_records(current_database_connection,current_document_path,current_document_record)
         current_database_connection.execute('UPDATE content.map_documents SET document_revision=%s WHERE document_path=%s',
             (current_revision_records[current_document_path],current_document_path))
+    for current_document_path, current_edit_record in current_palette_edits.items():
+        current_database_connection.execute(
+            """INSERT INTO content.map_palette_documents(document_path,document) VALUES(%s,%s)
+               ON CONFLICT(document_path) DO UPDATE SET document=EXCLUDED.document""",
+            (current_document_path, Jsonb(current_edit_record)))
     current_next_generation=current_generation_record['current_generation']+1
     current_response_record={'saved':True,'generation':current_next_generation,'revisions':current_revision_records,'snapshot':'pending'}
     current_database_connection.execute('UPDATE content.generations SET current_generation=%s WHERE singleton=true',(current_next_generation,))

@@ -1,13 +1,37 @@
 """원장 배치 계약과 로컬 재시작 대상 확인."""
 from pathlib import Path
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
-from asset_service.content_map_documents import split_map_document_records
+from asset_service.content_map_documents import split_map_document_records, validate_battlefield_registered_objects
 from scripts import stop_asset_server
 
 
 class StartupGuardTests(unittest.TestCase):
+    def test_battlefield_registered_scenery_contract(current_test_case):
+        current_object_record = dict(id='fern', kind='decoration', textureKey='fern', position=dict(column=2, row=1))
+        current_document_record = dict(data=dict(columns=4, rows=3, terrain=['gggg'] * 3, obstacleLayout='explicit',
+            allySpawns=[[0,0],[1,0],[0,1],[1,1]], enemySpawns=[[3,2],[2,2],[3,1],[2,1]], objects=[current_object_record]))
+        current_property_record = dict(retired=False, footprint_columns=2, footprint_rows=1, blocks_movement=False)
+        current_property_catalog = {'fern': current_property_record}
+        validate_battlefield_registered_objects(current_document_record, current_property_catalog)
+        for current_change_values in (dict(retired=True), dict(footprint_columns=None),
+                                      dict(footprint_columns=3), dict(blocks_movement=True)):
+            with current_test_case.subTest(change=current_change_values):
+                with current_test_case.assertRaises(ValueError):
+                    validate_battlefield_registered_objects(current_document_record,
+                        {'fern': current_property_record | current_change_values})
+        with current_test_case.assertRaises(ValueError):
+            validate_battlefield_registered_objects(current_document_record, {})
+        with current_test_case.assertRaisesRegex(ValueError, '지형과 필드 크기 불일치'):
+            validate_battlefield_registered_objects({'data': current_document_record['data'] | {'terrain': ['gggg']}}, current_property_catalog)
+        for current_invalid_values in (dict(obstacleLayout='automatic'), dict(bridges=[{}]), dict(enemySpawns=[[3,2],[2,2],[3,1],[0,2]])):
+            with current_test_case.subTest(change=current_invalid_values), current_test_case.assertRaises(ValueError):
+                validate_battlefield_registered_objects({'data': current_document_record['data'] | current_invalid_values}, current_property_catalog)
+        current_object_record['role'] = 'obstacle'
+        validate_battlefield_registered_objects(current_document_record,
+            {'fern': current_property_record | {'blocks_movement': True}})
+
     def test_battlefield_object_metadata(current_test_case):
         current_document_path = 'terrain/battlefields/example.yaml'
         current_object_record = dict(id='rock', kind='decoration', textureKey='rock',
@@ -35,6 +59,50 @@ class StartupGuardTests(unittest.TestCase):
         split_map_document_records('terrain/battlefields/gate.yaml',current_document_record,{'gate':(3,2)})
         with current_test_case.assertRaises(ValueError):
             split_map_document_records('terrain/battlefields/gate.yaml',current_document_record,{'gate':(2,2)})
+
+    def test_map_save_rejects_blocked_cells_outside_registered_footprint(current_test_case):
+        from asset_service.content_map_store import save_content_map_documents
+
+        current_document_path = 'terrain/battlefields/example.yaml'
+        current_document_record = {'managementId': 'example', 'data': {
+            'columns': 4, 'rows': 3, 'terrain': ['bbbb'] * 3, 'obstacleLayout': 'explicit',
+            'allySpawns': [[0,0],[1,0],[0,1],[1,1]], 'enemySpawns': [[3,2],[2,2],[3,1],[2,1]],
+            'objects': [{'id': 'rock', 'kind': 'decoration', 'textureKey': 'rock',
+                'position': {'column': 0, 'row': 0}, 'role': 'obstacle', 'blockedCells': [[0,0],[1,0]]}]}}
+        current_request_record = {'requestId': 'footprint-check', 'expectedGeneration': 1,
+            'documents': [{'path': current_document_path, 'revision': 1, 'document': current_document_record}]}
+        current_database_connection = Mock()
+        def execute_database_query(current_query_text, *current_query_parameters):
+            current_query_result = Mock()
+            if 'content.generations' in current_query_text:
+                current_query_result.fetchone.return_value = {'current_generation': 1}
+            elif 'content.change_receipts' in current_query_text:
+                current_query_result.fetchone.return_value = None
+            elif 'content.map_documents' in current_query_text:
+                current_query_result.fetchone.return_value = {'management_id': 'example', 'document_revision': 1}
+            elif 'content.billboard_assets' in current_query_text:
+                current_query_result.fetchall.return_value = [{'asset_id': 'rock', 'retired': False,
+                    'footprint_columns': 1, 'footprint_rows': 1, 'blocks_movement': True}]
+            else:
+                current_test_case.fail('검증 전에 DB 변경을 시도했습니다: ' + current_query_text)
+            return current_query_result
+        current_database_connection.execute.side_effect = execute_database_query
+        with patch('asset_service.content_map_store.read_map_document_records', return_value=current_document_record):
+            with current_test_case.assertRaisesRegex(ValueError, '잘못된 차단 좌표'):
+                save_content_map_documents(current_database_connection, current_request_record)
+
+    def test_battlefield_obstacles_cannot_share_blocked_cells(current_test_case):
+        current_first_object = dict(id='first-rock', kind='decoration', textureKey='rock',
+            position=dict(column=0, row=0), role='obstacle', blockedCells=[[0, 0], [1, 0]])
+        current_second_object = dict(id='second-rock', kind='decoration', textureKey='rock',
+            position=dict(column=1, row=0), role='obstacle', blockedCells=[[1, 0]])
+        current_document_record = dict(managementId='example', data=dict(
+            terrain=['bb'], obstacleLayout='explicit', objects=[current_first_object, current_second_object]))
+        with current_test_case.assertRaisesRegex(ValueError, '다른 장애물과 차단 좌표 중복'):
+            split_map_document_records('terrain/battlefields/example.yaml', current_document_record, {'rock': (2, 1)})
+        current_first_object['blockedCells'] = [[0, 0]]
+        current_test_case.assertEqual(len(split_map_document_records(
+            'terrain/battlefields/example.yaml', current_document_record, {'rock': (2, 1)})[4]), 2)
 
     def test_refuse_changed_or_ambiguous_listener(current_test_case):
         for current_process_list in ([], [23, 24], [24]):

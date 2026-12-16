@@ -14,6 +14,49 @@ PUBLIC_MAP_ROOT_DOCUMENTS = frozenset(('world-map.yaml', 'battlefield_encounters
 PUBLIC_MAP_DOCUMENT_ROOTS = frozenset(('map_names','field_tiles','map_spawns','city_layouts','field_waypoints','terrain'))
 
 
+def validate_battlefield_registered_objects(current_document_record, current_registered_properties):
+    """서버가 사용하는 공용 속성으로 편집 배치의 통행 역할과 점유 범위를 확인한다."""
+    current_field_data = current_document_record['data']
+    current_column_count, current_row_count = current_field_data.get('columns'), current_field_data.get('rows')
+    if type(current_column_count) is not int or type(current_row_count) is not int or current_column_count <= 0 or current_row_count <= 0:
+        raise ValueError('전투필드 크기 오류')
+    current_terrain_rows = current_field_data.get('terrain')
+    if (not isinstance(current_terrain_rows, list) or len(current_terrain_rows) != current_row_count
+            or any(not isinstance(current_terrain_row, str) or len(current_terrain_row) != current_column_count
+                   for current_terrain_row in current_terrain_rows)):
+        raise ValueError('전투필드 지형과 필드 크기 불일치')
+    if current_field_data.get('obstacleLayout') != 'explicit' or current_field_data.get('bridges'):
+        raise ValueError('전투필드에는 명시적 장애물 배치가 필요하며 교량은 사용할 수 없습니다.')
+    current_spawn_positions = []
+    for current_spawn_name in ('allySpawns', 'enemySpawns'):
+        current_spawn_records = current_field_data.get(current_spawn_name)
+        if (not isinstance(current_spawn_records, list) or len(current_spawn_records) < 4
+                or any(not isinstance(current_position, list) or len(current_position) != 2
+                       or any(type(current_axis) is not int or current_axis < 0 for current_axis in current_position)
+                       or current_position[0] >= current_column_count or current_position[1] >= current_row_count
+                       for current_position in current_spawn_records)):
+            raise ValueError('전투필드 스폰 후보 오류: ' + current_spawn_name)
+        current_spawn_positions.append({tuple(current_position) for current_position in current_spawn_records})
+        if len(current_spawn_positions[-1]) != len(current_spawn_records):
+            raise ValueError('전투필드 스폰 후보 중복')
+    current_ally_positions, current_enemy_positions = current_spawn_positions
+    if (current_ally_positions & current_enemy_positions or
+            {(current_column_count - 1 - current_column, current_row_count - 1 - current_row)
+             for current_column, current_row in current_ally_positions} != current_enemy_positions):
+        raise ValueError('전투필드 스폰 후보는 180도 회전 대칭이어야 합니다.')
+    for current_object_record in current_field_data.get('objects', []):
+        current_texture_key = current_object_record.get('textureKey')
+        current_properties = current_registered_properties.get(current_texture_key)
+        if not current_properties or current_properties['retired'] or current_properties['footprint_columns'] is None:
+            raise ValueError('전투필드에 활성 등록 빌보드와 공용 속성이 필요합니다: ' + str(current_texture_key))
+        current_position = current_object_record['position']
+        if (current_position['column'] + current_properties['footprint_columns'] > current_column_count
+                or current_position['row'] + current_properties['footprint_rows'] > current_row_count):
+            raise ValueError('전투필드 빌보드 점유 범위가 필드를 벗어났습니다: ' + current_texture_key)
+        if current_object_record.get('role', 'scenery') == 'scenery' and current_properties['blocks_movement']:
+            raise ValueError('전투필드 통행 장식은 이동 차단 빌보드를 사용할 수 없습니다: ' + current_texture_key)
+
+
 def validate_public_map_path(current_document_path):
     if not isinstance(current_document_path, str) or not current_document_path:
         raise ValueError('맵 문서 경로는 문자열이어야 합니다.')
@@ -89,6 +132,7 @@ def split_map_document_records(current_document_path,current_document_record,cur
     if not isinstance(current_object_values,list):raise ValueError('맵 objects는 목록이어야 합니다.')
     current_object_records=[]
     current_object_identifiers=set()
+    current_linked_blocked_cells=set()
     for current_object_index,current_object_record in enumerate(current_object_values):
         if not isinstance(current_object_record,dict) or MAP_SHARED_PROPERTY_FIELDS & current_object_record.keys():
             raise ValueError('맵별 공용 속성 재정의 금지')
@@ -119,6 +163,11 @@ def split_map_document_records(current_document_path,current_document_record,cur
                 raise ValueError('맵 배치 좌표가 격자 범위를 벗어났습니다.')
         if 'role' in current_object_record or 'blockedCells' in current_object_record:
             validate_battlefield_object_cells(current_object_record, current_document_data, current_grid_formats, current_object_context, current_footprint_sizes)
+            if current_object_record.get('role') == 'obstacle':
+                current_object_blocked_cells = {tuple(current_cell) for current_cell in current_object_record['blockedCells']}
+                if current_linked_blocked_cells & current_object_blocked_cells:
+                    raise ValueError(f'{current_object_context} 다른 장애물과 차단 좌표 중복')
+                current_linked_blocked_cells.update(current_object_blocked_cells)
         current_object_metadata={current_field_name:current_field_value for current_field_name,current_field_value in current_object_record.items() if current_field_name not in ('id','position','textureKey')}
         current_object_records.append((current_object_identifier,current_object_index,current_object_record.get('textureKey'),
             current_position_record['column'],current_position_record['row'],current_object_metadata))
