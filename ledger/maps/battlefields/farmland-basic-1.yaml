@@ -1,0 +1,115 @@
+terrain/battlefields/farmland-basic-1.yaml:
+  data:
+    allySpawns:
+    - - 1
+      - 3
+    - - 1
+      - 4
+    - - 1
+      - 5
+    - - 1
+      - 6
+    - - 2
+      - 3
+    - - 2
+      - 4
+    - - 2
+      - 5
+    - - 2
+      - 6
+    columns: 12
+    description: 농경지 공용 전투필드. 곡식 포대와 곡식단의 지면과 등록된 장식이 배치되어 있다.
+    elevations:
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    enemySpawns:
+    - - 10
+      - 8
+    - - 10
+      - 7
+    - - 10
+      - 6
+    - - 10
+      - 5
+    - - 9
+      - 8
+    - - 9
+      - 7
+    - - 9
+      - 6
+    - - 9
+      - 5
+    name: 농경지 · 곡식 포대와 곡식단
+    objects:
+    - blockedCells:
+      - - 5
+        - 1
+      id: farmland-obstacle-1
+      kind: decoration
+      position:
+        column: 5
+        row: 1
+      role: obstacle
+      textureKey: town-grain-sacks-v1
+    - blockedCells:
+      - - 7
+        - 8
+      id: farmland-obstacle-2
+      kind: decoration
+      position:
+        column: 7
+        row: 8
+      role: obstacle
+      textureKey: town-straw-sheaves-v1
+    - id: farmland-scenery-1
+      kind: decoration
+      position:
+        column: 1
+        row: 2
+      textureKey: granary-flats-ripe-wheat-v1
+    - id: farmland-scenery-2
+      kind: decoration
+      position:
+        column: 6
+        row: 0
+      textureKey: town-grainstead-white-field-daisy-v1
+    - id: farmland-scenery-3
+      kind: decoration
+      position:
+        column: 10
+        row: 1
+      textureKey: dry-grass-v1
+    - id: farmland-scenery-4
+      kind: decoration
+      position:
+        column: 11
+        row: 10
+      textureKey: granary-flats-ripe-wheat-v1
+    obstacleLayout: explicit
+    rows: 12
+    terrain:
+    - EEEEEEEEEEEE
+    - EDDDDbDEDDDD
+    - EDDDDDDEDDDD
+    - EDDDDDDEDDDD
+    - EDDDDDDEDDDD
+    - EEEEEEEEEEEE
+    - EDDDDDDEDDDD
+    - EDDDDDDDDDDD
+    - EDDDDDDbDDDD
+    - EDDDDDDEDDDD
+    - EDDDDDDEDDDD
+    - EDDDDDDEDDDD
+    terrainMovementVersion: 2
+  managementId: config.terrain.battlefields.farmland-basic-1
+  revision: 3

@@ -1,0 +1,111 @@
+terrain/battlefields/old-orchard-field-7.yaml:
+  data:
+    allySpawns:
+    - - 1
+      - 3
+    - - 1
+      - 4
+    - - 1
+      - 5
+    - - 1
+      - 6
+    - - 2
+      - 3
+    - - 2
+      - 4
+    - - 2
+      - 5
+    - - 2
+      - 6
+    columns: 12
+    description: 과수원 길에 인접한 마른 관목을 돌아간다.
+    elevations:
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    enemySpawns:
+    - - 10
+      - 8
+    - - 10
+      - 7
+    - - 10
+      - 6
+    - - 10
+      - 5
+    - - 9
+      - 8
+    - - 9
+      - 7
+    - - 9
+      - 6
+    - - 9
+      - 5
+    name: 묵은 과수원 · 과수원 길가 수풀 7
+    objects:
+    - blockedCells:
+      - - 4
+        - 4
+      id: orchard-obstacle-1
+      kind: decoration
+      position:
+        column: 4
+        row: 4
+      role: obstacle
+      textureKey: orchard-chunky-dryshrub-v1
+    - id: orchard-scenery-1
+      kind: decoration
+      position:
+        column: 1
+        row: 2
+      textureKey: fallen-leaves-v1
+    - id: orchard-scenery-2
+      kind: decoration
+      position:
+        column: 9
+        row: 2
+      textureKey: fallen-apples-v1
+    - id: orchard-scenery-3
+      kind: decoration
+      position:
+        column: 10
+        row: 1
+      textureKey: orchard-chunky-flower-v1
+    - id: orchard-scenery-4
+      kind: decoration
+      position:
+        column: 1
+        row: 9
+      textureKey: ivy-clump-v1
+    - id: orchard-scenery-5
+      kind: decoration
+      position:
+        column: 8
+        row: 10
+      textureKey: clover-clump-v1
+    obstacleLayout: explicit
+    rows: 12
+    terrain:
+    - llmmmHHmlllm
+    - mmmmlHHlllll
+    - mllllHHlllll
+    - lllllHHllmml
+    - llmmtHHlllmm
+    - mmmmmmHHlllm
+    - mlllllHHmlll
+    - llllllHHmmll
+    - llmmllHHlmmm
+    - mmmmmmHHllmm
+    - mllllHHlllll
+    - lllllHHmllll
+    terrainMovementVersion: 2
+  managementId: config.terrain.battlefields.old-orchard-field-7
+  revision: 5

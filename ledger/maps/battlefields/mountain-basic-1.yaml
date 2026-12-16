@@ -1,0 +1,115 @@
+terrain/battlefields/mountain-basic-1.yaml:
+  data:
+    allySpawns:
+    - - 1
+      - 3
+    - - 1
+      - 4
+    - - 1
+      - 5
+    - - 1
+      - 6
+    - - 2
+      - 3
+    - - 2
+      - 4
+    - - 2
+      - 5
+    - - 2
+      - 6
+    columns: 12
+    description: 산악·구릉 공용 전투필드. 은빛 관목과 바위의 지면과 등록된 장식이 배치되어 있다.
+    elevations:
+    - '001122221100'
+    - '001122221100'
+    - '001122221100'
+    - '001122221100'
+    - '001122221100'
+    - '001122221100'
+    - '001122221100'
+    - '001122221100'
+    - '001122221100'
+    - '001122221100'
+    - '001122221100'
+    - '001122221100'
+    enemySpawns:
+    - - 10
+      - 8
+    - - 10
+      - 7
+    - - 10
+      - 6
+    - - 10
+      - 5
+    - - 9
+      - 8
+    - - 9
+      - 7
+    - - 9
+      - 6
+    - - 9
+      - 5
+    name: 산악·구릉 · 은빛 관목과 바위
+    objects:
+    - blockedCells:
+      - - 4
+        - 1
+      id: mountain-obstacle-1
+      kind: decoration
+      position:
+        column: 4
+        row: 1
+      role: obstacle
+      textureKey: town-stonewarm-silver-sage-shrub-v1
+    - blockedCells:
+      - - 8
+        - 6
+      id: mountain-obstacle-2
+      kind: decoration
+      position:
+        column: 8
+        row: 6
+      role: obstacle
+      textureKey: field-mill-ridge-weathered-stones-4-v1
+    - id: mountain-scenery-1
+      kind: decoration
+      position:
+        column: 0
+        row: 2
+      textureKey: town-stonewarm-dry-golden-grass-v1
+    - id: mountain-scenery-2
+      kind: decoration
+      position:
+        column: 5
+        row: 0
+      textureKey: seed-grass-v1
+    - id: mountain-scenery-3
+      kind: decoration
+      position:
+        column: 11
+        row: 1
+      textureKey: dry-grass-variant-2-v1
+    - id: mountain-scenery-4
+      kind: decoration
+      position:
+        column: 11
+        row: 9
+      textureKey: town-stonewarm-dry-golden-grass-v1
+    obstacleLayout: explicit
+    rows: 12
+    terrain:
+    - BBBBBBBBBBBB
+    - BBBBbBBBBBBB
+    - BBBBBBBBBBBB
+    - BBBBBBBBBBBB
+    - BBBBBBBBBBBB
+    - BBBBBBBBBBBB
+    - BBBBBBBBbBBB
+    - BBBBBBBBBBBB
+    - BBBBBBBBBBBB
+    - BBBBBBBBBBBB
+    - BBBBBBBBBBBB
+    - BBBBBBBBBBBB
+    terrainMovementVersion: 2
+  managementId: config.terrain.battlefields.mountain-basic-1
+  revision: 3

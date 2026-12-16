@@ -1,0 +1,99 @@
+terrain/battlefields/old-boundary-gate-encounter.yaml:
+  data:
+    allySpawns:
+    - - 1
+      - 3
+    - - 1
+      - 4
+    - - 1
+      - 5
+    - - 1
+      - 6
+    columns: 12
+    description: 묵은 경계 부근의 마른 풀과 수풀이 남은 전투필드.
+    elevations:
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    enemySpawns:
+    - - 10
+      - 8
+    - - 10
+      - 7
+    - - 10
+      - 6
+    - - 10
+      - 5
+    name: 옛 경계문터 조우 전투필드
+    objects:
+    - blockedCells:
+      - - 2
+        - 1
+      id: old-boundary-gate-legacy-obstacle-1
+      kind: decoration
+      position:
+        column: 2
+        row: 1
+      role: obstacle
+      textureKey: orchard-chunky-shrub-v1
+    - blockedCells:
+      - - 7
+        - 5
+      id: old-boundary-gate-legacy-obstacle-2
+      kind: decoration
+      position:
+        column: 7
+        row: 5
+      role: obstacle
+      textureKey: orchard-chunky-dryshrub-v1
+    - id: old-boundary-gate-legacy-scenery-1
+      kind: decoration
+      position:
+        column: 1
+        row: 0
+      textureKey: quarry-crevice-plants-v1
+    - id: old-boundary-gate-legacy-scenery-2
+      kind: decoration
+      position:
+        column: 9
+        row: 2
+      textureKey: grass-clump-v1
+    - id: old-boundary-gate-legacy-scenery-3
+      kind: decoration
+      position:
+        column: 3
+        row: 10
+      textureKey: dry-grass-variant-2-v1
+    - id: old-boundary-gate-legacy-scenery-4
+      kind: decoration
+      position:
+        column: 10
+        row: 11
+      textureKey: quarry-crevice-plants-v1
+    obstacleLayout: explicit
+    rows: 12
+    terrain:
+    - gggggggggggg
+    - ggyccccccggg
+    - gggggggggggg
+    - gggggggggggg
+    - gggggggggggg
+    - gggggggygggg
+    - gggggggggggg
+    - gggggggggggg
+    - gggggggggggg
+    - gggggggggggg
+    - gggggggggggg
+    - gggggggggggg
+    terrainMovementVersion: 2
+  managementId: config.terrain.battlefields.old-boundary-gate-encounter
+  revision: 3

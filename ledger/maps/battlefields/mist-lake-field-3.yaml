@@ -1,0 +1,115 @@
+terrain/battlefields/mist-lake-field-3.yaml:
+  data:
+    allySpawns:
+    - - 1
+      - 3
+    - - 1
+      - 4
+    - - 1
+      - 5
+    - - 1
+      - 6
+    - - 2
+      - 3
+    - - 2
+      - 4
+    - - 2
+      - 5
+    - - 2
+      - 6
+    columns: 12
+    description: 나무 밑동과 통행 가능한 수풀이 있는 서쪽 육지를 지나간다.
+    elevations:
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    enemySpawns:
+    - - 9
+      - 5
+    - - 9
+      - 6
+    - - 9
+      - 7
+    - - 9
+      - 8
+    - - 10
+      - 5
+    - - 10
+      - 6
+    - - 10
+      - 7
+    - - 10
+      - 8
+    name: 안개 호수 · 서쪽 수목 지대 3
+    objects:
+    - id: mist-landscape-1
+      kind: decoration
+      position:
+        column: 0
+        row: 0
+      textureKey: town-reedhaven-broad-marsh-fern-v1
+    - id: mist-landscape-2
+      kind: decoration
+      position:
+        column: 10
+        row: 1
+      textureKey: town-reedhaven-broad-marsh-fern-v1
+    - id: mist-landscape-3
+      kind: decoration
+      position:
+        column: 1
+        row: 10
+      textureKey: town-reedhaven-river-sedge-tuft-v1
+    - blockedCells:
+      - - 2
+        - 1
+      id: natural-obstacle-2-1
+      kind: decoration
+      position:
+        column: 2
+        row: 1
+      role: obstacle
+      textureKey: old-stump-v1
+    - blockedCells:
+      - - 6
+        - 3
+      id: natural-obstacle-6-3
+      kind: decoration
+      position:
+        column: 6
+        row: 3
+      role: obstacle
+      textureKey: stump-variant-1-v1
+    - id: mist-landscape-water-mint
+      kind: decoration
+      position:
+        column: 6
+        row: 8
+      textureKey: town-reedhaven-water-mint-bush-v1
+    obstacleLayout: explicit
+    rows: 12
+    terrain:
+    - gggggggggggg
+    - ggyggggggggg
+    - gggggggggggg
+    - ggggggyggggg
+    - gggggggggggg
+    - gggggggggggg
+    - gggggggggggg
+    - gggggggggggg
+    - gggggggggggg
+    - gggggggggggg
+    - gggggggggggg
+    - gggggggggggg
+    terrainMovementVersion: 2
+  managementId: config.terrain.battlefields.mist-lake-field-3
+  revision: 5

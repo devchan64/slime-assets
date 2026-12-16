@@ -1,0 +1,93 @@
+terrain/battlefields/meadow-crossroads.yaml:
+  data:
+    allySpawns:
+    - - 1
+      - 3
+    - - 1
+      - 4
+    - - 1
+      - 5
+    - - 1
+      - 6
+    columns: 12
+    description: 넓은 교차로에서 양 측면으로 전개하는 개방형 전투필드.
+    elevations:
+    - '000000000000'
+    - '000111110000'
+    - '001111111100'
+    - '011111111110'
+    - '001111111110'
+    - '001111111110'
+    - '001111111110'
+    - '011111111110'
+    - '011111111100'
+    - '011111111100'
+    - '001111111000'
+    - '000111110000'
+    enemySpawns:
+    - - 10
+      - 8
+    - - 10
+      - 7
+    - - 10
+      - 6
+    - - 10
+      - 5
+    name: 세 갈래 길목
+    objects:
+    - blockedCells:
+      - - 3
+        - 1
+      id: meadow-crossroads-obstacle-1
+      kind: decoration
+      position:
+        column: 3
+        row: 1
+      role: obstacle
+      textureKey: berry-shrub-v1
+    - blockedCells:
+      - - 8
+        - 8
+      id: meadow-crossroads-obstacle-2
+      kind: decoration
+      position:
+        column: 8
+        row: 8
+      role: obstacle
+      textureKey: orchard-chunky-shrub-v1
+    - id: meadow-crossroads-scenery-1
+      kind: decoration
+      position:
+        column: 1
+        row: 1
+      textureKey: meadow-daisy-fringe-v1
+    - id: meadow-crossroads-scenery-2
+      kind: decoration
+      position:
+        column: 6
+        row: 2
+      textureKey: yellow-dandelions-v1
+    - id: meadow-crossroads-scenery-3
+      kind: decoration
+      position:
+        column: 10
+        row: 10
+      textureKey: meadow-daisy-small-v1
+    obstacleLayout: explicit
+    rows: 12
+    terrain:
+    - ffggggHffggg
+    - gggrgfHggggg
+    - gggffgHgggff
+    - gffgggHgffgg
+    - HHHHHHHHHHHH
+    - ggggffgggggf
+    - ggffgggggffg
+    - ffgggggffggg
+    - gggggffgrggg
+    - gggffgggggff
+    - gggffgggggff
+    - gggffgggggff
+    terrainMovementVersion: 2
+  managementId: config.terrain.battlefields.meadow-crossroads
+  revision: 3

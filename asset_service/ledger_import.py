@@ -12,7 +12,7 @@ from psycopg.types.json import Jsonb
 from asset_service.content_asset_seed import ContentImageSeed
 from asset_service.ledger_publisher import ledger_file_hashes, lock_asset_ledger, verify_ledger_tree
 from asset_service.table_ledger import (
-    ACTOR_TABLE_NAMES, load_actor_tables, IMMUTABLE_TABLE_NAMES, LEDGER_MANIFEST_NAME, PUBLIC_TABLE_LAYOUTS,
+    MAP_TABLE_NAMES, load_map_tables, ACTOR_TABLE_NAMES, load_actor_tables, IMMUTABLE_TABLE_NAMES, LEDGER_MANIFEST_NAME, PUBLIC_TABLE_LAYOUTS,
     encode_ledger_value, hash_ledger_bytes, load_ledger_table, read_ledger_manifest,
     read_public_table, resolve_ledger_path,
 )
@@ -213,7 +213,8 @@ def import_committed_ledger(current_connection_factory, current_repository_root,
         verify_ledger_tree(current_ledger_root, current_manifest_hashes)
         current_commit_id = read_git_commit(current_repository_root)
         incoming_file_tables = {current_table_name: load_ledger_table(current_ledger_root, current_table_name, current_table_descriptor)
-            for current_table_name, current_table_descriptor in incoming_table_descriptors.items() if current_table_name not in ACTOR_TABLE_NAMES}
+            for current_table_name, current_table_descriptor in incoming_table_descriptors.items() if current_table_name not in ACTOR_TABLE_NAMES | MAP_TABLE_NAMES}
+        incoming_file_tables.update(load_map_tables(current_ledger_root, incoming_table_descriptors))
         incoming_file_tables.update(load_actor_tables(current_ledger_root,incoming_table_descriptors))
         current_input_hashes = {'ledger/'+current_file_name: current_file_hash for current_file_name,current_file_hash in current_manifest_hashes.items()}
         current_input_hashes.update(collect_source_hashes(current_repository_root, incoming_file_tables))

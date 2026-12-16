@@ -1,0 +1,115 @@
+terrain/battlefields/shore-basic-1.yaml:
+  data:
+    allySpawns:
+    - - 1
+      - 3
+    - - 1
+      - 4
+    - - 1
+      - 5
+    - - 1
+      - 6
+    - - 2
+      - 3
+    - - 2
+      - 4
+    - - 2
+      - 5
+    - - 2
+      - 6
+    columns: 12
+    description: 물가·염습지 공용 전투필드. 염생 관목과 소금통의 지면과 등록된 장식이 배치되어 있다.
+    elevations:
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    enemySpawns:
+    - - 10
+      - 8
+    - - 10
+      - 7
+    - - 10
+      - 6
+    - - 10
+      - 5
+    - - 9
+      - 8
+    - - 9
+      - 7
+    - - 9
+      - 6
+    - - 9
+      - 5
+    name: 물가·염습지 · 염생 관목과 소금통
+    objects:
+    - blockedCells:
+      - - 4
+        - 2
+      id: shore-obstacle-1
+      kind: decoration
+      position:
+        column: 4
+        row: 2
+      role: obstacle
+      textureKey: town-saltford-coastal-silver-shrub-v1
+    - blockedCells:
+      - - 7
+        - 8
+      id: shore-obstacle-2
+      kind: decoration
+      position:
+        column: 7
+        row: 8
+      role: obstacle
+      textureKey: field-salt-flat-brine-barrel-1-v1
+    - id: shore-scenery-1
+      kind: decoration
+      position:
+        column: 0
+        row: 1
+      textureKey: town-reedhaven-river-sedge-tuft-v1
+    - id: shore-scenery-2
+      kind: decoration
+      position:
+        column: 1
+        row: 1
+      textureKey: town-low-reeds-v1
+    - id: shore-scenery-3
+      kind: decoration
+      position:
+        column: 9
+        row: 0
+      textureKey: town-saltford-wind-bent-sedge-v1
+    - id: shore-scenery-4
+      kind: decoration
+      position:
+        column: 11
+        row: 6
+      textureKey: town-reedhaven-river-sedge-tuft-v1
+    obstacleLayout: explicit
+    rows: 12
+    terrain:
+    - vvvvvvvvvvvv
+    - vvvvvvvvvvvv
+    - vvvvtvvvvvvv
+    - vvvvvvvvvvvv
+    - vvvvvvvvvvvv
+    - vvvvvvvvvvvv
+    - vvvvvvvvvvvv
+    - vvvvvvvvvvvv
+    - vvvvvvvtvvvv
+    - vvvvvvvvvvvv
+    - vvvvvvvvvvvv
+    - vvvvvvvvvvvv
+    terrainMovementVersion: 2
+  managementId: config.terrain.battlefields.shore-basic-1
+  revision: 3

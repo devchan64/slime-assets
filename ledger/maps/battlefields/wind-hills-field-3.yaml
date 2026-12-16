@@ -1,0 +1,111 @@
+terrain/battlefields/wind-hills-field-3.yaml:
+  data:
+    allySpawns:
+    - - 1
+      - 3
+    - - 1
+      - 4
+    - - 1
+      - 5
+    - - 1
+      - 6
+    - - 2
+      - 3
+    - - 2
+      - 4
+    - - 2
+      - 5
+    - - 2
+      - 6
+    columns: 12
+    description: 구릉길 곁의 바위와 바람에 눕는 풀을 지난다.
+    elevations:
+    - '222110000011'
+    - '222211000011'
+    - '222211000001'
+    - '222211000001'
+    - '222211000001'
+    - '222211000000'
+    - '222110000000'
+    - '222110000000'
+    - '211110000000'
+    - '111100000000'
+    - '110000000000'
+    - '000000000000'
+    enemySpawns:
+    - - 10
+      - 8
+    - - 10
+      - 7
+    - - 10
+      - 6
+    - - 10
+      - 5
+    - - 9
+      - 8
+    - - 9
+      - 7
+    - - 9
+      - 6
+    - - 9
+      - 5
+    name: 바람 구릉 · 바위 곁 구릉길 3
+    objects:
+    - blockedCells:
+      - - 5
+        - 2
+      id: wind-obstacle-1
+      kind: decoration
+      position:
+        column: 5
+        row: 2
+      role: obstacle
+      textureKey: field-mill-ridge-weathered-stones-4-v1
+    - id: wind-scenery-1
+      kind: decoration
+      position:
+        column: 0
+        row: 1
+      textureKey: seed-grass-v1
+    - id: wind-scenery-2
+      kind: decoration
+      position:
+        column: 9
+        row: 1
+      textureKey: wind-hills-windswept-grass-v1
+    - id: wind-scenery-3
+      kind: decoration
+      position:
+        column: 11
+        row: 8
+      textureKey: seed-grass-variant-3-v1
+    - id: wind-scenery-4
+      kind: decoration
+      position:
+        column: 2
+        row: 10
+      textureKey: town-saltford-wind-bent-sedge-v1
+    - id: wind-scenery-5
+      kind: decoration
+      position:
+        column: 8
+        row: 10
+      textureKey: seed-grass-variant-2-v1
+    obstacleLayout: explicit
+    rows: 12
+    terrain:
+    - AAAAAAHAAAAA
+    - AAAAAAHAAAAA
+    - AAAAAbHAAAAA
+    - AAAAAAHHHAAA
+    - AAAAAAAAHAAA
+    - AAAAAAAAHAAA
+    - AAAAAAAAHAAA
+    - AAAAAAAAHAAA
+    - AAAAAAAAHAAA
+    - AAAAAAAAHAAA
+    - AAAAAAAAHAAA
+    - AAAAAAAAHAAA
+    terrainMovementVersion: 2
+  managementId: config.terrain.battlefields.wind-hills-field-3
+  revision: 5

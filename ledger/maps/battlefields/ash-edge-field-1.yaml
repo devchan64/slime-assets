@@ -1,0 +1,115 @@
+terrain/battlefields/ash-edge-field-1.yaml:
+  data:
+    allySpawns:
+    - - 1
+      - 3
+    - - 1
+      - 4
+    - - 1
+      - 5
+    - - 1
+      - 6
+    - - 2
+      - 3
+    - - 2
+      - 4
+    - - 2
+      - 5
+    - - 2
+      - 6
+    columns: 12
+    description: 그을린 나무 밑동과 식생이 남은 숲이다.
+    elevations:
+    - '000000000000'
+    - '000000000000'
+    - '000110000000'
+    - '001111100000'
+    - '011111110000'
+    - '011111110000'
+    - '011111110011'
+    - '001111100011'
+    - '000011000111'
+    - '000000000111'
+    - '000000000111'
+    - '000000000111'
+    enemySpawns:
+    - - 10
+      - 8
+    - - 10
+      - 7
+    - - 10
+      - 6
+    - - 10
+      - 5
+    - - 9
+      - 8
+    - - 9
+      - 7
+    - - 9
+      - 6
+    - - 9
+      - 5
+    name: 잿빛 숲가 · 검게 그을린 숲 1
+    objects:
+    - blockedCells:
+      - - 5
+        - 2
+      id: ash-obstacle-1
+      kind: decoration
+      position:
+        column: 5
+        row: 2
+      role: obstacle
+      textureKey: ash-edge-charred-regrowth-v1
+    - blockedCells:
+      - - 7
+        - 9
+      id: ash-obstacle-2
+      kind: decoration
+      position:
+        column: 7
+        row: 9
+      role: obstacle
+      textureKey: cinder-path-cooled-rocks-v1
+    - id: ash-scenery-1
+      kind: decoration
+      position:
+        column: 0
+        row: 1
+      textureKey: cinder-path-gray-green-shoots-v1
+    - id: ash-scenery-2
+      kind: decoration
+      position:
+        column: 9
+        row: 1
+      textureKey: dry-branches-v1
+    - id: ash-scenery-3
+      kind: decoration
+      position:
+        column: 5
+        row: 5
+      textureKey: orchard-chunky-grass-v1
+    - id: ash-scenery-4
+      kind: decoration
+      position:
+        column: 1
+        row: 10
+      textureKey: cinder-path-gray-green-shoots-v1
+    obstacleLayout: explicit
+    rows: 12
+    terrain:
+    - aaaaaaaaaaaa
+    - aaaaaaaaaaaa
+    - aaaaabaaaaaa
+    - aaaaaaaaaaaa
+    - aaaaaaaaaaaa
+    - aaaaaaaaaaaa
+    - aaaaaaaaaaaa
+    - aaaaaaaaaaaa
+    - aaaaaaaaaaaa
+    - aaaaaaabaaaa
+    - aaaaaaaaaaaa
+    - aaaaaaaaaaaa
+    terrainMovementVersion: 2
+  managementId: config.terrain.battlefields.ash-edge-field-1
+  revision: 5

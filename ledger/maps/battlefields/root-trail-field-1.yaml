@@ -1,0 +1,115 @@
+terrain/battlefields/root-trail-field-1.yaml:
+  data:
+    allySpawns:
+    - - 1
+      - 3
+    - - 1
+      - 4
+    - - 1
+      - 5
+    - - 1
+      - 6
+    - - 2
+      - 3
+    - - 2
+      - 4
+    - - 2
+      - 5
+    - - 2
+      - 6
+    columns: 12
+    description: 이끼 지면의 오래된 그루터기와 수풀을 돌아간다.
+    elevations:
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    enemySpawns:
+    - - 10
+      - 8
+    - - 10
+      - 7
+    - - 10
+      - 6
+    - - 10
+      - 5
+    - - 9
+      - 8
+    - - 9
+      - 7
+    - - 9
+      - 6
+    - - 9
+      - 5
+    name: 뿌리 오솔길 · 이끼와 나무뿌리 1
+    objects:
+    - blockedCells:
+      - - 5
+        - 2
+      id: root-trail-obstacle-1
+      kind: decoration
+      position:
+        column: 5
+        row: 2
+      role: obstacle
+      textureKey: stump-variant-1-v1
+    - blockedCells:
+      - - 8
+        - 7
+      id: root-trail-obstacle-2
+      kind: decoration
+      position:
+        column: 8
+        row: 7
+      role: obstacle
+      textureKey: orchard-chunky-shrub-v1
+    - id: root-trail-scenery-1
+      kind: decoration
+      position:
+        column: 0
+        row: 1
+      textureKey: fern-variant-1-v1
+    - id: root-trail-scenery-2
+      kind: decoration
+      position:
+        column: 9
+        row: 1
+      textureKey: broadleaf-weed-v1
+    - id: root-trail-scenery-3
+      kind: decoration
+      position:
+        column: 4
+        row: 0
+      textureKey: fern-variant-2-v1
+    - id: root-trail-scenery-4
+      kind: decoration
+      position:
+        column: 2
+        row: 10
+      textureKey: wildflower-clump-v1
+    obstacleLayout: explicit
+    rows: 12
+    terrain:
+    - mmmmmlllllll
+    - mmmmmmllllll
+    - mmmmmyllllll
+    - mmmmmmllllll
+    - mmmmmlllllll
+    - mmmmmllmmmmm
+    - lllllllmmmmm
+    - llllllmmtmmm
+    - llllllmmmmmm
+    - llllllmmmmmm
+    - lllllllmmmmm
+    - llllllllmmml
+    terrainMovementVersion: 2
+  managementId: config.terrain.battlefields.root-trail-field-1
+  revision: 5

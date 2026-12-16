@@ -1,0 +1,99 @@
+terrain/battlefields/moss-clearing-encounter.yaml:
+  data:
+    allySpawns:
+    - - 1
+      - 3
+    - - 1
+      - 4
+    - - 1
+      - 5
+    - - 1
+      - 6
+    columns: 12
+    description: 이끼 낀 바닥에 그루터기와 수풀이 놓인 숲 전투필드.
+    elevations:
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    enemySpawns:
+    - - 10
+      - 8
+    - - 10
+      - 7
+    - - 10
+      - 6
+    - - 10
+      - 5
+    name: 이끼 공터 조우 전투필드
+    objects:
+    - blockedCells:
+      - - 3
+        - 1
+      id: moss-clearing-legacy-obstacle-1
+      kind: decoration
+      position:
+        column: 3
+        row: 1
+      role: obstacle
+      textureKey: old-stump-v1
+    - blockedCells:
+      - - 6
+        - 7
+      id: moss-clearing-legacy-obstacle-2
+      kind: decoration
+      position:
+        column: 6
+        row: 7
+      role: obstacle
+      textureKey: orchard-chunky-shrub-v1
+    - id: moss-clearing-legacy-scenery-1
+      kind: decoration
+      position:
+        column: 0
+        row: 1
+      textureKey: town-iseulon-soft-fern-cluster-v1
+    - id: moss-clearing-legacy-scenery-2
+      kind: decoration
+      position:
+        column: 9
+        row: 1
+      textureKey: mushroom-variant-2-v1
+    - id: moss-clearing-legacy-scenery-3
+      kind: decoration
+      position:
+        column: 3
+        row: 10
+      textureKey: ivy-clump-v1
+    - id: moss-clearing-legacy-scenery-4
+      kind: decoration
+      position:
+        column: 10
+        row: 10
+      textureKey: town-iseulon-soft-fern-cluster-v1
+    obstacleLayout: explicit
+    rows: 12
+    terrain:
+    - mmmmmmmmmmmm
+    - mmmymmmmmmmm
+    - mmmmmmmmmmmm
+    - mmmmmmmmmmmm
+    - mmmmmmmmmmmm
+    - mmmmmmmmmmmm
+    - mmmmmmmmmmmm
+    - mmmmmmymmmmm
+    - mmmmmmmmmmmm
+    - mmmmmmmmmmmm
+    - mmmmmmmmmmmm
+    - mmmmmmmmmmmm
+    terrainMovementVersion: 2
+  managementId: config.terrain.battlefields.moss-clearing-encounter
+  revision: 3

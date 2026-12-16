@@ -17,7 +17,7 @@ data:
   - '000000000000'
   - '000000000000'
   name: 푸른 숲 · 고사리 숲 공터 3
-  description: 고사리와 작은 들꽃이 자라는 통행 가능한 숲 공터다.
+  description: 고사리와 작은 들꽃, 운반 상자가 놓인 숲 공터다.
   terrain:
   - llllmmmmmmmm
   - mlllllllllll
@@ -25,7 +25,7 @@ data:
   - mmllllllllll
   - mmmlllmmmmll
   - lmmllmmmmmmm
-  - llmmmmmmmmmm
+  - llmmmtmmmmmm
   - lllllmlmmlmm
   - llllmmmmlllm
   - llllllllllll
@@ -67,6 +67,16 @@ data:
     - 5
   obstacleLayout: explicit
   objects:
+  - id: grove-obstacle-1
+    kind: decoration
+    position:
+      column: 5
+      row: 6
+    textureKey: field-grove-cargo-crate-4-v1
+    role: obstacle
+    blockedCells:
+    - - 5
+      - 6
   - id: grove-scenery-1
     kind: decoration
     position:

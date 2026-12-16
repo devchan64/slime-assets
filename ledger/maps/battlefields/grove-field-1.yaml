@@ -1,0 +1,121 @@
+terrain/battlefields/grove-field-1.yaml:
+  data:
+    allySpawns:
+    - - 1
+      - 3
+    - - 1
+      - 4
+    - - 1
+      - 5
+    - - 1
+      - 6
+    - - 2
+      - 3
+    - - 2
+      - 4
+    - - 2
+      - 5
+    - - 2
+      - 6
+    columns: 12
+    description: 숲 가장자리의 그루터기와 고사리 주변으로 이동한다.
+    elevations:
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    enemySpawns:
+    - - 10
+      - 8
+    - - 10
+      - 7
+    - - 10
+      - 6
+    - - 10
+      - 5
+    - - 9
+      - 8
+    - - 9
+      - 7
+    - - 9
+      - 6
+    - - 9
+      - 5
+    name: 푸른 숲 · 그루터기와 고사리 1
+    objects:
+    - blockedCells:
+      - - 0
+        - 0
+      id: grove-obstacle-1
+      kind: decoration
+      position:
+        column: 0
+        row: 0
+      role: obstacle
+      textureKey: old-stump-v1
+    - blockedCells:
+      - - 5
+        - 3
+      id: grove-obstacle-2
+      kind: decoration
+      position:
+        column: 5
+        row: 3
+      role: obstacle
+      textureKey: orchard-chunky-shrub-v1
+    - id: grove-scenery-1
+      kind: decoration
+      position:
+        column: 7
+        row: 0
+      textureKey: fern-clump-v1
+    - id: grove-scenery-2
+      kind: decoration
+      position:
+        column: 11
+        row: 3
+      textureKey: fern-variant-2-v1
+    - id: grove-scenery-3
+      kind: decoration
+      position:
+        column: 0
+        row: 9
+      textureKey: broadleaf-weed-v1
+    - id: grove-scenery-4
+      kind: decoration
+      position:
+        column: 5
+        row: 10
+      textureKey: fern-variant-3-v1
+    - id: grove-scenery-5
+      kind: decoration
+      position:
+        column: 10
+        row: 11
+      textureKey: wildflower-clump-v1
+    obstacleLayout: explicit
+    rows: 12
+    terrain:
+    - ylllllmmmlll
+    - lllllllmmmll
+    - mmmlllllmmmm
+    - mmmmmtlllmmm
+    - mmmlmmlllmmm
+    - llllmmmllllm
+    - lllmmmmllmll
+    - mlmmmlllllll
+    - mmmlllllmlll
+    - mmmllllmmmmm
+    - lmmmllllmmmm
+    - llmmmlllllll
+    terrainMovementVersion: 2
+  managementId: config.terrain.battlefields.grove-field-1
+  revision: 5

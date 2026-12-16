@@ -1,0 +1,99 @@
+terrain/battlefields/dawn-overlook-encounter.yaml:
+  data:
+    allySpawns:
+    - - 1
+      - 3
+    - - 1
+      - 4
+    - - 1
+      - 5
+    - - 1
+      - 6
+    columns: 12
+    description: 건조한 풀과 관목, 바위가 있는 전망대 전투필드.
+    elevations:
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    enemySpawns:
+    - - 10
+      - 8
+    - - 10
+      - 7
+    - - 10
+      - 6
+    - - 10
+      - 5
+    name: 새벽 전망대 조우 전투필드
+    objects:
+    - blockedCells:
+      - - 3
+        - 2
+      id: dawn-overlook-legacy-obstacle-1
+      kind: decoration
+      position:
+        column: 3
+        row: 2
+      role: obstacle
+      textureKey: town-stonewarm-silver-sage-shrub-v1
+    - blockedCells:
+      - - 6
+        - 6
+      id: dawn-overlook-legacy-obstacle-2
+      kind: decoration
+      position:
+        column: 6
+        row: 6
+      role: obstacle
+      textureKey: field-mill-ridge-weathered-stones-4-v1
+    - id: dawn-overlook-legacy-scenery-1
+      kind: decoration
+      position:
+        column: 1
+        row: 0
+      textureKey: town-stonewarm-dry-golden-grass-v1
+    - id: dawn-overlook-legacy-scenery-2
+      kind: decoration
+      position:
+        column: 8
+        row: 2
+      textureKey: quarry-crevice-plants-v1
+    - id: dawn-overlook-legacy-scenery-3
+      kind: decoration
+      position:
+        column: 2
+        row: 10
+      textureKey: town-reedhaven-river-sedge-tuft-v1
+    - id: dawn-overlook-legacy-scenery-4
+      kind: decoration
+      position:
+        column: 11
+        row: 9
+      textureKey: town-stonewarm-dry-golden-grass-v1
+    obstacleLayout: explicit
+    rows: 12
+    terrain:
+    - gggggggggggg
+    - gggggggggggg
+    - gggbgggggggg
+    - gggggggggggg
+    - gggffffffggg
+    - gggggggggggg
+    - ggggggbggggg
+    - gggggggggggg
+    - gggggggggggg
+    - gggggggggggg
+    - gggggggggggg
+    - gggggggggggg
+    terrainMovementVersion: 2
+  managementId: config.terrain.battlefields.dawn-overlook-encounter
+  revision: 3

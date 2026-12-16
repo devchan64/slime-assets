@@ -1,0 +1,135 @@
+terrain/battlefields/windrow-road-field-3.yaml:
+  data:
+    allySpawns:
+    - - 1
+      - 3
+    - - 1
+      - 4
+    - - 1
+      - 5
+    - - 1
+      - 6
+    - - 2
+      - 3
+    - - 2
+      - 4
+    - - 2
+      - 5
+    - - 2
+      - 6
+    columns: 12
+    description: 길가의 곡식 포대를 돌아 익은 밀밭을 지난다.
+    elevations:
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    enemySpawns:
+    - - 10
+      - 8
+    - - 10
+      - 7
+    - - 10
+      - 6
+    - - 10
+      - 5
+    - - 9
+      - 8
+    - - 9
+      - 7
+    - - 9
+      - 6
+    - - 9
+      - 5
+    name: 이삭바람길 · 곡식 포대 곁의 길 3
+    objects:
+    - blockedCells:
+      - - 5
+        - 5
+      id: windrow-obstacle-1
+      kind: decoration
+      position:
+        column: 5
+        row: 5
+      role: obstacle
+      textureKey: town-grain-sacks-v1
+    - id: windrow-scenery-1
+      kind: decoration
+      position:
+        column: 0
+        row: 1
+      textureKey: seed-grass-v1
+    - id: windrow-scenery-2
+      kind: decoration
+      position:
+        column: 9
+        row: 1
+      textureKey: granary-flats-ripe-wheat-v1
+    - id: windrow-scenery-3
+      kind: decoration
+      position:
+        column: 11
+        row: 1
+      textureKey: town-grainstead-golden-meadow-tuft-v1
+    - id: windrow-scenery-4
+      kind: decoration
+      position:
+        column: 2
+        row: 10
+      textureKey: dry-grass-v1
+    - id: windrow-scenery-5
+      kind: decoration
+      position:
+        column: 8
+        row: 10
+      textureKey: seed-grass-v1
+    - id: windrow-extra-3-1
+      kind: decoration
+      position:
+        column: 1
+        row: 1
+      textureKey: granary-flats-ripe-wheat-v1
+    - id: windrow-extra-3-2
+      kind: decoration
+      position:
+        column: 10
+        row: 1
+      textureKey: town-grainstead-golden-meadow-tuft-v1
+    - id: windrow-extra-3-3
+      kind: decoration
+      position:
+        column: 0
+        row: 7
+      textureKey: granary-flats-ripe-wheat-v1
+    - id: windrow-extra-3-4
+      kind: decoration
+      position:
+        column: 4
+        row: 10
+      textureKey: town-grainstead-golden-meadow-tuft-v1
+    obstacleLayout: explicit
+    rows: 12
+    terrain:
+    - DDDDDHHggDDD
+    - DDDDDHHggDDD
+    - DDDDgHHggDDD
+    - DDDDDHHggDDD
+    - DDDDDHHgDDDD
+    - DDDDDbHHDDDD
+    - DDDDDDHHDDDD
+    - DDDDDDHHDDDD
+    - DDDDDgHHgDDD
+    - DDDDDgHHgDDD
+    - DDDDDHHggDDD
+    - DDDDDHHggDDD
+    terrainMovementVersion: 2
+  managementId: config.terrain.battlefields.windrow-road-field-3
+  revision: 5

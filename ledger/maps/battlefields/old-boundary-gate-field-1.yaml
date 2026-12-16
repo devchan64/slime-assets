@@ -1,0 +1,131 @@
+terrain/battlefields/old-boundary-gate-field-1.yaml:
+  data:
+    allySpawns:
+    - - 1
+      - 3
+    - - 1
+      - 4
+    - - 1
+      - 5
+    - - 1
+      - 6
+    - - 2
+      - 3
+    - - 2
+      - 4
+    - - 2
+      - 5
+    - - 2
+      - 6
+    columns: 12
+    description: 남아 있는 두 문기둥 사이로 경계문터를 지난다.
+    elevations:
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    enemySpawns:
+    - - 10
+      - 8
+    - - 10
+      - 7
+    - - 10
+      - 6
+    - - 10
+      - 5
+    - - 9
+      - 8
+    - - 9
+      - 7
+    - - 9
+      - 6
+    - - 9
+      - 5
+    name: 옛 경계문터 · 경계문 기둥 사이 1
+    objects:
+    - blockedCells:
+      - - 3
+        - 2
+      - - 4
+        - 2
+      - - 3
+        - 3
+      - - 4
+        - 3
+      id: boundary-obstacle-1
+      kind: decoration
+      position:
+        column: 3
+        row: 2
+      role: obstacle
+      textureKey: old-boundary-gate-pillar-left-v1
+    - blockedCells:
+      - - 7
+        - 2
+      - - 8
+        - 2
+      - - 9
+        - 2
+      - - 7
+        - 3
+      - - 8
+        - 3
+      - - 9
+        - 3
+      id: boundary-obstacle-2
+      kind: decoration
+      position:
+        column: 7
+        row: 2
+      role: obstacle
+      textureKey: old-boundary-gate-pillar-right-v1
+    - id: boundary-scenery-1
+      kind: decoration
+      position:
+        column: 0
+        row: 1
+      textureKey: dry-grass-variant-2-v1
+    - id: boundary-scenery-2
+      kind: decoration
+      position:
+        column: 10
+        row: 0
+      textureKey: grass-clump-v1
+    - id: boundary-scenery-3
+      kind: decoration
+      position:
+        column: 8
+        row: 11
+      textureKey: dry-grass-v1
+    - id: boundary-scenery-4
+      kind: decoration
+      position:
+        column: 2
+        row: 10
+      textureKey: dry-grass-variant-2-v1
+    obstacleLayout: explicit
+    rows: 12
+    terrain:
+    - vvvvccccgggg
+    - vvvvccccgggg
+    - vvvbbccbbbgg
+    - vvvbbccbbbgg
+    - vvvvccccgggg
+    - vvvvccccgggg
+    - vvvvccccgggg
+    - vvvvccccgggg
+    - vvvvccccgggg
+    - vvvvccccgggg
+    - vvvvccccgggg
+    - vvvvccccgggg
+    terrainMovementVersion: 2
+  managementId: config.terrain.battlefields.old-boundary-gate-field-1
+  revision: 5

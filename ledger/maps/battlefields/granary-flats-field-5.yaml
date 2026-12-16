@@ -1,0 +1,133 @@
+terrain/battlefields/granary-flats-field-5.yaml:
+  data:
+    allySpawns:
+    - - 1
+      - 3
+    - - 1
+      - 4
+    - - 1
+      - 5
+    - - 1
+      - 6
+    - - 2
+      - 3
+    - - 2
+      - 4
+    - - 2
+      - 5
+    - - 2
+      - 6
+    columns: 12
+    description: 두렁에 쌓은 곡식단과 포대 주변으로 길이 열린다.
+    elevations:
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    enemySpawns:
+    - - 10
+      - 8
+    - - 10
+      - 7
+    - - 10
+      - 6
+    - - 10
+      - 5
+    - - 9
+      - 8
+    - - 9
+      - 7
+    - - 9
+      - 6
+    - - 9
+      - 5
+    name: 곡창들 · 두렁의 곡식단 5
+    objects:
+    - blockedCells:
+      - - 5
+        - 1
+      id: granary-obstacle-1
+      kind: decoration
+      position:
+        column: 5
+        row: 1
+      role: obstacle
+      textureKey: town-straw-sheaves-v1
+    - blockedCells:
+      - - 6
+        - 6
+      id: granary-obstacle-2
+      kind: decoration
+      position:
+        column: 6
+        row: 6
+      role: obstacle
+      textureKey: town-grain-sacks-v1
+    - id: granary-scenery-1
+      kind: decoration
+      position:
+        column: 0
+        row: 1
+      textureKey: town-grainstead-white-field-daisy-v1
+    - id: granary-scenery-2
+      kind: decoration
+      position:
+        column: 9
+        row: 1
+      textureKey: dry-grass-variant-3-v1
+    - id: granary-scenery-3
+      kind: decoration
+      position:
+        column: 11
+        row: 2
+      textureKey: granary-flats-ripe-wheat-v1
+    - id: granary-scenery-4
+      kind: decoration
+      position:
+        column: 2
+        row: 10
+      textureKey: town-grainstead-field-clover-cushion-v1
+    - id: granary-field-5-extra-1
+      kind: decoration
+      position:
+        column: 10
+        row: 1
+      textureKey: granary-flats-ripe-wheat-v1
+    - id: granary-field-5-extra-2
+      kind: decoration
+      position:
+        column: 4
+        row: 0
+      textureKey: granary-flats-ripe-wheat-v1
+    - id: granary-field-5-extra-3
+      kind: decoration
+      position:
+        column: 4
+        row: 9
+      textureKey: town-grainstead-golden-meadow-tuft-v1
+    obstacleLayout: explicit
+    rows: 12
+    terrain:
+    - FFFFFFFFDDDD
+    - FFFFFbFFDDDD
+    - FFFFFFFFDDDD
+    - FFFFFFFFDDDD
+    - FFFFFFFFDDDD
+    - FFFFFFFFFDDD
+    - FFFFFFbFFDDD
+    - FFFFFFFFFDDD
+    - FFFFFFFFFDDD
+    - FFFFFFFFFDDD
+    - FFFFFFFFDDDD
+    - FFFFFFFFDDDD
+    terrainMovementVersion: 2
+  managementId: config.terrain.battlefields.granary-flats-field-5
+  revision: 5

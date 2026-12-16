@@ -2,7 +2,7 @@
 
 이 서비스는 `local/dev` 에셋 DB의 조회·빌보드 속성 및 맵 편집·최초 적재·원장 전달을 담당한다. 운영 환경에서는 기동을 거절한다. 개발 DB 저장이 운영 게임을 직접 갱신하지 않으며 원장 파일을 검토·버전 고정해 배포한다.
 
-`GET /internal/v1/content/map-change-receipt`는 `requestId`와 원래 `map-changes` 요청의 정렬 JSON SHA-256인 `requestSha256`을 받아 접수 해시의 `matched`, `mismatch`, `not_found`만 반환한다. 일반 관리 API와 같은 인증이 필요하며 저장을 실행하거나 접수 내용을 반환하지 않는다. `not_found`는 조회 시점의 결과이므로 진행 중인 트랜잭션의 향후 커밋이나 파일 원본과 DB의 일치를 배제하지 않는다. 이 조회를 추가해도 관리도구의 DB 모드 맵 저장 제한이 해제되지는 않는다.
+`GET /internal/v1/content/map-change-receipt`는 `requestId`와 원래 `map-changes` 요청의 정렬 JSON SHA-256인 `requestSha256`을 받아 접수 해시의 `matched`, `mismatch`, `not_found`만 반환한다. 일반 관리 API와 같은 인증이 필요하며 저장을 실행하거나 접수 내용을 반환하지 않는다. `not_found`는 조회 시점의 결과이므로 진행 중인 트랜잭션의 향후 커밋이나 파일 원본과 DB의 일치를 배제하지 않는다. 저장 완료 여부는 DB 접수 조회와 별도로 원장 발행 상태와 소비자 잠금까지 확인한다.
 
 접수 조회는 격리 PostgreSQL에서 실제 맵 변경 전과 미커밋 중 `not_found`, 커밋 후 `matched`, 다른 해시의 `mismatch`를 확인했다. 워크플로 클라이언트가 같은 요청을 해시해 인증된 에셋 API를 조회하는 경로도 테스트했다. 실행 중인 서비스의 코드 갱신이나 운영 화면 연결은 별도다.
 
@@ -124,12 +124,13 @@ API는 전경 실행하며 Ctrl+C로 이번 실행의 API만 종료한다. DB는
 | `ledger/actors/<유형>-<ID>.yaml` | player, monster, companion별 한 파일. sprite_profiles, sprite_action_bindings, sprite_sheet_versions, sprite_frames와 앵커, sprite_clips, sprite_clip_frames, sprite_markers 및 해당 시트의 image_versions를 포함한다. 선택되지 않은 구버전은 원본 경로 소유자에게 남는다. |
 | `ledger/image_versions.yaml` | 캐릭터 전용 이미지 외 나머지와 공유 이미지의 버전·규격·해시·경로 |
 | `ledger/asset_types.yaml`, `billboard_assets.yaml`, `billboard_properties.yaml`, `building_properties.yaml`, `effect_assets.yaml` | 분류, 폐기 상태, 표시·배치·공용 이펙트 정보 |
-| `ledger/map_documents.yaml`, `map_grid_cells.yaml`, `map_object_records.yaml` | 공개 허용 경로의 맵 구조, 지형 셀, 배치. 전투판 시작 좌표를 포함하며 몬스터 스폰 정의는 제외한다. |
+| `ledger/maps/outdoor/`, `cities/`, `battlefields/` | 야외·도시·전투 필드별 문서와 지형 격자, 배치 순서, 시작점. 몬스터 스폰 정의는 제외한다. |
+| `ledger/maps/encounters/`, `world/`, `shared/` | 야외별 조우, 월드 표시, 공용 지형 코드·조우 설정과 등록 인덱스 |
 | `ledger/manifest.yaml` | 버전 3 검증 색인. 각 파일 SHA-256, 테이블별 기본키 순 정규 행 SHA-256과 행 수, 전체 콘텐츠 세대를 기록한다. 들여쓰기 기반 YAML이며 numeric 열은 십진 문자열이다. |
 
 ### 원장과 잠금 파일 검증
 
-원장은 들여쓰기 기반 YAML로 출력한다. 각 테이블의 `columns`가 열 순서를 정하고 `rows`의 각 항목은 그 순서를 따른다. 로더는 중복 키, 잘못된 열 순서, 행 길이와 기본키 중복을 검사한다. 원장의 숫자형 좌표 중 십진 문자열로 저장된 값은 그대로 보존한다.
+원장은 들여쓰기 기반 YAML로 출력한다. 맵 이외의 각 테이블의 `columns`가 열 순서를 정하고 `rows`의 각 항목은 그 순서를 따른다. 로더는 중복 키, 잘못된 열 순서, 행 길이와 기본키 중복을 검사한다. 원장의 숫자형 좌표 중 십진 문자열로 저장된 값은 그대로 보존한다.
 
 | 검증 값 | 계산 대상 | 확인할 곳 |
 |---|---|---|
@@ -139,12 +140,22 @@ API는 전경 실행하며 Ctrl+C로 이번 실행의 API만 종료한다. DB는
 
 YAML 표기만 바꿔도 파일 해시와 매니페스트 세대가 달라질 수 있다. 이때 테이블 콘텐츠 해시는 유지된다. 파일 해시를 직접 고치지 말고 발행된 원장을 기준으로 프런트엔드 잠금을 갱신한다.
 
+### 맵 편집과 복원
+
+맵 원장은 문서 경로별로 `managementId`, `revision`, `data`를 보존한다. 격자는 행 단위로 저장하고 배치 객체는 원래 순서를 유지한다. 야외별 조우 원장에는 해당 야외 ID의 지형 분류, 전투 필드 목록, 조우 구역을 기록한다. 공용 조우 문서와 결합해 기존 API 형식으로 복원한다.
+
+맵을 편집한 뒤 `manifest.yaml`의 `tables.map_documents.files`에서 해당 파일의 해시를 확인한다. 세 맵 테이블의 행 수와 콘텐츠 해시는 각 테이블 항목에서 별도로 확인한다. 이전 테이블별 파일은 읽을 수 있으며 맵 테이블 변경을 발행할 때 맵별 형식으로 전환한다. 동일 정보를 두 형식으로 함께 관리하지 않는다.
+
+미등록 맵도 원장에 보존한다. 사용 여부는 인덱스와 조우 설정으로 확인한다. 파일을 추가하는 것만으로 조우 대상이 되지 않는다. 실행용 `assets/maps/` 문서는 등록부에 있는 맵만 반영한다. 등록부와 서버 잠금 파일을 대조하고, 공용 표시 속성 변경 시 프런트엔드의 `sprite-assets.lock.yaml`도 함께 확인한다.
+
 ### 애니메이션 편집과 전달
 
 1. 등록 PNG는 이미지 파일로 유지한다. 등록부와 잠금 파일의 `.animation.json`은 버전을 찾는 논리 경로다. 이 경로에 별도 파일을 만들지 않는다.
 2. 캐릭터·동료·몬스터의 프레임, 앵커, 클립, 재생 순서, 마커는 배우별 원장에서 복원한다. 웨이포인트는 `effect_assets.yaml`의 `document.animationData`를 사용한다. [복원기](animation_projection.py)는 Python 3과 PyYAML을 사용한다.
 3. 편집기는 변경 내용을 로컬 전달 기록의 `animationText`에 넣는다. 워커는 등록 해시와 이전 버전을 확인하고 DB에 반영한다. 시트 출처·신체 기준·그림자는 `sprite_sheet_versions.source_metadata`에 저장한다. 이전 출처 파일의 등록 정보는 `source_metadata.registration`에 보존한다.
 4. 아래 상태 조회에서 발행 완료를 확인한다. 변경된 PNG, 이전 이미지 버전(`assets/versions/`), 등록부, 원장과 매니페스트를 함께 검토한다. 프런트엔드에서 `npm run prepare:sprite-assets`와 `npm run check:sprite-assets`를 순서대로 실행한다.
+
+**동료 신규 시트의 현재 지원 범위:** 원장 전달 처리에는 기존 동료 프로필의 `story` 대기·걷기 바인딩 교체 검증을 추가했다. 전달 기록은 대상 바인딩과 검토한 기존 바인딩, 양수의 신체 기준 높이를 명시해야 하며, 검토 이후 바뀐 바인딩은 거부한다. 새 애니메이션 ID·버전은 기존 버전과 달라야 한다. 이는 서버 측 처리이며, 현재 스프라이트 편집기의 신규 등록 화면과 전달 기록 생성은 몬스터 시트만 지원한다. 따라서 동료 시트는 편집기에서 신규 등록할 수 없고, 동료 등록 화면·전달 경로와 실제 발행 검증을 완료하기 전에는 등록 완료로 판단하지 않는다. 기존 대기 시트를 덮어쓰거나 원장·매니페스트 해시를 수동으로 수정하지 않는다.
 
 DB의 `generations`, `change_receipts`, `snapshot_runs`, `ledger_changes`, `ledger_sync_state`와 마이그레이션 이력은 환경별 실행·감사 정보다. 공개 원장에 비밀, 백업, 미승인 시트, 게임 상태를 넣지 않는다.
 

@@ -1,0 +1,115 @@
+field_tiles/root-trail.yaml:
+  data:
+    objects:
+    - id: ward-tower
+      kind: ward-tower
+      position:
+        column: 16
+        row: 16
+    rows:
+    - mmmmmmmmmmmmmmmlHlmmmmmmmmmmmmmm
+    - mmmmmmmmmmmmmmmlHlmmmmmmmmmmmmmm
+    - mmmmmmmlllmmmmmlHllmmmmmmmmmmmmm
+    - mmmmmmmlllmmmmmlHHlmmmlllmmmmmmm
+    - mmmmmmmlllmmmmmllHlmmmlllmmmmmmm
+    - mmmmmmmlllmmmmmllHlmmmllllmmmmmm
+    - mmmmmmmlllmmmmlllHlmmmmlllmmmmmm
+    - mmmmmmmlllmmmmlllHlmmmmlllmmmmmm
+    - mmmmmmmmmmmmmmlllHlmmmmlllmmmmmm
+    - mmmmmmmmmmmmmmmllHlmmmmlllmmmmmm
+    - mmmmmmmmmmmmmmmllHlmmmmlllmmmmmm
+    - mmmmmmmmmmmmmmlllHlmmmmmmmmmmmmm
+    - mmmmmmmlllmmmmlllHlmmmmmmmmmmmmm
+    - mmmmmmmlllmmmmmmmHmmmmmmmmmmmmmm
+    - mmmmmmmlllmmmmmmmHmmmmmmmmmmmmmm
+    - mmmmmmmmmmmmmmmmmHmmmmmlllmmmmmm
+    - mmmmmmlllmmmmmmmHHmmmmmlllmmmmmm
+    - mmmmmmlllmmmmmmmHHmmmmmlllmmmmmm
+    - mmmmmmllllmmmmmmHmmmmmlllmmmmmmm
+    - mmmmmmmlllmmmmmmHmmmmmlllmmmmmmm
+    - mmmmmmmlllmmmmmlHlmmmmllllmmmmmm
+    - mmmmmmmlllmmmmmlHlmmmmmlllmmmmmm
+    - mmmmmmmlllmmmmmlHlmmmmmlllmmmmmm
+    - mmmmmmllllmmmmllHlmmmmmlllmmmmmm
+    - mmmmmmlllmmmmmllHlmmmmmlllmmmmmm
+    - mmmmmmllllmmmmllHlmmmmllllmmmmmm
+    - mmmmmmmlllmmmmllHlmmmmlllmmmmmmm
+    - mmmmmmllllmmmmllHlmmmmllllmmmmmm
+    - mmmmmmlllmmmmmllHlmmmmmlllmmmmmm
+    - mmmmmmlllmmmmmmlHlmmmmmlllmmmmmm
+    - mmmmmmmmmmmmmmmlHlmmmmmmmmmmmmmm
+    - mmmmmmmmmmmmmmmlHlmmmmmmmmmmmmmm
+  managementId: config.field-tiles.root-trail
+  revision: 2
+field_waypoints/root-trail.yaml:
+  data:
+    connections:
+    - direction: south
+      edgeOffset: 16
+      id: root-trail-to-grove
+      name: 남쪽 웨이포인트
+      target: grove
+      targetWaypointId: grove-to-root-trail
+    - direction: north
+      edgeOffset: 16
+      id: root-trail-to-moss-clearing
+      name: 북쪽 웨이포인트
+      target: moss-clearing
+      targetWaypointId: moss-clearing-to-root-trail
+  managementId: config.field-waypoints.root-trail
+  revision: 2
+map_names/root-trail.yaml:
+  data:
+    en: Root Trail
+    ko: 뿌리 오솔길
+  managementId: config.map-names.root-trail
+  revision: 2
+map_spawns/root-trail.yaml:
+  data:
+    safeRadius: 1
+    startPoint:
+      column: 16
+      row: 16
+  managementId: config.map-spawns.root-trail
+  revision: 2
+terrain/maps/root-trail.yaml:
+  data:
+    blocked: []
+    columns: 32
+    elevations:
+    - '00000000000000000000000000000000'
+    - '00000000000000000000000000000000'
+    - '00000000000000000000000000000000'
+    - '00000000000000000000000000000000'
+    - '00000000000000000000000000000000'
+    - '00000000000000000000000000000000'
+    - '00000000000000000000000000000000'
+    - '00000000000000000000000000000000'
+    - '00000000000000000000000000000000'
+    - '00000000000000000000000000000000'
+    - '00000000000000000000000000000000'
+    - '00000000000000000000000000000000'
+    - '00000000000000000000000000000000'
+    - '00000000000000000000000000000000'
+    - '00000000000000000000000000000000'
+    - '00000000000000000000000000000000'
+    - '00000000000000000000000000000000'
+    - '00000000000000000000000000000000'
+    - '00000000000000000000000000000000'
+    - '00000000000000000000000000000000'
+    - '00000000000000000000000000000000'
+    - '00000000000000000000000000000000'
+    - '00000000000000000000000000000000'
+    - '00000000000000000000000000000000'
+    - '00000000000000000000000000000000'
+    - '00000000000000000000000000000000'
+    - '00000000000000000000000000000000'
+    - '00000000000000000000000000000000'
+    - '00000000000000000000000000000000'
+    - '00000000000000000000000000000000'
+    - '00000000000000000000000000000000'
+    - '00000000000000000000000000000000'
+    rows: 32
+    terrainMovementVersion: 2
+  managementId: config.terrain.maps.root-trail
+  revision: 2

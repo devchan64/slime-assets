@@ -7,6 +7,7 @@ import re
 from textwrap import indent
 
 from psycopg import sql
+from asset_service.map_ledger import MAP_FILE_PATTERN, MAP_TABLE_NAMES, decode_map_files, encode_map_files
 from asset_service.ledger_yaml import dump_yaml, load_yaml, table_yaml, table_rows
 
 from asset_service.content_asset_contracts import BILLBOARD_PROPERTY_COLUMN_NAMES
@@ -102,7 +103,7 @@ def read_public_table(current_database_connection, current_table_name):
     return current_table_records
 
 
-def encode_table_rows(current_table_name, current_table_records):
+def encode_table_rows(current_table_name, current_table_records, include_table_yaml=True):
     current_key_length, current_column_text = PUBLIC_TABLE_LAYOUTS[current_table_name]
     current_encoded_rows = []
     current_content_digest = sha256()
@@ -114,7 +115,7 @@ def encode_table_rows(current_table_name, current_table_records):
         current_row_bytes = encode_ledger_value(current_row_values)
         current_content_digest.update(current_row_bytes + b'\n')
         current_encoded_rows.append(current_row_values)
-    current_table_bytes = table_yaml(current_column_text.split(), current_encoded_rows)
+    current_table_bytes = table_yaml(current_column_text.split(), current_encoded_rows) if include_table_yaml else None
     return {'count':len(current_table_records),'sha256':current_content_digest.hexdigest()}, current_table_bytes
 
 
@@ -124,6 +125,47 @@ def build_table_files(current_table_name, current_table_records):
     current_file_bytes = current_table_bytes
     current_descriptor['files'] = {current_file_name:hash_ledger_bytes(current_file_bytes)}
     return current_descriptor, {current_file_name:current_file_bytes}
+
+
+def describe_map_tables(current_map_tables):
+    return {current_table_name: dict(encode_table_rows(
+        current_table_name, current_map_tables[current_table_name], include_table_yaml=False)[0], files={})
+        for current_table_name in MAP_TABLE_NAMES}
+
+
+def build_map_files(current_map_tables):
+    current_map_descriptors = describe_map_tables(current_map_tables)
+    current_map_files = encode_map_files(current_map_tables)
+    # 세 테이블이 물리 파일을 공유하므로 문서 항목에만 파일 해시를 기록한다.
+    current_map_descriptors['map_documents']['files'] = {
+        current_file_name: hash_ledger_bytes(current_file_bytes)
+        for current_file_name, current_file_bytes in current_map_files.items()}
+    return current_map_descriptors, current_map_files
+
+
+def uses_map_files(current_table_descriptors):
+    return 'map_documents.yaml' not in current_table_descriptors['map_documents']['files']
+
+
+def load_map_tables(current_ledger_root, current_table_descriptors):
+    if not uses_map_files(current_table_descriptors):
+        return {current_table_name: load_ledger_table(current_ledger_root, current_table_name,
+                                                       current_table_descriptors[current_table_name])
+                for current_table_name in MAP_TABLE_NAMES}
+    current_map_files = {}
+    current_file_hashes = current_table_descriptors['map_documents']['files']
+    for current_file_name, current_file_hash in current_file_hashes.items():
+        current_file_bytes = resolve_ledger_path(current_ledger_root, current_file_name).read_bytes()
+        if hash_ledger_bytes(current_file_bytes) != current_file_hash:
+            raise ValueError('맵 원장 해시 불일치 ' + current_file_name)
+        current_map_files[current_file_name] = current_file_bytes
+    current_map_tables = decode_map_files(current_map_files)
+    current_map_descriptors = describe_map_tables(current_map_tables)
+    current_map_descriptors['map_documents']['files'] = current_file_hashes
+    if any(current_map_descriptors[current_table_name] != current_table_descriptors[current_table_name]
+           for current_table_name in MAP_TABLE_NAMES):
+        raise ValueError('맵 원장 테이블 해시 또는 행 수 불일치')
+    return current_map_tables
 
 
 def build_actor_files(current_table_records):
@@ -228,6 +270,9 @@ def read_ledger_manifest(current_ledger_root):
         if not isinstance(descriptor, dict) or set(descriptor) != {'files', 'sha256', 'count'} or type(descriptor['count']) != int or descriptor['count'] < 0 or not isinstance(descriptor['files'], dict):
             raise ValueError('원장 테이블 설명 오류')
         expected_files = set() if name.startswith('sprite_') else {name + '.yaml'}
+        if name in MAP_TABLE_NAMES and uses_map_files(current_table_descriptors):
+            expected_files = {current_file_name for current_file_name in descriptor['files']
+                              if name == 'map_documents' and MAP_FILE_PATTERN.fullmatch(current_file_name)}
         if (set(descriptor['files']) != expected_files or not valid_hash(descriptor['sha256'])
                 or not all(valid_hash(value) for value in descriptor['files'].values())):
             raise ValueError('테이블 파일 목록 또는 해시 오류')
@@ -237,6 +282,8 @@ def read_ledger_manifest(current_ledger_root):
         raise ValueError('원장 manifest 버전·해시 불일치')
     for current_table_name, current_table_descriptor in current_table_descriptors.items():
         for current_file_name in current_table_descriptor['files']:
+            if current_table_name == 'map_documents' and MAP_FILE_PATTERN.fullmatch(current_file_name):
+                continue
             if current_table_name in ACTOR_TABLE_NAMES and ACTOR_FILE_PATTERN.fullmatch(current_file_name):
                 continue
             if current_table_name.startswith('sprite_') or current_file_name!=current_table_name+'.yaml':
@@ -275,6 +322,11 @@ def load_actor_tables(current_ledger_root, current_descriptors):
 
 
 def load_ledger_table(current_ledger_root, current_table_name, current_table_descriptor):
+    if current_table_name in MAP_TABLE_NAMES and current_table_name + '.yaml' not in current_table_descriptor['files']:
+        current_descriptors = read_ledger_manifest(current_ledger_root)
+        if current_descriptors[current_table_name] != current_table_descriptor:
+            raise ValueError('맵 원장 읽기 중 세대 변경')
+        return load_map_tables(current_ledger_root, current_descriptors)[current_table_name]
     if current_table_name in ACTOR_TABLE_NAMES:
         current_descriptors = read_ledger_manifest(current_ledger_root)
         if current_descriptors[current_table_name]!=current_table_descriptor:

@@ -1,0 +1,109 @@
+terrain/battlefields/meadow-rock-pass.yaml:
+  data:
+    allySpawns:
+    - - 1
+      - 3
+    - - 1
+      - 4
+    - - 1
+      - 5
+    - - 1
+      - 6
+    columns: 12
+    description: 엇갈린 바위 능선 사이의 중앙 길과 위아래 우회로.
+    elevations:
+    - '000000000000'
+    - '000111110000'
+    - '001111111100'
+    - '011111111110'
+    - '001111111110'
+    - '001111111110'
+    - '001111111110'
+    - '011111111110'
+    - '011111111100'
+    - '011111111100'
+    - '001111111000'
+    - '000111110000'
+    enemySpawns:
+    - - 10
+      - 8
+    - - 10
+      - 7
+    - - 10
+      - 6
+    - - 10
+      - 5
+    name: 바위 협로
+    objects:
+    - blockedCells:
+      - - 4
+        - 1
+      id: meadow-rock-pass-obstacle-1
+      kind: decoration
+      position:
+        column: 4
+        row: 1
+      role: obstacle
+      textureKey: field-mill-ridge-weathered-stones-4-v1
+    - blockedCells:
+      - - 4
+        - 3
+      id: meadow-rock-pass-obstacle-2
+      kind: decoration
+      position:
+        column: 4
+        row: 3
+      role: obstacle
+      textureKey: old-stump-v1
+    - blockedCells:
+      - - 7
+        - 6
+      id: meadow-rock-pass-obstacle-3
+      kind: decoration
+      position:
+        column: 7
+        row: 6
+      role: obstacle
+      textureKey: field-mill-ridge-weathered-stones-4-v1
+    - blockedCells:
+      - - 7
+        - 8
+      - - 8
+        - 8
+      id: meadow-rock-pass-obstacle-4
+      kind: decoration
+      position:
+        column: 7
+        row: 8
+      role: obstacle
+      textureKey: mill-ridge-weathered-rock-v1
+    - id: meadow-rock-pass-scenery-1
+      kind: decoration
+      position:
+        column: 0
+        row: 1
+      textureKey: meadow-daisy-small-v1
+    - id: meadow-rock-pass-scenery-2
+      kind: decoration
+      position:
+        column: 10
+        row: 10
+      textureKey: yellow-dandelions-v1
+    obstacleLayout: explicit
+    rows: 12
+    terrain:
+    - gggggggggggg
+    - ggggrggggggg
+    - ddddgddddddd
+    - ddddrddddddd
+    - gggggHHHHHHH
+    - HHHHHHHggggg
+    - dddddddrdddd
+    - dddddddgdddd
+    - gggggggrbggg
+    - gggggggggggg
+    - gggggggggggg
+    - gggggggggggg
+    terrainMovementVersion: 2
+  managementId: config.terrain.battlefields.meadow-rock-pass
+  revision: 3

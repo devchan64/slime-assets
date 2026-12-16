@@ -8,7 +8,7 @@ from pathlib import Path
 import tempfile
 
 from asset_service.table_ledger import (
-    ACTOR_TABLE_NAMES, build_actor_files, LEDGER_MANIFEST_NAME, PUBLIC_TABLE_LAYOUTS, build_ledger_manifest, build_table_files,
+    MAP_TABLE_NAMES, build_map_files, ACTOR_TABLE_NAMES, build_actor_files, LEDGER_MANIFEST_NAME, PUBLIC_TABLE_LAYOUTS, build_ledger_manifest, build_table_files,
     encode_ledger_value, hash_ledger_bytes, read_ledger_manifest, read_public_table, resolve_ledger_path,
 )
 
@@ -91,7 +91,7 @@ def publish_table_files(current_repository_root, current_lock_directory, previou
             else:
                 write_ledger_bytes(current_output_path, updated_file_bytes[current_file_name])
         verify_ledger_tree(current_staging_root, updated_file_hashes)
-        for current_child_directory in current_staging_root.iterdir():
+        for current_child_directory in sorted(current_staging_root.rglob("*"), reverse=True):
             if current_child_directory.is_dir():
                 sync_ledger_directory(current_child_directory)
         sync_ledger_directory(current_staging_root)
@@ -144,7 +144,13 @@ def export_committed_tables(current_connection_factory, current_repository_root)
                     for current_table_name in ACTOR_TABLE_NAMES})
                 updated_table_descriptors.update(current_actor_descriptors)
                 updated_file_bytes.update(current_actor_files)
-            for current_table_name in sorted(current_dirty_tables - ACTOR_TABLE_NAMES):
+            if current_dirty_tables & MAP_TABLE_NAMES:
+                current_map_descriptors, current_map_files = build_map_files({
+                    current_table_name: read_public_table(current_database_connection, current_table_name)
+                    for current_table_name in MAP_TABLE_NAMES})
+                updated_table_descriptors.update(current_map_descriptors)
+                updated_file_bytes.update(current_map_files)
+            for current_table_name in sorted(current_dirty_tables - ACTOR_TABLE_NAMES - MAP_TABLE_NAMES):
                 current_table_records = read_public_table(current_database_connection, current_table_name)
                 current_table_descriptor, current_table_files = build_table_files(current_table_name, current_table_records)
                 updated_table_descriptors[current_table_name] = current_table_descriptor

@@ -249,11 +249,12 @@ class TableLedgerTests(unittest.TestCase):
         current_test_case.export_pending_changes()
         current_test_case.assertEqual([current_path.name for current_path,current_inode in previous_file_inodes.items()
             if current_path.stat().st_ino!=current_inode],['companion-luna.yaml'])
+        previous_map_manifest = read_ledger_manifest(current_test_case.ledger_root)
         current_database_connection.execute("""INSERT INTO content.map_documents
             VALUES('terrain/example.yaml','secret-test',1,'{"nested":{"accessToken":"blocked"}}','{}',false)""")
         with current_test_case.assertRaisesRegex(ValueError,'허용되지 않는 필드'):
             current_test_case.export_pending_changes()
-        current_test_case.assertNotIn('blocked',(current_test_case.ledger_root/'map_documents.yaml').read_text())
+        current_test_case.assertEqual(read_ledger_manifest(current_test_case.ledger_root), previous_map_manifest)
 
     def test_import_rejects_uncommitted_and_corrupt_actor(current_test_case):
         from asset_service.ledger_import import import_committed_ledger

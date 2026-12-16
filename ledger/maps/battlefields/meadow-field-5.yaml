@@ -1,0 +1,107 @@
+terrain/battlefields/meadow-field-5.yaml:
+  data:
+    allySpawns:
+    - - 1
+      - 3
+    - - 1
+      - 4
+    - - 1
+      - 5
+    - - 1
+      - 6
+    - - 2
+      - 3
+    - - 2
+      - 4
+    - - 2
+      - 5
+    - - 2
+      - 6
+    columns: 12
+    description: 민들레와 데이지가 섞여 자라는 트인 초원이다.
+    elevations:
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    enemySpawns:
+    - - 10
+      - 8
+    - - 10
+      - 7
+    - - 10
+      - 6
+    - - 10
+      - 5
+    - - 9
+      - 8
+    - - 9
+      - 7
+    - - 9
+      - 6
+    - - 9
+      - 5
+    name: 이슬 초원 · 민들레 꽃무리 5
+    objects:
+    - id: meadow-scenery-1
+      kind: decoration
+      position:
+        column: 1
+        row: 0
+      textureKey: yellow-dandelions-v1
+    - id: meadow-scenery-2
+      kind: decoration
+      position:
+        column: 6
+        row: 1
+      textureKey: meadow-daisy-small-v1
+    - id: meadow-scenery-3
+      kind: decoration
+      position:
+        column: 10
+        row: 2
+      textureKey: meadow-daisy-groundcover-v1
+    - id: meadow-scenery-4
+      kind: decoration
+      position:
+        column: 0
+        row: 8
+      textureKey: meadow-daisy-fringe-v1
+    - id: meadow-scenery-5
+      kind: decoration
+      position:
+        column: 5
+        row: 10
+      textureKey: yellow-dandelions-v1
+    - id: meadow-scenery-6
+      kind: decoration
+      position:
+        column: 10
+        row: 11
+      textureKey: meadow-daisy-small-v1
+    obstacleLayout: explicit
+    rows: 12
+    terrain:
+    - ffgggffgggff
+    - fgggfffgggff
+    - fgggffggggff
+    - fgggffggggff
+    - fgggggfggfff
+    - fggfgggggffg
+    - ffggggggffff
+    - ffggggffgffg
+    - gffggggffggg
+    - gfffggffffgg
+    - gfffgfffffgg
+    - ggffggffffgg
+    terrainMovementVersion: 2
+  managementId: config.terrain.battlefields.meadow-field-5
+  revision: 5
