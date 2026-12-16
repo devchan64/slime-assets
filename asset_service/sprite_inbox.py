@@ -83,23 +83,55 @@ def apply_sprite_delivery(current_database_connection, current_delivery_data):
     current_bindings_table = previous_database_tables['sprite_action_bindings']
     current_metadata_path = current_delivery_record['metadata']
     if current_delivery_record['before'] is None:
-        if not current_metadata_path.startswith('assets/sprites/monsters/registered/'):
+        if current_metadata_path.startswith('assets/characters/'):
+            parts = current_metadata_path.split('/')
+            if (len(parts) != 6 or parts[3] != 'animations' or
+                    not parts[2] or parts[4] not in ('idle', 'walk')):
+                raise ValueError('신규 동료 시트 등록 경로 오류')
+            current_actor_id = parts[2]
+            current_profile = previous_database_tables['sprite_profiles'].get((current_actor_id,))
+            if not current_profile or current_profile[1] != 'companion':
+                raise ValueError('등록된 동료 프로필을 확인할 수 없습니다.')
+            current_clip_record, = current_sheet_data['clips']
+            current_action_name = current_clip_record['action']
+            if current_action_name != parts[4] or current_sheet_key[0] != f'character.{current_actor_id}.{current_action_name}':
+                raise ValueError('동료 애니메이션 ID 또는 동작 불일치')
+            current_binding_key = (current_actor_id, 'story', current_action_name)
+            previous_binding = current_bindings_table.get(current_binding_key)
+            if not previous_binding:
+                raise ValueError('교체할 동료 동작 바인딩이 없습니다.')
+            if current_source_data.get('replaceBinding') != list(current_binding_key):
+                raise ValueError('교체할 동료 동작 바인딩을 명시해야 합니다.')
+            if current_source_data.get('expectedBinding') != previous_binding:
+                raise LedgerMergeConflict('검토한 동료 동작 바인딩이 변경됐습니다.')
+            current_body_height = current_source_data.get('referenceBodyHeight')
+            import math
+            if not isinstance(current_body_height, (int, float)) or isinstance(current_body_height, bool) or not math.isfinite(current_body_height) or current_body_height <= 0:
+                raise ValueError('동료 신체 기준 높이가 필요합니다.')
+            current_binding_row = previous_binding.copy()
+            current_binding_row[3:6] = [*current_sheet_key, current_clip_record['clipId']]
+            current_binding_row[6] = 6
+            current_binding_row[7] = decimal_sprite_value(current_body_height)
+            current_binding_row[9] = None
+            current_table_rows['sprite_action_bindings'][current_binding_key] = current_binding_row
+        elif not current_metadata_path.startswith('assets/sprites/monsters/registered/'):
             raise ValueError('신규 시트 등록 경로 오류')
-        current_actor_id = current_metadata_path.split('/')[4]
-        current_clip_record, = current_sheet_data['clips']
-        current_action_name = current_clip_record['action']
-        current_actor_context = 'field' if current_action_name in ('idle','walk') else 'battle'
-        current_profile_key = (current_actor_id,)
-        if current_profile_key not in previous_database_tables['sprite_profiles']:
-            current_table_rows['sprite_profiles'][current_profile_key] = [
-                current_actor_id,'monster',current_actor_id,current_clip_record['direction'],False]
-        elif previous_database_tables['sprite_profiles'][current_profile_key][1]!='monster':
-            raise LedgerMergeConflict('몬스터 프로필 ID 충돌')
-        current_binding_key = (current_actor_id,current_actor_context,current_action_name)
-        if current_binding_key not in current_bindings_table:
-            current_table_rows['sprite_action_bindings'][current_binding_key] = [
-                *current_binding_key,*current_sheet_key,current_clip_record['clipId'],6 if current_actor_context=='field' else None,
-                decimal_sprite_value(current_sheet_data['frames'][0]['rect']['height']*0.75),'1',None]
+        else:
+            current_actor_id = current_metadata_path.split('/')[4]
+            current_clip_record, = current_sheet_data['clips']
+            current_action_name = current_clip_record['action']
+            current_actor_context = 'field' if current_action_name in ('idle','walk') else 'battle'
+            current_profile_key = (current_actor_id,)
+            if current_profile_key not in previous_database_tables['sprite_profiles']:
+                current_table_rows['sprite_profiles'][current_profile_key] = [
+                    current_actor_id,'monster',current_actor_id,current_clip_record['direction'],False]
+            elif previous_database_tables['sprite_profiles'][current_profile_key][1]!='monster':
+                raise LedgerMergeConflict('몬스터 프로필 ID 충돌')
+            current_binding_key = (current_actor_id,current_actor_context,current_action_name)
+            if current_binding_key not in current_bindings_table:
+                current_table_rows['sprite_action_bindings'][current_binding_key] = [
+                    *current_binding_key,*current_sheet_key,current_clip_record['clipId'],6 if current_actor_context=='field' else None,
+                    decimal_sprite_value(current_sheet_data['frames'][0]['rect']['height']*0.75),'1',None]
     else:
         previous_sheet_key, = [current_record_key for current_record_key,current_sheet_record in current_existing_sheets.items()
             if current_sheet_record[4]==current_metadata_path and current_sheet_record[6]==current_delivery_record['before']]
