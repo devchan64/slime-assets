@@ -45,3 +45,52 @@ def prepare_palette_migration(current_database_connection, current_document_path
     for current_palette_record in current_palette_records.values():
         validate_palette_version_record(current_palette_record, current_registered_layers)
     return list(current_palette_records.values()), current_map_changes
+
+
+def list_registered_palette_paths(current_database_connection):
+    """이관 대상은 파일 목록이 아닌 각 실행 인덱스에서 가져온다."""
+    current_registered_paths = []
+    for current_directory_name, current_index_group in (
+            ('city_layouts', 'layouts'), ('field_tiles', 'maps'), ('terrain', 'battlefields')):
+        current_index_record = read_map_document_records(current_database_connection, current_directory_name + '/index.yaml')
+        current_index_entries = current_index_record['data']['includes'][current_index_group]
+        for current_map_identifier, current_relative_path in current_index_entries.items():
+            current_prefix_path = 'battlefields/' if current_directory_name == 'terrain' else ''
+            if current_relative_path != current_prefix_path + current_map_identifier + '.yaml':
+                raise ValueError('맵 인덱스와 문서 경로 불일치: ' + current_map_identifier)
+            current_registered_paths.append(current_directory_name + '/' + current_relative_path)
+    return sorted(current_registered_paths)
+
+
+def migrate_registered_map_palettes(current_database_connection, current_expected_generation, current_group_name):
+    """호출자의 단일 트랜잭션에서 기존 배치를 그대로 이관한다. 부분 이관은 덮어쓰지 않는다."""
+    from asset_service.content_asset_store import ContentRevisionConflict
+    from asset_service.content_map_store import save_content_map_documents
+    from asset_service.palette_store import register_map_palette_version, verify_published_palette_documents
+
+    current_generation_number = current_database_connection.execute(
+        'SELECT current_generation FROM content.generations WHERE singleton FOR UPDATE').fetchone()['current_generation']
+    if current_generation_number != current_expected_generation:
+        raise ContentRevisionConflict('팔레트 이관 전 콘텐츠 세대가 변경되었습니다.')
+    current_document_paths = list_registered_palette_paths(current_database_connection)
+    current_existing_paths = {current_record['document_path'] for current_record in current_database_connection.execute(
+        'SELECT document_path FROM content.map_palette_documents')}
+    if current_existing_paths:
+        if current_existing_paths != set(current_document_paths):
+            raise ContentRevisionConflict('기존 팔레트 적용 범위와 등록 맵 목록이 다릅니다.')
+        verify_published_palette_documents(current_database_connection)
+        return dict(generation=current_generation_number, migrated=0)
+    current_palette_records, current_map_changes = prepare_palette_migration(
+        current_database_connection, current_document_paths, current_group_name)
+    for current_palette_record in current_palette_records:
+        current_registration_result = register_map_palette_version(current_database_connection, dict(
+            expectedGeneration=current_generation_number, palette=current_palette_record))
+        current_generation_number = current_registration_result['generation']
+    # 맵 저장 계약은 한 요청에 최대 10개다. 마지막 묶음까지 성공한 뒤에만 커밋한다.
+    for current_batch_offset in range(0, len(current_map_changes), 10):
+        current_save_result = save_content_map_documents(current_database_connection, dict(
+            expectedGeneration=current_generation_number, documents=current_map_changes[current_batch_offset:current_batch_offset+10],
+            requestId=f'palette-migration-{current_group_name}-{current_expected_generation}-{current_batch_offset}'))
+        current_generation_number = current_save_result['generation']
+    verify_published_palette_documents(current_database_connection)
+    return dict(generation=current_generation_number, migrated=len(current_map_changes))
