@@ -1,0 +1,83 @@
+"""버전별 팔레트 등록과 실제 맵 참조 조회."""
+from pathlib import PurePosixPath
+from psycopg.types.json import Jsonb
+from asset_service.content_asset_store import ContentRevisionConflict
+from asset_service.content_asset_queries import read_content_generation_state
+from asset_service.content_map_documents import read_map_document_records
+from asset_service.map_palettes import collect_palette_entry_usage, validate_palette_version_record
+
+# 실행 엔진에서 직접 제공하는 지면 키와 야외 코드표에 없는 지형 명칭이다.
+ENGINE_GROUND_TEXTURES = frozenset(('grass', 'ash'))
+ADDITIONAL_TERRAIN_NAMES = frozenset(('rock', 'tree-base', 'thicket'))
+MAP_KIND_BY_DIRECTORY = {'city_layouts': 'city', 'field_tiles': 'field', 'terrain/battlefields': 'battle'}
+
+
+def read_palette_registration_layers(current_database_connection):
+    current_billboard_keys = {current_record['asset_id'] for current_record in current_database_connection.execute(
+        'SELECT asset_id FROM content.billboard_assets JOIN content.billboard_properties USING(asset_id) WHERE NOT retired')}
+    current_terrain_names = set(read_map_document_records(current_database_connection, 'field_tiles/codes.yaml')['data'].values())
+    current_layer_keys = dict(terrain=current_terrain_names | ADDITIONAL_TERRAIN_NAMES,
+                              billboard=current_billboard_keys, ground=set(ENGINE_GROUND_TEXTURES), cliff=set(), decal=set())
+    for current_asset_row in current_database_connection.execute(
+            """SELECT management_id,document FROM content.asset_registrations
+               WHERE owner_file='catalog/tiles.yaml' AND management_id LIKE 'image.%'"""):
+        current_asset_document = current_asset_row['document']
+        if current_asset_document['source'].get('lifecycle_status') == 'retired':
+            continue
+        current_texture_path = PurePosixPath(current_asset_document['path'])
+        current_texture_name = current_texture_path.stem
+        if current_texture_path.parts[:3] == ('assets', 'tiles', 'decals'):
+            current_layer_keys['decal'].add(current_texture_name)
+        elif current_texture_path.parts[:3] == ('assets', 'tiles', 'terrain'):
+            current_layer_keys['ground'].add(current_texture_name)
+            if current_texture_path.parent.name == 'blocked':
+                current_layer_keys['cliff'].add(current_texture_name)
+    return current_layer_keys
+
+
+def register_map_palette_version(current_database_connection, current_request_payload):
+    if set(current_request_payload) != {'expectedGeneration', 'palette'} or type(current_request_payload['expectedGeneration']) is not int:
+        raise ValueError('팔레트와 예상 세대가 필요합니다.')
+    current_generation_number = current_database_connection.execute(
+        'SELECT current_generation FROM content.generations WHERE singleton FOR UPDATE').fetchone()['current_generation']
+    current_palette_record = current_request_payload['palette']
+    validate_palette_version_record(current_palette_record, read_palette_registration_layers(current_database_connection))
+    current_latest_record = current_database_connection.execute(
+        'SELECT palette_version,document FROM content.palette_versions WHERE palette_id=%s ORDER BY palette_version DESC LIMIT 1',
+        (current_palette_record['id'],)).fetchone()
+    if current_latest_record and current_latest_record['document'] == current_palette_record:
+        return dict(generation=current_generation_number, created=False)
+    current_next_version = current_latest_record['palette_version'] + 1 if current_latest_record else 1
+    if current_generation_number != current_request_payload['expectedGeneration'] or current_next_version != current_palette_record['version']:
+        raise ContentRevisionConflict('팔레트 버전 또는 콘텐츠 세대가 변경되었습니다.')
+    if current_latest_record and current_latest_record['document']['kind'] != current_palette_record['kind']:
+        raise ValueError('팔레트 종류는 변경할 수 없습니다.')
+    current_database_connection.execute('INSERT INTO content.palette_versions (palette_id,palette_version,document) VALUES (%s,%s,%s)',
+        (current_palette_record['id'], current_next_version, Jsonb(current_palette_record)))
+    current_database_connection.execute('UPDATE content.generations SET current_generation=current_generation+1 WHERE singleton')
+    return dict(generation=current_generation_number + 1, created=True)
+
+
+def read_map_palette_catalog(current_database_connection, current_palette_identifier=None, current_palette_version=None):
+    if (current_palette_identifier is None) != (current_palette_version is None):
+        raise ValueError('영향 조회에는 팔레트 ID와 버전이 모두 필요합니다.')
+    current_generation_number = read_content_generation_state(current_database_connection)['generation']
+    current_palette_records = [current_record['document'] for current_record in current_database_connection.execute(
+        'SELECT document FROM content.palette_versions ORDER BY palette_id,palette_version')]
+    current_map_usage = {}
+    if current_palette_identifier is not None:
+        current_binding_target = dict(id=current_palette_identifier, version=current_palette_version)
+        for current_map_row in current_database_connection.execute('SELECT document_path,document FROM content.map_palette_documents'):
+            current_edit_record = current_map_row['document']
+            current_alias_names = {current_alias_name for current_alias_name, current_binding_record in current_edit_record['bindings'].items()
+                                   if current_binding_record == current_binding_target}
+            if current_alias_names:
+                current_document_path = current_map_row['document_path']
+                current_map_kind = MAP_KIND_BY_DIRECTORY[str(PurePosixPath(current_document_path).parent)]
+                current_map_usage[current_document_path] = {
+                    current_entry_reference: current_usage_records for current_entry_reference, current_usage_records
+                    in collect_palette_entry_usage(current_edit_record, current_map_kind).items()
+                    if current_entry_reference.split('.')[0] in current_alias_names}
+    if read_content_generation_state(current_database_connection)['generation'] != current_generation_number:
+        raise ContentRevisionConflict('팔레트 조회 중 콘텐츠 세대가 변경되었습니다.')
+    return dict(generation=current_generation_number, palettes=current_palette_records, usage=current_map_usage)

@@ -23,6 +23,7 @@ from asset_service.content_snapshots import begin_content_snapshot_export, compl
 from asset_service.content_asset_seed import ContentImageSeed, BillboardSeedBundle, initialize_billboard_seed_bundle
 from asset_service.content_map_seed import initialize_map_seed_bundle
 from asset_service.content_map_store import save_content_map_documents, read_content_map_receipt
+from asset_service.palette_store import read_map_palette_catalog, register_map_palette_version
 from asset_service.content_runtime_documents import read_runtime_map_document, read_review_document_bundle, read_billboard_image_manifest, collect_document_texture_keys
 
 from asset_service.content_seed_bundle import initialize_complete_seed_bundle
@@ -275,6 +276,17 @@ def create_asset_service(current_connection_factory=None, current_ledger_root=No
             return {'published':hash_ledger_bytes(manifest.read_bytes())}
         except Exception as error:
             raise HTTPException(status_code=503, detail='등록 커밋 완료, 원장 발행 재시도 중') from error
+
+    @current_service_application.get('/internal/v1/content/map-palettes')
+    def read_asset_map_palettes(current_palette_identifier: Annotated[str | None, Query(alias='id')]=None,
+                                current_palette_version: Annotated[int | None, Query(alias='version', ge=1)]=None):
+        with current_connection_factory() as current_database_connection:
+            return read_map_palette_catalog(current_database_connection, current_palette_identifier, current_palette_version)
+
+    @current_service_application.post('/internal/v1/content/map-palettes')
+    def register_asset_map_palette(current_request_payload: dict):
+        with current_connection_factory() as current_database_connection:
+            return register_map_palette_version(current_database_connection, current_request_payload)
 
     @current_service_application.post('/internal/v1/content/map-changes')
     def save_asset_map_documents(current_request_payload: dict):
