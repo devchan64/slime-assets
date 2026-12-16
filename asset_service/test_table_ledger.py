@@ -428,3 +428,50 @@ edit.write_text(sys.stdin.read())
             self.assertEqual(sha256(target.read_bytes()).hexdigest(), digest)
             self.assertEqual(yaml.safe_load(lock.read_bytes())['files'][0]['sha256'], digest)
             self.assertFalse(self.export_pending_changes())
+
+    def test_palette_worker_and_empty_database_restore(current_test_case):
+        from asset_service.content_map_documents import insert_map_document_records, read_map_document_records
+        from asset_service.content_map_store import save_content_map_documents
+        from asset_service.ledger_import import import_committed_ledger
+        from asset_service.map_palettes import encode_map_palette_document
+        from asset_service.palette_store import register_map_palette_version, read_map_palette_catalog
+
+        current_document_path = 'city_layouts/example.yaml'
+        current_map_document = dict(managementId='map.example', data=dict(terrainRows=['gg'], rows=1, columns=2))
+        current_palette_record = dict(id='land', version=1, kind='tile', entries={'grass': dict(layer='terrain', terrainId='grass')})
+        current_edit_record = encode_map_palette_document(current_map_document, 'city', {'g': 'grass'},
+            {('terrain', 'grass'): ('base', dict(id='land', version=1), 'grass')})
+        with TableLedgerWorker(current_test_case.open_runtime_connection, current_test_case.repository_root):
+            with current_test_case.open_runtime_connection() as current_database_connection:
+                insert_map_document_records(current_database_connection, 'field_tiles/codes.yaml',
+                                            dict(managementId='map.codes', data={'g': 'grass'}))
+                insert_map_document_records(current_database_connection, current_document_path, current_map_document)
+                current_generation_number = read_map_palette_catalog(current_database_connection)['generation']
+                current_registered_version = register_map_palette_version(current_database_connection, dict(expectedGeneration=current_generation_number, palette=current_palette_record))
+                save_content_map_documents(current_database_connection, dict(expectedGeneration=current_registered_version['generation'], requestId='palette-restore',
+                    documents=[dict(path=current_document_path, revision=1, document=current_map_document, paletteDocument=current_edit_record)]))
+            current_test_case.wait_for_delivery()
+        current_test_case.commit_test_ledger()
+        test_ledger_sync.LedgerStartupSyncTests.setUp(current_test_case)
+        import_committed_ledger(current_test_case.open_runtime_connection, current_test_case.repository_root)
+        with current_test_case.open_runtime_connection() as current_database_connection:
+            current_catalog_result = read_map_palette_catalog(current_database_connection, 'land', 1)
+            current_test_case.assertEqual(current_catalog_result['palettes'], [current_palette_record])
+            current_test_case.assertEqual(len(current_catalog_result['usage'][current_document_path]['base.grass']), 2)
+            current_test_case.assertEqual(read_map_document_records(current_database_connection, current_document_path), current_map_document)
+        current_test_case.assertFalse(current_test_case.export_pending_changes())
+        # 각 테이블의 형식과 해시가 정상이어도 다른 버전의 참조가 섞이면 복원을 취소한다.
+        with current_test_case.open_runtime_connection() as current_database_connection:
+            current_database_connection.execute(
+                """UPDATE content.map_palette_documents
+                   SET document=jsonb_set(document,'{bindings,base,version}','2'::jsonb)
+                   WHERE document_path=%s""", (current_document_path,))
+        current_test_case.export_pending_changes()
+        current_test_case.commit_test_ledger()
+        test_ledger_sync.LedgerStartupSyncTests.setUp(current_test_case)
+        with current_test_case.assertRaisesRegex(ValueError, '등록되지 않은 팔레트 버전'):
+            import_committed_ledger(current_test_case.open_runtime_connection, current_test_case.repository_root)
+        with current_test_case.open_runtime_connection() as current_database_connection:
+            current_test_case.assertEqual(read_map_palette_catalog(current_database_connection)['palettes'], [])
+            current_test_case.assertIsNone(current_database_connection.execute(
+                'SELECT 1 FROM content.map_documents WHERE document_path=%s', (current_document_path,)).fetchone())

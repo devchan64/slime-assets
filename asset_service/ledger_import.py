@@ -261,6 +261,9 @@ def import_committed_ledger(current_connection_factory, current_repository_root,
             return {'commit':current_commit_id,'changes':[],'pending':[],'checkOnly':check_only_mode}
         current_changed_tables = apply_table_changes(current_database_connection, previous_database_tables, merged_table_records)
         current_database_connection.execute('SET CONSTRAINTS ALL IMMEDIATE')
+        if merged_table_records['map_palette_documents']:
+            from asset_service.palette_store import verify_published_palette_documents
+            verify_published_palette_documents(current_database_connection)
         for current_table_name in current_changed_tables:
             if read_public_table(current_database_connection, current_table_name) != merged_table_records[current_table_name]:
                 raise ValueError('DB 재조회 결과 불일치 ' + current_table_name)
