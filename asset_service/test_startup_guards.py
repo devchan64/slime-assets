@@ -8,6 +8,18 @@ from scripts import stop_asset_server
 
 
 class StartupGuardTests(unittest.TestCase):
+    def test_fog_survives_field_tile_edit(current_test_case):
+        from asset_service.terrain_effects import validate_terrain_effect_records
+        current_fog_record = dict(id='lake-fog', kind='fog', version=2, position=dict(column=7, row=7),
+                                  color='#eef6ff', radius=2, intensity=0.38, periodMs=27200, height=16, seed=19)
+        validate_terrain_effect_records([current_fog_record], 32, 32)
+        for current_invalid_values in (dict(version=1), dict(radius=1.99), dict(count=3)):
+            with current_test_case.subTest(change=current_invalid_values), current_test_case.assertRaises(ValueError):
+                validate_terrain_effect_records([current_fog_record | current_invalid_values], 32, 32)
+        del current_fog_record['position']
+        with current_test_case.assertRaises(ValueError):
+            validate_terrain_effect_records([current_fog_record | dict(objectId='reed')], 32, 32)
+
     def test_battlefield_registered_scenery_contract(current_test_case):
         current_object_record = dict(id='fern', kind='decoration', textureKey='fern', position=dict(column=2, row=1))
         current_document_record = dict(data=dict(columns=4, rows=3, terrain=['gggg'] * 3, obstacleLayout='explicit',

@@ -7,7 +7,7 @@ from asset_service.content_map_documents import read_map_document_records
 from asset_service.map_palettes import collect_palette_entry_usage, validate_palette_version_record
 
 # 실행 엔진에서 직접 제공하는 지면 키와 야외 코드표에 없는 지형 명칭이다.
-ENGINE_GROUND_TEXTURES = frozenset(('grass', 'ash'))
+ENGINE_GROUND_TEXTURES = frozenset(('grass', 'ash', 'dirt-road'))
 ADDITIONAL_TERRAIN_NAMES = frozenset(('rock', 'tree-base', 'thicket'))
 MAP_KIND_BY_DIRECTORY = {'city_layouts': 'city', 'field_tiles': 'field', 'terrain/battlefields': 'battle'}
 
@@ -116,13 +116,7 @@ def validate_palette_map_change(current_database_connection, current_change_reco
         validate_palette_version_record(current_version_row['document'], current_registered_layers)
         current_palette_versions[current_version_key] = current_version_row['document']
         current_validation_cache[current_version_key] = current_version_row['document']
-    # 편집 범례의 의미만 확인한다. 실제 통행·비용은 게임 서버가 판정한다.
-    current_terrain_codes = read_map_document_records(current_database_connection, 'field_tiles/codes.yaml')['data']
-    if current_map_kind == 'city':
-        current_terrain_codes = dict(d='dry-soil-branches', s='stone', g='grass', p='paving', w='water',
-                                     h='shallow-water', q='deep-water', r='reed-bed', v='gravel', b='boulder')
-    elif current_map_kind == 'battle':
-        current_terrain_codes = dict(current_terrain_codes, r='rock', t='thicket', e='reed-bed', y='tree-base', R='dry-soil-branches')
+    current_terrain_codes = read_palette_terrain_codes(current_database_connection, current_map_kind)
     try:
         current_expanded_document = expand_map_palette_document(current_edit_record, current_map_kind,
                                                                current_terrain_codes, current_palette_versions)
@@ -142,3 +136,14 @@ def verify_published_palette_documents(current_database_connection):
         validate_palette_map_change(current_database_connection, dict(path=current_document_path,
             document=current_runtime_document, paletteDocument=current_edit_row['document']),
             current_validation_cache=current_validation_cache)
+
+
+def read_palette_terrain_codes(current_database_connection, current_map_kind):
+    # 편집 범례의 의미만 확인한다. 실제 통행·비용은 게임 서버가 판정한다.
+    current_terrain_codes = read_map_document_records(current_database_connection, 'field_tiles/codes.yaml')['data']
+    if current_map_kind == 'city':
+        current_terrain_codes = dict(d='dry-soil-branches', s='stone', g='grass', p='paving', w='water',
+                                     h='shallow-water', q='deep-water', r='reed-bed', v='gravel', b='boulder')
+    elif current_map_kind == 'battle':
+        current_terrain_codes = dict(current_terrain_codes, r='rock', t='thicket', e='reed-bed', y='tree-base', R='dry-soil-branches')
+    return current_terrain_codes

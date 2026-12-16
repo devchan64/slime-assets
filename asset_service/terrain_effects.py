@@ -1,4 +1,4 @@
-"""지형 발광·나방의 버전 1 데이터 계약. 통행·점유 판정과 분리한다."""
+"""지형 발광·곤충·안개의 버전별 데이터 계약. 통행·점유 판정과 분리한다."""
 import math
 import re
 
@@ -19,9 +19,12 @@ def validate_terrain_effect_records(current_effect_records, current_column_count
         current_allowed_fields = TERRAIN_EFFECT_REQUIRED_FIELDS | {'position', 'objectId'} | ({'count'} if current_effect_kind in ('moths', 'fireflies') else set())
         if not TERRAIN_EFFECT_REQUIRED_FIELDS <= current_effect_record.keys() or current_effect_record.keys() - current_allowed_fields:
             raise ValueError('지형 이펙트 필수·알 수 없는 필드 오류')
-        if type(current_effect_record['version']) is not int or current_effect_record['version'] not in (1, 2) or current_effect_kind not in ('glow', 'moths', 'fireflies'):
+        if type(current_effect_record['version']) is not int or current_effect_record['version'] not in (1, 2) or current_effect_kind not in ('glow', 'moths', 'fireflies', 'fog'):
             raise ValueError('지원하지 않는 지형 이펙트 버전·종류')
-        if current_effect_record['version'] == 2:
+        if current_effect_kind == 'fog':
+            if current_effect_record['version'] != 2 or 'position' not in current_effect_record:
+                raise ValueError('안개는 버전 2와 독립 위치가 필요합니다.')
+        elif current_effect_record['version'] == 2:
             if current_effect_kind not in ('moths', 'fireflies') or current_effect_record.get('count') != (3 if current_effect_kind == 'moths' else 7):
                 raise ValueError('시트 이펙트는 나방 3마리 또는 반딧불 7마리입니다.')
         elif current_effect_kind == 'fireflies':
@@ -36,6 +39,8 @@ def validate_terrain_effect_records(current_effect_records, current_column_count
             current_field_value = current_effect_record[current_field_name]
             if type(current_field_value) not in (int, float) or not math.isfinite(current_field_value) or not current_minimum_value <= current_field_value <= current_maximum_value:
                 raise ValueError('지형 이펙트 범위 오류: ' + current_field_name)
+        if current_effect_kind == 'fog' and current_effect_record['radius'] < 2:
+            raise ValueError('안개 반경은 2 이상이어야 합니다.')
         if type(current_effect_record['seed']) is not int:
             raise ValueError('지형 이펙트 seed는 정수입니다.')
         if current_effect_kind in ('moths', 'fireflies') and (type(current_effect_record.get('count')) is not int or not 1 <= current_effect_record['count'] <= 24):
