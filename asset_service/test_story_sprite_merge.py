@@ -2,7 +2,7 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
-from asset_service.ledger_import import recover_story_addition_base, merge_table_records, LedgerMergeConflict
+from asset_service.ledger_import import recover_story_base, merge_table_records, LedgerMergeConflict
 from asset_service.ledger_publisher import ledger_file_hashes, LedgerPublicationConflict
 from asset_service.ledger_worker import TableLedgerWorker
 from asset_service.registrations import TABLE, attach_sections
@@ -23,17 +23,45 @@ class StorySpriteMergeTests(unittest.TestCase):
             incoming = {TABLE: existing | new, 'sprite_action_bindings': before}
             db = {TABLE: existing, 'sprite_action_bindings': after}
             attach_sections(root, descriptors, {}, incoming[TABLE])
-            base = recover_story_addition_base(root, descriptors, incoming, db, published)
+            base = recover_story_base(root, descriptors, incoming, db, published)
             self.assertEqual(merge_table_records(TABLE,base[TABLE],existing,existing|new), existing|new)
             self.assertEqual(merge_table_records('sprite_action_bindings',base['sprite_action_bindings'],after,before),after)
-            self.assertIsNone(recover_story_addition_base(root, descriptors, incoming, db, 'wrong'))
+            self.assertIsNone(recover_story_base(root, descriptors, incoming, db, 'wrong'))
 
     def test_worker_retries_only_verified_additions(self):
         worker=TableLedgerWorker(None, '/test')
         with patch('asset_service.ledger_worker.export_committed_tables',side_effect=[LedgerPublicationConflict(),True]), patch('asset_service.ledger_import.import_committed_ledger') as merge:
             self.assertTrue(worker.publish_pending())
-            merge.assert_called_once_with(None,'/test',allow_worktree=True,story_additions_only=True)
+            merge.assert_called_once_with(None,'/test',allow_worktree=True,story_changes_only=True)
         with patch('asset_service.ledger_worker.export_committed_tables',side_effect=LedgerPublicationConflict()) as publish, patch('asset_service.ledger_import.import_committed_ledger',side_effect=LedgerMergeConflict()):
             with self.assertRaises(LedgerMergeConflict):
                 worker.publish_pending()
             publish.assert_called_once()
+
+    def test_story_replacement_requires_commit_and_matching_base(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            descriptors = {name: {"count": 0, "files": {}} for name in PUBLIC_TABLE_LAYOUTS}
+            previous = {('old','v1'): ['old','v1','catalog/story-m.yaml',{'path':'old'}]}
+            current = {('new','v1'): ['new','v1','catalog/story-m.yaml',{'path':'new'}]}
+            attach_sections(root, descriptors, {}, previous)
+            published = ledger_file_hashes(descriptors)['manifest.yaml']
+            attach_sections(root, descriptors, {}, current)
+            args = root, descriptors, {TABLE: current}, {TABLE: previous}
+            self.assertIsNone(recover_story_base(*args, published))
+            self.assertIsNone(recover_story_base(*args, 'wrong', committed=True))
+            base = recover_story_base(*args, published, committed=True)
+            self.assertEqual(merge_table_records(TABLE, base[TABLE], previous, current), current)
+
+    def test_pending_png_requires_archive_and_matching_database_version(self):
+        from asset_service.ledger_import import use_pending_sprite_hashes
+        path = 'assets/characters/mire/animations/attack/attack-v1.png'
+        archive = 'assets/versions/old.png'
+        incoming = {'sprite_sheet_versions': {}}
+        database = {'sprite_sheet_versions': {('attack','v2'): ['attack','v2','image','v2']},
+                    'image_versions': {('image','v2'): ['image','v2',path,'new']}}
+        for archived, current, expected in [('old','new','new'),('bad','new','old'),('old','other','old')]:
+            with self.subTest(archived=archived, current=current):
+                inputs = {path:'old',archive:archived}
+                use_pending_sprite_hashes(inputs, {path:current,archive:'old'}, incoming, database)
+                self.assertEqual(inputs[path], expected)
