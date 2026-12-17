@@ -38,4 +38,4 @@ def synchronize_table_startup(current_connection_factory, current_repository_roo
                 collect_source_hashes(current_repository_root,current_source_rows)
                 verify_sprite_tables(current_repository_root,current_source_rows)
             return {'localOutput':current_manifest_hash, 'pending':current_sync_record['pending']}
-    return import_committed_ledger(current_connection_factory, current_repository_root, check_only_mode)
+    return import_committed_ledger(current_connection_factory, current_repository_root, check_only_mode, allow_worktree=True)

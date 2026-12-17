@@ -59,6 +59,16 @@ def verify_committed_files(current_repository_root, current_commit_id, current_f
         raise LedgerMergeConflict('동기화 중 Git 커밋이 바뀌었습니다.')
 
 
+def verify_worktree_files(current_repository_root, current_commit_id, current_file_hashes):
+    """로컬 원장과 참조 원본이 동기화 중 바뀌지 않았는지 확인한다."""
+    if read_git_commit(current_repository_root) != current_commit_id:
+        raise LedgerMergeConflict('동기화 중 Git 커밋이 바뀌었습니다.')
+    for current_file_name, current_expected_hash in current_file_hashes.items():
+        current_file_path = resolve_ledger_path(current_repository_root, current_file_name)
+        if not current_file_path.is_file() or hash_ledger_bytes(current_file_path.read_bytes()) != current_expected_hash:
+            raise LedgerMergeConflict('동기화 중 원본이 변경되었거나 해시가 일치하지 않습니다. ' + current_file_name)
+
+
 def resolve_version_source(current_repository_root, current_source_path, current_source_hash):
     current_source_file = resolve_ledger_path(current_repository_root,current_source_path)
     if current_source_file.is_file() and hash_ledger_bytes(current_source_file.read_bytes())==current_source_hash:
@@ -207,7 +217,7 @@ def apply_table_changes(current_database_connection, previous_database_tables, m
     return current_changed_tables
 
 
-def import_committed_ledger(current_connection_factory, current_repository_root, check_only_mode=False):
+def import_committed_ledger(current_connection_factory, current_repository_root, check_only_mode=False, allow_worktree=False):
     current_repository_root = Path(current_repository_root).resolve(strict=True)
     with lock_asset_ledger(current_repository_root), current_connection_factory() as current_database_connection:
         current_ledger_root = resolve_ledger_path(current_repository_root, 'ledger')
@@ -225,7 +235,8 @@ def import_committed_ledger(current_connection_factory, current_repository_root,
             raise ValueError('등록 정보 소유자 또는 참조 오류')
         current_input_hashes = {'ledger/'+current_file_name: current_file_hash for current_file_name,current_file_hash in current_manifest_hashes.items()}
         current_input_hashes.update(collect_source_hashes(current_repository_root, incoming_file_tables))
-        verify_committed_files(current_repository_root, current_commit_id, current_input_hashes)
+        current_verify_inputs = verify_worktree_files if allow_worktree else verify_committed_files
+        current_verify_inputs(current_repository_root, current_commit_id, current_input_hashes)
         verify_sprite_tables(current_repository_root,incoming_file_tables)
         current_database_connection.execute('SET TRANSACTION ISOLATION LEVEL SERIALIZABLE')
         current_generation_record = current_database_connection.execute(
@@ -267,7 +278,7 @@ def import_committed_ledger(current_connection_factory, current_repository_root,
         for current_table_name in current_changed_tables:
             if read_public_table(current_database_connection, current_table_name) != merged_table_records[current_table_name]:
                 raise ValueError('DB 재조회 결과 불일치 ' + current_table_name)
-        verify_committed_files(current_repository_root, current_commit_id, current_input_hashes)
+        current_verify_inputs(current_repository_root, current_commit_id, current_input_hashes)
         verify_ledger_tree(current_ledger_root,current_manifest_hashes)
         current_database_connection.execute('DELETE FROM content.ledger_changes')
         current_dirty_tables = sorted(current_table_name for current_table_name in PUBLIC_TABLE_LAYOUTS

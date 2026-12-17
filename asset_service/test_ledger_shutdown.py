@@ -1,0 +1,47 @@
+"""종료 시 시트 접수까지 처리하고 미발행 상태를 숨기지 않는다."""
+import unittest
+import signal
+from contextlib import contextmanager
+from unittest.mock import Mock, patch
+
+from asset_service.ledger_worker import TableLedgerWorker, protect_ledger_synchronization
+
+
+class LedgerShutdownTests(unittest.TestCase):
+    def test_interrupt_is_deferred_until_sync_finishes(self):
+        events = []
+        with self.assertRaises(KeyboardInterrupt):
+            with protect_ledger_synchronization(exit_after_interrupt=True):
+                signal.raise_signal(signal.SIGINT)
+                events.append('synchronized')
+        self.assertEqual(events, ['synchronized'])
+
+    def test_shutdown_drains_sprite_and_database_changes(self):
+        events = []
+        @contextmanager
+        def open_test_connection():
+            yield object()
+        worker = TableLedgerWorker(open_test_connection, '/test')
+        worker.worker_thread = Mock()
+        with patch('asset_service.ledger_worker.export_committed_tables', side_effect=lambda *args: events.append('export')), \
+             patch('asset_service.ledger_worker.consume_sprite_delivery', side_effect=lambda *args: events.append('consume')), \
+             patch('asset_service.ledger_worker.read_table_ledger_status', return_value={'pending_transactions': 0}):
+            worker.__exit__(None, None, None)
+        worker.worker_thread.join.assert_called_once()
+        self.assertEqual(events, ['export', 'consume', 'export'])
+
+    def test_shutdown_reports_pending_transaction(self):
+        @contextmanager
+        def open_test_connection():
+            yield object()
+        worker = TableLedgerWorker(open_test_connection, '/test')
+        worker.worker_thread = Mock()
+        with patch('asset_service.ledger_worker.export_committed_tables'), \
+             patch('asset_service.ledger_worker.consume_sprite_delivery'), \
+             patch('asset_service.ledger_worker.read_table_ledger_status', return_value={'pending_transactions': 1}):
+            with self.assertRaisesRegex(RuntimeError, '대기'):
+                worker.__exit__(None, None, None)
+
+
+if __name__ == '__main__':
+    unittest.main()

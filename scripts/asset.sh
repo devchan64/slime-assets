@@ -27,7 +27,7 @@ print_asset_subcommand_help() {
         install) printf '%s\n' '사용: ./scripts/asset.sh dev install' '전용 가상환경에 의존성을 설치합니다. ASSET_BOOTSTRAP_PYTHON으로 Python을 지정할 수 있습니다.' ;;
         setup) printf '%s\n' '사용: ./scripts/asset.sh dev setup' '로컬 Compose DB, 계정과 비밀 파일을 준비하고 마이그레이션합니다. 영구 DB와 계정이 생성될 수 있습니다.' ;;
         check) printf '%s\n' '사용: ./scripts/asset.sh dev check [--start-db]' '설정·DB 권한·원장을 검사하고 DB 변경을 롤백합니다. 검사 중 쓰기 잠금을 사용합니다.' '  --start-db  준비된 로컬 Compose DB를 시작합니다.' ;;
-        start) printf '%s\n' '사용: ./scripts/asset.sh service start [--start-db]' 'Git 추적 원장을 DB에 동기화하고 로컬 API를 전경 실행합니다.' '  --start-db  준비된 로컬 Compose DB를 시작합니다.' ;;
+        start) printf '%s\n' '사용: ./scripts/asset.sh service start [--start-db]' '현재 로컬 원장을 검증해 DB와 동기화하고 로컬 API를 전경 실행합니다.' '  --start-db  준비된 로컬 Compose DB를 시작합니다.' ;;
         *) printf '알 수 없는 명령: %s\n' "$1" >&2; return 2 ;;
     esac
 }
@@ -215,7 +215,7 @@ print_asset_server_help() {
   ASSET_PYTHON_EXECUTABLE  의존성이 설치된 Python (기본 .local/venvs/asset-service/bin/python)
   ASSET_API_LISTEN_PORT   API 포트 (기본 8791)
 기본 DB: local / 127.0.0.1:25432 / slime_assets_local
-매 실행 시 Git 추적 원장을 DB에 동기화한다. 미반영 DB 편집이 있으면 기존 DB로 시작할지 묻는다.
+매 실행 시 현재 로컬 원장과 DB를 검증·병합한다. 충돌 시 시작을 중단한다.
 대화형 시작 시 이 저장소의 기존 서버가 확인되면 재시작 여부를 묻습니다. Enter는 유지, y는 정상 종료 후 재시작입니다.
 마이그레이션·계정 생성·백업은 자동 실행하지 않는다.
 HELP
@@ -247,6 +247,9 @@ cleanup_asset_server_processes() {
         wait "$current_heartbeat_process" 2>/dev/null || true
     fi
     if [[ -n "$current_service_process" ]]; then
+        # 동기화 도중 추가 Ctrl+C가 정리 대기를 중단하지 않도록 한다.
+        trap '' INT
+        printf '%s\n' '에셋 서버 종료 및 원장 동기화를 기다립니다. 완료까지 Ctrl+C를 눌러도 기다립니다.'
         kill -TERM "$current_service_process" 2>/dev/null || true
         wait "$current_service_process" 2>/dev/null || true
     fi
@@ -416,11 +419,11 @@ with open_asset_service_connection() as current_database_connection:
     validate_asset_runtime_connection(current_database_connection)
     read_content_generation_state(current_database_connection)
 PY
-emit_asset_server_trace ledger "Git 원장 검증·DB 동기화 (check=$current_check_only)"
+emit_asset_server_trace ledger "로컬 원장 검증·DB 동기화 (check=$current_check_only)"
 if "$current_check_only"; then
     "$ASSET_PYTHON_EXECUTABLE" -m asset_service.ledger_sync --check
 else
-    "$ASSET_PYTHON_EXECUTABLE" -m asset_service.ledger_sync --interactive-start
+    "$ASSET_PYTHON_EXECUTABLE" -m asset_service.ledger_sync
 fi
 if "$current_check_only"; then
     emit_asset_server_trace ready '사전 검사 통과 (API 미실행)'

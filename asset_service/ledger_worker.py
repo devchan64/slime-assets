@@ -1,5 +1,8 @@
 """서비스 수명에 맞춰 커밋 통지와 재시작 시 남은 작업을 처리한다."""
 import logging
+import signal
+import threading
+from contextlib import contextmanager
 from threading import Event, Thread
 
 from asset_service.sprite_inbox import consume_sprite_delivery
@@ -7,6 +10,25 @@ from asset_service.ledger_publisher import export_committed_tables
 
 LEDGER_RETRY_SECONDS = 2
 LEDGER_HEALTH_SECONDS = 5
+
+
+@contextmanager
+def protect_ledger_synchronization(exit_after_interrupt=False):
+    """동기화 중 추가 Ctrl+C는 무시하고 완료 뒤 기존 신호 처리를 복원한다."""
+    if threading.current_thread() is not threading.main_thread():
+        yield
+        return
+    current_interrupt_observed = [False]
+    def notify_deferred_interrupt(current_signal_number, current_stack_frame):
+        current_interrupt_observed[0] = True
+        print('원장 동기화 중입니다. 완료 후 종료합니다.', flush=True)
+    previous_signal_handler = signal.signal(signal.SIGINT, notify_deferred_interrupt)
+    try:
+        yield
+    finally:
+        signal.signal(signal.SIGINT, previous_signal_handler)
+    if exit_after_interrupt and current_interrupt_observed[0]:
+        raise KeyboardInterrupt
 
 
 def read_table_ledger_status(current_database_connection):
@@ -29,8 +51,20 @@ class TableLedgerWorker:
         return current_worker_instance
 
     def __exit__(current_worker_instance, *current_exit_arguments):
-        current_worker_instance.stop_requested.set()
-        current_worker_instance.worker_thread.join()
+        print('종료 전 DB 변경을 원장에 동기화합니다. 완료까지 기다려 주세요.', flush=True)
+        with protect_ledger_synchronization():
+            current_worker_instance.stop_requested.set()
+            current_worker_instance.worker_thread.join()
+            # 새 요청이 멈춘 뒤 남은 DB 변경과 시트 접수를 순서대로 모두 발행한다.
+            # 충돌 시 예외를 전파해 동기화 성공으로 오인하지 않도록 한다.
+            export_committed_tables(current_worker_instance.connection_factory, current_worker_instance.repository_root)
+            consume_sprite_delivery(current_worker_instance.connection_factory, current_worker_instance.repository_root)
+            export_committed_tables(current_worker_instance.connection_factory, current_worker_instance.repository_root)
+            with current_worker_instance.connection_factory() as current_database_connection:
+                current_ledger_status = read_table_ledger_status(current_database_connection)
+            if current_ledger_status['pending_transactions']:
+                raise RuntimeError('종료 시 원장 발행 대기 작업이 남았습니다.')
+        print('종료 전 원장 동기화를 완료했습니다.', flush=True)
 
     def process_ledger_changes(current_worker_instance):
         while not current_worker_instance.stop_requested.is_set():

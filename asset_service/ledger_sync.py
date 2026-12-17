@@ -211,4 +211,7 @@ def run_local_ledger_sync():
 
 
 if __name__ == '__main__':
-    run_local_ledger_sync()
+    from asset_service.ledger_worker import protect_ledger_synchronization
+    print('원장 동기화 중입니다. 완료까지 기다려 주세요.', flush=True)
+    with protect_ledger_synchronization(exit_after_interrupt=True):
+        run_local_ledger_sync()

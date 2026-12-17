@@ -86,7 +86,7 @@ def apply_sprite_delivery(current_database_connection, current_delivery_data):
         if current_metadata_path.startswith('assets/characters/'):
             parts = current_metadata_path.split('/')
             if (len(parts) != 6 or parts[3] != 'animations' or
-                    not parts[2] or parts[4] not in ('idle', 'walk')):
+                    not parts[2] or parts[4] not in ('idle', 'walk', 'attack')):
                 raise ValueError('신규 동료 시트 등록 경로 오류')
             current_actor_id = parts[2]
             current_profile = previous_database_tables['sprite_profiles'].get((current_actor_id,))
@@ -96,9 +96,9 @@ def apply_sprite_delivery(current_database_connection, current_delivery_data):
             current_action_name = current_clip_record['action']
             if current_action_name != parts[4] or current_sheet_key[0] != f'character.{current_actor_id}.{current_action_name}':
                 raise ValueError('동료 애니메이션 ID 또는 동작 불일치')
-            current_binding_key = (current_actor_id, 'story', current_action_name)
+            current_binding_key = (current_actor_id, 'battle' if current_action_name == 'attack' else 'story', current_action_name)
             previous_binding = current_bindings_table.get(current_binding_key)
-            if not previous_binding:
+            if not previous_binding and current_action_name != 'attack':
                 raise ValueError('교체할 동료 동작 바인딩이 없습니다.')
             if current_source_data.get('replaceBinding') != list(current_binding_key):
                 raise ValueError('교체할 동료 동작 바인딩을 명시해야 합니다.')
@@ -108,11 +108,14 @@ def apply_sprite_delivery(current_database_connection, current_delivery_data):
             import math
             if not isinstance(current_body_height, (int, float)) or isinstance(current_body_height, bool) or not math.isfinite(current_body_height) or current_body_height <= 0:
                 raise ValueError('동료 신체 기준 높이가 필요합니다.')
-            current_binding_row = previous_binding.copy()
-            current_binding_row[3:6] = [*current_sheet_key, current_clip_record['clipId']]
-            current_binding_row[6] = 6
-            current_binding_row[7] = decimal_sprite_value(current_body_height)
-            current_binding_row[9] = None
+            if previous_binding:
+                current_binding_row = previous_binding.copy()
+                current_binding_row[3:6] = [*current_sheet_key, current_clip_record['clipId']]
+                current_binding_row[6] = 6
+                current_binding_row[7] = decimal_sprite_value(current_body_height)
+                current_binding_row[9] = None
+            else:
+                current_binding_row = [*current_binding_key, *current_sheet_key, current_clip_record['clipId'], 6, decimal_sprite_value(current_body_height), '1', None]
             current_table_rows['sprite_action_bindings'][current_binding_key] = current_binding_row
         elif not current_metadata_path.startswith('assets/sprites/monsters/registered/'):
             raise ValueError('신규 시트 등록 경로 오류')

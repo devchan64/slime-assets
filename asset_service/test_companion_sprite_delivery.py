@@ -35,6 +35,20 @@ class CompanionSpriteDeliveryTests(unittest.TestCase):
                 apply_sprite_delivery(Mock(), self.delivery)
             apply.assert_not_called()
 
+    def test_creates_attack_binding_and_rejects_stale_review(self):
+        self.delivery[0]['metadata'] = 'assets/characters/mire/animations/attack/attack-v1.animation.json'
+        self.new['sprite_sheet_versions'] = {('character.mire.attack', 'v1'): ['new']}
+        self.delivery[2]['clips'] = [{'action': 'attack', 'clipId': 'attack.down_right'}]
+        self.delivery[3].update(replaceBinding=['mire', 'battle', 'attack'], expectedBinding=None)
+        with patch('asset_service.sprite_inbox.read_public_table', side_effect=lambda db, name: self.old[name]), \
+             patch('asset_service.sprite_inbox.apply_table_changes') as apply:
+            apply_sprite_delivery(Mock(), self.delivery)
+            self.assertEqual(apply.call_args.args[2]['sprite_action_bindings'][('mire', 'battle', 'attack')],
+                             ['mire', 'battle', 'attack', 'character.mire.attack', 'v1', 'attack.down_right', 6, '600', '1', None])
+            self.old['sprite_action_bindings'][('mire', 'battle', 'attack')] = ['concurrent']
+            with self.assertRaisesRegex(Exception, '변경'):
+                apply_sprite_delivery(Mock(), self.delivery)
+
 
 if __name__ == '__main__':
     unittest.main()
