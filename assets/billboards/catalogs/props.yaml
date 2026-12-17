@@ -596,6 +596,14 @@ families:
     - 갈색 목재
     - 소금 작업 시설
     review_category: props
+  meadow-roadside-shelter-v1:
+    name: 이슬 초원 동쪽 길가 건물
+    uses:
+    - 이슬 초원 동쪽 흙길의 남향 외관
+    category: prop
+    features:
+    - 이슬 초원 동쪽 길가 건물
+    review_category: props
 billboards:
 - texture_key: brine-bank-carrying-buckets-v1
   family: brine-bank-carrying-buckets-v1
@@ -1272,6 +1280,61 @@ billboards:
     outdoorDisplayHeight: 54.61
     size_variant: 기본 변형
     occupied_tile_count: 1
+    movement: 통행 가능
+- texture_key: meadow-roadside-shelter-v1
+  family: meadow-roadside-shelter-v1
+  asset_ref:
+    management_id: image.scenery.meadow-roadside-shelter-v1
+    version: v1
+  source_file:
+    path: assets/buildings/meadow-roadside-shelter-v1.png
+    width: 480
+    height: 512
+    sha256: dedac8b1b3f34b39acec973bd9caeda939b1820600c1f4c4e9cfc32217554379
+  modeling:
+    avoid:
+    - 접지 영역의 서로 다른 고도
+    - 다른 오브젝트의 접지 점유와 중첩
+    - 출입구·시작점·주요 이동로 점유
+    basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
+    shadow:
+      guidance_only: true
+      runtime_profile: billboard-contact-tile-length-v3
+      contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
+      placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
+        않게 검수한다.
+      current_rendering: 공용 렌더러 3겹 접지 그림자. 모든 점유 형태에 타일 열·행 축을 따르는 둥근 직사각형. 공용 속성
+        shadowOffsetColumn/Row와 shadowScaleX/Y로 위치·크기를 조절한다. 농도 수동 조절은 미지원.
+      baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
+        확정한다.
+    purpose: 이슬 초원 동쪽 길가 건물 · prop
+    composition: 등록된 용도에 맞는 장소를 선택하고 주변 오브젝트와 간격을 조정한다.
+    recommended_uses:
+    - 이슬 초원 동쪽 흙길의 남향 외관
+  map_references:
+  - path: assets/maps/field_tiles/meadow.yaml
+    texture_key_occurrences: 1
+  placement:
+    status: 공용 속성 등록됨
+    anchor_semantics: 이미지 사각형 아랫변 중앙의 타일 좌표. (.5,.5)는 중앙. 투명 여백 포함.
+    vertical_classification: top
+    source: assets/maps/sprite-display-properties.yaml#data.meadow-roadside-shelter-v1
+    anchorX: 0.01
+    anchorY: 0.48
+    groundFootprintColumns: 2
+    groundFootprintRows: 2
+    displayHeight: 324.0
+    billboardBlocksMovement: false
+    billboardAnchorMode: tile-intersection
+    shadowOffsetColumn: 0.0
+    shadowOffsetRow: 0.0
+    shadowScaleX: 0.93
+    shadowScaleY: 0.93
+    shadowCoordinateVersion: 2
+    shadowSizeVersion: 2
+    outdoorDisplayHeight: 162.0
+    size_variant: 기본 변형
+    occupied_tile_count: 4
     movement: 통행 가능
 - texture_key: old-boundary-gate-pillar-left-v1
   family: old-boundary-gate-pillar-left-v1
@@ -1956,8 +2019,6 @@ billboards:
   map_references:
   - path: assets/maps/city_layouts/reedhaven.yaml
     texture_key_occurrences: 2
-  - path: assets/maps/field_tiles/meadow.yaml
-    texture_key_occurrences: 1
   source_file:
     path: assets/billboards/town-coastal-stall-v1.png
     width: 224

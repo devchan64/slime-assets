@@ -379,12 +379,12 @@ field_tiles/meadow.yaml:
       position:
         column: 16
         row: 16
-    - id: meadow-east-temporary-stall
+    - id: meadow-roadside-shelter-24-13
       kind: decoration
       position:
         column: 24
         row: 13
-      textureKey: town-coastal-stall-v1
+      textureKey: meadow-roadside-shelter-v1
       tileAnchor: center
     - id: meadow-east-supplies
       kind: decoration
@@ -412,7 +412,7 @@ field_tiles/meadow.yaml:
       position:
         column: 20
         row: 15
-      textureKey: field-mill-ridge-weathered-stones-4-v1
+      textureKey: pebble-shore-pebble-scatter-v1
       tileAnchor: center
     - id: meadow-trail-stone-2
       kind: decoration
@@ -426,7 +426,7 @@ field_tiles/meadow.yaml:
       position:
         column: 22
         row: 15
-      textureKey: field-mill-ridge-weathered-stones-4-v1
+      textureKey: pebble-shore-pebble-scatter-v1
       tileAnchor: center
     - id: meadow-trail-stone-4
       kind: decoration
@@ -461,7 +461,7 @@ field_tiles/meadow.yaml:
       position:
         column: 2
         row: 7
-      textureKey: orchard-young-tree-v2
+      textureKey: orchard-young-tree-variant-2-v2
       tileAnchor: center
     - id: meadow-fringe-tree-2
       kind: decoration
@@ -503,7 +503,7 @@ field_tiles/meadow.yaml:
       position:
         column: 29
         row: 27
-      textureKey: orchard-young-tree-v2
+      textureKey: orchard-young-tree-variant-2-v2
       tileAnchor: center
     - id: meadow-fringe-tree-8
       kind: decoration
@@ -512,12 +512,12 @@ field_tiles/meadow.yaml:
         row: 30
       textureKey: orchard-young-tree-v2
       tileAnchor: center
-    - id: meadow-pond-10-13
+    - id: meadow-sedge-10-13
       kind: decoration
       position:
         column: 10
         row: 13
-      textureKey: town-low-reeds-v1
+      textureKey: meadow-sedge-v1
       tileAnchor: center
     - id: meadow-pond-12-13
       kind: decoration
@@ -533,12 +533,12 @@ field_tiles/meadow.yaml:
         row: 14
       textureKey: town-reedhaven-river-sedge-tuft-v1
       tileAnchor: center
-    - id: meadow-pond-13-14
+    - id: meadow-sedge-13-14
       kind: decoration
       position:
         column: 13
         row: 14
-      textureKey: town-reedhaven-river-sedge-tuft-v1
+      textureKey: meadow-sedge-v1
       tileAnchor: center
     - id: meadow-pond-10-15
       kind: decoration
@@ -582,12 +582,12 @@ field_tiles/meadow.yaml:
         row: 19
       textureKey: town-reedhaven-blue-marsh-iris-v1
       tileAnchor: center
-    - id: meadow-pond-19-20
+    - id: meadow-sedge-19-20
       kind: decoration
       position:
         column: 19
         row: 20
-      textureKey: town-reedhaven-blue-marsh-iris-v1
+      textureKey: meadow-sedge-v1
       tileAnchor: center
     - id: meadow-pond-23-20
       kind: decoration
@@ -617,12 +617,12 @@ field_tiles/meadow.yaml:
         row: 22
       textureKey: town-low-reeds-v1
       tileAnchor: center
-    - id: meadow-pond-22-22
+    - id: meadow-sedge-22-22
       kind: decoration
       position:
         column: 22
         row: 22
-      textureKey: town-reedhaven-reed-young-v1
+      textureKey: meadow-sedge-v1
       tileAnchor: center
     - id: meadow-shrub-01
       kind: decoration
@@ -1555,6 +1555,62 @@ field_tiles/meadow.yaml:
         row: 19
       textureKey: wind-hills-windswept-grass-v1
       tileAnchor: center
+    - id: meadow-verge-14-13
+      kind: decoration
+      position:
+        column: 14
+        row: 13
+      textureKey: meadow-verge-v1
+      tileAnchor: center
+    - id: meadow-verge-15-16
+      kind: decoration
+      position:
+        column: 15
+        row: 16
+      textureKey: meadow-verge-v1
+      tileAnchor: center
+    - id: meadow-verge-19-18
+      kind: decoration
+      position:
+        column: 19
+        row: 18
+      textureKey: meadow-verge-v1
+      tileAnchor: center
+    - id: meadow-verge-23-17
+      kind: decoration
+      position:
+        column: 23
+        row: 17
+      textureKey: meadow-verge-v1
+      tileAnchor: center
+    - id: meadow-verge-26-16
+      kind: decoration
+      position:
+        column: 26
+        row: 16
+      textureKey: meadow-verge-v1
+      tileAnchor: center
+    - id: meadow-verge-15-20
+      kind: decoration
+      position:
+        column: 15
+        row: 20
+      textureKey: meadow-verge-v1
+      tileAnchor: center
+    - id: meadow-verge-17-23
+      kind: decoration
+      position:
+        column: 17
+        row: 23
+      textureKey: meadow-verge-v1
+      tileAnchor: center
+    - id: meadow-verge-16-25
+      kind: decoration
+      position:
+        column: 16
+        row: 25
+      textureKey: meadow-verge-v1
+      tileAnchor: center
     rows:
     - ddddddddddddddddHHdddddddddddddd
     - ddddddddddddddddHHdddddddddddddd
@@ -1589,7 +1645,7 @@ field_tiles/meadow.yaml:
     - ddddddddddddddddHHdddddddddddddd
     - ddddddddddddddddHHdddddddddddddd
   managementId: config.field-tiles.meadow
-  revision: 5
+  revision: 6
 field_waypoints/meadow.yaml:
   data:
     connections:
@@ -2709,7 +2765,7 @@ terrain/maps/meadow.yaml:
 registrations:
 - managementId: config.field-tiles.meadow
   path: assets/maps/field_tiles/meadow.yaml
-  sha256: 8e7fff951a0cf40e013fafef62feaf709cb8b7879d0175123e3961c00edc834e
+  sha256: 8b77eabf75cdc27f85c1a49507ecc7f8c5efdfd1eace7502afeedbcd7c8fef78
   source:
     operation: 맵 배치·통행 원본 이전
     path: config/field_tiles/meadow.yaml
