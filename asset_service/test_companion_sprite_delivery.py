@@ -1,6 +1,7 @@
 import unittest
 from unittest.mock import Mock, patch
 
+from asset_service.ledger_import import LedgerMergeConflict
 from asset_service.sprite_inbox import apply_sprite_delivery
 from asset_service.table_ledger import PUBLIC_TABLE_LAYOUTS
 
@@ -35,19 +36,40 @@ class CompanionSpriteDeliveryTests(unittest.TestCase):
                 apply_sprite_delivery(Mock(), self.delivery)
             apply.assert_not_called()
 
-    def test_creates_attack_binding_and_rejects_stale_review(self):
+    def prepare_attack_delivery(self):
         self.delivery[0]['metadata'] = 'assets/characters/mire/animations/attack/attack-v1.animation.json'
         self.new['sprite_sheet_versions'] = {('character.mire.attack', 'v1'): ['new']}
         self.delivery[2]['clips'] = [{'action': 'attack', 'clipId': 'attack.down_right'}]
         self.delivery[3].update(replaceBinding=['mire', 'battle', 'attack'], expectedBinding=None)
+
+    def test_first_attack_requires_explicit_empty_binding(self):
+        self.prepare_attack_delivery()
+        del self.delivery[3]['expectedBinding']
+        with patch('asset_service.sprite_inbox.read_public_table', side_effect=lambda db, name: self.old[name]), \
+             patch('asset_service.sprite_inbox.apply_table_changes') as apply_table_update:
+            with self.assertRaisesRegex(ValueError, 'expectedBinding'):
+                apply_sprite_delivery(Mock(), self.delivery)
+            apply_table_update.assert_not_called()
+
+    def test_creates_attack_binding_and_rejects_stale_review(self):
+        self.prepare_attack_delivery()
         with patch('asset_service.sprite_inbox.read_public_table', side_effect=lambda db, name: self.old[name]), \
              patch('asset_service.sprite_inbox.apply_table_changes') as apply:
             apply_sprite_delivery(Mock(), self.delivery)
             self.assertEqual(apply.call_args.args[2]['sprite_action_bindings'][('mire', 'battle', 'attack')],
                              ['mire', 'battle', 'attack', 'character.mire.attack', 'v1', 'attack.down_right', 6, '600', '1', None])
-            self.old['sprite_action_bindings'][('mire', 'battle', 'attack')] = ['concurrent']
-            with self.assertRaisesRegex(Exception, '변경'):
+            current_attack_key = ('mire', 'battle', 'attack')
+            current_attack_row = apply.call_args.args[2]['sprite_action_bindings'][current_attack_key]
+            self.old['sprite_action_bindings'][current_attack_key] = current_attack_row
+            apply.reset_mock()
+            with self.assertRaisesRegex(LedgerMergeConflict, '변경'):
                 apply_sprite_delivery(Mock(), self.delivery)
+            apply.assert_not_called()
+            self.delivery[3]['expectedBinding'] = current_attack_row.copy()
+            self.new['sprite_sheet_versions'] = {('character.mire.attack', 'v2'): ['replacement']}
+            self.delivery[0]['metadata'] = 'assets/characters/mire/animations/attack/attack-v2.animation.json'
+            apply_sprite_delivery(Mock(), self.delivery)
+            self.assertEqual(apply.call_args.args[2]['sprite_action_bindings'][current_attack_key][4], 'v2')
 
 
 if __name__ == '__main__':

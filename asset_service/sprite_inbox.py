@@ -102,7 +102,10 @@ def apply_sprite_delivery(current_database_connection, current_delivery_data):
                 raise ValueError('교체할 동료 동작 바인딩이 없습니다.')
             if current_source_data.get('replaceBinding') != list(current_binding_key):
                 raise ValueError('교체할 동료 동작 바인딩을 명시해야 합니다.')
-            if current_source_data.get('expectedBinding') != previous_binding:
+            # 최초 공격은 기존 바인딩이 없음을 명시적으로 검토한 경우에만 허용한다.
+            if 'expectedBinding' not in current_source_data:
+                raise ValueError('검토한 동료 바인딩 정보(expectedBinding)가 필요합니다.')
+            if current_source_data['expectedBinding'] != previous_binding:
                 raise LedgerMergeConflict('검토한 동료 동작 바인딩이 변경됐습니다.')
             current_body_height = current_source_data.get('referenceBodyHeight')
             import math
