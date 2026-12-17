@@ -6,7 +6,7 @@ from contextlib import contextmanager
 from threading import Event, Thread
 
 from asset_service.sprite_inbox import consume_sprite_delivery
-from asset_service.ledger_publisher import export_committed_tables
+from asset_service.ledger_publisher import export_committed_tables, LedgerPublicationConflict
 
 LEDGER_RETRY_SECONDS = 2
 LEDGER_HEALTH_SECONDS = 5
@@ -57,14 +57,24 @@ class TableLedgerWorker:
             current_worker_instance.worker_thread.join()
             # 새 요청이 멈춘 뒤 남은 DB 변경과 시트 접수를 순서대로 모두 발행한다.
             # 충돌 시 예외를 전파해 동기화 성공으로 오인하지 않도록 한다.
-            export_committed_tables(current_worker_instance.connection_factory, current_worker_instance.repository_root)
+            current_worker_instance.publish_pending()
             consume_sprite_delivery(current_worker_instance.connection_factory, current_worker_instance.repository_root)
-            export_committed_tables(current_worker_instance.connection_factory, current_worker_instance.repository_root)
+            current_worker_instance.publish_pending()
             with current_worker_instance.connection_factory() as current_database_connection:
                 current_ledger_status = read_table_ledger_status(current_database_connection)
             if current_ledger_status['pending_transactions']:
                 raise RuntimeError('종료 시 원장 발행 대기 작업이 남았습니다.')
         print('종료 전 원장 동기화를 완료했습니다.', flush=True)
+
+    def publish_pending(self):
+        try:
+            return export_committed_tables(self.connection_factory, self.repository_root)
+        except LedgerPublicationConflict:
+            # 발행 잠금을 놓은 후 검증된 스토리 추가분만 병합하고 한 번 재시도한다.
+            from asset_service.ledger_import import import_committed_ledger
+            import_committed_ledger(self.connection_factory, self.repository_root,
+                                    allow_worktree=True, story_additions_only=True)
+            return export_committed_tables(self.connection_factory, self.repository_root)
 
     def process_ledger_changes(current_worker_instance):
         while not current_worker_instance.stop_requested.is_set():
@@ -73,7 +83,7 @@ class TableLedgerWorker:
                     current_listener_connection.autocommit = True
                     current_listener_connection.execute('LISTEN asset_ledger_changed')
                     while not current_worker_instance.stop_requested.is_set():
-                        export_committed_tables(current_worker_instance.connection_factory, current_worker_instance.repository_root)
+                        current_worker_instance.publish_pending()
                         consume_sprite_delivery(current_worker_instance.connection_factory, current_worker_instance.repository_root)
                         for current_wait_index in range(LEDGER_HEALTH_SECONDS * 4):
                             if current_worker_instance.stop_requested.is_set():

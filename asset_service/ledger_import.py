@@ -153,6 +153,23 @@ def calculate_record_hashes(current_table_records):
             for current_record_key, current_row_values in current_table_records.items()}
 
 
+def recover_story_addition_base(root, descriptors, incoming, database, published_hash):
+    """스토리 추가분만 제외해 직전 발행 세대를 정확히 재현할 수 있을 때만 사용한다."""
+    from copy import deepcopy
+    from asset_service.registrations import TABLE, attach_sections
+    additions = {key for key, row in incoming[TABLE].items()
+                 if key not in database[TABLE] and row[2].startswith('catalog/story')}
+    if not additions or not published_hash:
+        return None
+    registrations = {key: row for key, row in incoming[TABLE].items() if key not in additions}
+    candidate = deepcopy(descriptors)
+    attach_sections(root, candidate, {}, registrations)
+    if ledger_file_hashes(candidate)[LEDGER_MANIFEST_NAME] != published_hash:
+        return None
+    return {name: calculate_record_hashes(registrations if name == TABLE else rows)
+            for name, rows in incoming.items()}
+
+
 def merge_table_records(current_table_name, previous_row_hashes, current_database_rows, incoming_file_rows):
     current_merged_rows = {}
     for current_record_key in current_database_rows.keys() | incoming_file_rows.keys():
@@ -217,7 +234,7 @@ def apply_table_changes(current_database_connection, previous_database_tables, m
     return current_changed_tables
 
 
-def import_committed_ledger(current_connection_factory, current_repository_root, check_only_mode=False, allow_worktree=False):
+def import_committed_ledger(current_connection_factory, current_repository_root, check_only_mode=False, allow_worktree=False, *, story_additions_only=False):
     current_repository_root = Path(current_repository_root).resolve(strict=True)
     with lock_asset_ledger(current_repository_root), current_connection_factory() as current_database_connection:
         current_ledger_root = resolve_ledger_path(current_repository_root, 'ledger')
@@ -257,6 +274,19 @@ def import_committed_ledger(current_connection_factory, current_repository_root,
                     for current_table_name,current_table_rows in incoming_file_tables.items()}
             elif previous_database_tables != incoming_file_tables:
                 raise LedgerMergeConflict('공통 기준이 없는 기존 DB입니다. 로컬 원장을 먼저 보존하고 기준을 확인하세요.')
+        if story_additions_only and (not allow_worktree or not current_sync_record['published_hash']):
+            raise LedgerMergeConflict('스토리 추가 병합 기준이 없습니다.')
+        if allow_worktree and current_sync_record['published_hash']:
+            # 발행 후 Git 기준 행 해시가 이전 세대에 머물러 있을 수 있다.
+            if current_sync_record['published_hash'] == current_manifest_hashes[LEDGER_MANIFEST_NAME]:
+                previous_row_hashes = {name: calculate_record_hashes(rows) for name, rows in incoming_file_tables.items()}
+            else:
+                recovered = recover_story_addition_base(current_ledger_root, incoming_table_descriptors,
+                    incoming_file_tables, previous_database_tables, current_sync_record['published_hash'])
+                if recovered is None and story_additions_only:
+                    raise LedgerMergeConflict('스토리 추가 외 원장 변경이 있습니다. 작업 원장과 DB를 검토하세요.')
+                if recovered is not None:
+                    previous_row_hashes = recovered
         merged_table_records = {current_table_name: merge_table_records(current_table_name,
             previous_row_hashes.get(current_table_name, {}), previous_database_tables[current_table_name], incoming_file_tables[current_table_name])
             for current_table_name in PUBLIC_TABLE_LAYOUTS}

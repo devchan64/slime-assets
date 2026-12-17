@@ -15,6 +15,10 @@ from asset_service.table_ledger import (
 )
 
 
+class LedgerPublicationConflict(ValueError):
+    """발행 대기 중 작업 원장의 세대가 달라졌다."""
+
+
 @contextmanager
 def lock_asset_ledger(current_repository_root):
     current_lock_directory = resolve_ledger_path(current_repository_root, '.local/content-ledger')
@@ -135,7 +139,7 @@ def export_committed_tables(current_connection_factory, current_repository_root)
             if current_sync_record['published_hash'] != previous_manifest_hash:
                 if not current_transition_path.exists() or json.loads(current_transition_path.read_bytes()) != [
                         current_sync_record['published_hash'], previous_manifest_hash]:
-                    raise ValueError('Git 원장이 변경되었습니다. DB와 병합한 뒤 출력하세요.')
+                    raise LedgerPublicationConflict('Git 원장이 변경되었습니다. DB와 병합한 뒤 출력하세요.')
             if not previous_table_descriptors:
                 current_dirty_tables = set(PUBLIC_TABLE_LAYOUTS)
             updated_table_descriptors = deepcopy(previous_table_descriptors)
