@@ -15,7 +15,7 @@
 | 용도 | 경로 예시 | 적용 기준 |
 |---|---|---|
 | 신규 장면·장소 삽화 | `assets/story/illustrations/season-01/ep00-prologue/ms-s01-ep00-art-020-v4.webp` | 대본의 삽화 ID와 파일명을 일치시킨다. |
-| 여러 장면에서 쓰는 단서 | `assets/story/illustrations/season-01/ep00-prologue/ms-s01-ep00-art-013-v4.webp` | 같은 그림을 사용하는 장면들이 하나의 식별자를 공유한다. |
+| 여러 장면에서 쓰는 단서 | `assets/story/illustrations/season-01/ep00-prologue/ms-s01-ep00-art-013-v1.webp` | 같은 그림을 사용하는 장면들이 하나의 식별자를 공유한다. |
 | 화자 초상화 | `assets/story/portraits/mire-face-v1.webp` | 얼굴 원화와 표시 규격은 저장소의 [초상화 지침](../../../AGENTS.md#스토리-대화-초상화)을 따른다. |
 
 시즌 1 삽화는 처음 사용한 에피소드의 폴더에 둔다. 폴더는 `ep00-prologue`부터 `ep07-epilogue`까지 기존 에피소드 문서에 대응한다. 최초 배정한 세 자리 번호와 소유 에피소드는 유지한다. 다른 에피소드에서는 복사 없이 소유 팔레트를 참조한다. 기존 그림을 재사용할 때는 최초 사용 에피소드에 등록하고 제작 대기표에서 제외한다.
@@ -25,7 +25,7 @@
 1. `content.asset_registrations`에 실제 WebP의 저장소 상대 경로, 관리 ID, 버전, SHA-256, 가로·세로 크기와 출처를 등록한다.
 2. 서버 개발 저장소의 `config/main-story/illustrations.yaml`에 같은 관리 ID·버전·경로·해시를 등록한다. `illustrationId`는 확장자를 뺀 파일명이다. 기존 대본 키는 호환 별칭으로 유지한다. 게임 응답에는 버전을 포함한 삽화 ID를 사용한다.
 3. 서버의 `config/main-story/episode-palettes/`에 소유 키와 버전 ID를 기록한다. 장면별 `bindings.illustrations.palette`에는 `ref`와 대체 설명을 등록한다. 예를 들어 프롤로그의 표식 그림은 `art-013`, 다른 부에서 회상할 때는 `MS-S01-EP00/art-013`을 쓴다. `screens`에서 대사·행동·분기 ID와 그림을 연결한다. 진입 경로에는 이미 알려진 단서만 보이는 그림을 고른다.
-4. 게임에서 /v1/game/story/illustrations/ms-s01-ep00-art-013-v4 같은 주소로 이미지를 요청하고 응답 해시와 화면의 대체 설명을 확인한다.
+4. 게임에서 /v1/game/story/illustrations/ms-s01-ep00-art-013-v1 같은 주소로 이미지를 요청하고 응답 해시와 화면의 대체 설명을 확인한다.
 
 경로만 옮기는 경우에는 그림의 관리 ID·버전·해시를 보존하고 등록부와 소비자 경로를 함께 갱신한다. 이전 버전의 삭제는 장면 대본과 소비자 잠금에서 참조가 끝났는지 확인한 뒤 진행한다.
 
