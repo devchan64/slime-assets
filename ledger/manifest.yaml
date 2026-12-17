@@ -18,15 +18,15 @@ actors:
   actors/monster-slime.yaml: b097773a8f3df04d19c727936be6e5152a372333b41d3c4b0dab935a84b8af96
   actors/monster-stone-crab.yaml: 75799ea5fb2cae496df2b3e2909ba3f19e0256412d082303be28aa2d3cf6c3d2
   actors/player-default.yaml: e11c8acb58a0e6895450b0aff24e84aab4919ec7b3fa7b8df91ceecfa6b1ccc5
-generation: cb7158d998953b57cc8ae27c87c816a491bf65ad39fa10f5f5865d116526d1fe
+generation: db73b7b2960bba12a8cb2bdfd20df2d0a7c157cda4f6e8d0c86b5b1fd2b3267e
 schemaVersion: 3
 tables:
   asset_registrations:
-    count: 1866
+    count: 1587
     files:
       catalog/audio.yaml: 516a71c33a964f5da5aa8bba54da4d4044d4c8beb36c18bc217a29c08875d726
       catalog/backgrounds.yaml: fe7d879fc613e609adf134b7638c435165169d775550c59bcecf8fdb1aa1d3ae
-      catalog/maps.yaml: e39c615e55ed8c97638ccf7407e7d584d53b44e3370d62d937d2bf96ef339cfd
+      catalog/maps.yaml: bcbc2c493680db41d4dd4deee0f3efecf63c19448006a36abf17aad22f7c6df5
       catalog/sprites.yaml: 703a7b1ebd703c5afecdbf890bad26767ecb6e1a95f6ec2fd02a622db88dc265
       catalog/story-a-c.yaml: eb2d8253bb901a35bd147ec7545d4421ee17d96252ce6a97755ff4864b0a8b2c
       catalog/story-d-g.yaml: 0013898b5dc101af547f6a69fed168cf44bc73d9abc7086a3b30f85897a49630
@@ -43,7 +43,7 @@ tables:
       catalog/story-t-z.yaml: a1251398f4e567b29e73600b660de1bcdde30146143280acd8cddfcbaaa09620
       catalog/tiles.yaml: c5e47d9cea427742754025879623cd6a090f6a24671eae2896a92334c7da93c7
       catalog/ui.yaml: bb382c038eb74c58f9df11ee2b4d531c435d103b3179321f4a27dc784c6af0d0
-    sha256: 7debadd56a441068ce7e822b15e643d853f4839c76cd65225ea463b3574aff2c
+    sha256: 74a6f981519604673afeb3905726d71a6572b2bb790d71df41da5ed7a3c65804
   asset_types:
     count: 5
     files:
@@ -52,18 +52,18 @@ tables:
   billboard_assets:
     count: 238
     files:
-      billboard_assets.yaml: f92854b739145d1e42493973b588bda1967f313e6d80e0e01cc2b4ade72af21f
-    sha256: d65fad03d2e4d969b271ac5c945eaa4db4a7496c3148dfb4469b0aa994d6d018
+      billboard_assets.yaml: 84c1cfa13b8916bfd15cb0968f081bc05567a89336188ec56f4058aaa9900c81
+    sha256: 14fafb7ff9a0d5244923b307e0e0b1c5df35fc5100211828f8a35b46ff4e956c
   billboard_properties:
     count: 238
     files:
-      billboard_properties.yaml: 35f317cd846ab485440a8269dd3d996c7bd94383dcbc3efe003f73a0e608b2b6
-    sha256: 313d3330f0ccb20c27df13c4c649fc10dfb03e78556b3740ae0cb85e12df5b62
+      billboard_properties.yaml: d2d827a7cc39b2b1927116266ee46ef80a5199c9c3c1ed7dc0d550d7dfcd194b
+    sha256: a571b052ebb4570215206c513c1247b812046d6f5d5485da6b6272944db10f40
   building_properties:
     count: 39
     files:
-      building_properties.yaml: 602f8da8b25d682bcf2e6fcc8f16bc051066251eec500208e637dce9a5741754
-    sha256: 29fa1683fa5d67d3c2b62fe99175aa382fbbcc462a3852bbf90f3a7447d0a9e0
+      building_properties.yaml: d8091842dfaf17730a4efc33055b386fc10899f5f64d55b51452556ff0c9a86e
+    sha256: 3e88a4c42bba6cbfeb896b10c9e630fa2bbeed0612e15e6599e34160895075a3
   effect_assets:
     count: 8
     files:
@@ -75,82 +75,31 @@ tables:
       image_versions.yaml: f56f174e651a2da9ac742a294f817e567c6e1ad9ebabd9aa12eaa1c09c7927c8
     sha256: 7275b77acdfc1686b605f5c1254690188818b828bb3c567fb34046c883139d85
   map_documents:
-    count: 580
+    count: 291
     files:
-      maps/battlefields/ash-edge-encounter.yaml: 67f6c90641afb2b1607ddb193ad4ea32f0adf40bd1e02ed4a46520d89b7b1221
       maps/battlefields/ash-edge-field-1.yaml: 090d92a319afb02a59c0e7d0decc1e28f4700466d4ade71770cfc723f6ac2bde
-      maps/battlefields/ash-edge-field-10.yaml: 7b702ca6641d9596cb848c3b85795199328bf5d0533b89a3d7667c237c229320
-      maps/battlefields/ash-edge-field-11.yaml: 6f8589531b9a6dd81cdc3ade7152d00fd1166d00b3a0b6cdc71179e8a5a93bd9
-      maps/battlefields/ash-edge-field-12.yaml: 73a7e3a4793b40a231f237990d6fa2fbbf0ae421445d25b2efcb4130ceb18879
-      maps/battlefields/ash-edge-field-13.yaml: 33cee526a589854b7dcdcd3940bf9a2ff99438dff78ca700ba9bf34d234fdd75
-      maps/battlefields/ash-edge-field-14.yaml: b62bac6e073eac23b4fe2ea05d0c8373cfa694cdaf85836de33008f743690f3f
-      maps/battlefields/ash-edge-field-15.yaml: 97b607e8bd8f6ca57e12261796e1fc953a2277945ee956955123d6fcb1549f63
       maps/battlefields/ash-edge-field-2.yaml: fad2195dbfaab5b74e9ae50b87fce70c723286279874f1dac5993fa5efbe12bd
       maps/battlefields/ash-edge-field-3.yaml: 5a31419d6e96f84014e655f46dd3951957cf9dff42e59326d766189859986034
       maps/battlefields/ash-edge-field-4.yaml: 315aeb9bcc0808144a4a3648aca5e1739ff265a00263c1d3736ff1f42aa88c42
       maps/battlefields/ash-edge-field-5.yaml: 481a2ad88827b3ca8d1a87df0b5523922ad4526379b2a9e56012f1109d8e1383
       maps/battlefields/ash-edge-field-6.yaml: b1a31df82ef0b5aa52eeb774ed226ed30ee7d2e730154c49f748794f363c3118
-      maps/battlefields/ash-edge-field-7.yaml: 61a9769ce09d98c67eb1ebd418963feed8c2ecb61fdd9bbf2762b28d8245f749
-      maps/battlefields/ash-edge-field-8.yaml: 0671a3ff1c6f553f6a69871244448346aebbc1627b92c3228c7c6fa57fbf46e4
-      maps/battlefields/ash-edge-field-9.yaml: 589627ff5fc250836a741277047751d53fdd0194b7623dbecf4ad81a5b3af8e4
-      maps/battlefields/ashland-basic-1.yaml: 5761c7f2b8e4ff30bb4554db2cd1826a4b57dedd17630dd2dbb462d413eae4fc
-      maps/battlefields/ashland-basic-2.yaml: 8311c22381e8b22a21cb5b749f8b42f4cdab74cf19759fe0f1a62d1925396955
-      maps/battlefields/ashland-basic-3.yaml: 99564abff4d7e09508cf16117993770bdcdd17127acdb85bc51e6292f194a02b
-      maps/battlefields/boar-ridge-encounter.yaml: 8cbc5c374fcf3f452632a2b071e445c58e6e80925560da6f10ccb6ed22d65f01
       maps/battlefields/boar-ridge-field-1.yaml: 636d0be00e2ed4b44781958cb58a4ba5a5a1571f8e0933b2a78b846a747e80fd
-      maps/battlefields/boar-ridge-field-10.yaml: 5dd050dd0b02af51be915c4239a7d055f3888ecc076b674f8c112c22833dcf20
-      maps/battlefields/boar-ridge-field-11.yaml: 788bb8c5c12e2568b0ba8dd262ec08355e9af28d1971f7362ffe81ea8f9ba096
-      maps/battlefields/boar-ridge-field-12.yaml: c0fdefa0774664a0e1d7d1982457a996ea0616962b8f48c9bd1079236b255543
-      maps/battlefields/boar-ridge-field-13.yaml: dc65692dd3d510324cf80e66a9caed5e3059e26472079f2aa6a4b74160a14ca7
-      maps/battlefields/boar-ridge-field-14.yaml: 7d9f19cdd24f699e311f97c05cf4a3b2f3175391d50a61c312e26e1bb3cf167d
-      maps/battlefields/boar-ridge-field-15.yaml: 023e7c24a4e3925e076d103ca6b47869e7d8a674e43f83279a02a1eef061355c
       maps/battlefields/boar-ridge-field-2.yaml: d3989dc554e0f71ab8a3d7e1432adea670223554ee6b29b4b0088a6b93372bc0
       maps/battlefields/boar-ridge-field-3.yaml: f078cca8ebd482445e8e2d890dffb554e3db049ba4eb632b79491d4bf1c19eab
       maps/battlefields/boar-ridge-field-4.yaml: d905dfa0ad22895ca27d0588eb79e28d2c01279751bb0bbf37e723f947037258
       maps/battlefields/boar-ridge-field-5.yaml: 61f3b9b1d0482fe35b930600de0aa035de215b6c93d35d296a444fa5bd842408
       maps/battlefields/boar-ridge-field-6.yaml: 92841f1c52627484e7124a8699f50b6fb9a2fa0e81e039aea2fdace8b10d0855
-      maps/battlefields/boar-ridge-field-7.yaml: 43374d4fc6aa393a29e4523c6f172a149ffcdf3933e0f7019c8f19a3bbd56ad0
-      maps/battlefields/boar-ridge-field-8.yaml: 01c71e7b2879c70baac0482c65aefa63bcb35f3b19aaf10f56e1b9e3788b5c33
-      maps/battlefields/boar-ridge-field-9.yaml: 7fa33580e564987ea21435fde5a4e699edc340b3055bcb7b1e76d5b5445e46c2
       maps/battlefields/brine-bank-field-1.yaml: 081da38cee3415fa4158a9cf2a021003801e8b89bc159dcd5c1248f44a9ec830
-      maps/battlefields/brine-bank-field-10.yaml: 4829401d9ddc722357443c36d4098bb26b07cf941ade393550717dc695f967ed
-      maps/battlefields/brine-bank-field-11.yaml: 5159e6fde3a1371e6f8a42f88e2e9426947bf7b0ded875dab9d89252821b12f8
-      maps/battlefields/brine-bank-field-12.yaml: 88059dabd4ceccf927c46c312a9980f359b3f0646aceed138712226c48ab0fdb
       maps/battlefields/brine-bank-field-13.yaml: 7cbe2a3c4ee6aedc9c0e17788aeb215ec946ef47a0fafc22248bd9822cc59829
-      maps/battlefields/brine-bank-field-14.yaml: 453e4d61a1433e8329377a375478669a6a55cd46866f678ae8257ea3d3077591
-      maps/battlefields/brine-bank-field-15.yaml: 2159686a816ad731e361d91ee523d1b3c90757301ee16f4509cabe09a992f050
       maps/battlefields/brine-bank-field-2.yaml: d70a48f8f9f42aa89f964a49b42ce5c2e9e5884fa37748052bb79874a53d6ed8
-      maps/battlefields/brine-bank-field-3.yaml: 3288bd848dda1a6c2b2163c8bdfe30e4aab8c6ed12f5e1d0f4cbcb8b82852a94
-      maps/battlefields/brine-bank-field-4.yaml: 851c46ae4c3ad8040c2b8d05ddcc66ada1e669744238c8aded33beba5cdc132d
-      maps/battlefields/brine-bank-field-5.yaml: e02a9b5237a46d0a262c09ce54049c5b0c101fd0bec9f32e06c80683f7c429a7
-      maps/battlefields/brine-bank-field-6.yaml: d4849a23967c3f110216362230dd357897d18153cf261e1e6f49dda600385cf4
-      maps/battlefields/brine-bank-field-7.yaml: b5e59ce3c418dd55567ffeae1ae697a7b25b8e76f01941d3002cc9b20d3e1abb
       maps/battlefields/brine-bank-field-8.yaml: 71a8c79b12ecdd1ac1e7ec77c0ce6ff7e9b32f9bd1220cbeb4a7e1a3e8dd2723
-      maps/battlefields/brine-bank-field-9.yaml: 11fafe7636a9ae56207ab7abb30d03413f820b4434139bf91aef67814ae175b3
-      maps/battlefields/broken-quarry-encounter.yaml: 1dec00bc94be55c7cb52c05f339d204833deaf00990d9695d21f0a9c42652dbb
       maps/battlefields/broken-quarry-field-1.yaml: 9532bf8cb2bcc509b554b22a24943c6ca364a55680ebde8dc886ca5f5815d115
-      maps/battlefields/broken-quarry-field-10.yaml: 2a66478b78ae09deef635fdba83ae5212d136a30e836e31aeeb517f8cbab8396
-      maps/battlefields/broken-quarry-field-11.yaml: 8df664f147024dc54248b96b9ca7c98da70127a9b7e765c377178a13e24c531b
-      maps/battlefields/broken-quarry-field-12.yaml: de7d2a719c3d8bf784667b3febf4533271a517dd9019feff87d281a245bcda74
-      maps/battlefields/broken-quarry-field-13.yaml: 7f3efebdc94bcbc001d6fa31af234d8b155ea593f6958d6b9f210444780d37f5
-      maps/battlefields/broken-quarry-field-14.yaml: 41caa98cbad1fb2a2f43858fab4769547425fc20854b41b174b7e2b791969265
       maps/battlefields/broken-quarry-field-15.yaml: 94af7d432e39eca20e8b89bc8c4a4a8d692047e22ad17102c0a2228a4110fe16
       maps/battlefields/broken-quarry-field-2.yaml: 4c762822f83bc4d7c0262feb30ada2030984c33cade7a0032292bd0c0c9534a3
       maps/battlefields/broken-quarry-field-3.yaml: a0b035334dcbbd377afdbb71a3ca718c73fbe608b069d49b0b42e0061baa7691
       maps/battlefields/broken-quarry-field-4.yaml: 4eecce0d48f364beb19be2e04592c587aecf9905e95370fb0f741971dd8fdfb9
-      maps/battlefields/broken-quarry-field-5.yaml: 668e74b5d495f79b0abcc4faa7b3ac6fe384de48e9572cada26975a85f62ca67
-      maps/battlefields/broken-quarry-field-6.yaml: 00afb897781c706eb8ea8e150673d0872ee4945977be699ce7287dd4870a4a42
-      maps/battlefields/broken-quarry-field-7.yaml: ad91d2d612c5c6b485fc697c7e9b2423a16fa6c82ade4d0370bc6db302fbb2ca
       maps/battlefields/broken-quarry-field-8.yaml: 84358f57ad835734bdb49d4cb1631753f460db346b8c5aa92f6791b1958748ed
-      maps/battlefields/broken-quarry-field-9.yaml: 0c10dff5106758857ba825da1f42dec4d662ea27a445fd16f71b2aa0082cc487
-      maps/battlefields/cinder-path-encounter.yaml: f9ce927fc95a26b4358ab8b76ee1fe04c36514fb401d64210ad7c390dd6da570
       maps/battlefields/cinder-path-field-1.yaml: f35bbce152b0383980a506bb91a3010baddb44668452a5068afeee94ba345fae
-      maps/battlefields/cinder-path-field-10.yaml: 2747763842801875a593e68a21b9652e55de49e4bd5fae22e710b24f68503d2c
-      maps/battlefields/cinder-path-field-11.yaml: 8a23d84cb8b971f6ffb23cae1059d03d98d7b4c8577a402ae4d74999d9261a9d
-      maps/battlefields/cinder-path-field-12.yaml: d45ebf70dc4f8e62c0db2200bb330efdc2a2afb9658491993cfa6d100a3d5b3e
-      maps/battlefields/cinder-path-field-13.yaml: 9db93647099c77d3bd4364d64139d7266fec3f7773f955abb191d177ccdf5a1b
-      maps/battlefields/cinder-path-field-14.yaml: e0b6c3ba495b837e49b01aa66c6662ced51ccea9373e932df70f99041bce30b9
-      maps/battlefields/cinder-path-field-15.yaml: d2a544aeab9a5d5ea1ae128af2be490f0649e15d017eb53ef876d4915ebe4738
       maps/battlefields/cinder-path-field-2.yaml: dbefc5281341ca342834d0b27069c41ada0a02b394636b5a584b6f4888063777
       maps/battlefields/cinder-path-field-3.yaml: 91468a20e50e535530bd5e43b69a1216ce6bca8a75ba713c29e06402f9765eae
       maps/battlefields/cinder-path-field-4.yaml: b20b9c0de055a7ce15a0c0e93f428113997f9155550f0e1d2fc8d2cb1a0166f9
@@ -158,15 +107,7 @@ tables:
       maps/battlefields/cinder-path-field-6.yaml: beba1d02e60e583f068dbe7a137fabeddbf2ee63b8ccf575d02dcc0460be052f
       maps/battlefields/cinder-path-field-7.yaml: 6265b332e89853114319be1d0a4073ea5ace0697b504b6dbf046ca70869907a6
       maps/battlefields/cinder-path-field-8.yaml: 84fe90654e99ce51163c040d5b771ea21cf9383996bf68aa29f5a1cd041e01b2
-      maps/battlefields/cinder-path-field-9.yaml: da190b619f5e056b46ab64ff197d93f51d37d5935943716936f9dadffae7084b
-      maps/battlefields/clover-bank-encounter.yaml: 3d2dbc73ef85cd3466c6ac68522b7d5875d6c43b142342c3faba5aa5aeb75713
       maps/battlefields/clover-bank-field-1.yaml: 507afe789b51e11fb733efc5f96179668465231a4f8d89fcd59ec657754fd6ff
-      maps/battlefields/clover-bank-field-10.yaml: 4c04b59f5e663e1c5df700c657b7a233ad580edf93b1ebd8090d366b0224c99d
-      maps/battlefields/clover-bank-field-11.yaml: 7d5edbfbc4c16d70e41e76759fe65d732ad0856c577086b93bb690be8bd79916
-      maps/battlefields/clover-bank-field-12.yaml: 641bbb076c1eb48162faa45e5e3162d8102d8fd8d9e8d125fc7ed67b0e901e7c
-      maps/battlefields/clover-bank-field-13.yaml: 4a7b08ec296df838d017ea2a43b5fcaa45bdafe5d8354678059ae461c308aea6
-      maps/battlefields/clover-bank-field-14.yaml: 8b35c84b670efc4aa59f9b94556cffcfddf8a429c88af77069e46de21763effe
-      maps/battlefields/clover-bank-field-15.yaml: 60904ff01ae37cd716ce6ee6307e193d106a6abf8b189ee18b78440c78834f66
       maps/battlefields/clover-bank-field-2.yaml: cbc5e792966182627d4e2e070031992702929856501ae26afc8f1116b2404441
       maps/battlefields/clover-bank-field-3.yaml: 55450133de5a1ee99eece800935e3e94dba65320184888fe73bb2a2349e73510
       maps/battlefields/clover-bank-field-4.yaml: a21fb49726ac73e1fac6fc689703495b8f4513fcf626e513ed0afaff5ffcd788
@@ -174,75 +115,21 @@ tables:
       maps/battlefields/clover-bank-field-6.yaml: c36bb4f052ebb3857a95268cdfd3e69062059d49c60ce78af3cc0e2a0e446f10
       maps/battlefields/clover-bank-field-7.yaml: 6b7f1cf3e62177aa60d978025169a9656ee002bf013334feba132c8381191544
       maps/battlefields/clover-bank-field-8.yaml: e9924614037a7d7ea8a4d6ed71066cfbe6a541ddbd2d8315e04ddbc4de3976a9
-      maps/battlefields/clover-bank-field-9.yaml: 44661a3131a37d2017153d05e3f8eb9614c1b4bdfe248c6d9826f17037816cdb
-      maps/battlefields/crystal-cut-encounter.yaml: 3b3415cabfde11321c1e1ff8c5642b0f8044a4cd9446dec33981bd1408e92fa1
       maps/battlefields/crystal-cut-field-1.yaml: edd15bddc1398a0ce243ff304e9bf5428df367b82b900a634f4432afcc60b022
-      maps/battlefields/crystal-cut-field-10.yaml: 8db436d51124eae665f32448da660bd380940ba7c19d89c004733adfc940888d
-      maps/battlefields/crystal-cut-field-11.yaml: 3e9913cacb3fc44ddfedee930ba832c2f45a7b42c9cfac26406b5c92d54fd9ac
-      maps/battlefields/crystal-cut-field-12.yaml: 9ca475baa12d660184ddbd402e65b662add131644f585b5e582b6c1d3188100a
-      maps/battlefields/crystal-cut-field-13.yaml: b8ecb2d7497261b796dd534f8a576c493e0d949700970c7affb7973ea77abd9d
-      maps/battlefields/crystal-cut-field-14.yaml: 7adc5b6db0903736c04ccadf4349b8c0bbd1b761df4a3a16ac2bfc87ddb42a30
-      maps/battlefields/crystal-cut-field-15.yaml: b4762781fd22fc2f5c6249bfe626517423f149e717ec5f3a945242d617e771fd
       maps/battlefields/crystal-cut-field-2.yaml: 661db2bb4ed654236a09e818e645b674d415b305c08726855f840ce25b8da9fc
       maps/battlefields/crystal-cut-field-3.yaml: 6519d39472c92d8042fa9d4e505cb805d6695ad770f410f84baf9d18b2f78771
       maps/battlefields/crystal-cut-field-4.yaml: 60c175fda82aa7c1942ce54b71339962e134451c467545dc70470a10b124d3ac
-      maps/battlefields/crystal-cut-field-5.yaml: 9d42f78e8a6377f4c19cc60deb727bed96615926b430bb130820869f625b3091
-      maps/battlefields/crystal-cut-field-6.yaml: 53cb603dd6a2bcdc5324ee64d759c2504d58a8f53bb92271cc96afa190534022
-      maps/battlefields/crystal-cut-field-7.yaml: 9d4b72351905486e86ae76ea8202f9ac8568930a70468e016d8257d1c74f35d3
-      maps/battlefields/crystal-cut-field-8.yaml: f800de7dc2ed17d822d3380f25c971f4fa6baca094ef38cdfcb76b08c3ed4173
-      maps/battlefields/crystal-cut-field-9.yaml: b56df29c1c3223cfef0ef4ea005366ceec180700fd5eabcbb3bf7071eeb94861
-      maps/battlefields/dawn-overlook-encounter.yaml: 98a9204cd9d9d9e4894445baf7af40b7b58e269b6e793d309a4dfbdfef16b416
       maps/battlefields/dawn-overlook-field-1.yaml: ed0ec4cf0c9f8e4b489ada5e3140cb8ea75951f15fff1007dd2584753af1ccf1
-      maps/battlefields/dawn-overlook-field-10.yaml: 57884a0d3876c932e23984a1aa479aae872175661cb90c3a1b5825c5e9762f62
-      maps/battlefields/dawn-overlook-field-11.yaml: 1f18da52dda8b7f397c814aead266532ca46ee90cd9963e952e18215a82894c1
-      maps/battlefields/dawn-overlook-field-12.yaml: 27d38d22c92131e3985d6e5f3640aed999802c164ee7e79d58c11a164523c9e4
-      maps/battlefields/dawn-overlook-field-13.yaml: f22f58ecf290115cd17678ce068222f437e5eb6e6877a7f5d7db063072a9ee2f
-      maps/battlefields/dawn-overlook-field-14.yaml: da21b7f603d4d39adda6207a5fc48443ba069af98eb330d45afa20800e63bc22
-      maps/battlefields/dawn-overlook-field-15.yaml: 90934a4e0316e9640f013c18ed40f0c7ccac0d08a6c721efa205fe7089ceef23
       maps/battlefields/dawn-overlook-field-2.yaml: 8598391782cde9106f21fb62c21cc32330d5214369bc7d005a5825d39020db11
       maps/battlefields/dawn-overlook-field-3.yaml: ae81819909d6ea4c7aa79ec453d1998c4d66b8848fbc5282b33f6613caf17541
       maps/battlefields/dawn-overlook-field-4.yaml: 040418b0cc9c73158d2b24a4a898a092ca30eb3a9da80d581cb696937a11ab87
       maps/battlefields/dawn-overlook-field-5.yaml: b5241fa85c89f021840812317f8c788e412fa96ac0ba1987e6e0343dc07cd79b
       maps/battlefields/dawn-overlook-field-6.yaml: f2f82ba9bc672efc74f3e7271fb51846224a77b85ea8bcf3172d794a3dc48124
-      maps/battlefields/dawn-overlook-field-7.yaml: d64fb93c087f8311cbdb89569d8dffb19a3fa913c5d0da12a4dd080916529492
-      maps/battlefields/dawn-overlook-field-8.yaml: 3d90b382de7e10e5b33700bf4c32dfa9d29bb0610d81bc32386f905663c64748
-      maps/battlefields/dawn-overlook-field-9.yaml: 9f41e843539340c83c057f3ba65291d3f55f4e150f23e1b688bd8ccb410087b6
-      maps/battlefields/desert-basic-1.yaml: c67c6366daeb72e503c8328a3a7d68a7e9b968c029f9493e054455d8bb8cd359
-      maps/battlefields/desert-basic-2.yaml: 25b8e1342d1bd0c08f7ad443bcd40e6b7266c4ad81ba8a733c7c5776edbc0052
-      maps/battlefields/desert-basic-3.yaml: d866d503588ace7fb154d02dc18f8aa1be80efca9d10c53deefaefe05d8d1484
-      maps/battlefields/dry-creek-encounter.yaml: d355ee3213fa1e98e7d28d53a2ffbd4f9856a5dc40ef1eee60ab0b953905a4eb
       maps/battlefields/dry-creek-field-1.yaml: f2bd91d9059153ee7c02947deaf4f70607930b7a7f8123e21ce0db991e32d142
-      maps/battlefields/dry-creek-field-10.yaml: ec47d5c51e483e3220ebf8993d6197afdf1087eb2438b60052aa89a2820b2224
-      maps/battlefields/dry-creek-field-11.yaml: f28ebab7a0cb0b1d205956573bf339a7a5f9683fbbed014963ccaf1447cac843
-      maps/battlefields/dry-creek-field-12.yaml: 7dc8fe74c31b4ab5fa98964f692cd296d29eacfa3e61fbbd96a7ee05fee4322e
-      maps/battlefields/dry-creek-field-13.yaml: e0e0d5c8322e2545a4969194a81120675941c893721488ad25b9ca952f2b1d0c
-      maps/battlefields/dry-creek-field-14.yaml: 33ab0d351ed79b4f2fcef286ad17c97ff9a71a3a74bf90268df0d5e61cab5487
-      maps/battlefields/dry-creek-field-15.yaml: 5a9cca30ab0ea0c558c4df5e37009cf2197b6b1045e75264e0791c1f1f93b9f4
       maps/battlefields/dry-creek-field-2.yaml: 489f78eab55a582adc75b3ff45805d395c7d8980970a35a9d0efede6349f8440
       maps/battlefields/dry-creek-field-3.yaml: 901c64a227916d11c6a9bda7a71364e2f4b5d257e75dee0b268ef87290431871
       maps/battlefields/dry-creek-field-4.yaml: b253acaa60f5b1e8017c422ad3e0d8ca011f09f428d6cee6c92143452eec71ee
-      maps/battlefields/dry-creek-field-5.yaml: c10ba3c0c4974be97ea8ce552ddb5f09d9e374dda202f595c3f04a6f1dd2e82e
-      maps/battlefields/dry-creek-field-6.yaml: 573618e27c3545a291eae8b3c131cf77a2ea294f1d5fbf2e58987a03c4fb3ae9
-      maps/battlefields/dry-creek-field-7.yaml: 12f592174d283dd1f746efd73307b19056c83e0a95c37d6e7dd70feb3d304352
-      maps/battlefields/dry-creek-field-8.yaml: e1e588534b5694cd889c59fe7358905080c735117acf6031cfa3758bbf094584
-      maps/battlefields/dry-creek-field-9.yaml: e4c0ce0bbd10620a53b8984465ea50ab62721ca0696b5f11b58864a3d0b8c648
-      maps/battlefields/dryland-basic-1.yaml: 4e34a82ba3b8c421781e4b3235a7ab0d04b1f129fcc8a5f00c08c92b6e5b7e14
-      maps/battlefields/dryland-basic-2.yaml: bd777426aae30078ecae21b16987d462edf213af3cf03d1e6cb20bfd5e0b33e7
-      maps/battlefields/dryland-basic-3.yaml: f0df7a1049a2a543546de330db9987655d655257b3f9120ec571a6f4e12de675
-      maps/battlefields/fallen-canopy-encounter.yaml: afddb700ea78e6236804f5a98383af64f8b62bdedb34b91b9a64ad668e771d37
-      maps/battlefields/farmland-basic-1.yaml: 4cf86750e510b05ad5a6bf265cebf1500362aa5f0a501de0be0f649b1eb24255
-      maps/battlefields/farmland-basic-2.yaml: c8373059b99e9cc86c9fc820417dcb0728ad7a9d0670fde40f73f71d0847ba21
-      maps/battlefields/farmland-basic-3.yaml: d1f4e12abd9812b539c29d21b0b0509d7d5bf031b6f83612981da36d4283edb2
-      maps/battlefields/forest-basic-1.yaml: 83ea47c601edfd180de628d19960ee58775fd8977ea451bce2bd711fa21b3490
-      maps/battlefields/forest-basic-2.yaml: 299019085575db5930e84e0171a25d2c67276bdbb61d97ad625fe44a6be685af
-      maps/battlefields/forest-basic-3.yaml: adb8021a8591d4ef505b0c07b74437c7bfb1ff6e1a5e4a46daf02e63c1ab3dab
       maps/battlefields/granary-flats-field-1.yaml: 19c677db2068694ae8c14246ea6404c495dcd350e30efceb518d9836653b1b86
-      maps/battlefields/granary-flats-field-10.yaml: 141a63dbafac21b8b6efa9da12a33a738d9e67b5dcfb37c15e85ffb3badfe1d5
-      maps/battlefields/granary-flats-field-11.yaml: 93d8c728d974355a28610a829910bd61228427fd1f200f33223c8854065b5782
-      maps/battlefields/granary-flats-field-12.yaml: b1f3f4226fbc57d503a1d48656cfda9788587128e1824f5842f9ac4b0cdf821f
-      maps/battlefields/granary-flats-field-13.yaml: 3dd460287df6d386328c64acb091b27815a430f5f9f788e7f632733306b6ce0b
-      maps/battlefields/granary-flats-field-14.yaml: 85f3be119b56fd3cd4bf8d7a51834e896c9a073bb44c712dd93c74a33b12a68e
-      maps/battlefields/granary-flats-field-15.yaml: 0810dd9eb02688ae712e749164d385b3e1342d51c450115a8d06e8fce43fda51
       maps/battlefields/granary-flats-field-2.yaml: c9f7fff1b33f2ca09b962d35ad44c92deab8ce6fe6225e0cd5758612d143ac72
       maps/battlefields/granary-flats-field-3.yaml: c610078dbfe242bb949cda5f958f0f6e16515f6d7d01bd79970bb2fff6353f11
       maps/battlefields/granary-flats-field-4.yaml: 0c14f019837f7abee992cb3ed143bd5016af572915ce18e0e27c3e1e7098fd82
@@ -250,71 +137,24 @@ tables:
       maps/battlefields/granary-flats-field-6.yaml: 8b7291166a38f5bdfa74358ea9b771cac0ce3fcd440caaefd20f38020d24c84a
       maps/battlefields/granary-flats-field-7.yaml: ae543fef940c1d61c63a4f250b061de9f44bb740de2cf44b25aa28ab84343e10
       maps/battlefields/granary-flats-field-8.yaml: a05db8a52e164c4ecf113ef60ee52d5ad1acfc6ca81c663574f654dccc02e4c2
-      maps/battlefields/granary-flats-field-9.yaml: 8e77a8de08809a017ca5c25014f564fd6dd12dda2bea9482b63ab225c724955e
-      maps/battlefields/grassland-basic-1.yaml: ad6f54f1c0765c441b28c4e6e3b4993ad16da9123a8bc8c1683a9a16575b2e80
-      maps/battlefields/grassland-basic-2.yaml: 4446c6b331e0e50906e8bb490ca9dc7324c37e886c80f1e1c88c5f3535eb430f
-      maps/battlefields/grassland-basic-3.yaml: 30104712484b8bae24f53c00bf065fe1e5451f036eb4cdeca6a430a4efaa0cc0
-      maps/battlefields/grove-encounter.yaml: 2fc2380f427eef540d814bc2d22cb3dea9c95140c996c7029b854efd0dac29ea
       maps/battlefields/grove-field-1.yaml: 4f1e53e97ccf9c772dda14dd898e2f80314ce7ee41d6b65f46d0a5f195f354ec
-      maps/battlefields/grove-field-10.yaml: 1754335cbd1eae1b936f8d18ab33c9f078b01a25a144a6100de65686463d38da
-      maps/battlefields/grove-field-11.yaml: 2ca7250dcf8c7b9c22511cb2dcee4ad298170e13529aa06a2511b7d6568dcb68
-      maps/battlefields/grove-field-12.yaml: 75ea1b1db63989315cde73383042786d3ac8697e73a4cd9d04bbc0a75163c6cc
-      maps/battlefields/grove-field-13.yaml: 383f383abc60beb1e11082d570b7eff314fdfbca2f9b05ac47dca4b8f0e507f2
-      maps/battlefields/grove-field-14.yaml: eccc82a4dde6d9cf6bcd4a2b6e5bd636ad9acba0d0ee99a901d01d69e2ded2ee
-      maps/battlefields/grove-field-15.yaml: 6c43cf70a1679f5b462fae6cf6d282d73afda82a43291b5ee7a6553bce0aa988
       maps/battlefields/grove-field-2.yaml: 4959c6412b5ea590f71c95e25d27c9d262e94c005d273eba379c0051e7ae0668
       maps/battlefields/grove-field-3.yaml: d9f8f43921a222d6a69959805a979b701ba89aff1b9455f1d416ac15fac4fa61
       maps/battlefields/grove-field-4.yaml: 161ee949abb57bfc1de1c6d5a5c9c955fb6544a476c38eb88a590a39bdf699f4
-      maps/battlefields/grove-field-5.yaml: ff7d9e562b7ad34c5f27851575fb4e23c324c1f3f31d4d8ac62da74a27469002
       maps/battlefields/grove-field-6.yaml: f33eb021a2a9d732e90bd016b8bded177374d63dbe76baad32f317f7748ada34
-      maps/battlefields/grove-field-7.yaml: b2d42a8f6b0bc4a98a3a25f56356383ff25b1d720088b2a347b47fd125acdaea
       maps/battlefields/grove-field-8.yaml: 47743b18dc817cf2261608658f5be9c1d31b40fd6205e0c316fa40f5973fcf21
-      maps/battlefields/grove-field-9.yaml: 925d11b97522f2f68ca1d94cd8902ad86ab8b13a4b1d1b6a99cb3cad50326007
-      maps/battlefields/lantern-wood-encounter.yaml: 993c4d77451e61935b7373b9aebd3032b09b8ec98dcd572b49f74ca1908b11d1
       maps/battlefields/lantern-wood-field-1.yaml: d28cef0ecac3e874c948554530bda858d7cff5eece28c4857f43df5691c918f6
-      maps/battlefields/lantern-wood-field-10.yaml: 13681373c2229cc85030cf24374600a6ae674d1d4a57c79aa588088e1331b6af
-      maps/battlefields/lantern-wood-field-11.yaml: 42ef35cb58d030bae0a48e04d85f63156205ca8c08dd65e2a412e98661694059
-      maps/battlefields/lantern-wood-field-12.yaml: b702bdfb606d26717a639d16bb0da58e8edb0e97e617b66e978bbafd00c503bd
-      maps/battlefields/lantern-wood-field-13.yaml: 386bb45547c4174664743023d53e6a50da8e935b721a34e9276e418d3158eb64
-      maps/battlefields/lantern-wood-field-14.yaml: 38197b4354b0ce2737bebe093d65be4dd888b14ebaa9a932e01188c2d6052792
-      maps/battlefields/lantern-wood-field-15.yaml: eab3e61bfbdc2b2de24acfff4095864b3e02a17ed9e2456bc2a96672af152ba5
       maps/battlefields/lantern-wood-field-2.yaml: 3cecdce157a739889117962a5eb01686fb72451f7947ba5f62710e34f1138be3
       maps/battlefields/lantern-wood-field-3.yaml: f7d668fef78c58c742f5f876f60519251e20d03f5b076c27c37650dca9c3d183
       maps/battlefields/lantern-wood-field-4.yaml: dfafc06b05d882f51ec7a6dccd433b74d1dca7aebd30e3f74139b43ec26f189d
-      maps/battlefields/lantern-wood-field-5.yaml: 155863cef8c7fe8016b8451efa47efa794e13431dde734dcef70236802e55ca3
-      maps/battlefields/lantern-wood-field-6.yaml: 469f3b4c06889490378354955256bd5b85811a680eabd85ffbcce573eac6e523
-      maps/battlefields/lantern-wood-field-7.yaml: 6b22397f577cfd7a941ed5e140d132e3a3ab08eff78c512d987bae0f5799296a
-      maps/battlefields/lantern-wood-field-8.yaml: 041f23e48985ef3ca019de288c254a5638d60a4e86aca8f408695e18679d2194
-      maps/battlefields/lantern-wood-field-9.yaml: 6fc4cec76b5f3d45b61797fef199f17eae6bf2217a27025fc7b75e99c2521eb7
-      maps/battlefields/meadow-crossroads.yaml: ec075423e1efe189377873aeeb0c24c74d0994ecd2ffb80808662dc7179d56f5
-      maps/battlefields/meadow-dew-ponds.yaml: 3f8c149086103f032be29f64972ede0afb0bc0717d956330fc76404219870f72
-      maps/battlefields/meadow-encounter.yaml: 250528c35ce4045240d51e04ecff10d1882e26948e5e5c4a2dfa07f9e7abd003
       maps/battlefields/meadow-field-1.yaml: a545cc67ffc3b5b702a14cb22d5adacc7ea38a22771873cb7b3b66bbf8b9cc62
-      maps/battlefields/meadow-field-10.yaml: 92fe8053b8ec44542b387f95500b1e440b9d3fb602692757289f6085f3c7df15
-      maps/battlefields/meadow-field-11.yaml: da310538c4ae9b25832cd59ab1bac5471b571fc16bfb6a53986280402387d19d
-      maps/battlefields/meadow-field-12.yaml: a653a456229a54b48d0c8b2649416d86b80d6f2678179f71f48d8bfa31b586d7
-      maps/battlefields/meadow-field-13.yaml: 472235fdf91c2857421afac6231d8adcf852e1bfecbe62b81dc18028a83da2d6
-      maps/battlefields/meadow-field-14.yaml: 40b10734fa20ab89aabc183125e4eb5943a75caff7a854c5260784cc147474d3
-      maps/battlefields/meadow-field-15.yaml: 120d62a6f1ed52dd57f753f2ef1cbb89658a3c08ee27c56a307da503bbb1b048
       maps/battlefields/meadow-field-2.yaml: 6b0ffc43fb5ae658e91943040a217fc1c32c707e3434f66631811c5e32515795
       maps/battlefields/meadow-field-3.yaml: 4c142d5691b7e25868788151b488fb4e8fa6991b52ffa4f3ee8f74370965afc2
       maps/battlefields/meadow-field-4.yaml: 02f532815852d7c12d63f4a50e0ce10612d94fdf810042f4f7ca7507a49aed0a
       maps/battlefields/meadow-field-5.yaml: ddcb09e0b92bd60ae8e2f1a8aaa1bb1a791d3e8f9c2cff7f57c7a40db25fa0c7
       maps/battlefields/meadow-field-6.yaml: 5f9e62c189f2ed84c4ca070563802716a525863cdd8f5f012fa4cb171eb9f08e
-      maps/battlefields/meadow-field-7.yaml: d153f87e9da1a9e58b75004d55224f7ceaa5884fbe8a7556f7ef0b31f7040907
-      maps/battlefields/meadow-field-8.yaml: f7542d69237212d4c1e0ca88eb18cdbae2a98ad7450f479a0da222a20128d2a2
-      maps/battlefields/meadow-field-9.yaml: 8b8fdbcf108b59dfb48750d289d9262ee013ec5661da159a04b78849cf75bea4
-      maps/battlefields/meadow-flower-knolls.yaml: ef842f4e57021ef1a3e7e3904eaea54249ad606dd227a8531ac1899e86bb9e8e
       maps/battlefields/meadow-guardian-ring.yaml: e2f4a5424e6ccd4a761c35f4c00104a9491f7285c585d5aa49115088189bda2b
-      maps/battlefields/meadow-rock-pass.yaml: 47e8ed318db9c90c819d31acb8a03719beb9b0f293f05aeff65a2327882364cb
-      maps/battlefields/meadow-thicket-bend.yaml: e0804cb9ef416a99189f0d11d4e79b7813e54d8cfe85c98b1947457520abde3b
       maps/battlefields/mill-ridge-field-1.yaml: 79dc2170c20dc2358370c4f69516b636b56d57d2a7f2c1ee730f3d9ba1eec01c
-      maps/battlefields/mill-ridge-field-10.yaml: 279bc58a0c8f441385c88af2719bbd3d310b40c576ca597bf7c15a2d4c082366
-      maps/battlefields/mill-ridge-field-11.yaml: f862107164edf3c1ee54b4bedfa25800e499234cca204bb6f16554314b6a648b
-      maps/battlefields/mill-ridge-field-12.yaml: af56daf9d85b4a39559e476f19719d18278bfcc2da6d1ba90bc38ee4dde38f1f
-      maps/battlefields/mill-ridge-field-13.yaml: d479fbb0ff7eec9ac98c887afb3de19d52771f55ea0cb762afe8575c75e8eae7
-      maps/battlefields/mill-ridge-field-14.yaml: 34fd48a73b98576651f69c76410fd1ddfc983f107a906628c0656d3786738917
-      maps/battlefields/mill-ridge-field-15.yaml: e8b4f9c034c27758d38948a27360e7d0f09c8c68d41aa958d24f28689c5868be
       maps/battlefields/mill-ridge-field-2.yaml: c690d284bc5126851a40d9994b3455160b18fc16dd097c00ca286949638b0dd0
       maps/battlefields/mill-ridge-field-3.yaml: 8fc5858c7ef9c419b28dd0e4f790c146e302d78cad9e990c5e1ba367654329af
       maps/battlefields/mill-ridge-field-4.yaml: d17472803a0952aee06915c43b284e64ae2effc43ed2c0784210c5302b5a8709
@@ -322,66 +162,25 @@ tables:
       maps/battlefields/mill-ridge-field-6.yaml: f41489c14936b593d157a8e938a4ae31b0487e0bb66116ebd5a5d96d5ea425b8
       maps/battlefields/mill-ridge-field-7.yaml: 9513762bdbd9eda66ca6ef75ae92e970f7b4631863293955990bd708b34be79a
       maps/battlefields/mill-ridge-field-8.yaml: b2d7d93b08a387e666f72d0ddd87d98767347251dfed4a0fc411eae930c16ffd
-      maps/battlefields/mill-ridge-field-9.yaml: 51466f77ca14d6caffa97485d73699e719c959965e510abef9124fdaa63a884f
-      maps/battlefields/mist-lake-encounter.yaml: 9e43eb3c4315d3605cf72af85e052a3f3721eeb949e3f5743b02385593a7eb69
-      maps/battlefields/mist-lake-field-1.yaml: e943155b3dda1efdca67eddc5f457410982b2f18ccdb898dc0c5c59742ddad62
-      maps/battlefields/mist-lake-field-10.yaml: 3c8e99873c047647aa1e5ad05243c895581dfbc1813c5fc0628bafe20613df00
       maps/battlefields/mist-lake-field-11.yaml: 356cb28cc108a935a62673b9dd1d77e833b8363defb3041a5821da86eaabfa53
-      maps/battlefields/mist-lake-field-12.yaml: 207cf20e3efc40098429725f882cc9ef2ee4afec68de80ac86410e0943b98057
-      maps/battlefields/mist-lake-field-13.yaml: b0ae469d6a3ad582e586698059308119b30fa10fd2d62d30a149e43620aee22d
-      maps/battlefields/mist-lake-field-14.yaml: e9c73e75033a2f4b49a332f00a8294e838bde7a09a967953ec1a5c86e8f6298e
-      maps/battlefields/mist-lake-field-15.yaml: f6df01da5f7b7d90425d2fc5a773592689694af66bdbcf4b09535722ca82978a
       maps/battlefields/mist-lake-field-2.yaml: 770bfab3217d48be21e9ae3ebba5f0ab0574f5f0dd69ef6224dd6c22e2823703
       maps/battlefields/mist-lake-field-3.yaml: 26fde5eb95590f5d777630018bdc5d0137590e24adaa017293e3d1bfe7848b79
-      maps/battlefields/mist-lake-field-4.yaml: fdfafd676c529b579897c14bcf4822e4ab81267d16068892a645b15534b8d45d
       maps/battlefields/mist-lake-field-5.yaml: 5f6b7acb97f3f1c6e2a8fc9bd53594ae98890a442f24298974d1309af08e5896
-      maps/battlefields/mist-lake-field-6.yaml: a4cc5fc185b7f38f17946accbf5f593adae349ed82a3288d5f7deba6f547a69b
       maps/battlefields/mist-lake-field-7.yaml: 48a35fbbf51c55f46fdce346ae959222eca4324e557232eed9b461ef3cd62b0d
       maps/battlefields/mist-lake-field-8.yaml: b975f6284a10000f3dad9a3c87f0e8ad801574f43b634c5c66ad1f93091dc436
-      maps/battlefields/mist-lake-field-9.yaml: e62c018c4a07f53aa8cbb1d127c1f08a7b1cf244261f4c331ce1d3c6bdc49273
-      maps/battlefields/moss-clearing-encounter.yaml: 3e16948f7818670ca95a6344650386819a799339046024bfc000e8ddd5b6e336
       maps/battlefields/moss-clearing-field-1.yaml: 641ac6788670e771dd637895ccae72dd4d7ce42837fe6defc35b9ad259dd666e
-      maps/battlefields/moss-clearing-field-10.yaml: ac81a0e53148bfd51d05674e522048a1894d3f64f76caf70f1260ad1b50cd4c7
-      maps/battlefields/moss-clearing-field-11.yaml: 9dd5679483e432bbac8f1210602d49b8e1501af20de5586634a75bed3db8ab6a
-      maps/battlefields/moss-clearing-field-12.yaml: 6f0ddf0a4c874b4f23e6728a77e906a7645e92ec53bdbfc8a15ff34b851dfe45
-      maps/battlefields/moss-clearing-field-13.yaml: bace468389cf42ce3d4964bc2c3d7ffcef2456b2ff1939c76483c3cc958d8e47
-      maps/battlefields/moss-clearing-field-14.yaml: bc5e3dc34882b5c38fcf79baf5268f34914696dce11e5ae303244753547cdd54
-      maps/battlefields/moss-clearing-field-15.yaml: 12de9e6ed1a8a8e2c53952769f1812017405b1400ceeae81531c2881d380e7c7
       maps/battlefields/moss-clearing-field-2.yaml: ba18f88583983a4db6f65185da015f7c4de553ffc910f6f652929de6b5df6582
       maps/battlefields/moss-clearing-field-3.yaml: dc5b27e5a56d4e94b2946c673f6b3312baf5dcc9667b95d5588b5f27460a675d
       maps/battlefields/moss-clearing-field-4.yaml: 25fc492a89a948c29f1216f650667a1a3674e6cc9cf525be0d7667a28912d94f
       maps/battlefields/moss-clearing-field-5.yaml: b0c4db5c4760c6153ff1098540985d4c26dc3adfabae26423d53844fdde6bacf
       maps/battlefields/moss-clearing-field-6.yaml: 97d0382d99e3d5ec324ad7b807b8517ab733896b4ce5cdc813bc0efa75edc4ec
-      maps/battlefields/moss-clearing-field-7.yaml: cd69a3c2508dfea3878a4e264a9c6f28ea5967e48dc447c98473e33b59d39a7a
-      maps/battlefields/moss-clearing-field-8.yaml: 91ecaaf068e000e22e5d66ef9c4c0b7f96f132bc4349a49758259dda0fcaa48e
-      maps/battlefields/moss-clearing-field-9.yaml: c3e4811f4ae96ca4ef199472978e419ec6ec4cf555e602296c56e130230a466f
-      maps/battlefields/mountain-basic-1.yaml: ee3ce4167b9284ccda3dd0d8bb8d770555c935f68da4629749d924c72a18b3ac
-      maps/battlefields/mountain-basic-2.yaml: 7bc5173d98983baa7b2dbc85998ddf969de25ecb634fd9896735aed1b053e1ce
-      maps/battlefields/mountain-basic-3.yaml: 3c7c796025c7e64f8092fde4c72e4e5ab19b43efa6319af99abf65211b9d0d27
-      maps/battlefields/old-boundary-gate-encounter.yaml: 05580bd14a3a1544c77e69690473463dc4e11a3b54d5d17175164ce49891fe24
       maps/battlefields/old-boundary-gate-field-1.yaml: 6a3d533c2864e05649797cb45daea9b5da6f0fbc3933e27d94b3cd3151c302b2
-      maps/battlefields/old-boundary-gate-field-10.yaml: 592cc84f3fa5550e5f0a83cc93034b3ebcf25bf7e24c18f06ef952d598eedb44
-      maps/battlefields/old-boundary-gate-field-11.yaml: cf5166420be00396e007d330528bc2e5354b54c279c3f3bc5c9cb6518e85d62b
-      maps/battlefields/old-boundary-gate-field-12.yaml: cd96546629b1904580c2a390d785144f6ccfdcabef6332028d703f7f93654a35
-      maps/battlefields/old-boundary-gate-field-13.yaml: 68b88ad0e2782cee6ac2ed04159207053f9b06e0b73c5e1e574b873efc5c3d88
-      maps/battlefields/old-boundary-gate-field-14.yaml: 0a11a1a628c60f53384ec1ad0ea21acbe68588d3cf2f5a095d53a489dd3ff422
-      maps/battlefields/old-boundary-gate-field-15.yaml: 48f643cd54ebe6ffd51b8b2be0105a117f9026184b236ad65bf5ed835d31a1ab
       maps/battlefields/old-boundary-gate-field-2.yaml: 371b11e6def7f54d5695cd5c3192c56fba77c1eeabb173777c70041b70fdda66
       maps/battlefields/old-boundary-gate-field-3.yaml: 84dbd64c7881d9f3fca6cdefb70cb2def7353402fb34d0f882a4d57bf9646159
       maps/battlefields/old-boundary-gate-field-4.yaml: 26e93b469516f8db8bcfc213bea16291dce378fe16ee125ea2b07a078a5882a9
       maps/battlefields/old-boundary-gate-field-5.yaml: b379a3891f523c21bb5ab7930286a3f70ecdda92939982e796b81f40b32c01b1
       maps/battlefields/old-boundary-gate-field-6.yaml: 35bbde8b3af7713be2c515570726830d061522538c3e84b959f179f90b2b4b03
-      maps/battlefields/old-boundary-gate-field-7.yaml: 34be845ccb16739bbd895bd50b3e4bd9e74d958ac0f050f1353a0101413a17ec
-      maps/battlefields/old-boundary-gate-field-8.yaml: 49f00c97d869901486dda422e7a6da86c244c14e231085871586b338505c9ca1
-      maps/battlefields/old-boundary-gate-field-9.yaml: a3d2b5c54763466d0a52206363b9813149311de1f0976228376d276dac37185e
-      maps/battlefields/old-orchard-encounter.yaml: 3c8271279ed48992f1c80cabc3a4a10604386d46e291946496000b5b7788def1
       maps/battlefields/old-orchard-field-1.yaml: f12478895a96e8693239431af64266b44f40971349c7df4be3c9d8f9c5c7dec2
-      maps/battlefields/old-orchard-field-10.yaml: a919b99a82c8989eea323ee5e98432ceef0b63a3d8d58bc9477c9cecfc1f5f4c
-      maps/battlefields/old-orchard-field-11.yaml: b071abe68e98fe5543a1097c47ddea01c2bf8a3316acd804bf4c6a74c766f770
-      maps/battlefields/old-orchard-field-12.yaml: c3ae2890f8adf039cd158c87a7e831b88f5deca90c343324f295f513d5f9389e
-      maps/battlefields/old-orchard-field-13.yaml: 833a225a1c53b31ee0f3af40b8bf5550aebb8ff07a4f51e5336de138821b9f2a
-      maps/battlefields/old-orchard-field-14.yaml: 2c854404e8c4d1add6090d97b5ed56d3d4dfb7f790f639388be265591e9bd1a2
-      maps/battlefields/old-orchard-field-15.yaml: 170ed93e7b16ee886ae2514a00857123471c942a28b1d1f6e8786b87a76cf710
       maps/battlefields/old-orchard-field-2.yaml: 6b064e91278df25440f73489cbfb5b42db4414246dd2ad254d039d0501656156
       maps/battlefields/old-orchard-field-3.yaml: 8a0787c33699f1d6b7460777033d785aee7c084f985260f61370b6b9e9d56f48
       maps/battlefields/old-orchard-field-4.yaml: b70b264e031acd5a45507a2911b1c50adbdf6915441e5f8391462f3d903bf970
@@ -389,131 +188,43 @@ tables:
       maps/battlefields/old-orchard-field-6.yaml: 1ae3c79e30c6a4de7b8101bbfea9ac14a8a502046bab778614b9331392edfd60
       maps/battlefields/old-orchard-field-7.yaml: 3b925a727a87c2a37c89048f99d4569792e13bb57a56f592f0552d97ffe4432c
       maps/battlefields/old-orchard-field-8.yaml: cd1178b00d1c017d98b111622af3990860f5cfdfebd5c35a4cb32314195941c5
-      maps/battlefields/old-orchard-field-9.yaml: d5ed1812e7cced1be23d010d0363bf19b968117605e3a7bc769f1e99f1c10ede
-      maps/battlefields/pebble-shore-encounter.yaml: 824bf10ca11b8f75902ca6454b2668dd476439762635d630c9fa13fbd3d4cb4f
       maps/battlefields/pebble-shore-field-1.yaml: 8440284eca9f36d0c7191c8117285abdb661e7809481346489c22a2d03012f2c
-      maps/battlefields/pebble-shore-field-10.yaml: 04d5fe3d4173aebe4352de9c5a8e37e612e342b949be44d4c00390e6ecd1c8e7
-      maps/battlefields/pebble-shore-field-11.yaml: a0362e746390deb57c0f1d572b4fdc29ff525bb3c64d010293f0e8d94261e12f
-      maps/battlefields/pebble-shore-field-12.yaml: c8181f83eecded8f1a5c22f70f20069152d9f180860b4beec32a39859672e47a
-      maps/battlefields/pebble-shore-field-13.yaml: ed08e629e4116c25bbfc4461ae68703fdc369012abd03f816b558505071067c4
       maps/battlefields/pebble-shore-field-14.yaml: 9c1b50a68329adb5212110e35d4969a539faeb6a2de43f44eec2f0413db0348e
-      maps/battlefields/pebble-shore-field-15.yaml: 2f4421d6766b4044b17dc029c81d4cc61094fd9130357120cf1d967940e27acd
       maps/battlefields/pebble-shore-field-2.yaml: 7b000c79dc19cebd62c8af4811820b8849258f5c03ad36fc32bd11a681351d6a
-      maps/battlefields/pebble-shore-field-3.yaml: cb931e46daa57e949217894d444262db3581d819e51c4783cc0bb117aacce89d
-      maps/battlefields/pebble-shore-field-4.yaml: d977d32b0dbbcbdadd9dadfaeadd8ab60dabcff49d433432b2d37b8cdb6a9ca6
-      maps/battlefields/pebble-shore-field-5.yaml: e3eea6a3b6ca5957fb504e280db75fb965e04efffc34178e81bfeced9be413aa
-      maps/battlefields/pebble-shore-field-6.yaml: 1f95c6c41ffe4fe2a5cb91a2dfb1fb1ec80e543f4c6680664bc57114c619baac
-      maps/battlefields/pebble-shore-field-7.yaml: 68c16d7420f25aea5a5d276fd516242cd2f88b732e31fe21b2ebf2b03f117776
       maps/battlefields/pebble-shore-field-8.yaml: aca77155a9c46b738b846d3fd0784008159fa6332f9b33eb33987989c0ae665d
-      maps/battlefields/pebble-shore-field-9.yaml: 51171cc872862a367c53dcc472927bfd964a35a1a672a955f26943ef43fcd803
-      maps/battlefields/quarry-basic-1.yaml: a855ffa1114fb7d66543d852c44b0669da4eb17746a2b51e6711ce9f8e404359
-      maps/battlefields/quarry-basic-2.yaml: 86f7c9377056009540dea00fe255a7ae47062f8264a95c7b8184375d3c47d08a
-      maps/battlefields/quarry-basic-3.yaml: bcdae6838ff46b67c3f603bf7b378d91d2ff7f9723b512453c5015f0234621c0
-      maps/battlefields/reed-crossing-encounter.yaml: e78490898b306dab133fa280faaad26c5989589cea2c2332fcb74a85ed49abe7
       maps/battlefields/reed-crossing-field-1.yaml: 1902db2b0be5a3cf191c1d3b6c47efd1902af5068ef7d235f3c443efef1672dc
-      maps/battlefields/reed-crossing-field-10.yaml: 4ba441f8a4b53baa8c9829c1a100d1a1c1318b192d289196928294f28fa36237
-      maps/battlefields/reed-crossing-field-11.yaml: 7693996a1e0f645fe9590421e0612cd947b4e0cb08e8c4deb26f2e92d66cd11f
-      maps/battlefields/reed-crossing-field-12.yaml: 6197ce2944f070be04d786db1ed1296d91fbdd6e38e3673cc5fa1883cfa3566b
-      maps/battlefields/reed-crossing-field-13.yaml: c575a0f2d379540799912dc8cf140843bfffede3bbc3cb62e007d0f2ea54b960
-      maps/battlefields/reed-crossing-field-14.yaml: bb405cacf0ce142ae51bd52f67fe14260298c2687b13b01173b346b1ba39930e
-      maps/battlefields/reed-crossing-field-15.yaml: c62bf22ed7e96886f7df210e6b4451caf56083d63da3945962722aa4e7afb599
       maps/battlefields/reed-crossing-field-2.yaml: 5798b2559d63134caa28c6bdf9e6dde5eed58289b633a5df93712dcd5ca1a572
       maps/battlefields/reed-crossing-field-3.yaml: 856c37faccc9ca9462c75877ecb6799d74c4573532adabc45851a0cdcc6f3290
       maps/battlefields/reed-crossing-field-4.yaml: 454d590546fe131269fc5e4c13d313b23719fa25c87b2189a6605a94a1ee441b
-      maps/battlefields/reed-crossing-field-5.yaml: e0cb48e06d75f20e42e96ded740255c5ce282d99cc4f2ecf2db77c41be5e7f95
-      maps/battlefields/reed-crossing-field-6.yaml: 56d9362ff2b732d6991244a84a5a1c083746947e8a03070a3fcefb55541cb009
-      maps/battlefields/reed-crossing-field-7.yaml: e3fcadd1b9a4671355d1517cb0878edf24ac10ad3b7d16bf6aeb33201ae045fd
-      maps/battlefields/reed-crossing-field-8.yaml: b83830624f446be31d8f1e1b8169228112bb4500303502b6fa2626c739624ad5
-      maps/battlefields/reed-crossing-field-9.yaml: ac55e6bc2027cad07d7694b4467e6760c5f2789f6d128c9c142b0bed48a4c3b7
-      maps/battlefields/root-trail-encounter.yaml: 102b09a8276aadb5c3ad3c93bc2f2a30b3fe3e43a969aedced0ee6e53767f2bf
       maps/battlefields/root-trail-field-1.yaml: 575e1a6e1dd6423b4c99e2d8830ece1357beac526d31a3c1be0a0abbe7d6c746
-      maps/battlefields/root-trail-field-10.yaml: e7e39b3ebef82e73dca8453f417706665640799519254a5c088f18c4302fecc5
-      maps/battlefields/root-trail-field-11.yaml: ab443ccd12b1b6414550afc174f82fb2a59ef2fb5594e0d51f54f33db86207a9
-      maps/battlefields/root-trail-field-12.yaml: 3cdf7abe49c20571160611a5f16f372bde1a47444fd0b3761908d568b285c1a6
-      maps/battlefields/root-trail-field-13.yaml: 7602cb1bf9b7b6040b868b225f79964c3bcd3e4df209a72528e0a785852a8994
-      maps/battlefields/root-trail-field-14.yaml: 2c06206ebcc5065f9c064ffad2e3c67467bcc04587afe6615cfca4190886e0aa
-      maps/battlefields/root-trail-field-15.yaml: 7d6b84c6360bc02981e3b2c7c912cd6cd6939a0ec5093ed444c61684c0dd5f77
       maps/battlefields/root-trail-field-2.yaml: 03178ec36cae17f16734fa65c813271be23469cf9d18d8ba13852108f139ca36
       maps/battlefields/root-trail-field-3.yaml: cf32c0ffa52bb8f5636074ecfe6b1e9ab2ac49441409548adb4d6e8192180525
       maps/battlefields/root-trail-field-4.yaml: 952e2558c5b3fb64a96f75ada5e9c2b62834810dda8d3f6a87743d4648956db7
       maps/battlefields/root-trail-field-5.yaml: edd5cd215a7c2fe13bd477b1073a18a2729b4e687196c286c8daf95b73d657c8
       maps/battlefields/root-trail-field-6.yaml: ea53734cbdf9910d6e9b0fc8eec5c1147179d8c84c0da3f92361f604edf4204f
-      maps/battlefields/root-trail-field-7.yaml: 8e01c993215d3d5c9f73c0c3a328eb442f548872421d688e1e99adc2acb5e367
-      maps/battlefields/root-trail-field-8.yaml: b570ff99ecd8737734b3a83bd83bf5e23567e271b50386c7bd902a8e3e6fc648
-      maps/battlefields/root-trail-field-9.yaml: addc854d38e423c6d1992353c351b456779e3b6a2035c59efb07f689328bb844
       maps/battlefields/salt-flat-field-1.yaml: c1b9840216bec8f94585e539d1961faaf0588d25f35c5c40b69bc6ed111f607c
-      maps/battlefields/salt-flat-field-10.yaml: eb43c7d43b18fcdcbf4872bacf9473bd96c0470e0c5318422e6d73180ff1c103
-      maps/battlefields/salt-flat-field-11.yaml: 5cee5cbfd5fb551fd84a761d6d73e149af947ef338449b1594ac56c85d09b086
-      maps/battlefields/salt-flat-field-12.yaml: 0b8208e1c01527c895b1d0820ef232a4c7a3cddc590b7c0030666794e3d167a6
-      maps/battlefields/salt-flat-field-13.yaml: 5e9b8695b1464652bfa383839d1fa75df3439ef8e1a7784d41984e67b54ac48d
-      maps/battlefields/salt-flat-field-14.yaml: 6cf28771194223726001e55b7710a7ad7b0df4bfb84490eac9936b813b00862a
-      maps/battlefields/salt-flat-field-15.yaml: aa0891f96676ebcadf5bbf65ce6d275598738ab37c6f9e7d5bd8fb770c45a595
       maps/battlefields/salt-flat-field-2.yaml: 8e175907b95e47b7aae132349f976eb97efc65bf2d6df710e7216264a84a3e5b
       maps/battlefields/salt-flat-field-3.yaml: c9775ba7fdd73cdff37f10b22d102d23ef522b46f5a75b4b3862cc399441089d
-      maps/battlefields/salt-flat-field-4.yaml: c5c0528d542f5aee8eee1f45bf0d08e08684d1437dd00cf9683c6e730a84bc26
       maps/battlefields/salt-flat-field-5.yaml: 14788ecc506dbcdc3424fde53397c587ef65c914256bb802c87b0ee8ca42d9d9
-      maps/battlefields/salt-flat-field-6.yaml: fa7977c701d00e3bdd0251106c64dd6ec73bb3a58f06a03b2f97ad34e6ff2e7b
-      maps/battlefields/salt-flat-field-7.yaml: c01eadd84cbc09c9009378dbe1cd2c4485c13b101d03a9a24affe76d03c1afbc
-      maps/battlefields/salt-flat-field-8.yaml: f29277b1a63df9f2eb451b589a2f59f5d75162b33b77efb4bf83fbe3be4be267
-      maps/battlefields/salt-flat-field-9.yaml: 468133e6828ff208d894118b935498f65449cfa47a85ca904f290baac3a8fbe6
-      maps/battlefields/shore-basic-1.yaml: 1e0485bea703a1684b610308270ebcf74fe508c78f31111551e48605e3382135
-      maps/battlefields/shore-basic-2.yaml: 811a21b2fe0ec4775fbff5820ffbb6e28c8a113c85900bf75bf3496883d75aff
-      maps/battlefields/shore-basic-3.yaml: b84ec897dc3f55260da4d78e1c63bddd578a1366c78ced55121e5e7b89db1564
-      maps/battlefields/silver-marsh-encounter.yaml: a108c7d32a0463f273d53f2e6ec4cf186ba06365df243521d479b43099d1dc65
       maps/battlefields/silver-marsh-field-1.yaml: a370ffccdffc53a2c3cbe18ac8b580a4e4b26426465f585f90f8854596a3dd04
-      maps/battlefields/silver-marsh-field-10.yaml: f925523be18b47438b808cc808e62532c403dec5dc562e5a079df0c51d481730
-      maps/battlefields/silver-marsh-field-11.yaml: 08f27719e901a5cdfe4915c5ea491020f7c386cc33761160188a172f7e65cb89
-      maps/battlefields/silver-marsh-field-12.yaml: e38ffe2340fc640b5513db36cb31f57653698eccaadf794330ca54b70a0b6c64
-      maps/battlefields/silver-marsh-field-13.yaml: 5566c5788695c1d148eeec02da2078ede14d008713a02f448eed8fcfce327440
-      maps/battlefields/silver-marsh-field-14.yaml: 741a309773df673769f4dd03f63174604b195bd40703ada185f29c73e636b665
-      maps/battlefields/silver-marsh-field-15.yaml: 9fc9225074aa0976a3dfe9972e6b16a98dc6b637ac9b2a2b5deee7e00c888fcc
       maps/battlefields/silver-marsh-field-2.yaml: fc196b41a87a549accb4356a9346166fbc8e34c45e0e8768329c939cf64d58ff
       maps/battlefields/silver-marsh-field-3.yaml: e535607ad02f30ffbdad61c37c87b40d8b0cce9b2e3d90a85d81cab23320e7cd
       maps/battlefields/silver-marsh-field-4.yaml: b4c119ac01fef6f8fdaf3b071b95529d0b7d4da8d383fad476679d0a830e5041
       maps/battlefields/silver-marsh-field-5.yaml: cb7224cb823f2f0ef2b4e2cf3a9ba0c1aed7d803bb0fc77c131d4dbe7b1391d6
       maps/battlefields/silver-marsh-field-6.yaml: 541dbc4c8d9a14f3d24d02b78a9e9ba36316cd8fcaf45472af64704304d29f67
-      maps/battlefields/silver-marsh-field-7.yaml: 1c97ad2f3401b8668627eefa4bdd50043226a28807532d1b6590d9fd3912656e
-      maps/battlefields/silver-marsh-field-8.yaml: 463c8ebab2e4098ad8fc66b0c12bb03e4f7cf83ea060fdb42041aec72dd45914
-      maps/battlefields/silver-marsh-field-9.yaml: be03d3787815c90a73a1b2eafff9b45f0889b1f4f9986cc134a788ec4497d03c
-      maps/battlefields/wetland-basic-1.yaml: 18eac97b7697fc215a037cc5463bc0b8853b6a49508837977ada8106d0a0d3f7
-      maps/battlefields/wetland-basic-2.yaml: 1c60dfbcc030b86d6c6c1b9018b0da81374abcf4846a95cc9f8a9d7f35f4676c
-      maps/battlefields/wetland-basic-3.yaml: 638d99ef4a6004ebed295b90aed950d590418939e95ef7c67ba2e1d84f24a4e2
-      maps/battlefields/wind-hills-encounter.yaml: c470cfa4cb47639b33ccfb91e4d44bde68cbb1e0ffc9dfc78a87d92dff74d65b
       maps/battlefields/wind-hills-field-1.yaml: 587c196280f0086d23e90c71c3e331bb0b1f5539de848d58a1569d3f9a7c5452
-      maps/battlefields/wind-hills-field-10.yaml: a57afd97f4d891ca4fa96b409685e6c555a49135122f47ec5a38c22498412470
-      maps/battlefields/wind-hills-field-11.yaml: b0cca682f5a0d49f34592ba61c0f710aa87e0b62dcb002602f2ce8d251cb962d
-      maps/battlefields/wind-hills-field-12.yaml: c5526849e8617f55174a28000ff325bf1980524021e0610676e81f87fb353efe
-      maps/battlefields/wind-hills-field-13.yaml: b82e227ae294e37da3cead821a227906174ca62033bc34034d4491ed1a8b5ccb
-      maps/battlefields/wind-hills-field-14.yaml: 1fa050c901cc36b45558af58a6abbaceb460513eddde4594751658414ae3ca0c
-      maps/battlefields/wind-hills-field-15.yaml: 68356eb7e17ea20d4eb80be1680bedb9dd0ed22a4a1b57562707dbe0659417b3
       maps/battlefields/wind-hills-field-2.yaml: e43e284fa1dd04e83370e6268c9d7eec8d47ba1705f254b7ce3518df86004c42
       maps/battlefields/wind-hills-field-3.yaml: 581a7e431da2c7c98387f235110d39c82addc01457ba164e19e6d0d8b76875e3
       maps/battlefields/wind-hills-field-4.yaml: 42d4378939e2ac5e00fb7c312f094bbc09216ac524572fc906290e51f68d524e
-      maps/battlefields/wind-hills-field-5.yaml: 9c17a999888f719b7e7f758bb59027bcb5d82bd7772dc7ffc7150cbc80e116ca
-      maps/battlefields/wind-hills-field-6.yaml: 71d6b787cbfdb492cb11cfae1be8e5f3a5d9a660988ae1a1683c86cb1d0d6b4d
-      maps/battlefields/wind-hills-field-7.yaml: c695623558fce1a208a7c3ef1f10fdd9ebdcd3ca80d633ea78c1384210e65b27
-      maps/battlefields/wind-hills-field-8.yaml: ccae067f3d886b20192c1317d8d74bd1350f8c012cf47bbbc4aac4cae80d651c
-      maps/battlefields/wind-hills-field-9.yaml: d1434e7bcfee707e3e2529c9d8717b3a3141609b101b25094528119fbfe02fae
       maps/battlefields/windrow-road-field-1.yaml: 2480b8220ed7bf9308d002fc36c7c505a08cd1817455ea69f5d73f542d48f3c7
-      maps/battlefields/windrow-road-field-10.yaml: 24be57396e81c24c706e40ac3535be0cdd5ae0377c23257aaffa7265537804c2
-      maps/battlefields/windrow-road-field-11.yaml: 34f96b88ed6c23f6f414d0466e68a4d10ee190430a602f203878c1554adedb62
-      maps/battlefields/windrow-road-field-12.yaml: 9f9620925ba0961d604bc3a9c9068b8847949bdab16a721d41b7fafc04832dee
-      maps/battlefields/windrow-road-field-13.yaml: a4f513d418e6935bec0f1dd4abc809d96b68ddbc0842aff710685619863d01e6
-      maps/battlefields/windrow-road-field-14.yaml: 3738542282f89dba7d16869dbdfabb13337592a56783b1259ce3eeebf63580a3
-      maps/battlefields/windrow-road-field-15.yaml: 4a8e016a996213bb6d516b3e20b07bd9e8435adced3c580e484af9061eba03b3
       maps/battlefields/windrow-road-field-2.yaml: 786e6f74bf229a129941771bbfafb427d0ca88a24e5b510b1eb32f533cb2acc4
       maps/battlefields/windrow-road-field-3.yaml: 63962ed31d70efbfce9c1d5578f8c1a48f05b8b6e1492adb46974ca6c071c40f
       maps/battlefields/windrow-road-field-4.yaml: e48a45c6b67624b1ceec96ec09ba05ebb20ac5971482606e6652d495b8a5e390
-      maps/battlefields/windrow-road-field-5.yaml: 13ca94bf388feb7607e486454ab37edee0cdc89f2621e00e9975c4c36035471c
-      maps/battlefields/windrow-road-field-6.yaml: 4701c87a09510773b5fe3f46c494c86955f37b48e51754cc91bb7bf6b8e22d89
-      maps/battlefields/windrow-road-field-7.yaml: abdca279c3603df75800c0acb90f4279a169916daeceb90c184ef282a0e83b3e
-      maps/battlefields/windrow-road-field-8.yaml: da41df9cf4ae9f88ff59a850ba730c105ea75c7d0c137b777de8ce658b044d51
-      maps/battlefields/windrow-road-field-9.yaml: 07bd55a1bac044d4402bcb395d81797f2a23d4272c0eec9324d6608ad1e3ff03
-      maps/cities/grainstead.yaml: 5858f348136bbee1b7bac6df8c4187df1ee5824854ae7936d89bcb073e3a0245
-      maps/cities/iseulon.yaml: 8e852110b0fb74249ea780dfbdbabbe4552476906dee3b5e9780ae52eef5d36b
-      maps/cities/reedhaven.yaml: 4d58a2ca26204abf1a82b89550df5272f3efc6abfbcd02265178407438482321
+      maps/cities/grainstead.yaml: c054e7a53ba3d3bef3019e8f27a52c09125c331054a61b16d55c1c7f3dc2204c
+      maps/cities/iseulon.yaml: 165ee141ad01ff39c2beec813c942a4df1c163cc592c16c17ea0e652461cc33d
+      maps/cities/reedhaven.yaml: d15558f975b2452453f79a7e836f70a8f0b0b8df5c29f4fc46ff131b3709e938
       maps/cities/saltford.yaml: 2ced74725a583cada9a46338887c0446977c35f001805a14ccfb593f4f1bca5c
-      maps/cities/stonewarm.yaml: 07e1ad32d2ebf05deb880a6835150e2789c780fc6f3180b57987cb0a74ed66e9
+      maps/cities/stonewarm.yaml: 121622c76d78dbf7a6e13a518908a2642baa9adde69da247cfb4b1590ca504d2
       maps/encounters/ash-edge.yaml: 90ae831e48147676478cc0f33636b12236f26c7648b537843a13db8c3106bd5f
       maps/encounters/boar-ridge.yaml: 46664fa7a42cae22832272df474ce3dc4e5b0b50b797d869b0dcde0f0a9920de
       maps/encounters/brine-bank.yaml: bdbfacc480629e8883e676f50b05cfe00b9d0d111785f1e48f8a0b0811ddd2e6
@@ -566,28 +277,28 @@ tables:
       maps/outdoor/wind-hills.yaml: dee344a287f3a5d078dc75b03062d038767e264949f4224d61f0086d2fcc98c8
       maps/outdoor/windrow-road.yaml: c01f8523ea512b4f4dccb3f378a6689ac3e46f1814d7de31a231881cd1128cf9
       maps/shared/city_layouts-index.yaml: f069aad87d9cbb50feda3d60598fad9d0386e817417f379de586753e68b43a14
-      maps/shared/encounters.yaml: 92b4fe37102d2e79ff525be099c08314eb3a41915bf445d84b9bb1eb9324dcfe
+      maps/shared/encounters.yaml: e81eff9adcac468680300b606f9f1b1aeb46966f6b3b845212d107962149d6e3
       maps/shared/field_tiles-index.yaml: 8ac2ddbbd0a6d108217e71f4b706d6a0f5bde350bf7b8df462ab2fd77ec7d703
       maps/shared/field_waypoints-index.yaml: b85a0a5b6a82513698450d5840542ba7b01ccd366ba5da65b5f5024293295f07
       maps/shared/map_names-index.yaml: 7202e7bfffd103819dea28a340603005331c56223231467b7a5f613a6ae680ca
       maps/shared/map_spawns-index.yaml: 7ef705cf747cc7d4b4b44ec6b7b41d04c2ccd29a419cd38c338ab80604d348f1
       maps/shared/terrain-codes.yaml: dc879c94b795f1c51c464d1be551dce9fd8333a076b6468c505c82309f4378d6
-      maps/shared/terrain-index.yaml: 48a3db25469fa032a9e8208f2d5fb9b7d766cde90d750815408a7d44602f5cfe
+      maps/shared/terrain-index.yaml: e02a098f6d9989c1f7f1b42c49c07b199bf4d209f4509c7e835c83b490d89d81
       maps/world/world-map.yaml: f4831886f6f9b6ae8e774fdd72e6b531d4e241401df6127905d37fac1067fab2
-    sha256: e8608958b9e3d37402241ce88c739622fe0aeda41254d789821b6231c404345c
+    sha256: 5565fcbe82e7a517a1b3032a89146ebcdc5a4604f5b0304fbae660ce27e0b8eb
   map_grid_cells:
-    count: 185868
+    count: 102636
     files: {}
-    sha256: 8733469435d84d0db41d32d9179661ffc34939b47aed59623e9a6b6551059456
+    sha256: 9ea7c4488dba8c4f9035319c35308c0a4af449ea14c07e42f63cc1ab07af6f82
   map_object_records:
-    count: 6684
+    count: 6005
     files: {}
-    sha256: d86b39dd364d1f5c592c2f394029ee2fa0f43e7e2dbe1926c47b47f6fb79c89d
+    sha256: 2154265950633feac4e1bc2570f560ae5102e1ff918e9c1e15912cf60ea0a4d4
   map_palette_documents:
-    count: 228
+    count: 173
     files:
-      map_palette_documents.yaml: ecaa77562c6c21b5d26dddfe2c2951b4a69bc006808936b5ccc917236950a00a
-    sha256: 6ba84b38bb6935d3bbdbae950223f800bde6104031652938b1948fdc58a8e316
+      map_palette_documents.yaml: 59cc469620182be6050f0afeca022bf9db081d711cf15db24bda98ef0e9f108c
+    sha256: f71827914fa796d48950eaa6d26c9b235d195f2bd31f0c3adcd52f09ad515032
   palette_versions:
     count: 4
     files:

@@ -14,22 +14,11 @@ battlefield_encounters.yaml:
         - s
         - H
         battlefields:
-        - ashland-basic-1
-        - ashland-basic-2
-        - ashland-basic-3
+        - ash-edge-field-1
+        - ash-edge-field-2
+        - ash-edge-field-3
         maximumElevation: 1
         name: 잿빛 지대
-      desert:
-        allowedCodes:
-        - v
-        - R
-        - b
-        battlefields:
-        - desert-basic-1
-        - desert-basic-2
-        - desert-basic-3
-        maximumElevation: 1
-        name: 사막
       dryland:
         allowedCodes:
         - R
@@ -37,9 +26,9 @@ battlefield_encounters.yaml:
         - b
         - H
         battlefields:
-        - dryland-basic-1
-        - dryland-basic-2
-        - dryland-basic-3
+        - dry-creek-field-1
+        - dry-creek-field-2
+        - dry-creek-field-3
         maximumElevation: 1
         name: 건조지
       farmland:
@@ -51,9 +40,9 @@ battlefield_encounters.yaml:
         - H
         - F
         battlefields:
-        - farmland-basic-1
-        - farmland-basic-2
-        - farmland-basic-3
+        - granary-flats-field-1
+        - granary-flats-field-2
+        - granary-flats-field-3
         maximumElevation: 0
         name: 농경지
       forest:
@@ -66,9 +55,9 @@ battlefield_encounters.yaml:
         - H
         - g
         battlefields:
-        - forest-basic-1
-        - forest-basic-2
-        - forest-basic-3
+        - grove-field-1
+        - grove-field-2
+        - grove-field-3
         maximumElevation: 1
         name: 숲
       grassland:
@@ -82,9 +71,9 @@ battlefield_encounters.yaml:
         - H
         - E
         battlefields:
-        - grassland-basic-1
-        - grassland-basic-2
-        - grassland-basic-3
+        - clover-bank-field-1
+        - clover-bank-field-2
+        - clover-bank-field-3
         maximumElevation: 1
         name: 초원
       mountain:
@@ -101,9 +90,9 @@ battlefield_encounters.yaml:
         - g
         - l
         battlefields:
-        - mountain-basic-1
-        - mountain-basic-2
-        - mountain-basic-3
+        - boar-ridge-field-1
+        - boar-ridge-field-2
+        - boar-ridge-field-3
         maximumElevation: 3
         name: 산악·구릉
       quarry:
@@ -119,9 +108,9 @@ battlefield_encounters.yaml:
         - g
         - m
         battlefields:
-        - quarry-basic-1
-        - quarry-basic-2
-        - quarry-basic-3
+        - broken-quarry-field-1
+        - broken-quarry-field-2
+        - broken-quarry-field-4
         maximumElevation: 3
         name: 채석장
       shore:
@@ -133,9 +122,9 @@ battlefield_encounters.yaml:
         - t
         - g
         battlefields:
-        - shore-basic-1
-        - shore-basic-2
-        - shore-basic-3
+        - brine-bank-field-1
+        - brine-bank-field-8
+        - brine-bank-field-2
         maximumElevation: 0
         name: 물가·염습지
       wetland:
@@ -149,20 +138,20 @@ battlefield_encounters.yaml:
         - y
         - H
         battlefields:
-        - wetland-basic-1
-        - wetland-basic-2
-        - wetland-basic-3
+        - mist-lake-field-2
+        - mist-lake-field-3
+        - mist-lake-field-5
         maximumElevation: 0
         name: 습지
     version: 1
   managementId: config.battlefield-encounters
-  revision: 7
+  revision: 8
 registrations:
 - managementId: config.battlefield-encounters
   path: assets/maps/battlefield_encounters.yaml
-  sha256: 5693a65d7bce16f71e3f775352adb7bf143a965444c3d573ced7dddbe89eee9f
+  sha256: f1e7eac29cfd05a040d59795b5ab6b76648a1ae4211d6e9622b93344976ae27e
   source:
-    operation: 지형별 기본 공용 전장 3종과 인카운트 규칙 추가
+    operation: 미사용 전장 55개 폐기 및 지형별 검증 대상 갱신
     path: assets/maps/battlefield_encounters.yaml
     repository: slime-assets
-  version: map-regions-v3
+  version: battlefield-retirement-v1
