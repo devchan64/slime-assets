@@ -18,7 +18,7 @@
 | 여러 장면에서 쓰는 단서 | `assets/story/illustrations/season-01/ep00-prologue/ms-s01-ep00-art-013-v4.webp` | 같은 그림을 사용하는 장면들이 하나의 식별자를 공유한다. |
 | 화자 초상화 | `assets/story/portraits/mire-face-v1.webp` | 얼굴 원화와 표시 규격은 저장소의 [초상화 지침](../../../AGENTS.md#스토리-대화-초상화)을 따른다. |
 
-시즌 1 삽화는 처음 사용한 에피소드의 폴더에 둔다. 폴더는 `ep00-prologue`부터 `ep07-epilogue`까지 기존 에피소드 문서에 대응한다. 최초 배정한 세 자리 번호와 소유 에피소드는 유지한다. 다른 에피소드에서는 복사 없이 소유 팔레트를 참조한다. 미사용 보관본은 `archive/`에서 이전 ID를 유지한다. 보관본은 새 제작 대상에 넣지 않는다.
+시즌 1 삽화는 처음 사용한 에피소드의 폴더에 둔다. 폴더는 `ep00-prologue`부터 `ep07-epilogue`까지 기존 에피소드 문서에 대응한다. 최초 배정한 세 자리 번호와 소유 에피소드는 유지한다. 다른 에피소드에서는 복사 없이 소유 팔레트를 참조한다. 기존 그림을 재사용할 때는 최초 사용 에피소드에 등록하고 제작 대기표에서 제외한다.
 
 ## 게임에 연결하는 순서
 
@@ -31,7 +31,7 @@
 
 ## 스토리 원장 관리
 
-메인스토리 관리 ID는 `image.backend.story.ms-s01-ep00-art-013`처럼 버전과 확장자를 제외한다. 버전은 `version` 필드에 기록한다. 등록 전에 `asset_service.registrations.story_catalog_owner()`로 원장 파일을 결정한다. 이 예시는 `ledger/catalog/story-s01-ep00.yaml`에 모든 버전을 모은다. 등록된 그림이 없는 에피소드는 첫 등록 시 원장을 만든다. 초상화 등 기존 이름은 알파벳 구간, 보관한 과거 일련번호는 기존 숫자 분산 규칙을 유지한다.
+메인스토리 관리 ID는 `image.backend.story.ms-s01-ep00-art-013`처럼 버전과 확장자를 제외한다. 버전은 `version` 필드에 기록한다. 등록 전에 `asset_service.registrations.story_catalog_owner()`로 원장 파일을 결정한다. 이 예시는 `ledger/catalog/story-s01-ep00.yaml`에 모든 버전을 모은다. 등록된 그림이 없는 에피소드는 첫 등록 시 원장을 만든다. 초상화 등 기존 이름은 기존 알파벳 구간을 유지한다.
 
 1. 전체 조회는 저장소 루트에서 `python -m asset_service.registrations .` 또는 `read_catalog()`를 사용한다. 단일 파일을 가정하는 구형 도구는 사용하지 않는다. 구간별 최신 건수는 `grep -c '  managementId:' ledger/catalog/story-*.yaml`로 확인한다.
 2. 등록은 기존 등록 서비스의 `update_entries()`와 원장 발행 절차를 사용한다. 변경한 구간과 `ledger/manifest.yaml`을 함께 검토한다. 변경 도중 다른 세대가 발행되면 최신 원장을 다시 읽고 미반영 건만 재시도한다. 단일 원장과 분할 원장을 섞거나 이전 매니페스트로 덮어쓰지 않는다.
