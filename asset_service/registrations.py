@@ -14,6 +14,21 @@ REQUIRED = {'managementId', 'version', 'path', 'sha256', 'source'}
 OPTIONAL = {'frontend_path', 'name', 'width', 'height', 'license'}
 
 
+# 파일명이나 장면이 바뀌어도 한 관리번호의 모든 버전을 같은 곳에 둔다.
+STORY_CATALOG_RANGES = ('a-c', 'd-g', 'h-l', 'm', 'n-p', 'q-r', 's', 't-z')
+
+
+def story_catalog_owner(story_management_id):
+    story_identifier_match = re.fullmatch(r'image\.backend\.story\.([a-z])[a-z0-9._-]*', story_management_id)
+    if not story_identifier_match:
+        raise ValueError('스토리 관리번호 형식 오류 ' + story_management_id)
+    story_initial_letter = story_identifier_match[1]
+    for story_letter_range in STORY_CATALOG_RANGES:
+        if story_letter_range[0] <= story_initial_letter <= story_letter_range[-1]:
+            return f'catalog/story-{story_letter_range}.yaml'
+    raise ValueError('스토리 원장 구간 누락 ' + story_management_id)
+
+
 def canonical(value):
     return json.dumps(value, sort_keys=True, ensure_ascii=False, allow_nan=False, separators=(',', ':')).encode()
 
@@ -59,7 +74,9 @@ def split_entries(entries, tables):
         parts = path.split('/')
         category = parts[1]
         owner = 'catalog/' + category + '.yaml'
-        if category == 'characters' and parts[2] in profiles:
+        if category == 'story':
+            owner = story_catalog_owner(key[0])
+        elif category == 'characters' and parts[2] in profiles:
             owner = profiles[parts[2]]
         elif path.startswith('assets/sprites/monsters/') and len(parts) > 4:
             ident = parts[4] if parts[3] != 'standing-v1' else parts[-1].split('-idle-')[0]

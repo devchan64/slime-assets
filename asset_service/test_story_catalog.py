@@ -1,0 +1,62 @@
+"""스토리 원장의 구간 경계, 버전 유지 및 실제 배정 결과를 검사한다."""
+from pathlib import Path
+from string import ascii_lowercase
+import unittest
+
+from asset_service.ledger_yaml import load_yaml
+from asset_service.registrations import (
+    TABLE, STORY_CATALOG_RANGES, expand_entries, read_catalog, read_rows,
+    split_entries, story_catalog_owner,
+)
+
+
+class StoryCatalogTests(unittest.TestCase):
+    def test_story_range_coverage(self):
+        covered_initial_letters = ''.join(
+            ascii_lowercase[ascii_lowercase.index(letter_range_name[0]):
+                            ascii_lowercase.index(letter_range_name[-1]) + 1]
+            for letter_range_name in STORY_CATALOG_RANGES
+        )
+        self.assertEqual(covered_initial_letters, ascii_lowercase)
+        for invalid_story_identifier in ('image.backend.story.', 'image.backend.story.1.webp',
+                                         'image.backend.other.a.webp', 'image.backend.story.a/b'):
+            with self.assertRaises(ValueError):
+                story_catalog_owner(invalid_story_identifier)
+
+    def test_version_assignment_and_replay(self):
+        empty_reference_tables = {table_layout_name: {} for table_layout_name in (
+            'sprite_profiles', 'sprite_sheet_versions', 'map_documents', 'effect_assets', 'image_versions')}
+        # 경로 첫 글자와 관리번호 첫 글자를 다르게 하여 경로 기반 분할 회귀를 잡는다.
+        story_test_entries = [
+            dict(managementId='image.backend.story.alpha-v1.webp', version=story_version_name,
+                 path=f'assets/story/illustrations/zulu-{story_version_name}.webp',
+                 sha256='a' * 64, source={})
+            for story_version_name in ('v1', 'v2')]
+        first_story_rows = split_entries(story_test_entries, empty_reference_tables)
+        self.assertEqual([story_row_values[2] for story_row_values in first_story_rows.values()],
+                         ['catalog/story-a-c.yaml'] * 2)
+        expanded_story_entries = expand_entries(first_story_rows, empty_reference_tables)
+        self.assertEqual(expanded_story_entries, story_test_entries)
+        self.assertEqual(split_entries(expanded_story_entries, empty_reference_tables), first_story_rows)
+        with self.assertRaises(ValueError):
+            split_entries(story_test_entries * 2, empty_reference_tables)
+
+    def test_published_story_catalog(self):
+        asset_repository_root = Path(__file__).resolve().parents[1]
+        current_ledger_root = asset_repository_root / 'ledger'
+        current_manifest_record = load_yaml((current_ledger_root / 'manifest.yaml').read_bytes())
+        registered_story_files = {f'catalog/story-{letter_range_name}.yaml'
+                                  for letter_range_name in STORY_CATALOG_RANGES}
+        self.assertEqual({story_file_path.relative_to(current_ledger_root).as_posix()
+                          for story_file_path in (current_ledger_root / 'catalog').glob('story*.yaml')},
+                         registered_story_files)
+        self.assertEqual({catalog_file_name for catalog_file_name in current_manifest_record['tables'][TABLE]['files']
+                          if catalog_file_name.startswith('catalog/story')}, registered_story_files)
+        current_registration_rows = read_rows(current_ledger_root, current_manifest_record)[0]
+        for current_asset_entry in read_catalog(asset_repository_root)['assets']:
+            current_asset_key = current_asset_entry['managementId'], current_asset_entry['version']
+            actual_owner_path = current_registration_rows[current_asset_key][2]
+            if current_asset_entry['path'].startswith('assets/story/'):
+                self.assertEqual(actual_owner_path, story_catalog_owner(current_asset_key[0]))
+            else:
+                self.assertNotIn(actual_owner_path, registered_story_files)
