@@ -177,7 +177,7 @@ YAML 표기만 바꿔도 파일 해시와 매니페스트 세대가 달라질 �
 1. 등록 PNG는 이미지 파일로 유지한다. 등록부와 잠금 파일의 `.animation.json`은 버전을 찾는 논리 경로다. 이 경로에 별도 파일을 만들지 않는다.
 2. 캐릭터·동료·몬스터의 프레임, 앵커, 클립, 재생 순서, 마커는 배우별 원장에서 복원한다. 웨이포인트는 `effect_assets.yaml`의 `document.animationData`를 사용한다. [복원기](animation_projection.py)는 Python 3과 PyYAML을 사용한다.
 3. 편집기는 변경 내용을 로컬 전달 기록의 `animationText`에 넣는다. 워커는 등록 해시와 이전 버전을 확인하고 DB에 반영한다. 시트 출처·신체 기준·그림자는 `sprite_sheet_versions.source_metadata`에 저장한다. 이전 출처 파일의 등록 정보는 `source_metadata.registration`에 보존한다.
-4. 아래 상태 조회에서 발행 완료를 확인한다. 변경된 PNG, 이전 이미지 버전(`assets/versions/`), 등록부, 원장과 매니페스트를 함께 검토한다. 프런트엔드에서 `npm run prepare:sprite-assets`와 `npm run check:sprite-assets`를 순서대로 실행한다.
+4. 아래 상태 조회에서 발행 완료를 확인한다. 변경된 현재 PNG, 등록부, 원장과 매니페스트를 함께 검토한다. 같은 관리 ID와 경로의 이전 버전은 원장에 메타데이터만 보존한다. `assets/versions/*.png`는 발행 대기 중 복구에 사용하는 로컬 파일로 Git 추적에서 제외한다. 프런트엔드에서 `npm run prepare:sprite-assets`와 `npm run check:sprite-assets`를 순서대로 실행한다.
 
 **동료 신규 시트:** 스프라이트 편집기에서 동료 프로필의 `story` 대기·걷기 바인딩을 조회하고 새 시트를 등록할 수 있다. 전달 기록은 대상 바인딩과 검토한 기존 바인딩, 양수의 신체 기준 높이를 명시하며, 검토 이후 바뀐 바인딩은 거부한다. 새 애니메이션 ID·버전은 기존 버전과 달라야 한다. 발행 완료와 프런트엔드 검증을 확인하고, 기존 시트를 덮어쓰거나 원장·매니페스트 해시를 수동으로 수정하지 않는다.
 

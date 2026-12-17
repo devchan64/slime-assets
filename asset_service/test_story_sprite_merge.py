@@ -65,3 +65,30 @@ class StorySpriteMergeTests(unittest.TestCase):
                 inputs = {path:'old',archive:archived}
                 use_pending_sprite_hashes(inputs, {path:current,archive:'old'}, incoming, database)
                 self.assertEqual(inputs[path], expected)
+
+    def test_only_registered_sprite_png_is_required(self):
+        from hashlib import sha256
+        from struct import pack
+        from asset_service.ledger_import import collect_source_hashes
+        path = 'assets/characters/mire/animations/attack/attack-v1.png'
+        header = b'\x89PNG\r\n\x1a\n' + pack('>I4sII', 13, b'IHDR', 8, 8)
+        digest = sha256(header).hexdigest()
+        key = ('sprite.mire', 'v2')
+        tables = {
+            'image_versions': {
+                ('sprite.mire', version): ['sprite.mire', version, path, checksum, 8, 8, '/attack.png']
+                for version, checksum in [('v1', 'a'*64), ('v2', digest)]},
+            'sprite_sheet_versions': {},
+            TABLE: {key: [*key, 'actors/companion-mire.yaml', {'image': 'original', 'source': {}}]}}
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            current = root / path
+            current.parent.mkdir(parents=True)
+            current.write_bytes(header)
+            self.assertEqual(collect_source_hashes(root, tables), {path: digest})
+            archive = root / 'assets/versions' / (digest + '.png')
+            archive.parent.mkdir()
+            archive.write_bytes(header)
+            current.write_bytes(header + b'changed')
+            with self.assertRaisesRegex(ValueError, '해시 불일치'):
+                collect_source_hashes(root, tables)

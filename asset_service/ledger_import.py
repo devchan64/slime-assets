@@ -79,12 +79,23 @@ def resolve_version_source(current_repository_root, current_source_path, current
     return current_archive_name
 
 
-def collect_source_hashes(current_repository_root, current_table_records):
+def collect_source_hashes(current_repository_root, current_table_records, *, pending_publish=False):
+    # 같은 관리 ID와 경로의 이전 버전은 메타데이터만 보존한다.
+    images = current_table_records['image_versions']
+    registered = {key for key, row in current_table_records.get('asset_registrations', {}).items()
+                  if 'image' in row[3] and key in images}
+    active_paths = {(key[0], images[key][2]) for key in registered}
     current_source_hashes = {}
-    for current_image_record in current_table_records['image_versions'].values():
+    for key, current_image_record in images.items():
         current_image_seed = ContentImageSeed.model_validate(dict(zip(
             ('imageId','version','path','sha256','width','height','publishedPath'), current_image_record, strict=True)))
-        current_version_source = resolve_version_source(current_repository_root,current_image_seed.path,current_image_seed.sha256)
+        if key not in registered and (current_image_seed.imageId, current_image_seed.path) in active_paths:
+            continue
+        current_version_source = current_image_seed.path
+        if pending_publish:
+            current_version_source = resolve_version_source(current_repository_root, current_image_seed.path, current_image_seed.sha256)
+        elif hash_ledger_bytes(resolve_ledger_path(current_repository_root, current_version_source).read_bytes()) != current_image_seed.sha256:
+            raise ValueError('등록 이미지 해시 불일치 ' + current_version_source)
         current_image_path = resolve_ledger_path(current_repository_root, current_version_source)
         with current_image_path.open('rb') as current_image_file:
             current_png_header = current_image_file.read(24)
@@ -274,7 +285,7 @@ def import_committed_ledger(current_connection_factory, current_repository_root,
         if split_entries(entries, incoming_file_tables) != incoming_file_tables[TABLE]:
             raise ValueError('등록 정보 소유자 또는 참조 오류')
         current_input_hashes = {'ledger/'+current_file_name: current_file_hash for current_file_name,current_file_hash in current_manifest_hashes.items()}
-        current_input_hashes.update(collect_source_hashes(current_repository_root, incoming_file_tables))
+        current_input_hashes.update(collect_source_hashes(current_repository_root, incoming_file_tables, pending_publish=allow_worktree))
         current_verify_inputs = verify_worktree_files if allow_worktree else verify_committed_files
         if not allow_worktree:
             current_verify_inputs(current_repository_root, current_commit_id, current_input_hashes)
