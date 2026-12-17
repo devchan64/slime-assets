@@ -2,7 +2,7 @@
 import math
 
 BUILDING_SHADOW_DEFAULT_VALUES = {'shadowShape':'circle','shadowOffsetColumn':0,'shadowOffsetRow':0,'shadowScaleX':1,'shadowScaleY':1}
-BUILDING_GRADIENT_LIMITS = {'shadowGradientStart': 1.5, 'shadowLengthX': 256, 'shadowLengthY': 256, 'shadowOpacity': 1}
+BUILDING_GRADIENT_LIMITS = {'shadowGradientStart': 1.5, 'shadowLength': 256, 'shadowOpacity': 1}
 BUILDING_SHADOW_PROPERTY_FIELDS = frozenset(BUILDING_SHADOW_DEFAULT_VALUES) | frozenset(BUILDING_GRADIENT_LIMITS)
 
 BUILDING_DISPLAY_ADJUSTMENT_FIELDS = frozenset(('displayWidthAdjustment', 'displayHeightAdjustment'))
