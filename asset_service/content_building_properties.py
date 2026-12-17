@@ -2,7 +2,8 @@
 import math
 
 BUILDING_SHADOW_DEFAULT_VALUES = {'shadowShape':'circle','shadowOffsetColumn':0,'shadowOffsetRow':0,'shadowScaleX':1,'shadowScaleY':1}
-BUILDING_SHADOW_PROPERTY_FIELDS = frozenset(BUILDING_SHADOW_DEFAULT_VALUES)
+BUILDING_GRADIENT_LIMITS = {'shadowGradientStart': 1.5, 'shadowLengthX': 256, 'shadowLengthY': 256, 'shadowOpacity': 1}
+BUILDING_SHADOW_PROPERTY_FIELDS = frozenset(BUILDING_SHADOW_DEFAULT_VALUES) | frozenset(BUILDING_GRADIENT_LIMITS)
 
 BUILDING_DISPLAY_ADJUSTMENT_FIELDS = frozenset(('displayWidthAdjustment', 'displayHeightAdjustment'))
 
@@ -16,8 +17,11 @@ def validate_building_property_values(current_property_values):
         raise ValueError('건물 공용 앵커·표시 크기 보정 형식 오류')
     if 'shadowShape' in current_property_values and current_property_values['shadowShape'] not in ('circle','rectangle'):
         raise ValueError('그림자 형태는 circle 또는 rectangle이어야 합니다.')
-    if set(current_property_values) & BUILDING_SHADOW_PROPERTY_FIELDS and not BUILDING_SHADOW_PROPERTY_FIELDS <= set(current_property_values):
+    if set(current_property_values) & BUILDING_SHADOW_PROPERTY_FIELDS and not BUILDING_SHADOW_DEFAULT_VALUES.keys() <= set(current_property_values):
         raise ValueError('그림자 형태·위치·크기를 함께 지정하세요.')
+    for key, maximum in BUILDING_GRADIENT_LIMITS.items():
+        if key in current_property_values and not 0 <= current_property_values[key] <= maximum:
+            raise ValueError('건물 그림자 그라데이션 범위 오류')
     for current_field_name in ('shadowOffsetColumn','shadowOffsetRow'):
         if current_field_name in current_property_values and not -4<=current_property_values[current_field_name]<=4:raise ValueError('그림자 이동은 -4~4타일이어야 합니다.')
     for current_field_name in ('shadowScaleX','shadowScaleY'):
