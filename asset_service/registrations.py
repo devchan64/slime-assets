@@ -19,6 +19,11 @@ STORY_CATALOG_RANGES = ('a-c', 'd-g', 'h-l', 'm', 'n-p', 'q-r', 's', 't-z')
 
 
 def story_catalog_owner(story_management_id):
+    # 숫자 삽화 ID는 첫 글자가 모두 같으므로 번호로 기존 구간에 분산한다.
+    story_art_number = re.fullmatch(r'image\.backend\.story\.ms-art-([0-9]{4})', story_management_id)
+    if story_art_number:
+        story_range_position = int(story_art_number[1]) % len(STORY_CATALOG_RANGES)
+        return f'catalog/story-{STORY_CATALOG_RANGES[story_range_position]}.yaml'
     story_identifier_match = re.fullmatch(r'image\.backend\.story\.([a-z])[a-z0-9._-]*', story_management_id)
     if not story_identifier_match:
         raise ValueError('스토리 관리번호 형식 오류 ' + story_management_id)
@@ -43,6 +48,12 @@ def validate_entries(entries):
             raise ValueError('에셋 등록 값 오류')
         key = (entry['managementId'], entry['version'])
         path = entry['path']
+        if path.startswith('assets/story/illustrations/ms-art-') or key[0].startswith('image.backend.story.ms-art-'):
+            story_asset_identifier = key[0].removeprefix('image.backend.story.')
+            if (not re.fullmatch(r'image\.backend\.story\.ms-art-[0-9]{4}', key[0])
+                    or not re.fullmatch(r'v[1-9][0-9]*', key[1])
+                    or path != f'assets/story/illustrations/{story_asset_identifier}-{key[1]}.webp'):
+                raise ValueError('스토리 삽화 관리번호와 버전 불일치 ' + path)
         if key in seen or path in paths:
             raise ValueError('에셋 등록 키 또는 경로 중복 ' + path)
         seen.add(key)

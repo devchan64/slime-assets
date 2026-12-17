@@ -6,7 +6,7 @@ import unittest
 from asset_service.ledger_yaml import load_yaml
 from asset_service.registrations import (
     TABLE, STORY_CATALOG_RANGES, expand_entries, read_catalog, read_rows,
-    split_entries, story_catalog_owner,
+    split_entries, story_catalog_owner, validate_entries,
 )
 
 
@@ -40,6 +40,19 @@ class StoryCatalogTests(unittest.TestCase):
         self.assertEqual(split_entries(expanded_story_entries, empty_reference_tables), first_story_rows)
         with self.assertRaises(ValueError):
             split_entries(story_test_entries * 2, empty_reference_tables)
+
+    def test_story_illustration_version_and_owner(self):
+        story_asset_versions = [
+            dict(managementId='image.backend.story.ms-art-0051', version=story_version_name,
+                 path=f'assets/story/illustrations/ms-art-0051-{story_version_name}.webp',
+                 sha256='a' * 64, source={})
+            for story_version_name in ('v1', 'v2')]
+        self.assertEqual(validate_entries(story_asset_versions), story_asset_versions)
+        self.assertEqual(story_catalog_owner('image.backend.story.ms-art-0001'), 'catalog/story-d-g.yaml')
+        for invalid_story_change in (dict(version='v3'), dict(managementId='image.backend.story.ms-art-0052'),
+                                     dict(managementId='image.backend.story.ms-art-0051-v1.webp')):
+            with self.assertRaises(ValueError):
+                validate_entries([dict(story_asset_versions[0], **invalid_story_change)])
 
     def test_published_story_catalog(self):
         asset_repository_root = Path(__file__).resolve().parents[1]

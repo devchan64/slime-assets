@@ -23,21 +23,23 @@
 ## 게임에 연결하는 순서
 
 1. `content.asset_registrations`에 실제 WebP의 저장소 상대 경로, 관리 ID, 버전, SHA-256, 가로·세로 크기와 출처를 등록한다.
-2. 서버 개발 저장소의 `config/main-story/illustrations.yaml`에 같은 관리 ID·버전·경로·해시를 등록한다. `illustrationId`는 확장자를 뺀 파일명이다. 기존 API 조회 키는 유지한다. 신규 등록은 삽화 ID를 조회 키로 사용한다.
+2. 서버 개발 저장소의 `config/main-story/illustrations.yaml`에 같은 관리 ID·버전·경로·해시를 등록한다. `illustrationId`는 확장자를 뺀 파일명이다. 기존 대본 키는 호환 별칭으로 유지한다. 게임 응답에는 버전을 포함한 삽화 ID를 사용한다.
 3. 서버 대본의 장면별 `bindings.illustrations.palette`에 식별자와 대체 설명을 등록한다. `screens`에서 대사·행동·분기 ID와 그림을 연결한다. 진입 경로에는 이미 알려진 단서만 보이는 그림을 고른다.
-4. 서버 잠금의 조회 키로 게임에서 이미지를 요청하고 응답 해시와 화면의 대체 설명을 확인한다.
+4. 게임에서 /v1/game/story/illustrations/ms-art-0001-v1 같은 주소로 이미지를 요청하고 응답 해시와 화면의 대체 설명을 확인한다.
 
 경로만 옮기는 경우에는 그림의 관리 ID·버전·해시를 보존하고 등록부와 소비자 경로를 함께 갱신한다. 이전 버전의 삭제는 장면 대본과 소비자 잠금에서 참조가 끝났는지 확인한 뒤 진행한다.
 
 ## 스토리 원장 관리
 
-삽화와 초상화는 `ledger/catalog/story-*.yaml`에 등록한다. `image.backend.story.` 다음의 영문 소문자 첫 글자를 기준으로 `asset_service.registrations.story_catalog_owner()`가 파일을 정한다. 파일 경로나 장면이 바뀌어도 같은 관리번호의 모든 버전은 함께 둔다. 예를 들어 `image.backend.story.reed-landing-v1.webp`의 v1과 v2는 모두 `story-q-r.yaml`에 속한다.
+삽화와 초상화는 `ledger/catalog/story-*.yaml`에 등록한다. 메인스토리 삽화 관리 ID는 `image.backend.story.ms-art-0001`처럼 버전과 확장자를 제외한다. 버전은 `version` 필드에 기록한다. 예를 들어 같은 관리 ID의 v1과 v2는 각각 ms-art-0001-v1.webp와 ms-art-0001-v2.webp를 가리킨다.
 
-2026-12-17 분할 커밋의 537건을 기준으로 집계했다. 같은 관리번호의 서로 다른 버전도 한 건씩 센다.
+원장 파일은 `asset_service.registrations.story_catalog_owner()`로 정한다. 숫자 삽화는 네 자리 번호를 구간 수로 나눈 나머지로 아래 구간을 0부터 선택한다. 초상화 등 기존 이름은 접두어 다음 영문 첫 글자로 배정한다. 같은 관리번호의 버전은 한 파일에 모인다. 구간 수를 바꾸면 숫자 삽화도 재분할한다.
+
+2026-12-17 관리번호 이관 후 389건을 집계했다. 같은 관리번호의 서로 다른 버전도 한 건씩 센다.
 
 | 구간 | a-c | d-g | h-l | m | n-p | q-r | s | t-z |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 등록 건수 | 66 | 76 | 55 | 67 | 83 | 57 | 57 | 76 |
+| 등록 건수 | 38 | 57 | 39 | 54 | 45 | 51 | 58 | 47 |
 
 1. 전체 조회는 저장소 루트에서 `python -m asset_service.registrations .` 또는 `read_catalog()`를 사용한다. 단일 파일을 가정하는 구형 도구는 사용하지 않는다. 구간별 최신 건수는 `grep -c '  managementId:' ledger/catalog/story-*.yaml`로 확인한다.
 2. 등록은 기존 등록 서비스의 `update_entries()`와 원장 발행 절차를 사용한다. 변경한 구간과 `ledger/manifest.yaml`을 함께 검토한다. 변경 도중 다른 세대가 발행되면 최신 원장을 다시 읽고 미반영 건만 재시도한다. 단일 원장과 분할 원장을 섞거나 이전 매니페스트로 덮어쓰지 않는다.
