@@ -70,10 +70,10 @@ class TableLedgerWorker:
         try:
             return export_committed_tables(self.connection_factory, self.repository_root)
         except LedgerPublicationConflict:
-            # 발행 잠금을 놓은 후 검증된 스토리 추가분만 병합하고 한 번 재시도한다.
+            # 발행 잠금을 놓은 후 검증된 스토리 변경분만 병합하고 한 번 재시도한다.
             from asset_service.ledger_import import import_committed_ledger
             import_committed_ledger(self.connection_factory, self.repository_root,
-                                    allow_worktree=True, story_additions_only=True)
+                                    allow_worktree=True, story_changes_only=True)
             return export_committed_tables(self.connection_factory, self.repository_root)
 
     def process_ledger_changes(current_worker_instance):

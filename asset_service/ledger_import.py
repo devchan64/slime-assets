@@ -153,15 +153,38 @@ def calculate_record_hashes(current_table_records):
             for current_record_key, current_row_values in current_table_records.items()}
 
 
-def recover_story_addition_base(root, descriptors, incoming, database, published_hash):
-    """스토리 추가분만 제외해 직전 발행 세대를 정확히 재현할 수 있을 때만 사용한다."""
+def use_pending_sprite_hashes(inputs, merged, incoming, database):
+    """보관본으로 검증된 이전 PNG와 DB에 등록된 새 PNG를 각각 확인한다."""
+    versions = database['image_versions']
+    pending = {tuple(sheet[2:4]) for key, sheet in database['sprite_sheet_versions'].items()
+               if key not in incoming['sprite_sheet_versions']}
+    for key in pending:
+        path, digest = versions[key][2:4]
+        old = inputs.get(path)
+        if not old or old == digest or merged.get(path) != digest:
+            continue
+        archive = 'assets/versions/' + old + '.png'
+        if inputs.get(archive) == old and merged.get(archive) == old:
+            inputs[path] = digest
+
+
+def recover_story_base(root, descriptors, incoming, database, published_hash, *, committed=False):
+    """스토리 변경분만 제외해 직전 발행 세대를 정확히 재현할 수 있을 때만 사용한다."""
     from copy import deepcopy
     from asset_service.registrations import TABLE, attach_sections
-    additions = {key for key, row in incoming[TABLE].items()
-                 if key not in database[TABLE] and row[2].startswith('catalog/story')}
-    if not additions or not published_hash:
+    current = incoming[TABLE]
+    previous = database[TABLE]
+    old_story = {key: row for key, row in previous.items() if row[2].startswith('catalog/story')}
+    new_story = {key: row for key, row in current.items() if row[2].startswith('catalog/story')}
+    if not published_hash or old_story == new_story:
         return None
-    registrations = {key: row for key, row in incoming[TABLE].items() if key not in additions}
+    # 삭제와 이름 변경은 Git에서 확정된 카탈로그에만 허용한다.
+    if not committed and any(new_story.get(key) != row for key, row in old_story.items()):
+        return None
+    registrations = {key: row for key, row in current.items() if key not in new_story}
+    if registrations.keys() & old_story.keys():
+        return None
+    registrations.update(old_story)
     candidate = deepcopy(descriptors)
     attach_sections(root, candidate, {}, registrations)
     if ledger_file_hashes(candidate)[LEDGER_MANIFEST_NAME] != published_hash:
@@ -234,7 +257,7 @@ def apply_table_changes(current_database_connection, previous_database_tables, m
     return current_changed_tables
 
 
-def import_committed_ledger(current_connection_factory, current_repository_root, check_only_mode=False, allow_worktree=False, *, story_additions_only=False):
+def import_committed_ledger(current_connection_factory, current_repository_root, check_only_mode=False, allow_worktree=False, *, story_changes_only=False):
     current_repository_root = Path(current_repository_root).resolve(strict=True)
     with lock_asset_ledger(current_repository_root), current_connection_factory() as current_database_connection:
         current_ledger_root = resolve_ledger_path(current_repository_root, 'ledger')
@@ -253,7 +276,8 @@ def import_committed_ledger(current_connection_factory, current_repository_root,
         current_input_hashes = {'ledger/'+current_file_name: current_file_hash for current_file_name,current_file_hash in current_manifest_hashes.items()}
         current_input_hashes.update(collect_source_hashes(current_repository_root, incoming_file_tables))
         current_verify_inputs = verify_worktree_files if allow_worktree else verify_committed_files
-        current_verify_inputs(current_repository_root, current_commit_id, current_input_hashes)
+        if not allow_worktree:
+            current_verify_inputs(current_repository_root, current_commit_id, current_input_hashes)
         verify_sprite_tables(current_repository_root,incoming_file_tables)
         current_database_connection.execute('SET TRANSACTION ISOLATION LEVEL SERIALIZABLE')
         current_generation_record = current_database_connection.execute(
@@ -274,25 +298,30 @@ def import_committed_ledger(current_connection_factory, current_repository_root,
                     for current_table_name,current_table_rows in incoming_file_tables.items()}
             elif previous_database_tables != incoming_file_tables:
                 raise LedgerMergeConflict('공통 기준이 없는 기존 DB입니다. 로컬 원장을 먼저 보존하고 기준을 확인하세요.')
-        if story_additions_only and (not allow_worktree or not current_sync_record['published_hash']):
-            raise LedgerMergeConflict('스토리 추가 병합 기준이 없습니다.')
+        if story_changes_only and (not allow_worktree or not current_sync_record['published_hash']):
+            raise LedgerMergeConflict('스토리 병합 기준이 없습니다.')
         if allow_worktree and current_sync_record['published_hash']:
             # 발행 후 Git 기준 행 해시가 이전 세대에 머물러 있을 수 있다.
             if current_sync_record['published_hash'] == current_manifest_hashes[LEDGER_MANIFEST_NAME]:
                 previous_row_hashes = {name: calculate_record_hashes(rows) for name, rows in incoming_file_tables.items()}
             else:
-                recovered = recover_story_addition_base(current_ledger_root, incoming_table_descriptors,
-                    incoming_file_tables, previous_database_tables, current_sync_record['published_hash'])
-                if recovered is None and story_additions_only:
-                    raise LedgerMergeConflict('스토리 추가 외 원장 변경이 있습니다. 작업 원장과 DB를 검토하세요.')
+                recovered = recover_story_base(current_ledger_root, incoming_table_descriptors,
+                    incoming_file_tables, previous_database_tables, current_sync_record['published_hash'],
+                    committed=not read_git_output(current_repository_root, 'diff', '--name-only', current_commit_id, '--', 'ledger/catalog'))
+                if recovered is None and story_changes_only:
+                    raise LedgerMergeConflict('스토리 외 원장 변경이 있습니다. 작업 원장과 DB를 검토하세요.')
                 if recovered is not None:
                     previous_row_hashes = recovered
         merged_table_records = {current_table_name: merge_table_records(current_table_name,
             previous_row_hashes.get(current_table_name, {}), previous_database_tables[current_table_name], incoming_file_tables[current_table_name])
             for current_table_name in PUBLIC_TABLE_LAYOUTS}
         if merged_table_records!=incoming_file_tables:
-            collect_source_hashes(current_repository_root,merged_table_records)
+            merged_hashes = collect_source_hashes(current_repository_root,merged_table_records)
+            if allow_worktree:
+                use_pending_sprite_hashes(current_input_hashes, merged_hashes, incoming_file_tables, previous_database_tables)
             verify_sprite_tables(current_repository_root,merged_table_records)
+        if allow_worktree:
+            current_verify_inputs(current_repository_root, current_commit_id, current_input_hashes)
         if current_sync_record['base_commit']==current_commit_id and previous_database_tables==incoming_file_tables:
             current_database_connection.execute('DELETE FROM content.ledger_changes')
             current_database_connection.execute('UPDATE content.ledger_sync_state SET published_hash=%s,last_error=NULL WHERE singleton',
