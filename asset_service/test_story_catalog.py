@@ -54,12 +54,27 @@ class StoryCatalogTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 validate_entries([dict(story_asset_versions[0], **invalid_story_change)])
 
+    def test_episode_owner_does_not_change_with_version(self):
+        entry = dict(managementId='image.backend.story.ms-s01-ep04-art-003', version='v2',
+                     path='assets/story/illustrations/season-01/ep04-divided-roads/ms-s01-ep04-art-003-v2.webp',
+                     sha256='b' * 64, source={})
+        self.assertEqual(story_catalog_owner(entry['managementId']), 'catalog/story-s01-ep04.yaml')
+        validate_entries([entry])
+        for changes in (dict(version='v1'), dict(path=entry['path'].replace('divided-roads', 'return')),
+                        dict(managementId=entry['managementId'].replace('ep04', 'ep03')),
+                        dict(managementId=entry['managementId'].replace('003', '000'))):
+            with self.assertRaises(ValueError):
+                validate_entries([{**entry, **changes}])
+
     def test_published_story_catalog(self):
         asset_repository_root = Path(__file__).resolve().parents[1]
         current_ledger_root = asset_repository_root / 'ledger'
         current_manifest_record = load_yaml((current_ledger_root / 'manifest.yaml').read_bytes())
         registered_story_files = {f'catalog/story-{letter_range_name}.yaml'
                                   for letter_range_name in STORY_CATALOG_RANGES}
+        registered_story_files.update(
+            story_catalog_owner(row['managementId']) for row in read_catalog(asset_repository_root)['assets']
+            if row['managementId'].startswith('image.backend.story.ms-s'))
         self.assertEqual({story_file_path.relative_to(current_ledger_root).as_posix()
                           for story_file_path in (current_ledger_root / 'catalog').glob('story*.yaml')},
                          registered_story_files)

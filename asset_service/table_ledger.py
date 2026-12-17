@@ -175,7 +175,7 @@ def load_map_tables(current_ledger_root, current_table_descriptors):
     return current_map_tables
 
 
-def build_actor_files(current_table_records):
+def build_actor_files(current_table_records, *, owners=None):
     """선택되지 않은 구버전도 원본 경로가 지정하는 배우 원장에 한 번만 기록한다."""
     current_actor_files = {}
     current_owner_files = {}
@@ -212,12 +212,16 @@ def build_actor_files(current_table_records):
             if current_table_name=='image_versions':
                 current_file_name = current_image_files.get(current_row_key)
                 if current_file_name is None:
+                    if owners is not None:
+                        owners[current_table_name, current_row_key] = "image_versions.yaml"
                     current_shared_images[current_row_key] = current_row_values
                     continue
             elif current_table_name in ('sprite_profiles','sprite_action_bindings'):
                 current_file_name = current_owner_files[current_row_key[0]]
             else:
                 current_file_name = current_sheet_files[current_row_key[:2]]
+            if owners is not None:
+                owners[current_table_name, current_row_key] = current_file_name
             current_actor_files[current_file_name][current_table_name][current_row_key] = current_row_values
     current_image_descriptor,current_files = build_table_files('image_versions',current_shared_images)
     current_actor_hashes = {}

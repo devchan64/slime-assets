@@ -6,7 +6,7 @@ from contextlib import contextmanager
 from threading import Event, Thread
 
 from asset_service.sprite_inbox import consume_sprite_delivery
-from asset_service.ledger_publisher import export_committed_tables, LedgerPublicationConflict
+from asset_service.ledger_publisher import export_committed_tables, LedgerPublicationConflict, dev_ledger_enabled
 
 LEDGER_RETRY_SECONDS = 2
 LEDGER_HEALTH_SECONDS = 5
@@ -55,25 +55,36 @@ class TableLedgerWorker:
         with protect_ledger_synchronization():
             current_worker_instance.stop_requested.set()
             current_worker_instance.worker_thread.join()
-            # 새 요청이 멈춘 뒤 남은 DB 변경과 시트 접수를 순서대로 모두 발행한다.
-            # 충돌 시 예외를 전파해 동기화 성공으로 오인하지 않도록 한다.
-            current_worker_instance.publish_pending()
+            # dev에서는 마지막 시트 접수까지 포함해 종료 시 한 번만 부분 발행한다.
+            dev_shutdown = dev_ledger_enabled()
+            if not dev_shutdown:
+                current_worker_instance.publish_pending()
             consume_sprite_delivery(current_worker_instance.connection_factory, current_worker_instance.repository_root)
-            current_worker_instance.publish_pending()
+            result = current_worker_instance.publish_pending(dev_shutdown=dev_shutdown)
+            if dev_shutdown and isinstance(result, dict) and result.get('excluded'):
+                logging.warning('dev 종료 · 충돌 원장 제외 · %s · 나머지 저장 완료. 제외한 DB 변경은 발행 대기로 유지합니다.',
+                                ', '.join(result['excluded']))
+                return
             with current_worker_instance.connection_factory() as current_database_connection:
                 current_ledger_status = read_table_ledger_status(current_database_connection)
             if current_ledger_status['pending_transactions']:
                 raise RuntimeError('종료 시 원장 발행 대기 작업이 남았습니다.')
         print('종료 전 원장 동기화를 완료했습니다.', flush=True)
 
-    def publish_pending(self):
+    def publish_pending(self, *, dev_shutdown=False):
         try:
             return export_committed_tables(self.connection_factory, self.repository_root)
         except LedgerPublicationConflict:
-            # 발행 잠금을 놓은 후 검증된 스토리 변경분만 병합하고 한 번 재시도한다.
+            # 발행 잠금을 놓고 병합한다. dev 외에는 기존 스토리 전용 정책을 유지한다.
             from asset_service.ledger_import import import_committed_ledger
+            if dev_shutdown and dev_ledger_enabled():
+                result = import_committed_ledger(self.connection_factory, self.repository_root,
+                                                 allow_worktree=True, dev_shutdown=True)
+                if result.get('excluded'):
+                    return result
+                return export_committed_tables(self.connection_factory, self.repository_root)
             import_committed_ledger(self.connection_factory, self.repository_root,
-                                    allow_worktree=True, story_changes_only=True)
+                                    allow_worktree=True, story_changes_only=not dev_ledger_enabled())
             return export_committed_tables(self.connection_factory, self.repository_root)
 
     def process_ledger_changes(current_worker_instance):

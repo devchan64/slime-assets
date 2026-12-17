@@ -18,7 +18,19 @@ OPTIONAL = {'frontend_path', 'name', 'width', 'height', 'license'}
 STORY_CATALOG_RANGES = ('a-c', 'd-g', 'h-l', 'm', 'n-p', 'q-r', 's', 't-z')
 
 
+STORY_EPISODES = (
+    'prologue', 'footprints', 'revenge', 'survivors',
+    'divided-roads', 'manifestation', 'return', 'epilogue',
+)
+EPISODE_ART = re.compile(r'image\.backend\.story\.ms-s01-ep(0[0-7])-art-(?!000)[0-9]{3}')
+
+
 def story_catalog_owner(story_management_id):
+    episode = EPISODE_ART.fullmatch(story_management_id)
+    if episode:
+        return f'catalog/story-s01-ep{episode[1]}.yaml'
+    if story_management_id.startswith('image.backend.story.ms-s'):
+        raise ValueError('스토리 에피소드 관리번호 형식 오류 ' + story_management_id)
     # 숫자 삽화 ID는 첫 글자가 모두 같으므로 번호로 기존 구간에 분산한다.
     story_art_number = re.fullmatch(r'image\.backend\.story\.ms-art-([0-9]{4})', story_management_id)
     if story_art_number:
@@ -48,7 +60,16 @@ def validate_entries(entries):
             raise ValueError('에셋 등록 값 오류')
         key = (entry['managementId'], entry['version'])
         path = entry['path']
-        if path.startswith('assets/story/illustrations/ms-art-') or key[0].startswith('image.backend.story.ms-art-'):
+        if (key[0].startswith('image.backend.story.ms-s')
+                or path.startswith('assets/story/illustrations/season-')):
+            episode = EPISODE_ART.fullmatch(key[0])
+            if not episode or not re.fullmatch(r'v[1-9][0-9]*', key[1]):
+                raise ValueError('스토리 에피소드 관리번호 또는 버전 오류 ' + path)
+            folder = f'ep{episode[1]}-{STORY_EPISODES[int(episode[1])]}'
+            name = key[0].removeprefix('image.backend.story.')
+            if path != f'assets/story/illustrations/season-01/{folder}/{name}-{key[1]}.webp':
+                raise ValueError('스토리 에피소드 경로 불일치 ' + path)
+        elif path.startswith('assets/story/illustrations/ms-art-') or key[0].startswith('image.backend.story.ms-art-'):
             story_asset_identifier = key[0].removeprefix('image.backend.story.')
             if (not re.fullmatch(r'image\.backend\.story\.ms-art-[0-9]{4}', key[0])
                     or not re.fullmatch(r'v[1-9][0-9]*', key[1])

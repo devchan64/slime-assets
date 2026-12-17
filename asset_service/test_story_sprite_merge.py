@@ -28,6 +28,21 @@ class StorySpriteMergeTests(unittest.TestCase):
             self.assertEqual(merge_table_records('sprite_action_bindings',base['sprite_action_bindings'],after,before),after)
             self.assertIsNone(recover_story_base(root, descriptors, incoming, db, 'wrong'))
 
+    def test_episode_owner_migration_requires_verified_base(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            descriptors = {name: {"count": 0, "files": {}} for name in PUBLIC_TABLE_LAYOUTS}
+            key = ('image.backend.story.ms-s01-ep00-art-027', 'v2')
+            db = {key: [*key, 'catalog/story-m.yaml', {'path': 'v2'}]}
+            canonical = {key: [*key, 'catalog/story-s01-ep00.yaml', {'path': 'v2'}]}
+            attach_sections(root, descriptors, {}, canonical)
+            published = ledger_file_hashes(descriptors)['manifest.yaml']
+            base = recover_story_base(root, descriptors, {TABLE: canonical}, {TABLE: db}, published)
+            self.assertEqual(merge_table_records(TABLE, base[TABLE], db, canonical), canonical)
+            changed = {key: [*key, 'catalog/story-s01-ep00.yaml', {'path': 'changed'}]}
+            self.assertIsNone(recover_story_base(root, descriptors, {TABLE: changed}, {TABLE: db}, published))
+            self.assertIsNone(recover_story_base(root, descriptors, {TABLE: canonical}, {TABLE: db}, 'wrong'))
+
     def test_worker_retries_only_verified_additions(self):
         worker=TableLedgerWorker(None, '/test')
         with patch('asset_service.ledger_worker.export_committed_tables',side_effect=[LedgerPublicationConflict(),True]), patch('asset_service.ledger_import.import_committed_ledger') as merge:
@@ -63,7 +78,8 @@ class StorySpriteMergeTests(unittest.TestCase):
         for archived, current, expected in [('old','new','new'),('bad','new','old'),('old','other','old')]:
             with self.subTest(archived=archived, current=current):
                 inputs = {path:'old',archive:archived}
-                use_pending_sprite_hashes(inputs, {path:current,archive:'old'}, incoming, database)
+                use_pending_sprite_hashes(inputs, {path:current}, incoming, database)
+                self.assertEqual(inputs[archive], archived)
                 self.assertEqual(inputs[path], expected)
 
     def test_only_registered_sprite_png_is_required(self):

@@ -15,6 +15,10 @@ from asset_service.table_ledger import (
 )
 
 
+def dev_ledger_enabled():
+    return os.environ.get('ASSET_DB_STAGE') == 'dev'
+
+
 class LedgerPublicationConflict(ValueError):
     """발행 대기 중 작업 원장의 세대가 달라졌다."""
 
@@ -119,6 +123,29 @@ def publish_table_files(current_repository_root, current_lock_directory, previou
         sync_ledger_directory(current_repository_root)
 
 
+def build_changed_files(previous_table_descriptors, current_dirty_tables, read_rows):
+    updated_table_descriptors = deepcopy(previous_table_descriptors)
+    updated_file_bytes = {}
+    if current_dirty_tables & ACTOR_TABLE_NAMES:
+        current_actor_descriptors,current_actor_files = build_actor_files({
+            current_table_name:read_rows(current_table_name)
+            for current_table_name in ACTOR_TABLE_NAMES})
+        updated_table_descriptors.update(current_actor_descriptors)
+        updated_file_bytes.update(current_actor_files)
+    if current_dirty_tables & MAP_TABLE_NAMES:
+        current_map_descriptors, current_map_files = build_map_files({
+            current_table_name: read_rows(current_table_name)
+            for current_table_name in MAP_TABLE_NAMES})
+        updated_table_descriptors.update(current_map_descriptors)
+        updated_file_bytes.update(current_map_files)
+    for current_table_name in sorted(current_dirty_tables - ACTOR_TABLE_NAMES - MAP_TABLE_NAMES - {TABLE}):
+        current_table_records = read_rows(current_table_name)
+        current_table_descriptor, current_table_files = build_table_files(current_table_name, current_table_records)
+        updated_table_descriptors[current_table_name] = current_table_descriptor
+        updated_file_bytes.update(current_table_files)
+    return updated_table_descriptors, updated_file_bytes
+
+
 def export_committed_tables(current_connection_factory, current_repository_root):
     current_repository_root = Path(current_repository_root).resolve(strict=True)
     with lock_asset_ledger(current_repository_root) as current_lock_directory:
@@ -126,10 +153,18 @@ def export_committed_tables(current_connection_factory, current_repository_root)
         with current_connection_factory() as current_database_connection:
             current_database_connection.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ')
             current_sync_record = current_database_connection.execute(
-                'SELECT published_hash FROM content.ledger_sync_state WHERE singleton FOR UPDATE').fetchone()
+                """SELECT published_hash, base_hashes ? '_dev_excluded' AS excluded
+                   FROM content.ledger_sync_state WHERE singleton FOR UPDATE""").fetchone()
+            if current_sync_record.get('excluded'):
+                raise LedgerPublicationConflict('종료 시 제외한 원장에 미해결 변경이 있습니다.')
             current_dirty_tables = {current_change_record['table_name'] for current_change_record in
                                     current_database_connection.execute('DELETE FROM content.ledger_changes RETURNING table_name')}
             if not current_dirty_tables:
+                # DB 통지가 없어도 완성된 원장 세대가 바뀌면 잠금을 놓고 가져온다.
+                if dev_ledger_enabled() and current_sync_record['published_hash']:
+                    manifest = resolve_ledger_path(current_repository_root, 'ledger/manifest.yaml')
+                    if hash_ledger_bytes(manifest.read_bytes()) != current_sync_record['published_hash']:
+                        raise LedgerPublicationConflict('개발 원장의 새 세대가 확인되었습니다.')
                 return False
             if current_dirty_tables - PUBLIC_TABLE_LAYOUTS.keys():
                 raise ValueError('공개 목록에 없는 테이블입니다.')
@@ -142,25 +177,8 @@ def export_committed_tables(current_connection_factory, current_repository_root)
                     raise LedgerPublicationConflict('Git 원장이 변경되었습니다. DB와 병합한 뒤 출력하세요.')
             if not previous_table_descriptors:
                 current_dirty_tables = set(PUBLIC_TABLE_LAYOUTS)
-            updated_table_descriptors = deepcopy(previous_table_descriptors)
-            updated_file_bytes = {}
-            if current_dirty_tables & ACTOR_TABLE_NAMES:
-                current_actor_descriptors,current_actor_files = build_actor_files({
-                    current_table_name:read_public_table(current_database_connection,current_table_name)
-                    for current_table_name in ACTOR_TABLE_NAMES})
-                updated_table_descriptors.update(current_actor_descriptors)
-                updated_file_bytes.update(current_actor_files)
-            if current_dirty_tables & MAP_TABLE_NAMES:
-                current_map_descriptors, current_map_files = build_map_files({
-                    current_table_name: read_public_table(current_database_connection, current_table_name)
-                    for current_table_name in MAP_TABLE_NAMES})
-                updated_table_descriptors.update(current_map_descriptors)
-                updated_file_bytes.update(current_map_files)
-            for current_table_name in sorted(current_dirty_tables - ACTOR_TABLE_NAMES - MAP_TABLE_NAMES - {TABLE}):
-                current_table_records = read_public_table(current_database_connection, current_table_name)
-                current_table_descriptor, current_table_files = build_table_files(current_table_name, current_table_records)
-                updated_table_descriptors[current_table_name] = current_table_descriptor
-                updated_file_bytes.update(current_table_files)
+            updated_table_descriptors, updated_file_bytes = build_changed_files(
+                previous_table_descriptors, current_dirty_tables, lambda name: read_public_table(current_database_connection, name))
             registrations = read_public_table(current_database_connection, TABLE)
             if TABLE in current_dirty_tables and registrations:
                 from asset_service.registration_store import reference_tables
@@ -179,6 +197,12 @@ def export_committed_tables(current_connection_factory, current_repository_root)
                     for current_table_name in IMMUTABLE_TABLE_NAMES | {'effect_assets', TABLE}}
                 collect_source_hashes(current_repository_root,current_source_tables)
                 verify_sprite_tables(current_repository_root,current_source_tables)
+            if dev_ledger_enabled():
+                # 같은 REPEATABLE READ 스냅샷을 다음 병합의 기준으로 남긴다.
+                from asset_service.ledger_import import store_dev_base
+                store_dev_base(current_database_connection, {
+                    name: read_public_table(current_database_connection, name) for name in PUBLIC_TABLE_LAYOUTS
+                }, hash_ledger_bytes(build_ledger_manifest(updated_table_descriptors)))
             publish_table_files(current_repository_root, current_lock_directory, previous_table_descriptors,
                                 updated_table_descriptors, updated_file_bytes)
             current_database_connection.execute('UPDATE content.ledger_sync_state SET published_hash=%s,last_error=NULL WHERE singleton',
