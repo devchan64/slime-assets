@@ -1,198 +1,5 @@
-managementId: config.battlefield-encounters
 data:
-  maps:
-    grove: forest
-    meadow: grassland
-    ash-edge: ashland
-    dry-creek: dryland
-    mist-lake: wetland
-    salt-flat: shore
-    boar-ridge: mountain
-    brine-bank: shore
-    mill-ridge: mountain
-    root-trail: forest
-    wind-hills: mountain
-    cinder-path: ashland
-    clover-bank: grassland
-    crystal-cut: quarry
-    old-orchard: forest
-    lantern-wood: forest
-    pebble-shore: shore
-    silver-marsh: wetland
-    windrow-road: farmland
-    broken-quarry: quarry
-    dawn-overlook: mountain
-    granary-flats: farmland
-    moss-clearing: forest
-    reed-crossing: wetland
-    old-boundary-gate: quarry
-  version: 1
-  terrains:
-    shore:
-      name: 물가·염습지
-      allowedCodes:
-      - v
-      - u
-      - h
-      - b
-      - t
-      - g
-      battlefields:
-      - shore-basic-1
-      - shore-basic-2
-      - shore-basic-3
-      maximumElevation: 0
-    desert:
-      name: 사막
-      allowedCodes:
-      - v
-      - R
-      - b
-      battlefields:
-      - desert-basic-1
-      - desert-basic-2
-      - desert-basic-3
-      maximumElevation: 1
-    forest:
-      name: 숲
-      allowedCodes:
-      - l
-      - m
-      - b
-      - t
-      - y
-      - H
-      - g
-      battlefields:
-      - forest-basic-1
-      - forest-basic-2
-      - forest-basic-3
-      maximumElevation: 1
-    quarry:
-      name: 채석장
-      allowedCodes:
-      - R
-      - I
-      - K
-      - J
-      - b
-      - c
-      - v
-      - s
-      - g
-      - m
-      battlefields:
-      - quarry-basic-1
-      - quarry-basic-2
-      - quarry-basic-3
-      maximumElevation: 3
-    ashland:
-      name: 잿빛 지대
-      allowedCodes:
-      - a
-      - v
-      - b
-      - y
-      - g
-      - s
-      - H
-      battlefields:
-      - ashland-basic-1
-      - ashland-basic-2
-      - ashland-basic-3
-      maximumElevation: 1
-    dryland:
-      name: 건조지
-      allowedCodes:
-      - R
-      - v
-      - b
-      - H
-      battlefields:
-      - dryland-basic-1
-      - dryland-basic-2
-      - dryland-basic-3
-      maximumElevation: 1
-    wetland:
-      name: 습지
-      allowedCodes:
-      - u
-      - e
-      - h
-      - b
-      - g
-      - t
-      - y
-      - H
-      battlefields:
-      - wetland-basic-1
-      - wetland-basic-2
-      - wetland-basic-3
-      maximumElevation: 0
-    farmland:
-      name: 농경지
-      allowedCodes:
-      - D
-      - E
-      - b
-      - g
-      - H
-      - F
-      battlefields:
-      - farmland-basic-1
-      - farmland-basic-2
-      - farmland-basic-3
-      maximumElevation: 0
-    mountain:
-      name: 산악·구릉
-      allowedCodes:
-      - B
-      - s
-      - b
-      - H
-      - C
-      - v
-      - A
-      - J
-      - R
-      - g
-      - l
-      battlefields:
-      - mountain-basic-1
-      - mountain-basic-2
-      - mountain-basic-3
-      maximumElevation: 3
-    grassland:
-      name: 초원
-      allowedCodes:
-      - g
-      - f
-      - b
-      - t
-      - y
-      - B
-      - H
-      - E
-      battlefields:
-      - grassland-basic-1
-      - grassland-basic-2
-      - grassland-basic-3
-      maximumElevation: 1
   mapBattlefields:
-    grove:
-    - grove-field-1
-    - grove-field-2
-    - grove-field-3
-    - grove-field-4
-    - grove-field-6
-    - grove-field-8
-    meadow:
-    - meadow-field-1
-    - meadow-field-2
-    - meadow-field-3
-    - meadow-field-4
-    - meadow-field-5
-    - meadow-field-6
     ash-edge:
     - ash-edge-field-1
     - ash-edge-field-2
@@ -200,23 +7,6 @@ data:
     - ash-edge-field-4
     - ash-edge-field-5
     - ash-edge-field-6
-    dry-creek:
-    - dry-creek-field-1
-    - dry-creek-field-2
-    - dry-creek-field-3
-    - dry-creek-field-4
-    mist-lake:
-    - mist-lake-field-2
-    - mist-lake-field-3
-    - mist-lake-field-5
-    - mist-lake-field-7
-    - mist-lake-field-8
-    - mist-lake-field-11
-    salt-flat:
-    - salt-flat-field-1
-    - salt-flat-field-2
-    - salt-flat-field-3
-    - salt-flat-field-5
     boar-ridge:
     - boar-ridge-field-1
     - boar-ridge-field-2
@@ -229,27 +19,13 @@ data:
     - brine-bank-field-8
     - brine-bank-field-2
     - brine-bank-field-13
-    mill-ridge:
-    - mill-ridge-field-1
-    - mill-ridge-field-2
-    - mill-ridge-field-3
-    - mill-ridge-field-4
-    - mill-ridge-field-5
-    - mill-ridge-field-6
-    - mill-ridge-field-7
-    - mill-ridge-field-8
-    root-trail:
-    - root-trail-field-1
-    - root-trail-field-2
-    - root-trail-field-3
-    - root-trail-field-4
-    - root-trail-field-5
-    - root-trail-field-6
-    wind-hills:
-    - wind-hills-field-1
-    - wind-hills-field-2
-    - wind-hills-field-3
-    - wind-hills-field-4
+    broken-quarry:
+    - broken-quarry-field-1
+    - broken-quarry-field-2
+    - broken-quarry-field-4
+    - broken-quarry-field-8
+    - broken-quarry-field-3
+    - broken-quarry-field-15
     cinder-path:
     - cinder-path-field-1
     - cinder-path-field-2
@@ -273,44 +49,6 @@ data:
     - crystal-cut-field-2
     - crystal-cut-field-3
     - crystal-cut-field-4
-    old-orchard:
-    - old-orchard-field-1
-    - old-orchard-field-2
-    - old-orchard-field-3
-    - old-orchard-field-4
-    - old-orchard-field-5
-    - old-orchard-field-6
-    - old-orchard-field-7
-    - old-orchard-field-8
-    lantern-wood:
-    - lantern-wood-field-1
-    - lantern-wood-field-2
-    - lantern-wood-field-3
-    - lantern-wood-field-4
-    pebble-shore:
-    - pebble-shore-field-8
-    - pebble-shore-field-14
-    - pebble-shore-field-1
-    - pebble-shore-field-2
-    silver-marsh:
-    - silver-marsh-field-1
-    - silver-marsh-field-2
-    - silver-marsh-field-3
-    - silver-marsh-field-4
-    - silver-marsh-field-5
-    - silver-marsh-field-6
-    windrow-road:
-    - windrow-road-field-1
-    - windrow-road-field-2
-    - windrow-road-field-3
-    - windrow-road-field-4
-    broken-quarry:
-    - broken-quarry-field-1
-    - broken-quarry-field-2
-    - broken-quarry-field-4
-    - broken-quarry-field-8
-    - broken-quarry-field-3
-    - broken-quarry-field-15
     dawn-overlook:
     - dawn-overlook-field-1
     - dawn-overlook-field-2
@@ -318,6 +56,11 @@ data:
     - dawn-overlook-field-4
     - dawn-overlook-field-5
     - dawn-overlook-field-6
+    dry-creek:
+    - dry-creek-field-1
+    - dry-creek-field-2
+    - dry-creek-field-3
+    - dry-creek-field-4
     granary-flats:
     - granary-flats-field-1
     - granary-flats-field-2
@@ -327,6 +70,41 @@ data:
     - granary-flats-field-6
     - granary-flats-field-7
     - granary-flats-field-8
+    grove:
+    - grove-field-1
+    - grove-field-2
+    - grove-field-3
+    - grove-field-4
+    - grove-field-6
+    - grove-field-8
+    lantern-wood:
+    - lantern-wood-field-1
+    - lantern-wood-field-2
+    - lantern-wood-field-3
+    - lantern-wood-field-4
+    meadow:
+    - meadow-field-1
+    - meadow-field-2
+    - meadow-field-3
+    - meadow-field-4
+    - meadow-field-5
+    - meadow-field-6
+    mill-ridge:
+    - mill-ridge-field-1
+    - mill-ridge-field-2
+    - mill-ridge-field-3
+    - mill-ridge-field-4
+    - mill-ridge-field-5
+    - mill-ridge-field-6
+    - mill-ridge-field-7
+    - mill-ridge-field-8
+    mist-lake:
+    - mist-lake-field-2
+    - mist-lake-field-3
+    - mist-lake-field-5
+    - mist-lake-field-7
+    - mist-lake-field-8
+    - mist-lake-field-11
     moss-clearing:
     - moss-clearing-field-1
     - moss-clearing-field-2
@@ -334,11 +112,6 @@ data:
     - moss-clearing-field-4
     - moss-clearing-field-5
     - moss-clearing-field-6
-    reed-crossing:
-    - reed-crossing-field-1
-    - reed-crossing-field-2
-    - reed-crossing-field-3
-    - reed-crossing-field-4
     old-boundary-gate:
     - old-boundary-gate-field-1
     - old-boundary-gate-field-2
@@ -346,853 +119,72 @@ data:
     - old-boundary-gate-field-4
     - old-boundary-gate-field-5
     - old-boundary-gate-field-6
-  mapRegions:
-    old-boundary-gate:
-      rows:
-      - ggggggggggggggggggggggggggrrrggg
-      - g.........ggggggggggggg.........
-      - '...........gggggggggggg.........'
-      - '...........ggggggggggg..........'
-      - '............gggggggggg..........'
-      - '............grprrggggg..........'
-      - '............grprrggggg..........'
-      - '........rrggrrpppggggg...rr.....'
-      - '.....grrrrg.rgppprrgg.gggrrg....'
-      - g.....rr....ggppprrgg...g.......
-      - ggg..........grpprgg....g......g
-      - ggggggg..grgggrpprgg..gggggg.ggg
-      - ggggggggrrrgggpppggggggggggggggg
-      - gggggggrrrrgggpprgggggggggggrggg
-      - gggggggrgrgggrpprggggrrggppppppr
-      - ggggggrrrrggrrppprrpppprrppppppr
-      - ggggggrrrgggrrpppppppprrrppppppp
-      - ggggggggggggggpppppppprrrggggggr
-      - ggg.....gggrggrrprrrrggggrrrgggg
-      - gg.......gggggrrprgggggggrrrgggg
-      - g.........gggggrppggggggrrrrgggg
-      - g.........gggggpppggggggrrrggggg
-      - '...........gggrpppgggggrrrrggggg'
-      - '...........ggrrpppgggggrrrgggggg'
-      - '...........gggrpppgggggggggggggg'
-      - g.....rgrgggggrpppgggggggggggggg
-      - g.....rrgggggggppprggggggggggggg
-      - gg...rrgggggggggrpprgggggggggggg
-      - ggg..gg.ggggggggrpprrggggggggggg
-      - ggggggggggggggggpppggggggggggggg
-      - ggggggggggggggggpppggggggggggggg
-      - gggggggggggggggrpppggggggggggggg
-      regions:
-        p:
-          name: 경계문 길
-          battlefields:
-          - old-boundary-gate-field-1
-          - old-boundary-gate-field-2
-        r:
-          name: 경계석 지대
-          battlefields:
-          - old-boundary-gate-field-3
-          - old-boundary-gate-field-4
-        g:
-          name: 폐허 주변 풀밭
-          battlefields:
-          - old-boundary-gate-field-5
-          - old-boundary-gate-field-6
-    reed-crossing:
-      rows:
-      - '...........uuuuuuuuuuuuuuuuuuuuu'
-      - '............uuuuuuuuuuuuuuuuuuuu'
-      - '.............uuuuuuuuuuuuuuuuuuu'
-      - '..............uuuuuuuuuuuuuuuuuu'
-      - '..............uuuuuuuuuuuuuuuuuu'
-      - '.............uuuuuuuuuuuuuuuuuuu'
-      - '............uuuuuuuuuuuuuuuuuuuu'
-      - '............uuuuuuuuuuuuuuuuuuuu'
-      - '............uuuuuuuuuuuuuuuuuuuu'
-      - '.............uuuuuuuuuuuuuuuuuuu'
-      - '...............uuuuuuuuuuuuuuuuu'
-      - '...............uuuuuuuuuuuuuuuuu'
-      - '..............uuuuuuuuuuuuuuuuuu'
-      - '..............uuuuupppppppuuuuuu'
-      - '.............uuuupppppppppppuuuu'
-      - u...........uuuupppppppppppppppp
-      - uu.........uuuupppppuuuuuppppppp
-      - uuuu.....uuuuuppppuuuuuuuuuppppp
-      - uuuuuuuuuuuuuupppuuuuu....uuuuuu
-      - uuuuuuuuuuuuuppppuuuu.......uuuu
-      - uuuuuuuuuuuuupppuuuu...........u
-      - uuuuuuuuuuuuupppuuu.............
-      - uuuuuuuuuuuuppppuuuuu...........
-      - uuuuuuuuuuuupppuuuuuuu..........
-      - uuuuuuuuuuuupppuuuuuuu..........
-      - uuuuuuuuuuuuuppuuuuuuu..........
-      - uuuuuuuuuuuuupppuuuuu...........
-      - uuuuuuuuuuuuupppuu..............
-      - uuuuuuuuuuuuuupppuu.............
-      - uuuuuuuuuuuuuupppuu.............
-      - uuuuuuuuuuuuuuppppuu............
-      - uuuuuuuuuuuuuuupppuuu...........
-      regions:
-        u:
-          name: 갈대 진흙 지대
-          battlefields:
-          - reed-crossing-field-1
-          - reed-crossing-field-2
-        p:
-          name: 갈대길
-          battlefields:
-          - reed-crossing-field-3
-          - reed-crossing-field-4
-    moss-clearing:
-      rows:
-      - mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
-      - mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
-      - mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
-      - mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
-      - mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
-      - mmmmmmmmmgggggggmmmmmmmmmmmmmmmm
-      - mmmmmmmmggggmggggmmmmmmmmmmmmmmm
-      - mmmmmmmggmmmmmmmgmmmmmmmmmmmmmmm
-      - mmmmmmmggmmmmmmmgmmmmmmmmmmmmmmm
-      - mmmmmmmggmmmmgggggggmmmmmmmmmmmm
-      - mmmmmmmgmmmgggggggggggmmmmmmmmmm
-      - mmmmmmmgmmgggggggggggggmmmmmmmmm
-      - mmmmmmmgmmgggggggggggggmmmmmmmmm
-      - mmmmmmmgmggggmmmgmmmggggmmmmmmmm
-      - mmmmmmgggggggmmmgmmmggggmmmmmmmm
-      - mmmmmggggggggmmmgmmmggggmmmmmmmm
-      - mmmmmggmgggggmmgpmmmmmmmmmpppppp
-      - mmmmmgmmmgggggggppmmggggppppmmmm
-      - mmmmmmmmmgggggggmppppggppmmmmmmm
-      - mmmmmgggggggggmmmppmppppmmmmmmmm
-      - mmmmmmmgmgggggggmgpggggmmmmmmmmm
-      - mmmmmmmmmmggggggmgpggggmmmmmmmmm
-      - mmmmmmmmmmmgggggmgpgggmmmmmmmmmm
-      - mmmmmmmmmmmmmgggmgpgmmmmmmmmmmmm
-      - mmmmmmmmmmmmmmmmmmpmmmmmmmmmmmmm
-      - mmmmmmmmmmmmmmmmmppmmmmmmmmmmmmm
-      - mmmmmmmmmmmmmmmmppmmmmmmmmmmmmmm
-      - mmmmmmmmmmmmmmmmpmmmmmmmmmmmmmmm
-      - mmmmmmmmmmmmmmmmpmmmmmmmmmmmmmmm
-      - mmmmmmmmmmmmmmmmpmmmmmmmmmmmmmmm
-      - mmmmmmmmmmmmmmmmpmmmmmmmmmmmmmmm
-      - mmmmmmmmmmmmmmmmpmmmmmmmmmmmmmmm
-      regions:
-        m:
-          name: 이끼 숲
-          battlefields:
-          - moss-clearing-field-1
-          - moss-clearing-field-2
-        g:
-          name: 풀 공터
-          battlefields:
-          - moss-clearing-field-3
-          - moss-clearing-field-4
-        p:
-          name: 공터길
-          battlefields:
-          - moss-clearing-field-5
-          - moss-clearing-field-6
-    granary-flats:
-      rows:
-      - bbbbbb..bbbbbbbbbbbbbbbb..bbbbbb
-      - bwwwwb..bbwwwwwwwwwwwbwb..bwwwwb
-      - bwwwbb..bbwwwwwwwwwwwbbb..bbwwwb
-      - bwwwbb..bbbbbbbbwwbbbbbb..bbwwwb
-      - bwwwbb..........w.........bbwwwb
-      - bwwwbb..bbbbbbbbwwbbbbbb..bbwwwb
-      - bwwwbb..bbwwwwwwwwwwwbbb..bbwwwb
-      - bwwwbb..bbwwwwwwwwwwwbbb..bbwwwb
-      - bwwwbb..bbwwwwwwwwwwwbbb..bbwwwb
-      - bwwwbb..bbwwwwwwwwwwwbbb..bbwwwb
-      - bwwwbb..bbwwwwwwwwwwwbbb..bbwwwb
-      - bwwwbb..bbwwwwwwwwwwwbbb..bbwwwb
-      - bwwwbb..bbwwwwwwwwwwwbwb..bwwwwb
-      - bbbbbb..bbbbbbbbbbbbbbbb..bbbbbb
-      - bbbbbb..bbbbbbbbbbbbbbbb..bbbbbb
-      - bbbbbb..bbbbbbbbbbbbbbbb..bbbbbb
-      - pppppppppppppppppppppppppppppppp
-      - bbbbbb..bbbbbbbbbbbbbbbb..bbbbbb
-      - bbbbbb..bbbbbbbbbbbbbbbb..bbbbbb
-      - bbbbbb..bbbbbbbbbbbbbbbb..bbbbbb
-      - bwwwwb..bbwwwwwwwwwwwbwb..bwwwwb
-      - bwwwbb..bbfffffffffffbbb..bbwwwb
-      - bwwwbb..bbfffffffffffbbb..bbwwwb
-      - bwwwbb..bbfffffffffffbbb..bbwwwb
-      - bwwwbb..bbfffffffffffbbb..bbwwwb
-      - bwwwbb..bbfffffffffffbbb..bbwwwb
-      - bwwwbb..bbfffffffffffbbb..bbwwwb
-      - bwwwbb..bbbbbbbbffbbbbbb..bbwwwb
-      - bwwwbb..........f.........bbwwwb
-      - bwwwbb..bbbbbbbbffbbbbbb..bbwwwb
-      - bwwwwb..bbfffffffffffbwb..bwwwwb
-      - bbbbbb..bbbbbbbbbbbbbbbb..bbbbbb
-      regions:
-        w:
-          name: 익은 밭
-          battlefields:
-          - granary-flats-field-1
-          - granary-flats-field-2
-        f:
-          name: 밭고랑
-          battlefields:
-          - granary-flats-field-3
-          - granary-flats-field-4
-        b:
-          name: 밭두렁
-          battlefields:
-          - granary-flats-field-5
-          - granary-flats-field-6
-        p:
-          name: 밭길
-          battlefields:
-          - granary-flats-field-7
-          - granary-flats-field-8
-    dawn-overlook:
-      rows:
-      - ggggggggggggggggpggggggggggggggg
-      - ggggggggggggggggpggggggggggggggg
-      - ggggggggggggggggpggggggggggggggg
-      - ggggggggggggggggpggggggggggggggg
-      - ggggggggggggggggpggggggggggggggg
-      - rrrrrrrrrrrrrrrrprrrrrrrrrrrrrrr
-      - rrrrrrrrrrrrrrrrprrrrrrrrrrrrrrr
-      - rrrrrrrrrrrrrrrrprrrrrrrrrrrrrrr
-      - ggrrrrrrrrrrrrrrprrrrrrrr.rrrrrr
-      - ggggrrrrrrrrrrrrprrrrrrr..rrgggg
-      - ggggggrrrrrrrrrrrrrrrrrrrrrrgggg
-      - ggggggggrrrrrrrrrrrrrrrrrrgggggg
-      - gggggggggrrrrrrrrrrrrrrgrrgggggg
-      - ggggggggggrrrrrrrrrrrrggrrgggggg
-      - gggggggggggrrrrrrrrrrgggrrgggggg
-      - ggggggggggggrrrrrrrrggggrrrrgggg
-      - ggggggggggggrrrrrrrrggggggrrgggg
-      - gggggggggggggrrrrrrgggggggrrgggg
-      - ggggggggggggggrrrrrgggggggrrgggg
-      - ggggggggggggggrrrrggggggggrrgggg
-      - gggggggggggggggrrgggggggggrrgggg
-      - '...gggggggggggggggggggggggrrgggg'
-      - '.....gggggggggggggggggggggrrgggg'
-      - '.......ggggggggggggggggggggggggg'
-      - '........gggggggggggggggggggggggg'
-      - '.........ggggggggggggg...ggggg..'
-      - '..........gggggggggg............'
-      - '............ggggggg.............'
-      - '................................'
-      - '................................'
-      - '................................'
-      - '................................'
-      regions:
-        g:
-          name: 전망대 풀밭
-          battlefields:
-          - dawn-overlook-field-1
-          - dawn-overlook-field-2
-        r:
-          name: 전망대 암반
-          battlefields:
-          - dawn-overlook-field-3
-          - dawn-overlook-field-4
-        p:
-          name: 전망대 길
-          battlefields:
-          - dawn-overlook-field-5
-          - dawn-overlook-field-6
-    windrow-road:
-      rows:
-      - gggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggppppppggggg
-      - gggggggggggggggggggppppppppppggg
-      - ggggggggggggggggpppppppppppppppg
-      - pggggggggggggggppppppggggggppppp
-      - pppggggggggggppppppggggggggggppp
-      - pppppggggggpppppppgggggggggggggp
-      - gppppppppppppppgpggggggggggggggg
-      - gggppppppppppggggggggggggggggggg
-      - gggggppppppggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      regions:
-        g:
-          name: 이삭밭
-          battlefields:
-          - windrow-road-field-1
-          - windrow-road-field-2
-        p:
-          name: 이삭밭 길
-          battlefields:
-          - windrow-road-field-3
-          - windrow-road-field-4
-    silver-marsh:
-      rows:
-      - rrrrrrrrrrrrrrrrprrrrrrrrrrrrrrr
-      - rrrrrrrrrrrrrrrrprrrrrrrrrrrrrrr
-      - rrrrrrrrrrrrrrrrprrrrruuurrrrrrr
-      - rrrrruuurrrrrrrpprruuuuuu...rrrr
-      - rrruuuuuuurrrrrprruuuuuu....urrr
-      - rru.....uuurrrrpruuuuuu.....uurr
-      - ru.........urrrpruuuuuuuu...uurr
-      - ru..........rrrpruuuuu.....uuurr
-      - ruu...uu....rrrprruuuu.....uurrr
-      - rruuuuuu...rrrrprrruuu....uurrrr
-      - rrruuuuuuurrrrrprrrrrr...rrrrrrr
-      - rrrrruuurrrrrrrprrrrrrrrrrrrrrrr
-      - rrrrrrrrrrrrrrrprrrrrrruuurrrrrr
-      - rrrrrrrrrrrrrrrpprrrrruu..urrrrr
-      - rrrrrrrrrrrrrrrrprrrruuu...urrrr
-      - rrrpppppprrrrrrrprrrruuu...urrrr
-      - pppprrrrprrrrrppprrrruuu...urrrr
-      - rrrrrrrrppppppprprrrrruu...rrrrr
-      - rrrrrrruuurrrrrrprrrrrru...rrrrr
-      - rrrruuuuuuuuurrrprrrrrruu.uurrrr
-      - rrruuuuuuuuuuurrpprrrru....uurrr
-      - rrruuu.uu..uuurrrprrrr.....uurrr
-      - rruu...uu...uuurrprrrr.....uurrr
-      - rru.........uuurrprrruu.....uurr
-      - rru.........uuurrprrruuuu...uurr
-      - rrr........uuurrrprrruu.uu..uurr
-      - rrru.....uuuuurrrprrrruu.....rrr
-      - rrrruuuuuuuuurrrrprrrruu.....rrr
-      - rrrrrrruuurrrrrrrprrrruuu...urrr
-      - rrrrrrrrrrrrrrrrpprrrrruuuuurrrr
-      - rrrrrrrrrrrrrrrrprrrrrrruuurrrrr
-      - rrrrrrrrrrrrrrrrprrrrrrrrrrrrrrr
-      regions:
-        r:
-          name: 갈대 지대
-          battlefields:
-          - silver-marsh-field-1
-          - silver-marsh-field-2
-        u:
-          name: 진흙 지대
-          battlefields:
-          - silver-marsh-field-3
-          - silver-marsh-field-4
-        p:
-          name: 습지길
-          battlefields:
-          - silver-marsh-field-5
-          - silver-marsh-field-6
-    lantern-wood:
-      rows:
-      - llllllllllllllllllllllllllllllll
-      - llllllllllllllllllllllllllllllll
-      - llllllllllllllllllllllllllllllll
-      - llllllllllllllllllllllllllllllll
-      - llllllllllllllllllllllllllllllll
-      - llllllllllllllllllllllllllllllll
-      - llllllllllllllllllllllllllllllll
-      - llllllllllllllllllllllllllllllll
-      - llllllllllllllllllllllllllllllll
-      - llllllllllllllllllllllllllllllll
-      - llllllllllllllllllllllllllllllll
-      - llllllllllllllllllllllllllllllll
-      - llllllllllllllllllllllllllllllll
-      - llllllllllllllllllllllllllllllll
-      - llllllllllllllllllllllllllllllll
-      - llllllllllllllllllllllllllllllll
-      - pppplllllllllpppppllllllllllllll
-      - pppppppllllpppppppllllllllllllll
-      - llllpppppppppllllpplllllllllllll
-      - lllllllppppllllllpplllllllllllll
-      - llllllllllllllllllppllllllllllll
-      - llllllllllllllllllppllllllllllll
-      - llllllllllllllllllppllllllllllll
-      - lllllllllllllllllpplllllllllllll
-      - lllllllllllllllllpplllllllllllll
-      - llllllllllllllllppllllllllllllll
-      - lllllllllllllllpplllllllllllllll
-      - lllllllllllllllpplllllllllllllll
-      - llllllllllllllppllllllllllllllll
-      - llllllllllllllppllllllllllllllll
-      - lllllllllllllllpplllllllllllllll
-      - lllllllllllllllpplllllllllllllll
-      regions:
-        l:
-          name: 낙엽 숲
-          battlefields:
-          - lantern-wood-field-1
-          - lantern-wood-field-2
-        p:
-          name: 숲길
-          battlefields:
-          - lantern-wood-field-3
-          - lantern-wood-field-4
     old-orchard:
-      rows:
-      - gggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      - ggmllllllllllllmgggmllllllllllll
-      - gggllllllmmmmmmgggggllllllllllll
-      - gglllllllmmmmmmlggglllllllllllll
-      - gggllllllmmllmmgggggllllllllllll
-      - gggllllllllmlllgggggllllllllllll
-      - ggglmmmmmlmmmmmlgggglmmmmmlmmmmm
-      - gggmmmmmmmmmgggmggggmmmlllmmmmmm
-      - ggllllmmmmmmggglgggllllllllllmmm
-      - ggglllgggmmmlllggggglllggglllggg
-      - gglllmmllmmmllllggglllllllllgglg
-      - ggggmmmglllglllgggggglllgggggggg
-      - glllmmmllllllllgggllllllmmlggggg
-      - glmlmlllmmmmlmgggggmlmlmmmlllmgm
-      - gggggggggggggggggggggggggggggggg
-      - pppppppppppppppppppppppppppppppp
-      - gggggggggggggggpppgggggggggggggg
-      - ggglllllllllllggpgggllllllllllll
-      - gggllllllmmmmmmgpggglllgggllllll
-      - gglllllllmmmmmmgpggllllgggllllll
-      - gglmmmmmmmmmmmmgpgmlmmmmmmmmmmmm
-      - gggmlllmmmlllmmgpgmmmmgmmmmlllmm
-      - gggllllllllllmmgpglmmmlmmmllllgg
-      - gggggglllgggmmmgpggmmmgmmmgggggg
-      - gglllllllmmmmmmgpggllllllllllggg
-      - ggglllgggmmmggggpggglllllllllggg
-      - gglllllllmmmmlggpgglllgglllllllg
-      - gmllmlmlllmmmllgpgmllmgmlllmlmlg
-      - gmmmlllllmmmmllgpgmmmgggggmlllmg
-      - glmmmllllllllllgpglmmmlgggllllmg
-      - ggmmmglllggglllgpggmmmgggggggggg
-      regions:
-        l:
-          name: 낙엽 과수원
-          battlefields:
-          - old-orchard-field-1
-          - old-orchard-field-2
-        m:
-          name: 이끼 과수원
-          battlefields:
-          - old-orchard-field-3
-          - old-orchard-field-4
-        g:
-          name: 과수원 풀밭
-          battlefields:
-          - old-orchard-field-5
-          - old-orchard-field-6
-        p:
-          name: 과수원 길
-          battlefields:
-          - old-orchard-field-7
-          - old-orchard-field-8
-    crystal-cut:
-      rows:
-      - '................................'
-      - '................................'
-      - '..............rrrrrr............'
-      - '..............rrrrrrr...........'
-      - '............rrrrrrrrr...........'
-      - '............rrrrrrrrr...........'
-      - '............rrrrrrrrr...........'
-      - '......rrr.rrrrrrprrrr...........'
-      - '......rrrrrrrrrrprrrr...........'
-      - '.....rrrrrrrrrrrprrr............'
-      - '.....rrrppppppppprr.............'
-      - '......rrppprrrrrpppr..........r.'
-      - '..........prr...rrp........rr.rr'
-      - '........rrpr.....rpr...rr..rrrrr'
-      - '.......rpppr.rr.rrprrrrrrrrrrrrr'
-      - '.......rpppprrrrrrprrrrrrrrrrrrr'
-      - '...........pppppppprrrrrrrrrrrrp'
-      - '...rr..........pprrrrrprrrrrrrrp'
-      - .rrrrrrrr.rr.rrpprrrrrpppppppppp
-      - .rrrrrrrrrrrrrrppppppppppppppppp
-      - ..rrrrrrrrrrrrrprrprppp.....rrrr
-      - .rrrrrpppppppppprrprp.........rr
-      - .rrrrrprrrrrrr...rprp.rrr.......
-      - .rrrrrppprrrr...rrprprrrrrrr....
-      - .rrrrrrrppppp.ppppprpppppppr....
-      - ..rrrrrrrrrrrrrrprrrprrrrrpr....
-      - .rrrrrrrrrrrrrrrprrrpppppppr....
-      - .rrrrrrrrrrrrrrrprrrrrrrrrrr....
-      - '...........rrrrrprrrrrrrrrrr....'
-      - '...........rrrrrprrrrrrrrrrr....'
-      - '...........rrrrrprrr............'
-      - '............rrrrprr.............'
-      regions:
-        r:
-          name: 절개 암반
-          battlefields:
-          - crystal-cut-field-1
-          - crystal-cut-field-2
-        p:
-          name: 절개 통로
-          battlefields:
-          - crystal-cut-field-3
-          - crystal-cut-field-4
-    clover-bank:
-      rows:
-      - cccccccccccccccpppcccccccccccccc
-      - cccccccccccccccpppcccccccccccccc
-      - cccccccccccccccpppccccccgccccccc
-      - ccccgggggggccccpppccccgggggccccc
-      - cccgggggggggccccpppccgggggggcccc
-      - ccgggggggggggcccpppcgggggggggccc
-      - cgggggggggggggccpppcgggggggggccc
-      - cgggggggggggggccpppgggggggggggcc
-      - cgggggggggggggpppccgggggggggggcc
-      - cgggggggggggggpppccgggggggggggcc
-      - cgggggggggggggpppccgggggggggggcc
-      - cgggggggggggggpppccgggggggggggcc
-      - cgggggggggggggpppccgggggggggggcc
-      - ccggggggggggggcpppcgggggggggggcc
-      - cccgggggggggggcpppcgggggggggggcc
-      - ccggggggggggggcpppcgggggggggggcc
-      - cccggcgggggggccpppccgggggggggccc
-      - ccccccccccccccccccpppgggggggggcc
-      - ccccccccccccccccccccpgggggggggcc
-      - ccccccccccgggggcccccpcgggggccccc
-      - cccccccgggggggggggccpcccgccccccc
-      - cccccgggggggggggggggppppcccccccc
-      - ccccgggggggggggggggggccpcccccccc
-      - ccccgggggggggggggggggccpfffffccc
-      - cccgggggggggggggggggggcpfffccccc
-      - ccccgggggggggggggggggccpfffffccc
-      - ccccgggggggggggggggggcccfffcfccc
-      - cccccgggggggggggggggcccccccccccc
-      - cccccccgggggggggggcccccccccccccc
-      - cccccccggggggggccccccccccccccccc
-      - ccccccccggcccccccccccccccccccccc
-      - cccccccccccccccccccccccccccccccc
-      regions:
-        c:
-          name: 토끼풀 꽃밭
-          battlefields:
-          - clover-bank-field-1
-          - clover-bank-field-2
-        g:
-          name: 풀 언덕
-          battlefields:
-          - clover-bank-field-3
-          - clover-bank-field-4
-        p:
-          name: 꽃길
-          battlefields:
-          - clover-bank-field-5
-          - clover-bank-field-6
-        f:
-          name: 밭 가장자리
-          battlefields:
-          - clover-bank-field-7
-          - clover-bank-field-8
-    cinder-path:
-      rows:
-      - aaaaaaaaaaaaaavpppvaaaaaaaaaaaaa
-      - aaasssssssaaaavpppvaaaaaaaaaaaaa
-      - aasssssssssaaavpppvvaaaasssssaaa
-      - asssssssssssaavpppppvaaasssssaaa
-      - asssssssssssaavppppppvsssssssssa
-      - asssssssssssaavppppppvsssssssssa
-      - asssssssssssaaavvvpppvsssssssssa
-      - asssssssssssaaaaavpppvsssssssssa
-      - asssssssssssaaavvvpppvsssssssssa
-      - aasssssssssaaavpppvvvvsssssssssa
-      - aaasssssssaaaavpppvvvvsssssssssa
-      - aaaaaavvaaaaaavppppppvsssssssssa
-      - aaaavvvvvvaaaavpppvvvasssssssssa
-      - aaavppvvppvaaavpppvaaasssssssssa
-      - avvppppppppvvvavvvaaaasssssssssa
-      - vpppppppppppppvvvvvaaasssssssssa
-      - ppppppvvppppppvvvvvaaasssssssssa
-      - vpppppvvppppppvvvvvaaasssssssssa
-      - avvvvvaavvvvvvavvvaaaaaasssssaaa
-      - aaaaaaaaaaaaaaaaaaaaaaaasssssaaa
-      - aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-      - aaaaaaaaaavvaaaaaaaaaaaaaaaaaaaa
-      - aaaaaaaaaavvaaaaaaaaaaaaaaaaaaaa
-      - aaaaaasssssssssssaaaaaaaaaaaaaaa
-      - aaaasssssssssssssssaaaaaaaaaaaaa
-      - aaasssssssssssssssssaaaaaaaaaaaa
-      - aaasssssssssssssssssaaaaaaaaaaaa
-      - aaasssssssssssssssssaaaaaaaaaaaa
-      - aaaasssssssssssssssaaaaaaaaaaaaa
-      - aaaaaasssssssssssaaaaaaaaaaaaaaa
-      - aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-      - aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    - old-orchard-field-1
+    - old-orchard-field-2
+    - old-orchard-field-3
+    - old-orchard-field-4
+    - old-orchard-field-5
+    - old-orchard-field-6
+    - old-orchard-field-7
+    - old-orchard-field-8
+    pebble-shore:
+    - pebble-shore-field-8
+    - pebble-shore-field-14
+    - pebble-shore-field-1
+    - pebble-shore-field-2
+    reed-crossing:
+    - reed-crossing-field-1
+    - reed-crossing-field-2
+    - reed-crossing-field-3
+    - reed-crossing-field-4
+    root-trail:
+    - root-trail-field-1
+    - root-trail-field-2
+    - root-trail-field-3
+    - root-trail-field-4
+    - root-trail-field-5
+    - root-trail-field-6
+    salt-flat:
+    - salt-flat-field-1
+    - salt-flat-field-2
+    - salt-flat-field-3
+    - salt-flat-field-5
+    silver-marsh:
+    - silver-marsh-field-1
+    - silver-marsh-field-2
+    - silver-marsh-field-3
+    - silver-marsh-field-4
+    - silver-marsh-field-5
+    - silver-marsh-field-6
+    wind-hills:
+    - wind-hills-field-1
+    - wind-hills-field-2
+    - wind-hills-field-3
+    - wind-hills-field-4
+    windrow-road:
+    - windrow-road-field-1
+    - windrow-road-field-2
+    - windrow-road-field-3
+    - windrow-road-field-4
+  mapRegions:
+    ash-edge:
       regions:
         a:
-          name: 잿빛 지대
           battlefields:
-          - cinder-path-field-1
-          - cinder-path-field-2
-        s:
-          name: 식은 돌바닥
-          battlefields:
-          - cinder-path-field-3
-          - cinder-path-field-4
-        v:
-          name: 자갈 지대
-          battlefields:
-          - cinder-path-field-5
-          - cinder-path-field-6
-        p:
-          name: 잿길
-          battlefields:
-          - cinder-path-field-7
-          - cinder-path-field-8
-    wind-hills:
-      rows:
-      - ggggggggggggggggpggggggggggggggg
-      - ggggggggggggggggpggggggggggggggg
-      - ggggggggggggggggpggggggggggggggg
-      - ggggggggggggggpppggggggggggggggg
-      - ggggggggggggggpggggggggggggggggg
-      - ggggggggggggggpgggggggg.gggggggg
-      - ggggggggggggggpggggggggggggggggg
-      - ggggggggggggggpggggggggggggggggg
-      - ggggggggggggggpggggggggggggggggg
-      - ggggggg.ggggggpgggggg.gggggggggg
-      - ggggggggggggggpggggggggggggggggg
-      - ggggggggggggggpppggggggggggggggg
-      - ggggggggggggggggpggggggggggggggg
-      - ggggggggggggggggpggggggggggggggg
-      - gggggggggg.gggggpggggggggggggggg
-      - ggggggggggggggggpggggggggggggggg
-      - ggggggggggggggggpggggggggggggggg
-      - ggggggggggggggggpggggggggggggggg
-      - ggggggggggggggggpggggggggggggggg
-      - ggggggggggggggggpggggggggggggggg
-      - ggggggggggggggggpggggggggggggggg
-      - ggggggggggggggggpggggggggggggggg
-      - ggggggggggggggggpggggggggggggggg
-      - ggggggggggggggggpggggggg.ggggggg
-      - ggggggggggggggggpggggggggggggggg
-      - ggggggggggggggggpggggggggggggggg
-      - ggggggggggggggggpggggg.ggggggggg
-      - ggggggggggggggggpggggggggggggggg
-      - ggggggggggggggggpggggggggggggggg
-      - ggggggggggggggggpggggggggggggggg
-      - ggggggggggggggggpggggggggggggggg
-      - ggggggggggggggggpggggggggggggggg
-      regions:
+          - ash-edge-field-1
+          - ash-edge-field-2
+          name: 잿빛 수목 지대
         g:
-          name: 바람 구릉
           battlefields:
-          - wind-hills-field-1
-          - wind-hills-field-2
+          - ash-edge-field-3
+          - ash-edge-field-4
+          name: 되살아나는 숲가
         p:
-          name: 구릉길
           battlefields:
-          - wind-hills-field-3
-          - wind-hills-field-4
-    root-trail:
-      rows:
-      - mmmmmmmmmmmmmmmlplmmmmmmmmmmmmmm
-      - mmmmmmmmmmmmmmmlplmmmmmmmmmmmmmm
-      - mmmmmmmlllmmmmmlpllmmmmmmmmmmmmm
-      - mmmmmmmlllmmmmmlpplmmmlllmmmmmmm
-      - mmmmmmmlllmmmmmllplmmmlllmmmmmmm
-      - mmmmmmmlllmmmmmllplmmmllllmmmmmm
-      - mmmmmmmlllmmmmlllplmmmmlllmmmmmm
-      - mmmmmmmlllmmmmlllplmmmmlllmmmmmm
-      - mmmmmmmmmmmmmmlllplmmmmlllmmmmmm
-      - mmmmmmmmmmmmmmmllplmmmmlllmmmmmm
-      - mmmmmmmmmmmmmmmllplmmmmlllmmmmmm
-      - mmmmmmmmmmmmmmlllplmmmmmmmmmmmmm
-      - mmmmmmmlllmmmmlllplmmmmmmmmmmmmm
-      - mmmmmmmlllmmmmmmmpmmmmmmmmmmmmmm
-      - mmmmmmmlllmmmmmmmpmmmmmmmmmmmmmm
-      - mmmmmmmmmmmmmmmmmpmmmmmlllmmmmmm
-      - mmmmmmlllmmmmmmmppmmmmmlllmmmmmm
-      - mmmmmmlllmmmmmmmppmmmmmlllmmmmmm
-      - mmmmmmllllmmmmmmpmmmmmlllmmmmmmm
-      - mmmmmmmlllmmmmmmpmmmmmlllmmmmmmm
-      - mmmmmmmlllmmmmmlplmmmmllllmmmmmm
-      - mmmmmmmlllmmmmmlplmmmmmlllmmmmmm
-      - mmmmmmmlllmmmmmlplmmmmmlllmmmmmm
-      - mmmmmmllllmmmmllplmmmmmlllmmmmmm
-      - mmmmmmlllmmmmmllplmmmmmlllmmmmmm
-      - mmmmmmllllmmmmllplmmmmllllmmmmmm
-      - mmmmmmmlllmmmmllplmmmmlllmmmmmmm
-      - mmmmmmllllmmmmllplmmmmllllmmmmmm
-      - mmmmmmlllmmmmmllplmmmmmlllmmmmmm
-      - mmmmmmlllmmmmmmlplmmmmmlllmmmmmm
-      - mmmmmmmmmmmmmmmlplmmmmmmmmmmmmmm
-      - mmmmmmmmmmmmmmmlplmmmmmmmmmmmmmm
-      regions:
-        m:
-          name: 이끼 숲
-          battlefields:
-          - root-trail-field-1
-          - root-trail-field-2
-        l:
-          name: 낙엽 지대
-          battlefields:
-          - root-trail-field-3
-          - root-trail-field-4
-        p:
-          name: 숲 오솔길
-          battlefields:
-          - root-trail-field-5
-          - root-trail-field-6
-    mill-ridge:
-      rows:
-      - gggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      - ggggggrrrrrrrrrggggggggggggggggg
-      - ggggrrrrrrppppppppprrrrrrrgggggg
-      - gggrrrrrrrrrrrrrrrppprrrrrrggggg
-      - gggrrrrrrrrrrrrrrrrrpprrrrrrgggg
-      - gggrrrrrrrrrrrrrrrrrrpprrrrrgggg
-      - gggrrrrrrrrrrrrrrrrrrrpprrrrgggg
-      - gggrrrrrrrrrrrrrrrrrrrrprrrrgggg
-      - ggggrrrrrrrrrrrrrrrrrrrpprrrgggg
-      - ggggggrrrrrrrgggggggrrrrprrrgggg
-      - gggggggggggggggggggggrrpprrrgggg
-      - gggggggggggggggggggggrpprrrrgggg
-      - gggggggggggggggggggggppprrrrgggg
-      - ggggggggggggggggppppppprrrrggggg
-      - gggggggggggggggpppgggrrrrrgggggg
-      - ggggggggggggggpppggggggggggggggg
-      - gggggggggggggpppgggggggggggggggg
-      - gggggggggggggpgggggggggggggggggg
-      - gggggvvvvvgggpggggvvvvvggggggggg
-      - ggggvvvvvvvggpppgvvvvvvvgggggggg
-      - ggggvvvvvvvgggpggvvvvvvvgggggggg
-      - ggggvvvvvvvgggpggvvvvvvvgggggggg
-      - gggggvvvvvggggpppgvvvvvggggggggg
-      - gggggggggggggggpppgggggggggggggg
-      - ggggggggggggggggpggggggggggggggg
-      - ggggggggggggggggpggggggggggggggg
-      - ggggggggggggggggpggggggggggggggg
-      - ggggggggggggggggpggggggggggggggg
-      - ggggggggggggggggppgggggggggggggg
-      regions:
-        g:
-          name: 풀 능선
-          battlefields:
-          - mill-ridge-field-1
-          - mill-ridge-field-2
-        r:
-          name: 바위 능선
-          battlefields:
-          - mill-ridge-field-3
-          - mill-ridge-field-4
-        v:
-          name: 자갈 자리
-          battlefields:
-          - mill-ridge-field-5
-          - mill-ridge-field-6
-        p:
-          name: 능선길
-          battlefields:
-          - mill-ridge-field-7
-          - mill-ridge-field-8
-    boar-ridge:
-      rows:
-      - ggggeeeeeeeeeggpppgggeeeeeeeeegg
-      - ggggeeeeeeeeeggpppgggeeeeeeeeegg
-      - gggggeeeeeeeeeggpppggeeeeeeeeegg
-      - gggggeeeeeeeeeggpppggeeeeeeeeegg
-      - gggggeeeeeeeeeggpppggeeeeeeeeegg
-      - gggggeeeeeeeeeggpppggeeeeeeeeegg
-      - gggggeeeeeeeeeggpppggeeeeeeeeegg
-      - gggggeeeeeeeeeggpppggeeeeeeeeegg
-      - gggggeeeeeeeeegpppggeeeeeeeeeggg
-      - ggggeeeeeeeeeggpppggeeeeeeeeeggg
-      - ggggeeeeeeeeeggpppggeeeeeeeeeggg
-      - gggeeeeeeeeeggpppggeeeeeeeeegggg
-      - gggeeeeeeeeeggpppggeeeeeeeeegggg
-      - gggeeeeeeeeeggpppggeeeepppeegggg
-      - gggeeeeeeeeeggpppgpppppppppppppg
-      - ppgeeeeeeeeeggpppppppppppppppppp
-      - pppppppeeepppppppppppppeeepppppp
-      - ppppppppppppppppppgeeeeeeeeegggp
-      - ggpppppppppppppggggeeeeeeeeegggg
-      - ggggeeepppeeeggggggeeeeeeeeegggg
-      - ggggeeeeeeeeeggggggeeeeeeeeegggg
-      - gggggeeeeeeeeeggggggeeeeeeeeeggg
-      - gggggeeeeeeeeeggggggeeeeeeeeeggg
-      - gggggeeeeeeeeeggggggeeeeeeeeeggg
-      - gggggeeeeeeeeegggggggeeeeeeeeegg
-      - gggggeeeeeeeeegggggggeeeeeeeeegg
-      - gggggeeeeeeeeegggggggeeeeeeeeegg
-      - gggggeeeeeeeeegggggggeeeeeeeeegg
-      - ggggeeeeeeeeeggggggggeeeeeeeeegg
-      - ggggeeeeeeeeeggggggggeeeeeeeeegg
-      - gggeeeeeeeeegggggggggeeeeeeeeegg
-      - gggeeeeeeeeegggggggggeeeeeeeeegg
-      regions:
-        e:
-          name: 능선 지면
-          battlefields:
-          - boar-ridge-field-1
-          - boar-ridge-field-2
-        g:
-          name: 수풀 가장자리
-          battlefields:
-          - boar-ridge-field-3
-          - boar-ridge-field-4
-        p:
-          name: 능선길
-          battlefields:
-          - boar-ridge-field-5
-          - boar-ridge-field-6
-    dry-creek:
-      rows:
-      - bbbbbbbbbbbbbbpppppbbbbbbbbbbbbb
-      - bbbbbbbbbbbbbbbppppbbbbbbbbbbbbb
-      - bbbbbbbbbbbbbbbppppbbbbbbbbbbbbb
-      - bbbbbbbbbbbbbbbbppppbbbbbbbbbbbb
-      - bbbbbbbbbbbbbbbbppppbbbbbbbbbbbb
-      - bbbbbbbbbbbbbbbbppppbbbbbbbbbbbb
-      - bbbbbbbbbbbbbbbbppppbbbbbbbbbbbb
-      - bbbbbbbbbbbbbbbbppppbbbbbbbbbbbb
-      - bbbbbbbbbbbbbbbbpppppbbbbbbbbbbb
-      - bbbbbbbbbbbbbbbbppppbbbbbbbbbbbb
-      - bbbbbbbbbbbbbbbbppppbbbbbbbbbbbb
-      - bbbbbbbbbbbbbbbbppppppppppbbbbbb
-      - bbbbbbbbbbbbbbbbppppppppppppbbbb
-      - bbbbbbbbbbbbbbbbpppppppppppppbbb
-      - pbbbbbbbbbbbbbbppppppppppppppppb
-      - ppbbbbbbbbbbbbppppppbbbbbbpppppp
-      - pppbbbbbbbbbbppppppbbbbbbbbbpppp
-      - pppppbbbbbbppppppbbbbbbbbbbbbppp
-      - ppppppppppppppppbbbbbbbbbbbbbbbp
-      - bbppppppppppppbbbbbbbbbbbbbbbbbb
-      - bbbppppppppppbbbbbbbbbbbbbbbbbbb
-      - bbbbbppppppbbbbbbbbbbbbbbbbbbbbb
-      - bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
-      - bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
-      - bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
-      - bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
-      - bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
-      - bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
-      - bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
-      - bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
-      - bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
-      - bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
-      regions:
-        b:
-          name: 마른 개울 바닥
-          battlefields:
-          - dry-creek-field-1
-          - dry-creek-field-2
-        p:
-          name: 마른 길
-          battlefields:
-          - dry-creek-field-3
-          - dry-creek-field-4
-    ash-edge:
+          - ash-edge-field-5
+          - ash-edge-field-6
+          name: 잿빛 경계와 길
       rows:
       - apppaaaaaaaaapppggggggggggpppggg
       - apppaaaaaaaaaapppggggggggppppggg
@@ -1226,118 +218,68 @@ data:
       - aaappppaaaaaaappppgggggggggggggg
       - aaappppaaaaaappppggggggggggggggg
       - aaaapaaaaaaaaapppggppppggggggggg
+    boar-ridge:
       regions:
-        a:
-          name: 잿빛 수목 지대
+        e:
           battlefields:
-          - ash-edge-field-1
-          - ash-edge-field-2
+          - boar-ridge-field-1
+          - boar-ridge-field-2
+          name: 능선 지면
         g:
-          name: 되살아나는 숲가
           battlefields:
-          - ash-edge-field-3
-          - ash-edge-field-4
+          - boar-ridge-field-3
+          - boar-ridge-field-4
+          name: 수풀 가장자리
         p:
-          name: 잿빛 경계와 길
           battlefields:
-          - ash-edge-field-5
-          - ash-edge-field-6
-    pebble-shore:
+          - boar-ridge-field-5
+          - boar-ridge-field-6
+          name: 능선길
       rows:
-      - gggggggggggggggvvvvvv...........
-      - ggggggggggggggggvvvvv...........
-      - ggggggggggggggggvvvvvv..........
-      - gggggggggggggggggvvvvv..........
-      - gggggggggggggggggvvvv...........
-      - gggggggggggggggggvvv............
-      - gggggggggggggggggvvv............
-      - gggggggggggggggggvvv............
-      - gggggggggggggggggvvvv...........
-      - ggggggggggggggggvvvvv...........
-      - ggggggggggggggggvvvvv...........
-      - gggggggggggggggvvvvvvv..........
-      - gggggggggvvgggvvvvvvvv..........
-      - gggggggggvvvvvvvvvvvvvvv........
-      - gggggggggggvvvvvvvvvvvvvvvv.....
-      - ggggggggggggvvvvvvvvvvvvvvvvvv..
-      - ggggggggggggvvvvvvvvvvvvvvvvvvvv
-      - ggggggggggggvvvvvvvvvvvvvvvvvv..
-      - gggggggggggvvvvvvvvvvvvvvvv.....
-      - ggggggggvvvvvvvvvvvvvvvvv.......
-      - ggggggggvvvvvvvvvvvvvvvv........
-      - gggggggggvvvvvvvvvvvvvvvv.......
-      - gggggggggvvgggvvvvvvvvvvvv......
-      - ggggggggggggggggvvvvvvvvvv......
-      - gggggggggggggggggvvvvvvvvv......
-      - gggggggggggggggggvvvvvvvv.......
-      - gggggggggggggggggvvvvvvv........
-      - gggggggggggggggggvvvvvv.........
-      - gggggggggggggggggvvvvv..........
-      - gggggggggggggggggvvvv...........
-      - gggggggggggggggggvvvv...........
-      - ggggggggggggggggvvvvv...........
-      regions:
-        g:
-          name: 서쪽 풀밭
-          battlefields:
-          - pebble-shore-field-8
-          - pebble-shore-field-14
-        v:
-          name: 자갈 물가
-          battlefields:
-          - pebble-shore-field-1
-          - pebble-shore-field-2
-    broken-quarry:
-      rows:
-      - rrrrrrrrrrrrrrrppprrrrrrrrqqqqqq
-      - rrrrrrrrrrrrrrrppprrrrrrrrqqqqqq
-      - rrrrrrrrrrrrrrrrppprrrrrrrqqqqqq
-      - rrrrrrqrrrrrrrrrppprrrrrrrqqqqqq
-      - rrrqqqqqqqrrrrrrppprrqrrrrqqqqqq
-      - rrqqqqqqqqqrrrrrrqppqqqqqqqqqqqq
-      - rrrqqqqqqqrrrrrrrqppqqqqqqrrrrrr
-      - rrrrrrqrrrrrrrrrrqppqqqqqqrrrrrr
-      - rrrrrrrrrrrrrrrrrqppqqqqqqrrrrrr
-      - rrrrrrrrrrqrrrrrrpppqqqqqqrrrrrr
-      - rrrrrrrrqqqqqrrrrppprqrrqqrrrrrr
-      - rrrrrrrqqqqqqqrrrppprrrrqqrrrrrr
-      - rrrrrrrrqqqqqrrrppprrrrrqqrrrrrr
-      - rrrrrrrrrrqrrrrrppprrrrrqqrrrrrr
-      - rrrrrrqqqqrrrrrrppprrrrrqqrrrrrr
-      - ppqrrrqqqqqqrrrppprrrrrrrrrrrrrr
-      - pppppqqqqqqqpppppprrrrrrrrrrrrrr
-      - pppppqqqqppppppppprrrrqrrrrrrrrr
-      - qqppppppppppppppprrrrrqqrrrrrrrr
-      - qqqqqpppppppprppprrrrrqqrrrrrrrr
-      - qqqqqqqqqqpprrppprrrrrqqrrrrrrrr
-      - qqqqqqqqqqrrrppqqqqqqqqrrrrrrrrr
-      - qqqqqqqqqqqqqppqqqqqrrrrrrrrrrrr
-      - qqqqqqqqqqqqqppqqqqqrrrrrrrrrrrr
-      - pppppppppppppppqqqqqqqqrrrrrrrrr
-      - pppppprrrpppppppqqqqqqqrrrrrrrrr
-      - pppppprrrpppppppqqqqqqqrrrrrrrrr
-      - ppppppppppppppppqqqqqqqrrrrrrrqq
-      - pppppppppppppppppqqqqqqqrrrrrqqq
-      - pppppppppppppppppqqqqqqqqqqqqqqq
-      - pppppppppppppppppqqqqqqqqqqqqqqq
-      - ppppppppppppppqpppqqqqqqqqqqqqqq
-      regions:
-        r:
-          name: 암반 지대
-          battlefields:
-          - broken-quarry-field-1
-          - broken-quarry-field-2
-        q:
-          name: 채석 지대
-          battlefields:
-          - broken-quarry-field-4
-          - broken-quarry-field-8
-        p:
-          name: 채석장 길
-          battlefields:
-          - broken-quarry-field-3
-          - broken-quarry-field-15
+      - ggggeeeeeeeeeggpppgggeeeeeeeeegg
+      - ggggeeeeeeeeeggpppgggeeeeeeeeegg
+      - gggggeeeeeeeeeggpppggeeeeeeeeegg
+      - gggggeeeeeeeeeggpppggeeeeeeeeegg
+      - gggggeeeeeeeeeggpppggeeeeeeeeegg
+      - gggggeeeeeeeeeggpppggeeeeeeeeegg
+      - gggggeeeeeeeeeggpppggeeeeeeeeegg
+      - gggggeeeeeeeeeggpppggeeeeeeeeegg
+      - gggggeeeeeeeeegpppggeeeeeeeeeggg
+      - ggggeeeeeeeeeggpppggeeeeeeeeeggg
+      - ggggeeeeeeeeeggpppggeeeeeeeeeggg
+      - gggeeeeeeeeeggpppggeeeeeeeeegggg
+      - gggeeeeeeeeeggpppggeeeeeeeeegggg
+      - gggeeeeeeeeeggpppggeeeepppeegggg
+      - gggeeeeeeeeeggpppgpppppppppppppg
+      - ppgeeeeeeeeeggpppppppppppppppppp
+      - pppppppeeepppppppppppppeeepppppp
+      - ppppppppppppppppppgeeeeeeeeegggp
+      - ggpppppppppppppggggeeeeeeeeegggg
+      - ggggeeepppeeeggggggeeeeeeeeegggg
+      - ggggeeeeeeeeeggggggeeeeeeeeegggg
+      - gggggeeeeeeeeeggggggeeeeeeeeeggg
+      - gggggeeeeeeeeeggggggeeeeeeeeeggg
+      - gggggeeeeeeeeeggggggeeeeeeeeeggg
+      - gggggeeeeeeeeegggggggeeeeeeeeegg
+      - gggggeeeeeeeeegggggggeeeeeeeeegg
+      - gggggeeeeeeeeegggggggeeeeeeeeegg
+      - gggggeeeeeeeeegggggggeeeeeeeeegg
+      - ggggeeeeeeeeeggggggggeeeeeeeeegg
+      - ggggeeeeeeeeeggggggggeeeeeeeeegg
+      - gggeeeeeeeeegggggggggeeeeeeeeegg
+      - gggeeeeeeeeegggggggggeeeeeeeeegg
     brine-bank:
+      regions:
+        p:
+          battlefields:
+          - brine-bank-field-2
+          - brine-bank-field-13
+          name: 작업 통로
+        v:
+          battlefields:
+          - brine-bank-field-1
+          - brine-bank-field-8
+          name: 소금밭
       rows:
       - '................................'
       - '................................'
@@ -1371,63 +313,378 @@ data:
       - vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
       - vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
       - vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+    broken-quarry:
       regions:
-        v:
-          name: 소금밭
-          battlefields:
-          - brine-bank-field-1
-          - brine-bank-field-8
         p:
-          name: 작업 통로
           battlefields:
-          - brine-bank-field-2
-          - brine-bank-field-13
-    salt-flat:
+          - broken-quarry-field-3
+          - broken-quarry-field-15
+          name: 채석장 길
+        q:
+          battlefields:
+          - broken-quarry-field-4
+          - broken-quarry-field-8
+          name: 채석 지대
+        r:
+          battlefields:
+          - broken-quarry-field-1
+          - broken-quarry-field-2
+          name: 암반 지대
       rows:
-      - vvvvvvvvvvvvvvvvvvvvvvvv........
-      - vvvvvvvvvvvvvvvvvvvvvvvvv.......
-      - vvvvvvvvvvvvvvvvvvvvvvvvvv......
-      - vvvvvvvvvvvvvvvvvvvvvvvvvvv.....
-      - vvvvvvvvvvvvvvvvvvvvvvvvvv......
-      - vvvvvvvvvvvvvvvvvvvvvvvvvv......
-      - vvvvvvvvvvvvvvvvvvvvvvvvv.......
-      - vvvvvvvvvvvvvvvvvvvvvvvvv.......
-      - vvvvvvvvvvvvvvvvvvvvvvvv........
-      - vvvvvvvvvvvvvvvvvvvvvvv.........
-      - vvvvvvvvvvvvvvvvvvvvvv..........
-      - vvvvvvvvvvvvvvvvvvvvvvv.........
-      - vvvvvvvvvvvvvvvvvvvvvvvv........
-      - vvvvvvvvvvvvvvvvvvvvvvv.........
-      - vvvvvvvvvvvvvvvvvvvvvv..........
-      - vvvvvvvvvvvvvvvvvvvvv...........
-      - vvvvvvvvvvvvvvvvpvvvv...........
-      - vvvvvvvvvvvvvvvvpvvvvv..........
-      - vvvvvvvvvvvvvvvvpvvvvvv.........
-      - vvvvvvvvvvvvvvvvpvvvvvvv........
-      - vvvvvvvvvvvvvvvvpvvvvvvvv.......
-      - vvvvvvvvvvvvvvvvpvvvvvvvvv......
-      - vvvvvvvvvvvvvvvvpvvvvvvvvv......
-      - vvvvpppppppppppppvvvvvvvvv......
-      - vvvvpvvvvvvvvvvvvvvvvvvv........
-      - vvvvpvvvvvvvvvvvvvvvvvv.........
-      - vvvvpvvvvvvvvvvvvvvvvvvv........
-      - vvvvpvvvvvvvvvvvvvvvvvvvv.......
-      - vvvvpvvvvvvvvvvvvvvvvvvvv.......
-      - vvvvpvvvvvvvvvvvvvvvvvvv........
-      - vvvvpvvvvvvvvvvvvvvvvvvvv.......
-      - vvvvpvvvvvvvvvvvvvvvvvvv........
+      - rrrrrrrrrrrrrrrppprrrrrrrrqqqqqq
+      - rrrrrrrrrrrrrrrppprrrrrrrrqqqqqq
+      - rrrrrrrrrrrrrrrrppprrrrrrrqqqqqq
+      - rrrrrrqrrrrrrrrrppprrrrrrrqqqqqq
+      - rrrqqqqqqqrrrrrrppprrqrrrrqqqqqq
+      - rrqqqqqqqqqrrrrrrqppqqqqqqqqqqqq
+      - rrrqqqqqqqrrrrrrrqppqqqqqqrrrrrr
+      - rrrrrrqrrrrrrrrrrqppqqqqqqrrrrrr
+      - rrrrrrrrrrrrrrrrrqppqqqqqqrrrrrr
+      - rrrrrrrrrrqrrrrrrpppqqqqqqrrrrrr
+      - rrrrrrrrqqqqqrrrrppprqrrqqrrrrrr
+      - rrrrrrrqqqqqqqrrrppprrrrqqrrrrrr
+      - rrrrrrrrqqqqqrrrppprrrrrqqrrrrrr
+      - rrrrrrrrrrqrrrrrppprrrrrqqrrrrrr
+      - rrrrrrqqqqrrrrrrppprrrrrqqrrrrrr
+      - ppqrrrqqqqqqrrrppprrrrrrrrrrrrrr
+      - pppppqqqqqqqpppppprrrrrrrrrrrrrr
+      - pppppqqqqppppppppprrrrqrrrrrrrrr
+      - qqppppppppppppppprrrrrqqrrrrrrrr
+      - qqqqqpppppppprppprrrrrqqrrrrrrrr
+      - qqqqqqqqqqpprrppprrrrrqqrrrrrrrr
+      - qqqqqqqqqqrrrppqqqqqqqqrrrrrrrrr
+      - qqqqqqqqqqqqqppqqqqqrrrrrrrrrrrr
+      - qqqqqqqqqqqqqppqqqqqrrrrrrrrrrrr
+      - pppppppppppppppqqqqqqqqrrrrrrrrr
+      - pppppprrrpppppppqqqqqqqrrrrrrrrr
+      - pppppprrrpppppppqqqqqqqrrrrrrrrr
+      - ppppppppppppppppqqqqqqqrrrrrrrqq
+      - pppppppppppppppppqqqqqqqrrrrrqqq
+      - pppppppppppppppppqqqqqqqqqqqqqqq
+      - pppppppppppppppppqqqqqqqqqqqqqqq
+      - ppppppppppppppqpppqqqqqqqqqqqqqq
+    cinder-path:
       regions:
-        v:
-          name: 소금 평지
+        a:
           battlefields:
-          - salt-flat-field-1
-          - salt-flat-field-2
+          - cinder-path-field-1
+          - cinder-path-field-2
+          name: 잿빛 지대
         p:
-          name: 소금벌 길
           battlefields:
-          - salt-flat-field-3
-          - salt-flat-field-5
+          - cinder-path-field-7
+          - cinder-path-field-8
+          name: 잿길
+        s:
+          battlefields:
+          - cinder-path-field-3
+          - cinder-path-field-4
+          name: 식은 돌바닥
+        v:
+          battlefields:
+          - cinder-path-field-5
+          - cinder-path-field-6
+          name: 자갈 지대
+      rows:
+      - aaaaaaaaaaaaaavpppvaaaaaaaaaaaaa
+      - aaasssssssaaaavpppvaaaaaaaaaaaaa
+      - aasssssssssaaavpppvvaaaasssssaaa
+      - asssssssssssaavpppppvaaasssssaaa
+      - asssssssssssaavppppppvsssssssssa
+      - asssssssssssaavppppppvsssssssssa
+      - asssssssssssaaavvvpppvsssssssssa
+      - asssssssssssaaaaavpppvsssssssssa
+      - asssssssssssaaavvvpppvsssssssssa
+      - aasssssssssaaavpppvvvvsssssssssa
+      - aaasssssssaaaavpppvvvvsssssssssa
+      - aaaaaavvaaaaaavppppppvsssssssssa
+      - aaaavvvvvvaaaavpppvvvasssssssssa
+      - aaavppvvppvaaavpppvaaasssssssssa
+      - avvppppppppvvvavvvaaaasssssssssa
+      - vpppppppppppppvvvvvaaasssssssssa
+      - ppppppvvppppppvvvvvaaasssssssssa
+      - vpppppvvppppppvvvvvaaasssssssssa
+      - avvvvvaavvvvvvavvvaaaaaasssssaaa
+      - aaaaaaaaaaaaaaaaaaaaaaaasssssaaa
+      - aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+      - aaaaaaaaaavvaaaaaaaaaaaaaaaaaaaa
+      - aaaaaaaaaavvaaaaaaaaaaaaaaaaaaaa
+      - aaaaaasssssssssssaaaaaaaaaaaaaaa
+      - aaaasssssssssssssssaaaaaaaaaaaaa
+      - aaasssssssssssssssssaaaaaaaaaaaa
+      - aaasssssssssssssssssaaaaaaaaaaaa
+      - aaasssssssssssssssssaaaaaaaaaaaa
+      - aaaasssssssssssssssaaaaaaaaaaaaa
+      - aaaaaasssssssssssaaaaaaaaaaaaaaa
+      - aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+      - aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    clover-bank:
+      regions:
+        c:
+          battlefields:
+          - clover-bank-field-1
+          - clover-bank-field-2
+          name: 토끼풀 꽃밭
+        f:
+          battlefields:
+          - clover-bank-field-7
+          - clover-bank-field-8
+          name: 밭 가장자리
+        g:
+          battlefields:
+          - clover-bank-field-3
+          - clover-bank-field-4
+          name: 풀 언덕
+        p:
+          battlefields:
+          - clover-bank-field-5
+          - clover-bank-field-6
+          name: 꽃길
+      rows:
+      - cccccccccccccccpppcccccccccccccc
+      - cccccccccccccccpppcccccccccccccc
+      - cccccccccccccccpppccccccgccccccc
+      - ccccgggggggccccpppccccgggggccccc
+      - cccgggggggggccccpppccgggggggcccc
+      - ccgggggggggggcccpppcgggggggggccc
+      - cgggggggggggggccpppcgggggggggccc
+      - cgggggggggggggccpppgggggggggggcc
+      - cgggggggggggggpppccgggggggggggcc
+      - cgggggggggggggpppccgggggggggggcc
+      - cgggggggggggggpppccgggggggggggcc
+      - cgggggggggggggpppccgggggggggggcc
+      - cgggggggggggggpppccgggggggggggcc
+      - ccggggggggggggcpppcgggggggggggcc
+      - cccgggggggggggcpppcgggggggggggcc
+      - ccggggggggggggcpppcgggggggggggcc
+      - cccggcgggggggccpppccgggggggggccc
+      - ccccccccccccccccccpppgggggggggcc
+      - ccccccccccccccccccccpgggggggggcc
+      - ccccccccccgggggcccccpcgggggccccc
+      - cccccccgggggggggggccpcccgccccccc
+      - cccccgggggggggggggggppppcccccccc
+      - ccccgggggggggggggggggccpcccccccc
+      - ccccgggggggggggggggggccpfffffccc
+      - cccgggggggggggggggggggcpfffccccc
+      - ccccgggggggggggggggggccpfffffccc
+      - ccccgggggggggggggggggcccfffcfccc
+      - cccccgggggggggggggggcccccccccccc
+      - cccccccgggggggggggcccccccccccccc
+      - cccccccggggggggccccccccccccccccc
+      - ccccccccggcccccccccccccccccccccc
+      - cccccccccccccccccccccccccccccccc
+    crystal-cut:
+      regions:
+        p:
+          battlefields:
+          - crystal-cut-field-3
+          - crystal-cut-field-4
+          name: 절개 통로
+        r:
+          battlefields:
+          - crystal-cut-field-1
+          - crystal-cut-field-2
+          name: 절개 암반
+      rows:
+      - '................................'
+      - '................................'
+      - '..............rrrrrr............'
+      - '..............rrrrrrr...........'
+      - '............rrrrrrrrr...........'
+      - '............rrrrrrrrr...........'
+      - '............rrrrrrrrr...........'
+      - '......rrr.rrrrrrprrrr...........'
+      - '......rrrrrrrrrrprrrr...........'
+      - '.....rrrrrrrrrrrprrr............'
+      - '.....rrrppppppppprr.............'
+      - '......rrppprrrrrpppr..........r.'
+      - '..........prr...rrp........rr.rr'
+      - '........rrpr.....rpr...rr..rrrrr'
+      - '.......rpppr.rr.rrprrrrrrrrrrrrr'
+      - '.......rpppprrrrrrprrrrrrrrrrrrr'
+      - '...........pppppppprrrrrrrrrrrrp'
+      - '...rr..........pprrrrrprrrrrrrrp'
+      - .rrrrrrrr.rr.rrpprrrrrpppppppppp
+      - .rrrrrrrrrrrrrrppppppppppppppppp
+      - ..rrrrrrrrrrrrrprrprppp.....rrrr
+      - .rrrrrpppppppppprrprp.........rr
+      - .rrrrrprrrrrrr...rprp.rrr.......
+      - .rrrrrppprrrr...rrprprrrrrrr....
+      - .rrrrrrrppppp.ppppprpppppppr....
+      - ..rrrrrrrrrrrrrrprrrprrrrrpr....
+      - .rrrrrrrrrrrrrrrprrrpppppppr....
+      - .rrrrrrrrrrrrrrrprrrrrrrrrrr....
+      - '...........rrrrrprrrrrrrrrrr....'
+      - '...........rrrrrprrrrrrrrrrr....'
+      - '...........rrrrrprrr............'
+      - '............rrrrprr.............'
+    dawn-overlook:
+      regions:
+        g:
+          battlefields:
+          - dawn-overlook-field-1
+          - dawn-overlook-field-2
+          name: 전망대 풀밭
+        p:
+          battlefields:
+          - dawn-overlook-field-5
+          - dawn-overlook-field-6
+          name: 전망대 길
+        r:
+          battlefields:
+          - dawn-overlook-field-3
+          - dawn-overlook-field-4
+          name: 전망대 암반
+      rows:
+      - ggggggggggggggggpggggggggggggggg
+      - ggggggggggggggggpggggggggggggggg
+      - ggggggggggggggggpggggggggggggggg
+      - ggggggggggggggggpggggggggggggggg
+      - ggggggggggggggggpggggggggggggggg
+      - rrrrrrrrrrrrrrrrprrrrrrrrrrrrrrr
+      - rrrrrrrrrrrrrrrrprrrrrrrrrrrrrrr
+      - rrrrrrrrrrrrrrrrprrrrrrrrrrrrrrr
+      - ggrrrrrrrrrrrrrrprrrrrrrr.rrrrrr
+      - ggggrrrrrrrrrrrrprrrrrrr..rrgggg
+      - ggggggrrrrrrrrrrrrrrrrrrrrrrgggg
+      - ggggggggrrrrrrrrrrrrrrrrrrgggggg
+      - gggggggggrrrrrrrrrrrrrrgrrgggggg
+      - ggggggggggrrrrrrrrrrrrggrrgggggg
+      - gggggggggggrrrrrrrrrrgggrrgggggg
+      - ggggggggggggrrrrrrrrggggrrrrgggg
+      - ggggggggggggrrrrrrrrggggggrrgggg
+      - gggggggggggggrrrrrrgggggggrrgggg
+      - ggggggggggggggrrrrrgggggggrrgggg
+      - ggggggggggggggrrrrggggggggrrgggg
+      - gggggggggggggggrrgggggggggrrgggg
+      - '...gggggggggggggggggggggggrrgggg'
+      - '.....gggggggggggggggggggggrrgggg'
+      - '.......ggggggggggggggggggggggggg'
+      - '........gggggggggggggggggggggggg'
+      - '.........ggggggggggggg...ggggg..'
+      - '..........gggggggggg............'
+      - '............ggggggg.............'
+      - '................................'
+      - '................................'
+      - '................................'
+      - '................................'
+    dry-creek:
+      regions:
+        b:
+          battlefields:
+          - dry-creek-field-1
+          - dry-creek-field-2
+          name: 마른 개울 바닥
+        p:
+          battlefields:
+          - dry-creek-field-3
+          - dry-creek-field-4
+          name: 마른 길
+      rows:
+      - bbbbbbbbbbbbbbpppppbbbbbbbbbbbbb
+      - bbbbbbbbbbbbbbbppppbbbbbbbbbbbbb
+      - bbbbbbbbbbbbbbbppppbbbbbbbbbbbbb
+      - bbbbbbbbbbbbbbbbppppbbbbbbbbbbbb
+      - bbbbbbbbbbbbbbbbppppbbbbbbbbbbbb
+      - bbbbbbbbbbbbbbbbppppbbbbbbbbbbbb
+      - bbbbbbbbbbbbbbbbppppbbbbbbbbbbbb
+      - bbbbbbbbbbbbbbbbppppbbbbbbbbbbbb
+      - bbbbbbbbbbbbbbbbpppppbbbbbbbbbbb
+      - bbbbbbbbbbbbbbbbppppbbbbbbbbbbbb
+      - bbbbbbbbbbbbbbbbppppbbbbbbbbbbbb
+      - bbbbbbbbbbbbbbbbppppppppppbbbbbb
+      - bbbbbbbbbbbbbbbbppppppppppppbbbb
+      - bbbbbbbbbbbbbbbbpppppppppppppbbb
+      - pbbbbbbbbbbbbbbppppppppppppppppb
+      - ppbbbbbbbbbbbbppppppbbbbbbpppppp
+      - pppbbbbbbbbbbppppppbbbbbbbbbpppp
+      - pppppbbbbbbppppppbbbbbbbbbbbbppp
+      - ppppppppppppppppbbbbbbbbbbbbbbbp
+      - bbppppppppppppbbbbbbbbbbbbbbbbbb
+      - bbbppppppppppbbbbbbbbbbbbbbbbbbb
+      - bbbbbppppppbbbbbbbbbbbbbbbbbbbbb
+      - bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+      - bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+      - bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+      - bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+      - bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+      - bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+      - bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+      - bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+      - bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+      - bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+    granary-flats:
+      regions:
+        b:
+          battlefields:
+          - granary-flats-field-5
+          - granary-flats-field-6
+          name: 밭두렁
+        f:
+          battlefields:
+          - granary-flats-field-3
+          - granary-flats-field-4
+          name: 밭고랑
+        p:
+          battlefields:
+          - granary-flats-field-7
+          - granary-flats-field-8
+          name: 밭길
+        w:
+          battlefields:
+          - granary-flats-field-1
+          - granary-flats-field-2
+          name: 익은 밭
+      rows:
+      - bbbbbb..bbbbbbbbbbbbbbbb..bbbbbb
+      - bwwwwb..bbwwwwwwwwwwwbwb..bwwwwb
+      - bwwwbb..bbwwwwwwwwwwwbbb..bbwwwb
+      - bwwwbb..bbbbbbbbwwbbbbbb..bbwwwb
+      - bwwwbb..........w.........bbwwwb
+      - bwwwbb..bbbbbbbbwwbbbbbb..bbwwwb
+      - bwwwbb..bbwwwwwwwwwwwbbb..bbwwwb
+      - bwwwbb..bbwwwwwwwwwwwbbb..bbwwwb
+      - bwwwbb..bbwwwwwwwwwwwbbb..bbwwwb
+      - bwwwbb..bbwwwwwwwwwwwbbb..bbwwwb
+      - bwwwbb..bbwwwwwwwwwwwbbb..bbwwwb
+      - bwwwbb..bbwwwwwwwwwwwbbb..bbwwwb
+      - bwwwbb..bbwwwwwwwwwwwbwb..bwwwwb
+      - bbbbbb..bbbbbbbbbbbbbbbb..bbbbbb
+      - bbbbbb..bbbbbbbbbbbbbbbb..bbbbbb
+      - bbbbbb..bbbbbbbbbbbbbbbb..bbbbbb
+      - pppppppppppppppppppppppppppppppp
+      - bbbbbb..bbbbbbbbbbbbbbbb..bbbbbb
+      - bbbbbb..bbbbbbbbbbbbbbbb..bbbbbb
+      - bbbbbb..bbbbbbbbbbbbbbbb..bbbbbb
+      - bwwwwb..bbwwwwwwwwwwwbwb..bwwwwb
+      - bwwwbb..bbfffffffffffbbb..bbwwwb
+      - bwwwbb..bbfffffffffffbbb..bbwwwb
+      - bwwwbb..bbfffffffffffbbb..bbwwwb
+      - bwwwbb..bbfffffffffffbbb..bbwwwb
+      - bwwwbb..bbfffffffffffbbb..bbwwwb
+      - bwwwbb..bbfffffffffffbbb..bbwwwb
+      - bwwwbb..bbbbbbbbffbbbbbb..bbwwwb
+      - bwwwbb..........f.........bbwwwb
+      - bwwwbb..bbbbbbbbffbbbbbb..bbwwwb
+      - bwwwwb..bbfffffffffffbwb..bwwwwb
+      - bbbbbb..bbbbbbbbbbbbbbbb..bbbbbb
     grove:
+      regions:
+        e:
+          battlefields:
+          - grove-field-4
+          - grove-field-8
+          name: 남동쪽 수목 지대
+        g:
+          battlefields:
+          - grove-field-3
+          - grove-field-6
+          name: 숲길과 공터
+        w:
+          battlefields:
+          - grove-field-1
+          - grove-field-2
+          name: 북서쪽 수목 지대
       rows:
       - ggwwwwwwwwwwwggggggggggggggggggg
       - gwwwwwwwwwwwwwgggggggggggggggggg
@@ -1461,23 +718,68 @@ data:
       - ggggggggggggggggeeeeeeeeeeeeeeee
       - gggggggggggggggggeeeeeeeeeeeeeeg
       - ggggggggggggggggggeeeeeeeeeeeeeg
+    lantern-wood:
       regions:
-        w:
-          name: 북서쪽 수목 지대
+        l:
           battlefields:
-          - grove-field-1
-          - grove-field-2
-        e:
-          name: 남동쪽 수목 지대
+          - lantern-wood-field-1
+          - lantern-wood-field-2
+          name: 낙엽 숲
+        p:
           battlefields:
-          - grove-field-4
-          - grove-field-8
-        g:
-          name: 숲길과 공터
-          battlefields:
-          - grove-field-3
-          - grove-field-6
+          - lantern-wood-field-3
+          - lantern-wood-field-4
+          name: 숲길
+      rows:
+      - llllllllllllllllllllllllllllllll
+      - llllllllllllllllllllllllllllllll
+      - llllllllllllllllllllllllllllllll
+      - llllllllllllllllllllllllllllllll
+      - llllllllllllllllllllllllllllllll
+      - llllllllllllllllllllllllllllllll
+      - llllllllllllllllllllllllllllllll
+      - llllllllllllllllllllllllllllllll
+      - llllllllllllllllllllllllllllllll
+      - llllllllllllllllllllllllllllllll
+      - llllllllllllllllllllllllllllllll
+      - llllllllllllllllllllllllllllllll
+      - llllllllllllllllllllllllllllllll
+      - llllllllllllllllllllllllllllllll
+      - llllllllllllllllllllllllllllllll
+      - llllllllllllllllllllllllllllllll
+      - pppplllllllllpppppllllllllllllll
+      - pppppppllllpppppppllllllllllllll
+      - llllpppppppppllllpplllllllllllll
+      - lllllllppppllllllpplllllllllllll
+      - llllllllllllllllllppllllllllllll
+      - llllllllllllllllllppllllllllllll
+      - llllllllllllllllllppllllllllllll
+      - lllllllllllllllllpplllllllllllll
+      - lllllllllllllllllpplllllllllllll
+      - llllllllllllllllppllllllllllllll
+      - lllllllllllllllpplllllllllllllll
+      - lllllllllllllllpplllllllllllllll
+      - llllllllllllllppllllllllllllllll
+      - llllllllllllllppllllllllllllllll
+      - lllllllllllllllpplllllllllllllll
+      - lllllllllllllllpplllllllllllllll
     meadow:
+      regions:
+        g:
+          battlefields:
+          - meadow-field-5
+          - meadow-field-6
+          name: 초원과 길
+        n:
+          battlefields:
+          - meadow-field-1
+          - meadow-field-2
+          name: 북쪽 꽃밭
+        s:
+          battlefields:
+          - meadow-field-3
+          - meadow-field-4
+          name: 남쪽 꽃밭
       rows:
       - gggggggggggggggggggggggggggggggg
       - gggggggggggggggggggggggggggggggg
@@ -1487,47 +789,102 @@ data:
       - gggnnnnnnnnnggggggnnnnnnnnnnnggg
       - ggnnnnnnnnnnngggggnnnnnnnnnnnngg
       - gnnnnnnnnnnnnnggggnnnnnnnnnn.ngg
-      - gnnnnnnnnnnnnngggnnnnnnnnnnnnngg
+      - gnnnnnnnnnnnnngggnnnnnnnnnnnn.gg
       - nnnnnnnnnnnnnnggggnnnnnnnnnnnggg
       - gnnnnnnnnnnnnggggggnnnnnnnnngggg
       - gnnnnnnnnnnnnnggggggnnnnnnnggggg
       - ggnnnnnnnnnnnggggggggggngggggggg
-      - gggnnnnnnnnngggggggggggggggggggg
-      - ggggnnnnnnnggggggggggggggggggggg
-      - gggggggngggggggggggggggggggggggg
+      - gggnnnnnnnn.gggggggggggggggggggg
+      - ggggnnnnnn...ggggggggggggggggggg
+      - gggggggnggg..ggggggggggggggggggg
       - gggggggggggggggggggggggggggggggg
       - gggggggggggggggggggggggggggggggg
       - gggggggggggggggggggggggggggggggg
       - gggggggggggggggggggggggggggggggg
-      - ggggggggggggggggggggsssggggggggg
-      - gggggggggggggggggggssssssggggggg
-      - ggggggggggggggggggssssssssssgggg
-      - ggggg.ggggggggggggsssssssssssggg
+      - gggggggggggggggggggg...ggggggggg
+      - gggggggggggggggggggs...ssggggggg
+      - ggggggggggggggggggsss.ssssssgggg
+      - gggg..ggggggggggggsssssssssssggg
       - ggggggggggggggggggssssssssssssgg
       - gggggggggggggggggssssssssssssssg
       - gggggggggg..gggggsssssssssssssgg
-      - gggggggggggggggggsssssssssssssgg
+      - ggg.gggggggggggggsssssssssssssgg
       - ggggggggggggggggggsssssssssssggg
       - gggggggggggggggggggsssssssssgggg
       - ggggggggggggggggggggsssssssggggg
       - gggggggggggggggggggggggsgggggggg
+    mill-ridge:
       regions:
-        n:
-          name: 북쪽 꽃밭
-          battlefields:
-          - meadow-field-1
-          - meadow-field-2
-        s:
-          name: 남쪽 꽃밭
-          battlefields:
-          - meadow-field-3
-          - meadow-field-4
         g:
-          name: 초원과 길
           battlefields:
-          - meadow-field-5
-          - meadow-field-6
+          - mill-ridge-field-1
+          - mill-ridge-field-2
+          name: 풀 능선
+        p:
+          battlefields:
+          - mill-ridge-field-7
+          - mill-ridge-field-8
+          name: 능선길
+        r:
+          battlefields:
+          - mill-ridge-field-3
+          - mill-ridge-field-4
+          name: 바위 능선
+        v:
+          battlefields:
+          - mill-ridge-field-5
+          - mill-ridge-field-6
+          name: 자갈 자리
+      rows:
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - ggggggrrrrrrrrrggggggggggggggggg
+      - ggggrrrrrrppppppppprrrrrrrgggggg
+      - gggrrrrrrrrrrrrrrrppprrrrrrggggg
+      - gggrrrrrrrrrrrrrrrrrpprrrrrrgggg
+      - gggrrrrrrrrrrrrrrrrrrpprrrrrgggg
+      - gggrrrrrrrrrrrrrrrrrrrpprrrrgggg
+      - gggrrrrrrrrrrrrrrrrrrrrprrrrgggg
+      - ggggrrrrrrrrrrrrrrrrrrrpprrrgggg
+      - ggggggrrrrrrrgggggggrrrrprrrgggg
+      - gggggggggggggggggggggrrpprrrgggg
+      - gggggggggggggggggggggrpprrrrgggg
+      - gggggggggggggggggggggppprrrrgggg
+      - ggggggggggggggggppppppprrrrggggg
+      - gggggggggggggggpppgggrrrrrgggggg
+      - ggggggggggggggpppggggggggggggggg
+      - gggggggggggggpppgggggggggggggggg
+      - gggggggggggggpgggggggggggggggggg
+      - gggggvvvvvgggpggggvvvvvggggggggg
+      - ggggvvvvvvvggpppgvvvvvvvgggggggg
+      - ggggvvvvvvvgggpggvvvvvvvgggggggg
+      - ggggvvvvvvvgggpggvvvvvvvgggggggg
+      - gggggvvvvvggggpppgvvvvvggggggggg
+      - gggggggggggggggpppgggggggggggggg
+      - ggggggggggggggggpggggggggggggggg
+      - ggggggggggggggggpggggggggggggggg
+      - ggggggggggggggggpggggggggggggggg
+      - ggggggggggggggggpggggggggggggggg
+      - ggggggggggggggggppgggggggggggggg
     mist-lake:
+      regions:
+        g:
+          battlefields:
+          - mist-lake-field-5
+          - mist-lake-field-11
+          name: 육지 공터와 길
+        s:
+          battlefields:
+          - mist-lake-field-2
+          - mist-lake-field-7
+          name: 호숫가 갈대 지대
+        w:
+          battlefields:
+          - mist-lake-field-3
+          - mist-lake-field-8
+          name: 서쪽 수목 지대
       rows:
       - gwwwwwwwwwwwwggggggggggggss.....
       - wwwwwwwwwwwwwwggggggggggss......
@@ -1561,19 +918,662 @@ data:
       - wwwwwwwwwwwwwwwggggggggggggggggg
       - wwwwwwwwwwwwwwgggggggggggggggggg
       - wwwwwwwwwwwwwggggggggggggggggggg
+    moss-clearing:
       regions:
-        w:
-          name: 서쪽 수목 지대
-          battlefields:
-          - mist-lake-field-3
-          - mist-lake-field-8
-        s:
-          name: 호숫가 갈대 지대
-          battlefields:
-          - mist-lake-field-2
-          - mist-lake-field-7
         g:
-          name: 육지 공터와 길
           battlefields:
-          - mist-lake-field-5
-          - mist-lake-field-11
+          - moss-clearing-field-3
+          - moss-clearing-field-4
+          name: 풀 공터
+        m:
+          battlefields:
+          - moss-clearing-field-1
+          - moss-clearing-field-2
+          name: 이끼 숲
+        p:
+          battlefields:
+          - moss-clearing-field-5
+          - moss-clearing-field-6
+          name: 공터길
+      rows:
+      - mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+      - mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+      - mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+      - mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+      - mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+      - mmmmmmmmmgggggggmmmmmmmmmmmmmmmm
+      - mmmmmmmmggggmggggmmmmmmmmmmmmmmm
+      - mmmmmmmggmmmmmmmgmmmmmmmmmmmmmmm
+      - mmmmmmmggmmmmmmmgmmmmmmmmmmmmmmm
+      - mmmmmmmggmmmmgggggggmmmmmmmmmmmm
+      - mmmmmmmgmmmgggggggggggmmmmmmmmmm
+      - mmmmmmmgmmgggggggggggggmmmmmmmmm
+      - mmmmmmmgmmgggggggggggggmmmmmmmmm
+      - mmmmmmmgmggggmmmgmmmggggmmmmmmmm
+      - mmmmmmgggggggmmmgmmmggggmmmmmmmm
+      - mmmmmggggggggmmmgmmmggggmmmmmmmm
+      - mmmmmggmgggggmmgpmmmmmmmmmpppppp
+      - mmmmmgmmmgggggggppmmggggppppmmmm
+      - mmmmmmmmmgggggggmppppggppmmmmmmm
+      - mmmmmgggggggggmmmppmppppmmmmmmmm
+      - mmmmmmmgmgggggggmgpggggmmmmmmmmm
+      - mmmmmmmmmmggggggmgpggggmmmmmmmmm
+      - mmmmmmmmmmmgggggmgpgggmmmmmmmmmm
+      - mmmmmmmmmmmmmgggmgpgmmmmmmmmmmmm
+      - mmmmmmmmmmmmmmmmmmpmmmmmmmmmmmmm
+      - mmmmmmmmmmmmmmmmmppmmmmmmmmmmmmm
+      - mmmmmmmmmmmmmmmmppmmmmmmmmmmmmmm
+      - mmmmmmmmmmmmmmmmpmmmmmmmmmmmmmmm
+      - mmmmmmmmmmmmmmmmpmmmmmmmmmmmmmmm
+      - mmmmmmmmmmmmmmmmpmmmmmmmmmmmmmmm
+      - mmmmmmmmmmmmmmmmpmmmmmmmmmmmmmmm
+      - mmmmmmmmmmmmmmmmpmmmmmmmmmmmmmmm
+    old-boundary-gate:
+      regions:
+        g:
+          battlefields:
+          - old-boundary-gate-field-5
+          - old-boundary-gate-field-6
+          name: 폐허 주변 풀밭
+        p:
+          battlefields:
+          - old-boundary-gate-field-1
+          - old-boundary-gate-field-2
+          name: 경계문 길
+        r:
+          battlefields:
+          - old-boundary-gate-field-3
+          - old-boundary-gate-field-4
+          name: 경계석 지대
+      rows:
+      - ggggggggggggggggggggggggggrrrggg
+      - g.........ggggggggggggg.........
+      - '...........gggggggggggg.........'
+      - '...........ggggggggggg..........'
+      - '............gggggggggg..........'
+      - '............grprrggggg..........'
+      - '............grprrggggg..........'
+      - '........rrggrrpppggggg...rr.....'
+      - '.....grrrrg.rgppprrgg.gggrrg....'
+      - g.....rr....ggppprrgg...g.......
+      - ggg..........grpprgg....g......g
+      - ggggggg..grgggrpprgg..gggggg.ggg
+      - ggggggggrrrgggpppggggggggggggggg
+      - gggggggrrrrgggpprgggggggggggrggg
+      - gggggggrgrgggrpprggggrrggppppppr
+      - ggggggrrrrggrrppprrpppprrppppppr
+      - ggggggrrrgggrrpppppppprrrppppppp
+      - ggggggggggggggpppppppprrrggggggr
+      - ggg.....gggrggrrprrrrggggrrrgggg
+      - gg.......gggggrrprgggggggrrrgggg
+      - g.........gggggrppggggggrrrrgggg
+      - g.........gggggpppggggggrrrggggg
+      - '...........gggrpppgggggrrrrggggg'
+      - '...........ggrrpppgggggrrrgggggg'
+      - '...........gggrpppgggggggggggggg'
+      - g.....rgrgggggrpppgggggggggggggg
+      - g.....rrgggggggppprggggggggggggg
+      - gg...rrgggggggggrpprgggggggggggg
+      - ggg..gg.ggggggggrpprrggggggggggg
+      - ggggggggggggggggpppggggggggggggg
+      - ggggggggggggggggpppggggggggggggg
+      - gggggggggggggggrpppggggggggggggg
+    old-orchard:
+      regions:
+        g:
+          battlefields:
+          - old-orchard-field-5
+          - old-orchard-field-6
+          name: 과수원 풀밭
+        l:
+          battlefields:
+          - old-orchard-field-1
+          - old-orchard-field-2
+          name: 낙엽 과수원
+        m:
+          battlefields:
+          - old-orchard-field-3
+          - old-orchard-field-4
+          name: 이끼 과수원
+        p:
+          battlefields:
+          - old-orchard-field-7
+          - old-orchard-field-8
+          name: 과수원 길
+      rows:
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - ggmllllllllllllmgggmllllllllllll
+      - gggllllllmmmmmmgggggllllllllllll
+      - gglllllllmmmmmmlggglllllllllllll
+      - gggllllllmmllmmgggggllllllllllll
+      - gggllllllllmlllgggggllllllllllll
+      - ggglmmmmmlmmmmmlgggglmmmmmlmmmmm
+      - gggmmmmmmmmmgggmggggmmmlllmmmmmm
+      - ggllllmmmmmmggglgggllllllllllmmm
+      - ggglllgggmmmlllggggglllggglllggg
+      - gglllmmllmmmllllggglllllllllgglg
+      - ggggmmmglllglllgggggglllgggggggg
+      - glllmmmllllllllgggllllllmmlggggg
+      - glmlmlllmmmmlmgggggmlmlmmmlllmgm
+      - gggggggggggggggggggggggggggggggg
+      - pppppppppppppppppppppppppppppppp
+      - gggggggggggggggpppgggggggggggggg
+      - ggglllllllllllggpgggllllllllllll
+      - gggllllllmmmmmmgpggglllgggllllll
+      - gglllllllmmmmmmgpggllllgggllllll
+      - gglmmmmmmmmmmmmgpgmlmmmmmmmmmmmm
+      - gggmlllmmmlllmmgpgmmmmgmmmmlllmm
+      - gggllllllllllmmgpglmmmlmmmllllgg
+      - gggggglllgggmmmgpggmmmgmmmgggggg
+      - gglllllllmmmmmmgpggllllllllllggg
+      - ggglllgggmmmggggpggglllllllllggg
+      - gglllllllmmmmlggpgglllgglllllllg
+      - gmllmlmlllmmmllgpgmllmgmlllmlmlg
+      - gmmmlllllmmmmllgpgmmmgggggmlllmg
+      - glmmmllllllllllgpglmmmlgggllllmg
+      - ggmmmglllggglllgpggmmmgggggggggg
+    pebble-shore:
+      regions:
+        g:
+          battlefields:
+          - pebble-shore-field-8
+          - pebble-shore-field-14
+          name: 서쪽 풀밭
+        v:
+          battlefields:
+          - pebble-shore-field-1
+          - pebble-shore-field-2
+          name: 자갈 물가
+      rows:
+      - gggggggggggggggvvvvvv...........
+      - ggggggggggggggggvvvvv...........
+      - ggggggggggggggggvvvvvv..........
+      - gggggggggggggggggvvvvv..........
+      - gggggggggggggggggvvvv...........
+      - gggggggggggggggggvvv............
+      - gggggggggggggggggvvv............
+      - gggggggggggggggggvvv............
+      - gggggggggggggggggvvvv...........
+      - ggggggggggggggggvvvvv...........
+      - ggggggggggggggggvvvvv...........
+      - gggggggggggggggvvvvvvv..........
+      - gggggggggvvgggvvvvvvvv..........
+      - gggggggggvvvvvvvvvvvvvvv........
+      - gggggggggggvvvvvvvvvvvvvvvv.....
+      - ggggggggggggvvvvvvvvvvvvvvvvvv..
+      - ggggggggggggvvvvvvvvvvvvvvvvvvvv
+      - ggggggggggggvvvvvvvvvvvvvvvvvv..
+      - gggggggggggvvvvvvvvvvvvvvvv.....
+      - ggggggggvvvvvvvvvvvvvvvvv.......
+      - ggggggggvvvvvvvvvvvvvvvv........
+      - gggggggggvvvvvvvvvvvvvvvv.......
+      - gggggggggvvgggvvvvvvvvvvvv......
+      - ggggggggggggggggvvvvvvvvvv......
+      - gggggggggggggggggvvvvvvvvv......
+      - gggggggggggggggggvvvvvvvv.......
+      - gggggggggggggggggvvvvvvv........
+      - gggggggggggggggggvvvvvv.........
+      - gggggggggggggggggvvvvv..........
+      - gggggggggggggggggvvvv...........
+      - gggggggggggggggggvvvv...........
+      - ggggggggggggggggvvvvv...........
+    reed-crossing:
+      regions:
+        p:
+          battlefields:
+          - reed-crossing-field-3
+          - reed-crossing-field-4
+          name: 갈대길
+        u:
+          battlefields:
+          - reed-crossing-field-1
+          - reed-crossing-field-2
+          name: 갈대 진흙 지대
+      rows:
+      - '...........uuuuuuuuuuuuuuuuuuuuu'
+      - '............uuuuuuuuuuuuuuuuuuuu'
+      - '.............uuuuuuuuuuuuuuuuuuu'
+      - '..............uuuuuuuuuuuuuuuuuu'
+      - '..............uuuuuuuuuuuuuuuuuu'
+      - '.............uuuuuuuuuuuuuuuuuuu'
+      - '............uuuuuuuuuuuuuuuuuuuu'
+      - '............uuuuuuuuuuuuuuuuuuuu'
+      - '............uuuuuuuuuuuuuuuuuuuu'
+      - '.............uuuuuuuuuuuuuuuuuuu'
+      - '...............uuuuuuuuuuuuuuuuu'
+      - '...............uuuuuuuuuuuuuuuuu'
+      - '..............uuuuuuuuuuuuuuuuuu'
+      - '..............uuuuupppppppuuuuuu'
+      - '.............uuuupppppppppppuuuu'
+      - u...........uuuupppppppppppppppp
+      - uu.........uuuupppppuuuuuppppppp
+      - uuuu.....uuuuuppppuuuuuuuuuppppp
+      - uuuuuuuuuuuuuupppuuuuu....uuuuuu
+      - uuuuuuuuuuuuuppppuuuu.......uuuu
+      - uuuuuuuuuuuuupppuuuu...........u
+      - uuuuuuuuuuuuupppuuu.............
+      - uuuuuuuuuuuuppppuuuuu...........
+      - uuuuuuuuuuuupppuuuuuuu..........
+      - uuuuuuuuuuuupppuuuuuuu..........
+      - uuuuuuuuuuuuuppuuuuuuu..........
+      - uuuuuuuuuuuuupppuuuuu...........
+      - uuuuuuuuuuuuupppuu..............
+      - uuuuuuuuuuuuuupppuu.............
+      - uuuuuuuuuuuuuupppuu.............
+      - uuuuuuuuuuuuuuppppuu............
+      - uuuuuuuuuuuuuuupppuuu...........
+    root-trail:
+      regions:
+        l:
+          battlefields:
+          - root-trail-field-3
+          - root-trail-field-4
+          name: 낙엽 지대
+        m:
+          battlefields:
+          - root-trail-field-1
+          - root-trail-field-2
+          name: 이끼 숲
+        p:
+          battlefields:
+          - root-trail-field-5
+          - root-trail-field-6
+          name: 숲 오솔길
+      rows:
+      - mmmmmmmmmmmmmmmlplmmmmmmmmmmmmmm
+      - mmmmmmmmmmmmmmmlplmmmmmmmmmmmmmm
+      - mmmmmmmlllmmmmmlpllmmmmmmmmmmmmm
+      - mmmmmmmlllmmmmmlpplmmmlllmmmmmmm
+      - mmmmmmmlllmmmmmllplmmmlllmmmmmmm
+      - mmmmmmmlllmmmmmllplmmmllllmmmmmm
+      - mmmmmmmlllmmmmlllplmmmmlllmmmmmm
+      - mmmmmmmlllmmmmlllplmmmmlllmmmmmm
+      - mmmmmmmmmmmmmmlllplmmmmlllmmmmmm
+      - mmmmmmmmmmmmmmmllplmmmmlllmmmmmm
+      - mmmmmmmmmmmmmmmllplmmmmlllmmmmmm
+      - mmmmmmmmmmmmmmlllplmmmmmmmmmmmmm
+      - mmmmmmmlllmmmmlllplmmmmmmmmmmmmm
+      - mmmmmmmlllmmmmmmmpmmmmmmmmmmmmmm
+      - mmmmmmmlllmmmmmmmpmmmmmmmmmmmmmm
+      - mmmmmmmmmmmmmmmmmpmmmmmlllmmmmmm
+      - mmmmmmlllmmmmmmmppmmmmmlllmmmmmm
+      - mmmmmmlllmmmmmmmppmmmmmlllmmmmmm
+      - mmmmmmllllmmmmmmpmmmmmlllmmmmmmm
+      - mmmmmmmlllmmmmmmpmmmmmlllmmmmmmm
+      - mmmmmmmlllmmmmmlplmmmmllllmmmmmm
+      - mmmmmmmlllmmmmmlplmmmmmlllmmmmmm
+      - mmmmmmmlllmmmmmlplmmmmmlllmmmmmm
+      - mmmmmmllllmmmmllplmmmmmlllmmmmmm
+      - mmmmmmlllmmmmmllplmmmmmlllmmmmmm
+      - mmmmmmllllmmmmllplmmmmllllmmmmmm
+      - mmmmmmmlllmmmmllplmmmmlllmmmmmmm
+      - mmmmmmllllmmmmllplmmmmllllmmmmmm
+      - mmmmmmlllmmmmmllplmmmmmlllmmmmmm
+      - mmmmmmlllmmmmmmlplmmmmmlllmmmmmm
+      - mmmmmmmmmmmmmmmlplmmmmmmmmmmmmmm
+      - mmmmmmmmmmmmmmmlplmmmmmmmmmmmmmm
+    salt-flat:
+      regions:
+        p:
+          battlefields:
+          - salt-flat-field-3
+          - salt-flat-field-5
+          name: 소금벌 길
+        v:
+          battlefields:
+          - salt-flat-field-1
+          - salt-flat-field-2
+          name: 소금 평지
+      rows:
+      - vvvvvvvvvvvvvvvvvvvvvvvv........
+      - vvvvvvvvvvvvvvvvvvvvvvvvv.......
+      - vvvvvvvvvvvvvvvvvvvvvvvvvv......
+      - vvvvvvvvvvvvvvvvvvvvvvvvvvv.....
+      - vvvvvvvvvvvvvvvvvvvvvvvvvv......
+      - vvvvvvvvvvvvvvvvvvvvvvvvvv......
+      - vvvvvvvvvvvvvvvvvvvvvvvvv.......
+      - vvvvvvvvvvvvvvvvvvvvvvvvv.......
+      - vvvvvvvvvvvvvvvvvvvvvvvv........
+      - vvvvvvvvvvvvvvvvvvvvvvv.........
+      - vvvvvvvvvvvvvvvvvvvvvv..........
+      - vvvvvvvvvvvvvvvvvvvvvvv.........
+      - vvvvvvvvvvvvvvvvvvvvvvvv........
+      - vvvvvvvvvvvvvvvvvvvvvvv.........
+      - vvvvvvvvvvvvvvvvvvvvvv..........
+      - vvvvvvvvvvvvvvvvvvvvv...........
+      - vvvvvvvvvvvvvvvvpvvvv...........
+      - vvvvvvvvvvvvvvvvpvvvvv..........
+      - vvvvvvvvvvvvvvvvpvvvvvv.........
+      - vvvvvvvvvvvvvvvvpvvvvvvv........
+      - vvvvvvvvvvvvvvvvpvvvvvvvv.......
+      - vvvvvvvvvvvvvvvvpvvvvvvvvv......
+      - vvvvvvvvvvvvvvvvpvvvvvvvvv......
+      - vvvvpppppppppppppvvvvvvvvv......
+      - vvvvpvvvvvvvvvvvvvvvvvvv........
+      - vvvvpvvvvvvvvvvvvvvvvvv.........
+      - vvvvpvvvvvvvvvvvvvvvvvvv........
+      - vvvvpvvvvvvvvvvvvvvvvvvvv.......
+      - vvvvpvvvvvvvvvvvvvvvvvvvv.......
+      - vvvvpvvvvvvvvvvvvvvvvvvv........
+      - vvvvpvvvvvvvvvvvvvvvvvvvv.......
+      - vvvvpvvvvvvvvvvvvvvvvvvv........
+    silver-marsh:
+      regions:
+        p:
+          battlefields:
+          - silver-marsh-field-5
+          - silver-marsh-field-6
+          name: 습지길
+        r:
+          battlefields:
+          - silver-marsh-field-1
+          - silver-marsh-field-2
+          name: 갈대 지대
+        u:
+          battlefields:
+          - silver-marsh-field-3
+          - silver-marsh-field-4
+          name: 진흙 지대
+      rows:
+      - rrrrrrrrrrrrrrrrprrrrrrrrrrrrrrr
+      - rrrrrrrrrrrrrrrrprrrrrrrrrrrrrrr
+      - rrrrrrrrrrrrrrrrprrrrruuurrrrrrr
+      - rrrrruuurrrrrrrpprruuuuuu...rrrr
+      - rrruuuuuuurrrrrprruuuuuu....urrr
+      - rru.....uuurrrrpruuuuuu.....uurr
+      - ru.........urrrpruuuuuuuu...uurr
+      - ru..........rrrpruuuuu.....uuurr
+      - ruu...uu....rrrprruuuu.....uurrr
+      - rruuuuuu...rrrrprrruuu....uurrrr
+      - rrruuuuuuurrrrrprrrrrr...rrrrrrr
+      - rrrrruuurrrrrrrprrrrrrrrrrrrrrrr
+      - rrrrrrrrrrrrrrrprrrrrrruuurrrrrr
+      - rrrrrrrrrrrrrrrpprrrrruu..urrrrr
+      - rrrrrrrrrrrrrrrrprrrruuu...urrrr
+      - rrrpppppprrrrrrrprrrruuu...urrrr
+      - pppprrrrprrrrrppprrrruuu...urrrr
+      - rrrrrrrrppppppprprrrrruu...rrrrr
+      - rrrrrrruuurrrrrrprrrrrru...rrrrr
+      - rrrruuuuuuuuurrrprrrrrruu.uurrrr
+      - rrruuuuuuuuuuurrpprrrru....uurrr
+      - rrruuu.uu..uuurrrprrrr.....uurrr
+      - rruu...uu...uuurrprrrr.....uurrr
+      - rru.........uuurrprrruu.....uurr
+      - rru.........uuurrprrruuuu...uurr
+      - rrr........uuurrrprrruu.uu..uurr
+      - rrru.....uuuuurrrprrrruu.....rrr
+      - rrrruuuuuuuuurrrrprrrruu.....rrr
+      - rrrrrrruuurrrrrrrprrrruuu...urrr
+      - rrrrrrrrrrrrrrrrpprrrrruuuuurrrr
+      - rrrrrrrrrrrrrrrrprrrrrrruuurrrrr
+      - rrrrrrrrrrrrrrrrprrrrrrrrrrrrrrr
+    wind-hills:
+      regions:
+        g:
+          battlefields:
+          - wind-hills-field-1
+          - wind-hills-field-2
+          name: 바람 구릉
+        p:
+          battlefields:
+          - wind-hills-field-3
+          - wind-hills-field-4
+          name: 구릉길
+      rows:
+      - ggggggggggggggggpggggggggggggggg
+      - ggggggggggggggggpggggggggggggggg
+      - ggggggggggggggggpggggggggggggggg
+      - ggggggggggggggpppggggggggggggggg
+      - ggggggggggggggpggggggggggggggggg
+      - ggggggggggggggpgggggggg.gggggggg
+      - ggggggggggggggpggggggggggggggggg
+      - ggggggggggggggpggggggggggggggggg
+      - ggggggggggggggpggggggggggggggggg
+      - ggggggg.ggggggpgggggg.gggggggggg
+      - ggggggggggggggpggggggggggggggggg
+      - ggggggggggggggpppggggggggggggggg
+      - ggggggggggggggggpggggggggggggggg
+      - ggggggggggggggggpggggggggggggggg
+      - gggggggggg.gggggpggggggggggggggg
+      - ggggggggggggggggpggggggggggggggg
+      - ggggggggggggggggpggggggggggggggg
+      - ggggggggggggggggpggggggggggggggg
+      - ggggggggggggggggpggggggggggggggg
+      - ggggggggggggggggpggggggggggggggg
+      - ggggggggggggggggpggggggggggggggg
+      - ggggggggggggggggpggggggggggggggg
+      - ggggggggggggggggpggggggggggggggg
+      - ggggggggggggggggpggggggg.ggggggg
+      - ggggggggggggggggpggggggggggggggg
+      - ggggggggggggggggpggggggggggggggg
+      - ggggggggggggggggpggggg.ggggggggg
+      - ggggggggggggggggpggggggggggggggg
+      - ggggggggggggggggpggggggggggggggg
+      - ggggggggggggggggpggggggggggggggg
+      - ggggggggggggggggpggggggggggggggg
+      - ggggggggggggggggpggggggggggggggg
+    windrow-road:
+      regions:
+        g:
+          battlefields:
+          - windrow-road-field-1
+          - windrow-road-field-2
+          name: 이삭밭
+        p:
+          battlefields:
+          - windrow-road-field-3
+          - windrow-road-field-4
+          name: 이삭밭 길
+      rows:
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggppppppggggg
+      - gggggggggggggggggggppppppppppggg
+      - ggggggggggggggggpppppppppppppppg
+      - pggggggggggggggppppppggggggppppp
+      - pppggggggggggppppppggggggggggppp
+      - pppppggggggpppppppgggggggggggggp
+      - gppppppppppppppgpggggggggggggggg
+      - gggppppppppppggggggggggggggggggg
+      - gggggppppppggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+  maps:
+    ash-edge: ashland
+    boar-ridge: mountain
+    brine-bank: shore
+    broken-quarry: quarry
+    cinder-path: ashland
+    clover-bank: grassland
+    crystal-cut: quarry
+    dawn-overlook: mountain
+    dry-creek: dryland
+    granary-flats: farmland
+    grove: forest
+    lantern-wood: forest
+    meadow: grassland
+    mill-ridge: mountain
+    mist-lake: wetland
+    moss-clearing: forest
+    old-boundary-gate: quarry
+    old-orchard: forest
+    pebble-shore: shore
+    reed-crossing: wetland
+    root-trail: forest
+    salt-flat: shore
+    silver-marsh: wetland
+    wind-hills: mountain
+    windrow-road: farmland
+  terrains:
+    ashland:
+      allowedCodes:
+      - a
+      - v
+      - b
+      - y
+      - g
+      - s
+      - H
+      battlefields:
+      - ashland-basic-1
+      - ashland-basic-2
+      - ashland-basic-3
+      maximumElevation: 1
+      name: 잿빛 지대
+    desert:
+      allowedCodes:
+      - v
+      - R
+      - b
+      battlefields:
+      - desert-basic-1
+      - desert-basic-2
+      - desert-basic-3
+      maximumElevation: 1
+      name: 사막
+    dryland:
+      allowedCodes:
+      - R
+      - v
+      - b
+      - H
+      battlefields:
+      - dryland-basic-1
+      - dryland-basic-2
+      - dryland-basic-3
+      maximumElevation: 1
+      name: 건조지
+    farmland:
+      allowedCodes:
+      - D
+      - E
+      - b
+      - g
+      - H
+      - F
+      battlefields:
+      - farmland-basic-1
+      - farmland-basic-2
+      - farmland-basic-3
+      maximumElevation: 0
+      name: 농경지
+    forest:
+      allowedCodes:
+      - l
+      - m
+      - b
+      - t
+      - y
+      - H
+      - g
+      battlefields:
+      - forest-basic-1
+      - forest-basic-2
+      - forest-basic-3
+      maximumElevation: 1
+      name: 숲
+    grassland:
+      allowedCodes:
+      - g
+      - f
+      - b
+      - t
+      - y
+      - B
+      - H
+      - E
+      battlefields:
+      - grassland-basic-1
+      - grassland-basic-2
+      - grassland-basic-3
+      maximumElevation: 1
+      name: 초원
+    mountain:
+      allowedCodes:
+      - B
+      - s
+      - b
+      - H
+      - C
+      - v
+      - A
+      - J
+      - R
+      - g
+      - l
+      battlefields:
+      - mountain-basic-1
+      - mountain-basic-2
+      - mountain-basic-3
+      maximumElevation: 3
+      name: 산악·구릉
+    quarry:
+      allowedCodes:
+      - R
+      - I
+      - K
+      - J
+      - b
+      - c
+      - v
+      - s
+      - g
+      - m
+      battlefields:
+      - quarry-basic-1
+      - quarry-basic-2
+      - quarry-basic-3
+      maximumElevation: 3
+      name: 채석장
+    shore:
+      allowedCodes:
+      - v
+      - u
+      - h
+      - b
+      - t
+      - g
+      battlefields:
+      - shore-basic-1
+      - shore-basic-2
+      - shore-basic-3
+      maximumElevation: 0
+      name: 물가·염습지
+    wetland:
+      allowedCodes:
+      - u
+      - e
+      - h
+      - b
+      - g
+      - t
+      - y
+      - H
+      battlefields:
+      - wetland-basic-1
+      - wetland-basic-2
+      - wetland-basic-3
+      maximumElevation: 0
+      name: 습지
+  version: 1
+managementId: config.battlefield-encounters
