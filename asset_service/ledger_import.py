@@ -79,6 +79,28 @@ def resolve_version_source(current_repository_root, current_source_path, current
     return current_archive_name
 
 
+def retired_sprite_images(tables):
+    """이미지와 모든 시트가 폐기되고 동작 연결도 해제된 버전만 원본 검사에서 제외한다."""
+    bindings = {tuple(row[3:5]) for row in tables.get('sprite_action_bindings', {}).values()}
+    retired_images, retired_sheets = set(), set()
+    for key, row in tables.get('asset_registrations', {}).items():
+        data = row[3]
+        if data['source'].get('lifecycle_status') != 'retired':
+            continue
+        if 'image' in data:
+            retired_images.add(key)
+        if 'sheet' in data:
+            retired_sheets.add(tuple(data['sheet']))
+    candidates, required = set(), set()
+    for key, sheet in tables['sprite_sheet_versions'].items():
+        image = tuple(sheet[2:4])
+        if key in retired_sheets and key not in bindings:
+            candidates.add(image)
+        else:
+            required.add(image)
+    return (candidates & retired_images) - required
+
+
 def collect_source_hashes(current_repository_root, current_table_records, *, pending_publish=False):
     # 같은 관리 ID와 경로의 이전 버전은 메타데이터만 보존한다.
     images = current_table_records['image_versions']
@@ -86,7 +108,10 @@ def collect_source_hashes(current_repository_root, current_table_records, *, pen
                   if 'image' in row[3] and key in images}
     active_paths = {(key[0], images[key][2]) for key in registered}
     current_source_hashes = {}
+    retired = retired_sprite_images(current_table_records)
     for key, current_image_record in images.items():
+        if key in retired:
+            continue
         current_image_seed = ContentImageSeed.model_validate(dict(zip(
             ('imageId','version','path','sha256','width','height','publishedPath'), current_image_record, strict=True)))
         if key not in registered and (current_image_seed.imageId, current_image_seed.path) in active_paths:

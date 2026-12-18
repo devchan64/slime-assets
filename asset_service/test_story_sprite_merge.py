@@ -82,6 +82,21 @@ class StorySpriteMergeTests(unittest.TestCase):
                 self.assertEqual(inputs[archive], archived)
                 self.assertEqual(inputs[path], expected)
 
+    def test_retired_sprite_still_required_when_bound_or_shared(self):
+        from asset_service.ledger_import import retired_sprite_images
+        image, sheet = ('img', 'v1'), ('actor.field', 'v1')
+        source = {'lifecycle_status': 'retired'}
+        tables = {TABLE: {image: [*image, 'owner', dict(image='dimensions', source=source)],
+                          ('meta', 'v1'): ['meta', 'v1', 'owner', dict(sheet=list(sheet), source=source)]},
+                  'sprite_sheet_versions': {sheet: [*sheet, *image]},
+                  'sprite_action_bindings': {}}
+        self.assertEqual(retired_sprite_images(tables), {image})
+        tables['sprite_action_bindings'][1] = ['actor', 'story', 'walk', *sheet]
+        self.assertFalse(retired_sprite_images(tables))
+        tables['sprite_action_bindings'].clear()
+        tables['sprite_sheet_versions']['other', 'v1'] = ['other', 'v1', *image]
+        self.assertFalse(retired_sprite_images(tables))
+
     def test_only_registered_sprite_png_is_required(self):
         from hashlib import sha256
         from struct import pack

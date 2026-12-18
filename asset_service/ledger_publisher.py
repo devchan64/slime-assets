@@ -194,7 +194,7 @@ def export_committed_tables(current_connection_factory, current_repository_root)
                 from asset_service.ledger_import import collect_source_hashes, verify_sprite_tables
                 from asset_service.table_ledger import IMMUTABLE_TABLE_NAMES
                 current_source_tables = {current_table_name:read_public_table(current_database_connection,current_table_name)
-                    for current_table_name in IMMUTABLE_TABLE_NAMES | {'effect_assets', TABLE}}
+                    for current_table_name in IMMUTABLE_TABLE_NAMES | {'effect_assets', 'sprite_action_bindings', TABLE}}
                 collect_source_hashes(current_repository_root,current_source_tables)
                 verify_sprite_tables(current_repository_root,current_source_tables)
             if dev_ledger_enabled():
