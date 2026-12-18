@@ -8,6 +8,13 @@ image_versions:
     - image_height
     - published_path
   rows:
+    - - sprite.image.characters.yuna.idle.v1
+      - v1
+      - assets/characters/yuna/animations/idle/idle-v1.png
+      - b09ac54c861a8271ed192d3f2944e9ca6d4dc89436ea13ba8067714e98142398
+      - 1280
+      - 768
+      - /registered-assets/assets/characters/yuna/animations/idle/idle-v1.png
     - - sprite.image.characters.yuna.walk.v1
       - v1-edit-2026-12-15_22-23-29-fdd05fed
       - assets/characters/yuna/animations/walk/walk-v1.png
@@ -31,13 +38,13 @@ sprite_action_bindings:
     - - yuna
       - story
       - idle
-      - character.yuna.walk
-      - v1.edit-2026-12-15_22-23-29-fdd05fed
-      - walk.down_right
+      - character.yuna.idle
+      - v1
+      - idle.down_right
       - 6
-      - '656'
+      - '253'
       - '1'
-      - 0
+      - null
     - - yuna
       - story
       - walk
@@ -57,6 +64,96 @@ sprite_clip_frames:
     - frame_id
     - duration_ms
   rows:
+    - - character.yuna.idle
+      - v1
+      - idle.down_right
+      - 0
+      - frame.0
+      - 167
+    - - character.yuna.idle
+      - v1
+      - idle.down_right
+      - 1
+      - frame.1
+      - 166
+    - - character.yuna.idle
+      - v1
+      - idle.down_right
+      - 2
+      - frame.2
+      - 167
+    - - character.yuna.idle
+      - v1
+      - idle.down_right
+      - 3
+      - frame.3
+      - 167
+    - - character.yuna.idle
+      - v1
+      - idle.down_right
+      - 4
+      - frame.4
+      - 166
+    - - character.yuna.idle
+      - v1
+      - idle.down_right
+      - 5
+      - frame.5
+      - 167
+    - - character.yuna.idle
+      - v1
+      - idle.down_right
+      - 6
+      - frame.6
+      - 167
+    - - character.yuna.idle
+      - v1
+      - idle.down_right
+      - 7
+      - frame.7
+      - 166
+    - - character.yuna.idle
+      - v1
+      - idle.down_right
+      - 8
+      - frame.8
+      - 167
+    - - character.yuna.idle
+      - v1
+      - idle.down_right
+      - 9
+      - frame.9
+      - 167
+    - - character.yuna.idle
+      - v1
+      - idle.down_right
+      - 10
+      - frame.10
+      - 166
+    - - character.yuna.idle
+      - v1
+      - idle.down_right
+      - 11
+      - frame.11
+      - 167
+    - - character.yuna.idle
+      - v1
+      - idle.down_right
+      - 12
+      - frame.12
+      - 167
+    - - character.yuna.idle
+      - v1
+      - idle.down_right
+      - 13
+      - frame.13
+      - 166
+    - - character.yuna.idle
+      - v1
+      - idle.down_right
+      - 14
+      - frame.14
+      - 167
     - - character.yuna.walk
       - v1.edit-2026-12-15_22-23-29-fdd05fed
       - walk.down_right
@@ -164,6 +261,14 @@ sprite_clips:
     - loop
     - next_clip_id
   rows:
+    - - character.yuna.idle
+      - v1
+      - idle.down_right
+      - 0
+      - idle
+      - down_right
+      - true
+      - null
     - - character.yuna.walk
       - v1.edit-2026-12-15_22-23-29-fdd05fed
       - walk.down_right
@@ -185,6 +290,156 @@ sprite_frames:
     - anchor_x
     - anchor_y
   rows:
+    - - character.yuna.idle
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '129'
+      - '254'
+    - - character.yuna.idle
+      - v1
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '129'
+      - '254'
+    - - character.yuna.idle
+      - v1
+      - frame.10
+      - 10
+      - 0
+      - 512
+      - 256
+      - 256
+      - '129'
+      - '254'
+    - - character.yuna.idle
+      - v1
+      - frame.11
+      - 11
+      - 256
+      - 512
+      - 256
+      - 256
+      - '129'
+      - '254'
+    - - character.yuna.idle
+      - v1
+      - frame.12
+      - 12
+      - 512
+      - 512
+      - 256
+      - 256
+      - '129'
+      - '254'
+    - - character.yuna.idle
+      - v1
+      - frame.13
+      - 13
+      - 768
+      - 512
+      - 256
+      - 256
+      - '129'
+      - '254'
+    - - character.yuna.idle
+      - v1
+      - frame.14
+      - 14
+      - 1024
+      - 512
+      - 256
+      - 256
+      - '129'
+      - '254'
+    - - character.yuna.idle
+      - v1
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '129'
+      - '254'
+    - - character.yuna.idle
+      - v1
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '129'
+      - '254'
+    - - character.yuna.idle
+      - v1
+      - frame.4
+      - 4
+      - 1024
+      - 0
+      - 256
+      - 256
+      - '129'
+      - '254'
+    - - character.yuna.idle
+      - v1
+      - frame.5
+      - 5
+      - 0
+      - 256
+      - 256
+      - 256
+      - '129'
+      - '254'
+    - - character.yuna.idle
+      - v1
+      - frame.6
+      - 6
+      - 256
+      - 256
+      - 256
+      - 256
+      - '129'
+      - '254'
+    - - character.yuna.idle
+      - v1
+      - frame.7
+      - 7
+      - 512
+      - 256
+      - 256
+      - 256
+      - '129'
+      - '254'
+    - - character.yuna.idle
+      - v1
+      - frame.8
+      - 8
+      - 768
+      - 256
+      - 256
+      - 256
+      - '129'
+      - '254'
+    - - character.yuna.idle
+      - v1
+      - frame.9
+      - 9
+      - 1024
+      - 256
+      - 256
+      - 256
+      - '129'
+      - '254'
     - - character.yuna.walk
       - v1.edit-2026-12-15_22-23-29-fdd05fed
       - down_right.0
@@ -380,6 +635,32 @@ sprite_sheet_versions:
     - fps
     - has_markers
   rows:
+    - - character.yuna.idle
+      - v1
+      - sprite.image.characters.yuna.idle.v1
+      - v1
+      - assets/characters/yuna/animations/idle/idle-v1.animation.json
+      - expectedBinding:
+        - yuna
+        - story
+        - idle
+        - character.yuna.walk
+        - v1.edit-2026-12-15_22-23-29-fdd05fed
+        - walk.down_right
+        - 6
+        - '656'
+        - '1'
+        - 0
+        referenceBodyHeight: 253
+        replaceBinding:
+        - yuna
+        - story
+        - idle
+        source: slime-workflow
+      - 3070e671d21aa5c5e50fb8d8c71f903d309be00d598459936bdb7408c97f6865
+      - c798913d560d2da1e6c743e3206920f35c208de317b989de7707c31586a81202
+      - 6
+      - false
     - - character.yuna.walk
       - v1.edit-2026-12-15_22-23-29-fdd05fed
       - sprite.image.characters.yuna.walk.v1
@@ -418,6 +699,13 @@ sprite_sheet_versions:
       - 6
       - true
 registrations:
+- managementId: sprite.animation.characters.yuna.idle.v1
+  sheet:
+  - character.yuna.idle
+  - v1
+  source:
+    repository: slime-workflow
+  version: v1
 - managementId: sprite.animation.characters.yuna.walk.v1
   sheet:
   - character.yuna.walk
@@ -427,6 +715,11 @@ registrations:
     path: baseline/npc/yuna/character-yuna-field-walk-quarter-512x768-v1.png
     repository: slime-workflow
   version: v1-edit-2026-12-15_22-23-29-fdd05fed
+- image: original
+  managementId: sprite.image.characters.yuna.idle.v1
+  source:
+    repository: slime-workflow
+  version: v1
 - image: dimensions
   managementId: sprite.image.characters.yuna.walk.v1
   source:
