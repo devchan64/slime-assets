@@ -32,3 +32,18 @@ class LedgerSourceBoundaryTests(unittest.TestCase):
             current_source_path.symlink_to(current_external_path)
             with current_test_case.assertRaisesRegex(ValueError, '일반 파일'):
                 current_ledger_source.read_ledger_document('ledger.yaml')
+
+
+class RepositoryLedgerTests(unittest.TestCase):
+    def test_repository_ledger_hashes_and_sources(self):
+        """DB 연결 없이 작업 트리의 원장 파일·테이블·등록부를 함께 검증한다."""
+        from asset_service.ledger_publisher import ledger_file_hashes, verify_ledger_tree
+        from asset_service.registrations import read_catalog
+        from asset_service.table_ledger import load_actor_tables, read_ledger_manifest
+
+        current_repository_root = Path(__file__).resolve().parents[1]
+        current_ledger_root = current_repository_root / 'ledger'
+        current_table_descriptors = read_ledger_manifest(current_ledger_root)
+        verify_ledger_tree(current_ledger_root, ledger_file_hashes(current_table_descriptors))
+        load_actor_tables(current_ledger_root, current_table_descriptors)
+        read_catalog(current_repository_root)
