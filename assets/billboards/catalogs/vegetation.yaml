@@ -421,12 +421,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 탄화 그루터기와 새순 · 고사목·산불 및 쇠퇴 흔적
@@ -458,6 +458,9 @@ billboards:
     shadowScaleY: 1.0
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 42.06
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -483,13 +486,13 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 누운 몸통과 뿌리가 닿는 방향으로 낮고 긴 접지 그림자가 어울린다. 열·행 점유 수가 다르면 둥근 직사각형을
         해당 지면 축으로 투영한다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 분해 버섯이 붙은 탄 고목 · 숲 바닥 잔해
@@ -521,6 +524,9 @@ billboards:
     shadowScaleY: 0.71
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 38.0
     size_variant: 기본 변형
     occupied_tile_count: 2
@@ -552,12 +558,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 열매 관목 · 관목·경계 식생
@@ -589,6 +595,9 @@ billboards:
     shadowScaleY: 0.81
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 43.82
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -614,12 +623,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 열매 관목 · vegetation
@@ -651,6 +660,9 @@ billboards:
     shadowScaleY: 0.61
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 46.405
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -678,12 +690,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 열매 관목 · vegetation
@@ -715,6 +727,9 @@ billboards:
     shadowScaleY: 1.0
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 42.28
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -754,12 +769,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 열매 관목 · vegetation
@@ -791,6 +806,9 @@ billboards:
     shadowScaleY: 0.99
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 62.78
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -816,12 +834,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 가시 덤불 · 관목·경계 식생
@@ -853,6 +871,9 @@ billboards:
     shadowScaleY: 0.8
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 33.845
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -878,12 +899,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 가시 덤불 · 관목·경계 식생
@@ -915,6 +936,9 @@ billboards:
     shadowScaleY: 1.0
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 41.015
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -940,12 +964,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 염생 관목 · 관목·경계 식생
@@ -977,6 +1001,9 @@ billboards:
     shadowScaleY: 0.76
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 32.815
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -1010,12 +1037,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 줄기·밑동에 접지 그림자를 둔다. 수관 크기의 검은 원이나 긴 투사 그림자를 접지 그림자로 대신하지 않는다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 재에 묻힌 고사목 · 고사목·산불 및 쇠퇴 흔적
@@ -1047,6 +1074,9 @@ billboards:
     shadowScaleY: 0.71
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 43.5
     size_variant: 기본 변형
     occupied_tile_count: 2
@@ -1078,12 +1108,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 단단한 밑면 아래 중심은 조금 진하고 가장자리는 부드럽게 표현한다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 갈라진 그루터기 · 고사목·산불 및 쇠퇴 흔적
@@ -1115,6 +1145,9 @@ billboards:
     shadowScaleY: 0.74
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 47.265
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -1142,12 +1175,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 줄기 군락 밑에 작고 옅은 접지 그림자를 둔다. 잎 전체를 검은 원으로 채우지 않는다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 토끼풀 토끼굴 둔덕 · 낮은 식생·회복 식생
@@ -1179,6 +1212,9 @@ billboards:
     shadowScaleY: 0.81
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 61.015
     size_variant: 기본 변형
     occupied_tile_count: 4
@@ -1236,13 +1272,13 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 누운 몸통과 뿌리가 닿는 방향으로 낮고 긴 접지 그림자가 어울린다. 열·행 점유 수가 다르면 둥근 직사각형을
         해당 지면 축으로 투영한다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 마른 가지 · 숲 바닥 잔해
@@ -1274,6 +1310,9 @@ billboards:
     shadowScaleY: 0.91
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 42.89
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -1301,12 +1340,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 마른 관목 · 관목·경계 식생
@@ -1338,6 +1377,9 @@ billboards:
     shadowScaleY: 0.64
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 67.905
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -1363,12 +1405,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 마른 관목 · 관목·경계 식생
@@ -1400,6 +1442,9 @@ billboards:
     shadowScaleY: 0.67
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 65.985
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -1441,12 +1486,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 떨어진 사과 · debris
@@ -1478,6 +1523,9 @@ billboards:
     shadowScaleY: 0.63
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 27.345
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -1493,13 +1541,13 @@ billboards:
     basis: 생성 이미지 육안 검수. 게임 접지와 점유 규격은 미검증.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-tile-length-v3
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 누운 몸통과 뿌리가 닿는 방향으로 낮고 긴 접지 그림자가 어울린다. 열·행 점유 수가 다르면 둥근 직사각형을
         해당 지면 축으로 투영한다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 모든 점유 형태에 타일 열·행 축을 따르는 둥근 직사각형. 공용 속성
-        shadowOffsetColumn/Row와 shadowScaleX/Y로 위치·크기를 조절한다. 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 짧게 부러진 가지 잔해
@@ -1534,6 +1582,9 @@ billboards:
     shadowScaleY: 1.0
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 37.5
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -1552,12 +1603,12 @@ billboards:
     basis: 생성 이미지 육안 검수. 게임 접지와 점유 규격은 미검증.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-tile-length-v3
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 모든 점유 형태에 타일 열·행 축을 따르는 둥근 직사각형. 공용 속성
-        shadowOffsetColumn/Row와 shadowScaleX/Y로 위치·크기를 조절한다. 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 납작한 부후목 잔해
@@ -1588,6 +1639,9 @@ billboards:
     shadowScaleY: 1.0
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 21.0
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -1606,12 +1660,12 @@ billboards:
     basis: 생성 이미지 육안 검수. 게임 접지와 점유 규격은 미검증.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-tile-length-v3
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 모든 점유 형태에 타일 열·행 축을 따르는 둥근 직사각형. 공용 속성
-        shadowOffsetColumn/Row와 shadowScaleX/Y로 위치·크기를 조절한다. 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 굵은 파단 가지 잔해
@@ -1642,6 +1696,9 @@ billboards:
     shadowScaleY: 1.0
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 26.5
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -1660,13 +1717,13 @@ billboards:
     basis: 생성 이미지 육안 검수. 게임 접지와 점유 규격은 미검증.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-tile-length-v3
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 누운 몸통과 뿌리가 닿는 방향으로 낮고 긴 접지 그림자가 어울린다. 열·행 점유 수가 다르면 둥근 직사각형을
         해당 지면 축으로 투영한다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 모든 점유 형태에 타일 열·행 축을 따르는 둥근 직사각형. 공용 속성
-        shadowOffsetColumn/Row와 shadowScaleX/Y로 위치·크기를 조절한다. 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 성긴 짧은 가지 잔해
@@ -1697,6 +1754,9 @@ billboards:
     shadowScaleY: 1.0
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 33.0
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -1716,12 +1776,12 @@ billboards:
     basis: 생성 PNG 직접 검수. 이끼·속빈 단면·갈색 수피를 확인했다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-tile-length-v3
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 모든 점유 형태에 타일 열·행 축을 따르는 둥근 직사각형. 공용 속성
-        shadowOffsetColumn/Row와 shadowScaleX/Y로 위치·크기를 조절한다. 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 숲 빈터의 큰 도복목
@@ -1752,6 +1812,9 @@ billboards:
     shadowScaleY: 1.16
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 118.0
     size_variant: 기본 변형
     occupied_tile_count: 3
@@ -1767,12 +1830,12 @@ billboards:
     basis: 생성 이미지 육안 검수. 게임 접지와 점유 규격은 미검증.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-tile-length-v3
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 줄기·밑동에 접지 그림자를 둔다. 수관 크기의 검은 원이나 긴 투사 그림자를 접지 그림자로 대신하지 않는다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 모든 점유 형태에 타일 열·행 축을 따르는 둥근 직사각형. 공용 속성
-        shadowOffsetColumn/Row와 shadowScaleX/Y로 위치·크기를 조절한다. 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 뿌리째 쓰러진 긴 부후목
@@ -1807,6 +1870,9 @@ billboards:
     shadowScaleY: 1.0
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 101.0
     size_variant: 기본 변형
     occupied_tile_count: 4
@@ -1846,12 +1912,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 낙엽 · debris
@@ -1883,6 +1949,9 @@ billboards:
     shadowScaleY: 0.5
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 21.875
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -1908,13 +1977,13 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 누운 몸통과 뿌리가 닿는 방향으로 낮고 긴 접지 그림자가 어울린다. 열·행 점유 수가 다르면 둥근 직사각형을
         해당 지면 축으로 투영한다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 쓰러진 통나무 · 숲 바닥 잔해
@@ -1946,6 +2015,9 @@ billboards:
     shadowScaleY: 1.0
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 66.475
     size_variant: 기본 변형
     occupied_tile_count: 2
@@ -1979,13 +2051,13 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 누운 몸통과 뿌리가 닿는 방향으로 낮고 긴 접지 그림자가 어울린다. 열·행 점유 수가 다르면 둥근 직사각형을
         해당 지면 축으로 투영한다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 쓰러진 통나무 · 숲 바닥 잔해
@@ -2017,6 +2089,9 @@ billboards:
     shadowScaleY: 0.71
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 51.845
     size_variant: 기본 변형
     occupied_tile_count: 2
@@ -2042,13 +2117,13 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 누운 몸통과 뿌리가 닿는 방향으로 낮고 긴 접지 그림자가 어울린다. 열·행 점유 수가 다르면 둥근 직사각형을
         해당 지면 축으로 투영한다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 쓰러진 통나무 · 숲 바닥 잔해
@@ -2080,6 +2155,9 @@ billboards:
     shadowScaleY: 0.84
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 27.19
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -2106,12 +2184,12 @@ billboards:
       · 기록 SHA-256 e6c6fe114c06427dd736b662d213df6c1f64a71f75a38e51d8f2e3c302a5ab03'
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 단단한 밑면 아래 중심은 조금 진하고 가장자리는 부드럽게 표현한다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: '풍화되거나 부러진 그루터기: 통행을 막는 숲 잔해'
@@ -2137,6 +2215,9 @@ billboards:
     shadowScaleY: 0.8
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 240.0
     size_variant: 기본 변형
     occupied_tile_count: 36
@@ -2172,12 +2253,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 버섯 · 분해·그늘 식생
@@ -2209,6 +2290,9 @@ billboards:
     shadowScaleY: 0.55
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 41.17
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -2256,12 +2340,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 버섯 · 분해·그늘 식생
@@ -2293,6 +2377,9 @@ billboards:
     shadowScaleY: 0.79
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 44.5
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -2326,12 +2413,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 버섯 · 분해·그늘 식생
@@ -2363,6 +2450,9 @@ billboards:
     shadowScaleY: 0.57
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 43.0
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -2406,12 +2496,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 단단한 밑면 아래 중심은 조금 진하고 가장자리는 부드럽게 표현한다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 그루터기 · 숲 바닥 잔해
@@ -2443,6 +2533,9 @@ billboards:
     shadowScaleY: 0.8
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 40.625
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -2484,12 +2577,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 큰 형태 마른 관목 · 관목·경계 식생
@@ -2521,6 +2614,9 @@ billboards:
     shadowScaleY: 0.86
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 57.0
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -2548,12 +2644,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 큰 형태 버섯 · 분해·그늘 식생
@@ -2585,6 +2681,9 @@ billboards:
     shadowScaleY: 0.73
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 47.67
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -2644,12 +2743,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 큰 형태 관목 · 관목·경계 식생
@@ -2681,6 +2780,9 @@ billboards:
     shadowScaleY: 0.84
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 52.97
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -2712,13 +2814,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 공용 속성 shadowOffsetColumn/Row와 shadowScaleX/Y로 위치·크기를 조절한다. 농도 수동 조절은
-        미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 바위틈 마른 풀·백리향 · vegetation
@@ -2750,6 +2851,9 @@ billboards:
     shadowScaleY: 0.74
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 40.135
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -2787,12 +2891,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 묘목 · 낮은 식생·회복 식생
@@ -2824,6 +2928,9 @@ billboards:
     shadowScaleY: 0.8
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 75.94
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -2851,12 +2958,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 묘목 · 낮은 식생·회복 식생
@@ -2888,6 +2995,9 @@ billboards:
     shadowScaleY: 0.62
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 77.345
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -2921,12 +3031,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 단단한 밑면 아래 중심은 조금 진하고 가장자리는 부드럽게 표현한다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 그루터기 · 숲 바닥 잔해
@@ -2958,6 +3068,9 @@ billboards:
     shadowScaleY: 0.6
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 39.61
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -2994,12 +3107,12 @@ billboards:
       · 기록 SHA-256 e6c6fe114c06427dd736b662d213df6c1f64a71f75a38e51d8f2e3c302a5ab03'
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 단단한 밑면 아래 중심은 조금 진하고 가장자리는 부드럽게 표현한다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: '풍화되거나 부러진 그루터기: 통행을 막는 숲 잔해'
@@ -3031,6 +3144,9 @@ billboards:
     shadowScaleY: 0.86
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 40.625
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -3072,12 +3188,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 줄기 군락 밑에 작고 옅은 접지 그림자를 둔다. 잎 전체를 검은 원으로 채우지 않는다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 개암잎 관목 · 낮은 식생·회복 식생
@@ -3110,6 +3226,9 @@ billboards:
     shadowScaleY: 1.04
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 66.21
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -3139,12 +3258,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 약초 화분 · vegetation
@@ -3176,6 +3295,9 @@ billboards:
     shadowScaleY: 0.79
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 49.805
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -3201,12 +3323,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 붉은 열매 관목 · 관목·경계 식생
@@ -3239,6 +3361,9 @@ billboards:
     shadowScaleY: 1.04
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 66.795
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -3264,12 +3389,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 분홍 장미 관목 · 관목·경계 식생
@@ -3302,6 +3427,9 @@ billboards:
     shadowScaleY: 1.03
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 69.725
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -3327,12 +3455,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 흰꽃 생울타리 · 관목·경계 식생
@@ -3365,6 +3493,9 @@ billboards:
     shadowScaleY: 1.05
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 60.94
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -3396,12 +3527,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 줄기 군락 밑에 작고 옅은 접지 그림자를 둔다. 잎 전체를 검은 원으로 채우지 않는다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 물가 박하 관목 · 낮은 식생·회복 식생
@@ -3434,6 +3565,9 @@ billboards:
     shadowScaleY: 0.87
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 53.905
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -3471,12 +3605,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 줄기 군락 밑에 작고 옅은 접지 그림자를 둔다. 잎 전체를 검은 원으로 채우지 않는다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 버들잎 관목 · 낮은 식생·회복 식생
@@ -3509,6 +3643,9 @@ billboards:
     shadowScaleY: 1.07
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 70.315
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -3542,12 +3679,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 해안 은빛 관목 · 관목·경계 식생
@@ -3580,6 +3717,9 @@ billboards:
     shadowScaleY: 1.07
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 69.725
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -3605,12 +3745,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 연분홍 해안 헤더 · vegetation
@@ -3643,6 +3783,9 @@ billboards:
     shadowScaleY: 0.92
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 61.5
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -3668,12 +3811,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 두꺼운잎 관목 · 관목·경계 식생
@@ -3706,6 +3849,9 @@ billboards:
     shadowScaleY: 0.83
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 54.845
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -3731,12 +3877,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 단단한 밑면 아래 중심은 조금 진하고 가장자리는 부드럽게 표현한다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 구릿빛 잎 관목 · 암석·지질 지표
@@ -3769,6 +3915,9 @@ billboards:
     shadowScaleY: 0.93
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 67.385
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -3794,12 +3943,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 단단한 밑면 아래 중심은 조금 진하고 가장자리는 부드럽게 표현한다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 갈색 헤더 · 암석·지질 지표
@@ -3832,6 +3981,9 @@ billboards:
     shadowScaleY: 0.8
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 55.78
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -3865,12 +4017,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 단단한 밑면 아래 중심은 조금 진하고 가장자리는 부드럽게 표현한다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 은빛 세이지 · 암석·지질 지표
@@ -3903,6 +4055,9 @@ billboards:
     shadowScaleY: 0.85
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 52.03
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -3928,12 +4083,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 단단한 밑면 아래 중심은 조금 진하고 가장자리는 부드럽게 표현한다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 작은 향나무 관목 · 암석·지질 지표
@@ -3966,6 +4121,9 @@ billboards:
     shadowScaleY: 0.85
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 56.72
     size_variant: 기본 변형
     occupied_tile_count: 1
@@ -4021,12 +4179,12 @@ billboards:
     basis: 등록 명칭·계열에 근거한 배치 지침. 원본 외형과 지역 설정을 최종 확인한다.
     shadow:
       guidance_only: true
-      runtime_profile: billboard-contact-v2
+      runtime_profile: billboard-contact-gradient-v4
       contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
       placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
         않게 검수한다.
-      current_rendering: 공용 렌더러 3겹 접지 그림자. 정사각 점유는 타원, 열·행 수가 다른 점유는 점유 축을 따르는 둥근
-        직사각형. 에셋별 농도 수동 조절은 미지원.
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
       baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
         확정한다.
     purpose: 묘목 · 낮은 식생·회복 식생
@@ -4058,6 +4216,9 @@ billboards:
     shadowScaleY: 0.52
     shadowCoordinateVersion: 2
     shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
     outdoorDisplayHeight: 53.905
     size_variant: 기본 변형
     occupied_tile_count: 1

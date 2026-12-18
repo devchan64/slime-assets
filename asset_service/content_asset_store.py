@@ -18,9 +18,11 @@ def save_billboard_property_values(current_database_connection, current_asset_id
     current_save_request = BillboardSaveRequest.model_validate(current_request_values)
     from asset_service.content_asset_seed import ContentImageSeed
     current_image_record=ContentImageSeed.model_validate(current_image_values) if current_image_values is not None else None
+    current_gradient_fields = {'shadowGradientStart', 'shadowLengthRatio', 'shadowOpacity'}
+    current_missing_fields = current_gradient_fields - current_save_request.properties.model_fields_set
     current_request_hash = hashlib.sha256(json.dumps(
         {'asset': current_asset_identifier, 'editor': current_editor_identifier,
-         'request': current_save_request.model_dump(), 'image':current_image_record.model_dump() if current_image_record else None}, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+         'request': current_save_request.model_dump(exclude={'properties': current_missing_fields}), 'image':current_image_record.model_dump() if current_image_record else None}, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
     # 모든 변경의 세대/멱등 판정을 같은 잠금으로 직렬화한다.
     current_generation_record = current_database_connection.execute(
         'SELECT current_generation FROM content.generations WHERE singleton=true FOR UPDATE').fetchone()
@@ -55,8 +57,11 @@ def save_billboard_property_values(current_database_connection, current_asset_id
     if current_property_record is None:
         raise ValueError('공용 속성이 등록되지 않았습니다: ' + current_asset_identifier)
     current_before_values = decode_billboard_property_record(current_property_record)
-    current_after_values = current_save_request.properties.model_dump(exclude_none=True)
     current_property_values = current_save_request.properties.model_dump()
+    # 기존 클라이언트가 보내지 않은 그라데이션은 기존 값을 보존한다.
+    for current_gradient_field in current_missing_fields:
+        current_property_values[current_gradient_field] = current_before_values[current_gradient_field]
+    current_after_values = {key:value for key,value in current_property_values.items() if value is not None}
     current_update_statement = sql.SQL('UPDATE content.billboard_properties SET {} WHERE asset_id=%s').format(
         sql.SQL(',').join(sql.SQL('{}=%s').format(sql.Identifier(current_column_name))
             for current_column_name in BILLBOARD_PROPERTY_COLUMN_NAMES.values()))

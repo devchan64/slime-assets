@@ -58,28 +58,28 @@ modeling_contract:
     그 외 칸수-1이다. 앵커 X·Y는 이 교차점에서 이미지 아랫변 중심까지의 수동 이동값이다.
   missing: 설정 필요 항목은 크기를 추측하여 배치하지 않는다.
   shadow:
-    profile: billboard-contact-tile-length-v3
-    implementation: '@slime/field-renderer 1.0.142 · drawBillboardContactShadow'
+    profile: billboard-contact-gradient-v4
+    implementation: '@slime/field-renderer 1.0.272 · drawBillboardContactShadow'
     enabled: 기본 활성화. 렌더러 옵션 billboardShadows=false로 전체 비활성화.
     geometry: 열 길이=점유 열×shadowScaleX타일, 행 길이=점유 행×shadowScaleY타일(shadowSizeVersion=2).
       모든 점유 형태에서 모서리 반경=짧은 반축×0.35인 둥근 직사각형을 지면에 투영한다. 표시 높이·이미지 여백과 무관하며 2×3 점유에서
       1·1은 전체 2×3칸을 채운다.
-    layers:
-    - scale: 1
-      alpha: 0.14
-    - scale: 0.78
-      alpha: 0.2
-    - scale: 0.5
-      alpha: 0.26
+    gradient:
+      shadowGradientStart: 0.55
+      shadowLengthRatio: 0.45
+      shadowOpacity: 0.4
+      steps:
+      - 6
+      - 8
+      - 12
     color: '#18201b'
     position: 'tile-intersection의 그림자 이동 0·0은 기준 교차점이다. 수동 이미지 앵커와 독립적이다. 빌보드 앵커의
       화면 이동을 제거한다: X 보정=(column-row)×tileWidth×0.5, Y 보정=(column+row)×tileHeight×0.5를
       뺀다. 열·행 오프셋은 카메라 회전을 반영한다.'
     depth: 소속 타일의 지면 바로 위에 배치하며 빌보드·캐릭터 정렬과 분리한다.
-    limits: 접지 그림자만 지원. 광원 방향의 투사·실루엣 그림자, 에셋별 농도 설정, 지면 경계 클리핑은 지원하지 않는다.
-    catalog_role: modeling.shadow는 제작·검수 지침이다. 이 지침만 편집해도 런타임은 바뀌지 않는다. 위치·크기는 공용
-      속성 편집기에서 shadowOffsetColumn/Row(-4~4타일), shadowScaleX/Y(점유 열·행 배율 0.001~4),
-      1은 해당 점유 축 전체이며 표시 높이는 크기에 곱하지 않음를 저장한다.
+    limits: 접지 그림자 전용. 다른 고도와 계단에는 그리지 않는다.
+    catalog_role: 공용 속성에서 위치·크기·시작 배율·길이·최대 농도를 편집한다. 길이는 기본 반경에 대한 비율이며 시작 배율과 길이의
+      합이 1이면 기본 윤곽에서 끝난다.
   validation: slime-workflow/workflow/maintenance/sync_billboard_catalog.py --check
 catalog_files:
   herbaceous: catalogs/herbaceous.yaml

@@ -7,7 +7,7 @@ from psycopg.types.json import Jsonb
 MAP_GRID_FIELD_NAMES = ('terrainRows','terrain','elevations')
 MAP_SHARED_PROPERTY_FIELDS = frozenset(('anchorX','anchorY','groundFootprintColumns','groundFootprintRows',
     'displayHeight','billboardBlocksMovement','billboardPlacementAnchor','billboardAnchorMode',
-    'shadowOffsetColumn','shadowOffsetRow','shadowScaleX','shadowScaleY','shadowCoordinateVersion','shadowSizeVersion'))
+    'shadowOffsetColumn','shadowOffsetRow','shadowScaleX','shadowScaleY','shadowCoordinateVersion','shadowSizeVersion','shadowGradientStart','shadowLengthRatio','shadowOpacity'))
 
 
 PUBLIC_MAP_ROOT_DOCUMENTS = frozenset(('world-map.yaml', 'battlefield_encounters.yaml'))

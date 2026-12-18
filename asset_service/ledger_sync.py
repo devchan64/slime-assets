@@ -9,7 +9,7 @@ from uuid import uuid4
 from psycopg import sql
 from psycopg.types.json import Jsonb
 from asset_service.connection import open_asset_service_connection
-from asset_service.content_asset_contracts import BILLBOARD_PROPERTY_COLUMN_NAMES
+from asset_service.content_asset_contracts import BILLBOARD_PROPERTY_COLUMN_NAMES, BillboardPropertyValues
 from asset_service.content_asset_store import ContentRevisionConflict
 from asset_service.content_effect_assets import seed_effect_asset_records, hash_effect_asset_document
 from asset_service.content_map_documents import insert_map_document_records, read_map_document_records
@@ -101,8 +101,9 @@ def synchronize_ledger_bundle(current_database_connection, current_seed_bundle, 
             'asset_id': current_asset_identifier, 'asset_type': current_asset_record['assetType'], 'display_name': current_asset_record['name'],
             'image_id': current_image_record['imageId'], 'image_version': current_image_record['version'], 'retired': False,
             'metadata': current_asset_record['metadata']}, ('asset_id',), 'asset_revision')
+        current_billboard_properties = BillboardPropertyValues.model_validate(current_asset_record['properties']).model_dump()
         current_properties_changed = upsert_ledger_record(current_database_connection, 'billboard_properties', {
-            'asset_id': current_asset_identifier, **{current_column_name: current_asset_record['properties'].get(current_field_name)
+            'asset_id': current_asset_identifier, **{current_column_name: current_billboard_properties[current_field_name]
             for current_field_name, current_column_name in BILLBOARD_PROPERTY_COLUMN_NAMES.items()}}, ('asset_id',))
         if current_properties_changed and not current_asset_changed:
             current_database_connection.execute('UPDATE content.billboard_assets SET asset_revision=asset_revision+1 WHERE asset_id=%s', (current_asset_identifier,))

@@ -22,6 +22,9 @@ class BillboardPropertyValues(BaseModel):
     shadowScaleY: Annotated[float, Field(ge=0.001, le=4, allow_inf_nan=False)]
     shadowCoordinateVersion: Literal[2]
     shadowSizeVersion: Literal[2]
+    shadowGradientStart: float = Field(default=0.55, ge=0, le=1.5, allow_inf_nan=False)
+    shadowLengthRatio: float = Field(default=0.45, ge=0, le=1, allow_inf_nan=False)
+    shadowOpacity: float = Field(default=0.40, ge=0, le=1, allow_inf_nan=False)
 
 
 
@@ -40,6 +43,9 @@ BILLBOARD_PROPERTY_COLUMN_NAMES = {
     'shadowOffsetColumn': 'shadow_offset_column', 'shadowOffsetRow': 'shadow_offset_row',
     'shadowScaleX': 'shadow_scale_column', 'shadowScaleY': 'shadow_scale_row',
     'shadowCoordinateVersion': 'shadow_coordinate_version', 'shadowSizeVersion': 'shadow_size_version',
+    'shadowGradientStart': 'shadow_gradient_start',
+    'shadowLengthRatio': 'shadow_length_ratio',
+    'shadowOpacity': 'shadow_opacity',
 }
 
 
@@ -47,6 +53,6 @@ def decode_billboard_property_record(current_database_record):
     current_property_values = {current_field_name: current_database_record[current_column_name]
         for current_field_name, current_column_name in BILLBOARD_PROPERTY_COLUMN_NAMES.items()}
     for current_field_name in ('anchorX', 'anchorY', 'displayHeight', 'shadowOffsetColumn',
-            'shadowOffsetRow', 'shadowScaleX', 'shadowScaleY'):
+            'shadowOffsetRow', 'shadowScaleX', 'shadowScaleY', 'shadowGradientStart', 'shadowLengthRatio', 'shadowOpacity'):
         current_property_values[current_field_name] = float(current_property_values[current_field_name])
     return BillboardPropertyValues.model_validate(current_property_values).model_dump(exclude_none=True)

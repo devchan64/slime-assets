@@ -185,7 +185,7 @@ def create_asset_service(current_connection_factory=None, current_ledger_root=No
     @current_service_application.patch('/internal/v1/content/billboards/{current_asset_identifier}')
     def save_asset_billboard_detail(current_asset_identifier: str, current_save_request: BillboardSaveRequest):
         with current_connection_factory() as current_database_connection:
-            return save_billboard_property_values(current_database_connection,current_asset_identifier,current_save_request.model_dump(),'management-gateway')
+            return save_billboard_property_values(current_database_connection,current_asset_identifier,current_save_request.model_dump(exclude_unset=True),'management-gateway')
 
     @current_service_application.post('/internal/v1/content/snapshots/export')
     def export_asset_ledger_payload(current_replay_requested: Annotated[bool, Query(alias="replay")]=False):
@@ -353,14 +353,14 @@ def create_asset_service(current_connection_factory=None, current_ledger_root=No
             raise ValueError('에셋 ID 또는 요청 ID가 중복되었습니다.')
         with current_connection_factory() as current_database_connection:
             current_saved_records = [save_billboard_property_values(current_database_connection, current_batch_entry.assetId,
-                current_batch_entry.model_dump(exclude={'assetId'}), 'management-gateway') for current_batch_entry in current_batch_request.changes]
+                current_batch_entry.model_dump(exclude={'assetId'}, exclude_unset=True), 'management-gateway') for current_batch_entry in current_batch_request.changes]
             return {'saved':True, 'count':len(current_saved_records), 'changes':current_saved_records, 'snapshot':'pending'}
 
     @current_service_application.post('/internal/v1/content/billboards/{current_asset_identifier}/image')
     def save_asset_billboard_image(current_asset_identifier: str, current_image_request: AssetBillboardImageRequest):
         with current_connection_factory() as current_database_connection:
             return save_billboard_property_values(current_database_connection, current_asset_identifier,
-                current_image_request.model_dump(exclude={'image'}), 'management-gateway', current_image_request.image.model_dump())
+                current_image_request.model_dump(exclude={'image'}, exclude_unset=True), 'management-gateway', current_image_request.image.model_dump())
 
     @current_service_application.get('/internal/v1/content/images/{current_image_digest}')
     def read_asset_image_version(current_image_digest: Annotated[str, Path(pattern=r'^[0-9a-f]{64}$')]):

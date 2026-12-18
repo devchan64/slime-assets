@@ -61,6 +61,20 @@ class AssetServiceApiTests(unittest.TestCase):
         return TestClient(create_asset_service(current_test_case.open_runtime_connection),base_url='http://localhost',
             headers={'Authorization':'Bearer isolated-test-service-token'})
 
+    def test_billboard_gradient_round_trip(current_test_case):
+        with current_test_case.open_asset_test_client() as current_api_client:
+            current_asset_path = '/internal/v1/content/billboards/test-grass'
+            current_gradient_values = dict(shadowGradientStart=0.25, shadowLengthRatio=0.6, shadowOpacity=0)
+            current_request_payload = dict(requestId='gradient-save', expectedRevision=1,
+                properties=current_test_case.current_property_values | current_gradient_values)
+            current_save_response = current_api_client.patch(current_asset_path, json=current_request_payload)
+            current_test_case.assertEqual(current_save_response.status_code, 200, current_save_response.text)
+            current_legacy_update = dict(requestId='legacy-update', expectedRevision=2,
+                properties={key:value for key,value in current_test_case.current_property_values.items() if key not in current_gradient_values})
+            current_test_case.assertEqual(current_api_client.patch(current_asset_path, json=current_legacy_update).status_code, 200)
+            current_export_values = current_api_client.post('/internal/v1/content/snapshots/export',json={}).json()['payload']['assets'][0]['properties']
+            current_test_case.assertLessEqual(current_gradient_values.items(), current_export_values.items())
+
     def test_edit_retry_conflict_and_export_completion(current_test_case):
         with current_test_case.open_asset_test_client() as current_api_client:
             current_test_case.assertEqual(current_api_client.get('/internal/v1/content/types').json(),{'types':{'vegetation':'자연물'}})
