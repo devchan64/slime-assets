@@ -33,6 +33,15 @@ class AssetDatabaseMigrationTests(unittest.TestCase):
         current_database_connection.execute('DROP ROLE IF EXISTS asset_content_reader')
         current_database_connection.execute('DROP ROLE IF EXISTS asset_content_writer')
 
+    def test_companion_identifier_boundaries(self):
+        db = self.current_database_connection
+        apply_asset_migrations(db)
+        insert = "INSERT INTO content.sprite_profiles VALUES (%s, 'companion', '손님', 'down_left', false)"
+        db.execute(insert, ('guest_' + 'a' * 58,))
+        for identifier in ('1guest', 'a' * 65):
+            with self.assertRaises(psycopg.errors.CheckViolation):
+                db.execute(insert, (identifier,))
+
     def test_repeat_preserves_records_and_permissions(current_test_case):
         current_database_connection = current_test_case.current_database_connection
         apply_asset_migrations(current_database_connection)

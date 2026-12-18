@@ -41,7 +41,8 @@ PALETTE_LEDGER_TABLE_NAMES = frozenset(('palette_versions', 'map_palette_documen
 LEDGER_SCHEMA_VERSION = 3
 ACTOR_TABLE_NAMES = frozenset(current_table_name for current_table_name in PUBLIC_TABLE_LAYOUTS
                               if current_table_name.startswith('sprite_') or current_table_name=='image_versions')
-ACTOR_FILE_PATTERN = re.compile(r'actors/(player|monster|companion)-[a-z][a-z0-9_-]*\.yaml')
+COMPANION_ID_PATTERN = re.compile(r'[a-z][a-z0-9_-]{0,63}')
+ACTOR_FILE_PATTERN = re.compile(r'actors/(?:(?:player|monster)-[a-z][a-z0-9_-]*|companion-' + COMPANION_ID_PATTERN.pattern + r')\.yaml')
 IMMUTABLE_TABLE_NAMES = {'image_versions', 'sprite_sheet_versions', 'sprite_frames', 'sprite_clips', 'sprite_clip_frames', 'sprite_markers', 'palette_versions'}
 LEDGER_MANIFEST_NAME = 'manifest.yaml'
 PRIVATE_FIELD_PATTERN = re.compile(r'^(?:password|secret|token|api_?key|access_?token|changed_?by|editor_?email|internal_?prompt|draft|monster_?spawns?|mob_?spawns?|private|unpublished|credentials?|authorization|session_?id|player_?id|user_?id|account_?id|refresh_?token|private_?key|client_?secret|database_?url)$', re.I)

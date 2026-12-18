@@ -36,6 +36,14 @@ class CompanionSpriteDeliveryTests(unittest.TestCase):
                 apply_sprite_delivery(Mock(), self.delivery)
             apply.assert_not_called()
 
+    def test_retired_companion_cannot_receive_attack(self):
+        self.prepare_attack_delivery()
+        self.old['sprite_profiles'][('mire',)][4] = True
+        with patch('asset_service.sprite_inbox.read_public_table', side_effect=lambda db, name: self.old[name]), patch('asset_service.sprite_inbox.apply_table_changes') as apply:
+            with self.assertRaisesRegex(ValueError, '퇴역'):
+                apply_sprite_delivery(Mock(), self.delivery)
+            apply.assert_not_called()
+
     def prepare_attack_delivery(self):
         self.delivery[0]['metadata'] = 'assets/characters/mire/animations/attack/attack-v1.animation.json'
         self.new['sprite_sheet_versions'] = {('character.mire.attack', 'v1'): ['new']}

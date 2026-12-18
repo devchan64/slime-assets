@@ -5,7 +5,7 @@ from pathlib import Path
 
 from asset_service.ledger_import import apply_table_changes, collect_source_hashes, LedgerMergeConflict
 from asset_service.sprite_ledger import split_sprite_sheet, decimal_sprite_value
-from asset_service.table_ledger import PUBLIC_TABLE_LAYOUTS, hash_ledger_bytes, read_public_table, resolve_ledger_path
+from asset_service.table_ledger import COMPANION_ID_PATTERN, PUBLIC_TABLE_LAYOUTS, hash_ledger_bytes, read_public_table, resolve_ledger_path
 
 
 def read_sprite_delivery(current_repository_root, current_delivery_path):
@@ -89,9 +89,13 @@ def apply_sprite_delivery(current_database_connection, current_delivery_data):
                     not parts[2] or parts[4] not in ('idle', 'walk', 'attack')):
                 raise ValueError('신규 동료 시트 등록 경로 오류')
             current_actor_id = parts[2]
+            if not COMPANION_ID_PATTERN.fullmatch(current_actor_id):
+                raise ValueError('동료 ID 형식 오류')
             current_profile = previous_database_tables['sprite_profiles'].get((current_actor_id,))
             if not current_profile or current_profile[1] != 'companion':
                 raise ValueError('등록된 동료 프로필을 확인할 수 없습니다.')
+            if current_profile[4] is not False:
+                raise ValueError('퇴역한 동료의 동작은 변경할 수 없습니다.')
             current_clip_record, = current_sheet_data['clips']
             current_action_name = current_clip_record['action']
             if current_action_name != parts[4] or current_sheet_key[0] != f'character.{current_actor_id}.{current_action_name}':
