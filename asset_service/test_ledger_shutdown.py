@@ -16,6 +16,20 @@ class LedgerShutdownTests(unittest.TestCase):
                 events.append('synchronized')
         self.assertEqual(events, ['synchronized'])
 
+    def test_ready_sprite_precedes_pending_export(self):
+        events = []
+        @contextmanager
+        def connect():
+            yield Mock()
+        worker = TableLedgerWorker(connect, '/test')
+        def publish():
+            events.append('export')
+            worker.stop_requested.set()
+        with patch('asset_service.ledger_worker.consume_sprite_delivery',
+                   side_effect=lambda *args: events.append('consume')), patch.object(worker, 'publish_pending', publish):
+            worker.process_ledger_changes()
+        self.assertEqual(events, ['consume', 'export'])
+
     def test_shutdown_drains_sprite_and_database_changes(self):
         events = []
         @contextmanager
@@ -28,7 +42,7 @@ class LedgerShutdownTests(unittest.TestCase):
              patch('asset_service.ledger_worker.read_table_ledger_status', return_value={'pending_transactions': 0}):
             worker.__exit__(None, None, None)
         worker.worker_thread.join.assert_called_once()
-        self.assertEqual(events, ['export', 'consume', 'export'])
+        self.assertEqual(events, ['consume', 'export'])
 
     def test_shutdown_reports_pending_transaction(self):
         @contextmanager
