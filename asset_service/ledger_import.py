@@ -293,9 +293,13 @@ def apply_table_changes(current_database_connection, previous_database_tables, m
                 sql.SQL(',').join(map(sql.Identifier,current_column_names[:current_key_length])),
                 sql.SQL(',').join(sql.SQL('{0}=EXCLUDED.{0}').format(sql.Identifier(current_column_name))
                                   for current_column_name in current_column_names[current_key_length:]))
+        current_rows = merged_table_records[current_table_name].items()
+        if current_table_name == 'asset_registrations':
+            # 기존 등록에서 원본 경로를 해제한 뒤 보관 버전에 같은 경로를 등록한다.
+            current_rows = sorted(current_rows, key=lambda item: item[0] not in previous_database_tables[current_table_name])
         current_changed_rows = ([Jsonb(current_column_value) if current_column_name in JSON_TABLE_COLUMNS else current_column_value
                                  for current_column_name, current_column_value in zip(current_column_names, current_row_values, strict=True)]
-                                for current_row_key, current_row_values in merged_table_records[current_table_name].items()
+                                for current_row_key, current_row_values in current_rows
                                 if previous_database_tables[current_table_name].get(current_row_key) != current_row_values)
         with current_database_connection.cursor() as current_update_cursor:
             current_update_cursor.executemany(current_insert_query, current_changed_rows)
