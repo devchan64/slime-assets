@@ -8,6 +8,20 @@ image_versions:
     - image_height
     - published_path
   rows:
+    - - sprite.monster.pursuer.attack.v1.image
+      - v1
+      - assets/sprites/monsters/registered/pursuer/attack-v1/sheet.png
+      - 2470666097b32b95f750616c451133a739e96d6b172e73d38ef691317a7b9f44
+      - 1024
+      - 512
+      - /registered-assets/assets/sprites/monsters/registered/pursuer/attack-v1/sheet.png
+    - - sprite.monster.pursuer.attack.v1.image
+      - v1-edit-2026-12-19_20-42-06-ebe8fe3e
+      - assets/sprites/monsters/registered/pursuer/attack-v1/sheet.png
+      - 2470666097b32b95f750616c451133a739e96d6b172e73d38ef691317a7b9f44
+      - 1024
+      - 512
+      - /registered-assets/assets/sprites/monsters/registered/pursuer/attack-v1/sheet.png
     - - sprite.monster.pursuer.idle.v1.image
       - v1
       - assets/sprites/monsters/registered/pursuer/idle-v1/sheet.png
@@ -86,6 +100,16 @@ sprite_action_bindings:
   rows:
     - - pursuer
       - battle
+      - attack
+      - monster.pursuer.attack
+      - v1.edit-2026-12-19_20-42-06-ebe8fe3e
+      - attack.down_left
+      - null
+      - '192'
+      - '1.3475935828877006'
+      - null
+    - - pursuer
+      - battle
       - ready
       - monster.pursuer.ready
       - v1.edit-2026-12-19_14-01-43-b3b9faad.edit-2026-12-19_14-25-08-ce78d817
@@ -123,6 +147,102 @@ sprite_clip_frames:
     - frame_id
     - duration_ms
   rows:
+    - - monster.pursuer.attack
+      - v1
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.pursuer.attack
+      - v1
+      - attack.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.pursuer.attack
+      - v1
+      - attack.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.pursuer.attack
+      - v1
+      - attack.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.pursuer.attack
+      - v1
+      - attack.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.pursuer.attack
+      - v1
+      - attack.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.pursuer.attack
+      - v1
+      - attack.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.pursuer.attack
+      - v1
+      - attack.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.pursuer.attack
+      - v1.edit-2026-12-19_20-42-06-ebe8fe3e
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.pursuer.attack
+      - v1.edit-2026-12-19_20-42-06-ebe8fe3e
+      - attack.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.pursuer.attack
+      - v1.edit-2026-12-19_20-42-06-ebe8fe3e
+      - attack.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.pursuer.attack
+      - v1.edit-2026-12-19_20-42-06-ebe8fe3e
+      - attack.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.pursuer.attack
+      - v1.edit-2026-12-19_20-42-06-ebe8fe3e
+      - attack.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.pursuer.attack
+      - v1.edit-2026-12-19_20-42-06-ebe8fe3e
+      - attack.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.pursuer.attack
+      - v1.edit-2026-12-19_20-42-06-ebe8fe3e
+      - attack.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.pursuer.attack
+      - v1.edit-2026-12-19_20-42-06-ebe8fe3e
+      - attack.down_left
+      - 7
+      - frame.7
+      - 166
     - - monster.pursuer.idle
       - v1
       - idle.down_left
@@ -902,6 +1022,22 @@ sprite_clips:
     - loop
     - next_clip_id
   rows:
+    - - monster.pursuer.attack
+      - v1
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
+    - - monster.pursuer.attack
+      - v1.edit-2026-12-19_20-42-06-ebe8fe3e
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
     - - monster.pursuer.idle
       - v1
       - idle.down_left
@@ -987,6 +1123,166 @@ sprite_frames:
     - anchor_x
     - anchor_y
   rows:
+    - - monster.pursuer.attack
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '180'
+      - '254'
+    - - monster.pursuer.attack
+      - v1
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '180'
+      - '254'
+    - - monster.pursuer.attack
+      - v1
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '180'
+      - '254'
+    - - monster.pursuer.attack
+      - v1
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '180'
+      - '254'
+    - - monster.pursuer.attack
+      - v1
+      - frame.4
+      - 4
+      - 0
+      - 256
+      - 256
+      - 256
+      - '180'
+      - '254'
+    - - monster.pursuer.attack
+      - v1
+      - frame.5
+      - 5
+      - 256
+      - 256
+      - 256
+      - 256
+      - '180'
+      - '254'
+    - - monster.pursuer.attack
+      - v1
+      - frame.6
+      - 6
+      - 512
+      - 256
+      - 256
+      - 256
+      - '180'
+      - '254'
+    - - monster.pursuer.attack
+      - v1
+      - frame.7
+      - 7
+      - 768
+      - 256
+      - 256
+      - 256
+      - '180'
+      - '254'
+    - - monster.pursuer.attack
+      - v1.edit-2026-12-19_20-42-06-ebe8fe3e
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '180'
+      - '254'
+    - - monster.pursuer.attack
+      - v1.edit-2026-12-19_20-42-06-ebe8fe3e
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '180'
+      - '254'
+    - - monster.pursuer.attack
+      - v1.edit-2026-12-19_20-42-06-ebe8fe3e
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '180'
+      - '254'
+    - - monster.pursuer.attack
+      - v1.edit-2026-12-19_20-42-06-ebe8fe3e
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '180'
+      - '254'
+    - - monster.pursuer.attack
+      - v1.edit-2026-12-19_20-42-06-ebe8fe3e
+      - frame.4
+      - 4
+      - 0
+      - 256
+      - 256
+      - 256
+      - '180'
+      - '254'
+    - - monster.pursuer.attack
+      - v1.edit-2026-12-19_20-42-06-ebe8fe3e
+      - frame.5
+      - 5
+      - 256
+      - 256
+      - 256
+      - 256
+      - '180'
+      - '254'
+    - - monster.pursuer.attack
+      - v1.edit-2026-12-19_20-42-06-ebe8fe3e
+      - frame.6
+      - 6
+      - 512
+      - 256
+      - 256
+      - 256
+      - '180'
+      - '254'
+    - - monster.pursuer.attack
+      - v1.edit-2026-12-19_20-42-06-ebe8fe3e
+      - frame.7
+      - 7
+      - 768
+      - 256
+      - 256
+      - 256
+      - '180'
+      - '254'
     - - monster.pursuer.idle
       - v1
       - frame.0
@@ -2275,7 +2571,13 @@ sprite_markers:
     - frame_index
     - marker_type
     - marker_order
-  rows: []
+  rows:
+    - - monster.pursuer.attack
+      - v1.edit-2026-12-19_20-42-06-ebe8fe3e
+      - attack.down_left
+      - 4
+      - hit
+      - 0
 sprite_profiles:
   columns:
     - profile_id
@@ -2302,6 +2604,32 @@ sprite_sheet_versions:
     - fps
     - has_markers
   rows:
+    - - monster.pursuer.attack
+      - v1
+      - sprite.monster.pursuer.attack.v1.image
+      - v1
+      - assets/sprites/monsters/registered/pursuer/attack-v1/sheet.animation.json
+      - mirroredFrames: false
+        source: slime-workflow-2026-12-19_20-40-45-9c4ec6e9
+      - 219710c030fa3c704bc55ba6851313da9bfd535b3a66102028f3544ade848274
+      - b6580e23a798b6a57bbd3d4e575f417d7bcc9b222b7e9b2d72ff82d5632b1baf
+      - 6
+      - false
+    - - monster.pursuer.attack
+      - v1.edit-2026-12-19_20-42-06-ebe8fe3e
+      - sprite.monster.pursuer.attack.v1.image
+      - v1-edit-2026-12-19_20-42-06-ebe8fe3e
+      - assets/sprites/monsters/registered/pursuer/attack-v1/sheet.animation.json
+      - battleShadow:
+          height: 0.1
+          opacity: 0.45
+          width: 0.48
+        mirroredFrames: false
+        source: slime-workflow-2026-12-19_20-40-45-9c4ec6e9
+      - 268616771950ee8d469e1266eaf4aa80695e1893ce23258aa174efd49fb9ab8e
+      - f2bd1a94ca2ff1dd2d3faa89f98d7dcd3c592b8568bc74508ea7de58a0b1b0f9
+      - 6
+      - true
     - - monster.pursuer.idle
       - v1
       - sprite.monster.pursuer.idle.v1.image
@@ -2450,6 +2778,18 @@ sprite_sheet_versions:
       - 6
       - true
 registrations:
+- managementId: sprite.monster.pursuer.attack.v1.animation
+  sheet:
+  - monster.pursuer.attack
+  - v1.edit-2026-12-19_20-42-06-ebe8fe3e
+  source:
+    repository: slime-workflow-2026-12-19_20-40-45-9c4ec6e9
+  version: v1-edit-2026-12-19_20-42-06-ebe8fe3e
+- image: original
+  managementId: sprite.monster.pursuer.attack.v1.image
+  source:
+    repository: slime-workflow-2026-12-19_20-40-45-9c4ec6e9
+  version: v1-edit-2026-12-19_20-42-06-ebe8fe3e
 - managementId: sprite.monster.pursuer.idle.v1.animation
   sheet:
   - monster.pursuer.idle
