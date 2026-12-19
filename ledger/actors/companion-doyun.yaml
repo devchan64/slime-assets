@@ -1,0 +1,841 @@
+image_versions:
+  columns:
+    - image_id
+    - image_version
+    - source_path
+    - image_sha256
+    - image_width
+    - image_height
+    - published_path
+  rows:
+    - - sprite.image.characters.doyun.idle.v1
+      - v1
+      - assets/characters/doyun/animations/idle/idle-v1.png
+      - db838deb983d618560dcedf0955435c9928263d7407bba6ccc99580c74e0ab20
+      - 1536
+      - 768
+      - /registered-assets/assets/characters/doyun/animations/idle/idle-v1.png
+    - - sprite.image.characters.doyun.walk.v1
+      - v1
+      - assets/characters/doyun/animations/walk/walk-v1.png
+      - 0073fbd124be2f31462be6e04978be403be98f6500ee32fbe268fd599bbf4a1e
+      - 1280
+      - 512
+      - /registered-assets/assets/characters/doyun/animations/walk/walk-v1.png
+    - - sprite.image.characters.doyun.walk.v1
+      - v1-edit-2026-12-19_12-59-52-68c75c90
+      - assets/characters/doyun/animations/walk/walk-v1.png
+      - 7822537dc9ee6550272c24b01605827c8ca49ca3fa5233502d8d8ac4df7eb8f7
+      - 1280
+      - 512
+      - /registered-assets/assets/characters/doyun/animations/walk/walk-v1.png
+sprite_action_bindings:
+  columns:
+    - profile_id
+    - context
+    - action
+    - animation_id
+    - sheet_version
+    - clip_id
+    - playback_fps
+    - body_height
+    - scale_ratio
+    - fixed_frame_index
+  rows:
+    - - doyun
+      - story
+      - idle
+      - character.doyun.idle
+      - v1
+      - idle.down_right
+      - 6
+      - '254'
+      - '1'
+      - null
+    - - doyun
+      - story
+      - walk
+      - character.doyun.walk
+      - v1.edit-2026-12-19_12-59-52-68c75c90
+      - walk.down_right
+      - 6
+      - '246'
+      - '1'
+      - null
+sprite_clip_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - frame_id
+    - duration_ms
+  rows:
+    - - character.doyun.idle
+      - v1
+      - idle.down_right
+      - 0
+      - frame.0
+      - 167
+    - - character.doyun.idle
+      - v1
+      - idle.down_right
+      - 1
+      - frame.1
+      - 166
+    - - character.doyun.idle
+      - v1
+      - idle.down_right
+      - 2
+      - frame.2
+      - 167
+    - - character.doyun.idle
+      - v1
+      - idle.down_right
+      - 3
+      - frame.3
+      - 167
+    - - character.doyun.idle
+      - v1
+      - idle.down_right
+      - 4
+      - frame.4
+      - 166
+    - - character.doyun.idle
+      - v1
+      - idle.down_right
+      - 5
+      - frame.5
+      - 167
+    - - character.doyun.idle
+      - v1
+      - idle.down_right
+      - 6
+      - frame.6
+      - 167
+    - - character.doyun.idle
+      - v1
+      - idle.down_right
+      - 7
+      - frame.7
+      - 166
+    - - character.doyun.idle
+      - v1
+      - idle.down_right
+      - 8
+      - frame.8
+      - 167
+    - - character.doyun.idle
+      - v1
+      - idle.down_right
+      - 9
+      - frame.9
+      - 167
+    - - character.doyun.idle
+      - v1
+      - idle.down_right
+      - 10
+      - frame.10
+      - 166
+    - - character.doyun.idle
+      - v1
+      - idle.down_right
+      - 11
+      - frame.11
+      - 167
+    - - character.doyun.idle
+      - v1
+      - idle.down_right
+      - 12
+      - frame.12
+      - 167
+    - - character.doyun.idle
+      - v1
+      - idle.down_right
+      - 13
+      - frame.13
+      - 166
+    - - character.doyun.idle
+      - v1
+      - idle.down_right
+      - 14
+      - frame.14
+      - 167
+    - - character.doyun.idle
+      - v1
+      - idle.down_right
+      - 15
+      - frame.15
+      - 167
+    - - character.doyun.idle
+      - v1
+      - idle.down_right
+      - 16
+      - frame.16
+      - 166
+    - - character.doyun.idle
+      - v1
+      - idle.down_right
+      - 17
+      - frame.17
+      - 167
+    - - character.doyun.walk
+      - v1
+      - walk.down_right
+      - 0
+      - frame.0
+      - 167
+    - - character.doyun.walk
+      - v1
+      - walk.down_right
+      - 1
+      - frame.1
+      - 166
+    - - character.doyun.walk
+      - v1
+      - walk.down_right
+      - 2
+      - frame.2
+      - 167
+    - - character.doyun.walk
+      - v1
+      - walk.down_right
+      - 3
+      - frame.3
+      - 167
+    - - character.doyun.walk
+      - v1
+      - walk.down_right
+      - 4
+      - frame.4
+      - 166
+    - - character.doyun.walk
+      - v1
+      - walk.down_right
+      - 5
+      - frame.5
+      - 167
+    - - character.doyun.walk
+      - v1
+      - walk.down_right
+      - 6
+      - frame.6
+      - 167
+    - - character.doyun.walk
+      - v1
+      - walk.down_right
+      - 7
+      - frame.7
+      - 166
+    - - character.doyun.walk
+      - v1
+      - walk.down_right
+      - 8
+      - frame.8
+      - 167
+    - - character.doyun.walk
+      - v1
+      - walk.down_right
+      - 9
+      - frame.9
+      - 167
+    - - character.doyun.walk
+      - v1.edit-2026-12-19_12-59-52-68c75c90
+      - walk.down_right
+      - 0
+      - frame.0
+      - 167
+    - - character.doyun.walk
+      - v1.edit-2026-12-19_12-59-52-68c75c90
+      - walk.down_right
+      - 1
+      - frame.1
+      - 166
+    - - character.doyun.walk
+      - v1.edit-2026-12-19_12-59-52-68c75c90
+      - walk.down_right
+      - 2
+      - frame.2
+      - 167
+    - - character.doyun.walk
+      - v1.edit-2026-12-19_12-59-52-68c75c90
+      - walk.down_right
+      - 3
+      - frame.3
+      - 167
+    - - character.doyun.walk
+      - v1.edit-2026-12-19_12-59-52-68c75c90
+      - walk.down_right
+      - 4
+      - frame.4
+      - 166
+    - - character.doyun.walk
+      - v1.edit-2026-12-19_12-59-52-68c75c90
+      - walk.down_right
+      - 5
+      - frame.5
+      - 167
+    - - character.doyun.walk
+      - v1.edit-2026-12-19_12-59-52-68c75c90
+      - walk.down_right
+      - 6
+      - frame.6
+      - 167
+    - - character.doyun.walk
+      - v1.edit-2026-12-19_12-59-52-68c75c90
+      - walk.down_right
+      - 7
+      - frame.7
+      - 166
+    - - character.doyun.walk
+      - v1.edit-2026-12-19_12-59-52-68c75c90
+      - walk.down_right
+      - 8
+      - frame.8
+      - 167
+    - - character.doyun.walk
+      - v1.edit-2026-12-19_12-59-52-68c75c90
+      - walk.down_right
+      - 9
+      - frame.9
+      - 167
+sprite_clips:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - clip_order
+    - action
+    - direction
+    - loop
+    - next_clip_id
+  rows:
+    - - character.doyun.idle
+      - v1
+      - idle.down_right
+      - 0
+      - idle
+      - down_right
+      - true
+      - null
+    - - character.doyun.walk
+      - v1
+      - walk.down_right
+      - 0
+      - walk
+      - down_right
+      - true
+      - null
+    - - character.doyun.walk
+      - v1.edit-2026-12-19_12-59-52-68c75c90
+      - walk.down_right
+      - 0
+      - walk
+      - down_right
+      - true
+      - null
+sprite_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - frame_id
+    - frame_order
+    - rect_x
+    - rect_y
+    - width
+    - height
+    - anchor_x
+    - anchor_y
+  rows:
+    - - character.doyun.idle
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '131.5'
+      - '255'
+    - - character.doyun.idle
+      - v1
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '131.5'
+      - '255'
+    - - character.doyun.idle
+      - v1
+      - frame.10
+      - 10
+      - 1024
+      - 256
+      - 256
+      - 256
+      - '131.5'
+      - '255'
+    - - character.doyun.idle
+      - v1
+      - frame.11
+      - 11
+      - 1280
+      - 256
+      - 256
+      - 256
+      - '131.5'
+      - '255'
+    - - character.doyun.idle
+      - v1
+      - frame.12
+      - 12
+      - 0
+      - 512
+      - 256
+      - 256
+      - '131.5'
+      - '255'
+    - - character.doyun.idle
+      - v1
+      - frame.13
+      - 13
+      - 256
+      - 512
+      - 256
+      - 256
+      - '131.5'
+      - '255'
+    - - character.doyun.idle
+      - v1
+      - frame.14
+      - 14
+      - 512
+      - 512
+      - 256
+      - 256
+      - '131.5'
+      - '255'
+    - - character.doyun.idle
+      - v1
+      - frame.15
+      - 15
+      - 768
+      - 512
+      - 256
+      - 256
+      - '131.5'
+      - '255'
+    - - character.doyun.idle
+      - v1
+      - frame.16
+      - 16
+      - 1024
+      - 512
+      - 256
+      - 256
+      - '131.5'
+      - '255'
+    - - character.doyun.idle
+      - v1
+      - frame.17
+      - 17
+      - 1280
+      - 512
+      - 256
+      - 256
+      - '131.5'
+      - '255'
+    - - character.doyun.idle
+      - v1
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '131.5'
+      - '255'
+    - - character.doyun.idle
+      - v1
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '131.5'
+      - '255'
+    - - character.doyun.idle
+      - v1
+      - frame.4
+      - 4
+      - 1024
+      - 0
+      - 256
+      - 256
+      - '131.5'
+      - '255'
+    - - character.doyun.idle
+      - v1
+      - frame.5
+      - 5
+      - 1280
+      - 0
+      - 256
+      - 256
+      - '131.5'
+      - '255'
+    - - character.doyun.idle
+      - v1
+      - frame.6
+      - 6
+      - 0
+      - 256
+      - 256
+      - 256
+      - '131.5'
+      - '255'
+    - - character.doyun.idle
+      - v1
+      - frame.7
+      - 7
+      - 256
+      - 256
+      - 256
+      - 256
+      - '131.5'
+      - '255'
+    - - character.doyun.idle
+      - v1
+      - frame.8
+      - 8
+      - 512
+      - 256
+      - 256
+      - 256
+      - '131.5'
+      - '255'
+    - - character.doyun.idle
+      - v1
+      - frame.9
+      - 9
+      - 768
+      - 256
+      - 256
+      - 256
+      - '131.5'
+      - '255'
+    - - character.doyun.walk
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '125'
+      - '250'
+    - - character.doyun.walk
+      - v1
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '125'
+      - '250'
+    - - character.doyun.walk
+      - v1
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '125'
+      - '250'
+    - - character.doyun.walk
+      - v1
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '125'
+      - '250'
+    - - character.doyun.walk
+      - v1
+      - frame.4
+      - 4
+      - 1024
+      - 0
+      - 256
+      - 256
+      - '125'
+      - '250'
+    - - character.doyun.walk
+      - v1
+      - frame.5
+      - 5
+      - 0
+      - 256
+      - 256
+      - 256
+      - '125'
+      - '250'
+    - - character.doyun.walk
+      - v1
+      - frame.6
+      - 6
+      - 256
+      - 256
+      - 256
+      - 256
+      - '125'
+      - '250'
+    - - character.doyun.walk
+      - v1
+      - frame.7
+      - 7
+      - 512
+      - 256
+      - 256
+      - 256
+      - '125'
+      - '250'
+    - - character.doyun.walk
+      - v1
+      - frame.8
+      - 8
+      - 768
+      - 256
+      - 256
+      - 256
+      - '125'
+      - '250'
+    - - character.doyun.walk
+      - v1
+      - frame.9
+      - 9
+      - 1024
+      - 256
+      - 256
+      - 256
+      - '125'
+      - '250'
+    - - character.doyun.walk
+      - v1.edit-2026-12-19_12-59-52-68c75c90
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '127.5'
+      - '246.5'
+    - - character.doyun.walk
+      - v1.edit-2026-12-19_12-59-52-68c75c90
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '247.5'
+    - - character.doyun.walk
+      - v1.edit-2026-12-19_12-59-52-68c75c90
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '129'
+      - '250'
+    - - character.doyun.walk
+      - v1.edit-2026-12-19_12-59-52-68c75c90
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '130'
+      - '249.5'
+    - - character.doyun.walk
+      - v1.edit-2026-12-19_12-59-52-68c75c90
+      - frame.4
+      - 4
+      - 1024
+      - 0
+      - 256
+      - 256
+      - '131'
+      - '247'
+    - - character.doyun.walk
+      - v1.edit-2026-12-19_12-59-52-68c75c90
+      - frame.5
+      - 5
+      - 0
+      - 256
+      - 256
+      - 256
+      - '131'
+      - '247.5'
+    - - character.doyun.walk
+      - v1.edit-2026-12-19_12-59-52-68c75c90
+      - frame.6
+      - 6
+      - 256
+      - 256
+      - 256
+      - 256
+      - '131'
+      - '249.5'
+    - - character.doyun.walk
+      - v1.edit-2026-12-19_12-59-52-68c75c90
+      - frame.7
+      - 7
+      - 512
+      - 256
+      - 256
+      - 256
+      - '130.5'
+      - '252'
+    - - character.doyun.walk
+      - v1.edit-2026-12-19_12-59-52-68c75c90
+      - frame.8
+      - 8
+      - 768
+      - 256
+      - 256
+      - 256
+      - '129'
+      - '252'
+    - - character.doyun.walk
+      - v1.edit-2026-12-19_12-59-52-68c75c90
+      - frame.9
+      - 9
+      - 1024
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '248.5'
+sprite_markers:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - marker_type
+    - marker_order
+  rows: []
+sprite_profiles:
+  columns:
+    - profile_id
+    - actor_kind
+    - display_name
+    - artwork_direction
+    - retired
+  rows:
+    - - doyun
+      - companion
+      - 도윤
+      - down_right
+      - false
+sprite_sheet_versions:
+  columns:
+    - animation_id
+    - sheet_version
+    - image_id
+    - image_version
+    - metadata_path
+    - source_metadata
+    - metadata_sha256
+    - source_sha256
+    - fps
+    - has_markers
+  rows:
+    - - character.doyun.idle
+      - v1
+      - sprite.image.characters.doyun.idle.v1
+      - v1
+      - assets/characters/doyun/animations/idle/idle-v1.animation.json
+      - expectedBinding: null
+        newProfileName: 도윤
+        referenceBodyHeight: 254
+        replaceBinding:
+        - doyun
+        - story
+        - idle
+        source: slime-workflow-2026-12-19_12-45-44-fcc47cdb
+      - bfc79eb0732bf4200ef4b9875604772225becef2a792ff87b675ebe88fc187c9
+      - f3e866a46e856b326a9369ce24516f5543baf311dff7ff6b21504d15b1dbf133
+      - 6
+      - false
+    - - character.doyun.walk
+      - v1
+      - sprite.image.characters.doyun.walk.v1
+      - v1
+      - assets/characters/doyun/animations/walk/walk-v1.animation.json
+      - expectedBinding: null
+        referenceBodyHeight: 244
+        replaceBinding:
+        - doyun
+        - story
+        - walk
+        source: slime-workflow-2026-12-19_12-54-50-5120824a
+      - 988045cfa5202e6d0b56fb9b9f34b45b011a5bc94f419ca4e6f059fdc99213f6
+      - 3a9687692d41541ca92561069fbfc2e26f9dc70020f7f9a24807b419e3a4b29a
+      - 6
+      - false
+    - - character.doyun.walk
+      - v1.edit-2026-12-19_12-59-52-68c75c90
+      - sprite.image.characters.doyun.walk.v1
+      - v1-edit-2026-12-19_12-59-52-68c75c90
+      - assets/characters/doyun/animations/walk/walk-v1.animation.json
+      - bodyReference:
+          frameId: frame.7
+          headY: 6
+        expectedBinding: null
+        referenceBodyHeight: 246
+        replaceBinding:
+        - doyun
+        - story
+        - walk
+        source: slime-workflow-2026-12-19_12-54-50-5120824a
+      - d619c36fc1f644f82c4a45e036221947bf3274f2e1a78e08a3509c7cad0a90e5
+      - db149ab99352238ce518f50a4ca07fb3128177e70f15ff7a021995a537985659
+      - 6
+      - false
+registrations:
+- managementId: sprite.animation.characters.doyun.idle.v1
+  sheet:
+  - character.doyun.idle
+  - v1
+  source:
+    repository: slime-workflow-2026-12-19_12-45-44-fcc47cdb
+  version: v1
+- managementId: sprite.animation.characters.doyun.walk.v1
+  sheet:
+  - character.doyun.walk
+  - v1.edit-2026-12-19_12-59-52-68c75c90
+  source:
+    repository: slime-workflow-2026-12-19_12-54-50-5120824a
+  version: v1-edit-2026-12-19_12-59-52-68c75c90
+- image: original
+  managementId: sprite.image.characters.doyun.idle.v1
+  source:
+    repository: slime-workflow-2026-12-19_12-45-44-fcc47cdb
+  version: v1
+- image: original
+  managementId: sprite.image.characters.doyun.walk.v1
+  source:
+    repository: slime-workflow-2026-12-19_12-54-50-5120824a
+  version: v1-edit-2026-12-19_12-59-52-68c75c90

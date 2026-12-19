@@ -92,6 +92,17 @@ def apply_sprite_delivery(current_database_connection, current_delivery_data):
             if not COMPANION_ID_PATTERN.fullmatch(current_actor_id):
                 raise ValueError('동료 ID 형식 오류')
             current_profile = previous_database_tables['sprite_profiles'].get((current_actor_id,))
+            creating = 'newProfileName' in current_source_data
+            if creating:
+                display = current_source_data['newProfileName']
+                if current_profile is not None:
+                    raise LedgerMergeConflict('동료 프로필 ID 충돌')
+                if (parts[4] != 'idle' or current_source_data.get('expectedBinding') is not None
+                        or not isinstance(display, str) or not 1 <= len(display) <= 64
+                        or not display.isprintable() or display.strip() != display):
+                    raise ValueError('최초 동료 대기 프로필 오류')
+                current_profile = [current_actor_id, 'companion', display, 'down_right', False]
+                current_table_rows['sprite_profiles'][(current_actor_id,)] = current_profile
             if not current_profile or current_profile[1] != 'companion':
                 raise ValueError('등록된 동료 프로필을 확인할 수 없습니다.')
             if current_profile[4] is not False:
@@ -102,11 +113,11 @@ def apply_sprite_delivery(current_database_connection, current_delivery_data):
                 raise ValueError('동료 애니메이션 ID 또는 동작 불일치')
             current_binding_key = (current_actor_id, 'battle' if current_action_name == 'attack' else 'story', current_action_name)
             previous_binding = current_bindings_table.get(current_binding_key)
-            if not previous_binding and current_action_name != 'attack':
+            if not previous_binding and current_action_name == 'idle' and not creating:
                 raise ValueError('교체할 동료 동작 바인딩이 없습니다.')
             if current_source_data.get('replaceBinding') != list(current_binding_key):
                 raise ValueError('교체할 동료 동작 바인딩을 명시해야 합니다.')
-            # 최초 공격은 기존 바인딩이 없음을 명시적으로 검토한 경우에만 허용한다.
+            # 최초 대기·걷기·공격은 기존 바인딩이 없음을 명시적으로 검토한 경우에만 허용한다.
             if 'expectedBinding' not in current_source_data:
                 raise ValueError('검토한 동료 바인딩 정보(expectedBinding)가 필요합니다.')
             if current_source_data['expectedBinding'] != previous_binding:

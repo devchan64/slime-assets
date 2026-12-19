@@ -20,6 +20,18 @@ class CompanionSpriteDeliveryTests(unittest.TestCase):
                           'expectedBinding': self.old['sprite_action_bindings'][('mire', 'story', 'idle')].copy(),
                           'referenceBodyHeight': 600})
 
+    def test_first_idle_creates_profile_and_rejects_conflict(self):
+        self.old['sprite_action_bindings'].clear()
+        self.delivery[3].update(newProfileName='미레', expectedBinding=None)
+        with patch('asset_service.sprite_inbox.read_public_table', side_effect=lambda db, name: self.old[name]), patch('asset_service.sprite_inbox.apply_table_changes') as apply:
+            with self.assertRaises(LedgerMergeConflict):
+                apply_sprite_delivery(Mock(), self.delivery)
+            self.old['sprite_profiles'].clear()
+            apply_sprite_delivery(Mock(), self.delivery)
+        tables = apply.call_args.args[2]
+        self.assertEqual(tables['sprite_profiles'][('mire',)], ['mire', 'companion', '미레', 'down_right', False])
+        self.assertEqual(tables['sprite_action_bindings'][('mire', 'story', 'idle')][6], 6)
+
     def test_registers_new_immutable_version_and_rebinds(self):
         with patch('asset_service.sprite_inbox.read_public_table', side_effect=lambda db, name: self.old[name]), \
              patch('asset_service.sprite_inbox.apply_table_changes') as apply:
@@ -43,6 +55,22 @@ class CompanionSpriteDeliveryTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, '퇴역'):
                 apply_sprite_delivery(Mock(), self.delivery)
             apply.assert_not_called()
+
+    def test_first_walk_preserves_idle_and_rejects_stale_review(self):
+        self.delivery[0]['metadata'] = 'assets/characters/mire/animations/walk/walk-v1.animation.json'
+        self.new['sprite_sheet_versions'] = {('character.mire.walk', 'v1'): ['new']}
+        self.delivery[2]['clips'] = [{'action': 'walk', 'clipId': 'walk.down_right'}]
+        key = ('mire', 'story', 'walk')
+        self.delivery[3].update(replaceBinding=list(key), expectedBinding=None)
+        with patch('asset_service.sprite_inbox.read_public_table', side_effect=lambda db, name: self.old[name]), patch('asset_service.sprite_inbox.apply_table_changes') as apply:
+            apply_sprite_delivery(Mock(), self.delivery)
+            rows = apply.call_args.args[2]['sprite_action_bindings']
+            self.assertEqual(rows[('mire', 'story', 'idle')][3], 'character.mire.field')
+            self.assertEqual(rows[key][3:7], ['character.mire.walk', 'v1', 'walk.down_right', 6])
+            self.old['sprite_action_bindings'][key] = rows[key]
+            with self.assertRaises(LedgerMergeConflict):
+                apply_sprite_delivery(Mock(), self.delivery)
+            apply.assert_called_once()
 
     def prepare_attack_delivery(self):
         self.delivery[0]['metadata'] = 'assets/characters/mire/animations/attack/attack-v1.animation.json'
