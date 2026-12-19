@@ -22,6 +22,13 @@ image_versions:
       - 546
       - 768
       - /registered-assets/assets/characters/doyun/animations/idle/idle-v1.png
+    - - sprite.image.characters.doyun.ready.v1
+      - v1
+      - assets/characters/doyun/animations/ready/ready-v1.png
+      - e77c85c6e6bff4ae94e13bfddff80dda3f8a40a367631058ca62c1dd81e052ea
+      - 1280
+      - 768
+      - /registered-assets/assets/characters/doyun/animations/ready/ready-v1.png
     - - sprite.image.characters.doyun.walk.v1
       - v1
       - assets/characters/doyun/animations/walk/walk-v1.png
@@ -56,6 +63,16 @@ sprite_action_bindings:
     - scale_ratio
     - fixed_frame_index
   rows:
+    - - doyun
+      - battle
+      - ready
+      - character.doyun.ready
+      - v1
+      - ready.down_right
+      - 6
+      - '250'
+      - '1'
+      - null
     - - doyun
       - story
       - idle
@@ -301,6 +318,96 @@ sprite_clip_frames:
       - 17
       - frame.17
       - 167
+    - - character.doyun.ready
+      - v1
+      - ready.down_right
+      - 0
+      - frame.0
+      - 167
+    - - character.doyun.ready
+      - v1
+      - ready.down_right
+      - 1
+      - frame.1
+      - 166
+    - - character.doyun.ready
+      - v1
+      - ready.down_right
+      - 2
+      - frame.2
+      - 167
+    - - character.doyun.ready
+      - v1
+      - ready.down_right
+      - 3
+      - frame.3
+      - 167
+    - - character.doyun.ready
+      - v1
+      - ready.down_right
+      - 4
+      - frame.4
+      - 166
+    - - character.doyun.ready
+      - v1
+      - ready.down_right
+      - 5
+      - frame.5
+      - 167
+    - - character.doyun.ready
+      - v1
+      - ready.down_right
+      - 6
+      - frame.6
+      - 167
+    - - character.doyun.ready
+      - v1
+      - ready.down_right
+      - 7
+      - frame.7
+      - 166
+    - - character.doyun.ready
+      - v1
+      - ready.down_right
+      - 8
+      - frame.8
+      - 167
+    - - character.doyun.ready
+      - v1
+      - ready.down_right
+      - 9
+      - frame.9
+      - 167
+    - - character.doyun.ready
+      - v1
+      - ready.down_right
+      - 10
+      - frame.10
+      - 166
+    - - character.doyun.ready
+      - v1
+      - ready.down_right
+      - 11
+      - frame.11
+      - 167
+    - - character.doyun.ready
+      - v1
+      - ready.down_right
+      - 12
+      - frame.12
+      - 167
+    - - character.doyun.ready
+      - v1
+      - ready.down_right
+      - 13
+      - frame.13
+      - 166
+    - - character.doyun.ready
+      - v1
+      - ready.down_right
+      - 14
+      - frame.14
+      - 167
     - - character.doyun.walk
       - v1
       - walk.down_right
@@ -505,6 +612,14 @@ sprite_clips:
       - idle.down_right
       - 0
       - idle
+      - down_right
+      - true
+      - null
+    - - character.doyun.ready
+      - v1
+      - ready.down_right
+      - 0
+      - ready
       - down_right
       - true
       - null
@@ -905,6 +1020,156 @@ sprite_frames:
       - 256
       - '49.5'
       - '254'
+    - - character.doyun.ready
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '85'
+      - '254'
+    - - character.doyun.ready
+      - v1
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '85'
+      - '254'
+    - - character.doyun.ready
+      - v1
+      - frame.10
+      - 10
+      - 0
+      - 512
+      - 256
+      - 256
+      - '85'
+      - '254'
+    - - character.doyun.ready
+      - v1
+      - frame.11
+      - 11
+      - 256
+      - 512
+      - 256
+      - 256
+      - '85'
+      - '254'
+    - - character.doyun.ready
+      - v1
+      - frame.12
+      - 12
+      - 512
+      - 512
+      - 256
+      - 256
+      - '85'
+      - '254'
+    - - character.doyun.ready
+      - v1
+      - frame.13
+      - 13
+      - 768
+      - 512
+      - 256
+      - 256
+      - '85'
+      - '254'
+    - - character.doyun.ready
+      - v1
+      - frame.14
+      - 14
+      - 1024
+      - 512
+      - 256
+      - 256
+      - '85'
+      - '254'
+    - - character.doyun.ready
+      - v1
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '85'
+      - '254'
+    - - character.doyun.ready
+      - v1
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '85'
+      - '254'
+    - - character.doyun.ready
+      - v1
+      - frame.4
+      - 4
+      - 1024
+      - 0
+      - 256
+      - 256
+      - '85'
+      - '254'
+    - - character.doyun.ready
+      - v1
+      - frame.5
+      - 5
+      - 0
+      - 256
+      - 256
+      - 256
+      - '85'
+      - '254'
+    - - character.doyun.ready
+      - v1
+      - frame.6
+      - 6
+      - 256
+      - 256
+      - 256
+      - 256
+      - '85'
+      - '254'
+    - - character.doyun.ready
+      - v1
+      - frame.7
+      - 7
+      - 512
+      - 256
+      - 256
+      - 256
+      - '85'
+      - '254'
+    - - character.doyun.ready
+      - v1
+      - frame.8
+      - 8
+      - 768
+      - 256
+      - 256
+      - 256
+      - '85'
+      - '254'
+    - - character.doyun.ready
+      - v1
+      - frame.9
+      - 9
+      - 1024
+      - 256
+      - 256
+      - 256
+      - '85'
+      - '254'
     - - character.doyun.walk
       - v1
       - frame.0
@@ -1274,6 +1539,22 @@ sprite_sheet_versions:
       - a15c066df9c7596e0332bb1600cd7ccbf51b77309817255c4798e0b77a669adb
       - 6
       - true
+    - - character.doyun.ready
+      - v1
+      - sprite.image.characters.doyun.ready.v1
+      - v1
+      - assets/characters/doyun/animations/ready/ready-v1.animation.json
+      - expectedBinding: null
+        referenceBodyHeight: 250
+        replaceBinding:
+        - doyun
+        - battle
+        - ready
+        source: slime-workflow-2026-12-19_15-06-42-9c5bdd19
+      - 8ccfe1e4c2c0c6619db9db8a7db1cd2c00da623a97a6a09eeaad296df71800dc
+      - ec617618b77c7eafbe3f94027aff2cf45299b4e00cb8d3e8ddc46027fdfe0b0f
+      - 6
+      - false
     - - character.doyun.walk
       - v1
       - sprite.image.characters.doyun.walk.v1
@@ -1336,6 +1617,13 @@ registrations:
   source:
     repository: slime-workflow-2026-12-19_12-45-44-fcc47cdb
   version: v1-edit-2026-12-19_13-05-29-5ffe32a4
+- managementId: sprite.animation.characters.doyun.ready.v1
+  sheet:
+  - character.doyun.ready
+  - v1
+  source:
+    repository: slime-workflow-2026-12-19_15-06-42-9c5bdd19
+  version: v1
 - managementId: sprite.animation.characters.doyun.walk.v1
   sheet:
   - character.doyun.walk
@@ -1348,6 +1636,11 @@ registrations:
   source:
     repository: slime-workflow-2026-12-19_12-45-44-fcc47cdb
   version: v1-edit-2026-12-19_13-05-29-5ffe32a4
+- image: original
+  managementId: sprite.image.characters.doyun.ready.v1
+  source:
+    repository: slime-workflow-2026-12-19_15-06-42-9c5bdd19
+  version: v1
 - image: original
   managementId: sprite.image.characters.doyun.walk.v1
   source:

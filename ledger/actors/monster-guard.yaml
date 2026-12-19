@@ -8,6 +8,20 @@ image_versions:
     - image_height
     - published_path
   rows:
+    - - sprite.monster.guard.attack.v1.image
+      - v1
+      - assets/sprites/monsters/registered/guard/attack-v1/sheet.png
+      - 45ff83c6143278c3e281c5b971f2881ae9daf4b89b93a541576de06a937dcffb
+      - 1024
+      - 512
+      - /registered-assets/assets/sprites/monsters/registered/guard/attack-v1/sheet.png
+    - - sprite.monster.guard.attack.v1.image
+      - v1-edit-2026-12-19_15-19-50-486e5410
+      - assets/sprites/monsters/registered/guard/attack-v1/sheet.png
+      - 45ff83c6143278c3e281c5b971f2881ae9daf4b89b93a541576de06a937dcffb
+      - 1024
+      - 512
+      - /registered-assets/assets/sprites/monsters/registered/guard/attack-v1/sheet.png
     - - sprite.monster.guard.idle.v1.image
       - v1
       - assets/sprites/monsters/registered/guard/idle-v1/sheet.png
@@ -79,6 +93,16 @@ sprite_action_bindings:
   rows:
     - - guard
       - battle
+      - attack
+      - monster.guard.attack
+      - v1.edit-2026-12-19_15-19-50-486e5410
+      - attack.down_left
+      - null
+      - '192'
+      - '1.3263157894736841'
+      - null
+    - - guard
+      - battle
       - ready
       - monster.guard.ready
       - v1.edit-2026-12-19_13-17-09-e8250cf5.edit-2026-12-19_14-00-00-ee42cecd.edit-2026-12-19_14-24-41-dada6a98
@@ -116,6 +140,102 @@ sprite_clip_frames:
     - frame_id
     - duration_ms
   rows:
+    - - monster.guard.attack
+      - v1
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.guard.attack
+      - v1
+      - attack.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.guard.attack
+      - v1
+      - attack.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.guard.attack
+      - v1
+      - attack.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.guard.attack
+      - v1
+      - attack.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.guard.attack
+      - v1
+      - attack.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.guard.attack
+      - v1
+      - attack.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.guard.attack
+      - v1
+      - attack.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.guard.attack
+      - v1.edit-2026-12-19_15-19-50-486e5410
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.guard.attack
+      - v1.edit-2026-12-19_15-19-50-486e5410
+      - attack.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.guard.attack
+      - v1.edit-2026-12-19_15-19-50-486e5410
+      - attack.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.guard.attack
+      - v1.edit-2026-12-19_15-19-50-486e5410
+      - attack.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.guard.attack
+      - v1.edit-2026-12-19_15-19-50-486e5410
+      - attack.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.guard.attack
+      - v1.edit-2026-12-19_15-19-50-486e5410
+      - attack.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.guard.attack
+      - v1.edit-2026-12-19_15-19-50-486e5410
+      - attack.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.guard.attack
+      - v1.edit-2026-12-19_15-19-50-486e5410
+      - attack.down_left
+      - 7
+      - frame.7
+      - 166
     - - monster.guard.idle
       - v1
       - idle.down_left
@@ -847,6 +967,22 @@ sprite_clips:
     - loop
     - next_clip_id
   rows:
+    - - monster.guard.attack
+      - v1
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
+    - - monster.guard.attack
+      - v1.edit-2026-12-19_15-19-50-486e5410
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
     - - monster.guard.idle
       - v1
       - idle.down_left
@@ -924,6 +1060,166 @@ sprite_frames:
     - anchor_x
     - anchor_y
   rows:
+    - - monster.guard.attack
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '173'
+      - '253'
+    - - monster.guard.attack
+      - v1
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '173'
+      - '253'
+    - - monster.guard.attack
+      - v1
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '173'
+      - '253'
+    - - monster.guard.attack
+      - v1
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '173'
+      - '255'
+    - - monster.guard.attack
+      - v1
+      - frame.4
+      - 4
+      - 0
+      - 256
+      - 256
+      - 256
+      - '173'
+      - '255'
+    - - monster.guard.attack
+      - v1
+      - frame.5
+      - 5
+      - 256
+      - 256
+      - 256
+      - 256
+      - '173'
+      - '255'
+    - - monster.guard.attack
+      - v1
+      - frame.6
+      - 6
+      - 512
+      - 256
+      - 256
+      - 256
+      - '173'
+      - '255'
+    - - monster.guard.attack
+      - v1
+      - frame.7
+      - 7
+      - 768
+      - 256
+      - 256
+      - 256
+      - '173'
+      - '253'
+    - - monster.guard.attack
+      - v1.edit-2026-12-19_15-19-50-486e5410
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '173'
+      - '253'
+    - - monster.guard.attack
+      - v1.edit-2026-12-19_15-19-50-486e5410
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '173'
+      - '253'
+    - - monster.guard.attack
+      - v1.edit-2026-12-19_15-19-50-486e5410
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '173'
+      - '253'
+    - - monster.guard.attack
+      - v1.edit-2026-12-19_15-19-50-486e5410
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '173'
+      - '255'
+    - - monster.guard.attack
+      - v1.edit-2026-12-19_15-19-50-486e5410
+      - frame.4
+      - 4
+      - 0
+      - 256
+      - 256
+      - 256
+      - '173'
+      - '255'
+    - - monster.guard.attack
+      - v1.edit-2026-12-19_15-19-50-486e5410
+      - frame.5
+      - 5
+      - 256
+      - 256
+      - 256
+      - 256
+      - '173'
+      - '255'
+    - - monster.guard.attack
+      - v1.edit-2026-12-19_15-19-50-486e5410
+      - frame.6
+      - 6
+      - 512
+      - 256
+      - 256
+      - 256
+      - '173'
+      - '255'
+    - - monster.guard.attack
+      - v1.edit-2026-12-19_15-19-50-486e5410
+      - frame.7
+      - 7
+      - 768
+      - 256
+      - 256
+      - 256
+      - '173'
+      - '253'
     - - monster.guard.idle
       - v1
       - frame.0
@@ -2132,7 +2428,13 @@ sprite_markers:
     - frame_index
     - marker_type
     - marker_order
-  rows: []
+  rows:
+    - - monster.guard.attack
+      - v1.edit-2026-12-19_15-19-50-486e5410
+      - attack.down_left
+      - 4
+      - hit
+      - 0
 sprite_profiles:
   columns:
     - profile_id
@@ -2159,6 +2461,32 @@ sprite_sheet_versions:
     - fps
     - has_markers
   rows:
+    - - monster.guard.attack
+      - v1
+      - sprite.monster.guard.attack.v1.image
+      - v1
+      - assets/sprites/monsters/registered/guard/attack-v1/sheet.animation.json
+      - mirroredFrames: false
+        source: slime-workflow-2026-12-19_15-18-29-67fc363a
+      - 2c47a07c8ea4d3bf9b808dfd8d50fd27069fc585179dc41eed80a16b05565ec3
+      - 21f62c18b44aa9a9bba3def0ad8f04a9b8a2387968605e0cf966644e3fdcaa9f
+      - 6
+      - false
+    - - monster.guard.attack
+      - v1.edit-2026-12-19_15-19-50-486e5410
+      - sprite.monster.guard.attack.v1.image
+      - v1-edit-2026-12-19_15-19-50-486e5410
+      - assets/sprites/monsters/registered/guard/attack-v1/sheet.animation.json
+      - battleShadow:
+          height: 0.1
+          opacity: 0.45
+          width: 0.48
+        mirroredFrames: false
+        source: slime-workflow-2026-12-19_15-18-29-67fc363a
+      - 4c6789e971fc75b1efe4c789c6ac6b9b4e2e0c68756f2d64631cf2923dcc1e8b
+      - 505877e5c46f84ed4f50727c95ea79842e2b4943bf31b20dcd2f7d0d7943273c
+      - 6
+      - true
     - - monster.guard.idle
       - v1
       - sprite.monster.guard.idle.v1.image
@@ -2269,6 +2597,18 @@ sprite_sheet_versions:
       - 6
       - false
 registrations:
+- managementId: sprite.monster.guard.attack.v1.animation
+  sheet:
+  - monster.guard.attack
+  - v1.edit-2026-12-19_15-19-50-486e5410
+  source:
+    repository: slime-workflow-2026-12-19_15-18-29-67fc363a
+  version: v1-edit-2026-12-19_15-19-50-486e5410
+- image: original
+  managementId: sprite.monster.guard.attack.v1.image
+  source:
+    repository: slime-workflow-2026-12-19_15-18-29-67fc363a
+  version: v1-edit-2026-12-19_15-19-50-486e5410
 - managementId: sprite.monster.guard.idle.v1.animation
   sheet:
   - monster.guard.idle

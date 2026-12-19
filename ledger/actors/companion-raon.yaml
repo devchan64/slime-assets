@@ -8,6 +8,20 @@ image_versions:
     - image_height
     - published_path
   rows:
+    - - sprite.image.characters.raon.attack.v1
+      - v1
+      - assets/characters/raon/animations/attack/attack-v1.png
+      - 7ab5246ac924067b33330ec3ea53ed6161d2e7a128ec0cc0d7a882ef481010f6
+      - 1024
+      - 512
+      - /registered-assets/assets/characters/raon/animations/attack/attack-v1.png
+    - - sprite.image.characters.raon.attack.v1
+      - v1-edit-2026-12-19_15-23-01-3700826c
+      - assets/characters/raon/animations/attack/attack-v1.png
+      - 7ab5246ac924067b33330ec3ea53ed6161d2e7a128ec0cc0d7a882ef481010f6
+      - 1024
+      - 512
+      - /registered-assets/assets/characters/raon/animations/attack/attack-v1.png
     - - sprite.image.characters.raon.field.v1
       - v1
       - assets/characters/raon/animations/field/field-v1.png
@@ -29,6 +43,13 @@ image_versions:
       - 588
       - 768
       - /registered-assets/assets/characters/raon/animations/idle/idle-v1.png
+    - - sprite.image.characters.raon.ready.v1
+      - v1
+      - assets/characters/raon/animations/ready/ready-v1.png
+      - 36a66394e47dbf6d3d0ba5723f3efaeb7873159873274d5c0b30aa2e63c41af8
+      - 1280
+      - 768
+      - /registered-assets/assets/characters/raon/animations/ready/ready-v1.png
     - - sprite.image.characters.raon.walk.v1
       - v1
       - assets/characters/raon/animations/walk/walk-v1.png
@@ -71,6 +92,26 @@ sprite_action_bindings:
     - fixed_frame_index
   rows:
     - - raon
+      - battle
+      - attack
+      - character.raon.attack
+      - v1.edit-2026-12-19_15-23-01-3700826c
+      - attack.down_right
+      - 6
+      - '178'
+      - '1'
+      - null
+    - - raon
+      - battle
+      - ready
+      - character.raon.ready
+      - v1
+      - ready.down_right
+      - 6
+      - '250'
+      - '1'
+      - null
+    - - raon
       - story
       - idle
       - character.raon.idle
@@ -99,6 +140,102 @@ sprite_clip_frames:
     - frame_id
     - duration_ms
   rows:
+    - - character.raon.attack
+      - v1
+      - attack.down_right
+      - 0
+      - frame.0
+      - 167
+    - - character.raon.attack
+      - v1
+      - attack.down_right
+      - 1
+      - frame.1
+      - 166
+    - - character.raon.attack
+      - v1
+      - attack.down_right
+      - 2
+      - frame.2
+      - 167
+    - - character.raon.attack
+      - v1
+      - attack.down_right
+      - 3
+      - frame.3
+      - 167
+    - - character.raon.attack
+      - v1
+      - attack.down_right
+      - 4
+      - frame.4
+      - 166
+    - - character.raon.attack
+      - v1
+      - attack.down_right
+      - 5
+      - frame.5
+      - 167
+    - - character.raon.attack
+      - v1
+      - attack.down_right
+      - 6
+      - frame.6
+      - 167
+    - - character.raon.attack
+      - v1
+      - attack.down_right
+      - 7
+      - frame.7
+      - 166
+    - - character.raon.attack
+      - v1.edit-2026-12-19_15-23-01-3700826c
+      - attack.down_right
+      - 0
+      - frame.0
+      - 167
+    - - character.raon.attack
+      - v1.edit-2026-12-19_15-23-01-3700826c
+      - attack.down_right
+      - 1
+      - frame.1
+      - 166
+    - - character.raon.attack
+      - v1.edit-2026-12-19_15-23-01-3700826c
+      - attack.down_right
+      - 2
+      - frame.2
+      - 167
+    - - character.raon.attack
+      - v1.edit-2026-12-19_15-23-01-3700826c
+      - attack.down_right
+      - 3
+      - frame.3
+      - 167
+    - - character.raon.attack
+      - v1.edit-2026-12-19_15-23-01-3700826c
+      - attack.down_right
+      - 4
+      - frame.4
+      - 166
+    - - character.raon.attack
+      - v1.edit-2026-12-19_15-23-01-3700826c
+      - attack.down_right
+      - 5
+      - frame.5
+      - 167
+    - - character.raon.attack
+      - v1.edit-2026-12-19_15-23-01-3700826c
+      - attack.down_right
+      - 6
+      - frame.6
+      - 167
+    - - character.raon.attack
+      - v1.edit-2026-12-19_15-23-01-3700826c
+      - attack.down_right
+      - 7
+      - frame.7
+      - 166
     - - character.raon.field
       - v1
       - idle.down_right
@@ -446,6 +583,96 @@ sprite_clip_frames:
       - idle.down_right
       - 17
       - frame.17
+      - 167
+    - - character.raon.ready
+      - v1
+      - ready.down_right
+      - 0
+      - frame.0
+      - 167
+    - - character.raon.ready
+      - v1
+      - ready.down_right
+      - 1
+      - frame.1
+      - 166
+    - - character.raon.ready
+      - v1
+      - ready.down_right
+      - 2
+      - frame.2
+      - 167
+    - - character.raon.ready
+      - v1
+      - ready.down_right
+      - 3
+      - frame.3
+      - 167
+    - - character.raon.ready
+      - v1
+      - ready.down_right
+      - 4
+      - frame.4
+      - 166
+    - - character.raon.ready
+      - v1
+      - ready.down_right
+      - 5
+      - frame.5
+      - 167
+    - - character.raon.ready
+      - v1
+      - ready.down_right
+      - 6
+      - frame.6
+      - 167
+    - - character.raon.ready
+      - v1
+      - ready.down_right
+      - 7
+      - frame.7
+      - 166
+    - - character.raon.ready
+      - v1
+      - ready.down_right
+      - 8
+      - frame.8
+      - 167
+    - - character.raon.ready
+      - v1
+      - ready.down_right
+      - 9
+      - frame.9
+      - 167
+    - - character.raon.ready
+      - v1
+      - ready.down_right
+      - 10
+      - frame.10
+      - 166
+    - - character.raon.ready
+      - v1
+      - ready.down_right
+      - 11
+      - frame.11
+      - 167
+    - - character.raon.ready
+      - v1
+      - ready.down_right
+      - 12
+      - frame.12
+      - 167
+    - - character.raon.ready
+      - v1
+      - ready.down_right
+      - 13
+      - frame.13
+      - 166
+    - - character.raon.ready
+      - v1
+      - ready.down_right
+      - 14
+      - frame.14
       - 167
     - - character.raon.walk
       - v1
@@ -818,6 +1045,22 @@ sprite_clips:
     - loop
     - next_clip_id
   rows:
+    - - character.raon.attack
+      - v1
+      - attack.down_right
+      - 0
+      - attack
+      - down_right
+      - false
+      - null
+    - - character.raon.attack
+      - v1.edit-2026-12-19_15-23-01-3700826c
+      - attack.down_right
+      - 0
+      - attack
+      - down_right
+      - false
+      - null
     - - character.raon.field
       - v1
       - idle.down_right
@@ -847,6 +1090,14 @@ sprite_clips:
       - idle.down_right
       - 0
       - idle
+      - down_right
+      - true
+      - null
+    - - character.raon.ready
+      - v1
+      - ready.down_right
+      - 0
+      - ready
       - down_right
       - true
       - null
@@ -895,6 +1146,166 @@ sprite_frames:
     - anchor_x
     - anchor_y
   rows:
+    - - character.raon.attack
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '86'
+      - '255'
+    - - character.raon.attack
+      - v1
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '86'
+      - '255'
+    - - character.raon.attack
+      - v1
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '86'
+      - '255'
+    - - character.raon.attack
+      - v1
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '86'
+      - '255'
+    - - character.raon.attack
+      - v1
+      - frame.4
+      - 4
+      - 0
+      - 256
+      - 256
+      - 256
+      - '86'
+      - '255'
+    - - character.raon.attack
+      - v1
+      - frame.5
+      - 5
+      - 256
+      - 256
+      - 256
+      - 256
+      - '86'
+      - '255'
+    - - character.raon.attack
+      - v1
+      - frame.6
+      - 6
+      - 512
+      - 256
+      - 256
+      - 256
+      - '86'
+      - '255'
+    - - character.raon.attack
+      - v1
+      - frame.7
+      - 7
+      - 768
+      - 256
+      - 256
+      - 256
+      - '86'
+      - '255'
+    - - character.raon.attack
+      - v1.edit-2026-12-19_15-23-01-3700826c
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '86'
+      - '255'
+    - - character.raon.attack
+      - v1.edit-2026-12-19_15-23-01-3700826c
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '86'
+      - '255'
+    - - character.raon.attack
+      - v1.edit-2026-12-19_15-23-01-3700826c
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '86'
+      - '255'
+    - - character.raon.attack
+      - v1.edit-2026-12-19_15-23-01-3700826c
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '86'
+      - '255'
+    - - character.raon.attack
+      - v1.edit-2026-12-19_15-23-01-3700826c
+      - frame.4
+      - 4
+      - 0
+      - 256
+      - 256
+      - 256
+      - '86'
+      - '255'
+    - - character.raon.attack
+      - v1.edit-2026-12-19_15-23-01-3700826c
+      - frame.5
+      - 5
+      - 256
+      - 256
+      - 256
+      - 256
+      - '86'
+      - '255'
+    - - character.raon.attack
+      - v1.edit-2026-12-19_15-23-01-3700826c
+      - frame.6
+      - 6
+      - 512
+      - 256
+      - 256
+      - 256
+      - '86'
+      - '255'
+    - - character.raon.attack
+      - v1.edit-2026-12-19_15-23-01-3700826c
+      - frame.7
+      - 7
+      - 768
+      - 256
+      - 256
+      - 256
+      - '86'
+      - '255'
     - - character.raon.field
       - v1
       - idle.0
@@ -1415,6 +1826,156 @@ sprite_frames:
       - 256
       - '53'
       - '253.00787401574803'
+    - - character.raon.ready
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '90'
+      - '254'
+    - - character.raon.ready
+      - v1
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '90'
+      - '254'
+    - - character.raon.ready
+      - v1
+      - frame.10
+      - 10
+      - 0
+      - 512
+      - 256
+      - 256
+      - '90'
+      - '254'
+    - - character.raon.ready
+      - v1
+      - frame.11
+      - 11
+      - 256
+      - 512
+      - 256
+      - 256
+      - '90'
+      - '254'
+    - - character.raon.ready
+      - v1
+      - frame.12
+      - 12
+      - 512
+      - 512
+      - 256
+      - 256
+      - '90'
+      - '254'
+    - - character.raon.ready
+      - v1
+      - frame.13
+      - 13
+      - 768
+      - 512
+      - 256
+      - 256
+      - '90'
+      - '254'
+    - - character.raon.ready
+      - v1
+      - frame.14
+      - 14
+      - 1024
+      - 512
+      - 256
+      - 256
+      - '90'
+      - '254'
+    - - character.raon.ready
+      - v1
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '90'
+      - '254'
+    - - character.raon.ready
+      - v1
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '90'
+      - '254'
+    - - character.raon.ready
+      - v1
+      - frame.4
+      - 4
+      - 1024
+      - 0
+      - 256
+      - 256
+      - '90'
+      - '254'
+    - - character.raon.ready
+      - v1
+      - frame.5
+      - 5
+      - 0
+      - 256
+      - 256
+      - 256
+      - '90'
+      - '254'
+    - - character.raon.ready
+      - v1
+      - frame.6
+      - 6
+      - 256
+      - 256
+      - 256
+      - 256
+      - '90'
+      - '254'
+    - - character.raon.ready
+      - v1
+      - frame.7
+      - 7
+      - 512
+      - 256
+      - 256
+      - 256
+      - '90'
+      - '254'
+    - - character.raon.ready
+      - v1
+      - frame.8
+      - 8
+      - 768
+      - 256
+      - 256
+      - 256
+      - '90'
+      - '254'
+    - - character.raon.ready
+      - v1
+      - frame.9
+      - 9
+      - 1024
+      - 256
+      - 256
+      - 256
+      - '90'
+      - '254'
     - - character.raon.walk
       - v1
       - down_right.0
@@ -2023,7 +2584,13 @@ sprite_markers:
     - frame_index
     - marker_type
     - marker_order
-  rows: []
+  rows:
+    - - character.raon.attack
+      - v1.edit-2026-12-19_15-23-01-3700826c
+      - attack.down_right
+      - 4
+      - hit
+      - 0
 sprite_profiles:
   columns:
     - profile_id
@@ -2050,6 +2617,41 @@ sprite_sheet_versions:
     - fps
     - has_markers
   rows:
+    - - character.raon.attack
+      - v1
+      - sprite.image.characters.raon.attack.v1
+      - v1
+      - assets/characters/raon/animations/attack/attack-v1.animation.json
+      - expectedBinding: null
+        referenceBodyHeight: 178
+        replaceBinding:
+        - raon
+        - battle
+        - attack
+        source: slime-workflow-2026-12-19_15-21-18-324af8d9
+      - 26813a5030e0e831037c0bc967b0312ad4abd39a249b3f274ff760c51a570c69
+      - bd7d0db0256da895b44b0c4273b47d1fe7a7d85e1dd630192cb944a167054f92
+      - 6
+      - false
+    - - character.raon.attack
+      - v1.edit-2026-12-19_15-23-01-3700826c
+      - sprite.image.characters.raon.attack.v1
+      - v1-edit-2026-12-19_15-23-01-3700826c
+      - assets/characters/raon/animations/attack/attack-v1.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 77
+        expectedBinding: null
+        referenceBodyHeight: 178
+        replaceBinding:
+        - raon
+        - battle
+        - attack
+        source: slime-workflow-2026-12-19_15-21-18-324af8d9
+      - 1dc1c4d62c7104bbbcc7911af5e7ae2283888205e0a97a8a58806d48325b3117
+      - f6bfc5b4b51e70e0061b60a6ad65afddedb8bf072160c041de70506bfa3a741e
+      - 6
+      - true
     - - character.raon.field
       - v1
       - sprite.image.characters.raon.field.v1
@@ -2148,6 +2750,22 @@ sprite_sheet_versions:
       - 9b90655c6738b7c7df395a7996c7170ef7c5a082894341eff600a8c5de298a41
       - 6
       - true
+    - - character.raon.ready
+      - v1
+      - sprite.image.characters.raon.ready.v1
+      - v1
+      - assets/characters/raon/animations/ready/ready-v1.animation.json
+      - expectedBinding: null
+        referenceBodyHeight: 250
+        replaceBinding:
+        - raon
+        - battle
+        - ready
+        source: slime-workflow-2026-12-19_15-10-32-aa47bb82
+      - b294b9a228867876c04ef48d16eae331b2a6dac5a68968fe5bcce4b71e1a880f
+      - f96bc8e0df2651f40d74419b19c8e38cc86f35cc3b6dedf42a8bcd3caad7d0bd
+      - 6
+      - false
     - - character.raon.walk
       - v1
       - sprite.image.characters.raon.walk.v1
@@ -2247,6 +2865,13 @@ sprite_sheet_versions:
       - 6
       - true
 registrations:
+- managementId: sprite.animation.characters.raon.attack.v1
+  sheet:
+  - character.raon.attack
+  - v1.edit-2026-12-19_15-23-01-3700826c
+  source:
+    repository: slime-workflow-2026-12-19_15-21-18-324af8d9
+  version: v1-edit-2026-12-19_15-23-01-3700826c
 - managementId: sprite.animation.characters.raon.field.v1
   sheet:
   - character.raon.field
@@ -2265,6 +2890,13 @@ registrations:
   source:
     repository: slime-workflow
   version: v1-edit-2026-12-18_22-06-16-e19ece5a
+- managementId: sprite.animation.characters.raon.ready.v1
+  sheet:
+  - character.raon.ready
+  - v1
+  source:
+    repository: slime-workflow-2026-12-19_15-10-32-aa47bb82
+  version: v1
 - managementId: sprite.animation.characters.raon.walk.v1
   sheet:
   - character.raon.walk
@@ -2280,6 +2912,11 @@ registrations:
   source:
     repository: slime-workflow
   version: v2-edit-2026-12-19_08-36-37-1009aa7d
+- image: original
+  managementId: sprite.image.characters.raon.attack.v1
+  source:
+    repository: slime-workflow-2026-12-19_15-21-18-324af8d9
+  version: v1-edit-2026-12-19_15-23-01-3700826c
 - image: dimensions
   managementId: sprite.image.characters.raon.field.v1
   source:
@@ -2294,6 +2931,11 @@ registrations:
   source:
     repository: slime-workflow
   version: v1-edit-2026-12-18_22-06-16-e19ece5a
+- image: original
+  managementId: sprite.image.characters.raon.ready.v1
+  source:
+    repository: slime-workflow-2026-12-19_15-10-32-aa47bb82
+  version: v1
 - image: dimensions
   managementId: sprite.image.characters.raon.walk.v1
   source:
