@@ -5,6 +5,7 @@ actors:
   actors/companion-yuna.yaml: 47d6f5e01c381f88ef59ee4e2bcd560d12d25ac0bb3ba73141cbe9df75e162da
   actors/monster-ash-fox.yaml: 6033ad0ba77d5ea62353f51e90354a462f31cebfde9e75cc2a0ace96d10d295a
   actors/monster-beast.yaml: 6f01de7ecb34f7b6fc88cc814cdc53e56d43477e0b87a261edd3d8a713734dd8
+  actors/monster-captain.yaml: 43395e38bec02b039b876d1c7e344ff7d08667924cfb014e9173cfce6596beb3
   actors/monster-crystal-bat.yaml: e3bbc140182b5104ca0c33dd11b0b166e5c6f0a99c6a0ac096fa7d260bb51a25
   actors/monster-crystal-lizard.yaml: 12c4e3f00c141aab8df97c7825f34c8b730c55e910259fb452c25741f05bbf0c
   actors/monster-ember-hedgehog.yaml: d4ed310c957ced39c9dab13caba505a4e191eb6774c8c665ef64d255ff169f62
@@ -21,11 +22,11 @@ actors:
   actors/monster-slime.yaml: b097773a8f3df04d19c727936be6e5152a372333b41d3c4b0dab935a84b8af96
   actors/monster-stone-crab.yaml: 75799ea5fb2cae496df2b3e2909ba3f19e0256412d082303be28aa2d3cf6c3d2
   actors/player-default.yaml: bc891675b089e90565282983a8fd29ac11ed58833c1449978155810064292f2f
-generation: 6d9461990bdf4f459a6655dc5cb6bb843f0e2b8c53abad13e49906c3b292d0be
+generation: fe10230774d04f258123afaf3643cfabba7c270d99e7dc25bdfd0a9a1073a20d
 schemaVersion: 3
 tables:
   asset_registrations:
-    count: 4205
+    count: 4207
     files:
       catalog/audio.yaml: 516a71c33a964f5da5aa8bba54da4d4044d4c8beb36c18bc217a29c08875d726
       catalog/backgrounds.yaml: fe7d879fc613e609adf134b7638c435165169d775550c59bcecf8fdb1aa1d3ae
@@ -48,8 +49,8 @@ tables:
       catalog/story-s01-ep07.yaml: de3ab840c2c57332989f2fa2c8414068be562b44223761428a0e33f2b09573f0
       catalog/story-t-z.yaml: 5664790e34b39cacffa6c7549482ed1530cf91e5e6811e05f97d9f4bb5ff6b05
       catalog/tiles.yaml: c5e47d9cea427742754025879623cd6a090f6a24671eae2896a92334c7da93c7
-      catalog/ui.yaml: 6c12040526ec86d70a10b678d472207ca881a3956926c9beea0eacdfd36b1ed8
-    sha256: df98656aca8a0b7f7d0e946cd2fa0524c3b306cd33411b59ea387b266be6ebb5
+      catalog/ui.yaml: 787bb10713b55bbd50f3ad4973e7ffc097cf6adac08d857be1ee8daa1402e66b
+    sha256: 2bdd5516cbc1228ec928b7de6efc9ad5a065532ee8a1f2e3f4b67aa0a13195be
   asset_types:
     count: 5
     files:
@@ -76,10 +77,10 @@ tables:
       effect_assets.yaml: 430e76d050e9cc3c07acb86dfcb3cc024220b5ceea4e19ee62bfe4bcc4bd84b0
     sha256: 20d5c6d1ca35441506de6b48c42dfe1376eb79b75bd92b3885e6c183174bd8f7
   image_versions:
-    count: 395
+    count: 396
     files:
       image_versions.yaml: 3ebae957b82c7b8f92962b2c6683c375b766871c7d5169966e92be7389c36d07
-    sha256: e7a1784922d96b63f976c328fd1cb3f96f593b06dcc05f0e46aaae9476c62a30
+    sha256: 24c0db6b6a748a78d701b1beca312a2d83ac47ad9de76909d37b0908cd703744
   map_documents:
     count: 287
     files:
@@ -310,30 +311,30 @@ tables:
       palette_versions.yaml: 881cc441d8e16442c8b30691c8a13bfc6db92ad7a39c1aac7eed4746e714240e
     sha256: bb7066ebddcb3d984339fceeaed510585be98b88ceaca0a9215eb4a782a7c70f
   sprite_action_bindings:
-    count: 79
+    count: 80
     files: {}
-    sha256: d17411fa8000a3f42088956e51d2ac7c7ebd716e0899a213bd8d8f81423ff94e
+    sha256: 4cd97001500f12bd457816b3b672d2b59991bfe2c6a553f4280228f47e5e678c
   sprite_clip_frames:
-    count: 1279
+    count: 1294
     files: {}
-    sha256: 980601f1dc0747765d6bb8af0b168191cb6ea597c768a1f1e0073a97195666d4
+    sha256: 7a59666af761aa52d07321bbb370172da375ccdf724c9b66844ae84a5ace44ab
   sprite_clips:
-    count: 129
+    count: 130
     files: {}
-    sha256: 35b9e15fd534d87b9f334cd9ce5ff2211720dd5dbdb4f9d84cdf087f335c8a9f
+    sha256: 6f8ae6dde18b0c99ecb8d29abd6bfa2d82aba886a9e3f8dc01ce9f971614897f
   sprite_frames:
-    count: 1265
+    count: 1280
     files: {}
-    sha256: a3b455d59174c1d3e1bd4f2f46469598a5abfd9a914fdd41c6dea3d927001c0d
+    sha256: 1f572335e014be5346dea0749c42716be3d04662a8bbd9b95db807546d522b26
   sprite_markers:
     count: 4
     files: {}
     sha256: c90c9fe2e3f853da595ea63b9a71f30eb2f9da559c425adf563416704c1fe4aa
   sprite_profiles:
-    count: 22
+    count: 23
     files: {}
-    sha256: d03a24c63828a08290aaa15562a5d06f5e888d23455c4b9f7ed0680fd765c694
+    sha256: 2e19d9e88bc418fdc6253eddb8d33048df2b0bd8610e6a3fa223ed16ea37775d
   sprite_sheet_versions:
-    count: 121
+    count: 122
     files: {}
-    sha256: 3ed810d65da68219b759ba690d9458632cc6a23b0876161a0c4eaabca953af77
+    sha256: 3c9f89d4f9dc0ce1e4d704cf00f803d421b9d72ca09237a3d6ca9a3948dcd91a
