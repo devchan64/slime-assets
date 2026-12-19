@@ -4,9 +4,8 @@
 import os
 from pathlib import Path
 import signal
-import socket
+import select
 import sys
-import time
 
 
 def find_asset_listener_process(current_listen_port, current_repository_root):
@@ -54,17 +53,16 @@ def stop_asset_listener_process(current_listen_port, current_repository_root, ex
         if find_asset_listener_process(current_listen_port, current_repository_root) != [current_process_id]:
             raise RuntimeError('서버 프로세스가 변경되어 종료를 취소했습니다.')
         signal.pidfd_send_signal(current_process_handle, signal.SIGTERM)
+        # Uvicorn은 원장 동기화 전에 수신 소켓을 닫는다. 종료 신호를 보낸 PID 자체를 기다린다.
+        waiter = select.poll()
+        waiter.register(current_process_handle, select.POLLIN)
+        print('기존 에셋 서버의 원장 동기화와 프로세스 종료를 기다립니다.', flush=True)
+        events = waiter.poll(60_000)
+        if not any(fd == current_process_handle and flags & select.POLLIN for fd, flags in events):
+            raise RuntimeError('60초 내에 기존 서버 종료를 확인하지 못했습니다. 강제 종료하지 않고 재시작을 중단합니다. 원장 로그를 확인하세요.')
     finally:
         os.close(current_process_handle)
-    for current_wait_attempt in range(50):
-        with socket.socket() as current_probe_socket:
-            current_probe_socket.settimeout(0.2)
-            if current_probe_socket.connect_ex(('127.0.0.1', current_listen_port)) == 0:
-                time.sleep(0.1)
-            else:
-                print('기존 에셋 서버를 종료했습니다. DB는 계속 실행됩니다.', flush=True)
-                return
-    raise RuntimeError('종료 신호를 보냈지만 포트가 해제되지 않았습니다. 기존 서버의 로그를 확인하세요.')
+    print('기존 에셋 서버 프로세스가 종료됐습니다. DB는 계속 실행됩니다.', flush=True)
 
 
 if __name__ == '__main__':

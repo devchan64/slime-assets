@@ -132,6 +132,25 @@ class StartupGuardTests(unittest.TestCase):
                     stop_asset_server.stop_asset_listener_process(8791, Path.cwd(), 23)
                 current_open_handle.assert_not_called()
 
+    def test_restart_waits_for_original_process_exit(self):
+        for events in ([(42, stop_asset_server.select.POLLIN)], [], [(42, stop_asset_server.select.POLLNVAL)]):
+            with self.subTest(events=events), \
+                    patch.object(stop_asset_server, 'find_asset_listener_process', return_value=[23]), \
+                    patch.object(stop_asset_server.os, 'pidfd_open', return_value=42), \
+                    patch.object(stop_asset_server.signal, 'pidfd_send_signal') as send, \
+                    patch.object(stop_asset_server.select, 'poll') as poll, \
+                    patch.object(stop_asset_server.os, 'close') as close:
+                poll.return_value.poll.return_value = events
+                if events == [(42, stop_asset_server.select.POLLIN)]:
+                    stop_asset_server.stop_asset_listener_process(8791, Path.cwd(), 23)
+                else:
+                    with self.assertRaisesRegex(RuntimeError, '재시작을 중단'):
+                        stop_asset_server.stop_asset_listener_process(8791, Path.cwd(), 23)
+                send.assert_called_once_with(42, stop_asset_server.signal.SIGTERM)
+                poll.return_value.register.assert_called_once_with(42, stop_asset_server.select.POLLIN)
+                poll.return_value.poll.assert_called_once_with(60_000)
+                close.assert_called_once_with(42)
+
     def test_database_start_requires_explicit_consent(current_test_case):
         from asset_service.ledger_sync import confirm_pending_database_start
         with patch('sys.stdin.isatty', return_value=False), patch('builtins.input') as current_prompt_input:
