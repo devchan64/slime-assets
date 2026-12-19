@@ -19,14 +19,15 @@ actors:
   actors/monster-reed-crawler.yaml: 1f98b726ef90c9baea9c94ab01aa4113d95311e250a3471758a9201aa333e670
   actors/monster-ridge-boar.yaml: 2f2e342fe963bd699ed6ae5cf67d2437fd623233c0e75414dabf00835a7abf54
   actors/monster-sand-scorpion.yaml: 2bba7f896949bb3f9e9f8ff578d14d7271f737471d2f74590c607a34c6fd6e69
+  actors/monster-serk.yaml: 3d7317901bac82d9b66e38fc8f0e3ab94199c7430d1eecd5b5de56550469c25e
   actors/monster-slime.yaml: b097773a8f3df04d19c727936be6e5152a372333b41d3c4b0dab935a84b8af96
   actors/monster-stone-crab.yaml: 75799ea5fb2cae496df2b3e2909ba3f19e0256412d082303be28aa2d3cf6c3d2
   actors/player-default.yaml: b9bf40e77139244515f7f3b7c38d83aa2ad3632e82adbe46f2d7dc9b2eedcb35
-generation: 579b6a905595860a42b58a97cde4a925626f19be2b320978509c96e53c84c3ea
+generation: 7c886827f23b4fbf715eac6f919be7ae6d7f318af3238a266e0715f6709b3994
 schemaVersion: 3
 tables:
   asset_registrations:
-    count: 4356
+    count: 4360
     files:
       catalog/audio.yaml: 516a71c33a964f5da5aa8bba54da4d4044d4c8beb36c18bc217a29c08875d726
       catalog/backgrounds.yaml: fe7d879fc613e609adf134b7638c435165169d775550c59bcecf8fdb1aa1d3ae
@@ -49,8 +50,8 @@ tables:
       catalog/story-s01-ep07.yaml: de3ab840c2c57332989f2fa2c8414068be562b44223761428a0e33f2b09573f0
       catalog/story-t-z.yaml: 5664790e34b39cacffa6c7549482ed1530cf91e5e6811e05f97d9f4bb5ff6b05
       catalog/tiles.yaml: c5e47d9cea427742754025879623cd6a090f6a24671eae2896a92334c7da93c7
-      catalog/ui.yaml: 03ef062963855df9f93ffe445ce22945b4a29490271014008a92038ce2e7203b
-    sha256: 43a9544b5a2a51a5aef66b8add6afd6ccbea6b7ddb92d8b82c37823995fb2c8a
+      catalog/ui.yaml: 8a7ced5149247304d23eb823aaad217ec9b4c00f2ecdf41d8371a520cf0da1aa
+    sha256: 4df8fa4e4305e02165fdbb819028622f499ae0044dfe370724ab2b318449e300
   asset_types:
     count: 5
     files:
@@ -77,10 +78,10 @@ tables:
       effect_assets.yaml: 430e76d050e9cc3c07acb86dfcb3cc024220b5ceea4e19ee62bfe4bcc4bd84b0
     sha256: 20d5c6d1ca35441506de6b48c42dfe1376eb79b75bd92b3885e6c183174bd8f7
   image_versions:
-    count: 430
+    count: 434
     files:
       image_versions.yaml: 3ebae957b82c7b8f92962b2c6683c375b766871c7d5169966e92be7389c36d07
-    sha256: ce67589ac5962b7f90466983dc59c3ec6e12244058b334743b6e4b7fd36c8e82
+    sha256: 302ff1243075be29c26a6fa1fb7c91eb394807ef81fd5cc0e2ef557c518a5a40
   map_documents:
     count: 287
     files:
@@ -311,30 +312,30 @@ tables:
       palette_versions.yaml: 881cc441d8e16442c8b30691c8a13bfc6db92ad7a39c1aac7eed4746e714240e
     sha256: bb7066ebddcb3d984339fceeaed510585be98b88ceaca0a9215eb4a782a7c70f
   sprite_action_bindings:
-    count: 91
+    count: 93
     files: {}
-    sha256: 0c676ceae7b52d1f477009458a954421dd4759e232f469d415ae179f633e928d
+    sha256: 268d189df712322c0b18bfd94fa46ff19bbb965d35d20df920eda20c682d0f6b
   sprite_clip_frames:
-    count: 1758
+    count: 1810
     files: {}
-    sha256: 338d5a69aca335e971393302964c1a426f643f00b5bd3c65c6e7fb01ef84d600
+    sha256: bc9684e4cdd2b33bbc90b87bb9c57d2a4e57323bc2df7499b1053d583d4e7b05
   sprite_clips:
-    count: 164
+    count: 168
     files: {}
-    sha256: 6e3b69bfe2510356861aa69ea5aa16c529acc06b61d26c18e7fd1bcfc2cf151e
+    sha256: 2ec43e54347bd97717cd95e0d54692fd140053df25a5942f40d588555760dbbb
   sprite_frames:
-    count: 1744
+    count: 1796
     files: {}
-    sha256: 9bdb2f8f71baaa8dbeeea7a7e75e4a726d5b498e15ce9c83da19d6b30e15ccbc
+    sha256: 88c5c0ae1fe816f8c6514f395334fa0df25727081b29471e8c4139b5e0bc7bca
   sprite_markers:
     count: 6
     files: {}
     sha256: 33d074e9e28d9cc15b23859d9b324e5fcfec5c864b1bd9b98359e69d9e615e13
   sprite_profiles:
-    count: 23
+    count: 24
     files: {}
-    sha256: 2e19d9e88bc418fdc6253eddb8d33048df2b0bd8610e6a3fa223ed16ea37775d
+    sha256: c7851fdaf19308391803c71dadbe343433101752017a7c82f97902f8732ea3a6
   sprite_sheet_versions:
-    count: 156
+    count: 160
     files: {}
-    sha256: 47cac71b921f5643774feb6807aa7df9096cfa30076d416b073714e61ff663d1
+    sha256: fcce8586075844b1e46d75bc9dc2dca1200f1af398224791923367dea9f5f0b2
