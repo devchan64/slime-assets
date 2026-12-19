@@ -1,6 +1,6 @@
 actors:
   actors/companion-daon.yaml: 6582169f7c9d8de5f93117b3e04bcdf15c2a7d9dce1df7f8660779b9ec997a21
-  actors/companion-doyun.yaml: 83e022f31e23f5b6d8b0f3521c52d3e01717a9f5fa326dbc5605da63d8dd42d6
+  actors/companion-doyun.yaml: 242d52bc264bccdd7f58611f2214371a7ee21b48e90d164e544d7351f34702e9
   actors/companion-harin.yaml: dd25fdacb406dfbf672fb9ae05c29a0d4e1f8d4358b51818b1e557a54793d2e8
   actors/companion-mire.yaml: dbe7c84bdd12142587aceee5bdbd8cfc556b7e6f43b8cc9866a38a6d60915344
   actors/companion-mora.yaml: 7ee52d3be3c58928d837ab53334b219298ff58ce5a7df3813e1357aa0010546b
@@ -29,11 +29,11 @@ actors:
   actors/monster-slime.yaml: b097773a8f3df04d19c727936be6e5152a372333b41d3c4b0dab935a84b8af96
   actors/monster-stone-crab.yaml: 75799ea5fb2cae496df2b3e2909ba3f19e0256412d082303be28aa2d3cf6c3d2
   actors/player-default.yaml: b9bf40e77139244515f7f3b7c38d83aa2ad3632e82adbe46f2d7dc9b2eedcb35
-generation: 9b94ceb8e755eadb6f66351a0d50b233e6981499a325b27bafa3875cbe77d7ab
+generation: 901b857d22b8a6f374dcd59f722f7ca8c7f62419f7ea21173cf92cf539e806dd
 schemaVersion: 3
 tables:
   asset_registrations:
-    count: 4394
+    count: 4396
     files:
       catalog/audio.yaml: 516a71c33a964f5da5aa8bba54da4d4044d4c8beb36c18bc217a29c08875d726
       catalog/backgrounds.yaml: fe7d879fc613e609adf134b7638c435165169d775550c59bcecf8fdb1aa1d3ae
@@ -57,7 +57,7 @@ tables:
       catalog/story-t-z.yaml: 5664790e34b39cacffa6c7549482ed1530cf91e5e6811e05f97d9f4bb5ff6b05
       catalog/tiles.yaml: c5e47d9cea427742754025879623cd6a090f6a24671eae2896a92334c7da93c7
       catalog/ui.yaml: f45527bcbd6af086a53d401e387d8fa81a1e6f7048d8d10d701bcdc7fbfaddf7
-    sha256: 22e6b0bc924808796f03d2df9acef89d03fd6134d75d047d9f02474fe0dae5fc
+    sha256: 1a3b7e5ab10dfcb3d2fe7c2ba1f405e2c6b4875d46b533c2b560e160fe9e5352
   asset_types:
     count: 5
     files:
@@ -84,10 +84,10 @@ tables:
       effect_assets.yaml: 430e76d050e9cc3c07acb86dfcb3cc024220b5ceea4e19ee62bfe4bcc4bd84b0
     sha256: 20d5c6d1ca35441506de6b48c42dfe1376eb79b75bd92b3885e6c183174bd8f7
   image_versions:
-    count: 472
+    count: 474
     files:
       image_versions.yaml: 3ebae957b82c7b8f92962b2c6683c375b766871c7d5169966e92be7389c36d07
-    sha256: e9d9902709f98edb086f99785649bfd46dfb160c34aa19c4bff992d39affd109
+    sha256: 59988a0960556640b0c0ce55aba3bb252ff0f912f05c3218297efb703824a3a7
   map_documents:
     count: 287
     files:
@@ -318,30 +318,30 @@ tables:
       palette_versions.yaml: 881cc441d8e16442c8b30691c8a13bfc6db92ad7a39c1aac7eed4746e714240e
     sha256: bb7066ebddcb3d984339fceeaed510585be98b88ceaca0a9215eb4a782a7c70f
   sprite_action_bindings:
-    count: 105
+    count: 106
     files: {}
-    sha256: 4d101a6c6e6677e30f81653a9650985c34783d1e4089bc015d694a30ca13620d
+    sha256: b66f826aaef3f9a4ecc7b75e1baf505bd2dd31446ef1bbc79d81eed8fe59874e
   sprite_clip_frames:
-    count: 2302
+    count: 2318
     files: {}
-    sha256: 6b65e254eb9f546136029631562a6dadfd25a3ab25bc70e42d0f0f82cbc9a297
+    sha256: 112dbf98bea0f14c16769b295c106a8dfadd58ca9a9c11ebb3599aabdada9752
   sprite_clips:
-    count: 206
+    count: 208
     files: {}
-    sha256: f0b709b81bad9c9be504312006999d7f43ece802c8cc5354f6df019297ca91e0
+    sha256: bb202f20b9786dd1c3114d40a2f6382fec8b77026c258c377bfc8236f71e349c
   sprite_frames:
-    count: 2288
+    count: 2304
     files: {}
-    sha256: 86e10496ac0ccc092d582f4a4e80e5ce4be93c6253144b55c7a78bc10cac64f7
+    sha256: 8293531d8013d7f6138298f6291c240368b1b8cd60b49b47f88ff1600d88cb11
   sprite_markers:
-    count: 7
+    count: 8
     files: {}
-    sha256: cd529eeb6ea0622dd325ddc01f761c3366515660c2ce2157ba258f0391695d82
+    sha256: c43f4d3450520642924a53207d83933cddb486bedd2aa414aa1c8d16da5dfaad
   sprite_profiles:
     count: 30
     files: {}
     sha256: 57b4b49a531dda4ec183c9f9058e729fd0d5d2e526f7c14a0a19e8bbf273bee0
   sprite_sheet_versions:
-    count: 198
+    count: 200
     files: {}
-    sha256: eb071513d94ee4d83d935b6aab7b0d7fb9bd55e6ae0b322204e31f70c9d7ea2a
+    sha256: 9992c63c3a4f4a6a8ec91854d726d56e5b0f6615fc7854ec67540083cdf4de6b

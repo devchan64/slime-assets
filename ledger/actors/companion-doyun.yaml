@@ -8,6 +8,20 @@ image_versions:
     - image_height
     - published_path
   rows:
+    - - sprite.image.characters.doyun.attack.v1
+      - v1
+      - assets/characters/doyun/animations/attack/attack-v1.png
+      - 0fde98d241ae022d03acfbf281379d4fe4a70ba9dc43ec28d3606f2d45561d44
+      - 1024
+      - 512
+      - /registered-assets/assets/characters/doyun/animations/attack/attack-v1.png
+    - - sprite.image.characters.doyun.attack.v1
+      - v1-edit-2026-12-19_19-13-13-2797f558
+      - assets/characters/doyun/animations/attack/attack-v1.png
+      - 0fde98d241ae022d03acfbf281379d4fe4a70ba9dc43ec28d3606f2d45561d44
+      - 1024
+      - 512
+      - /registered-assets/assets/characters/doyun/animations/attack/attack-v1.png
     - - sprite.image.characters.doyun.idle.v1
       - v1
       - assets/characters/doyun/animations/idle/idle-v1.png
@@ -72,6 +86,16 @@ sprite_action_bindings:
   rows:
     - - doyun
       - battle
+      - attack
+      - character.doyun.attack
+      - v1.edit-2026-12-19_19-13-13-2797f558
+      - attack.down_right
+      - 6
+      - '171'
+      - '1'
+      - null
+    - - doyun
+      - battle
       - ready
       - character.doyun.ready
       - v1
@@ -109,6 +133,102 @@ sprite_clip_frames:
     - frame_id
     - duration_ms
   rows:
+    - - character.doyun.attack
+      - v1
+      - attack.down_right
+      - 0
+      - frame.0
+      - 167
+    - - character.doyun.attack
+      - v1
+      - attack.down_right
+      - 1
+      - frame.1
+      - 166
+    - - character.doyun.attack
+      - v1
+      - attack.down_right
+      - 2
+      - frame.2
+      - 167
+    - - character.doyun.attack
+      - v1
+      - attack.down_right
+      - 3
+      - frame.3
+      - 167
+    - - character.doyun.attack
+      - v1
+      - attack.down_right
+      - 4
+      - frame.4
+      - 166
+    - - character.doyun.attack
+      - v1
+      - attack.down_right
+      - 5
+      - frame.5
+      - 167
+    - - character.doyun.attack
+      - v1
+      - attack.down_right
+      - 6
+      - frame.6
+      - 167
+    - - character.doyun.attack
+      - v1
+      - attack.down_right
+      - 7
+      - frame.7
+      - 166
+    - - character.doyun.attack
+      - v1.edit-2026-12-19_19-13-13-2797f558
+      - attack.down_right
+      - 0
+      - frame.0
+      - 167
+    - - character.doyun.attack
+      - v1.edit-2026-12-19_19-13-13-2797f558
+      - attack.down_right
+      - 1
+      - frame.1
+      - 166
+    - - character.doyun.attack
+      - v1.edit-2026-12-19_19-13-13-2797f558
+      - attack.down_right
+      - 2
+      - frame.2
+      - 167
+    - - character.doyun.attack
+      - v1.edit-2026-12-19_19-13-13-2797f558
+      - attack.down_right
+      - 3
+      - frame.3
+      - 167
+    - - character.doyun.attack
+      - v1.edit-2026-12-19_19-13-13-2797f558
+      - attack.down_right
+      - 4
+      - frame.4
+      - 166
+    - - character.doyun.attack
+      - v1.edit-2026-12-19_19-13-13-2797f558
+      - attack.down_right
+      - 5
+      - frame.5
+      - 167
+    - - character.doyun.attack
+      - v1.edit-2026-12-19_19-13-13-2797f558
+      - attack.down_right
+      - 6
+      - frame.6
+      - 167
+    - - character.doyun.attack
+      - v1.edit-2026-12-19_19-13-13-2797f558
+      - attack.down_right
+      - 7
+      - frame.7
+      - 166
     - - character.doyun.idle
       - v1
       - idle.down_right
@@ -714,6 +834,22 @@ sprite_clips:
     - loop
     - next_clip_id
   rows:
+    - - character.doyun.attack
+      - v1
+      - attack.down_right
+      - 0
+      - attack
+      - down_right
+      - false
+      - null
+    - - character.doyun.attack
+      - v1.edit-2026-12-19_19-13-13-2797f558
+      - attack.down_right
+      - 0
+      - attack
+      - down_right
+      - false
+      - null
     - - character.doyun.idle
       - v1
       - idle.down_right
@@ -783,6 +919,166 @@ sprite_frames:
     - anchor_x
     - anchor_y
   rows:
+    - - character.doyun.attack
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '85'
+      - '254'
+    - - character.doyun.attack
+      - v1
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '85'
+      - '254'
+    - - character.doyun.attack
+      - v1
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '85'
+      - '254'
+    - - character.doyun.attack
+      - v1
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '85'
+      - '254'
+    - - character.doyun.attack
+      - v1
+      - frame.4
+      - 4
+      - 0
+      - 256
+      - 256
+      - 256
+      - '85'
+      - '254'
+    - - character.doyun.attack
+      - v1
+      - frame.5
+      - 5
+      - 256
+      - 256
+      - 256
+      - 256
+      - '85'
+      - '254'
+    - - character.doyun.attack
+      - v1
+      - frame.6
+      - 6
+      - 512
+      - 256
+      - 256
+      - 256
+      - '85'
+      - '254'
+    - - character.doyun.attack
+      - v1
+      - frame.7
+      - 7
+      - 768
+      - 256
+      - 256
+      - 256
+      - '85'
+      - '254'
+    - - character.doyun.attack
+      - v1.edit-2026-12-19_19-13-13-2797f558
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '85'
+      - '254'
+    - - character.doyun.attack
+      - v1.edit-2026-12-19_19-13-13-2797f558
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '85'
+      - '254'
+    - - character.doyun.attack
+      - v1.edit-2026-12-19_19-13-13-2797f558
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '85'
+      - '254'
+    - - character.doyun.attack
+      - v1.edit-2026-12-19_19-13-13-2797f558
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '85'
+      - '254'
+    - - character.doyun.attack
+      - v1.edit-2026-12-19_19-13-13-2797f558
+      - frame.4
+      - 4
+      - 0
+      - 256
+      - 256
+      - 256
+      - '85'
+      - '254'
+    - - character.doyun.attack
+      - v1.edit-2026-12-19_19-13-13-2797f558
+      - frame.5
+      - 5
+      - 256
+      - 256
+      - 256
+      - 256
+      - '85'
+      - '254'
+    - - character.doyun.attack
+      - v1.edit-2026-12-19_19-13-13-2797f558
+      - frame.6
+      - 6
+      - 512
+      - 256
+      - 256
+      - 256
+      - '85'
+      - '254'
+    - - character.doyun.attack
+      - v1.edit-2026-12-19_19-13-13-2797f558
+      - frame.7
+      - 7
+      - 768
+      - 256
+      - 256
+      - 256
+      - '85'
+      - '254'
     - - character.doyun.idle
       - v1
       - frame.0
@@ -1781,7 +2077,13 @@ sprite_markers:
     - frame_index
     - marker_type
     - marker_order
-  rows: []
+  rows:
+    - - character.doyun.attack
+      - v1.edit-2026-12-19_19-13-13-2797f558
+      - attack.down_right
+      - 4
+      - hit
+      - 0
 sprite_profiles:
   columns:
     - profile_id
@@ -1808,6 +2110,41 @@ sprite_sheet_versions:
     - fps
     - has_markers
   rows:
+    - - character.doyun.attack
+      - v1
+      - sprite.image.characters.doyun.attack.v1
+      - v1
+      - assets/characters/doyun/animations/attack/attack-v1.animation.json
+      - expectedBinding: null
+        referenceBodyHeight: 171
+        replaceBinding:
+        - doyun
+        - battle
+        - attack
+        source: slime-workflow-2026-12-19_19-12-20-bad15808
+      - c9a30f7368f28a8fdda27a63c4e73a84604605f65a020358c28a735325d52068
+      - ee1760da3c8f7bd3ac11dbbb8c181758b5bcdc1373369ca7217ff6e6ac1f8a14
+      - 6
+      - false
+    - - character.doyun.attack
+      - v1.edit-2026-12-19_19-13-13-2797f558
+      - sprite.image.characters.doyun.attack.v1
+      - v1-edit-2026-12-19_19-13-13-2797f558
+      - assets/characters/doyun/animations/attack/attack-v1.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 83
+        expectedBinding: null
+        referenceBodyHeight: 171
+        replaceBinding:
+        - doyun
+        - battle
+        - attack
+        source: slime-workflow-2026-12-19_19-12-20-bad15808
+      - 23e4eee45bf3833be8ee648c13930ebdd912481f4e7121145b6124dbb838dde3
+      - dc821af9f5849f771492d1663ca94be9bf8fa6f1ce29148c83da3c75ce56fab1
+      - 6
+      - true
     - - character.doyun.idle
       - v1
       - sprite.image.characters.doyun.idle.v1
@@ -1930,6 +2267,13 @@ sprite_sheet_versions:
       - 6
       - true
 registrations:
+- managementId: sprite.animation.characters.doyun.attack.v1
+  sheet:
+  - character.doyun.attack
+  - v1.edit-2026-12-19_19-13-13-2797f558
+  source:
+    repository: slime-workflow-2026-12-19_19-12-20-bad15808
+  version: v1-edit-2026-12-19_19-13-13-2797f558
 - managementId: sprite.animation.characters.doyun.idle.v1
   sheet:
   - character.doyun.idle
@@ -1951,6 +2295,11 @@ registrations:
   source:
     repository: slime-workflow-2026-12-19_12-54-50-5120824a
   version: v1-edit-2026-12-19_12-59-52-68c75c90-edit-2026-12-19_13-04-39-e0d398d9
+- image: original
+  managementId: sprite.image.characters.doyun.attack.v1
+  source:
+    repository: slime-workflow-2026-12-19_19-12-20-bad15808
+  version: v1-edit-2026-12-19_19-13-13-2797f558
 - image: original
   managementId: sprite.image.characters.doyun.idle.v1
   source:
