@@ -50,6 +50,13 @@ image_versions:
       - 368
       - 1024
       - /registered-assets/assets/characters/harin/animations/idle/idle-v2.png
+    - - sprite.image.characters.harin.walk.v1
+      - v1
+      - assets/characters/harin/animations/walk/walk-v1.png
+      - af273099150b0114e9e6b72b0fb8c0d606fa3600711ad90e5f8bf22fc3dae25c
+      - 1280
+      - 512
+      - /registered-assets/assets/characters/harin/animations/walk/walk-v1.png
 sprite_action_bindings:
   columns:
     - profile_id
@@ -69,6 +76,16 @@ sprite_action_bindings:
       - character.harin.idle
       - v1.edit-2026-12-19_16-22-57-671e6423
       - idle.down_right
+      - 6
+      - '252'
+      - '1'
+      - null
+    - - harin
+      - story
+      - walk
+      - character.harin.walk
+      - v1
+      - walk.down_right
       - 6
       - '252'
       - '1'
@@ -658,6 +675,66 @@ sprite_clip_frames:
       - 15
       - frame.15
       - 167
+    - - character.harin.walk
+      - v1
+      - walk.down_right
+      - 0
+      - frame.0
+      - 167
+    - - character.harin.walk
+      - v1
+      - walk.down_right
+      - 1
+      - frame.1
+      - 166
+    - - character.harin.walk
+      - v1
+      - walk.down_right
+      - 2
+      - frame.2
+      - 167
+    - - character.harin.walk
+      - v1
+      - walk.down_right
+      - 3
+      - frame.3
+      - 167
+    - - character.harin.walk
+      - v1
+      - walk.down_right
+      - 4
+      - frame.4
+      - 166
+    - - character.harin.walk
+      - v1
+      - walk.down_right
+      - 5
+      - frame.5
+      - 167
+    - - character.harin.walk
+      - v1
+      - walk.down_right
+      - 6
+      - frame.6
+      - 167
+    - - character.harin.walk
+      - v1
+      - walk.down_right
+      - 7
+      - frame.7
+      - 166
+    - - character.harin.walk
+      - v1
+      - walk.down_right
+      - 8
+      - frame.8
+      - 167
+    - - character.harin.walk
+      - v1
+      - walk.down_right
+      - 9
+      - frame.9
+      - 167
 sprite_clips:
   columns:
     - animation_id
@@ -714,6 +791,14 @@ sprite_clips:
       - idle.down_right
       - 0
       - idle
+      - down_right
+      - true
+      - null
+    - - character.harin.walk
+      - v1
+      - walk.down_right
+      - 0
+      - walk
       - down_right
       - true
       - null
@@ -1690,6 +1775,106 @@ sprite_frames:
       - 256
       - '50.5'
       - '254'
+    - - character.harin.walk
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '131.5'
+      - '254'
+    - - character.harin.walk
+      - v1
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '131.5'
+      - '254'
+    - - character.harin.walk
+      - v1
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '131.5'
+      - '254'
+    - - character.harin.walk
+      - v1
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '131.5'
+      - '254'
+    - - character.harin.walk
+      - v1
+      - frame.4
+      - 4
+      - 1024
+      - 0
+      - 256
+      - 256
+      - '131.5'
+      - '254'
+    - - character.harin.walk
+      - v1
+      - frame.5
+      - 5
+      - 0
+      - 256
+      - 256
+      - 256
+      - '131.5'
+      - '254'
+    - - character.harin.walk
+      - v1
+      - frame.6
+      - 6
+      - 256
+      - 256
+      - 256
+      - 256
+      - '131.5'
+      - '254'
+    - - character.harin.walk
+      - v1
+      - frame.7
+      - 7
+      - 512
+      - 256
+      - 256
+      - 256
+      - '131.5'
+      - '254'
+    - - character.harin.walk
+      - v1
+      - frame.8
+      - 8
+      - 768
+      - 256
+      - 256
+      - 256
+      - '131.5'
+      - '254'
+    - - character.harin.walk
+      - v1
+      - frame.9
+      - 9
+      - 1024
+      - 256
+      - 256
+      - 256
+      - '131.5'
+      - '254'
 sprite_markers:
   columns:
     - animation_id
@@ -1866,6 +2051,22 @@ sprite_sheet_versions:
       - d7174d8bc4b3bf28467d72bfe10438ceffa097de448bfbf5aae574e178c25bd2
       - 6
       - false
+    - - character.harin.walk
+      - v1
+      - sprite.image.characters.harin.walk.v1
+      - v1
+      - assets/characters/harin/animations/walk/walk-v1.animation.json
+      - expectedBinding: null
+        referenceBodyHeight: 252
+        replaceBinding:
+        - harin
+        - story
+        - walk
+        source: slime-workflow-2026-12-19_16-29-18-015fe501
+      - ec41a7d9058ccdb24bcd258dedc61fafad1fd4a838910f47b69dbf4a85863b7f
+      - 26f855d73e771b14dd747f476ffac5040e17b121adac0a9f9a05714cc7db1c33
+      - 6
+      - false
 registrations:
 - managementId: sprite.animation.characters.harin.idle.v1
   sheet:
@@ -1883,6 +2084,13 @@ registrations:
     repository: slime-workflow-2026-12-19_16-14-13-92ba927b-outline
     retirement_reason: 하린 외곽 보정본을 v1으로 통합
   version: v2-edit-2026-12-19_16-20-21-0276554e
+- managementId: sprite.animation.characters.harin.walk.v1
+  sheet:
+  - character.harin.walk
+  - v1
+  source:
+    repository: slime-workflow-2026-12-19_16-29-18-015fe501
+  version: v1
 - image: original
   managementId: sprite.image.characters.harin.idle.v1
   source:
@@ -1895,3 +2103,8 @@ registrations:
     repository: slime-workflow-2026-12-19_16-14-13-92ba927b-outline
     retirement_reason: 하린 외곽 보정본을 v1으로 통합
   version: v2-edit-2026-12-19_16-20-21-0276554e
+- image: original
+  managementId: sprite.image.characters.harin.walk.v1
+  source:
+    repository: slime-workflow-2026-12-19_16-29-18-015fe501
+  version: v1
