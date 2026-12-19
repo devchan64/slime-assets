@@ -1,7 +1,7 @@
 """편집기의 원자적 저장 완료 기록을 DB에서 한 번만 적용한다."""
+from contextlib import contextmanager, ExitStack
 import fcntl
 import json
-from pathlib import Path
 
 from asset_service.ledger_import import apply_table_changes, collect_source_hashes, LedgerMergeConflict
 from asset_service.sprite_ledger import split_sprite_sheet, decimal_sprite_value
@@ -165,6 +165,20 @@ def apply_sprite_delivery(current_database_connection, current_delivery_data):
                 continue
             current_binding_row = previous_binding_row.copy()
             current_binding_row[3:5] = current_sheet_key
+            if current_delivery_record.get('faceEnemyLeft'):
+                actor = current_binding_key[0]
+                profile = previous_database_tables['sprite_profiles'][(actor,)].copy()
+                clip, = current_sheet_data['clips']
+                if (profile[1] != 'monster' or profile[3:] != ['down_right', False]
+                        or current_binding_key != (actor, 'battle', 'ready')
+                        or previous_binding_row[5] != 'ready.down_right'
+                        or current_sheet_key[0] != f'monster.{actor}.ready'
+                        or clip['direction'] != 'down_left' or clip['clipId'] != 'ready.down_left'
+                        or clip['action'] != 'ready' or any(k[0] == actor and k != current_binding_key for k in current_bindings_table)):
+                    raise LedgerMergeConflict('단독 적 준비 시트 방향 보정 충돌')
+                profile[3] = clip['direction']
+                current_table_rows['sprite_profiles'][(actor,)] = profile
+                current_binding_row[5] = clip['clipId']
             current_body_height = current_source_data.get('referenceBodyHeight')
             if current_metadata_path.startswith('assets/sprites/'):
                 current_body_height = current_sheet_data['frames'][0]['rect']['height']*0.75
@@ -176,15 +190,26 @@ def apply_sprite_delivery(current_database_connection, current_delivery_data):
         for current_table_name in PUBLIC_TABLE_LAYOUTS})
 
 
+@contextmanager
+def lock_registration_files(root):
+    """편집기와 같은 순서로 잠그고 DB 접수부터 원장 교체까지 원본을 고정한다."""
+    directory = resolve_ledger_path(root, '.local/content-ledger')
+    directory.mkdir(parents=True, exist_ok=True)
+    with ExitStack() as locks:
+        for name in ('sprite-asset-update.lock', 'registration.lock'):
+            stream = locks.enter_context(resolve_ledger_path(directory, name).open('a+b'))
+            fcntl.flock(stream, fcntl.LOCK_EX)
+        yield
+
+
 def consume_sprite_delivery(current_connection_factory, current_repository_root):
-    current_lock_directory = resolve_ledger_path(Path(current_repository_root), '.local/content-ledger')
-    current_delivery_path = resolve_ledger_path(current_lock_directory, 'sprite-ready.json')
-    if not current_delivery_path.is_file():
-        return
-    with resolve_ledger_path(current_lock_directory,'sprite-asset-update.lock').open('a+b') as current_lock_file:
-        fcntl.flock(current_lock_file,fcntl.LOCK_EX)
-        if not current_delivery_path.is_file():
-            return
+    with lock_registration_files(current_repository_root):
+        consume_locked_sprite_delivery(current_connection_factory, current_repository_root)
+
+
+def consume_locked_sprite_delivery(current_connection_factory, current_repository_root):
+    current_delivery_path = resolve_ledger_path(current_repository_root, '.local/content-ledger/sprite-ready.json')
+    if current_delivery_path.is_file():
         current_delivery_data = read_sprite_delivery(current_repository_root, current_delivery_path)
         with current_connection_factory() as current_database_connection:
             from asset_service.registration_store import update_entries, reference_tables

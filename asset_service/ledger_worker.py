@@ -5,7 +5,7 @@ import threading
 from contextlib import contextmanager
 from threading import Event, Thread
 
-from asset_service.sprite_inbox import consume_sprite_delivery
+from asset_service.sprite_inbox import consume_locked_sprite_delivery, lock_registration_files
 from asset_service.ledger_publisher import export_committed_tables, LedgerPublicationConflict, dev_ledger_enabled
 
 LEDGER_RETRY_SECONDS = 2
@@ -57,8 +57,7 @@ class TableLedgerWorker:
             current_worker_instance.worker_thread.join()
             # dev에서는 마지막 시트 접수까지 포함해 종료 시 한 번만 부분 발행한다.
             dev_shutdown = dev_ledger_enabled()
-            consume_sprite_delivery(current_worker_instance.connection_factory, current_worker_instance.repository_root)
-            result = current_worker_instance.publish_pending(dev_shutdown=dev_shutdown)
+            result = current_worker_instance.synchronize(dev_shutdown=dev_shutdown)
             if dev_shutdown and isinstance(result, dict) and result.get('excluded'):
                 logging.warning('dev 종료 · 충돌 원장 제외 · %s · 나머지 저장 완료. 제외한 DB 변경은 발행 대기로 유지합니다.',
                                 ', '.join(result['excluded']))
@@ -68,6 +67,11 @@ class TableLedgerWorker:
             if current_ledger_status['pending_transactions']:
                 raise RuntimeError('종료 시 원장 발행 대기 작업이 남았습니다.')
         print('종료 전 원장 동기화를 완료했습니다.', flush=True)
+
+    def synchronize(self, *, dev_shutdown=False):
+        with lock_registration_files(self.repository_root):
+            consume_locked_sprite_delivery(self.connection_factory, self.repository_root)
+            return self.publish_pending(dev_shutdown=dev_shutdown)
 
     def publish_pending(self, *, dev_shutdown=False):
         try:
@@ -92,9 +96,7 @@ class TableLedgerWorker:
                     current_listener_connection.autocommit = True
                     current_listener_connection.execute('LISTEN asset_ledger_changed')
                     while not current_worker_instance.stop_requested.is_set():
-                        # 다음 시트가 이미 PNG를 교체했을 수 있으므로 원본 검증 전에 등록을 반영한다.
-                        consume_sprite_delivery(current_worker_instance.connection_factory, current_worker_instance.repository_root)
-                        current_worker_instance.publish_pending()
+                        current_worker_instance.synchronize()
                         for current_wait_index in range(LEDGER_HEALTH_SECONDS * 4):
                             if current_worker_instance.stop_requested.is_set():
                                 return

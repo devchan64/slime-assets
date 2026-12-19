@@ -195,7 +195,7 @@ DB의 `generations`, `change_receipts`, `snapshot_runs`, `ledger_changes`, `ledg
 - 기존 DB는 마지막으로 반영한 커밋과 기본키별 행 해시로 비교한다. 한쪽의 변경만 있으면 채택하고, 서로 다른 키는 병합한다. 같은 키가 양쪽에서 다르게 변경되면 DB 전체 반영을 취소한다. 공통 기준이 없는 기존 DB는 자동 덮어쓰지 않는다.
 - 충돌 시 로컬 값을 먼저 보존하고 표시된 테이블과 키를 검토한다. Git 값을 채택하려면 해당 DB 행을 Git 값과 일치시킨 뒤 재검사한다. 로컬을 채택할 때는 Git 기준을 반영한 뒤 보존한 변경을 편집기로 다시 적용한다. 불변 버전은 새 버전으로 등록한다. 생성 파일이나 manifest 해시를 직접 수정하지 않는다.
 - 현재 자동 출력물이 아직 커밋되지 않았다면 API는 로컬 DB를 유지한다. Git 원장이나 작업 파일에 별도 편집이 있으면 출력이 중지된다. 원본과 작업 내용을 보존하고 해시 불일치, 권한, 디스크 공간을 복구한다. 서비스 재시작 또는 다음 재시도가 DB 대기 작업과 `.local/content-ledger/publish-transition.json`을 확인한다.
-- `GET /internal/v1/content/status`의 `tableLedger`에서 pending_transactions, last_error, published_hash, base_commit을 확인한다. 기존 snapshotGeneration과 pending은 기존 게임 소비 파일 전달 상태다. 편집기 완료 기록 `.local/content-ledger/sprite-ready.json`은 워커가 DB 커밋 후 제거한다. 남아 있는 동안 다음 시트 저장을 보류한다.
+- `GET /internal/v1/content/status`의 `tableLedger`에서 pending_transactions, last_error, published_hash, base_commit을 확인한다. 기존 snapshotGeneration과 pending은 기존 게임 소비 파일 전달 상태다. 편집기 완료 기록 `.local/content-ledger/sprite-ready.json`은 워커가 DB 커밋 후 제거한다. 워커는 편집기와 같은 순서로 `sprite-asset-update.lock`, `registration.lock`을 잡고 시트 접수부터 원장 발행 또는 병합이 끝날 때까지 유지한다. 전달 기록을 지운 직후에도 다음 PNG가 먼저 교체되지 않도록 한다. 연속 저장 시 편집기는 잠금을 놓고 이전 전달을 최대 10초 기다린다. 미완료 저장 기록은 자동으로 삭제하지 않는다.
 - 캐릭터·몬스터·동료 추가 시 프로필과 시트, 클립, 동작 연결을 DB에 등록한다. 신규 몬스터 편집기 등록은 비어 있는 동작을 연결하고 기존 동작에 추가된 버전은 선택 전까지 보관한다.
 - 별도 격리 테스트 DB에만 `ASSET_TEST_DATABASE_PORT`, `ASSET_TEST_PASSWORD_FILE`을 지정하고 `ASSET_TEST_LEDGER_SOURCE_ROOT="$PWD" python -m unittest asset_service.test_table_ledger`로 검증한다. 테스트는 전용 DB 스키마를 초기화한다. 임시 Git 복제본에서 전체 원장을 복원하고 모든 테이블을 다시 직렬화해 해시 일치를 확인한다.
 

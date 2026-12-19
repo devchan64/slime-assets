@@ -432,7 +432,15 @@ fi
 emit_asset_server_trace start "에셋 API http://127.0.0.1:$ASSET_API_LISTEN_PORT 시작"
 "$ASSET_PYTHON_EXECUTABLE" -m uvicorn asset_service.api:ASSET_INTERNAL_API_APP --host 127.0.0.1 --no-proxy-headers --port "$ASSET_API_LISTEN_PORT" &
 current_service_process=$!
-wait "$current_service_process"
+current_wait_status=0
+wait "$current_service_process" || current_wait_status=$?
+current_service_process=''
+case "$current_wait_status" in
+    0) ;;
+    130|143) emit_asset_server_trace signal "API 종료 신호 수신 코드=$current_wait_status" ;;
+    *) emit_asset_server_trace error "API 프로세스 종료 코드=$current_wait_status" ;;
+esac
+exit "$current_wait_status"
 )
 
 if (( $# == 0 )); then print_asset_command_help; exit 0; fi

@@ -100,7 +100,7 @@ class DevLedgerTests(unittest.TestCase):
         for stage in ('dev', 'local'):
             worker = TableLedgerWorker(None, '/test')
             worker.worker_thread = MagicMock()
-            with patch.dict(os.environ, ASSET_DB_STAGE=stage), patch('asset_service.ledger_worker.consume_sprite_delivery'), \
+            with patch.dict(os.environ, ASSET_DB_STAGE=stage), patch('asset_service.ledger_worker.lock_registration_files'), \
                     patch('asset_service.ledger_worker.export_committed_tables', side_effect=LedgerPublicationConflict()), \
                     patch('asset_service.ledger_import.import_committed_ledger') as merge:
                 if stage == 'dev':
