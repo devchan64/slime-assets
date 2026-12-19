@@ -8,6 +8,27 @@ image_versions:
     - image_height
     - published_path
   rows:
+    - - sprite.monster.pursuer.idle.v1.image
+      - v1
+      - assets/sprites/monsters/registered/pursuer/idle-v1/sheet.png
+      - 93925dd8d3d42f8a70f920ad552a7a8745a8f18cc32807a4ab964caac7104908
+      - 1024
+      - 1024
+      - /registered-assets/assets/sprites/monsters/registered/pursuer/idle-v1/sheet.png
+    - - sprite.monster.pursuer.idle.v1.image
+      - v1-edit-2026-12-19_14-51-19-d61bceef
+      - assets/sprites/monsters/registered/pursuer/idle-v1/sheet.png
+      - 93925dd8d3d42f8a70f920ad552a7a8745a8f18cc32807a4ab964caac7104908
+      - 1024
+      - 1024
+      - /registered-assets/assets/sprites/monsters/registered/pursuer/idle-v1/sheet.png
+    - - sprite.monster.pursuer.idle.v1.image
+      - v1-edit-2026-12-19_14-51-19-d61bceef-edit-2026-12-19_14-55-27-a9e64b8c
+      - assets/sprites/monsters/registered/pursuer/idle-v1/sheet.png
+      - e5a30bbbc8897d7013d34fed141fe4d9225355b56cb45557127b726e5c3282e1
+      - 360
+      - 1024
+      - /registered-assets/assets/sprites/monsters/registered/pursuer/idle-v1/sheet.png
     - - sprite.monster.pursuer.ready.v1.image
       - v1
       - assets/sprites/monsters/registered/pursuer/ready-v1/sheet.png
@@ -22,6 +43,34 @@ image_versions:
       - 1024
       - 1024
       - /registered-assets/assets/sprites/monsters/registered/pursuer/ready-v1/sheet.png
+    - - sprite.monster.pursuer.ready.v1.image
+      - v1-edit-2026-12-19_14-01-43-b3b9faad-edit-2026-12-19_14-25-08-ce78d817
+      - assets/sprites/monsters/registered/pursuer/ready-v1/sheet.png
+      - 6ea82b2d95988230aa2ff3d2924c616a25182f1da8a6bd85c6f2545382ed03a7
+      - 836
+      - 1024
+      - /registered-assets/assets/sprites/monsters/registered/pursuer/ready-v1/sheet.png
+    - - sprite.monster.pursuer.walk.v1.image
+      - v1
+      - assets/sprites/monsters/registered/pursuer/walk-v1/sheet.png
+      - 05bba6c9d742617f51d1525d1223ea6bde4b8e48dd5301b92411927021fc4c1b
+      - 1280
+      - 512
+      - /registered-assets/assets/sprites/monsters/registered/pursuer/walk-v1/sheet.png
+    - - sprite.monster.pursuer.walk.v1.image
+      - v1-edit-2026-12-19_14-55-32-aba2c60a
+      - assets/sprites/monsters/registered/pursuer/walk-v1/sheet.png
+      - 05bba6c9d742617f51d1525d1223ea6bde4b8e48dd5301b92411927021fc4c1b
+      - 1280
+      - 512
+      - /registered-assets/assets/sprites/monsters/registered/pursuer/walk-v1/sheet.png
+    - - sprite.monster.pursuer.walk.v1.image
+      - v1-edit-2026-12-19_14-55-32-aba2c60a-edit-2026-12-19_14-56-00-26759ac2
+      - assets/sprites/monsters/registered/pursuer/walk-v1/sheet.png
+      - abbc6f3da5c14b204530902c4d97cc19c19bdcdb8341945d346824dfe4f317a9
+      - 580
+      - 512
+      - /registered-assets/assets/sprites/monsters/registered/pursuer/walk-v1/sheet.png
 sprite_action_bindings:
   columns:
     - profile_id
@@ -39,9 +88,29 @@ sprite_action_bindings:
       - battle
       - ready
       - monster.pursuer.ready
-      - v1.edit-2026-12-19_14-01-43-b3b9faad
+      - v1.edit-2026-12-19_14-01-43-b3b9faad.edit-2026-12-19_14-25-08-ce78d817
       - ready.down_left
       - null
+      - '192'
+      - '1'
+      - null
+    - - pursuer
+      - field
+      - idle
+      - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef.edit-2026-12-19_14-55-27-a9e64b8c
+      - idle.down_left
+      - 6
+      - '192'
+      - '1'
+      - null
+    - - pursuer
+      - field
+      - walk
+      - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a.edit-2026-12-19_14-56-00-26759ac2
+      - walk.down_left
+      - 6
       - '192'
       - '1'
       - null
@@ -54,6 +123,294 @@ sprite_clip_frames:
     - frame_id
     - duration_ms
   rows:
+    - - monster.pursuer.idle
+      - v1
+      - idle.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.pursuer.idle
+      - v1
+      - idle.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.pursuer.idle
+      - v1
+      - idle.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.pursuer.idle
+      - v1
+      - idle.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.pursuer.idle
+      - v1
+      - idle.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.pursuer.idle
+      - v1
+      - idle.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.pursuer.idle
+      - v1
+      - idle.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.pursuer.idle
+      - v1
+      - idle.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.pursuer.idle
+      - v1
+      - idle.down_left
+      - 8
+      - frame.8
+      - 167
+    - - monster.pursuer.idle
+      - v1
+      - idle.down_left
+      - 9
+      - frame.9
+      - 167
+    - - monster.pursuer.idle
+      - v1
+      - idle.down_left
+      - 10
+      - frame.10
+      - 166
+    - - monster.pursuer.idle
+      - v1
+      - idle.down_left
+      - 11
+      - frame.11
+      - 167
+    - - monster.pursuer.idle
+      - v1
+      - idle.down_left
+      - 12
+      - frame.12
+      - 167
+    - - monster.pursuer.idle
+      - v1
+      - idle.down_left
+      - 13
+      - frame.13
+      - 166
+    - - monster.pursuer.idle
+      - v1
+      - idle.down_left
+      - 14
+      - frame.14
+      - 167
+    - - monster.pursuer.idle
+      - v1
+      - idle.down_left
+      - 15
+      - frame.15
+      - 167
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef
+      - idle.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef
+      - idle.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef
+      - idle.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef
+      - idle.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef
+      - idle.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef
+      - idle.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef
+      - idle.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef
+      - idle.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef
+      - idle.down_left
+      - 8
+      - frame.8
+      - 167
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef
+      - idle.down_left
+      - 9
+      - frame.9
+      - 167
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef
+      - idle.down_left
+      - 10
+      - frame.10
+      - 166
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef
+      - idle.down_left
+      - 11
+      - frame.11
+      - 167
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef
+      - idle.down_left
+      - 12
+      - frame.12
+      - 167
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef
+      - idle.down_left
+      - 13
+      - frame.13
+      - 166
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef
+      - idle.down_left
+      - 14
+      - frame.14
+      - 167
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef
+      - idle.down_left
+      - 15
+      - frame.15
+      - 167
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef.edit-2026-12-19_14-55-27-a9e64b8c
+      - idle.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef.edit-2026-12-19_14-55-27-a9e64b8c
+      - idle.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef.edit-2026-12-19_14-55-27-a9e64b8c
+      - idle.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef.edit-2026-12-19_14-55-27-a9e64b8c
+      - idle.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef.edit-2026-12-19_14-55-27-a9e64b8c
+      - idle.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef.edit-2026-12-19_14-55-27-a9e64b8c
+      - idle.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef.edit-2026-12-19_14-55-27-a9e64b8c
+      - idle.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef.edit-2026-12-19_14-55-27-a9e64b8c
+      - idle.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef.edit-2026-12-19_14-55-27-a9e64b8c
+      - idle.down_left
+      - 8
+      - frame.8
+      - 167
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef.edit-2026-12-19_14-55-27-a9e64b8c
+      - idle.down_left
+      - 9
+      - frame.9
+      - 167
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef.edit-2026-12-19_14-55-27-a9e64b8c
+      - idle.down_left
+      - 10
+      - frame.10
+      - 166
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef.edit-2026-12-19_14-55-27-a9e64b8c
+      - idle.down_left
+      - 11
+      - frame.11
+      - 167
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef.edit-2026-12-19_14-55-27-a9e64b8c
+      - idle.down_left
+      - 12
+      - frame.12
+      - 167
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef.edit-2026-12-19_14-55-27-a9e64b8c
+      - idle.down_left
+      - 13
+      - frame.13
+      - 166
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef.edit-2026-12-19_14-55-27-a9e64b8c
+      - idle.down_left
+      - 14
+      - frame.14
+      - 167
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef.edit-2026-12-19_14-55-27-a9e64b8c
+      - idle.down_left
+      - 15
+      - frame.15
+      - 167
     - - monster.pursuer.ready
       - v1
       - ready.down_left
@@ -258,6 +615,282 @@ sprite_clip_frames:
       - 15
       - frame.17
       - 167
+    - - monster.pursuer.ready
+      - v1.edit-2026-12-19_14-01-43-b3b9faad.edit-2026-12-19_14-25-08-ce78d817
+      - ready.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.pursuer.ready
+      - v1.edit-2026-12-19_14-01-43-b3b9faad.edit-2026-12-19_14-25-08-ce78d817
+      - ready.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.pursuer.ready
+      - v1.edit-2026-12-19_14-01-43-b3b9faad.edit-2026-12-19_14-25-08-ce78d817
+      - ready.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.pursuer.ready
+      - v1.edit-2026-12-19_14-01-43-b3b9faad.edit-2026-12-19_14-25-08-ce78d817
+      - ready.down_left
+      - 3
+      - frame.4
+      - 167
+    - - monster.pursuer.ready
+      - v1.edit-2026-12-19_14-01-43-b3b9faad.edit-2026-12-19_14-25-08-ce78d817
+      - ready.down_left
+      - 4
+      - frame.5
+      - 166
+    - - monster.pursuer.ready
+      - v1.edit-2026-12-19_14-01-43-b3b9faad.edit-2026-12-19_14-25-08-ce78d817
+      - ready.down_left
+      - 5
+      - frame.6
+      - 167
+    - - monster.pursuer.ready
+      - v1.edit-2026-12-19_14-01-43-b3b9faad.edit-2026-12-19_14-25-08-ce78d817
+      - ready.down_left
+      - 6
+      - frame.7
+      - 167
+    - - monster.pursuer.ready
+      - v1.edit-2026-12-19_14-01-43-b3b9faad.edit-2026-12-19_14-25-08-ce78d817
+      - ready.down_left
+      - 7
+      - frame.8
+      - 166
+    - - monster.pursuer.ready
+      - v1.edit-2026-12-19_14-01-43-b3b9faad.edit-2026-12-19_14-25-08-ce78d817
+      - ready.down_left
+      - 8
+      - frame.9
+      - 167
+    - - monster.pursuer.ready
+      - v1.edit-2026-12-19_14-01-43-b3b9faad.edit-2026-12-19_14-25-08-ce78d817
+      - ready.down_left
+      - 9
+      - frame.10
+      - 167
+    - - monster.pursuer.ready
+      - v1.edit-2026-12-19_14-01-43-b3b9faad.edit-2026-12-19_14-25-08-ce78d817
+      - ready.down_left
+      - 10
+      - frame.12
+      - 166
+    - - monster.pursuer.ready
+      - v1.edit-2026-12-19_14-01-43-b3b9faad.edit-2026-12-19_14-25-08-ce78d817
+      - ready.down_left
+      - 11
+      - frame.13
+      - 167
+    - - monster.pursuer.ready
+      - v1.edit-2026-12-19_14-01-43-b3b9faad.edit-2026-12-19_14-25-08-ce78d817
+      - ready.down_left
+      - 12
+      - frame.14
+      - 167
+    - - monster.pursuer.ready
+      - v1.edit-2026-12-19_14-01-43-b3b9faad.edit-2026-12-19_14-25-08-ce78d817
+      - ready.down_left
+      - 13
+      - frame.15
+      - 166
+    - - monster.pursuer.ready
+      - v1.edit-2026-12-19_14-01-43-b3b9faad.edit-2026-12-19_14-25-08-ce78d817
+      - ready.down_left
+      - 14
+      - frame.16
+      - 167
+    - - monster.pursuer.ready
+      - v1.edit-2026-12-19_14-01-43-b3b9faad.edit-2026-12-19_14-25-08-ce78d817
+      - ready.down_left
+      - 15
+      - frame.17
+      - 167
+    - - monster.pursuer.walk
+      - v1
+      - walk.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.pursuer.walk
+      - v1
+      - walk.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.pursuer.walk
+      - v1
+      - walk.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.pursuer.walk
+      - v1
+      - walk.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.pursuer.walk
+      - v1
+      - walk.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.pursuer.walk
+      - v1
+      - walk.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.pursuer.walk
+      - v1
+      - walk.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.pursuer.walk
+      - v1
+      - walk.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.pursuer.walk
+      - v1
+      - walk.down_left
+      - 8
+      - frame.8
+      - 167
+    - - monster.pursuer.walk
+      - v1
+      - walk.down_left
+      - 9
+      - frame.9
+      - 167
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a
+      - walk.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a
+      - walk.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a
+      - walk.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a
+      - walk.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a
+      - walk.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a
+      - walk.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a
+      - walk.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a
+      - walk.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a
+      - walk.down_left
+      - 8
+      - frame.8
+      - 167
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a
+      - walk.down_left
+      - 9
+      - frame.9
+      - 167
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a.edit-2026-12-19_14-56-00-26759ac2
+      - walk.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a.edit-2026-12-19_14-56-00-26759ac2
+      - walk.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a.edit-2026-12-19_14-56-00-26759ac2
+      - walk.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a.edit-2026-12-19_14-56-00-26759ac2
+      - walk.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a.edit-2026-12-19_14-56-00-26759ac2
+      - walk.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a.edit-2026-12-19_14-56-00-26759ac2
+      - walk.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a.edit-2026-12-19_14-56-00-26759ac2
+      - walk.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a.edit-2026-12-19_14-56-00-26759ac2
+      - walk.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a.edit-2026-12-19_14-56-00-26759ac2
+      - walk.down_left
+      - 8
+      - frame.8
+      - 167
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a.edit-2026-12-19_14-56-00-26759ac2
+      - walk.down_left
+      - 9
+      - frame.9
+      - 167
 sprite_clips:
   columns:
     - animation_id
@@ -269,6 +902,30 @@ sprite_clips:
     - loop
     - next_clip_id
   rows:
+    - - monster.pursuer.idle
+      - v1
+      - idle.down_left
+      - 0
+      - idle
+      - down_left
+      - true
+      - null
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef
+      - idle.down_left
+      - 0
+      - idle
+      - down_left
+      - true
+      - null
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef.edit-2026-12-19_14-55-27-a9e64b8c
+      - idle.down_left
+      - 0
+      - idle
+      - down_left
+      - true
+      - null
     - - monster.pursuer.ready
       - v1
       - ready.down_left
@@ -282,6 +939,38 @@ sprite_clips:
       - ready.down_left
       - 0
       - ready
+      - down_left
+      - true
+      - null
+    - - monster.pursuer.ready
+      - v1.edit-2026-12-19_14-01-43-b3b9faad.edit-2026-12-19_14-25-08-ce78d817
+      - ready.down_left
+      - 0
+      - ready
+      - down_left
+      - true
+      - null
+    - - monster.pursuer.walk
+      - v1
+      - walk.down_left
+      - 0
+      - walk
+      - down_left
+      - true
+      - null
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a
+      - walk.down_left
+      - 0
+      - walk
+      - down_left
+      - true
+      - null
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a.edit-2026-12-19_14-56-00-26759ac2
+      - walk.down_left
+      - 0
+      - walk
       - down_left
       - true
       - null
@@ -298,6 +987,486 @@ sprite_frames:
     - anchor_x
     - anchor_y
   rows:
+    - - monster.pursuer.idle
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.idle
+      - v1
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.idle
+      - v1
+      - frame.10
+      - 10
+      - 512
+      - 512
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.idle
+      - v1
+      - frame.11
+      - 11
+      - 768
+      - 512
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.idle
+      - v1
+      - frame.12
+      - 12
+      - 0
+      - 768
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.idle
+      - v1
+      - frame.13
+      - 13
+      - 256
+      - 768
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.idle
+      - v1
+      - frame.14
+      - 14
+      - 512
+      - 768
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.idle
+      - v1
+      - frame.15
+      - 15
+      - 768
+      - 768
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.idle
+      - v1
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.idle
+      - v1
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.idle
+      - v1
+      - frame.4
+      - 4
+      - 0
+      - 256
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.idle
+      - v1
+      - frame.5
+      - 5
+      - 256
+      - 256
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.idle
+      - v1
+      - frame.6
+      - 6
+      - 512
+      - 256
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.idle
+      - v1
+      - frame.7
+      - 7
+      - 768
+      - 256
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.idle
+      - v1
+      - frame.8
+      - 8
+      - 0
+      - 512
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.idle
+      - v1
+      - frame.9
+      - 9
+      - 256
+      - 512
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef
+      - frame.10
+      - 10
+      - 512
+      - 512
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef
+      - frame.11
+      - 11
+      - 768
+      - 512
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef
+      - frame.12
+      - 12
+      - 0
+      - 768
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef
+      - frame.13
+      - 13
+      - 256
+      - 768
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef
+      - frame.14
+      - 14
+      - 512
+      - 768
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef
+      - frame.15
+      - 15
+      - 768
+      - 768
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef
+      - frame.4
+      - 4
+      - 0
+      - 256
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef
+      - frame.5
+      - 5
+      - 256
+      - 256
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef
+      - frame.6
+      - 6
+      - 512
+      - 256
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef
+      - frame.7
+      - 7
+      - 768
+      - 256
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef
+      - frame.8
+      - 8
+      - 0
+      - 512
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef
+      - frame.9
+      - 9
+      - 256
+      - 512
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef.edit-2026-12-19_14-55-27-a9e64b8c
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 90
+      - 256
+      - '43'
+      - '254'
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef.edit-2026-12-19_14-55-27-a9e64b8c
+      - frame.1
+      - 1
+      - 90
+      - 0
+      - 90
+      - 256
+      - '43'
+      - '254'
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef.edit-2026-12-19_14-55-27-a9e64b8c
+      - frame.10
+      - 10
+      - 180
+      - 512
+      - 90
+      - 256
+      - '43'
+      - '254'
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef.edit-2026-12-19_14-55-27-a9e64b8c
+      - frame.11
+      - 11
+      - 270
+      - 512
+      - 90
+      - 256
+      - '43'
+      - '254'
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef.edit-2026-12-19_14-55-27-a9e64b8c
+      - frame.12
+      - 12
+      - 0
+      - 768
+      - 90
+      - 256
+      - '43'
+      - '254'
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef.edit-2026-12-19_14-55-27-a9e64b8c
+      - frame.13
+      - 13
+      - 90
+      - 768
+      - 90
+      - 256
+      - '43'
+      - '254'
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef.edit-2026-12-19_14-55-27-a9e64b8c
+      - frame.14
+      - 14
+      - 180
+      - 768
+      - 90
+      - 256
+      - '43'
+      - '254'
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef.edit-2026-12-19_14-55-27-a9e64b8c
+      - frame.15
+      - 15
+      - 270
+      - 768
+      - 90
+      - 256
+      - '43'
+      - '254'
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef.edit-2026-12-19_14-55-27-a9e64b8c
+      - frame.2
+      - 2
+      - 180
+      - 0
+      - 90
+      - 256
+      - '43'
+      - '254'
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef.edit-2026-12-19_14-55-27-a9e64b8c
+      - frame.3
+      - 3
+      - 270
+      - 0
+      - 90
+      - 256
+      - '43'
+      - '254'
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef.edit-2026-12-19_14-55-27-a9e64b8c
+      - frame.4
+      - 4
+      - 0
+      - 256
+      - 90
+      - 256
+      - '43'
+      - '254'
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef.edit-2026-12-19_14-55-27-a9e64b8c
+      - frame.5
+      - 5
+      - 90
+      - 256
+      - 90
+      - 256
+      - '43'
+      - '254'
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef.edit-2026-12-19_14-55-27-a9e64b8c
+      - frame.6
+      - 6
+      - 180
+      - 256
+      - 90
+      - 256
+      - '43'
+      - '254'
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef.edit-2026-12-19_14-55-27-a9e64b8c
+      - frame.7
+      - 7
+      - 270
+      - 256
+      - 90
+      - 256
+      - '43'
+      - '254'
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef.edit-2026-12-19_14-55-27-a9e64b8c
+      - frame.8
+      - 8
+      - 0
+      - 512
+      - 90
+      - 256
+      - '43'
+      - '254'
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef.edit-2026-12-19_14-55-27-a9e64b8c
+      - frame.9
+      - 9
+      - 90
+      - 512
+      - 90
+      - 256
+      - '43'
+      - '254'
     - - monster.pursuer.ready
       - v1
       - frame.0
@@ -637,6 +1806,466 @@ sprite_frames:
       - 256
       - 256
       - '181.5'
+      - '254'
+    - - monster.pursuer.ready
+      - v1.edit-2026-12-19_14-01-43-b3b9faad.edit-2026-12-19_14-25-08-ce78d817
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 209
+      - 256
+      - '157.5'
+      - '254'
+    - - monster.pursuer.ready
+      - v1.edit-2026-12-19_14-01-43-b3b9faad.edit-2026-12-19_14-25-08-ce78d817
+      - frame.1
+      - 1
+      - 209
+      - 0
+      - 209
+      - 256
+      - '157.5'
+      - '254'
+    - - monster.pursuer.ready
+      - v1.edit-2026-12-19_14-01-43-b3b9faad.edit-2026-12-19_14-25-08-ce78d817
+      - frame.10
+      - 9
+      - 209
+      - 512
+      - 209
+      - 256
+      - '157.5'
+      - '254'
+    - - monster.pursuer.ready
+      - v1.edit-2026-12-19_14-01-43-b3b9faad.edit-2026-12-19_14-25-08-ce78d817
+      - frame.12
+      - 10
+      - 418
+      - 512
+      - 209
+      - 256
+      - '157.5'
+      - '254'
+    - - monster.pursuer.ready
+      - v1.edit-2026-12-19_14-01-43-b3b9faad.edit-2026-12-19_14-25-08-ce78d817
+      - frame.13
+      - 11
+      - 627
+      - 512
+      - 209
+      - 256
+      - '157.5'
+      - '254'
+    - - monster.pursuer.ready
+      - v1.edit-2026-12-19_14-01-43-b3b9faad.edit-2026-12-19_14-25-08-ce78d817
+      - frame.14
+      - 12
+      - 0
+      - 768
+      - 209
+      - 256
+      - '157.5'
+      - '254'
+    - - monster.pursuer.ready
+      - v1.edit-2026-12-19_14-01-43-b3b9faad.edit-2026-12-19_14-25-08-ce78d817
+      - frame.15
+      - 13
+      - 209
+      - 768
+      - 209
+      - 256
+      - '157.5'
+      - '254'
+    - - monster.pursuer.ready
+      - v1.edit-2026-12-19_14-01-43-b3b9faad.edit-2026-12-19_14-25-08-ce78d817
+      - frame.16
+      - 14
+      - 418
+      - 768
+      - 209
+      - 256
+      - '157.5'
+      - '254'
+    - - monster.pursuer.ready
+      - v1.edit-2026-12-19_14-01-43-b3b9faad.edit-2026-12-19_14-25-08-ce78d817
+      - frame.17
+      - 15
+      - 627
+      - 768
+      - 209
+      - 256
+      - '157.5'
+      - '254'
+    - - monster.pursuer.ready
+      - v1.edit-2026-12-19_14-01-43-b3b9faad.edit-2026-12-19_14-25-08-ce78d817
+      - frame.2
+      - 2
+      - 418
+      - 0
+      - 209
+      - 256
+      - '157.5'
+      - '254'
+    - - monster.pursuer.ready
+      - v1.edit-2026-12-19_14-01-43-b3b9faad.edit-2026-12-19_14-25-08-ce78d817
+      - frame.4
+      - 3
+      - 627
+      - 0
+      - 209
+      - 256
+      - '157.5'
+      - '254'
+    - - monster.pursuer.ready
+      - v1.edit-2026-12-19_14-01-43-b3b9faad.edit-2026-12-19_14-25-08-ce78d817
+      - frame.5
+      - 4
+      - 0
+      - 256
+      - 209
+      - 256
+      - '157.5'
+      - '254'
+    - - monster.pursuer.ready
+      - v1.edit-2026-12-19_14-01-43-b3b9faad.edit-2026-12-19_14-25-08-ce78d817
+      - frame.6
+      - 5
+      - 209
+      - 256
+      - 209
+      - 256
+      - '157.5'
+      - '254'
+    - - monster.pursuer.ready
+      - v1.edit-2026-12-19_14-01-43-b3b9faad.edit-2026-12-19_14-25-08-ce78d817
+      - frame.7
+      - 6
+      - 418
+      - 256
+      - 209
+      - 256
+      - '157.5'
+      - '254'
+    - - monster.pursuer.ready
+      - v1.edit-2026-12-19_14-01-43-b3b9faad.edit-2026-12-19_14-25-08-ce78d817
+      - frame.8
+      - 7
+      - 627
+      - 256
+      - 209
+      - 256
+      - '157.5'
+      - '254'
+    - - monster.pursuer.ready
+      - v1.edit-2026-12-19_14-01-43-b3b9faad.edit-2026-12-19_14-25-08-ce78d817
+      - frame.9
+      - 8
+      - 0
+      - 512
+      - 209
+      - 256
+      - '157.5'
+      - '254'
+    - - monster.pursuer.walk
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.walk
+      - v1
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.walk
+      - v1
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.walk
+      - v1
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.walk
+      - v1
+      - frame.4
+      - 4
+      - 1024
+      - 0
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.walk
+      - v1
+      - frame.5
+      - 5
+      - 0
+      - 256
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.walk
+      - v1
+      - frame.6
+      - 6
+      - 256
+      - 256
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.walk
+      - v1
+      - frame.7
+      - 7
+      - 512
+      - 256
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.walk
+      - v1
+      - frame.8
+      - 8
+      - 768
+      - 256
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.walk
+      - v1
+      - frame.9
+      - 9
+      - 1024
+      - 256
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a
+      - frame.4
+      - 4
+      - 1024
+      - 0
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a
+      - frame.5
+      - 5
+      - 0
+      - 256
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a
+      - frame.6
+      - 6
+      - 256
+      - 256
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a
+      - frame.7
+      - 7
+      - 512
+      - 256
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a
+      - frame.8
+      - 8
+      - 768
+      - 256
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a
+      - frame.9
+      - 9
+      - 1024
+      - 256
+      - 256
+      - 256
+      - '126'
+      - '254'
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a.edit-2026-12-19_14-56-00-26759ac2
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 116
+      - 256
+      - '56'
+      - '254'
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a.edit-2026-12-19_14-56-00-26759ac2
+      - frame.1
+      - 1
+      - 116
+      - 0
+      - 116
+      - 256
+      - '56'
+      - '254'
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a.edit-2026-12-19_14-56-00-26759ac2
+      - frame.2
+      - 2
+      - 232
+      - 0
+      - 116
+      - 256
+      - '56'
+      - '254'
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a.edit-2026-12-19_14-56-00-26759ac2
+      - frame.3
+      - 3
+      - 348
+      - 0
+      - 116
+      - 256
+      - '56'
+      - '254'
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a.edit-2026-12-19_14-56-00-26759ac2
+      - frame.4
+      - 4
+      - 464
+      - 0
+      - 116
+      - 256
+      - '56'
+      - '254'
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a.edit-2026-12-19_14-56-00-26759ac2
+      - frame.5
+      - 5
+      - 0
+      - 256
+      - 116
+      - 256
+      - '56'
+      - '254'
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a.edit-2026-12-19_14-56-00-26759ac2
+      - frame.6
+      - 6
+      - 116
+      - 256
+      - 116
+      - 256
+      - '56'
+      - '254'
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a.edit-2026-12-19_14-56-00-26759ac2
+      - frame.7
+      - 7
+      - 232
+      - 256
+      - 116
+      - 256
+      - '56'
+      - '254'
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a.edit-2026-12-19_14-56-00-26759ac2
+      - frame.8
+      - 8
+      - 348
+      - 256
+      - 116
+      - 256
+      - '56'
+      - '254'
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a.edit-2026-12-19_14-56-00-26759ac2
+      - frame.9
+      - 9
+      - 464
+      - 256
+      - 116
+      - 256
+      - '56'
       - '254'
 sprite_markers:
   columns:
@@ -673,6 +2302,61 @@ sprite_sheet_versions:
     - fps
     - has_markers
   rows:
+    - - monster.pursuer.idle
+      - v1
+      - sprite.monster.pursuer.idle.v1.image
+      - v1
+      - assets/sprites/monsters/registered/pursuer/idle-v1/sheet.animation.json
+      - mirroredFrames: false
+        source: slime-workflow-2026-12-19_14-51-03-9fa6e614
+      - dd5c8cb520e29e3d47c43b5e455149a2193034ee53d0f849797d6175718274a2
+      - d387f7f9572497374dd47eef70d3670cd4d62a2c65c861e3eae36a4a35bb7141
+      - 6
+      - false
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef
+      - sprite.monster.pursuer.idle.v1.image
+      - v1-edit-2026-12-19_14-51-19-d61bceef
+      - assets/sprites/monsters/registered/pursuer/idle-v1/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 2
+        fieldShadow:
+          height: 0.24
+          kind: ground
+          width: 0.48
+        gameBodyHeight: 80
+        mirroredFrames: false
+        referenceBodyHeight: 252
+        source: slime-workflow-2026-12-19_14-51-03-9fa6e614
+      - ba12724652c52626d9b44f011cf8dd4e95fd014be4b1f112ab719da8d4dbf991
+      - 87c7d033e84ad65336a0c174056f9cbe460c478616c57f7df6a39164cda02737
+      - 6
+      - false
+    - - monster.pursuer.idle
+      - v1.edit-2026-12-19_14-51-19-d61bceef.edit-2026-12-19_14-55-27-a9e64b8c
+      - sprite.monster.pursuer.idle.v1.image
+      - v1-edit-2026-12-19_14-51-19-d61bceef-edit-2026-12-19_14-55-27-a9e64b8c
+      - assets/sprites/monsters/registered/pursuer/idle-v1/sheet.animation.json
+      - battleShadow:
+          height: 0.1
+          opacity: 0.45
+          width: 0.48
+        bodyReference:
+          frameId: frame.0
+          headY: 2.0
+        fieldShadow:
+          height: 0.24
+          kind: ground
+          width: 0.48
+        gameBodyHeight: 80
+        mirroredFrames: false
+        referenceBodyHeight: 252.0
+        source: slime-workflow-2026-12-19_14-51-03-9fa6e614
+      - 206de5c17678ad4db0cb62abca57230f45424a7749c7b290b02bf001fb0500a7
+      - 913b7e537c7b56428f8016923243be8ef156b6c793d9b112e98cacffc91978fd
+      - 6
+      - true
     - - monster.pursuer.ready
       - v1
       - sprite.monster.pursuer.ready.v1.image
@@ -695,16 +2379,110 @@ sprite_sheet_versions:
       - f978b0f132369aa8341708f075f51f391557a573a8668029c8c61458802ed1c9
       - 6
       - false
+    - - monster.pursuer.ready
+      - v1.edit-2026-12-19_14-01-43-b3b9faad.edit-2026-12-19_14-25-08-ce78d817
+      - sprite.monster.pursuer.ready.v1.image
+      - v1-edit-2026-12-19_14-01-43-b3b9faad-edit-2026-12-19_14-25-08-ce78d817
+      - assets/sprites/monsters/registered/pursuer/ready-v1/sheet.animation.json
+      - battleShadow:
+          height: 0.1
+          opacity: 0.45
+          width: 0.48
+        mirroredFrames: false
+        source: slime-workflow-2026-12-19_13-31-04-0cd1f955
+      - 9de5f6d1cb40a2671eb760c27dfd077407a230d5fe714f009551d8b47ff3103f
+      - 68d22123eff3449d89c1278308a60d97b506fdbaa8871cab468b59c64433fa52
+      - 6
+      - true
+    - - monster.pursuer.walk
+      - v1
+      - sprite.monster.pursuer.walk.v1.image
+      - v1
+      - assets/sprites/monsters/registered/pursuer/walk-v1/sheet.animation.json
+      - mirroredFrames: false
+        source: slime-workflow-2026-12-19_14-52-49-a4f1fab8
+      - 7d58e756f3e0a42888118e8b173fd89aa27f8cfbdd6c674b123dea978101f210
+      - 320113822b4386009115c68f8a3cf5084ebd0034a25e97707ea9ff0a62df2009
+      - 6
+      - false
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a
+      - sprite.monster.pursuer.walk.v1.image
+      - v1-edit-2026-12-19_14-55-32-aba2c60a
+      - assets/sprites/monsters/registered/pursuer/walk-v1/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 2
+        fieldShadow:
+          height: 0.24
+          kind: ground
+          width: 0.48
+        gameBodyHeight: 80
+        mirroredFrames: false
+        referenceBodyHeight: 252
+        source: slime-workflow-2026-12-19_14-52-49-a4f1fab8
+      - 3de9124d8fd776ada4a782a859c68090da789fd78623e91be7b73fb388352047
+      - 0030d209d5bf55a0ade2bd43d7793f2bdfda45ce531387b3fe00cb921bf8a57d
+      - 6
+      - false
+    - - monster.pursuer.walk
+      - v1.edit-2026-12-19_14-55-32-aba2c60a.edit-2026-12-19_14-56-00-26759ac2
+      - sprite.monster.pursuer.walk.v1.image
+      - v1-edit-2026-12-19_14-55-32-aba2c60a-edit-2026-12-19_14-56-00-26759ac2
+      - assets/sprites/monsters/registered/pursuer/walk-v1/sheet.animation.json
+      - battleShadow:
+          height: 0.1
+          opacity: 0.45
+          width: 0.48
+        bodyReference:
+          frameId: frame.0
+          headY: 2.0
+        fieldShadow:
+          height: 0.24
+          kind: ground
+          width: 0.48
+        gameBodyHeight: 80
+        mirroredFrames: false
+        referenceBodyHeight: 252.0
+        source: slime-workflow-2026-12-19_14-52-49-a4f1fab8
+      - b33677da4c1c308f036398587238fea1206e0a87c108a42385aa1b2cfc97a6ac
+      - defb5f914c005dc381e64655ecb37028c969a11107e2ab724093a7c1b90cf79b
+      - 6
+      - true
 registrations:
+- managementId: sprite.monster.pursuer.idle.v1.animation
+  sheet:
+  - monster.pursuer.idle
+  - v1.edit-2026-12-19_14-51-19-d61bceef.edit-2026-12-19_14-55-27-a9e64b8c
+  source:
+    repository: slime-workflow-2026-12-19_14-51-03-9fa6e614
+  version: v1-edit-2026-12-19_14-51-19-d61bceef-edit-2026-12-19_14-55-27-a9e64b8c
+- image: original
+  managementId: sprite.monster.pursuer.idle.v1.image
+  source:
+    repository: slime-workflow-2026-12-19_14-51-03-9fa6e614
+  version: v1-edit-2026-12-19_14-51-19-d61bceef-edit-2026-12-19_14-55-27-a9e64b8c
 - managementId: sprite.monster.pursuer.ready.v1.animation
   sheet:
   - monster.pursuer.ready
-  - v1.edit-2026-12-19_14-01-43-b3b9faad
+  - v1.edit-2026-12-19_14-01-43-b3b9faad.edit-2026-12-19_14-25-08-ce78d817
   source:
     repository: slime-workflow-2026-12-19_13-31-04-0cd1f955
-  version: v1-edit-2026-12-19_14-01-43-b3b9faad
+  version: v1-edit-2026-12-19_14-01-43-b3b9faad-edit-2026-12-19_14-25-08-ce78d817
 - image: original
   managementId: sprite.monster.pursuer.ready.v1.image
   source:
     repository: slime-workflow-2026-12-19_13-31-04-0cd1f955
-  version: v1-edit-2026-12-19_14-01-43-b3b9faad
+  version: v1-edit-2026-12-19_14-01-43-b3b9faad-edit-2026-12-19_14-25-08-ce78d817
+- managementId: sprite.monster.pursuer.walk.v1.animation
+  sheet:
+  - monster.pursuer.walk
+  - v1.edit-2026-12-19_14-55-32-aba2c60a.edit-2026-12-19_14-56-00-26759ac2
+  source:
+    repository: slime-workflow-2026-12-19_14-52-49-a4f1fab8
+  version: v1-edit-2026-12-19_14-55-32-aba2c60a-edit-2026-12-19_14-56-00-26759ac2
+- image: original
+  managementId: sprite.monster.pursuer.walk.v1.image
+  source:
+    repository: slime-workflow-2026-12-19_14-52-49-a4f1fab8
+  version: v1-edit-2026-12-19_14-55-32-aba2c60a-edit-2026-12-19_14-56-00-26759ac2
