@@ -8,6 +8,20 @@ image_versions:
     - image_height
     - published_path
   rows:
+    - - sprite.monster.guard.idle.v1.image
+      - v1
+      - assets/sprites/monsters/registered/guard/idle-v1/sheet.png
+      - 4666b6ff3759ee1439b40f874445070baaa1c5c637ff45b5ddfa153cd3e5701b
+      - 1024
+      - 1024
+      - /registered-assets/assets/sprites/monsters/registered/guard/idle-v1/sheet.png
+    - - sprite.monster.guard.idle.v1.image
+      - v1-edit-2026-12-19_14-29-06-16094c2d
+      - assets/sprites/monsters/registered/guard/idle-v1/sheet.png
+      - 4666b6ff3759ee1439b40f874445070baaa1c5c637ff45b5ddfa153cd3e5701b
+      - 1024
+      - 1024
+      - /registered-assets/assets/sprites/monsters/registered/guard/idle-v1/sheet.png
     - - sprite.monster.guard.ready.v1.image
       - v1
       - assets/sprites/monsters/registered/guard/ready-v1/sheet.png
@@ -29,6 +43,27 @@ image_versions:
       - 1024
       - 1024
       - /registered-assets/assets/sprites/monsters/registered/guard/ready-v1/sheet.png
+    - - sprite.monster.guard.ready.v1.image
+      - v1-edit-2026-12-19_13-17-09-e8250cf5-edit-2026-12-19_14-00-00-ee42cecd-edit-2026-12-19_14-24-41-dada6a98
+      - assets/sprites/monsters/registered/guard/ready-v1/sheet.png
+      - 68f35cc8e303b72ca4db802a4be603b5bc8bd01e7087466b90ca9d825cdca981
+      - 832
+      - 1024
+      - /registered-assets/assets/sprites/monsters/registered/guard/ready-v1/sheet.png
+    - - sprite.monster.guard.walk.v1.image
+      - v1
+      - assets/sprites/monsters/registered/guard/walk-v1/sheet.png
+      - e0783806969248c02db992e35eb0e48617e2a665b87d5b06ac81b99977768784
+      - 1280
+      - 512
+      - /registered-assets/assets/sprites/monsters/registered/guard/walk-v1/sheet.png
+    - - sprite.monster.guard.walk.v1.image
+      - v1-edit-2026-12-19_14-42-50-6281d39d
+      - assets/sprites/monsters/registered/guard/walk-v1/sheet.png
+      - e0783806969248c02db992e35eb0e48617e2a665b87d5b06ac81b99977768784
+      - 1280
+      - 512
+      - /registered-assets/assets/sprites/monsters/registered/guard/walk-v1/sheet.png
 sprite_action_bindings:
   columns:
     - profile_id
@@ -46,9 +81,29 @@ sprite_action_bindings:
       - battle
       - ready
       - monster.guard.ready
-      - v1.edit-2026-12-19_13-17-09-e8250cf5.edit-2026-12-19_14-00-00-ee42cecd
+      - v1.edit-2026-12-19_13-17-09-e8250cf5.edit-2026-12-19_14-00-00-ee42cecd.edit-2026-12-19_14-24-41-dada6a98
       - ready.down_left
       - null
+      - '192'
+      - '1'
+      - null
+    - - guard
+      - field
+      - idle
+      - monster.guard.idle
+      - v1.edit-2026-12-19_14-29-06-16094c2d
+      - idle.down_left
+      - 6
+      - '192'
+      - '1'
+      - null
+    - - guard
+      - field
+      - walk
+      - monster.guard.walk
+      - v1.edit-2026-12-19_14-42-50-6281d39d
+      - walk.down_left
+      - 6
       - '192'
       - '1'
       - null
@@ -61,6 +116,198 @@ sprite_clip_frames:
     - frame_id
     - duration_ms
   rows:
+    - - monster.guard.idle
+      - v1
+      - idle.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.guard.idle
+      - v1
+      - idle.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.guard.idle
+      - v1
+      - idle.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.guard.idle
+      - v1
+      - idle.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.guard.idle
+      - v1
+      - idle.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.guard.idle
+      - v1
+      - idle.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.guard.idle
+      - v1
+      - idle.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.guard.idle
+      - v1
+      - idle.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.guard.idle
+      - v1
+      - idle.down_left
+      - 8
+      - frame.8
+      - 167
+    - - monster.guard.idle
+      - v1
+      - idle.down_left
+      - 9
+      - frame.9
+      - 167
+    - - monster.guard.idle
+      - v1
+      - idle.down_left
+      - 10
+      - frame.10
+      - 166
+    - - monster.guard.idle
+      - v1
+      - idle.down_left
+      - 11
+      - frame.11
+      - 167
+    - - monster.guard.idle
+      - v1
+      - idle.down_left
+      - 12
+      - frame.12
+      - 167
+    - - monster.guard.idle
+      - v1
+      - idle.down_left
+      - 13
+      - frame.13
+      - 166
+    - - monster.guard.idle
+      - v1
+      - idle.down_left
+      - 14
+      - frame.14
+      - 167
+    - - monster.guard.idle
+      - v1
+      - idle.down_left
+      - 15
+      - frame.15
+      - 167
+    - - monster.guard.idle
+      - v1.edit-2026-12-19_14-29-06-16094c2d
+      - idle.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.guard.idle
+      - v1.edit-2026-12-19_14-29-06-16094c2d
+      - idle.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.guard.idle
+      - v1.edit-2026-12-19_14-29-06-16094c2d
+      - idle.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.guard.idle
+      - v1.edit-2026-12-19_14-29-06-16094c2d
+      - idle.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.guard.idle
+      - v1.edit-2026-12-19_14-29-06-16094c2d
+      - idle.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.guard.idle
+      - v1.edit-2026-12-19_14-29-06-16094c2d
+      - idle.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.guard.idle
+      - v1.edit-2026-12-19_14-29-06-16094c2d
+      - idle.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.guard.idle
+      - v1.edit-2026-12-19_14-29-06-16094c2d
+      - idle.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.guard.idle
+      - v1.edit-2026-12-19_14-29-06-16094c2d
+      - idle.down_left
+      - 8
+      - frame.8
+      - 167
+    - - monster.guard.idle
+      - v1.edit-2026-12-19_14-29-06-16094c2d
+      - idle.down_left
+      - 9
+      - frame.9
+      - 167
+    - - monster.guard.idle
+      - v1.edit-2026-12-19_14-29-06-16094c2d
+      - idle.down_left
+      - 10
+      - frame.10
+      - 166
+    - - monster.guard.idle
+      - v1.edit-2026-12-19_14-29-06-16094c2d
+      - idle.down_left
+      - 11
+      - frame.11
+      - 167
+    - - monster.guard.idle
+      - v1.edit-2026-12-19_14-29-06-16094c2d
+      - idle.down_left
+      - 12
+      - frame.12
+      - 167
+    - - monster.guard.idle
+      - v1.edit-2026-12-19_14-29-06-16094c2d
+      - idle.down_left
+      - 13
+      - frame.13
+      - 166
+    - - monster.guard.idle
+      - v1.edit-2026-12-19_14-29-06-16094c2d
+      - idle.down_left
+      - 14
+      - frame.14
+      - 167
+    - - monster.guard.idle
+      - v1.edit-2026-12-19_14-29-06-16094c2d
+      - idle.down_left
+      - 15
+      - frame.15
+      - 167
     - - monster.guard.ready
       - v1
       - ready.down_right
@@ -372,6 +619,222 @@ sprite_clip_frames:
       - ready.down_left
       - 15
       - frame.17
+      - 167
+    - - monster.guard.ready
+      - v1.edit-2026-12-19_13-17-09-e8250cf5.edit-2026-12-19_14-00-00-ee42cecd.edit-2026-12-19_14-24-41-dada6a98
+      - ready.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.guard.ready
+      - v1.edit-2026-12-19_13-17-09-e8250cf5.edit-2026-12-19_14-00-00-ee42cecd.edit-2026-12-19_14-24-41-dada6a98
+      - ready.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.guard.ready
+      - v1.edit-2026-12-19_13-17-09-e8250cf5.edit-2026-12-19_14-00-00-ee42cecd.edit-2026-12-19_14-24-41-dada6a98
+      - ready.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.guard.ready
+      - v1.edit-2026-12-19_13-17-09-e8250cf5.edit-2026-12-19_14-00-00-ee42cecd.edit-2026-12-19_14-24-41-dada6a98
+      - ready.down_left
+      - 3
+      - frame.4
+      - 167
+    - - monster.guard.ready
+      - v1.edit-2026-12-19_13-17-09-e8250cf5.edit-2026-12-19_14-00-00-ee42cecd.edit-2026-12-19_14-24-41-dada6a98
+      - ready.down_left
+      - 4
+      - frame.5
+      - 166
+    - - monster.guard.ready
+      - v1.edit-2026-12-19_13-17-09-e8250cf5.edit-2026-12-19_14-00-00-ee42cecd.edit-2026-12-19_14-24-41-dada6a98
+      - ready.down_left
+      - 5
+      - frame.6
+      - 167
+    - - monster.guard.ready
+      - v1.edit-2026-12-19_13-17-09-e8250cf5.edit-2026-12-19_14-00-00-ee42cecd.edit-2026-12-19_14-24-41-dada6a98
+      - ready.down_left
+      - 6
+      - frame.7
+      - 167
+    - - monster.guard.ready
+      - v1.edit-2026-12-19_13-17-09-e8250cf5.edit-2026-12-19_14-00-00-ee42cecd.edit-2026-12-19_14-24-41-dada6a98
+      - ready.down_left
+      - 7
+      - frame.8
+      - 166
+    - - monster.guard.ready
+      - v1.edit-2026-12-19_13-17-09-e8250cf5.edit-2026-12-19_14-00-00-ee42cecd.edit-2026-12-19_14-24-41-dada6a98
+      - ready.down_left
+      - 8
+      - frame.9
+      - 167
+    - - monster.guard.ready
+      - v1.edit-2026-12-19_13-17-09-e8250cf5.edit-2026-12-19_14-00-00-ee42cecd.edit-2026-12-19_14-24-41-dada6a98
+      - ready.down_left
+      - 9
+      - frame.10
+      - 167
+    - - monster.guard.ready
+      - v1.edit-2026-12-19_13-17-09-e8250cf5.edit-2026-12-19_14-00-00-ee42cecd.edit-2026-12-19_14-24-41-dada6a98
+      - ready.down_left
+      - 10
+      - frame.11
+      - 166
+    - - monster.guard.ready
+      - v1.edit-2026-12-19_13-17-09-e8250cf5.edit-2026-12-19_14-00-00-ee42cecd.edit-2026-12-19_14-24-41-dada6a98
+      - ready.down_left
+      - 11
+      - frame.13
+      - 167
+    - - monster.guard.ready
+      - v1.edit-2026-12-19_13-17-09-e8250cf5.edit-2026-12-19_14-00-00-ee42cecd.edit-2026-12-19_14-24-41-dada6a98
+      - ready.down_left
+      - 12
+      - frame.14
+      - 167
+    - - monster.guard.ready
+      - v1.edit-2026-12-19_13-17-09-e8250cf5.edit-2026-12-19_14-00-00-ee42cecd.edit-2026-12-19_14-24-41-dada6a98
+      - ready.down_left
+      - 13
+      - frame.15
+      - 166
+    - - monster.guard.ready
+      - v1.edit-2026-12-19_13-17-09-e8250cf5.edit-2026-12-19_14-00-00-ee42cecd.edit-2026-12-19_14-24-41-dada6a98
+      - ready.down_left
+      - 14
+      - frame.16
+      - 167
+    - - monster.guard.ready
+      - v1.edit-2026-12-19_13-17-09-e8250cf5.edit-2026-12-19_14-00-00-ee42cecd.edit-2026-12-19_14-24-41-dada6a98
+      - ready.down_left
+      - 15
+      - frame.17
+      - 167
+    - - monster.guard.walk
+      - v1
+      - walk.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.guard.walk
+      - v1
+      - walk.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.guard.walk
+      - v1
+      - walk.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.guard.walk
+      - v1
+      - walk.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.guard.walk
+      - v1
+      - walk.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.guard.walk
+      - v1
+      - walk.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.guard.walk
+      - v1
+      - walk.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.guard.walk
+      - v1
+      - walk.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.guard.walk
+      - v1
+      - walk.down_left
+      - 8
+      - frame.8
+      - 167
+    - - monster.guard.walk
+      - v1
+      - walk.down_left
+      - 9
+      - frame.9
+      - 167
+    - - monster.guard.walk
+      - v1.edit-2026-12-19_14-42-50-6281d39d
+      - walk.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.guard.walk
+      - v1.edit-2026-12-19_14-42-50-6281d39d
+      - walk.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.guard.walk
+      - v1.edit-2026-12-19_14-42-50-6281d39d
+      - walk.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.guard.walk
+      - v1.edit-2026-12-19_14-42-50-6281d39d
+      - walk.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.guard.walk
+      - v1.edit-2026-12-19_14-42-50-6281d39d
+      - walk.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.guard.walk
+      - v1.edit-2026-12-19_14-42-50-6281d39d
+      - walk.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.guard.walk
+      - v1.edit-2026-12-19_14-42-50-6281d39d
+      - walk.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.guard.walk
+      - v1.edit-2026-12-19_14-42-50-6281d39d
+      - walk.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.guard.walk
+      - v1.edit-2026-12-19_14-42-50-6281d39d
+      - walk.down_left
+      - 8
+      - frame.8
+      - 167
+    - - monster.guard.walk
+      - v1.edit-2026-12-19_14-42-50-6281d39d
+      - walk.down_left
+      - 9
+      - frame.9
       - 167
 sprite_clips:
   columns:
@@ -384,6 +847,22 @@ sprite_clips:
     - loop
     - next_clip_id
   rows:
+    - - monster.guard.idle
+      - v1
+      - idle.down_left
+      - 0
+      - idle
+      - down_left
+      - true
+      - null
+    - - monster.guard.idle
+      - v1.edit-2026-12-19_14-29-06-16094c2d
+      - idle.down_left
+      - 0
+      - idle
+      - down_left
+      - true
+      - null
     - - monster.guard.ready
       - v1
       - ready.down_right
@@ -408,6 +887,30 @@ sprite_clips:
       - down_left
       - true
       - null
+    - - monster.guard.ready
+      - v1.edit-2026-12-19_13-17-09-e8250cf5.edit-2026-12-19_14-00-00-ee42cecd.edit-2026-12-19_14-24-41-dada6a98
+      - ready.down_left
+      - 0
+      - ready
+      - down_left
+      - true
+      - null
+    - - monster.guard.walk
+      - v1
+      - walk.down_left
+      - 0
+      - walk
+      - down_left
+      - true
+      - null
+    - - monster.guard.walk
+      - v1.edit-2026-12-19_14-42-50-6281d39d
+      - walk.down_left
+      - 0
+      - walk
+      - down_left
+      - true
+      - null
 sprite_frames:
   columns:
     - animation_id
@@ -421,6 +924,326 @@ sprite_frames:
     - anchor_x
     - anchor_y
   rows:
+    - - monster.guard.idle
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.idle
+      - v1
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.idle
+      - v1
+      - frame.10
+      - 10
+      - 512
+      - 512
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.idle
+      - v1
+      - frame.11
+      - 11
+      - 768
+      - 512
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.idle
+      - v1
+      - frame.12
+      - 12
+      - 0
+      - 768
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.idle
+      - v1
+      - frame.13
+      - 13
+      - 256
+      - 768
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.idle
+      - v1
+      - frame.14
+      - 14
+      - 512
+      - 768
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.idle
+      - v1
+      - frame.15
+      - 15
+      - 768
+      - 768
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.idle
+      - v1
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.idle
+      - v1
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.idle
+      - v1
+      - frame.4
+      - 4
+      - 0
+      - 256
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.idle
+      - v1
+      - frame.5
+      - 5
+      - 256
+      - 256
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.idle
+      - v1
+      - frame.6
+      - 6
+      - 512
+      - 256
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.idle
+      - v1
+      - frame.7
+      - 7
+      - 768
+      - 256
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.idle
+      - v1
+      - frame.8
+      - 8
+      - 0
+      - 512
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.idle
+      - v1
+      - frame.9
+      - 9
+      - 256
+      - 512
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.idle
+      - v1.edit-2026-12-19_14-29-06-16094c2d
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.idle
+      - v1.edit-2026-12-19_14-29-06-16094c2d
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.idle
+      - v1.edit-2026-12-19_14-29-06-16094c2d
+      - frame.10
+      - 10
+      - 512
+      - 512
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.idle
+      - v1.edit-2026-12-19_14-29-06-16094c2d
+      - frame.11
+      - 11
+      - 768
+      - 512
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.idle
+      - v1.edit-2026-12-19_14-29-06-16094c2d
+      - frame.12
+      - 12
+      - 0
+      - 768
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.idle
+      - v1.edit-2026-12-19_14-29-06-16094c2d
+      - frame.13
+      - 13
+      - 256
+      - 768
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.idle
+      - v1.edit-2026-12-19_14-29-06-16094c2d
+      - frame.14
+      - 14
+      - 512
+      - 768
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.idle
+      - v1.edit-2026-12-19_14-29-06-16094c2d
+      - frame.15
+      - 15
+      - 768
+      - 768
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.idle
+      - v1.edit-2026-12-19_14-29-06-16094c2d
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.idle
+      - v1.edit-2026-12-19_14-29-06-16094c2d
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.idle
+      - v1.edit-2026-12-19_14-29-06-16094c2d
+      - frame.4
+      - 4
+      - 0
+      - 256
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.idle
+      - v1.edit-2026-12-19_14-29-06-16094c2d
+      - frame.5
+      - 5
+      - 256
+      - 256
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.idle
+      - v1.edit-2026-12-19_14-29-06-16094c2d
+      - frame.6
+      - 6
+      - 512
+      - 256
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.idle
+      - v1.edit-2026-12-19_14-29-06-16094c2d
+      - frame.7
+      - 7
+      - 768
+      - 256
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.idle
+      - v1.edit-2026-12-19_14-29-06-16094c2d
+      - frame.8
+      - 8
+      - 0
+      - 512
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.idle
+      - v1.edit-2026-12-19_14-29-06-16094c2d
+      - frame.9
+      - 9
+      - 256
+      - 512
+      - 256
+      - 256
+      - '127'
+      - '254'
     - - monster.guard.ready
       - v1
       - frame.0
@@ -940,6 +1763,366 @@ sprite_frames:
       - 256
       - 256
       - '173.5'
+      - '254'
+    - - monster.guard.ready
+      - v1.edit-2026-12-19_13-17-09-e8250cf5.edit-2026-12-19_14-00-00-ee42cecd.edit-2026-12-19_14-24-41-dada6a98
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 208
+      - 256
+      - '149.5'
+      - '254'
+    - - monster.guard.ready
+      - v1.edit-2026-12-19_13-17-09-e8250cf5.edit-2026-12-19_14-00-00-ee42cecd.edit-2026-12-19_14-24-41-dada6a98
+      - frame.1
+      - 1
+      - 208
+      - 0
+      - 208
+      - 256
+      - '149.5'
+      - '254'
+    - - monster.guard.ready
+      - v1.edit-2026-12-19_13-17-09-e8250cf5.edit-2026-12-19_14-00-00-ee42cecd.edit-2026-12-19_14-24-41-dada6a98
+      - frame.10
+      - 9
+      - 208
+      - 512
+      - 208
+      - 256
+      - '149.5'
+      - '254'
+    - - monster.guard.ready
+      - v1.edit-2026-12-19_13-17-09-e8250cf5.edit-2026-12-19_14-00-00-ee42cecd.edit-2026-12-19_14-24-41-dada6a98
+      - frame.11
+      - 10
+      - 416
+      - 512
+      - 208
+      - 256
+      - '149.5'
+      - '254'
+    - - monster.guard.ready
+      - v1.edit-2026-12-19_13-17-09-e8250cf5.edit-2026-12-19_14-00-00-ee42cecd.edit-2026-12-19_14-24-41-dada6a98
+      - frame.13
+      - 11
+      - 624
+      - 512
+      - 208
+      - 256
+      - '149.5'
+      - '254'
+    - - monster.guard.ready
+      - v1.edit-2026-12-19_13-17-09-e8250cf5.edit-2026-12-19_14-00-00-ee42cecd.edit-2026-12-19_14-24-41-dada6a98
+      - frame.14
+      - 12
+      - 0
+      - 768
+      - 208
+      - 256
+      - '149.5'
+      - '254'
+    - - monster.guard.ready
+      - v1.edit-2026-12-19_13-17-09-e8250cf5.edit-2026-12-19_14-00-00-ee42cecd.edit-2026-12-19_14-24-41-dada6a98
+      - frame.15
+      - 13
+      - 208
+      - 768
+      - 208
+      - 256
+      - '149.5'
+      - '254'
+    - - monster.guard.ready
+      - v1.edit-2026-12-19_13-17-09-e8250cf5.edit-2026-12-19_14-00-00-ee42cecd.edit-2026-12-19_14-24-41-dada6a98
+      - frame.16
+      - 14
+      - 416
+      - 768
+      - 208
+      - 256
+      - '149.5'
+      - '254'
+    - - monster.guard.ready
+      - v1.edit-2026-12-19_13-17-09-e8250cf5.edit-2026-12-19_14-00-00-ee42cecd.edit-2026-12-19_14-24-41-dada6a98
+      - frame.17
+      - 15
+      - 624
+      - 768
+      - 208
+      - 256
+      - '149.5'
+      - '254'
+    - - monster.guard.ready
+      - v1.edit-2026-12-19_13-17-09-e8250cf5.edit-2026-12-19_14-00-00-ee42cecd.edit-2026-12-19_14-24-41-dada6a98
+      - frame.2
+      - 2
+      - 416
+      - 0
+      - 208
+      - 256
+      - '149.5'
+      - '254'
+    - - monster.guard.ready
+      - v1.edit-2026-12-19_13-17-09-e8250cf5.edit-2026-12-19_14-00-00-ee42cecd.edit-2026-12-19_14-24-41-dada6a98
+      - frame.4
+      - 3
+      - 624
+      - 0
+      - 208
+      - 256
+      - '149.5'
+      - '254'
+    - - monster.guard.ready
+      - v1.edit-2026-12-19_13-17-09-e8250cf5.edit-2026-12-19_14-00-00-ee42cecd.edit-2026-12-19_14-24-41-dada6a98
+      - frame.5
+      - 4
+      - 0
+      - 256
+      - 208
+      - 256
+      - '149.5'
+      - '254'
+    - - monster.guard.ready
+      - v1.edit-2026-12-19_13-17-09-e8250cf5.edit-2026-12-19_14-00-00-ee42cecd.edit-2026-12-19_14-24-41-dada6a98
+      - frame.6
+      - 5
+      - 208
+      - 256
+      - 208
+      - 256
+      - '149.5'
+      - '254'
+    - - monster.guard.ready
+      - v1.edit-2026-12-19_13-17-09-e8250cf5.edit-2026-12-19_14-00-00-ee42cecd.edit-2026-12-19_14-24-41-dada6a98
+      - frame.7
+      - 6
+      - 416
+      - 256
+      - 208
+      - 256
+      - '149.5'
+      - '254'
+    - - monster.guard.ready
+      - v1.edit-2026-12-19_13-17-09-e8250cf5.edit-2026-12-19_14-00-00-ee42cecd.edit-2026-12-19_14-24-41-dada6a98
+      - frame.8
+      - 7
+      - 624
+      - 256
+      - 208
+      - 256
+      - '149.5'
+      - '254'
+    - - monster.guard.ready
+      - v1.edit-2026-12-19_13-17-09-e8250cf5.edit-2026-12-19_14-00-00-ee42cecd.edit-2026-12-19_14-24-41-dada6a98
+      - frame.9
+      - 8
+      - 0
+      - 512
+      - 208
+      - 256
+      - '149.5'
+      - '254'
+    - - monster.guard.walk
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.walk
+      - v1
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.walk
+      - v1
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.walk
+      - v1
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.walk
+      - v1
+      - frame.4
+      - 4
+      - 1024
+      - 0
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.walk
+      - v1
+      - frame.5
+      - 5
+      - 0
+      - 256
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.walk
+      - v1
+      - frame.6
+      - 6
+      - 256
+      - 256
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.walk
+      - v1
+      - frame.7
+      - 7
+      - 512
+      - 256
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.walk
+      - v1
+      - frame.8
+      - 8
+      - 768
+      - 256
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.walk
+      - v1
+      - frame.9
+      - 9
+      - 1024
+      - 256
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.walk
+      - v1.edit-2026-12-19_14-42-50-6281d39d
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.walk
+      - v1.edit-2026-12-19_14-42-50-6281d39d
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.walk
+      - v1.edit-2026-12-19_14-42-50-6281d39d
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.walk
+      - v1.edit-2026-12-19_14-42-50-6281d39d
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.walk
+      - v1.edit-2026-12-19_14-42-50-6281d39d
+      - frame.4
+      - 4
+      - 1024
+      - 0
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.walk
+      - v1.edit-2026-12-19_14-42-50-6281d39d
+      - frame.5
+      - 5
+      - 0
+      - 256
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.walk
+      - v1.edit-2026-12-19_14-42-50-6281d39d
+      - frame.6
+      - 6
+      - 256
+      - 256
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.walk
+      - v1.edit-2026-12-19_14-42-50-6281d39d
+      - frame.7
+      - 7
+      - 512
+      - 256
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.walk
+      - v1.edit-2026-12-19_14-42-50-6281d39d
+      - frame.8
+      - 8
+      - 768
+      - 256
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - monster.guard.walk
+      - v1.edit-2026-12-19_14-42-50-6281d39d
+      - frame.9
+      - 9
+      - 1024
+      - 256
+      - 256
+      - 256
+      - '127'
       - '254'
 sprite_markers:
   columns:
@@ -976,6 +2159,37 @@ sprite_sheet_versions:
     - fps
     - has_markers
   rows:
+    - - monster.guard.idle
+      - v1
+      - sprite.monster.guard.idle.v1.image
+      - v1
+      - assets/sprites/monsters/registered/guard/idle-v1/sheet.animation.json
+      - mirroredFrames: false
+        source: slime-workflow-2026-12-19_14-26-31-2c3ac3b8
+      - d6b4a0e797e1546293178aafb2c58eaa39f585f934971b54f219ff164ca35b95
+      - c3d67d1d025bd247b5228126533ed39c01c492c8392a37bf18489c51cbd89f92
+      - 6
+      - false
+    - - monster.guard.idle
+      - v1.edit-2026-12-19_14-29-06-16094c2d
+      - sprite.monster.guard.idle.v1.image
+      - v1-edit-2026-12-19_14-29-06-16094c2d
+      - assets/sprites/monsters/registered/guard/idle-v1/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 2
+        fieldShadow:
+          height: 0.24
+          kind: ground
+          width: 0.48
+        gameBodyHeight: 80
+        mirroredFrames: false
+        referenceBodyHeight: 252
+        source: slime-workflow-2026-12-19_14-26-31-2c3ac3b8
+      - 035711ec32dc013e1adda8e30da90ad4b5ea9ed297f45ef7130596b0fc84f599
+      - 476485c92085eafaa10166de77e22774e3dacc30fd465a6f4d141ba076de4bdc
+      - 6
+      - false
     - - monster.guard.ready
       - v1
       - sprite.monster.guard.ready.v1.image
@@ -1008,16 +2222,86 @@ sprite_sheet_versions:
       - d4af0e3e58e85ac3e930832a0316421ea930858af2a63fbf347070a9b8ada53f
       - 6
       - false
+    - - monster.guard.ready
+      - v1.edit-2026-12-19_13-17-09-e8250cf5.edit-2026-12-19_14-00-00-ee42cecd.edit-2026-12-19_14-24-41-dada6a98
+      - sprite.monster.guard.ready.v1.image
+      - v1-edit-2026-12-19_13-17-09-e8250cf5-edit-2026-12-19_14-00-00-ee42cecd-edit-2026-12-19_14-24-41-dada6a98
+      - assets/sprites/monsters/registered/guard/ready-v1/sheet.animation.json
+      - battleShadow:
+          height: 0.1
+          opacity: 0.45
+          width: 0.48
+        mirroredFrames: true
+        source: slime-workflow-2026-12-19_13-11-50-6bf524bf
+      - 5b4a95c6590f3c60f62b11e1a889f5eb400c01564b4a553f78ee553a6e133221
+      - 477d5212985cadc1a569137e885ff81567791f3510d90300934bc0821e467239
+      - 6
+      - true
+    - - monster.guard.walk
+      - v1
+      - sprite.monster.guard.walk.v1.image
+      - v1
+      - assets/sprites/monsters/registered/guard/walk-v1/sheet.animation.json
+      - mirroredFrames: false
+        source: slime-workflow-2026-12-19_14-31-30-95a68271
+      - a17d5b3e95dbdb2b2f2dc022d7346f1d697520b0148bc1d8cbd628da3eefce71
+      - 9072f91b94b70302640778afce04b466a110e513af3da52533bdb26a005be66e
+      - 6
+      - false
+    - - monster.guard.walk
+      - v1.edit-2026-12-19_14-42-50-6281d39d
+      - sprite.monster.guard.walk.v1.image
+      - v1-edit-2026-12-19_14-42-50-6281d39d
+      - assets/sprites/monsters/registered/guard/walk-v1/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 2
+        fieldShadow:
+          height: 0.24
+          kind: ground
+          width: 0.48
+        gameBodyHeight: 80
+        mirroredFrames: false
+        referenceBodyHeight: 252
+        source: slime-workflow-2026-12-19_14-31-30-95a68271
+      - 8bd1c86c1adde6aaf25032edf04dfd552c3b89f3cebcc560c51872e9f202f775
+      - 081538c7310b06204290388cad41e809f6000c7085c73907986f66fc11b22136
+      - 6
+      - false
 registrations:
+- managementId: sprite.monster.guard.idle.v1.animation
+  sheet:
+  - monster.guard.idle
+  - v1.edit-2026-12-19_14-29-06-16094c2d
+  source:
+    repository: slime-workflow-2026-12-19_14-26-31-2c3ac3b8
+  version: v1-edit-2026-12-19_14-29-06-16094c2d
+- image: original
+  managementId: sprite.monster.guard.idle.v1.image
+  source:
+    repository: slime-workflow-2026-12-19_14-26-31-2c3ac3b8
+  version: v1-edit-2026-12-19_14-29-06-16094c2d
 - managementId: sprite.monster.guard.ready.v1.animation
   sheet:
   - monster.guard.ready
-  - v1.edit-2026-12-19_13-17-09-e8250cf5.edit-2026-12-19_14-00-00-ee42cecd
+  - v1.edit-2026-12-19_13-17-09-e8250cf5.edit-2026-12-19_14-00-00-ee42cecd.edit-2026-12-19_14-24-41-dada6a98
   source:
     repository: slime-workflow-2026-12-19_13-11-50-6bf524bf
-  version: v1-edit-2026-12-19_13-17-09-e8250cf5-edit-2026-12-19_14-00-00-ee42cecd
+  version: v1-edit-2026-12-19_13-17-09-e8250cf5-edit-2026-12-19_14-00-00-ee42cecd-edit-2026-12-19_14-24-41-dada6a98
 - image: original
   managementId: sprite.monster.guard.ready.v1.image
   source:
     repository: slime-workflow-2026-12-19_13-11-50-6bf524bf
-  version: v1-edit-2026-12-19_13-17-09-e8250cf5-edit-2026-12-19_14-00-00-ee42cecd
+  version: v1-edit-2026-12-19_13-17-09-e8250cf5-edit-2026-12-19_14-00-00-ee42cecd-edit-2026-12-19_14-24-41-dada6a98
+- managementId: sprite.monster.guard.walk.v1.animation
+  sheet:
+  - monster.guard.walk
+  - v1.edit-2026-12-19_14-42-50-6281d39d
+  source:
+    repository: slime-workflow-2026-12-19_14-31-30-95a68271
+  version: v1-edit-2026-12-19_14-42-50-6281d39d
+- image: original
+  managementId: sprite.monster.guard.walk.v1.image
+  source:
+    repository: slime-workflow-2026-12-19_14-31-30-95a68271
+  version: v1-edit-2026-12-19_14-42-50-6281d39d
