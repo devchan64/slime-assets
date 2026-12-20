@@ -55,6 +55,10 @@ class RepositoryLedgerTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         assets = {entry['path']: entry for entry in read_catalog(root)['assets']}
         previous_versions = {
+            'assets/ui/fonts/pretendard-variable-1.3.9.woff2': '1.3.9',
+            'assets/ui/web-public/licenses/fonts/pretendard.txt': '1.3.9',
+            'assets/ui/fonts/noto-serif-kr-korean-600-5.3.2.woff': '5.3.2',
+            'assets/ui/web-public/licenses/fonts/noto-serif-kr.txt': '5.3.2',
             'assets/ui/animation-labels.yaml': '30.pursuer-attack',
             'assets/ui/guard-centers.yaml': 'v2',
             'assets/ui/web-public/favicon.ico': 'v2',
@@ -87,6 +91,13 @@ class RepositoryLedgerTests(unittest.TestCase):
                 self.assertEqual(archived['source']['lifecycle_status'], 'retired')
                 self.assertEqual(archived['source']['original_path'], path)
                 self.assertNotEqual(archived['path'], path)
+                if active['managementId'].startswith('ui.font.'):
+                    self.assertEqual(active['source']['upstream_version'], version)
+                    self.assertEqual(active['source']['artifact'], Path(path).name)
+                    self.assertEqual(active['source']['repository'], archived['source']['repository'])
+                    self.assertEqual(active['license'], 'OFL-1.1')
+                    self.assertEqual(archived['license'], active['license'])
+                    self.assertEqual(archived['sha256'], active['sha256'])
                 if version == 'source-v1':
                     self.assertEqual(active['sha256'], archived['sha256'])
                     self.assertEqual((active['width'], active['height']), (archived['width'], archived['height']))
