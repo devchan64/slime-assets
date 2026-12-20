@@ -9,7 +9,7 @@ from asset_service.table_ledger import PUBLIC_TABLE_LAYOUTS
 class CompanionSpriteDeliveryTests(unittest.TestCase):
     def setUp(self):
         self.old = {name: {} for name in PUBLIC_TABLE_LAYOUTS}
-        self.old['sprite_profiles'][('mire',)] = ['mire', 'companion', '미레', 'down_right', False]
+        self.old['sprite_profiles'][('mire',)] = ['mire', 'companion', '미레', 'down_right', False, 100]
         self.old['sprite_action_bindings'][('mire', 'story', 'idle')] = [
             'mire', 'story', 'idle', 'character.mire.field', 'v1', 'idle.down_right', 3, '674', '1', None]
         self.new = {name: {} for name in PUBLIC_TABLE_LAYOUTS}
@@ -29,8 +29,18 @@ class CompanionSpriteDeliveryTests(unittest.TestCase):
             self.old['sprite_profiles'].clear()
             apply_sprite_delivery(Mock(), self.delivery)
         tables = apply.call_args.args[2]
-        self.assertEqual(tables['sprite_profiles'][('mire',)], ['mire', 'companion', '미레', 'down_right', False])
+        self.assertEqual(tables['sprite_profiles'][('mire',)], ['mire', 'companion', '미레', 'down_right', False, 100])
         self.assertEqual(tables['sprite_action_bindings'][('mire', 'story', 'idle')][6], 6)
+
+    def test_first_idle_keeps_profile_height(self):
+        self.old['sprite_action_bindings'].clear()
+        self.old['sprite_profiles'][('mire',)][5] = 99
+        self.delivery[3]['expectedBinding'] = None
+        with patch('asset_service.sprite_inbox.read_public_table', side_effect=lambda db, name: self.old[name]), patch('asset_service.sprite_inbox.apply_table_changes') as apply:
+            apply_sprite_delivery(Mock(), self.delivery)
+        updated_actor_tables = apply.call_args.args[2]
+        self.assertEqual(updated_actor_tables['sprite_profiles'][('mire',)][5], 99)
+        self.assertIn(('mire', 'story', 'idle'), updated_actor_tables['sprite_action_bindings'])
 
     def test_registers_new_immutable_version_and_rebinds(self):
         with patch('asset_service.sprite_inbox.read_public_table', side_effect=lambda db, name: self.old[name]), \

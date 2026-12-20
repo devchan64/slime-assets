@@ -29,7 +29,7 @@ PUBLIC_TABLE_LAYOUTS = {
     'map_palette_documents': (1, 'document_path document'),
     'map_grid_cells': (4, 'document_path grid_field tile_row tile_column cell_value'),
     'map_object_records': (2, 'document_path object_id object_order asset_id tile_column tile_row object_metadata'),
-    'sprite_profiles': (1, 'profile_id actor_kind display_name artwork_direction retired'),
+    'sprite_profiles': (1, 'profile_id actor_kind display_name artwork_direction retired height_percent'),
     'sprite_sheet_versions': (2, 'animation_id sheet_version image_id image_version metadata_path source_metadata metadata_sha256 source_sha256 fps has_markers'),
     'sprite_frames': (3, 'animation_id sheet_version frame_id frame_order rect_x rect_y width height anchor_x anchor_y'),
     'sprite_clips': (3, 'animation_id sheet_version clip_id clip_order action direction loop next_clip_id'),
@@ -71,6 +71,12 @@ def reject_private_values(current_data_value):
 
 
 def validate_table_record(current_table_name, current_row_values):
+    if current_table_name == 'sprite_profiles':
+        actor_height_percent = current_row_values[5]
+        if actor_height_percent is not None and (type(actor_height_percent) is not int or not 0 < actor_height_percent <= 2147483647):
+            raise ValueError('인물 키 비율은 양의 정수여야 합니다.')
+        if current_row_values[:2] == ['default', 'player'] and actor_height_percent != 100:
+            raise ValueError('가람의 기준 키 비율은 100입니다.')
     if current_table_name.startswith('map_'):
         validate_public_map_path(current_row_values[0])
     if current_table_name == 'sprite_sheet_versions':

@@ -18,9 +18,21 @@ python3 -m venv .local/venvs/catalog
 
 필드, 전투판, 확대 전투 액션, 관전 화면과 관리도구 미리보기는 같은 인물별 비율을 사용한다. 각 화면에서 가람의 기준 신장에 비율을 한 번 적용한다. 공격자와 피격자 모두 같은 기준으로 계산한다.
 
-[필드 신장 에셋](assets/characters/field-heights-v2.yaml)이 인물별 키 비율의 관리 원본이다. 가람의 `referenceHeightCm`과 `referenceHeightPx`는 카메라 확대 전 160cm와 80px에 대응한다. `heightPercent`에는 가람을 제외한 인물 ID별 비율을 기록한다. 표시 신장은 기준 픽셀 수에 비율을 곱하고 100으로 나눈 값이다. 대기·걷기·전투 준비·공격·피격의 원본 신체 높이와 발 앵커는 각 동작 원장에 둔다. 동작별 배율은 화면에서 표시할 신체 높이를 원본 기준 신체 높이로 나누어 계산한다. 인물별 키 비율을 동작마다 다시 저장하지 않는다.
+[캐릭터별 원장](ledger/actors/)의 `sprite_profiles.height_percent`가 인물별 키 비율의 단일 원본이다. 가람은 [기본 플레이어](ledger/actors/player-default.yaml)의 100%이며 필드에서 160cm가 카메라 확대 전 80px에 대응한다. [다미](ledger/actors/companion-dami.yaml)의 110%는 176cm, 88px다. 비율은 양의 정수이며 미지정(`null`)이면 기존 기본 신장이나 몬스터 체급을 유지한다. 동작의 원본 신체 높이와 발 앵커는 그대로 둔다. 각 동작의 배율은 화면상 신장을 해당 동작의 기준 신체 높이로 나누어 구한다.
 
-새 버전은 `sprite.metadata.characters.field-heights`로 등록하고 캐릭터 카탈로그의 버전·해시와 소비자 잠금을 맞춘다. 인물별 cm와 출력 px를 별도로 저장하지 않는다.
+### 키 변경과 선등록
+
+DB에 `012_actor_height_percent.sql`까지 적용하고 작업 원장과 DB 세대를 맞춘 뒤 [에셋 서비스](asset_service/README.md)의 개발용 쓰기 계정 환경에서 실행한다. 다음 명령은 예시이며 실제 원장을 갱신한다.
+
+```bash
+python -m asset_service.actor_height dami 115 --expected 110
+python -m asset_service.actor_height guest_example 105 --new-companion '예시 동료'
+```
+
+- 기존 인물은 현재 비율을 `--expected`로 전달한다. 미지정 상태에서는 `--expected null`을 쓴다. 값이 달라졌으면 최신 원장을 다시 확인한다.
+- 신규 동료는 시트 없이 프로필부터 만들 수 있다. 이후 첫 대기 시트를 기존 프로필에 연결하면 키가 유지된다. 시트부터 새로 등록하는 동료의 초기 비율은 100%다.
+- 발행 후 캐릭터 파일과 `ledger/manifest.yaml`을 확인한다. 비교 시트를 다시 만들고 프론트엔드에서 `npm run prepare:sprite-assets`와 `npm run check:sprite-assets`를 실행해 `actor-ledger.lock.yaml`을 갱신·검증한다. 관리도구 전투 렌더러도 다시 빌드·설치한다.
+- 이전 `field-heights-v1.yaml`과 `field-heights-v2.yaml`은 이력으로만 보존한다. 환산 cm·px나 개별 비율을 다른 설정에 복사하지 않는다.
 
 ## 원본과 소비자
 

@@ -273,6 +273,11 @@ def merge_table_records(current_table_name, previous_row_hashes, current_databas
             current_baseline_hash = previous_row_hashes.get(encode_ledger_value(current_record_key).decode())
             current_database_hash = hash_ledger_bytes(encode_ledger_value(current_local_record)) if current_local_record else None
             current_remote_hash = hash_ledger_bytes(encode_ledger_value(current_remote_record)) if current_remote_record else None
+            # 012 적용 직후 추가된 열만 달라진 로컬 행은 기존 5열 기준 해시와 비교한다.
+            if (current_table_name == 'sprite_profiles' and current_local_record and len(current_local_record) == 6
+                    and current_local_record[5] == (100 if current_local_record[:2] == ['default', 'player'] else None)
+                    and hash_ledger_bytes(encode_ledger_value(current_local_record[:5])) == current_baseline_hash):
+                current_database_hash = current_baseline_hash
             if current_database_hash == current_baseline_hash:
                 current_chosen_record = current_remote_record
             elif current_remote_hash != current_baseline_hash:

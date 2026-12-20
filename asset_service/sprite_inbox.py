@@ -101,7 +101,7 @@ def apply_sprite_delivery(current_database_connection, current_delivery_data):
                         or not isinstance(display, str) or not 1 <= len(display) <= 64
                         or not display.isprintable() or display.strip() != display):
                     raise ValueError('최초 동료 대기 프로필 오류')
-                current_profile = [current_actor_id, 'companion', display, 'down_right', False]
+                current_profile = [current_actor_id, 'companion', display, 'down_right', False, 100]
                 current_table_rows['sprite_profiles'][(current_actor_id,)] = current_profile
             if not current_profile or current_profile[1] != 'companion':
                 raise ValueError('등록된 동료 프로필을 확인할 수 없습니다.')
@@ -113,8 +113,9 @@ def apply_sprite_delivery(current_database_connection, current_delivery_data):
                 raise ValueError('동료 애니메이션 ID 또는 동작 불일치')
             current_binding_key = (current_actor_id, 'battle' if current_action_name in ('ready', 'attack') else 'story', current_action_name)
             previous_binding = current_bindings_table.get(current_binding_key)
-            if not previous_binding and current_action_name == 'idle' and not creating:
-                raise ValueError('교체할 동료 동작 바인딩이 없습니다.')
+            # 키만 등록된 프로필의 첫 전달도 대기부터 시작한다.
+            if current_action_name != 'idle' and not any(key[0] == current_actor_id for key in current_bindings_table):
+                raise ValueError('동료 최초 등록은 대기 시트가 필요합니다.')
             if current_source_data.get('replaceBinding') != list(current_binding_key):
                 raise ValueError('교체할 동료 동작 바인딩을 명시해야 합니다.')
             # 최초 대기·걷기·공격은 기존 바인딩이 없음을 명시적으로 검토한 경우에만 허용한다.
@@ -145,7 +146,7 @@ def apply_sprite_delivery(current_database_connection, current_delivery_data):
             current_profile_key = (current_actor_id,)
             if current_profile_key not in previous_database_tables['sprite_profiles']:
                 current_table_rows['sprite_profiles'][current_profile_key] = [
-                    current_actor_id,'monster',current_actor_id,current_clip_record['direction'],False]
+                    current_actor_id,'monster',current_actor_id,current_clip_record['direction'],False,None]
             elif previous_database_tables['sprite_profiles'][current_profile_key][1]!='monster':
                 raise LedgerMergeConflict('몬스터 프로필 ID 충돌')
             current_binding_key = (current_actor_id,current_actor_context,current_action_name)
@@ -169,7 +170,7 @@ def apply_sprite_delivery(current_database_connection, current_delivery_data):
                 actor = current_binding_key[0]
                 profile = previous_database_tables['sprite_profiles'][(actor,)].copy()
                 clip, = current_sheet_data['clips']
-                if (profile[1] != 'monster' or profile[3:] != ['down_right', False]
+                if (profile[1] != 'monster' or profile[3:5] != ['down_right', False]
                         or current_binding_key != (actor, 'battle', 'ready')
                         or previous_binding_row[5] != 'ready.down_right'
                         or current_sheet_key[0] != f'monster.{actor}.ready'

@@ -26,6 +26,29 @@ class LedgerYamlTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             list(table_rows(raw, ['id', 'unknown']))
 
+    def test_actor_height_column_contract(self):
+        actor_profile_key = ('guest',)
+        for actor_height_percent in (True, 0, -1, 1.5, '110', 2147483648):
+            with self.subTest(percent=actor_height_percent), self.assertRaises(ValueError):
+                build_table_files('sprite_profiles', {actor_profile_key: [
+                    'guest', 'companion', '손님', 'down_right', False, actor_height_percent]})
+        with self.assertRaises(ValueError):
+            build_table_files('sprite_profiles', {('default',): [
+                'default', 'player', '가람', 'down_right', False, 110]})
+
+    def test_actor_height_migration_preserves_conflicts(self):
+        from asset_service.ledger_import import calculate_record_hashes, merge_table_records, LedgerMergeConflict
+        actor_profile_key = ('guest',)
+        old_profile_row = ['guest', 'companion', '손님', 'down_right', False]
+        previous_profile_hashes = calculate_record_hashes({actor_profile_key: old_profile_row})
+        incoming_actor_profiles = {actor_profile_key: old_profile_row + [110]}
+        merged_actor_profiles = merge_table_records('sprite_profiles', previous_profile_hashes,
+            {actor_profile_key: old_profile_row + [None]}, incoming_actor_profiles)
+        self.assertEqual(merged_actor_profiles, incoming_actor_profiles)
+        with self.assertRaises(LedgerMergeConflict):
+            merge_table_records('sprite_profiles', previous_profile_hashes,
+                {actor_profile_key: old_profile_row + [115]}, incoming_actor_profiles)
+
     def test_duplicate_keys_and_schema(self):
         with self.assertRaises(ValueError):
             load_yaml(b'rows:\n  - name: test\n    name: changed\n')
