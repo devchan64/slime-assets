@@ -16,7 +16,7 @@ python3 -m venv .local/venvs/catalog
 
 ## 필드 인물 키
 
-[필드 신장 에셋](assets/characters/field-heights-v1.yaml)이 인물별 키 비율의 관리 원본이다. 가람의 `referenceHeightCm`과 `referenceHeightPx`는 카메라 확대 전 160cm와 80px에 대응한다. `heightPercent`에는 가람을 제외한 인물 ID별 비율을 기록한다. 표시 신장은 기준 픽셀 수에 비율을 곱하고 100으로 나눈 값이다. 대기와 걷기의 원본 신체 높이·발 앵커는 각 동작 원장에 둔다.
+[필드 신장 에셋](assets/characters/field-heights-v2.yaml)이 인물별 키 비율의 관리 원본이다. 가람의 `referenceHeightCm`과 `referenceHeightPx`는 카메라 확대 전 160cm와 80px에 대응한다. `heightPercent`에는 가람을 제외한 인물 ID별 비율을 기록한다. 표시 신장은 기준 픽셀 수에 비율을 곱하고 100으로 나눈 값이다. 대기와 걷기의 원본 신체 높이·발 앵커는 각 동작 원장에 둔다.
 
 새 버전은 `sprite.metadata.characters.field-heights`로 등록하고 캐릭터 카탈로그의 버전·해시와 소비자 잠금을 맞춘다. 인물별 cm와 출력 px를 별도로 저장하지 않는다.
 
