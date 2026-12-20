@@ -7,7 +7,21 @@ image_versions:
     - image_width
     - image_height
     - published_path
-  rows: []
+  rows:
+    - - sprite.image.characters.romi.idle.v1
+      - v1
+      - assets/characters/romi/animations/idle/idle-v1.png
+      - 48df7c233e9ba58a1b1e661fa8bebc30989c025641d7ee49ce5242a52b5a3675
+      - 1024
+      - 1024
+      - /registered-assets/assets/characters/romi/animations/idle/idle-v1.png
+    - - sprite.image.characters.romi.walk.v1
+      - v1
+      - assets/characters/romi/animations/walk/walk-v1.png
+      - 4cdce654d19c64ee135b746a3ac59d9be3950d4ca2338b1a75efdcda595b10f5
+      - 1536
+      - 512
+      - /registered-assets/assets/characters/romi/animations/walk/walk-v1.png
 sprite_action_bindings:
   columns:
     - profile_id
@@ -20,7 +34,27 @@ sprite_action_bindings:
     - body_height
     - scale_ratio
     - fixed_frame_index
-  rows: []
+  rows:
+    - - romi
+      - story
+      - idle
+      - character.romi.idle
+      - v1
+      - idle.down_right
+      - 6
+      - '252'
+      - '1'
+      - null
+    - - romi
+      - story
+      - walk
+      - character.romi.walk
+      - v1
+      - walk.down_right
+      - 6
+      - '252'
+      - '1'
+      - null
 sprite_clip_frames:
   columns:
     - animation_id
@@ -29,7 +63,175 @@ sprite_clip_frames:
     - frame_index
     - frame_id
     - duration_ms
-  rows: []
+  rows:
+    - - character.romi.idle
+      - v1
+      - idle.down_right
+      - 0
+      - frame.0
+      - 167
+    - - character.romi.idle
+      - v1
+      - idle.down_right
+      - 1
+      - frame.1
+      - 166
+    - - character.romi.idle
+      - v1
+      - idle.down_right
+      - 2
+      - frame.2
+      - 167
+    - - character.romi.idle
+      - v1
+      - idle.down_right
+      - 3
+      - frame.3
+      - 167
+    - - character.romi.idle
+      - v1
+      - idle.down_right
+      - 4
+      - frame.4
+      - 166
+    - - character.romi.idle
+      - v1
+      - idle.down_right
+      - 5
+      - frame.5
+      - 167
+    - - character.romi.idle
+      - v1
+      - idle.down_right
+      - 6
+      - frame.6
+      - 167
+    - - character.romi.idle
+      - v1
+      - idle.down_right
+      - 7
+      - frame.7
+      - 166
+    - - character.romi.idle
+      - v1
+      - idle.down_right
+      - 8
+      - frame.8
+      - 167
+    - - character.romi.idle
+      - v1
+      - idle.down_right
+      - 9
+      - frame.9
+      - 167
+    - - character.romi.idle
+      - v1
+      - idle.down_right
+      - 10
+      - frame.10
+      - 166
+    - - character.romi.idle
+      - v1
+      - idle.down_right
+      - 11
+      - frame.11
+      - 167
+    - - character.romi.idle
+      - v1
+      - idle.down_right
+      - 12
+      - frame.12
+      - 167
+    - - character.romi.idle
+      - v1
+      - idle.down_right
+      - 13
+      - frame.13
+      - 166
+    - - character.romi.idle
+      - v1
+      - idle.down_right
+      - 14
+      - frame.14
+      - 167
+    - - character.romi.idle
+      - v1
+      - idle.down_right
+      - 15
+      - frame.15
+      - 167
+    - - character.romi.walk
+      - v1
+      - walk.down_right
+      - 0
+      - frame.0
+      - 167
+    - - character.romi.walk
+      - v1
+      - walk.down_right
+      - 1
+      - frame.1
+      - 166
+    - - character.romi.walk
+      - v1
+      - walk.down_right
+      - 2
+      - frame.2
+      - 167
+    - - character.romi.walk
+      - v1
+      - walk.down_right
+      - 3
+      - frame.3
+      - 167
+    - - character.romi.walk
+      - v1
+      - walk.down_right
+      - 4
+      - frame.4
+      - 166
+    - - character.romi.walk
+      - v1
+      - walk.down_right
+      - 5
+      - frame.5
+      - 167
+    - - character.romi.walk
+      - v1
+      - walk.down_right
+      - 6
+      - frame.6
+      - 167
+    - - character.romi.walk
+      - v1
+      - walk.down_right
+      - 7
+      - frame.7
+      - 166
+    - - character.romi.walk
+      - v1
+      - walk.down_right
+      - 8
+      - frame.8
+      - 167
+    - - character.romi.walk
+      - v1
+      - walk.down_right
+      - 9
+      - frame.9
+      - 167
+    - - character.romi.walk
+      - v1
+      - walk.down_right
+      - 10
+      - frame.10
+      - 166
+    - - character.romi.walk
+      - v1
+      - walk.down_right
+      - 11
+      - frame.11
+      - 167
 sprite_clips:
   columns:
     - animation_id
@@ -40,7 +242,23 @@ sprite_clips:
     - direction
     - loop
     - next_clip_id
-  rows: []
+  rows:
+    - - character.romi.idle
+      - v1
+      - idle.down_right
+      - 0
+      - idle
+      - down_right
+      - true
+      - null
+    - - character.romi.walk
+      - v1
+      - walk.down_right
+      - 0
+      - walk
+      - down_right
+      - true
+      - null
 sprite_frames:
   columns:
     - animation_id
@@ -53,7 +271,287 @@ sprite_frames:
     - height
     - anchor_x
     - anchor_y
-  rows: []
+  rows:
+    - - character.romi.idle
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.romi.idle
+      - v1
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.romi.idle
+      - v1
+      - frame.10
+      - 10
+      - 512
+      - 512
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.romi.idle
+      - v1
+      - frame.11
+      - 11
+      - 768
+      - 512
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.romi.idle
+      - v1
+      - frame.12
+      - 12
+      - 0
+      - 768
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.romi.idle
+      - v1
+      - frame.13
+      - 13
+      - 256
+      - 768
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.romi.idle
+      - v1
+      - frame.14
+      - 14
+      - 512
+      - 768
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.romi.idle
+      - v1
+      - frame.15
+      - 15
+      - 768
+      - 768
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.romi.idle
+      - v1
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.romi.idle
+      - v1
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.romi.idle
+      - v1
+      - frame.4
+      - 4
+      - 0
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.romi.idle
+      - v1
+      - frame.5
+      - 5
+      - 256
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.romi.idle
+      - v1
+      - frame.6
+      - 6
+      - 512
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.romi.idle
+      - v1
+      - frame.7
+      - 7
+      - 768
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.romi.idle
+      - v1
+      - frame.8
+      - 8
+      - 0
+      - 512
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.romi.idle
+      - v1
+      - frame.9
+      - 9
+      - 256
+      - 512
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.romi.walk
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.romi.walk
+      - v1
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.romi.walk
+      - v1
+      - frame.10
+      - 10
+      - 1024
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.romi.walk
+      - v1
+      - frame.11
+      - 11
+      - 1280
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.romi.walk
+      - v1
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.romi.walk
+      - v1
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.romi.walk
+      - v1
+      - frame.4
+      - 4
+      - 1024
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.romi.walk
+      - v1
+      - frame.5
+      - 5
+      - 1280
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.romi.walk
+      - v1
+      - frame.6
+      - 6
+      - 0
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.romi.walk
+      - v1
+      - frame.7
+      - 7
+      - 256
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.romi.walk
+      - v1
+      - frame.8
+      - 8
+      - 512
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.romi.walk
+      - v1
+      - frame.9
+      - 9
+      - 768
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
 sprite_markers:
   columns:
     - animation_id
@@ -90,4 +588,61 @@ sprite_sheet_versions:
     - source_sha256
     - fps
     - has_markers
-  rows: []
+  rows:
+    - - character.romi.idle
+      - v1
+      - sprite.image.characters.romi.idle.v1
+      - v1
+      - assets/characters/romi/animations/idle/idle-v1.animation.json
+      - expectedBinding: null
+        referenceBodyHeight: 252
+        replaceBinding:
+        - romi
+        - story
+        - idle
+        source: slime-workflow-2026-12-20_19-58-39-4bb9806e
+      - c2b355cdf72f4ca9381b8e5117a3371f47e7c6834d80bdc2c104b14ce67ff66d
+      - a35d54cda93c5b8119e8d0c38c036fbbcd9b042f28f6627f7c8834e1e2ddfcbe
+      - 6
+      - false
+    - - character.romi.walk
+      - v1
+      - sprite.image.characters.romi.walk.v1
+      - v1
+      - assets/characters/romi/animations/walk/walk-v1.animation.json
+      - expectedBinding: null
+        referenceBodyHeight: 252
+        replaceBinding:
+        - romi
+        - story
+        - walk
+        source: slime-workflow-2026-12-20_20-05-33-6d171fad
+      - f89cc4ae8d06977c4449d0aa354cc296a633654134ac5fb889cb4a2654bdd045
+      - a41e0d9b00231157becbff207e607c43c5beb0b8be227497db80ea0add523d44
+      - 6
+      - false
+registrations:
+- managementId: sprite.animation.characters.romi.idle.v1
+  sheet:
+  - character.romi.idle
+  - v1
+  source:
+    repository: slime-workflow-2026-12-20_19-58-39-4bb9806e
+  version: v1
+- managementId: sprite.animation.characters.romi.walk.v1
+  sheet:
+  - character.romi.walk
+  - v1
+  source:
+    repository: slime-workflow-2026-12-20_20-05-33-6d171fad
+  version: v1
+- image: original
+  managementId: sprite.image.characters.romi.idle.v1
+  source:
+    repository: slime-workflow-2026-12-20_19-58-39-4bb9806e
+  version: v1
+- image: original
+  managementId: sprite.image.characters.romi.walk.v1
+  source:
+    repository: slime-workflow-2026-12-20_20-05-33-6d171fad
+  version: v1

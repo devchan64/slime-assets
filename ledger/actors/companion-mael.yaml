@@ -7,7 +7,21 @@ image_versions:
     - image_width
     - image_height
     - published_path
-  rows: []
+  rows:
+    - - sprite.image.characters.mael.idle.v1
+      - v1
+      - assets/characters/mael/animations/idle/idle-v1.png
+      - a8d7ebd65ea62b899db9a6d3ceb1fb17be8395923aefaec423d237933177baa3
+      - 1024
+      - 1024
+      - /registered-assets/assets/characters/mael/animations/idle/idle-v1.png
+    - - sprite.image.characters.mael.walk.v1
+      - v1
+      - assets/characters/mael/animations/walk/walk-v1.png
+      - d5d0b11d094bafa79f79c25b167e5c89b735e7da05acc7247dc23075286e4dc6
+      - 1536
+      - 512
+      - /registered-assets/assets/characters/mael/animations/walk/walk-v1.png
 sprite_action_bindings:
   columns:
     - profile_id
@@ -20,7 +34,27 @@ sprite_action_bindings:
     - body_height
     - scale_ratio
     - fixed_frame_index
-  rows: []
+  rows:
+    - - mael
+      - story
+      - idle
+      - character.mael.idle
+      - v1
+      - idle.down_right
+      - 6
+      - '252'
+      - '1'
+      - null
+    - - mael
+      - story
+      - walk
+      - character.mael.walk
+      - v1
+      - walk.down_right
+      - 6
+      - '252'
+      - '1'
+      - null
 sprite_clip_frames:
   columns:
     - animation_id
@@ -29,7 +63,175 @@ sprite_clip_frames:
     - frame_index
     - frame_id
     - duration_ms
-  rows: []
+  rows:
+    - - character.mael.idle
+      - v1
+      - idle.down_right
+      - 0
+      - frame.0
+      - 167
+    - - character.mael.idle
+      - v1
+      - idle.down_right
+      - 1
+      - frame.1
+      - 166
+    - - character.mael.idle
+      - v1
+      - idle.down_right
+      - 2
+      - frame.2
+      - 167
+    - - character.mael.idle
+      - v1
+      - idle.down_right
+      - 3
+      - frame.3
+      - 167
+    - - character.mael.idle
+      - v1
+      - idle.down_right
+      - 4
+      - frame.4
+      - 166
+    - - character.mael.idle
+      - v1
+      - idle.down_right
+      - 5
+      - frame.5
+      - 167
+    - - character.mael.idle
+      - v1
+      - idle.down_right
+      - 6
+      - frame.6
+      - 167
+    - - character.mael.idle
+      - v1
+      - idle.down_right
+      - 7
+      - frame.7
+      - 166
+    - - character.mael.idle
+      - v1
+      - idle.down_right
+      - 8
+      - frame.8
+      - 167
+    - - character.mael.idle
+      - v1
+      - idle.down_right
+      - 9
+      - frame.9
+      - 167
+    - - character.mael.idle
+      - v1
+      - idle.down_right
+      - 10
+      - frame.10
+      - 166
+    - - character.mael.idle
+      - v1
+      - idle.down_right
+      - 11
+      - frame.11
+      - 167
+    - - character.mael.idle
+      - v1
+      - idle.down_right
+      - 12
+      - frame.12
+      - 167
+    - - character.mael.idle
+      - v1
+      - idle.down_right
+      - 13
+      - frame.13
+      - 166
+    - - character.mael.idle
+      - v1
+      - idle.down_right
+      - 14
+      - frame.14
+      - 167
+    - - character.mael.idle
+      - v1
+      - idle.down_right
+      - 15
+      - frame.15
+      - 167
+    - - character.mael.walk
+      - v1
+      - walk.down_right
+      - 0
+      - frame.0
+      - 167
+    - - character.mael.walk
+      - v1
+      - walk.down_right
+      - 1
+      - frame.1
+      - 166
+    - - character.mael.walk
+      - v1
+      - walk.down_right
+      - 2
+      - frame.2
+      - 167
+    - - character.mael.walk
+      - v1
+      - walk.down_right
+      - 3
+      - frame.3
+      - 167
+    - - character.mael.walk
+      - v1
+      - walk.down_right
+      - 4
+      - frame.4
+      - 166
+    - - character.mael.walk
+      - v1
+      - walk.down_right
+      - 5
+      - frame.5
+      - 167
+    - - character.mael.walk
+      - v1
+      - walk.down_right
+      - 6
+      - frame.6
+      - 167
+    - - character.mael.walk
+      - v1
+      - walk.down_right
+      - 7
+      - frame.7
+      - 166
+    - - character.mael.walk
+      - v1
+      - walk.down_right
+      - 8
+      - frame.8
+      - 167
+    - - character.mael.walk
+      - v1
+      - walk.down_right
+      - 9
+      - frame.9
+      - 167
+    - - character.mael.walk
+      - v1
+      - walk.down_right
+      - 10
+      - frame.10
+      - 166
+    - - character.mael.walk
+      - v1
+      - walk.down_right
+      - 11
+      - frame.11
+      - 167
 sprite_clips:
   columns:
     - animation_id
@@ -40,7 +242,23 @@ sprite_clips:
     - direction
     - loop
     - next_clip_id
-  rows: []
+  rows:
+    - - character.mael.idle
+      - v1
+      - idle.down_right
+      - 0
+      - idle
+      - down_right
+      - true
+      - null
+    - - character.mael.walk
+      - v1
+      - walk.down_right
+      - 0
+      - walk
+      - down_right
+      - true
+      - null
 sprite_frames:
   columns:
     - animation_id
@@ -53,7 +271,287 @@ sprite_frames:
     - height
     - anchor_x
     - anchor_y
-  rows: []
+  rows:
+    - - character.mael.idle
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.mael.idle
+      - v1
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.mael.idle
+      - v1
+      - frame.10
+      - 10
+      - 512
+      - 512
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.mael.idle
+      - v1
+      - frame.11
+      - 11
+      - 768
+      - 512
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.mael.idle
+      - v1
+      - frame.12
+      - 12
+      - 0
+      - 768
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.mael.idle
+      - v1
+      - frame.13
+      - 13
+      - 256
+      - 768
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.mael.idle
+      - v1
+      - frame.14
+      - 14
+      - 512
+      - 768
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.mael.idle
+      - v1
+      - frame.15
+      - 15
+      - 768
+      - 768
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.mael.idle
+      - v1
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.mael.idle
+      - v1
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.mael.idle
+      - v1
+      - frame.4
+      - 4
+      - 0
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.mael.idle
+      - v1
+      - frame.5
+      - 5
+      - 256
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.mael.idle
+      - v1
+      - frame.6
+      - 6
+      - 512
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.mael.idle
+      - v1
+      - frame.7
+      - 7
+      - 768
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.mael.idle
+      - v1
+      - frame.8
+      - 8
+      - 0
+      - 512
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.mael.idle
+      - v1
+      - frame.9
+      - 9
+      - 256
+      - 512
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.mael.walk
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.mael.walk
+      - v1
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.mael.walk
+      - v1
+      - frame.10
+      - 10
+      - 1024
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.mael.walk
+      - v1
+      - frame.11
+      - 11
+      - 1280
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.mael.walk
+      - v1
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.mael.walk
+      - v1
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.mael.walk
+      - v1
+      - frame.4
+      - 4
+      - 1024
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.mael.walk
+      - v1
+      - frame.5
+      - 5
+      - 1280
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.mael.walk
+      - v1
+      - frame.6
+      - 6
+      - 0
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.mael.walk
+      - v1
+      - frame.7
+      - 7
+      - 256
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.mael.walk
+      - v1
+      - frame.8
+      - 8
+      - 512
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.mael.walk
+      - v1
+      - frame.9
+      - 9
+      - 768
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
 sprite_markers:
   columns:
     - animation_id
@@ -90,4 +588,61 @@ sprite_sheet_versions:
     - source_sha256
     - fps
     - has_markers
-  rows: []
+  rows:
+    - - character.mael.idle
+      - v1
+      - sprite.image.characters.mael.idle.v1
+      - v1
+      - assets/characters/mael/animations/idle/idle-v1.animation.json
+      - expectedBinding: null
+        referenceBodyHeight: 252
+        replaceBinding:
+        - mael
+        - story
+        - idle
+        source: slime-workflow-2026-12-20_19-45-24-cecccc0b
+      - c119fcfb56f0a58af442181f828048bc27c143d546a751a2d9b9fb7d90996d63
+      - fc582d3059377aa13471732714318032e54ad60ac86c7e4a0fa3958f3ad13942
+      - 6
+      - false
+    - - character.mael.walk
+      - v1
+      - sprite.image.characters.mael.walk.v1
+      - v1
+      - assets/characters/mael/animations/walk/walk-v1.animation.json
+      - expectedBinding: null
+        referenceBodyHeight: 252
+        replaceBinding:
+        - mael
+        - story
+        - walk
+        source: slime-workflow-2026-12-20_19-49-13-c858a168
+      - 3d7070203a93ddb1ba5bf39c491e5f5b779478489d79bc1f311eb590e8fa4272
+      - fc17052e4db50c2fa9592932c6ff80e614709ce4dff4a4caa17e79dae041c848
+      - 6
+      - false
+registrations:
+- managementId: sprite.animation.characters.mael.idle.v1
+  sheet:
+  - character.mael.idle
+  - v1
+  source:
+    repository: slime-workflow-2026-12-20_19-45-24-cecccc0b
+  version: v1
+- managementId: sprite.animation.characters.mael.walk.v1
+  sheet:
+  - character.mael.walk
+  - v1
+  source:
+    repository: slime-workflow-2026-12-20_19-49-13-c858a168
+  version: v1
+- image: original
+  managementId: sprite.image.characters.mael.idle.v1
+  source:
+    repository: slime-workflow-2026-12-20_19-45-24-cecccc0b
+  version: v1
+- image: original
+  managementId: sprite.image.characters.mael.walk.v1
+  source:
+    repository: slime-workflow-2026-12-20_19-49-13-c858a168
+  version: v1
