@@ -208,6 +208,7 @@ class RepositoryLedgerTests(unittest.TestCase):
                      'lantern-moth', 'reed-crawler', 'ridge-boar', 'stone-crab'):
             version = legacy.get(name, f'{name}-idle-v1') + '-eight-frames-v2'
             cases.append((name, f'standing-v1/down-left-v1/{name}-idle-v1', version, version + '-6fps'))
+        cases.append(('slime', 'standing-v1/down-left-v1/slime-idle-v1', 'v1', 'v1'))
         for name, relative, png_version, meta_version in cases:
             with self.subTest(sheet=relative):
                 prefix = f'assets/sprites/monsters/{relative}'
@@ -229,6 +230,31 @@ class RepositoryLedgerTests(unittest.TestCase):
                 original = json.loads(projections[meta][previous[meta]['sha256']])
                 confirmed = json.loads(projections[meta][migrated[6]])
                 self.assertEqual(confirmed, dict(original, version='v1', historyId=migrated[5]['sheetHistoryId']))
+
+    def test_confirmed_animation_versions_and_waypoint_history(self):
+        import json
+        from hashlib import sha256
+        from asset_service.animation_projection import effect_bytes, project_ledger
+        from asset_service.registrations import read_catalog
+
+        asset_repository_root = Path(__file__).resolve().parents[1]
+        animation_projections = project_ledger(asset_repository_root / 'ledger')
+        active_animation_records = {entry['path']: entry for entry in read_catalog(asset_repository_root)['assets']
+                                    if entry['path'].endswith('.animation.json')
+                                    and entry['source'].get('lifecycle_status') != 'retired'}
+        for current_animation_path, current_animation_entry in active_animation_records.items():
+            current_animation_data = json.loads(animation_projections[current_animation_path][current_animation_entry['sha256']])
+            self.assertEqual(current_animation_data['version'], current_animation_entry['version'], current_animation_path)
+        waypoint_animation_path = 'assets/sprites/effects/waypoint/waypoint-guide-v1.animation.json'
+        waypoint_animation_entry = active_animation_records[waypoint_animation_path]
+        previous_animation_entry, = waypoint_animation_entry['source']['previousRegistrations']
+        previous_animation_data = waypoint_animation_entry['source']['previousAnimationData']
+        self.assertEqual(previous_animation_entry['path'], waypoint_animation_path)
+        self.assertEqual(previous_animation_entry['managementId'], waypoint_animation_entry['managementId'])
+        self.assertEqual(previous_animation_entry['sha256'], sha256(effect_bytes(previous_animation_data)).hexdigest())
+        self.assertEqual(previous_animation_data['version'], '1')
+        self.assertEqual(json.loads(animation_projections[waypoint_animation_path][waypoint_animation_entry['sha256']]),
+                         dict(previous_animation_data, version='v1'))
 
     def test_map_indexes_and_waypoints_keep_v2_outside_runtime_tree(self):
         from asset_service.registrations import read_catalog

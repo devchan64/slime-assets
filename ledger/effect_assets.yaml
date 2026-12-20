@@ -414,7 +414,7 @@ rows:
         sheet:
           height: 887
           width: 1774
-        version: '1'
+        version: v1
       columns: 4
       frames: 8
       id: waypoint-guide-v1
@@ -428,6 +428,118 @@ registrations:
   source:
     artifact: waypoint-droplet-ring-8-frame-candidate.png
     operation: 사용자가 선택한 8프레임 원본 및 프레임 좌표 등록
+    previousAnimationData:
+      animationId: scenery.waypoint.guide
+      clips:
+      - action: idle
+        clipId: guide
+        direction: down_left
+        frames:
+        - durationMs: 167
+          frameId: down_left.0
+        - durationMs: 167
+          frameId: down_left.1
+        - durationMs: 167
+          frameId: down_left.2
+        - durationMs: 167
+          frameId: down_left.3
+        - durationMs: 167
+          frameId: down_left.4
+        - durationMs: 167
+          frameId: down_left.5
+        - durationMs: 167
+          frameId: down_left.6
+        - durationMs: 167
+          frameId: down_left.7
+        loop: true
+        nextClipId: null
+      fps: 6
+      frames:
+      - anchor:
+          x: 222.0
+          y: 310.1
+        frameId: down_left.0
+        rect:
+          height: 443
+          width: 444
+          x: 0
+          y: 444
+      - anchor:
+          x: 221.5
+          y: 310.1
+        frameId: down_left.1
+        rect:
+          height: 443
+          width: 443
+          x: 444
+          y: 444
+      - anchor:
+          x: 221.5
+          y: 310.1
+        frameId: down_left.2
+        rect:
+          height: 443
+          width: 443
+          x: 887
+          y: 444
+      - anchor:
+          x: 222.0
+          y: 310.1
+        frameId: down_left.3
+        rect:
+          height: 443
+          width: 444
+          x: 1330
+          y: 444
+      - anchor:
+          x: 222.0
+          y: 310.8
+        frameId: down_left.4
+        rect:
+          height: 444
+          width: 444
+          x: 0
+          y: 0
+      - anchor:
+          x: 221.5
+          y: 310.8
+        frameId: down_left.5
+        rect:
+          height: 444
+          width: 443
+          x: 444
+          y: 0
+      - anchor:
+          x: 221.5
+          y: 310.8
+        frameId: down_left.6
+        rect:
+          height: 444
+          width: 443
+          x: 887
+          y: 0
+      - anchor:
+          x: 222.0
+          y: 310.8
+        frameId: down_left.7
+        rect:
+          height: 444
+          width: 444
+          x: 1330
+          y: 0
+      sheet:
+        height: 887
+        width: 1774
+      version: '1'
+    previousRegistrations:
+    - managementId: animation.scenery.waypoint-guide
+      path: assets/sprites/effects/waypoint/waypoint-guide-v1.animation.json
+      sha256: 77ee5ff41da5c89af9423c36a0709bbf3bcddb10502a7d2a401a069e877a07ee
+      source:
+        artifact: waypoint-droplet-ring-8-frame-candidate.png
+        operation: 사용자가 선택한 8프레임 원본 및 프레임 좌표 등록
+        repository: codex-imagegen
+      version: v1
     repository: codex-imagegen
   version: v1
 - managementId: animation.scenery.waypoint-guide
