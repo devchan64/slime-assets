@@ -1,5 +1,6 @@
 actors:
   actors/companion-barden.yaml: 360cfaf9cdb95a564755986eb413edd5a359b08e608283f8679056e077e8859b
+  actors/companion-damho.yaml: 81b07748d3300a663a2f967a3ec81c87bf97ce1463e1b288aeac5f92f6cbbc4d
   actors/companion-dami.yaml: bd178e3e947ba4d9a636171cdd56f6a1d225c22f3ab3eda081374206039673d7
   actors/companion-daon.yaml: 6582169f7c9d8de5f93117b3e04bcdf15c2a7d9dce1df7f8660779b9ec997a21
   actors/companion-doyun.yaml: b1b3de3fb98e6f62862df2b20e100d5522a6ae74a0986a37c005551b2139c12c
@@ -20,9 +21,11 @@ actors:
   actors/companion-prisoner.yaml: cbd8179b172cd5e81a4d2a088d3bac3c1f375b46697c7b2e27f29b1140adaf83
   actors/companion-raon.yaml: 36e7cd25b2c2c87eb1afc8250cc0308906f1202d003cb726d8d10bd9d2521fcb
   actors/companion-roen.yaml: bd7431494eb6022ce87351ff2bbfee2bfa58b263408c82410eb5678343785b5c
-  actors/companion-sabel.yaml: 058628bbd15f8e65c45c8e54fdee7301eea332ad6e0166db93c9c04504faee7e
+  actors/companion-sabel.yaml: b963343fb49efc10b9f752eb01cd08bb93b5440e160ec6a12ba7af8c0299b030
   actors/companion-seon.yaml: 8216b6de2eb58622a3287fdcd0f4c261baf38a80f3fa6b68a4009e9a09c97aae
   actors/companion-seorin.yaml: 2acf74cc25dcc58d65db1fbe1b75eeac631b7138a8b1ce68e568d9ef3ab7609a
+  actors/companion-siru.yaml: dd0c6d971a6277398fc5f3579004b606e49fd1febe637961b3020a8a749424e5
+  actors/companion-suan.yaml: b27a401ac860eb52fba7b10e356cd1d36ef9d02d33fb908288ae95e35531a9e8
   actors/companion-tesa.yaml: 149dac09ed7a5824d19b5a5fed7d543f158ccd789b88ce4cf0b7e4a97a3c7dc3
   actors/companion-yeonsu.yaml: 379775f3d2603811a01c580097751c0efec94d0595dae885c36a4cbee578b601
   actors/companion-yuna.yaml: 0fedc376407f4abecbf10b7786f0164ff8afad7f085602735fcecb9d35011b86
@@ -46,11 +49,11 @@ actors:
   actors/monster-slime.yaml: b097773a8f3df04d19c727936be6e5152a372333b41d3c4b0dab935a84b8af96
   actors/monster-stone-crab.yaml: 75799ea5fb2cae496df2b3e2909ba3f19e0256412d082303be28aa2d3cf6c3d2
   actors/player-default.yaml: 4a2d8a119469eaca786bcf8f40a8ec815ae514c7099928b179a8b87838762a96
-generation: 0c9cbc87371b52937931474a5ff4a19819f3077d8ee326d287f07aff3e6e63c8
+generation: e1f88991d349619536e9e10b39d43c34c5d4967d6f5968e77d4f074a973673ba
 schemaVersion: 3
 tables:
   asset_registrations:
-    count: 4496
+    count: 4510
     files:
       catalog/audio.yaml: 516a71c33a964f5da5aa8bba54da4d4044d4c8beb36c18bc217a29c08875d726
       catalog/backgrounds.yaml: fe7d879fc613e609adf134b7638c435165169d775550c59bcecf8fdb1aa1d3ae
@@ -75,7 +78,7 @@ tables:
       catalog/story-t-z.yaml: 5664790e34b39cacffa6c7549482ed1530cf91e5e6811e05f97d9f4bb5ff6b05
       catalog/tiles.yaml: c5e47d9cea427742754025879623cd6a090f6a24671eae2896a92334c7da93c7
       catalog/ui.yaml: d838902f5818db56580cf44fdc9710c2aa26b455c95956142b12bd42c3b8692d
-    sha256: e4c160539708a47e6fa949aa0315fd7491f2d543e5c2c3d526972ea705f57d96
+    sha256: e7fcf016725209fc0ca72c24b38508b09336e061a79d04b70a48dddd311e3e6e
   asset_types:
     count: 5
     files:
@@ -102,10 +105,10 @@ tables:
       effect_assets.yaml: 430e76d050e9cc3c07acb86dfcb3cc024220b5ceea4e19ee62bfe4bcc4bd84b0
     sha256: 20d5c6d1ca35441506de6b48c42dfe1376eb79b75bd92b3885e6c183174bd8f7
   image_versions:
-    count: 567
+    count: 574
     files:
       image_versions.yaml: 3ebae957b82c7b8f92962b2c6683c375b766871c7d5169966e92be7389c36d07
-    sha256: 6a56bff16226ca486af71f4a32b333be8ed1201886c93240f3ed63876bea546a
+    sha256: 6c6bdf760ea76b892c0e04179aaf5c78163a5dbcd6b9be3b56de6980c6ccdd88
   map_documents:
     count: 287
     files:
@@ -336,30 +339,30 @@ tables:
       palette_versions.yaml: 881cc441d8e16442c8b30691c8a13bfc6db92ad7a39c1aac7eed4746e714240e
     sha256: bb7066ebddcb3d984339fceeaed510585be98b88ceaca0a9215eb4a782a7c70f
   sprite_action_bindings:
-    count: 140
+    count: 147
     files: {}
-    sha256: 932ecc4552a386a46c5f4feccd253124cd96f525e7a8ffc0fb5f3b5f0b77fcc2
+    sha256: 45ae95d9e17ac058f05351200ae75a71fb0c2ac9e65572008e7e7fe9ac9fef83
   sprite_clip_frames:
-    count: 3564
+    count: 3660
     files: {}
-    sha256: cdc5417f1a01648ce220ce4144755800456de1a5f5122f404ca9a64284afaa55
+    sha256: cd0c5bd94e2d2d6b02b1c3bb4640c5b610000850db8a8c858a3206a5514fe25a
   sprite_clips:
-    count: 303
+    count: 310
     files: {}
-    sha256: 6137211c88ee5a1543bd3100e968141dd228a5261c56b6c74d7f6affad39f359
+    sha256: 18798ef88da341fcc9277cf30238d55f44c326f8ac80ea55dc45e66295333b85
   sprite_frames:
-    count: 3549
+    count: 3645
     files: {}
-    sha256: 5b52c892cea1fc2989f10c3971b4d8984a9e64d95a9031d1ed911d825ebe7f05
+    sha256: 9f3a2fd5123578bc26512d3d9b9727553ccb505c97d2137955577d3a53da74ff
   sprite_markers:
     count: 17
     files: {}
     sha256: 15dd3afa582db833dcf8359ed79e787b6106a539d16f9cb6e41d389e2999444e
   sprite_profiles:
-    count: 47
+    count: 50
     files: {}
-    sha256: f1171602c07c7cafec92416c801f1326bea47b448d6990588b7a777c4553bb80
+    sha256: 22ef7e1e325ced38f3f44f163d1da8169c4ada54c579fd68be97a163820c85a6
   sprite_sheet_versions:
-    count: 293
+    count: 300
     files: {}
-    sha256: e4a7ec3e22f6db827c014aa37f41432df9fec22dba677409a79baa112f619511
+    sha256: f4b6a0dafb09b0edee46ebc52302b74f19f7391922a8c28e16d507a4150c9a6b

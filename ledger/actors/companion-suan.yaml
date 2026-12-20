@@ -1,0 +1,647 @@
+image_versions:
+  columns:
+    - image_id
+    - image_version
+    - source_path
+    - image_sha256
+    - image_width
+    - image_height
+    - published_path
+  rows:
+    - - sprite.image.characters.suan.idle.v1
+      - v1
+      - assets/characters/suan/animations/idle/idle-v1.png
+      - cc36d7dfe5d4e03a37a6c4a73851c91bfa467c84db5e3a7884c8e5324ec20f9f
+      - 1024
+      - 1024
+      - /registered-assets/assets/characters/suan/animations/idle/idle-v1.png
+    - - sprite.image.characters.suan.walk.v1
+      - v1
+      - assets/characters/suan/animations/walk/walk-v1.png
+      - 8824f6f3883f08f649834d33df2ddd6e1ee43fe1a636e9dbeb0329e32a8d40a0
+      - 1536
+      - 512
+      - /registered-assets/assets/characters/suan/animations/walk/walk-v1.png
+sprite_action_bindings:
+  columns:
+    - profile_id
+    - context
+    - action
+    - animation_id
+    - sheet_version
+    - clip_id
+    - playback_fps
+    - body_height
+    - scale_ratio
+    - fixed_frame_index
+  rows:
+    - - suan
+      - story
+      - idle
+      - character.suan.idle
+      - v1
+      - idle.down_right
+      - 6
+      - '252'
+      - '1'
+      - null
+    - - suan
+      - story
+      - walk
+      - character.suan.walk
+      - v1
+      - walk.down_right
+      - 6
+      - '252'
+      - '1'
+      - null
+sprite_clip_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - frame_id
+    - duration_ms
+  rows:
+    - - character.suan.idle
+      - v1
+      - idle.down_right
+      - 0
+      - frame.0
+      - 167
+    - - character.suan.idle
+      - v1
+      - idle.down_right
+      - 1
+      - frame.1
+      - 166
+    - - character.suan.idle
+      - v1
+      - idle.down_right
+      - 2
+      - frame.2
+      - 167
+    - - character.suan.idle
+      - v1
+      - idle.down_right
+      - 3
+      - frame.3
+      - 167
+    - - character.suan.idle
+      - v1
+      - idle.down_right
+      - 4
+      - frame.4
+      - 166
+    - - character.suan.idle
+      - v1
+      - idle.down_right
+      - 5
+      - frame.5
+      - 167
+    - - character.suan.idle
+      - v1
+      - idle.down_right
+      - 6
+      - frame.6
+      - 167
+    - - character.suan.idle
+      - v1
+      - idle.down_right
+      - 7
+      - frame.7
+      - 166
+    - - character.suan.idle
+      - v1
+      - idle.down_right
+      - 8
+      - frame.8
+      - 167
+    - - character.suan.idle
+      - v1
+      - idle.down_right
+      - 9
+      - frame.9
+      - 167
+    - - character.suan.idle
+      - v1
+      - idle.down_right
+      - 10
+      - frame.10
+      - 166
+    - - character.suan.idle
+      - v1
+      - idle.down_right
+      - 11
+      - frame.11
+      - 167
+    - - character.suan.idle
+      - v1
+      - idle.down_right
+      - 12
+      - frame.12
+      - 167
+    - - character.suan.idle
+      - v1
+      - idle.down_right
+      - 13
+      - frame.13
+      - 166
+    - - character.suan.idle
+      - v1
+      - idle.down_right
+      - 14
+      - frame.14
+      - 167
+    - - character.suan.idle
+      - v1
+      - idle.down_right
+      - 15
+      - frame.15
+      - 167
+    - - character.suan.walk
+      - v1
+      - walk.down_right
+      - 0
+      - frame.0
+      - 167
+    - - character.suan.walk
+      - v1
+      - walk.down_right
+      - 1
+      - frame.1
+      - 166
+    - - character.suan.walk
+      - v1
+      - walk.down_right
+      - 2
+      - frame.2
+      - 167
+    - - character.suan.walk
+      - v1
+      - walk.down_right
+      - 3
+      - frame.3
+      - 167
+    - - character.suan.walk
+      - v1
+      - walk.down_right
+      - 4
+      - frame.4
+      - 166
+    - - character.suan.walk
+      - v1
+      - walk.down_right
+      - 5
+      - frame.5
+      - 167
+    - - character.suan.walk
+      - v1
+      - walk.down_right
+      - 6
+      - frame.6
+      - 167
+    - - character.suan.walk
+      - v1
+      - walk.down_right
+      - 7
+      - frame.7
+      - 166
+    - - character.suan.walk
+      - v1
+      - walk.down_right
+      - 8
+      - frame.8
+      - 167
+    - - character.suan.walk
+      - v1
+      - walk.down_right
+      - 9
+      - frame.9
+      - 167
+    - - character.suan.walk
+      - v1
+      - walk.down_right
+      - 10
+      - frame.10
+      - 166
+    - - character.suan.walk
+      - v1
+      - walk.down_right
+      - 11
+      - frame.11
+      - 167
+sprite_clips:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - clip_order
+    - action
+    - direction
+    - loop
+    - next_clip_id
+  rows:
+    - - character.suan.idle
+      - v1
+      - idle.down_right
+      - 0
+      - idle
+      - down_right
+      - true
+      - null
+    - - character.suan.walk
+      - v1
+      - walk.down_right
+      - 0
+      - walk
+      - down_right
+      - true
+      - null
+sprite_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - frame_id
+    - frame_order
+    - rect_x
+    - rect_y
+    - width
+    - height
+    - anchor_x
+    - anchor_y
+  rows:
+    - - character.suan.idle
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.suan.idle
+      - v1
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.suan.idle
+      - v1
+      - frame.10
+      - 10
+      - 512
+      - 512
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.suan.idle
+      - v1
+      - frame.11
+      - 11
+      - 768
+      - 512
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.suan.idle
+      - v1
+      - frame.12
+      - 12
+      - 0
+      - 768
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.suan.idle
+      - v1
+      - frame.13
+      - 13
+      - 256
+      - 768
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.suan.idle
+      - v1
+      - frame.14
+      - 14
+      - 512
+      - 768
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.suan.idle
+      - v1
+      - frame.15
+      - 15
+      - 768
+      - 768
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.suan.idle
+      - v1
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.suan.idle
+      - v1
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.suan.idle
+      - v1
+      - frame.4
+      - 4
+      - 0
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.suan.idle
+      - v1
+      - frame.5
+      - 5
+      - 256
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.suan.idle
+      - v1
+      - frame.6
+      - 6
+      - 512
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.suan.idle
+      - v1
+      - frame.7
+      - 7
+      - 768
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.suan.idle
+      - v1
+      - frame.8
+      - 8
+      - 0
+      - 512
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.suan.idle
+      - v1
+      - frame.9
+      - 9
+      - 256
+      - 512
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.suan.walk
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.suan.walk
+      - v1
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.suan.walk
+      - v1
+      - frame.10
+      - 10
+      - 1024
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.suan.walk
+      - v1
+      - frame.11
+      - 11
+      - 1280
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.suan.walk
+      - v1
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.suan.walk
+      - v1
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.suan.walk
+      - v1
+      - frame.4
+      - 4
+      - 1024
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.suan.walk
+      - v1
+      - frame.5
+      - 5
+      - 1280
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.suan.walk
+      - v1
+      - frame.6
+      - 6
+      - 0
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.suan.walk
+      - v1
+      - frame.7
+      - 7
+      - 256
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.suan.walk
+      - v1
+      - frame.8
+      - 8
+      - 512
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.suan.walk
+      - v1
+      - frame.9
+      - 9
+      - 768
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+sprite_markers:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - marker_type
+    - marker_order
+  rows: []
+sprite_profiles:
+  columns:
+    - profile_id
+    - actor_kind
+    - display_name
+    - artwork_direction
+    - retired
+  rows:
+    - - suan
+      - companion
+      - 수안
+      - down_right
+      - false
+sprite_sheet_versions:
+  columns:
+    - animation_id
+    - sheet_version
+    - image_id
+    - image_version
+    - metadata_path
+    - source_metadata
+    - metadata_sha256
+    - source_sha256
+    - fps
+    - has_markers
+  rows:
+    - - character.suan.idle
+      - v1
+      - sprite.image.characters.suan.idle.v1
+      - v1
+      - assets/characters/suan/animations/idle/idle-v1.animation.json
+      - expectedBinding: null
+        newProfileName: 수안
+        referenceBodyHeight: 252
+        replaceBinding:
+        - suan
+        - story
+        - idle
+        source: slime-workflow-2026-12-20_19-11-28-64aa8618
+      - 30ba132b336d2dbc76e011ff8960859d001f1327446274cf87de2d2a822b5f0a
+      - 8fccc6c342936524a6b9812da2587d55e25ecf6fc818c59858f24a015493213d
+      - 6
+      - false
+    - - character.suan.walk
+      - v1
+      - sprite.image.characters.suan.walk.v1
+      - v1
+      - assets/characters/suan/animations/walk/walk-v1.animation.json
+      - expectedBinding: null
+        referenceBodyHeight: 252
+        replaceBinding:
+        - suan
+        - story
+        - walk
+        source: slime-workflow-2026-12-20_19-14-40-eeb71926
+      - dca6afae459f477dcf9af0417f120a54c7c3752f5218e66fefa902378227c89c
+      - 0bc7be71bde8a865cc4839051f19d008ed69bb924b5fcb186cb21df47532f3ae
+      - 6
+      - false
+registrations:
+- managementId: sprite.animation.characters.suan.idle.v1
+  sheet:
+  - character.suan.idle
+  - v1
+  source:
+    repository: slime-workflow-2026-12-20_19-11-28-64aa8618
+  version: v1
+- managementId: sprite.animation.characters.suan.walk.v1
+  sheet:
+  - character.suan.walk
+  - v1
+  source:
+    repository: slime-workflow-2026-12-20_19-14-40-eeb71926
+  version: v1
+- image: original
+  managementId: sprite.image.characters.suan.idle.v1
+  source:
+    repository: slime-workflow-2026-12-20_19-11-28-64aa8618
+  version: v1
+- image: original
+  managementId: sprite.image.characters.suan.walk.v1
+  source:
+    repository: slime-workflow-2026-12-20_19-14-40-eeb71926
+  version: v1

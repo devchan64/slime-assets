@@ -22,6 +22,13 @@ image_versions:
       - 1024
       - 1024
       - /registered-assets/assets/characters/sabel/animations/idle/idle-v1.png
+    - - sprite.image.characters.sabel.walk.v1
+      - v1
+      - assets/characters/sabel/animations/walk/walk-v1.png
+      - c307320266ddbc1cc38e6a24bdaf187dc1e56fb963c56ffe101d47f9a2d231c8
+      - 1536
+      - 512
+      - /registered-assets/assets/characters/sabel/animations/walk/walk-v1.png
 sprite_action_bindings:
   columns:
     - profile_id
@@ -41,6 +48,16 @@ sprite_action_bindings:
       - character.sabel.idle
       - v1.edit-2026-12-20_18-11-05-d638dbb4
       - idle.down_right
+      - 6
+      - '252'
+      - '1'
+      - null
+    - - sabel
+      - story
+      - walk
+      - character.sabel.walk
+      - v1
+      - walk.down_right
       - 6
       - '252'
       - '1'
@@ -246,6 +263,78 @@ sprite_clip_frames:
       - 15
       - frame.15
       - 167
+    - - character.sabel.walk
+      - v1
+      - walk.down_right
+      - 0
+      - frame.0
+      - 167
+    - - character.sabel.walk
+      - v1
+      - walk.down_right
+      - 1
+      - frame.1
+      - 166
+    - - character.sabel.walk
+      - v1
+      - walk.down_right
+      - 2
+      - frame.2
+      - 167
+    - - character.sabel.walk
+      - v1
+      - walk.down_right
+      - 3
+      - frame.3
+      - 167
+    - - character.sabel.walk
+      - v1
+      - walk.down_right
+      - 4
+      - frame.4
+      - 166
+    - - character.sabel.walk
+      - v1
+      - walk.down_right
+      - 5
+      - frame.5
+      - 167
+    - - character.sabel.walk
+      - v1
+      - walk.down_right
+      - 6
+      - frame.6
+      - 167
+    - - character.sabel.walk
+      - v1
+      - walk.down_right
+      - 7
+      - frame.7
+      - 166
+    - - character.sabel.walk
+      - v1
+      - walk.down_right
+      - 8
+      - frame.8
+      - 167
+    - - character.sabel.walk
+      - v1
+      - walk.down_right
+      - 9
+      - frame.9
+      - 167
+    - - character.sabel.walk
+      - v1
+      - walk.down_right
+      - 10
+      - frame.10
+      - 166
+    - - character.sabel.walk
+      - v1
+      - walk.down_right
+      - 11
+      - frame.11
+      - 167
 sprite_clips:
   columns:
     - animation_id
@@ -270,6 +359,14 @@ sprite_clips:
       - idle.down_right
       - 0
       - idle
+      - down_right
+      - true
+      - null
+    - - character.sabel.walk
+      - v1
+      - walk.down_right
+      - 0
+      - walk
       - down_right
       - true
       - null
@@ -606,6 +703,126 @@ sprite_frames:
       - 256
       - '128'
       - '254'
+    - - character.sabel.walk
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.sabel.walk
+      - v1
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.sabel.walk
+      - v1
+      - frame.10
+      - 10
+      - 1024
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.sabel.walk
+      - v1
+      - frame.11
+      - 11
+      - 1280
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.sabel.walk
+      - v1
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.sabel.walk
+      - v1
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.sabel.walk
+      - v1
+      - frame.4
+      - 4
+      - 1024
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.sabel.walk
+      - v1
+      - frame.5
+      - 5
+      - 1280
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.sabel.walk
+      - v1
+      - frame.6
+      - 6
+      - 0
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.sabel.walk
+      - v1
+      - frame.7
+      - 7
+      - 256
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.sabel.walk
+      - v1
+      - frame.8
+      - 8
+      - 512
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.sabel.walk
+      - v1
+      - frame.9
+      - 9
+      - 768
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
 sprite_markers:
   columns:
     - animation_id
@@ -678,6 +895,22 @@ sprite_sheet_versions:
       - 31a5fe1873e450a477b45e3368aaef3eb7aa43d12eebf3f6187edf2f0c2d7855
       - 6
       - false
+    - - character.sabel.walk
+      - v1
+      - sprite.image.characters.sabel.walk.v1
+      - v1
+      - assets/characters/sabel/animations/walk/walk-v1.animation.json
+      - expectedBinding: null
+        referenceBodyHeight: 252
+        replaceBinding:
+        - sabel
+        - story
+        - walk
+        source: slime-workflow-2026-12-20_18-37-27-da0e309a
+      - b1bfda9036fb7cbd318bf88c5d612e64a3ad74e25b38d24731cc11e5f008b98d
+      - 853cfd306afece934aa87451f468a9ad6d0febce2211f5f368d24ee7ba5440a8
+      - 6
+      - false
 registrations:
 - managementId: sprite.animation.characters.sabel.idle.v1
   sheet:
@@ -686,8 +919,20 @@ registrations:
   source:
     repository: slime-workflow-2026-12-20_18-10-41-ba6c7d80
   version: v1-edit-2026-12-20_18-11-05-d638dbb4
+- managementId: sprite.animation.characters.sabel.walk.v1
+  sheet:
+  - character.sabel.walk
+  - v1
+  source:
+    repository: slime-workflow-2026-12-20_18-37-27-da0e309a
+  version: v1
 - image: original
   managementId: sprite.image.characters.sabel.idle.v1
   source:
     repository: slime-workflow-2026-12-20_18-10-41-ba6c7d80
   version: v1-edit-2026-12-20_18-11-05-d638dbb4
+- image: original
+  managementId: sprite.image.characters.sabel.walk.v1
+  source:
+    repository: slime-workflow-2026-12-20_18-37-27-da0e309a
+  version: v1
