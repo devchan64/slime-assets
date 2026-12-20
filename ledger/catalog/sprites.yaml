@@ -1,10 +1,22 @@
 registrations:
 - frontend_path: src/assets/monsters/standing-v1/catalog.yaml
   managementId: sprite.metadata.monsters.standing-v1.catalog.yaml
-  path: assets/sprites/monsters/standing-v1/catalog.yaml
+  path: assets/sprites/history/monsters/standing-v1/catalog.yaml
   sha256: b9fc15676528847c03b9a850d575af0a5ffb77e435c33830a6cc50ead24ade83
   source:
     commit: 43b20a24357c0ce848861eedd951e23a2a39ec34
+    lifecycle_status: retired
+    original_path: assets/sprites/monsters/standing-v1/catalog.yaml
     path: src/assets/monsters/standing-v1/catalog.yaml
     repository: slime-frontend
+    retirement_reason: 야수 대기 참조를 v1으로 통합
   version: 2.expanded-species
+- frontend_path: src/assets/monsters/standing-v1/catalog.yaml
+  managementId: sprite.metadata.monsters.standing-v1.catalog.yaml
+  path: assets/sprites/monsters/standing-v1/catalog.yaml
+  sha256: dbb3b9d4df734c8913eac9b0b02f91a46208ba65d77adc02a83cc7039afd904a
+  source:
+    operation: 야수 대기 PNG와 좌표맵의 v1 경로 반영
+    previous_catalog_sha256: b9fc15676528847c03b9a850d575af0a5ffb77e435c33830a6cc50ead24ade83
+    repository: slime-assets
+  version: v1
