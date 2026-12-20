@@ -54,15 +54,16 @@ actors:
   actors/monster-slime.yaml: dcbbc46b02f6326ed6ce43d41626b95f199a5e1b3c88e03a124e70d6435af09c
   actors/monster-stone-crab.yaml: 0505aea8604901eda2fe825d292bca8887d8c4bbdfd80ef405076a429891e7d7
   actors/player-default.yaml: f3801ade04fcb399092a03a10c0a959c05d4bf3ea11918bf626bb03be1110500
-generation: 1e9b89b302d168861e555128bc605ac2eca6e8fb75c85cf3ba3655e632cbdf06
+generation: 5ad1ed24db0abcd02ae31a4644c85a488f3cc7d9324ff76cbab1a7884006bd79
 schemaVersion: 3
 tables:
   asset_registrations:
-    count: 4624
+    count: 4631
     files:
       catalog/audio.yaml: 070f96790ff8bc8aa7793c5d7424774cd671ff3bfced04301bbc2666769c97f2
       catalog/backgrounds.yaml: 4ea246ae5745d43e6207082b3799e28e5710fc8db1b17428e1231781efbc62cd
       catalog/characters.yaml: ac926b60e0df5313187cf0f9f346afa4491473a695383039f3ef1059f2311fdd
+      catalog/history.yaml: 8a11fd29d693b7df486db89b0775486fe71b8396a16a68eabe515d464406949b
       catalog/maps.yaml: f67394db5d2884909d1aa561ccad42cca4830c62fd515ca7ec84c6a1f45310f7
       catalog/sprites.yaml: 432fd9c5867c911481dc73f2a121b8522d14b83b908764d09b57e7d8359c3e16
       catalog/story-a-c.yaml: 1fa851d624647e622305f83e43ed83dd55e9564b74c5d62e2c8fc69342cf3591
@@ -83,7 +84,7 @@ tables:
       catalog/story-t-z.yaml: c638b25abb7e6327cc1559f9175c4fdf04b4c5ab859d745b71ab7b3c22e58d6e
       catalog/tiles.yaml: 18c9c99396e24d1bc987c58316df7a5af0ca8225b9e6d99d84829463316b7490
       catalog/ui.yaml: d2d4d4721651bd767e9f492ec71cefd1299b370a3b7da50deffbc592c850c7de
-    sha256: 554e1b7af909910e48de8e816a6f4a8f75d52fc8f2ae8684ac1e3e3d885167ab
+    sha256: c2ef75cb9055e780a0f7f5cad4cb765a604635323eda5f75e0d039afb61c65fb
   asset_types:
     count: 5
     files:
@@ -307,20 +308,20 @@ tables:
       maps/outdoor/mist-lake.yaml: d42d5df706d0d0f8b732b2107f7f497b0ee9d197673b89fbf26fc723816b1dd8
       maps/outdoor/moss-clearing.yaml: c706bc2b1a2ce8cba1e6f2124d694eaa43d8a1e0bb35c840570fcf712416f34e
       maps/outdoor/old-boundary-gate.yaml: 296da21f06fca7391e0dee7785ae7b8f024a1cb2346439532f551a5c5aff746a
-      maps/outdoor/old-orchard.yaml: 0de5086ee168fa24a950ab2e4da41b04b1dfe9da720c55cd1b59ad2337fcf392
-      maps/outdoor/pebble-shore.yaml: b6535881d32c53cb44efc7f9b0cd384a586339a7383bdc1ee9c7155eb54f99d2
+      maps/outdoor/old-orchard.yaml: a0d73a2d836389809a7d60a88e4f93b8b02585dece082f9f914db4da94295c16
+      maps/outdoor/pebble-shore.yaml: f3f4a7a539e9a81cdbc5bfdf3cc63f0196a660c866dc7243a6c2805c1d5fe034
       maps/outdoor/reed-crossing.yaml: 919e855e5b82138d9e1bba5d2f28c85c4c429f1bb2f0cb4c14be2bdca79f1844
       maps/outdoor/root-trail.yaml: dc874cee563929e09bfc55e69f63b111aacc2e5e536bd66497673067447608fd
       maps/outdoor/salt-flat.yaml: 731a15d659074780f5987b53d0fef36130ac6db2db3bec75c1dbdaacb75b334f
       maps/outdoor/silver-marsh.yaml: 7ef3cf4a122a9686ca78c58aaa43054963137950fb294bd7f6f2f0647224072e
       maps/outdoor/wind-hills.yaml: dee344a287f3a5d078dc75b03062d038767e264949f4224d61f0086d2fcc98c8
       maps/outdoor/windrow-road.yaml: c01f8523ea512b4f4dccb3f378a6689ac3e46f1814d7de31a231881cd1128cf9
-      maps/shared/city_layouts-index.yaml: f069aad87d9cbb50feda3d60598fad9d0386e817417f379de586753e68b43a14
+      maps/shared/city_layouts-index.yaml: c62f9fcc579d7d3704d8f523048054966285d801d46380621a1b6b9af744ccca
       maps/shared/encounters.yaml: e81eff9adcac468680300b606f9f1b1aeb46966f6b3b845212d107962149d6e3
-      maps/shared/field_tiles-index.yaml: 8ac2ddbbd0a6d108217e71f4b706d6a0f5bde350bf7b8df462ab2fd77ec7d703
-      maps/shared/field_waypoints-index.yaml: b85a0a5b6a82513698450d5840542ba7b01ccd366ba5da65b5f5024293295f07
-      maps/shared/map_names-index.yaml: 7202e7bfffd103819dea28a340603005331c56223231467b7a5f613a6ae680ca
-      maps/shared/map_spawns-index.yaml: 7ef705cf747cc7d4b4b44ec6b7b41d04c2ccd29a419cd38c338ab80604d348f1
+      maps/shared/field_tiles-index.yaml: 8034a78b9f8cbadb847b1b6880e80d94b87766caad4b5cd1e88f7c4509273150
+      maps/shared/field_waypoints-index.yaml: b8528a944b1e29c6984d1a7dcd2c0e69c56c6aa00829427fabd6627c5f224018
+      maps/shared/map_names-index.yaml: 425b25cdfcc05b82c9c6d8885f57e48d9659a824fba5557e601549c9423995f0
+      maps/shared/map_spawns-index.yaml: e426182777e2aa43972832408dede8c26f9b8246c29740597bcc53e5ceadd558
       maps/shared/terrain-codes.yaml: dc879c94b795f1c51c464d1be551dce9fd8333a076b6468c505c82309f4378d6
       maps/shared/terrain-index.yaml: e02a098f6d9989c1f7f1b42c49c07b199bf4d209f4509c7e835c83b490d89d81
       maps/world/world-map.yaml: f4831886f6f9b6ae8e774fdd72e6b531d4e241401df6127905d37fac1067fab2

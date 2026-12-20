@@ -107,3 +107,33 @@ class RepositoryLedgerTests(unittest.TestCase):
                 original = json.loads(projections[meta][previous[meta]['sha256']])
                 confirmed = json.loads(projections[meta][migrated[6]])
                 self.assertEqual(confirmed, dict(original, version='v1', historyId=migrated[5]['sheetHistoryId']))
+
+    def test_map_indexes_and_waypoints_keep_v2_outside_runtime_tree(self):
+        from hashlib import sha256
+        from asset_service.registrations import read_catalog
+
+        root = Path(__file__).resolve().parents[1]
+        entries = read_catalog(root)['assets']
+        by_path = {row['path']: row for row in entries}
+        indexes = ('city_layouts', 'field_tiles', 'field_waypoints', 'map_names', 'map_spawns')
+        paths = [f'{folder}/index.yaml' for folder in indexes]
+        waypoints = ('old-orchard', 'pebble-shore')
+        paths.extend(f'field_waypoints/{name}.yaml' for name in waypoints)
+        for relative in paths:
+            with self.subTest(path=relative):
+                path = 'assets/maps/' + relative
+                active = by_path[path]
+                archived = by_path['assets/history/v2/maps/' + relative]
+                self.assertEqual(active['version'], 'v1')
+                self.assertNotEqual(active['source'].get('lifecycle_status'), 'retired')
+                self.assertEqual(archived['version'], 'v2')
+                self.assertEqual(archived['source']['lifecycle_status'], 'retired')
+                self.assertEqual(archived['source']['original_path'], path)
+                for row in (active, archived):
+                    raw = (root / row['path']).read_bytes()
+                    self.assertEqual(sha256(raw).hexdigest(), row['sha256'])
+                    self.assertEqual(row['managementId'], active['managementId'])
+                    self.assertEqual(yaml.safe_load(raw)['managementId'], active['managementId'])
+        index = yaml.safe_load((root / 'assets/maps/field_waypoints/index.yaml').read_bytes())
+        for name in waypoints:
+            self.assertEqual(index['data']['includes']['maps'][name], name + '.yaml')
