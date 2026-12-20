@@ -113,16 +113,6 @@ sprite_action_bindings:
       - null
     - - ash-fox
       - battle
-      - idle
-      - monster.ash-fox.idle
-      - v1
-      - idle.down_left
-      - 6
-      - '269.25'
-      - '1'
-      - null
-    - - ash-fox
-      - battle
       - ready
       - monster.ash-fox.ready
       - v1
@@ -1879,12 +1869,16 @@ registrations:
   - monster.ash-fox.idle
   - v1
   source:
+    lifecycle_status: retired
     repository: openai-playground
+    retirement_reason: 잿빛여우 전투 대기를 ready-v1으로 통일
   version: v1
 - image: original
   managementId: sprite.monster.ash-fox.idle.battle.v1.image
   source:
+    lifecycle_status: retired
     repository: openai-playground
+    retirement_reason: 잿빛여우 전투 대기를 ready-v1으로 통일
   version: v1
 - managementId: sprite.monster.ash-fox.idle.v1.animation
   sheet:
