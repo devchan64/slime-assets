@@ -32,7 +32,8 @@ python -m asset_service.actor_height guest_example 105 --new-companion '예시 �
 - 기존 인물은 현재 비율을 `--expected`로 전달한다. 미지정 상태에서는 `--expected null`을 쓴다. 값이 달라졌으면 최신 원장을 다시 확인한다.
 - 신규 동료는 시트 없이 프로필부터 만들 수 있다. 이후 첫 대기 시트를 기존 프로필에 연결하면 키가 유지된다. 시트부터 새로 등록하는 동료의 초기 비율은 100%다.
 - 발행 후 캐릭터 파일과 `ledger/manifest.yaml`을 확인한다. 비교 시트를 다시 만들고 프론트엔드에서 `npm run prepare:sprite-assets`와 `npm run check:sprite-assets`를 실행해 `actor-ledger.lock.yaml`을 갱신·검증한다. 관리도구 전투 렌더러도 다시 빌드·설치한다.
-- 이전 `field-heights-v1.yaml`과 `field-heights-v2.yaml`은 이력으로만 보존한다. 환산 cm·px나 개별 비율을 다른 설정에 복사하지 않는다.
+- 통합 키 파일 `field-heights-v1.yaml`과 `field-heights-v2.yaml`은 삭제했다. [캐릭터 카탈로그](ledger/catalog/characters.yaml)에 두 버전을 `retired`로 기록하고 원래 경로와 SHA-256을 보존한다. 환산 cm·px나 개별 비율을 다른 설정에 복사하지 않는다.
+- 이전 값을 대조할 때는 카탈로그의 `source.archive_commit`과 `source.original_path`로 Git 이력을 조회한다. 예를 들어 `git show 7c7e7fc94b5bb7f75b1bc20cfc112a1ff06c40cc:assets/characters/field-heights-v2.yaml`로 이관 전 36명의 값을 확인할 수 있다.
 
 ## 원본과 소비자
 
