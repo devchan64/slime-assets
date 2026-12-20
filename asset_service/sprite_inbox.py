@@ -82,7 +82,19 @@ def apply_sprite_delivery(current_database_connection, current_delivery_data):
         return
     current_bindings_table = previous_database_tables['sprite_action_bindings']
     current_metadata_path = current_delivery_record['metadata']
-    if current_delivery_record['before'] is None:
+    # 재확정은 기존 원본의 출처와 검토 당시 동작 연결을 모두 대조한다.
+    reconfirm = current_delivery_record.get('reconfirmCompanion') is True
+    if reconfirm:
+        if (not current_metadata_path.startswith('assets/characters/')
+                or not current_sheet_key[1].startswith('v1.edit-')
+                or 'newProfileName' in current_source_data or not current_delivery_record['before']):
+            raise ValueError('동료 재확정 경로 또는 버전 오류')
+        matches = [row for row in current_existing_sheets.values()
+                   if row[4] == current_metadata_path and row[6] == current_delivery_record['before']]
+        if (len(matches) != 1 or matches[0][0] != current_sheet_key[0]
+                or matches[0][7] != current_delivery_record['beforeSource']):
+            raise LedgerMergeConflict('동료 재확정 이전 시트 또는 출처 불일치')
+    if current_delivery_record['before'] is None or reconfirm:
         if current_metadata_path.startswith('assets/characters/'):
             parts = current_metadata_path.split('/')
             if (len(parts) != 6 or parts[3] != 'animations' or

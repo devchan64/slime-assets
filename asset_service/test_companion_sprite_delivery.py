@@ -20,6 +20,30 @@ class CompanionSpriteDeliveryTests(unittest.TestCase):
                           'expectedBinding': self.old['sprite_action_bindings'][('mire', 'story', 'idle')].copy(),
                           'referenceBodyHeight': 600})
 
+    def test_reconfirm_v1_checks_both_source_and_active_binding(self):
+        key = ('mire', 'story', 'idle')
+        animation = 'character.mire.idle'
+        message = self.delivery[0]
+        message.update(before='old', beforeSource='source', reconfirmCompanion=True)
+        original = [animation, 'v1', 'image', 'v1', message['metadata'], {}, 'old', 'source']
+        self.old['sprite_sheet_versions'][animation, 'v1'] = original
+        self.old['sprite_action_bindings'][key][3:5] = [animation, 'v2']
+        self.delivery[3]['expectedBinding'] = self.old['sprite_action_bindings'][key].copy()
+        self.new['sprite_sheet_versions'] = {(animation, 'v1.edit-new'): ['new']}
+        with patch('asset_service.sprite_inbox.read_public_table', side_effect=lambda db, name: self.old[name]), patch('asset_service.sprite_inbox.apply_table_changes') as apply:
+            apply_sprite_delivery(Mock(), self.delivery)
+            tables = apply.call_args.args[2]
+            self.assertEqual(tables['sprite_action_bindings'][key][3:5], [animation, 'v1.edit-new'])
+            self.assertEqual(tables['sprite_sheet_versions'][animation, 'v1'], original)
+            message['beforeSource'] = 'stale'
+            with self.assertRaises(LedgerMergeConflict):
+                apply_sprite_delivery(Mock(), self.delivery)
+            message['beforeSource'] = 'source'
+            self.old['sprite_action_bindings'][key][4] = 'changed'
+            with self.assertRaises(LedgerMergeConflict):
+                apply_sprite_delivery(Mock(), self.delivery)
+            apply.assert_called_once()
+
     def test_first_idle_creates_profile_and_rejects_conflict(self):
         self.old['sprite_action_bindings'].clear()
         self.delivery[3].update(newProfileName='미레', expectedBinding=None)
