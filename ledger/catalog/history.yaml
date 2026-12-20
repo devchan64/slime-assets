@@ -2429,6 +2429,102 @@ registrations:
     repository: slime-server-private
     retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
   version: v1-compact-spacing-v1
+- frontend_path: src/assets/structures/ward-tower-v1.png
+  height: 256
+  managementId: image.frontend.src.assets.structures.ward-tower-v1.png
+  path: assets/history/compound/buildings/ward-tower-v1.png
+  sha256: deef1809ee1c41ef1c0d77c9d017e8baa85c2b542e88f1e217ff62b7fe701fdf
+  source:
+    commit: 4ff4bd45163ad19c06169603757b108aa25a5302
+    lifecycle_status: retired
+    original_path: assets/buildings/ward-tower-v1.png
+    path: src/assets/structures/ward-tower-v1.png
+    repository: slime-frontend
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: 4ff4bd45163ad19c06169603757b108aa25a5302
+  width: 256
+- height: 128
+  managementId: image.terrain.granite-slab-road-v1
+  name: 화강암 석판 도로 타일
+  path: assets/history/compound/tiles/terrain/road/granite-slab-road-v1.png
+  sha256: 6fe50deab581a2dccd9752acfbe8f83865ae8b9e1c65cb9343148cc38e462a89
+  source:
+    approval: 사용자 화강암 석판 도로 타일 등록 승인
+    artifact: result.png
+    generation_id: 2026-10-09_21-12-50-524f3c16
+    input_sha256: 96a96c6bdc26ece0c2632fc16e1610e218b5a6d22acc14e1c59523c8ed1d3d79
+    lifecycle_status: retired
+    normalization:
+      input_size:
+      - 512
+      - 512
+      operation: resize
+      output_size:
+      - 128
+      - 128
+      resampling: LANCZOS
+    original_path: assets/tiles/terrain/road/granite-slab-road-v1.png
+    repository: slime-workflow
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: 2026-10-09_21-12-50-524f3c16-128
+  width: 128
+- height: 128
+  managementId: image.terrain.marble-circular-road
+  name: 원형 패턴 대리석 도로
+  path: assets/history/compound/tiles/terrain/road/marble-circular-road-v1.png
+  sha256: 4816d6fd3795932f02755099cb28f6d260224e0194ebd7e00c7dfa23c76ff0fc
+  source:
+    approval: 사용자 대리석 도로 타일 등록 승인
+    generationId: 2026-10-07_13-09-49-2844afc8
+    lifecycle_status: retired
+    normalization:
+      input_sha256: 73349e7e1365c120353477c0b58ceaa1f84c560d03642f9179b26903730efb98
+      input_size:
+      - 512
+      - 512
+      operation: resize
+      output_size:
+      - 256
+      - 256
+      resampling: LANCZOS
+    original_path: assets/tiles/terrain/road/marble-circular-road-v1.png
+    output: result.png
+    processing: 원형 세그먼트 대리석, 탑뷰·반복 패턴·부드러운 음영 보정 적용
+    repository: slime-workflow
+    resize_128_operation: 바닥 타일 원본 128×128 Lanczos 축소
+    resize_128_origin:
+      sha256: f5b7581639ec24f778ce0576caa976245d4f4b3306997d0ba7f0fd7c510cfd79
+      size:
+      - 256
+      - 256
+      version: v1
+    resize_64_input_sha256: 4816d6fd3795932f02755099cb28f6d260224e0194ebd7e00c7dfa23c76ff0fc
+    resize_64_operation: 사용자 지정 맵 타일 원본 64×64 Lanczos 축소
+    restore_128_input_sha256: 4816d6fd3795932f02755099cb28f6d260224e0194ebd7e00c7dfa23c76ff0fc
+    restore_128_operation: 축소 전 원본에서 128×128 복원
+    restored_git_commit: 0ea8af262aaa5a81c158e14256b7016b6d7dfbea
+    restored_git_operation: Git 128×128 원본 바이트 복원
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: v1-128-restored
+  width: 128
+- managementId: image.terrain.ramp-earth-stone-wall-v1
+  path: assets/history/compound/tiles/terrain/blocked/ramp-earth-stone-wall-v1.png
+  sha256: 908700bc55fae722eaa8ca98a42be0a48099e3026880159bcb5d09a72dc9262f
+  source:
+    generation_id: 91708760-e584-4b9a-bfde-5d110f6d1256
+    lifecycle_status: retired
+    operation: ImageGen 경사로 벽면 텍스처·256px 사용자 채택
+    original_path: assets/tiles/terrain/blocked/ramp-earth-stone-wall-v1.png
+    path: .tmp/test/map-ramp-texture/2026-10-03_10-27-50/ramp-earth-stone-256.png
+    repository: slime-workflow
+    resize_64_input_sha256: 7a5a0cb33ee79f4b482b4f60a71e5ac2fa6488381310c7728e47db091808db14
+    resize_64_operation: 사용자 지정 지형 측벽·계단 원본 64×64 Lanczos 축소
+    restore_128_input_sha256: 7a5a0cb33ee79f4b482b4f60a71e5ac2fa6488381310c7728e47db091808db14
+    restore_128_operation: 축소 전 원본에서 128×128 복원
+    restored_git_commit: 8e902b46037026565c9d7c52e150f15e413d5feb
+    restored_git_operation: Git 고해상도 원본을 128px로 축소
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: v1-128-restored
 - managementId: map.sprite-display-properties
   path: assets/history/compound/maps/sprite-display-properties.yaml
   sha256: fe03c78383de9452242efdda486060e2b7751287692f3328612027478145461d

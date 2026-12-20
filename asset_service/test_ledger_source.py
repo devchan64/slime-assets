@@ -59,6 +59,10 @@ class RepositoryLedgerTests(unittest.TestCase):
             'assets/ui/guard-centers.yaml': 'v2',
             'assets/ui/web-public/favicon.ico': 'v2',
             'assets/tiles/terrain/blocked/cliff-rock-face-v1.png': 'v3-user-edit-20261019',
+            'assets/buildings/ward-tower-v1.png': '4ff4bd45163ad19c06169603757b108aa25a5302',
+            'assets/tiles/terrain/blocked/ramp-earth-stone-wall-v1.png': 'v1-128-restored',
+            'assets/tiles/terrain/road/granite-slab-road-v1.png': '2026-10-09_21-12-50-524f3c16-128',
+            'assets/tiles/terrain/road/marble-circular-road-v1.png': 'v1-128-restored',
             'assets/tiles/terrain/road/ochre-pebble-road-v1.png': 'v2-128-restored',
         }
         for actor in ('daon', 'doyun', 'mire', 'mugyeom', 'seorin', 'serk', 'yuna'):
