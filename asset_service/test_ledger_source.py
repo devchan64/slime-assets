@@ -105,6 +105,32 @@ class RepositoryLedgerTests(unittest.TestCase):
                 for row in (active, archived):
                     self.assertEqual(sha256((root / row['path']).read_bytes()).hexdigest(), row['sha256'])
 
+    def test_saltford_drying_bed_preserves_original_and_active_placement(self):
+        from hashlib import sha256
+        from asset_service.registrations import read_catalog
+
+        asset_repository_root = Path(__file__).resolve().parents[1]
+        drying_bed_key = 'town-saltford-shallow-drying-bed-v1'
+        drying_bed_records = [entry for entry in read_catalog(asset_repository_root)['assets']
+                              if entry['managementId'] == 'image.scenery.' + drying_bed_key]
+        confirmed_bed_record, = [entry for entry in drying_bed_records
+                                 if entry['source'].get('lifecycle_status') != 'retired']
+        original_bed_record, = [entry for entry in drying_bed_records
+                                if entry['path'] == f'assets/billboards/{drying_bed_key}.png']
+        self.assertEqual(original_bed_record['source']['lifecycle_status'], 'retired')
+        self.assertEqual(original_bed_record['version'], 'archive-sha256-' + original_bed_record['sha256'])
+        self.assertEqual(confirmed_bed_record['version'], 'v1')
+        self.assertNotEqual(confirmed_bed_record['sha256'], original_bed_record['sha256'])
+        for current_bed_record in (original_bed_record, confirmed_bed_record):
+            self.assertEqual(sha256((asset_repository_root / current_bed_record['path']).read_bytes()).hexdigest(),
+                             current_bed_record['sha256'])
+        prop_catalog_data = yaml.safe_load((asset_repository_root / 'assets/billboards/catalogs/props.yaml').read_bytes())
+        drying_bed_prop, = [entry for entry in prop_catalog_data['billboards'] if entry['texture_key'] == drying_bed_key]
+        self.assertEqual(drying_bed_prop['source_file']['path'], confirmed_bed_record['path'])
+        self.assertEqual(drying_bed_prop['source_file']['sha256'], confirmed_bed_record['sha256'])
+        saltford_city_data = yaml.safe_load((asset_repository_root / 'assets/maps/city_layouts/saltford.yaml').read_bytes())
+        self.assertEqual(sum(entry.get('textureKey') == drying_bed_key for entry in saltford_city_data['data']['objects']), 6)
+
     def test_edited_sheet_v1_preserves_images_clips_markers_and_placement(self):
         import json
         from asset_service.animation_projection import project_ledger
