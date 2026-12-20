@@ -97,6 +97,36 @@ class StorySpriteMergeTests(unittest.TestCase):
         tables['sprite_sheet_versions']['other', 'v1'] = ['other', 'v1', *image]
         self.assertFalse(retired_sprite_images(tables))
 
+    def test_billboard_history_requires_explicit_identical_source(self):
+        from hashlib import sha256
+        from struct import pack
+        from asset_service.ledger_import import collect_source_hashes
+        header = b'\x89PNG\r\n\x1a\n' + pack('>I4sII', 13, b'IHDR', 8, 8)
+        digest = sha256(header).hexdigest()
+        images = {}
+        for version in ('v1', 'v2'):
+            key = ('image.scenery.tree-' + version, version)
+            path = 'assets/billboards/tree-' + version + '.png'
+            images[key] = [*key, path, digest, 8, 8, '/registered-assets/' + path]
+        active, historical = images
+        source = {'previous_image_path': images[historical][2]}
+        tables = {'image_versions': images, 'sprite_sheet_versions': {},
+                  TABLE: {active: [*active, 'billboard_assets.yaml', {'image': 'dimensions', 'source': source}]}}
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            path = images[active][2]
+            (root / path).parent.mkdir(parents=True)
+            (root / path).write_bytes(header)
+            for pending in (False, True):
+                self.assertEqual(collect_source_hashes(root, tables, pending_publish=pending), {path: digest})
+            images[historical][3] = '0' * 64
+            with self.assertRaises(FileNotFoundError):
+                collect_source_hashes(root, tables)
+            images[historical][3] = digest
+            source.clear()
+            with self.assertRaises(FileNotFoundError):
+                collect_source_hashes(root, tables)
+
     def test_only_registered_sprite_png_is_required(self):
         from hashlib import sha256
         from struct import pack

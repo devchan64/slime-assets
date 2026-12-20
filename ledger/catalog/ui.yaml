@@ -1,9 +1,19 @@
 registrations:
 - managementId: config.ui.world-map.thumbnails
   path: assets/ui/world-map/thumbnails.yaml
+  sha256: d4a024cb9d221ad6b2a13699a207efd0bca55421ec4fb1c697af2397a001c085
+  source:
+    operation: 채택 원본 경로와 버전을 v1으로 통일
+    previous_catalog_sha256: 427fe541a41b75fbcfccbee7dab5fdcff1e199dd578f6162dbaed6bdd1cabd14
+    repository: slime-assets
+  version: v1
+- managementId: config.ui.world-map.thumbnails
+  path: assets/ui/history/world-map/thumbnails.yaml
   sha256: 427fe541a41b75fbcfccbee7dab5fdcff1e199dd578f6162dbaed6bdd1cabd14
   source:
+    lifecycle_status: retired
     operation: 전체 31개 맵의 256px 썸네일 매핑 등록
+    original_path: assets/ui/world-map/thumbnails.yaml
     repository: slime-workflow
   version: v1-sync-20261106-427fe541
 - managementId: frontend.ui.animation-labels.yaml
@@ -30,35 +40,75 @@ registrations:
     generator: ImageGen
     style: slime_common_art_style v1.5.0
   version: v1
-- managementId: image.frontend.public.assets.brand.slime-favicon-v2-32.png
-  path: assets/ui/web-public/assets/brand/slime-favicon-v2-32.png
+- managementId: image.frontend.public.assets.brand.slime-favicon-v1-32.png
+  path: assets/ui/web-public/assets/brand/slime-favicon-v1-32.png
   sha256: 82530200fc81f03678332088e4b9756ae9de36d864b25c53e81afebe338488b1
   source:
     commit: ffaacba3ef14a6a0a4adb54298615cacba319a70
     path: public/assets/brand/slime-favicon-v2-32.png
     repository: slime-frontend
-  version: v2
-- managementId: image.frontend.public.assets.brand.slime-favicon-v2.ico
-  path: assets/ui/web-public/assets/brand/slime-favicon-v2.ico
+  version: v1
+- managementId: image.frontend.public.assets.brand.slime-favicon-v1.ico
+  path: assets/ui/web-public/assets/brand/slime-favicon-v1.ico
   sha256: c3ba42a68665f49dfd71a278d11338591acf64ae131d91c4178b2f99bd86066c
   source:
     commit: ffaacba3ef14a6a0a4adb54298615cacba319a70
     path: public/assets/brand/slime-favicon-v2.ico
     repository: slime-frontend
-  version: v2
-- managementId: image.frontend.public.assets.brand.slime-favicon-v2.svg
-  path: assets/ui/web-public/assets/brand/slime-favicon-v2.svg
+  version: v1
+- managementId: image.frontend.public.assets.brand.slime-favicon-v1.svg
+  path: assets/ui/web-public/assets/brand/slime-favicon-v1.svg
   sha256: 9be893bdc21958d4e22c8c1ff84ae5bf773acd71dd294a7257a0b356d4899c5d
   source:
     commit: ffaacba3ef14a6a0a4adb54298615cacba319a70
     path: public/assets/brand/slime-favicon-v2.svg
     repository: slime-frontend
+  version: v1
+- managementId: image.frontend.public.assets.brand.slime-favicon-v2-32.png
+  path: assets/ui/history/web-public/assets/brand/slime-favicon-v2-32.png
+  sha256: 82530200fc81f03678332088e4b9756ae9de36d864b25c53e81afebe338488b1
+  source:
+    commit: ffaacba3ef14a6a0a4adb54298615cacba319a70
+    lifecycle_status: retired
+    original_path: assets/ui/web-public/assets/brand/slime-favicon-v2-32.png
+    path: public/assets/brand/slime-favicon-v2-32.png
+    repository: slime-frontend
   version: v2
-- managementId: image.frontend.public.assets.brand.slime-touch-icon-v2.png
-  path: assets/ui/web-public/assets/brand/slime-touch-icon-v2.png
+- managementId: image.frontend.public.assets.brand.slime-favicon-v2.ico
+  path: assets/ui/history/web-public/assets/brand/slime-favicon-v2.ico
+  sha256: c3ba42a68665f49dfd71a278d11338591acf64ae131d91c4178b2f99bd86066c
+  source:
+    commit: ffaacba3ef14a6a0a4adb54298615cacba319a70
+    lifecycle_status: retired
+    original_path: assets/ui/web-public/assets/brand/slime-favicon-v2.ico
+    path: public/assets/brand/slime-favicon-v2.ico
+    repository: slime-frontend
+  version: v2
+- managementId: image.frontend.public.assets.brand.slime-favicon-v2.svg
+  path: assets/ui/history/web-public/assets/brand/slime-favicon-v2.svg
+  sha256: 9be893bdc21958d4e22c8c1ff84ae5bf773acd71dd294a7257a0b356d4899c5d
+  source:
+    commit: ffaacba3ef14a6a0a4adb54298615cacba319a70
+    lifecycle_status: retired
+    original_path: assets/ui/web-public/assets/brand/slime-favicon-v2.svg
+    path: public/assets/brand/slime-favicon-v2.svg
+    repository: slime-frontend
+  version: v2
+- managementId: image.frontend.public.assets.brand.slime-touch-icon-v1.png
+  path: assets/ui/web-public/assets/brand/slime-touch-icon-v1.png
   sha256: a799d07801ae12d6de15ed68f87234deb270ca2e5c3cd525456e7956e9affa40
   source:
     commit: ffaacba3ef14a6a0a4adb54298615cacba319a70
+    path: public/assets/brand/slime-touch-icon-v2.png
+    repository: slime-frontend
+  version: v1
+- managementId: image.frontend.public.assets.brand.slime-touch-icon-v2.png
+  path: assets/ui/history/web-public/assets/brand/slime-touch-icon-v2.png
+  sha256: a799d07801ae12d6de15ed68f87234deb270ca2e5c3cd525456e7956e9affa40
+  source:
+    commit: ffaacba3ef14a6a0a4adb54298615cacba319a70
+    lifecycle_status: retired
+    original_path: assets/ui/web-public/assets/brand/slime-touch-icon-v2.png
     path: public/assets/brand/slime-touch-icon-v2.png
     repository: slime-frontend
   version: v2
@@ -951,22 +1001,35 @@ registrations:
   width: 128
 - height: 128
   managementId: image.ui.bag.traveler-permit
-  path: assets/ui/bag-icons/active/traveler-permit-v1.png
+  path: assets/ui/history/bag-icons/active/traveler-permit-v1.png
   sha256: 8a036b07d28feea7d307a2892abfef3d5e4efae139cf0856bdb01ae45f88dde8
   source:
     cell: 2
     generatedSha256: 5bad6047d433f26ce41617968f3578c06163873bf95330cae7821e9adbce5bb8
+    lifecycle_status: retired
+    original_path: assets/ui/bag-icons/active/traveler-permit-v1.png
     repository: codex-imagegen
   version: v1
   width: 128
 - height: 128
   managementId: image.ui.bag.traveler-permit
-  path: assets/ui/bag-icons/active/traveler-permit-v2.png
+  path: assets/ui/history/bag-icons/active/traveler-permit-v2.png
+  sha256: 468edf4472e59e80ae32f4c805263b4cd16baf6eca185691e7d9b1e103f0296d
+  source:
+    generatedSha256: 2959df0da4d6007b28801c28e7025103a7648b2629f35b6c4dc7fb4542a69fbc
+    lifecycle_status: retired
+    original_path: assets/ui/bag-icons/active/traveler-permit-v2.png
+    repository: codex-imagegen
+  version: v2
+  width: 128
+- height: 128
+  managementId: image.ui.bag.traveler-permit-v1
+  path: assets/ui/bag-icons/active/traveler-permit-v1.png
   sha256: 468edf4472e59e80ae32f4c805263b4cd16baf6eca185691e7d9b1e103f0296d
   source:
     generatedSha256: 2959df0da4d6007b28801c28e7025103a7648b2629f35b6c4dc7fb4542a69fbc
     repository: codex-imagegen
-  version: v2
+  version: v1
   width: 128
 - height: 128
   managementId: image.ui.bag.water-essence
@@ -1090,10 +1153,23 @@ registrations:
 - height: 256
   managementId: image.ui.world-map.grainstead
   name: 곡온벌 월드맵 썸네일
-  path: assets/ui/world-map/thumbnails/grainstead-v2.png
+  path: assets/ui/world-map/thumbnails/grainstead-v1.png
   sha256: b8d8ef10985b7bb1ecb2bc307270ea7d19dde39959b5cbbf31a333f4fd1a7e84
   source:
     artifact: exec-8d44f30f-ab32-4e44-97d7-7c544c23d8e7.png
+    processing: 사용자 요청으로 채택한 256×256 월드맵 특징 썸네일; Lanczos 축소
+    repository: codex-imagegen
+  version: v1
+  width: 256
+- height: 256
+  managementId: image.ui.world-map.grainstead
+  name: 곡온벌 월드맵 썸네일
+  path: assets/ui/history/world-map/thumbnails/grainstead-v2.png
+  sha256: b8d8ef10985b7bb1ecb2bc307270ea7d19dde39959b5cbbf31a333f4fd1a7e84
+  source:
+    artifact: exec-8d44f30f-ab32-4e44-97d7-7c544c23d8e7.png
+    lifecycle_status: retired
+    original_path: assets/ui/world-map/thumbnails/grainstead-v2.png
     processing: 사용자 요청으로 채택한 256×256 월드맵 특징 썸네일; Lanczos 축소
     repository: codex-imagegen
   version: v2
@@ -1262,10 +1338,23 @@ registrations:
 - height: 256
   managementId: image.ui.world-map.saltford
   name: 소금여울 월드맵 썸네일
-  path: assets/ui/world-map/thumbnails/saltford-v2.png
+  path: assets/ui/world-map/thumbnails/saltford-v1.png
   sha256: 79571dae31bd6194c9369813c7a1e8127cb71c08e42e95afeff3c50d89eacd88
   source:
     artifact: exec-9371a124-e2b9-4a47-b6f5-7acb4a9e2c2c.png
+    processing: 사용자 요청으로 채택한 256×256 월드맵 특징 썸네일; Lanczos 축소
+    repository: codex-imagegen
+  version: v1
+  width: 256
+- height: 256
+  managementId: image.ui.world-map.saltford
+  name: 소금여울 월드맵 썸네일
+  path: assets/ui/history/world-map/thumbnails/saltford-v2.png
+  sha256: 79571dae31bd6194c9369813c7a1e8127cb71c08e42e95afeff3c50d89eacd88
+  source:
+    artifact: exec-9371a124-e2b9-4a47-b6f5-7acb4a9e2c2c.png
+    lifecycle_status: retired
+    original_path: assets/ui/world-map/thumbnails/saltford-v2.png
     processing: 사용자 요청으로 채택한 256×256 월드맵 특징 썸네일; Lanczos 축소
     repository: codex-imagegen
   version: v2

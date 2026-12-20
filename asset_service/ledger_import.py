@@ -107,6 +107,17 @@ def collect_source_hashes(current_repository_root, current_table_records, *, pen
     registered = {key for key, row in current_table_records.get('asset_registrations', {}).items()
                   if 'image' in row[3] and key in images}
     active_paths = {(key[0], images[key][2]) for key in registered}
+    # 폐기된 경로의 불변 행은 유지하고 등록된 동일 원본만 검증한다.
+    billboard_aliases = {}
+    for active_key in registered:
+        source = current_table_records['asset_registrations'][active_key][3]['source']
+        previous = source.get('previous_image_path')
+        if previous and source.get('lifecycle_status') != 'retired':
+            active = images[active_key]
+            if (not active[2].startswith('assets/billboards/') or active[1] != 'v1'
+                    or not active[2].endswith('-v1.png') or previous != active[2].removesuffix('-v1.png') + '-v2.png'):
+                raise ValueError('빌보드 이전 원본 경로 오류')
+            billboard_aliases[previous] = active
     current_source_hashes = {}
     retired = retired_sprite_images(current_table_records)
     for key, current_image_record in images.items():
@@ -117,8 +128,11 @@ def collect_source_hashes(current_repository_root, current_table_records, *, pen
         if key not in registered and (current_image_seed.imageId, current_image_seed.path) in active_paths:
             continue
         current_version_source = current_image_seed.path
+        alias = billboard_aliases.get(current_version_source)
+        if key not in registered and key[1] == 'v2' and alias and alias[3:6] == current_image_record[3:6]:
+            current_version_source = alias[2]
         if pending_publish:
-            current_version_source = resolve_version_source(current_repository_root, current_image_seed.path, current_image_seed.sha256)
+            current_version_source = resolve_version_source(current_repository_root, current_version_source, current_image_seed.sha256)
         elif hash_ledger_bytes(resolve_ledger_path(current_repository_root, current_version_source).read_bytes()) != current_image_seed.sha256:
             raise ValueError('등록 이미지 해시 불일치 ' + current_version_source)
         current_image_path = resolve_ledger_path(current_repository_root, current_version_source)

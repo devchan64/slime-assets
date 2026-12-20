@@ -308,12 +308,25 @@ registrations:
   version: v1
   width: 1774
 - height: 887
-  managementId: image.backgrounds.battlefield.broken-quarry-v2
+  managementId: image.backgrounds.battlefield.broken-quarry-v1
   name: 깨진 채석장 전투필드 배경
-  path: assets/backgrounds/battlefield/broken-quarry-v2.png
+  path: assets/backgrounds/battlefield/broken-quarry-v1.png
   sha256: 14c5c713847247a8191230bf6f0e1773f3eefaaf6421264b2b39c607cb0d2fab
   source:
     artifact: exec-8cc00e88-3af6-49a4-9d23-cb81e945e7e0.png
+    processing: 깨진 채석장 전투필드 v1 기반으로 좌상단 석단 높이 축소 및 자갈 지면 확대
+    repository: codex-imagegen
+  version: v1
+  width: 1774
+- height: 887
+  managementId: image.backgrounds.battlefield.broken-quarry-v2
+  name: 깨진 채석장 전투필드 배경
+  path: assets/backgrounds/history/battlefield/broken-quarry-v2.png
+  sha256: 14c5c713847247a8191230bf6f0e1773f3eefaaf6421264b2b39c607cb0d2fab
+  source:
+    artifact: exec-8cc00e88-3af6-49a4-9d23-cb81e945e7e0.png
+    lifecycle_status: retired
+    original_path: assets/backgrounds/battlefield/broken-quarry-v2.png
     processing: 깨진 채석장 전투필드 v1 기반으로 좌상단 석단 높이 축소 및 자갈 지면 확대
     repository: codex-imagegen
   version: v2
@@ -429,12 +442,25 @@ registrations:
   version: v1
   width: 1774
 - height: 887
-  managementId: image.backgrounds.battlefield.mist-lake-v2
+  managementId: image.backgrounds.battlefield.mist-lake-v1
   name: 안개 호수 전투필드 배경
-  path: assets/backgrounds/battlefield/mist-lake-v2.png
+  path: assets/backgrounds/battlefield/mist-lake-v1.png
   sha256: 5c35bed831e2b2fb265da1811f8b8f81652c0a9df805439f4152ed98fabf2b57
   source:
     artifact: exec-c4066972-4b7d-4061-996a-84167ff58b7e.png
+    processing: 안개 호수 전투필드 v1 기반으로 수변 잔디 여백 확대 및 수련과 바위 축소
+    repository: codex-imagegen
+  version: v1
+  width: 1774
+- height: 887
+  managementId: image.backgrounds.battlefield.mist-lake-v2
+  name: 안개 호수 전투필드 배경
+  path: assets/backgrounds/history/battlefield/mist-lake-v2.png
+  sha256: 5c35bed831e2b2fb265da1811f8b8f81652c0a9df805439f4152ed98fabf2b57
+  source:
+    artifact: exec-c4066972-4b7d-4061-996a-84167ff58b7e.png
+    lifecycle_status: retired
+    original_path: assets/backgrounds/battlefield/mist-lake-v2.png
     processing: 안개 호수 전투필드 v1 기반으로 수변 잔디 여백 확대 및 수련과 바위 축소
     repository: codex-imagegen
   version: v2
@@ -550,11 +576,22 @@ registrations:
   version: v1
   width: 1774
 - frontend_path: src/assets/terrain/meadow-backdrop-v2.webp
-  managementId: image.frontend.src.assets.terrain.meadow-backdrop-v2.webp
-  path: assets/backgrounds/meadow-backdrop-v2.webp
+  managementId: image.frontend.src.assets.terrain.meadow-backdrop-v1.webp
+  path: assets/backgrounds/meadow-backdrop-v1.webp
   sha256: f1eec0b07c1a9a14f199f7610be5b54468ee837fd6b92364ca3c491174ea29be
   source:
     commit: 1c2d8220fa7903ccd7f6b6cc555a97cabaa0dad1
+    path: src/assets/terrain/meadow-backdrop-v2.webp
+    repository: slime-frontend
+  version: v1
+- frontend_path: src/assets/terrain/meadow-backdrop-v2.webp
+  managementId: image.frontend.src.assets.terrain.meadow-backdrop-v2.webp
+  path: assets/backgrounds/history/meadow-backdrop-v2.webp
+  sha256: f1eec0b07c1a9a14f199f7610be5b54468ee837fd6b92364ca3c491174ea29be
+  source:
+    commit: 1c2d8220fa7903ccd7f6b6cc555a97cabaa0dad1
+    lifecycle_status: retired
+    original_path: assets/backgrounds/meadow-backdrop-v2.webp
     path: src/assets/terrain/meadow-backdrop-v2.webp
     repository: slime-frontend
   version: 1c2d8220fa7903ccd7f6b6cc555a97cabaa0dad1
