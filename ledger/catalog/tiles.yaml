@@ -147,6 +147,41 @@ registrations:
     user_edit_operation: 사용자가 수정한 암벽 이미지의 원본 해시 재등록
     user_edit_previous_sha256: 951c7a90bb3ba9912a34277447daec58b5bbe112fd31020d2f3bd74efbbf34fe
     wall_update_git_commit: e0c4b79
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.terrain.cliff-rock-face-v1
+  name: 고도 측면 암벽
+  path: assets/tiles/history/terrain/blocked/cliff-rock-face-v1.png
+  sha256: 3d3ec95162c9eba8341bab748784256cc41f57511341ddc2163aae82a2cb7a1a
+  source:
+    brightness_input_sha256: 42de9289c265b6c7dbb30d8042f489d9ceff783c38438ab9d7868cee452d4fab
+    brightness_operation: 사용자 복구 원본 기준 밝기 0.5배 조정
+    generationId: exec-37ae7c4b-05fa-4d27-8ffc-2a2ee42d500a
+    generator: OpenAI built-in imagegen
+    lifecycle_status: retired
+    normalization:
+      input_sha256: 60c356ed38d511f56656c5d5ab380ea5ad59a082affc5338143803edaa27afbf
+      input_size:
+      - 1254
+      - 1254
+      operation: resize
+      output_size:
+      - 256
+      - 256
+      resampling: LANCZOS
+    original_path: assets/tiles/terrain/blocked/cliff-rock-face-v1.png
+    repository: slime-workflow
+    resize_64_input_sha256: eb1328182be97db1d4a2fff140903574ca332e4c07675be8de799504eeeefd93
+    resize_64_operation: 사용자 지정 지형 측벽·계단 원본 64×64 Lanczos 축소
+    restore_128_input_sha256: eb1328182be97db1d4a2fff140903574ca332e4c07675be8de799504eeeefd93
+    restore_128_operation: 축소 전 원본에서 128×128 복원 및 밝기 50% 적용
+    restored_git_commit: 3609f820ec72814cd7ec6a8e186a38b585addcc9
+    restored_git_operation: Git 고해상도 원본을 128px로 축소 및 밝기 50% 적용
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+    user_edit_operation: 사용자가 수정한 암벽 이미지의 원본 해시 재등록
+    user_edit_previous_sha256: 951c7a90bb3ba9912a34277447daec58b5bbe112fd31020d2f3bd74efbbf34fe
+    wall_update_git_commit: e0c4b79
   version: v3-user-edit-20261019
   width: 128
 - height: 128
@@ -440,6 +475,37 @@ registrations:
     restore_128_operation: 축소 전 원본에서 128×128 복원
     restored_git_commit: 24c7189ab085d556a71547ecf6e2c0da7b93fe67
     restored_git_operation: Git 128×128 원본 바이트 복원
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.terrain.ochre-pebble-road
+  name: 황토 다색 조약돌 도로
+  path: assets/tiles/history/terrain/road/ochre-pebble-road-v1.png
+  sha256: 8a5706ccdb7ca4ffe01cdfe14f2756a7ab3050dc58aba80b530a2bfc6a6e1406
+  source:
+    approval: 사용자 현재 이미지 128×128 축소 및 새 버전 등록 승인
+    generationId: 2026-10-07_19-15-18-54af4832
+    lifecycle_status: retired
+    normalization:
+      input_sha256: 0cc201f147a6b4af4dd1e6e08617ae46017d5f4d7f91039090465409cdd3587b
+      input_size:
+      - 512
+      - 512
+      operation: resize
+      output_size:
+      - 128
+      - 128
+      resampling: LANCZOS
+    original_path: assets/tiles/terrain/road/ochre-pebble-road-v1.png
+    output: result.png
+    repository: slime-workflow
+    resize_64_input_sha256: 8a5706ccdb7ca4ffe01cdfe14f2756a7ab3050dc58aba80b530a2bfc6a6e1406
+    resize_64_operation: 사용자 지정 맵 타일 원본 64×64 Lanczos 축소
+    restore_128_input_sha256: 8a5706ccdb7ca4ffe01cdfe14f2756a7ab3050dc58aba80b530a2bfc6a6e1406
+    restore_128_operation: 축소 전 원본에서 128×128 복원
+    restored_git_commit: 24c7189ab085d556a71547ecf6e2c0da7b93fe67
+    restored_git_operation: Git 128×128 원본 바이트 복원
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
   version: v2-128-restored
   width: 128
 - height: 128

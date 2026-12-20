@@ -47,3 +47,33 @@ class RepositoryLedgerTests(unittest.TestCase):
         verify_ledger_tree(current_ledger_root, ledger_file_hashes(current_table_descriptors))
         load_actor_tables(current_ledger_root, current_table_descriptors)
         read_catalog(current_repository_root)
+
+    def test_confirmed_assets_keep_previous_registration_and_recoverable_bytes(self):
+        from hashlib import sha256
+        from asset_service.registrations import read_catalog
+
+        root = Path(__file__).resolve().parents[1]
+        assets = {entry['path']: entry for entry in read_catalog(root)['assets']}
+        previous_versions = {
+            'assets/ui/animation-labels.yaml': '30.pursuer-attack',
+            'assets/ui/guard-centers.yaml': 'v2',
+            'assets/ui/web-public/favicon.ico': 'v2',
+            'assets/tiles/terrain/blocked/cliff-rock-face-v1.png': 'v3-user-edit-20261019',
+            'assets/tiles/terrain/road/ochre-pebble-road-v1.png': 'v2-128-restored',
+        }
+        for actor in ('daon', 'doyun', 'mire', 'mugyeom', 'seorin', 'serk', 'yuna'):
+            previous_versions[f'assets/story/portraits/{actor}-face-v1.webp'] = 'v2'
+        for path, version in previous_versions.items():
+            with self.subTest(path=path):
+                active = assets[path]
+                self.assertEqual(active['version'], 'v1')
+                self.assertNotEqual(active['source'].get('lifecycle_status'), 'retired')
+                history = [row for row in assets.values()
+                           if row['managementId'] == active['managementId'] and row['version'] == version]
+                self.assertEqual(len(history), 1)
+                archived = history[0]
+                self.assertEqual(archived['source']['lifecycle_status'], 'retired')
+                self.assertEqual(archived['source']['original_path'], path)
+                self.assertNotEqual(archived['path'], path)
+                for row in (active, archived):
+                    self.assertEqual(sha256((root / row['path']).read_bytes()).hexdigest(), row['sha256'])

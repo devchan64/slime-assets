@@ -17,13 +17,24 @@ registrations:
     repository: slime-workflow
   version: v1-sync-20261106-427fe541
 - managementId: frontend.ui.animation-labels.yaml
+  path: assets/ui/history/animation-labels.yaml
+  sha256: 2b1fb9dbb967ed202bad968e6c60b4cdedb0ed045a25dc496ef004986770d76e
+  source:
+    lifecycle_status: retired
+    operation: 라온 걷기 순환 시트 한국어 라벨 추가
+    original_path: assets/ui/animation-labels.yaml
+    previous_sha256: 0361708a5e7d898bfc496c258b67a2c23bb9d20add08071ba187d768dd271707
+    repository: slime-assets
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: 30.pursuer-attack
+- managementId: frontend.ui.animation-labels.yaml
   path: assets/ui/animation-labels.yaml
   sha256: 2b1fb9dbb967ed202bad968e6c60b4cdedb0ed045a25dc496ef004986770d76e
   source:
     operation: 라온 걷기 순환 시트 한국어 라벨 추가
     previous_sha256: 0361708a5e7d898bfc496c258b67a2c23bb9d20add08071ba187d768dd271707
     repository: slime-assets
-  version: 30.pursuer-attack
+  version: v1
 - managementId: frontend.ui.cutins.yaml
   path: assets/ui/cutins.yaml
   sha256: 68839bd550424322eeabc9781ccf3d8cd470f6432d63906172283f2a5364271b
@@ -120,6 +131,17 @@ registrations:
     commit: ffaacba3ef14a6a0a4adb54298615cacba319a70
     path: public/favicon.ico
     repository: slime-frontend
+  version: v1
+- managementId: image.frontend.public.favicon.ico
+  path: assets/ui/history/web-public/favicon.ico
+  sha256: c3ba42a68665f49dfd71a278d11338591acf64ae131d91c4178b2f99bd86066c
+  source:
+    commit: ffaacba3ef14a6a0a4adb54298615cacba319a70
+    lifecycle_status: retired
+    original_path: assets/ui/web-public/favicon.ico
+    path: public/favicon.ico
+    repository: slime-frontend
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
   version: v2
 - height: 128
   managementId: image.ui.bag.ash-pigment
@@ -1444,4 +1466,14 @@ registrations:
   source:
     path: assets/ui/guard-centers.yaml
     repository: slime-assets
+  version: v1
+- managementId: ui.guard-centers
+  path: assets/ui/history/guard-centers.yaml
+  sha256: 7152f4b23fbd4bef7ebebeb34e70618c251b7d9e5a73247a28215af88456552c
+  source:
+    lifecycle_status: retired
+    original_path: assets/ui/guard-centers.yaml
+    path: assets/ui/guard-centers.yaml
+    repository: slime-assets
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
   version: v2
