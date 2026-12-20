@@ -65,6 +65,14 @@ class RepositoryLedgerTests(unittest.TestCase):
             'assets/tiles/terrain/road/marble-circular-road-v1.png': 'v1-128-restored',
             'assets/tiles/terrain/road/ochre-pebble-road-v1.png': 'v2-128-restored',
         }
+        previous_versions.update({
+            'assets/sprites/effects/rest/rest-recovery-v1-source.png': 'source-v1',
+            'assets/sprites/effects/safe-barrier/safe-barrier-aura-v1-source.png': 'source-v1',
+        })
+        for terrain_effect_name in ('firefly-swarm', 'moth-swarm', 'glow-core-cyan', 'glow-halo-lime',
+                                    'glow-mushroom-cluster', 'glow-mushroom-group', 'glow-mushroom-single',
+                                    'glow-spore-amber'):
+            previous_versions[f'assets/sprites/effects/terrain/{terrain_effect_name}-sheet-v1.png'] = 'source-v1'
         for actor in ('daon', 'doyun', 'mire', 'mugyeom', 'seorin', 'serk', 'yuna'):
             previous_versions[f'assets/story/portraits/{actor}-face-v1.webp'] = 'v2'
         for path, version in previous_versions.items():
@@ -79,6 +87,10 @@ class RepositoryLedgerTests(unittest.TestCase):
                 self.assertEqual(archived['source']['lifecycle_status'], 'retired')
                 self.assertEqual(archived['source']['original_path'], path)
                 self.assertNotEqual(archived['path'], path)
+                if version == 'source-v1':
+                    self.assertEqual(active['sha256'], archived['sha256'])
+                    self.assertEqual((active['width'], active['height']), (archived['width'], archived['height']))
+                    self.assertTrue(active['source'].items() <= archived['source'].items())
                 for row in (active, archived):
                     self.assertEqual(sha256((root / row['path']).read_bytes()).hexdigest(), row['sha256'])
 
