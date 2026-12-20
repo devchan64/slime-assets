@@ -109,7 +109,6 @@ class RepositoryLedgerTests(unittest.TestCase):
                 self.assertEqual(confirmed, dict(original, version='v1', historyId=migrated[5]['sheetHistoryId']))
 
     def test_map_indexes_and_waypoints_keep_v2_outside_runtime_tree(self):
-        from hashlib import sha256
         from asset_service.registrations import read_catalog
 
         root = Path(__file__).resolve().parents[1]
@@ -119,14 +118,51 @@ class RepositoryLedgerTests(unittest.TestCase):
         paths = [f'{folder}/index.yaml' for folder in indexes]
         waypoints = ('old-orchard', 'pebble-shore')
         paths.extend(f'field_waypoints/{name}.yaml' for name in waypoints)
-        for relative in paths:
+        self.check_map_history(by_path, {name: 'v2' for name in paths}, 'v2')
+        index = yaml.safe_load((root / 'assets/maps/field_waypoints/index.yaml').read_bytes())
+        for name in waypoints:
+            self.assertEqual(index['data']['includes']['maps'][name], name + '.yaml')
+
+    def test_map_compound_versions_preserve_history_and_index_references(self):
+        from asset_service.registrations import read_catalog
+
+        root = Path(__file__).resolve().parents[1]
+        by_path = {row['path']: row for row in read_catalog(root)['assets']}
+        previous = {
+            'city_layouts/grainstead.yaml': 'v3-grainstead-v19-billboard-blocking-v1',
+            'city_layouts/iseulon.yaml': 'v7-billboard-blocking-v1',
+            'city_layouts/reedhaven.yaml': 'v4-billboard-blocking-v1',
+            'city_layouts/saltford.yaml': 'v3-billboard-blocking-v1',
+            'city_layouts/stonewarm.yaml': 'v5-no-shield-v1',
+            'field_tiles/boar-ridge.yaml': 'shared-material-codes-v2-contact-relocate-v2-root-ground-v1',
+            'field_tiles/brine-bank.yaml': 'shared-material-codes-v2',
+            'field_tiles/broken-quarry.yaml': 'shared-material-codes-v2-quarry-v1-contact-fit-v1-contact-fit-v1-contact-fit-v1-contact-fit-v1-contact-fit-v1-quarry-detail-v2-natural-v3-natural-v3-clear-sign-v1',
+            'field_tiles/dawn-overlook.yaml': 'shared-material-codes-v2-dawn-v1-valley-v1-crossing-v1-ridge-v2-south-water-v3-ridge-v4-river-v5',
+            'field_tiles/dry-creek.yaml': 'shared-material-codes-v2-creek-v1-creek-v1',
+            'field_tiles/mill-ridge.yaml': 'shared-material-codes-v2',
+            'field_tiles/wind-hills.yaml': 'shared-material-codes-v2',
+            'map_names/clover-bank.yaml': 'v1-korean-name-v2',
+            'map_spawns/dawn-overlook.yaml': 'ward-radius-reduced-v1-south-water-v3',
+        }
+        self.check_map_history(by_path, previous, 'compound')
+        for relative in previous:
+            folder, filename = relative.split('/')
+            index = yaml.safe_load((root / 'assets/maps' / folder / 'index.yaml').read_bytes())
+            group = 'layouts' if folder == 'city_layouts' else 'maps'
+            self.assertEqual(index['data']['includes'][group][Path(filename).stem], filename)
+
+    def check_map_history(self, by_path, versions, archive):
+        from hashlib import sha256
+
+        root = Path(__file__).resolve().parents[1]
+        for relative, version in versions.items():
             with self.subTest(path=relative):
                 path = 'assets/maps/' + relative
                 active = by_path[path]
-                archived = by_path['assets/history/v2/maps/' + relative]
+                archived = by_path[f'assets/history/{archive}/maps/' + relative]
                 self.assertEqual(active['version'], 'v1')
                 self.assertNotEqual(active['source'].get('lifecycle_status'), 'retired')
-                self.assertEqual(archived['version'], 'v2')
+                self.assertEqual(archived['version'], version)
                 self.assertEqual(archived['source']['lifecycle_status'], 'retired')
                 self.assertEqual(archived['source']['original_path'], path)
                 for row in (active, archived):
@@ -134,6 +170,28 @@ class RepositoryLedgerTests(unittest.TestCase):
                     self.assertEqual(sha256(raw).hexdigest(), row['sha256'])
                     self.assertEqual(row['managementId'], active['managementId'])
                     self.assertEqual(yaml.safe_load(raw)['managementId'], active['managementId'])
-        index = yaml.safe_load((root / 'assets/maps/field_waypoints/index.yaml').read_bytes())
-        for name in waypoints:
-            self.assertEqual(index['data']['includes']['maps'][name], name + '.yaml')
+
+
+class MapPaletteReferenceTests(unittest.TestCase):
+    def test_old_ground_keys_require_matching_active_v1_tiles(self):
+        from unittest.mock import Mock, patch
+        from asset_service.palette_store import read_palette_registration_layers
+
+        def layers(path, management_id, source):
+            connection = Mock()
+            connection.execute.side_effect = [[], [
+                dict(management_id=management_id, document=dict(path=path, source=source))
+            ]]
+            with patch('asset_service.palette_store.read_map_document_records', return_value={'data': {}}):
+                return read_palette_registration_layers(connection)
+
+        for folder, name in [('non-road', 'salt-flat-crust'), ('blocked', 'mist-lake-silver-water')]:
+            path = f'assets/tiles/terrain/{folder}/{name}-v1.png'
+            key = name + '-v2'
+            identity = 'image.terrain.' + key
+            active = layers(path, identity, {})
+            self.assertIn(name + '-v1', active['ground'])
+            self.assertIn(key, active['ground'])
+            self.assertNotIn(key, active['cliff'])
+            self.assertNotIn(key, layers(path, identity, {'lifecycle_status': 'retired'})['ground'])
+            self.assertNotIn(key, layers(path, 'image.terrain.other', {})['ground'])

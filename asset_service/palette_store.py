@@ -6,6 +6,12 @@ from asset_service.content_asset_queries import read_content_generation_state
 from asset_service.content_map_documents import read_map_document_records
 from asset_service.map_palettes import collect_palette_entry_usage, validate_palette_version_record
 
+# 기존 맵의 지면 키는 원본 파일을 v1으로 정리한 뒤에도 팔레트에 남는다.
+GROUND_TEXTURE_ALIASES = {
+    'assets/tiles/terrain/non-road/salt-flat-crust-v1.png': 'salt-flat-crust-v2',
+    'assets/tiles/terrain/blocked/mist-lake-silver-water-v1.png': 'mist-lake-silver-water-v2',
+}
+
 # 실행 엔진에서 직접 제공하는 지면 키와 야외 코드표에 없는 지형 명칭이다.
 ENGINE_GROUND_TEXTURES = frozenset(('grass', 'ash', 'dirt-road'))
 ADDITIONAL_TERRAIN_NAMES = frozenset(('rock', 'tree-base', 'thicket'))
@@ -30,6 +36,9 @@ def read_palette_registration_layers(current_database_connection):
             current_layer_keys['decal'].add(current_texture_name)
         elif current_texture_path.parts[:3] == ('assets', 'tiles', 'terrain'):
             current_layer_keys['ground'].add(current_texture_name)
+            alias = GROUND_TEXTURE_ALIASES.get(current_asset_document['path'])
+            if alias and current_asset_row['management_id'] == 'image.terrain.' + alias:
+                current_layer_keys['ground'].add(alias)
             if current_texture_path.parent.name == 'blocked':
                 current_layer_keys['cliff'].add(current_texture_name)
     return current_layer_keys
