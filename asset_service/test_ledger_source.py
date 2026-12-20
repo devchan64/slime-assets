@@ -91,23 +91,36 @@ class RepositoryLedgerTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         assets = {entry['path']: entry for entry in read_catalog(root)['assets']}
         projections = project_ledger(root / 'ledger')
+        species = ('ash-fox', 'beast', 'crystal-bat', 'crystal-lizard', 'ember-hedgehog',
+                   'giant', 'lantern-moth', 'mist-frog', 'moss-turtle', 'reed-crawler',
+                   'ridge-boar', 'sand-scorpion', 'slime', 'stone-crab')
+        cases = [(name, f'registered/{name}/idle-v1/sheet', 'v1', 'v1-placement-v1')
+                 for name in species]
+        for name in ('crystal-bat', 'ember-hedgehog', 'mist-frog', 'moss-turtle', 'sand-scorpion'):
+            cases.append((name, f'standing-v1/down-left-v1/{name}-idle-v1', 'v1', 'v1-6fps'))
+        legacy = {'field-rabbit': 'rabbit-idle', 'lantern-moth': 'lantern-moth-idle'}
         for name in ('ash-fox', 'crystal-lizard', 'field-rabbit', 'giant',
                      'lantern-moth', 'reed-crawler', 'ridge-boar', 'stone-crab'):
-            with self.subTest(monster=name):
-                prefix = f'assets/sprites/monsters/standing-v1/down-left-v1/{name}-idle-v1'
+            version = legacy.get(name, f'{name}-idle-v1') + '-eight-frames-v2'
+            cases.append((name, f'standing-v1/down-left-v1/{name}-idle-v1', version, version + '-6fps'))
+        for name, relative, png_version, meta_version in cases:
+            with self.subTest(sheet=relative):
+                prefix = f'assets/sprites/monsters/{relative}'
                 png, meta = prefix + '.png', prefix + '.animation.json'
                 actor = yaml.safe_load((root / f'ledger/actors/monster-{name}.yaml').read_text())
-                legacy = {'field-rabbit': 'rabbit-idle', 'lantern-moth': 'lantern-moth-idle'}
-                version = legacy.get(name, f'{name}-idle-v1') + '-eight-frames-v2'
                 migrated, = (row for row in actor['sprite_sheet_versions']['rows']
-                             if row[4] == meta and any(entry['version'] == version
+                             if row[4] == meta and any(entry['path'] == meta and entry['version'] == meta_version
                                  for entry in row[5].get('previousRegistrations', [])))
                 previous = {e['path']: e for e in migrated[5]['previousRegistrations']}
-                for path, old_version in ((png, version), (meta, version + '-6fps')):
+                for path, old_version in ((png, png_version), (meta, meta_version)):
                     self.assertEqual(previous[path]['version'], old_version)
                     self.assertEqual(previous[path]['managementId'], assets[path]['managementId'])
                     self.assertEqual(assets[path]['version'], 'v1')
                 self.assertEqual(previous[png]['sha256'], sha256((root / png).read_bytes()).hexdigest())
+                prior, = (row for row in actor['sprite_sheet_versions']['rows']
+                          if row[4] == meta and row[6] == previous[meta]['sha256'])
+                for key, value in prior[5].items():
+                    self.assertEqual(migrated[5][key], value)
                 original = json.loads(projections[meta][previous[meta]['sha256']])
                 confirmed = json.loads(projections[meta][migrated[6]])
                 self.assertEqual(confirmed, dict(original, version='v1', historyId=migrated[5]['sheetHistoryId']))
