@@ -8,6 +8,13 @@ image_versions:
     - image_height
     - published_path
   rows:
+    - - image.frontend.src.assets.monsters.standing-v1.beast-idle-v1.png
+      - v1
+      - assets/sprites/monsters/standing-v1/down-left-v1/beast-idle-v1.png
+      - 17c90152a0d5bf30a6d782c2fa895e72b6f833b82b1c4be0ebcb246547698bb1
+      - 1774
+      - 887
+      - /registered-assets/assets/sprites/monsters/standing-v1/down-left-v1/beast-idle-v1.png
     - - image.frontend.src.assets.monsters.standing-v1.beast-idle-v2.png
       - beast-idle-v2-eight-frames-v2
       - assets/sprites/monsters/standing-v1/down-left-v1/beast-idle-v2.png
@@ -15,6 +22,13 @@ image_versions:
       - 1774
       - 887
       - /registered-assets/assets/sprites/monsters/standing-v1/down-left-v1/beast-idle-v2.png
+    - - sprite.monster.beast.attack.battle.v1.image
+      - v1
+      - assets/sprites/monsters/registered/beast/attack-v1/sheet.png
+      - 66c2b5194ce00cbe984d24bd3157710e17217f2f3ba29fc8305e36a59b51acbc
+      - 2124
+      - 696
+      - /registered-assets/assets/sprites/monsters/registered/beast/attack-v1/sheet.png
     - - sprite.monster.beast.attack.v2.image
       - v2-edit-2026-12-13_22-20-44-7c9078e7-edit-2026-12-14_15-27-05-02209d03
       - assets/sprites/monsters/registered/beast/attack-v2/sheet.png
@@ -60,7 +74,7 @@ sprite_action_bindings:
       - battle
       - attack
       - monster.beast.attack
-      - v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03
+      - v1
       - attack.down_left
       - null
       - '259.5'
@@ -105,6 +119,54 @@ sprite_clip_frames:
     - frame_id
     - duration_ms
   rows:
+    - - monster.beast.attack
+      - v1
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.beast.attack
+      - v1
+      - attack.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.beast.attack
+      - v1
+      - attack.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.beast.attack
+      - v1
+      - attack.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.beast.attack
+      - v1
+      - attack.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.beast.attack
+      - v1
+      - attack.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.beast.attack
+      - v1
+      - attack.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.beast.attack
+      - v1
+      - attack.down_left
+      - 7
+      - frame.7
+      - 166
     - - monster.beast.attack
       - v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03
       - attack.down_left
@@ -250,6 +312,54 @@ sprite_clip_frames:
       - down_left.7
       - 166
     - - monster.beast.idle
+      - v1
+      - idle.down_left
+      - 0
+      - down_left.0
+      - 167
+    - - monster.beast.idle
+      - v1
+      - idle.down_left
+      - 1
+      - down_left.1
+      - 166
+    - - monster.beast.idle
+      - v1
+      - idle.down_left
+      - 2
+      - down_left.2
+      - 167
+    - - monster.beast.idle
+      - v1
+      - idle.down_left
+      - 3
+      - down_left.3
+      - 167
+    - - monster.beast.idle
+      - v1
+      - idle.down_left
+      - 4
+      - down_left.4
+      - 166
+    - - monster.beast.idle
+      - v1
+      - idle.down_left
+      - 5
+      - down_left.5
+      - 167
+    - - monster.beast.idle
+      - v1
+      - idle.down_left
+      - 6
+      - down_left.6
+      - 167
+    - - monster.beast.idle
+      - v1
+      - idle.down_left
+      - 7
+      - down_left.7
+      - 166
+    - - monster.beast.idle
       - v1.placement-v1
       - idle.down_left
       - 0
@@ -357,6 +467,14 @@ sprite_clips:
     - next_clip_id
   rows:
     - - monster.beast.attack
+      - v1
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
+    - - monster.beast.attack
       - v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03
       - attack.down_left
       - 0
@@ -374,6 +492,14 @@ sprite_clips:
       - null
     - - monster.beast.idle
       - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 0
+      - idle
+      - down_left
+      - true
+      - null
+    - - monster.beast.idle
+      - v1
       - idle.down_left
       - 0
       - idle
@@ -409,6 +535,86 @@ sprite_frames:
     - anchor_x
     - anchor_y
   rows:
+    - - monster.beast.attack
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 531
+      - 346
+      - '299'
+      - '325'
+    - - monster.beast.attack
+      - v1
+      - frame.1
+      - 1
+      - 531
+      - 0
+      - 531
+      - 346
+      - '299'
+      - '325'
+    - - monster.beast.attack
+      - v1
+      - frame.2
+      - 2
+      - 1062
+      - 0
+      - 531
+      - 346
+      - '299'
+      - '325'
+    - - monster.beast.attack
+      - v1
+      - frame.3
+      - 3
+      - 1593
+      - 0
+      - 531
+      - 346
+      - '299'
+      - '324'
+    - - monster.beast.attack
+      - v1
+      - frame.4
+      - 4
+      - 0
+      - 346
+      - 531
+      - 350
+      - '299'
+      - '328'
+    - - monster.beast.attack
+      - v1
+      - frame.5
+      - 5
+      - 531
+      - 346
+      - 531
+      - 350
+      - '299'
+      - '329'
+    - - monster.beast.attack
+      - v1
+      - frame.6
+      - 6
+      - 1062
+      - 346
+      - 531
+      - 350
+      - '299'
+      - '329'
+    - - monster.beast.attack
+      - v1
+      - frame.7
+      - 7
+      - 1593
+      - 346
+      - 531
+      - 350
+      - '299'
+      - '329'
     - - monster.beast.attack
       - v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03
       - frame.0
@@ -650,6 +856,86 @@ sprite_frames:
       - '236'
       - '422'
     - - monster.beast.idle
+      - v1
+      - down_left.0
+      - 0
+      - 0
+      - 0
+      - 444
+      - 441
+      - '241'
+      - '440'
+    - - monster.beast.idle
+      - v1
+      - down_left.1
+      - 1
+      - 444
+      - 0
+      - 443
+      - 441
+      - '247'
+      - '440'
+    - - monster.beast.idle
+      - v1
+      - down_left.2
+      - 2
+      - 887
+      - 0
+      - 443
+      - 441
+      - '243'
+      - '440'
+    - - monster.beast.idle
+      - v1
+      - down_left.3
+      - 3
+      - 1330
+      - 0
+      - 444
+      - 441
+      - '238'
+      - '440'
+    - - monster.beast.idle
+      - v1
+      - down_left.4
+      - 4
+      - 0
+      - 441
+      - 444
+      - 446
+      - '243.5'
+      - '421'
+    - - monster.beast.idle
+      - v1
+      - down_left.5
+      - 5
+      - 444
+      - 441
+      - 443
+      - 446
+      - '241.5'
+      - '422'
+    - - monster.beast.idle
+      - v1
+      - down_left.6
+      - 6
+      - 887
+      - 441
+      - 443
+      - 446
+      - '240'
+      - '422'
+    - - monster.beast.idle
+      - v1
+      - down_left.7
+      - 7
+      - 1330
+      - 441
+      - 444
+      - 446
+      - '236'
+      - '422'
+    - - monster.beast.idle
       - v1.placement-v1
       - frame.0
       - 0
@@ -847,6 +1133,27 @@ sprite_sheet_versions:
     - has_markers
   rows:
     - - monster.beast.attack
+      - v1
+      - sprite.monster.beast.attack.battle.v1.image
+      - v1
+      - assets/sprites/monsters/registered/beast/attack-v1/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 21
+        gameBodyHeight: 80
+        referenceBodyHeight: 309.0
+        registration:
+          managementId: sprite.monster.beast.attack.v2.source
+          sha256: 29bfbfc430bac54f9a732071ad495623e4b9a76e45a03e5f6c43a0a6474e43f8
+          source:
+            repository: openai-playground
+          version: v2-edit-2026-12-13_22-20-44-7c9078e7-edit-2026-12-14_15-27-05-02209d03
+        source: openai-playground
+      - c448c686af076fe63892c3079cd33dafc60397f853f07e75931ec1357ef1002a
+      - edff8811be1091d344fad28133d7ca9f24b36d54cbac206459b1247befedab17
+      - 6
+      - false
+    - - monster.beast.attack
       - v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03
       - sprite.monster.beast.attack.v2.image
       - v2-edit-2026-12-13_22-20-44-7c9078e7-edit-2026-12-14_15-27-05-02209d03
@@ -910,6 +1217,32 @@ sprite_sheet_versions:
       - 6
       - false
     - - monster.beast.idle
+      - v1
+      - image.frontend.src.assets.monsters.standing-v1.beast-idle-v1.png
+      - v1
+      - assets/sprites/monsters/standing-v1/down-left-v1/beast-idle-v1.animation.json
+      - bodyReference:
+          frameId: down_left.0
+          headY: 104
+        fieldShadow:
+          height: 0.5
+          kind: ground
+          width: 1
+        gameBodyHeight: 80
+        referenceBodyHeight: 330.75
+        registration:
+          managementId: sprite.source.monster.beast.idle
+          sha256: 2ecc86b7b0368f8025379140372c893a9002e672b25d39bd409960d95b95bf21
+          source:
+            animationId: monster.beast.idle
+            referenceAnimationId: monster.beast.idle
+            repository: slime-assets
+          version: v1-field-v1-ratio2-v1-anchor-v1
+      - c8aee942dba74e34375d5bc69aad8cdce9e338a46069593fed7c43da03c2636a
+      - 1ba3c41b7d2f981bbd9fb3d98d539a67fac277cb1a3e5764bd818e0c83cb24fe
+      - 6
+      - false
+    - - monster.beast.idle
       - v1.placement-v1
       - sprite.monster.beast.idle.v1.image
       - v1
@@ -964,12 +1297,25 @@ registrations:
   version: v1
 - frontend_path: src/assets/monsters/standing-v1/beast-idle-v2.png
   image: original
+  managementId: image.frontend.src.assets.monsters.standing-v1.beast-idle-v1.png
+  source:
+    fps: 8
+    frames: 8
+    generationId: beast-idle-v2-imagegen/2026-09-30_23-50-38
+    generator: imagegen
+    previousSha256: 7ed125c02b2ae470c9fcbc6a96544c2423c05d0e4e16c195565f4c4d5bb6c8c6
+    referenceSha256: 7ed125c02b2ae470c9fcbc6a96544c2423c05d0e4e16c195565f4c4d5bb6c8c6
+    repository: slime-workflow
+  version: v1
+- frontend_path: src/assets/monsters/standing-v1/beast-idle-v2.png
+  image: original
   managementId: image.frontend.src.assets.monsters.standing-v1.beast-idle-v2.png
   source:
     fps: 8
     frames: 8
     generationId: beast-idle-v2-imagegen/2026-09-30_23-50-38
     generator: imagegen
+    lifecycle_status: retired
     previousSha256: 7ed125c02b2ae470c9fcbc6a96544c2423c05d0e4e16c195565f4c4d5bb6c8c6
     referenceSha256: 7ed125c02b2ae470c9fcbc6a96544c2423c05d0e4e16c195565f4c4d5bb6c8c6
     repository: slime-workflow
@@ -986,10 +1332,10 @@ registrations:
     retirement_reason: 사용자 요청으로 측면 공격 시트를 새로 채택하고 기존 시트 삭제
   version: v1
 - frontend_path: src/assets/monsters/standing-v1/beast-idle-v2.animation.json
-  managementId: sprite.metadata.monsters.standing-v1.beast-idle-v2.animation.json
+  managementId: sprite.metadata.monsters.standing-v1.beast-idle-v1.animation.json
   sheet:
   - monster.beast.idle
-  - 2.imagegen-eight-frames.6fps
+  - v1
   source:
     fps: 8
     frames: 8
@@ -999,20 +1345,50 @@ registrations:
     previousSha256: f70cee589b1c65304989f9f147e46d13d64a2bdc52752961e46e82bd3ff1673d
     referenceSha256: 7ed125c02b2ae470c9fcbc6a96544c2423c05d0e4e16c195565f4c4d5bb6c8c6
     repository: slime-workflow
+  version: v1
+- frontend_path: src/assets/monsters/standing-v1/beast-idle-v2.animation.json
+  managementId: sprite.metadata.monsters.standing-v1.beast-idle-v2.animation.json
+  sheet:
+  - monster.beast.idle
+  - 2.imagegen-eight-frames.6fps
+  source:
+    fps: 8
+    frames: 8
+    generationId: beast-idle-v2-imagegen/2026-09-30_23-50-38
+    generator: imagegen
+    lifecycle_status: retired
+    playback_fps: 6
+    previousSha256: f70cee589b1c65304989f9f147e46d13d64a2bdc52752961e46e82bd3ff1673d
+    referenceSha256: 7ed125c02b2ae470c9fcbc6a96544c2423c05d0e4e16c195565f4c4d5bb6c8c6
+    repository: slime-workflow
   version: beast-idle-v2-eight-frames-v2-6fps
+- managementId: sprite.monster.beast.attack.battle.v1.animation
+  sheet:
+  - monster.beast.attack
+  - v1
+  source:
+    repository: openai-playground
+  version: v1
+- image: original
+  managementId: sprite.monster.beast.attack.battle.v1.image
+  source:
+    repository: openai-playground
+  version: v1
 - managementId: sprite.monster.beast.attack.v1.animation
-  path: assets/sprites/monsters/registered/beast/attack-v1/sheet.animation.json
+  path: assets/sprites/monsters/history/beast/attack-v1/sheet.animation.json
   sha256: bf865261fc33a75afb89cba2ca1156fcbfc9f7e0561ff1597050013626964ff3
   source:
     lifecycle_status: retired
+    original_path: assets/sprites/monsters/registered/beast/attack-v1/sheet.animation.json
     repository: openai-playground
     retirement_reason: 사용자 요청으로 측면 공격 시트를 새로 채택하고 기존 시트 삭제
   version: v1
 - managementId: sprite.monster.beast.attack.v1.image
-  path: assets/sprites/monsters/registered/beast/attack-v1/sheet.png
+  path: assets/sprites/monsters/history/beast/attack-v1/sheet.png
   sha256: 51e5aff8ed914515a5e6ebf40104d561132e8916ae7c5505dccd75313e537be4
   source:
     lifecycle_status: retired
+    original_path: assets/sprites/monsters/registered/beast/attack-v1/sheet.png
     repository: openai-playground
     retirement_reason: 사용자 요청으로 측면 공격 시트를 새로 채택하고 기존 시트 삭제
   version: v1
@@ -1029,11 +1405,13 @@ registrations:
   - monster.beast.attack
   - v2.edit-2026-12-13_22-20-44-7c9078e7.edit-2026-12-14_15-27-05-02209d03
   source:
+    lifecycle_status: retired
     repository: openai-playground
   version: v2-edit-2026-12-13_22-20-44-7c9078e7-edit-2026-12-14_15-27-05-02209d03
 - image: original
   managementId: sprite.monster.beast.attack.v2.image
   source:
+    lifecycle_status: retired
     repository: openai-playground
   version: v2-edit-2026-12-13_22-20-44-7c9078e7-edit-2026-12-14_15-27-05-02209d03
 - managementId: sprite.monster.beast.hurt.v1.animation

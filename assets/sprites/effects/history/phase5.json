@@ -1,0 +1,258 @@
+[
+  [
+    "lake-fog-v1",
+    {
+      "id": "lake-fog-v1",
+      "name": "호수 안개",
+      "rows": 2,
+      "image": "assets/sprites/effects/terrain/lake-fog-sheet-v2.png",
+      "frames": 8,
+      "columns": 4,
+      "renderer": "fog",
+      "alignment": {
+        "key": "safe-terrain-lake-fog",
+        "alpha": 0.55,
+        "frames": [
+          [
+            0.12,
+            0.2,
+            0.88,
+            0.88
+          ],
+          [
+            0.12,
+            0.2,
+            0.88,
+            0.88
+          ],
+          [
+            0.12,
+            0.2,
+            0.88,
+            0.88
+          ],
+          [
+            0.12,
+            0.2,
+            0.88,
+            0.88
+          ],
+          [
+            0.12,
+            0.2,
+            0.88,
+            0.88
+          ],
+          [
+            0.12,
+            0.2,
+            0.88,
+            0.88
+          ],
+          [
+            0.12,
+            0.2,
+            0.88,
+            0.88
+          ],
+          [
+            0.12,
+            0.2,
+            0.88,
+            0.88
+          ]
+        ],
+        "target": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "texture": "fog"
+      }
+    }
+  ],
+  [
+    "safe-barrier-aura-v2",
+    {
+      "id": "safe-barrier-aura-v2",
+      "name": "결계탑 오라",
+      "rows": 2,
+      "image": "assets/sprites/effects/safe-barrier/safe-barrier-aura-v2-source.png",
+      "frames": 8,
+      "columns": 4,
+      "renderer": "safe-barrier-aura"
+    }
+  ],
+  [
+    "waypoint-guide-v4",
+    {
+      "id": "waypoint-guide-v4",
+      "name": "웨이포인트 안내",
+      "rows": 2,
+      "image": "assets/sprites/effects/waypoint/waypoint-guide-v4.png",
+      "frames": 8,
+      "columns": 4,
+      "renderer": "waypoint-animation",
+      "animation": "assets/sprites/effects/waypoint/waypoint-guide-v4.animation.json",
+      "animationData": {
+        "fps": 6,
+        "clips": [
+          {
+            "loop": true,
+            "action": "idle",
+            "clipId": "guide",
+            "frames": [
+              {
+                "frameId": "down_left.0",
+                "durationMs": 167
+              },
+              {
+                "frameId": "down_left.1",
+                "durationMs": 167
+              },
+              {
+                "frameId": "down_left.2",
+                "durationMs": 167
+              },
+              {
+                "frameId": "down_left.3",
+                "durationMs": 167
+              },
+              {
+                "frameId": "down_left.4",
+                "durationMs": 167
+              },
+              {
+                "frameId": "down_left.5",
+                "durationMs": 167
+              },
+              {
+                "frameId": "down_left.6",
+                "durationMs": 167
+              },
+              {
+                "frameId": "down_left.7",
+                "durationMs": 167
+              }
+            ],
+            "direction": "down_left",
+            "nextClipId": null
+          }
+        ],
+        "sheet": {
+          "width": 1774,
+          "height": 887
+        },
+        "frames": [
+          {
+            "rect": {
+              "x": 0,
+              "y": 444,
+              "width": 444,
+              "height": 443
+            },
+            "anchor": {
+              "x": 222.0,
+              "y": 310.1
+            },
+            "frameId": "down_left.0"
+          },
+          {
+            "rect": {
+              "x": 444,
+              "y": 444,
+              "width": 443,
+              "height": 443
+            },
+            "anchor": {
+              "x": 221.5,
+              "y": 310.1
+            },
+            "frameId": "down_left.1"
+          },
+          {
+            "rect": {
+              "x": 887,
+              "y": 444,
+              "width": 443,
+              "height": 443
+            },
+            "anchor": {
+              "x": 221.5,
+              "y": 310.1
+            },
+            "frameId": "down_left.2"
+          },
+          {
+            "rect": {
+              "x": 1330,
+              "y": 444,
+              "width": 444,
+              "height": 443
+            },
+            "anchor": {
+              "x": 222.0,
+              "y": 310.1
+            },
+            "frameId": "down_left.3"
+          },
+          {
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 444,
+              "height": 444
+            },
+            "anchor": {
+              "x": 222.0,
+              "y": 310.8
+            },
+            "frameId": "down_left.4"
+          },
+          {
+            "rect": {
+              "x": 444,
+              "y": 0,
+              "width": 443,
+              "height": 444
+            },
+            "anchor": {
+              "x": 221.5,
+              "y": 310.8
+            },
+            "frameId": "down_left.5"
+          },
+          {
+            "rect": {
+              "x": 887,
+              "y": 0,
+              "width": 443,
+              "height": 444
+            },
+            "anchor": {
+              "x": 221.5,
+              "y": 310.8
+            },
+            "frameId": "down_left.6"
+          },
+          {
+            "rect": {
+              "x": 1330,
+              "y": 0,
+              "width": 444,
+              "height": 444
+            },
+            "anchor": {
+              "x": 222.0,
+              "y": 310.8
+            },
+            "frameId": "down_left.7"
+          }
+        ],
+        "version": "4",
+        "animationId": "scenery.waypoint.guide"
+      }
+    }
+  ]
+]

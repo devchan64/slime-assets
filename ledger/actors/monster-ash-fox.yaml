@@ -15,6 +15,13 @@ image_versions:
       - 1774
       - 887
       - /registered-assets/assets/sprites/monsters/standing-v1/down-left-v1/ash-fox-idle-v1.png
+    - - sprite.monster.ash-fox.attack.v1.image
+      - v1
+      - assets/sprites/monsters/registered/ash-fox/attack-v1/sheet.png
+      - c2c11df8331d41e46520a5c14e532d2ba92296276777a09760e4050aafee080b
+      - 1962
+      - 674
+      - /registered-assets/assets/sprites/monsters/registered/ash-fox/attack-v1/sheet.png
     - - sprite.monster.ash-fox.attack.v3.image
       - v3-edit-2026-12-13_22-27-18-b1a3bd06
       - assets/sprites/monsters/registered/ash-fox/attack-v3/sheet.png
@@ -29,6 +36,13 @@ image_versions:
       - 1892
       - 711
       - /registered-assets/assets/sprites/monsters/registered/ash-fox/hurt-v1/sheet.png
+    - - sprite.monster.ash-fox.idle.battle.v1.image
+      - v1
+      - assets/sprites/monsters/registered/ash-fox/idle-battle-v1/sheet.png
+      - bacbd16c9a2944d26a0d6098250e4b8ec764ad481c0ddbaacf80d481fabe0b1e
+      - 1880
+      - 714
+      - /registered-assets/assets/sprites/monsters/registered/ash-fox/idle-battle-v1/sheet.png
     - - sprite.monster.ash-fox.idle.v1.image
       - v1
       - assets/sprites/monsters/registered/ash-fox/idle-v1/sheet.png
@@ -67,7 +81,7 @@ sprite_action_bindings:
       - battle
       - attack
       - monster.ash-fox.attack
-      - v3.edit-2026-12-13_22-27-18-b1a3bd06
+      - v1
       - attack.down_left
       - null
       - '247.5'
@@ -87,7 +101,7 @@ sprite_action_bindings:
       - battle
       - idle
       - monster.ash-fox.idle
-      - v2
+      - v1
       - idle.down_left
       - 6
       - '269.25'
@@ -122,6 +136,54 @@ sprite_clip_frames:
     - frame_id
     - duration_ms
   rows:
+    - - monster.ash-fox.attack
+      - v1
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.ash-fox.attack
+      - v1
+      - attack.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.ash-fox.attack
+      - v1
+      - attack.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.ash-fox.attack
+      - v1
+      - attack.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.ash-fox.attack
+      - v1
+      - attack.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.ash-fox.attack
+      - v1
+      - attack.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.ash-fox.attack
+      - v1
+      - attack.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.ash-fox.attack
+      - v1
+      - attack.down_left
+      - 7
+      - frame.7
+      - 166
     - - monster.ash-fox.attack
       - v3.edit-2026-12-13_22-27-18-b1a3bd06
       - attack.down_left
@@ -265,6 +327,54 @@ sprite_clip_frames:
       - idle.down_left
       - 7
       - down_left.7
+      - 166
+    - - monster.ash-fox.idle
+      - v1
+      - idle.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.ash-fox.idle
+      - v1
+      - idle.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.ash-fox.idle
+      - v1
+      - idle.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.ash-fox.idle
+      - v1
+      - idle.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.ash-fox.idle
+      - v1
+      - idle.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.ash-fox.idle
+      - v1
+      - idle.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.ash-fox.idle
+      - v1
+      - idle.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.ash-fox.idle
+      - v1
+      - idle.down_left
+      - 7
+      - frame.7
       - 166
     - - monster.ash-fox.idle
       - v1.placement-v1
@@ -422,6 +532,14 @@ sprite_clips:
     - next_clip_id
   rows:
     - - monster.ash-fox.attack
+      - v1
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
+    - - monster.ash-fox.attack
       - v3.edit-2026-12-13_22-27-18-b1a3bd06
       - attack.down_left
       - 0
@@ -439,6 +557,14 @@ sprite_clips:
       - null
     - - monster.ash-fox.idle
       - 2.imagegen-eight-frames.6fps
+      - idle.down_left
+      - 0
+      - idle
+      - down_left
+      - true
+      - null
+    - - monster.ash-fox.idle
+      - v1
       - idle.down_left
       - 0
       - idle
@@ -482,6 +608,86 @@ sprite_frames:
     - anchor_x
     - anchor_y
   rows:
+    - - monster.ash-fox.attack
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 468
+      - 330
+      - '234'
+      - '309'
+    - - monster.ash-fox.attack
+      - v1
+      - frame.1
+      - 1
+      - 468
+      - 0
+      - 495
+      - 309
+      - '247'
+      - '288'
+    - - monster.ash-fox.attack
+      - v1
+      - frame.2
+      - 2
+      - 963
+      - 0
+      - 488
+      - 305
+      - '244'
+      - '284'
+    - - monster.ash-fox.attack
+      - v1
+      - frame.3
+      - 3
+      - 1451
+      - 0
+      - 511
+      - 336
+      - '255'
+      - '315'
+    - - monster.ash-fox.attack
+      - v1
+      - frame.4
+      - 4
+      - 0
+      - 336
+      - 472
+      - 338
+      - '236'
+      - '317'
+    - - monster.ash-fox.attack
+      - v1
+      - frame.5
+      - 5
+      - 472
+      - 336
+      - 468
+      - 338
+      - '234'
+      - '317'
+    - - monster.ash-fox.attack
+      - v1
+      - frame.6
+      - 6
+      - 940
+      - 336
+      - 495
+      - 338
+      - '247'
+      - '317'
+    - - monster.ash-fox.attack
+      - v1
+      - frame.7
+      - 7
+      - 1435
+      - 336
+      - 502
+      - 328
+      - '251'
+      - '307'
     - - monster.ash-fox.attack
       - v3.edit-2026-12-13_22-27-18-b1a3bd06
       - frame.0
@@ -722,6 +928,86 @@ sprite_frames:
       - 443
       - '214.5'
       - '403'
+    - - monster.ash-fox.idle
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 470
+      - 359
+      - '234'
+      - '338'
+    - - monster.ash-fox.idle
+      - v1
+      - frame.1
+      - 1
+      - 470
+      - 0
+      - 470
+      - 359
+      - '235'
+      - '338'
+    - - monster.ash-fox.idle
+      - v1
+      - frame.2
+      - 2
+      - 940
+      - 0
+      - 470
+      - 359
+      - '235'
+      - '338'
+    - - monster.ash-fox.idle
+      - v1
+      - frame.3
+      - 3
+      - 1410
+      - 0
+      - 470
+      - 359
+      - '235'
+      - '338'
+    - - monster.ash-fox.idle
+      - v1
+      - frame.4
+      - 4
+      - 0
+      - 359
+      - 470
+      - 355
+      - '235'
+      - '334'
+    - - monster.ash-fox.idle
+      - v1
+      - frame.5
+      - 5
+      - 470
+      - 359
+      - 470
+      - 355
+      - '235'
+      - '334'
+    - - monster.ash-fox.idle
+      - v1
+      - frame.6
+      - 6
+      - 940
+      - 359
+      - 470
+      - 355
+      - '234'
+      - '334'
+    - - monster.ash-fox.idle
+      - v1
+      - frame.7
+      - 7
+      - 1410
+      - 359
+      - 470
+      - 355
+      - '235'
+      - '334'
     - - monster.ash-fox.idle
       - v1.placement-v1
       - frame.0
@@ -1000,6 +1286,24 @@ sprite_sheet_versions:
     - has_markers
   rows:
     - - monster.ash-fox.attack
+      - v1
+      - sprite.monster.ash-fox.attack.v1.image
+      - v1
+      - assets/sprites/monsters/registered/ash-fox/attack-v1/sheet.animation.json
+      - gameBodyHeight: 80
+        referenceBodyHeight: 269.25
+        registration:
+          managementId: sprite.monster.ash-fox.attack.v3.source
+          sha256: df5f2afcf6fecaf61443a390a0efc2ff948b0ae3007c5cad006ec60ae4a51a2a
+          source:
+            repository: openai-playground
+          version: v3-edit-2026-12-13_22-27-18-b1a3bd06
+        source: openai-playground
+      - a29504e0452e2b1eb03bacda80fe9ed11e695eabe741edd8d9dc927d97a04023
+      - 77c644f596ddf73b90e3f6215c5147fd11f570e339340a1d168c92b3dbb6917c
+      - 6
+      - false
+    - - monster.ash-fox.attack
       - v3.edit-2026-12-13_22-27-18-b1a3bd06
       - sprite.monster.ash-fox.attack.v3.image
       - v3-edit-2026-12-13_22-27-18-b1a3bd06
@@ -1050,6 +1354,24 @@ sprite_sheet_versions:
           version: v1
       - 47a88c115904909a464b56bcac3de2e29171573e075809a53b53c62b49fb51c8
       - 585305495d2479dc1eb14693fa87613f9aa24e153da2ddba3d693787dab9949d
+      - 6
+      - false
+    - - monster.ash-fox.idle
+      - v1
+      - sprite.monster.ash-fox.idle.battle.v1.image
+      - v1
+      - assets/sprites/monsters/registered/ash-fox/idle-battle-v1/sheet.animation.json
+      - gameBodyHeight: 80
+        referenceBodyHeight: 269.25
+        registration:
+          managementId: sprite.monster.ash-fox.idle.v2.source
+          sha256: 0c9d07c9d38e641d4a9684eb2cad394b841a0cb6d2cb80a23a66104531ae9a00
+          source:
+            repository: openai-playground
+          version: v2
+        source: openai-playground
+      - fa754a7d2c569318b81246c9331dfbaaa3c6a15548cfcdfad9f1b00a32cc4722
+      - af898e29051aecd3e449fddda54b2c3c5ae9ac0ded1f875d466dc81ac1801adb
       - 6
       - false
     - - monster.ash-fox.idle
@@ -1139,16 +1461,30 @@ registrations:
     referenceSha256: 1393290e059afca74b6f947a7082903031780c3701afdb6985c0413a22139c75
     repository: slime-workflow
   version: ash-fox-idle-v1-eight-frames-v2-6fps
+- managementId: sprite.monster.ash-fox.attack.v1.animation
+  sheet:
+  - monster.ash-fox.attack
+  - v1
+  source:
+    repository: openai-playground
+  version: v1
+- image: original
+  managementId: sprite.monster.ash-fox.attack.v1.image
+  source:
+    repository: openai-playground
+  version: v1
 - managementId: sprite.monster.ash-fox.attack.v3.animation
   sheet:
   - monster.ash-fox.attack
   - v3.edit-2026-12-13_22-27-18-b1a3bd06
   source:
+    lifecycle_status: retired
     repository: openai-playground
   version: v3-edit-2026-12-13_22-27-18-b1a3bd06
 - image: original
   managementId: sprite.monster.ash-fox.attack.v3.image
   source:
+    lifecycle_status: retired
     repository: openai-playground
   version: v3-edit-2026-12-13_22-27-18-b1a3bd06
 - managementId: sprite.monster.ash-fox.hurt.v1.animation
@@ -1160,6 +1496,18 @@ registrations:
   version: v1
 - image: original
   managementId: sprite.monster.ash-fox.hurt.v1.image
+  source:
+    repository: openai-playground
+  version: v1
+- managementId: sprite.monster.ash-fox.idle.battle.v1.animation
+  sheet:
+  - monster.ash-fox.idle
+  - v1
+  source:
+    repository: openai-playground
+  version: v1
+- image: original
+  managementId: sprite.monster.ash-fox.idle.battle.v1.image
   source:
     repository: openai-playground
   version: v1
@@ -1180,11 +1528,13 @@ registrations:
   - monster.ash-fox.idle
   - v2
   source:
+    lifecycle_status: retired
     repository: openai-playground
   version: v2
 - image: original
   managementId: sprite.monster.ash-fox.idle.v2.image
   source:
+    lifecycle_status: retired
     repository: openai-playground
   version: v2
 - managementId: sprite.monster.ash-fox.ready.v1.animation

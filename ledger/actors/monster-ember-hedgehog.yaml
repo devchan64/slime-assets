@@ -15,6 +15,13 @@ image_versions:
       - 1774
       - 887
       - /registered-assets/assets/sprites/monsters/standing-v1/down-left-v1/ember-hedgehog-idle-v1.png
+    - - sprite.monster.ember-hedgehog.attack.v1.image
+      - v1
+      - assets/sprites/monsters/registered/ember-hedgehog/attack-v1/sheet.png
+      - e27a17d40f3aaedc36312fdc833e6e42f57c44fa09e6e8f78e83941ca9aa7225
+      - 1830
+      - 755
+      - /registered-assets/assets/sprites/monsters/registered/ember-hedgehog/attack-v1/sheet.png
     - - sprite.monster.ember-hedgehog.attack.v2.image
       - v2-edit-2026-12-13_22-26-28-3a605c0e-edit-2026-12-14_15-27-18-d066fcad
       - assets/sprites/monsters/registered/ember-hedgehog/attack-v2/sheet.png
@@ -60,7 +67,7 @@ sprite_action_bindings:
       - battle
       - attack
       - monster.ember-hedgehog.attack
-      - v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad
+      - v1
       - attack.down_left
       - null
       - '283.5'
@@ -105,6 +112,54 @@ sprite_clip_frames:
     - frame_id
     - duration_ms
   rows:
+    - - monster.ember-hedgehog.attack
+      - v1
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.ember-hedgehog.attack
+      - v1
+      - attack.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.ember-hedgehog.attack
+      - v1
+      - attack.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.ember-hedgehog.attack
+      - v1
+      - attack.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.ember-hedgehog.attack
+      - v1
+      - attack.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.ember-hedgehog.attack
+      - v1
+      - attack.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.ember-hedgehog.attack
+      - v1
+      - attack.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.ember-hedgehog.attack
+      - v1
+      - attack.down_left
+      - 7
+      - frame.7
+      - 166
     - - monster.ember-hedgehog.attack
       - v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad
       - attack.down_left
@@ -357,6 +412,14 @@ sprite_clips:
     - next_clip_id
   rows:
     - - monster.ember-hedgehog.attack
+      - v1
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
+    - - monster.ember-hedgehog.attack
       - v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad
       - attack.down_left
       - 0
@@ -409,6 +472,86 @@ sprite_frames:
     - anchor_x
     - anchor_y
   rows:
+    - - monster.ember-hedgehog.attack
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 434
+      - 378
+      - '243'
+      - '357'
+    - - monster.ember-hedgehog.attack
+      - v1
+      - frame.1
+      - 1
+      - 434
+      - 0
+      - 446
+      - 340
+      - '249'
+      - '319'
+    - - monster.ember-hedgehog.attack
+      - v1
+      - frame.2
+      - 2
+      - 880
+      - 0
+      - 447
+      - 340
+      - '249'
+      - '319'
+    - - monster.ember-hedgehog.attack
+      - v1
+      - frame.3
+      - 3
+      - 1327
+      - 0
+      - 469
+      - 358
+      - '260'
+      - '337'
+    - - monster.ember-hedgehog.attack
+      - v1
+      - frame.4
+      - 4
+      - 0
+      - 378
+      - 488
+      - 347
+      - '270'
+      - '326'
+    - - monster.ember-hedgehog.attack
+      - v1
+      - frame.5
+      - 5
+      - 488
+      - 378
+      - 456
+      - 360
+      - '254'
+      - '339'
+    - - monster.ember-hedgehog.attack
+      - v1
+      - frame.6
+      - 6
+      - 944
+      - 378
+      - 450
+      - 369
+      - '251'
+      - '348'
+    - - monster.ember-hedgehog.attack
+      - v1
+      - frame.7
+      - 7
+      - 1394
+      - 378
+      - 436
+      - 377
+      - '244'
+      - '356'
     - - monster.ember-hedgehog.attack
       - v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad
       - frame.0
@@ -847,6 +990,24 @@ sprite_sheet_versions:
     - has_markers
   rows:
     - - monster.ember-hedgehog.attack
+      - v1
+      - sprite.monster.ember-hedgehog.attack.v1.image
+      - v1
+      - assets/sprites/monsters/registered/ember-hedgehog/attack-v1/sheet.animation.json
+      - gameBodyHeight: 40
+        referenceBodyHeight: 300.75
+        registration:
+          managementId: sprite.monster.ember-hedgehog.attack.v2.source
+          sha256: 7ac0f1ea92f2c1b2088dd0ec29a94f1b7c270c414b027e7eece268ab26f2990b
+          source:
+            repository: openai-playground
+          version: v2-edit-2026-12-13_22-26-28-3a605c0e-edit-2026-12-14_15-27-18-d066fcad
+        source: openai-playground
+      - dd9c6e450c5069ecff932f8accd905c522f7fc3bbc6fab087b069b506f157ee0
+      - e08ad783fa36c2407d5ca28361f7e902b96aede8273d28c968e8a195dc8b0ad2
+      - 6
+      - false
+    - - monster.ember-hedgehog.attack
       - v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad
       - sprite.monster.ember-hedgehog.attack.v2.image
       - v2-edit-2026-12-13_22-26-28-3a605c0e-edit-2026-12-14_15-27-18-d066fcad
@@ -969,16 +1130,30 @@ registrations:
     playback_fps: 6
     repository: slime-workflow
   version: v1-6fps
+- managementId: sprite.monster.ember-hedgehog.attack.v1.animation
+  sheet:
+  - monster.ember-hedgehog.attack
+  - v1
+  source:
+    repository: openai-playground
+  version: v1
+- image: original
+  managementId: sprite.monster.ember-hedgehog.attack.v1.image
+  source:
+    repository: openai-playground
+  version: v1
 - managementId: sprite.monster.ember-hedgehog.attack.v2.animation
   sheet:
   - monster.ember-hedgehog.attack
   - v2.edit-2026-12-13_22-26-28-3a605c0e.edit-2026-12-14_15-27-18-d066fcad
   source:
+    lifecycle_status: retired
     repository: openai-playground
   version: v2-edit-2026-12-13_22-26-28-3a605c0e-edit-2026-12-14_15-27-18-d066fcad
 - image: original
   managementId: sprite.monster.ember-hedgehog.attack.v2.image
   source:
+    lifecycle_status: retired
     repository: openai-playground
   version: v2-edit-2026-12-13_22-26-28-3a605c0e-edit-2026-12-14_15-27-18-d066fcad
 - managementId: sprite.monster.ember-hedgehog.hurt.v1.animation

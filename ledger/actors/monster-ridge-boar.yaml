@@ -15,6 +15,13 @@ image_versions:
       - 1774
       - 887
       - /registered-assets/assets/sprites/monsters/standing-v1/down-left-v1/ridge-boar-idle-v1.png
+    - - sprite.monster.ridge-boar.attack.battle.v1.image
+      - v1
+      - assets/sprites/monsters/registered/ridge-boar/attack-v1/sheet.png
+      - d704e9a09d95c2376ccd6d421781861901ad97ebc868fad4ce1e106c44e8c8d8
+      - 2020
+      - 712
+      - /registered-assets/assets/sprites/monsters/registered/ridge-boar/attack-v1/sheet.png
     - - sprite.monster.ridge-boar.attack.v2.image
       - v2-edit-2026-12-13_22-22-56-80e61b82-edit-2026-12-14_15-27-56-f9f6b11c
       - assets/sprites/monsters/registered/ridge-boar/attack-v2/sheet.png
@@ -60,7 +67,7 @@ sprite_action_bindings:
       - battle
       - attack
       - monster.ridge-boar.attack
-      - v2.edit-2026-12-13_22-22-56-80e61b82.edit-2026-12-14_15-27-56-f9f6b11c
+      - v1
       - attack.down_left
       - null
       - '272.25'
@@ -105,6 +112,54 @@ sprite_clip_frames:
     - frame_id
     - duration_ms
   rows:
+    - - monster.ridge-boar.attack
+      - v1
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.ridge-boar.attack
+      - v1
+      - attack.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.ridge-boar.attack
+      - v1
+      - attack.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.ridge-boar.attack
+      - v1
+      - attack.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.ridge-boar.attack
+      - v1
+      - attack.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.ridge-boar.attack
+      - v1
+      - attack.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.ridge-boar.attack
+      - v1
+      - attack.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.ridge-boar.attack
+      - v1
+      - attack.down_left
+      - 7
+      - frame.7
+      - 166
     - - monster.ridge-boar.attack
       - v2.edit-2026-12-13_22-22-56-80e61b82.edit-2026-12-14_15-27-56-f9f6b11c
       - attack.down_left
@@ -357,6 +412,14 @@ sprite_clips:
     - next_clip_id
   rows:
     - - monster.ridge-boar.attack
+      - v1
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
+    - - monster.ridge-boar.attack
       - v2.edit-2026-12-13_22-22-56-80e61b82.edit-2026-12-14_15-27-56-f9f6b11c
       - attack.down_left
       - 0
@@ -409,6 +472,86 @@ sprite_frames:
     - anchor_x
     - anchor_y
   rows:
+    - - monster.ridge-boar.attack
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 505
+      - 363
+      - '292'
+      - '341'
+    - - monster.ridge-boar.attack
+      - v1
+      - frame.1
+      - 1
+      - 505
+      - 0
+      - 505
+      - 363
+      - '292'
+      - '342'
+    - - monster.ridge-boar.attack
+      - v1
+      - frame.2
+      - 2
+      - 1010
+      - 0
+      - 505
+      - 363
+      - '292'
+      - '341'
+    - - monster.ridge-boar.attack
+      - v1
+      - frame.3
+      - 3
+      - 1515
+      - 0
+      - 505
+      - 363
+      - '292'
+      - '342'
+    - - monster.ridge-boar.attack
+      - v1
+      - frame.4
+      - 4
+      - 0
+      - 363
+      - 505
+      - 349
+      - '292'
+      - '327'
+    - - monster.ridge-boar.attack
+      - v1
+      - frame.5
+      - 5
+      - 505
+      - 363
+      - 505
+      - 349
+      - '292'
+      - '328'
+    - - monster.ridge-boar.attack
+      - v1
+      - frame.6
+      - 6
+      - 1010
+      - 363
+      - 505
+      - 349
+      - '292'
+      - '327'
+    - - monster.ridge-boar.attack
+      - v1
+      - frame.7
+      - 7
+      - 1515
+      - 363
+      - 505
+      - 349
+      - '292'
+      - '328'
     - - monster.ridge-boar.attack
       - v2.edit-2026-12-13_22-22-56-80e61b82.edit-2026-12-14_15-27-56-f9f6b11c
       - frame.0
@@ -847,6 +990,24 @@ sprite_sheet_versions:
     - has_markers
   rows:
     - - monster.ridge-boar.attack
+      - v1
+      - sprite.monster.ridge-boar.attack.battle.v1.image
+      - v1
+      - assets/sprites/monsters/registered/ridge-boar/attack-v1/sheet.animation.json
+      - gameBodyHeight: 80
+        referenceBodyHeight: 309.0
+        registration:
+          managementId: sprite.monster.ridge-boar.attack.v2.source
+          sha256: ecf5d42043fbf125c71d80c8471ad5ba7194c4933edbdf81a1cb3ccb6fe0c478
+          source:
+            repository: openai-playground
+          version: v2-edit-2026-12-13_22-22-56-80e61b82-edit-2026-12-14_15-27-56-f9f6b11c
+        source: openai-playground
+      - 93db05cb0d3e8db9ccca4c70cd7b5cabe26de8c8117e9c4ceca8f44404a915a2
+      - 4eb452b365cfa0166d12297c2545cabdd83c8dbfb76068a7a9c53f8907566197
+      - 6
+      - false
+    - - monster.ridge-boar.attack
       - v2.edit-2026-12-13_22-22-56-80e61b82.edit-2026-12-14_15-27-56-f9f6b11c
       - sprite.monster.ridge-boar.attack.v2.image
       - v2-edit-2026-12-13_22-22-56-80e61b82-edit-2026-12-14_15-27-56-f9f6b11c
@@ -997,19 +1158,33 @@ registrations:
     referenceSha256: 1c0c964d7f604fadec490681a476d6c251409e7ababa78c3e1c0913695fb17fd
     repository: slime-workflow
   version: ridge-boar-idle-v1-eight-frames-v2-6fps
+- managementId: sprite.monster.ridge-boar.attack.battle.v1.animation
+  sheet:
+  - monster.ridge-boar.attack
+  - v1
+  source:
+    repository: openai-playground
+  version: v1
+- image: original
+  managementId: sprite.monster.ridge-boar.attack.battle.v1.image
+  source:
+    repository: openai-playground
+  version: v1
 - managementId: sprite.monster.ridge-boar.attack.v1.animation
-  path: assets/sprites/monsters/registered/ridge-boar/attack-v1/sheet.animation.json
+  path: assets/sprites/monsters/history/ridge-boar/attack-v1/sheet.animation.json
   sha256: 50229fe5a2b794d7de3ca4515d303af4e2684190db0098b39cdfe1b8b586eb66
   source:
     lifecycle_status: retired
+    original_path: assets/sprites/monsters/registered/ridge-boar/attack-v1/sheet.animation.json
     repository: openai-playground
     retirement_reason: 사용자 요청으로 측면 공격 시트를 새로 채택하고 기존 시트 삭제
   version: v1
 - managementId: sprite.monster.ridge-boar.attack.v1.image
-  path: assets/sprites/monsters/registered/ridge-boar/attack-v1/sheet.png
+  path: assets/sprites/monsters/history/ridge-boar/attack-v1/sheet.png
   sha256: 710ef277c079d780c10d11371f7669883bbd5f17cd2ba4b0d20e9bf051690498
   source:
     lifecycle_status: retired
+    original_path: assets/sprites/monsters/registered/ridge-boar/attack-v1/sheet.png
     repository: openai-playground
     retirement_reason: 사용자 요청으로 측면 공격 시트를 새로 채택하고 기존 시트 삭제
   version: v1
@@ -1026,11 +1201,13 @@ registrations:
   - monster.ridge-boar.attack
   - v2.edit-2026-12-13_22-22-56-80e61b82.edit-2026-12-14_15-27-56-f9f6b11c
   source:
+    lifecycle_status: retired
     repository: openai-playground
   version: v2-edit-2026-12-13_22-22-56-80e61b82-edit-2026-12-14_15-27-56-f9f6b11c
 - image: original
   managementId: sprite.monster.ridge-boar.attack.v2.image
   source:
+    lifecycle_status: retired
     repository: openai-playground
   version: v2-edit-2026-12-13_22-22-56-80e61b82-edit-2026-12-14_15-27-56-f9f6b11c
 - managementId: sprite.monster.ridge-boar.hurt.v1.animation

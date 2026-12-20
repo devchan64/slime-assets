@@ -15,6 +15,13 @@ image_versions:
       - 1774
       - 887
       - /registered-assets/assets/sprites/monsters/standing-v1/down-left-v1/sand-scorpion-idle-v1.png
+    - - sprite.monster.sand-scorpion.attack.v1.image
+      - v1
+      - assets/sprites/monsters/registered/sand-scorpion/attack-v1/sheet.png
+      - 843c36fc1d1d85c932ca7fd6e743d3af8b2e1195671f99b3991d2c72a00bfb59
+      - 1820
+      - 831
+      - /registered-assets/assets/sprites/monsters/registered/sand-scorpion/attack-v1/sheet.png
     - - sprite.monster.sand-scorpion.attack.v2.image
       - v2-edit-2026-12-13_22-25-14-a57b8374-edit-2026-12-14_15-28-03-c70cb32a
       - assets/sprites/monsters/registered/sand-scorpion/attack-v2/sheet.png
@@ -60,7 +67,7 @@ sprite_action_bindings:
       - battle
       - attack
       - monster.sand-scorpion.attack
-      - v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a
+      - v1
       - attack.down_left
       - null
       - '285.75'
@@ -105,6 +112,54 @@ sprite_clip_frames:
     - frame_id
     - duration_ms
   rows:
+    - - monster.sand-scorpion.attack
+      - v1
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.sand-scorpion.attack
+      - v1
+      - attack.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.sand-scorpion.attack
+      - v1
+      - attack.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.sand-scorpion.attack
+      - v1
+      - attack.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.sand-scorpion.attack
+      - v1
+      - attack.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.sand-scorpion.attack
+      - v1
+      - attack.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.sand-scorpion.attack
+      - v1
+      - attack.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.sand-scorpion.attack
+      - v1
+      - attack.down_left
+      - 7
+      - frame.7
+      - 166
     - - monster.sand-scorpion.attack
       - v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a
       - attack.down_left
@@ -357,6 +412,14 @@ sprite_clips:
     - next_clip_id
   rows:
     - - monster.sand-scorpion.attack
+      - v1
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
+    - - monster.sand-scorpion.attack
       - v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a
       - attack.down_left
       - 0
@@ -409,6 +472,86 @@ sprite_frames:
     - anchor_x
     - anchor_y
   rows:
+    - - monster.sand-scorpion.attack
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 443
+      - 381
+      - '262'
+      - '360'
+    - - monster.sand-scorpion.attack
+      - v1
+      - frame.1
+      - 1
+      - 443
+      - 0
+      - 454
+      - 351
+      - '268'
+      - '329'
+    - - monster.sand-scorpion.attack
+      - v1
+      - frame.2
+      - 2
+      - 897
+      - 0
+      - 464
+      - 348
+      - '273'
+      - '327'
+    - - monster.sand-scorpion.attack
+      - v1
+      - frame.3
+      - 3
+      - 1361
+      - 0
+      - 459
+      - 439
+      - '270'
+      - '418'
+    - - monster.sand-scorpion.attack
+      - v1
+      - frame.4
+      - 4
+      - 0
+      - 439
+      - 461
+      - 313
+      - '271'
+      - '292'
+    - - monster.sand-scorpion.attack
+      - v1
+      - frame.5
+      - 5
+      - 461
+      - 439
+      - 441
+      - 357
+      - '261'
+      - '336'
+    - - monster.sand-scorpion.attack
+      - v1
+      - frame.6
+      - 6
+      - 902
+      - 439
+      - 449
+      - 385
+      - '265'
+      - '364'
+    - - monster.sand-scorpion.attack
+      - v1
+      - frame.7
+      - 7
+      - 1351
+      - 439
+      - 448
+      - 392
+      - '265'
+      - '370'
     - - monster.sand-scorpion.attack
       - v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a
       - frame.0
@@ -847,6 +990,24 @@ sprite_sheet_versions:
     - has_markers
   rows:
     - - monster.sand-scorpion.attack
+      - v1
+      - sprite.monster.sand-scorpion.attack.v1.image
+      - v1
+      - assets/sprites/monsters/registered/sand-scorpion/attack-v1/sheet.animation.json
+      - gameBodyHeight: 40
+        referenceBodyHeight: 309.75
+        registration:
+          managementId: sprite.monster.sand-scorpion.attack.v2.source
+          sha256: 8330ffb8609125ed12b2d8c49ccb334ce6f8ab3b72603eb7667435c2cf40f067
+          source:
+            repository: openai-playground
+          version: v2-edit-2026-12-13_22-25-14-a57b8374-edit-2026-12-14_15-28-03-c70cb32a
+        source: openai-playground
+      - 92d50d86ac37f875ead7a25c663e05397f769c8d0cef5c5d123f7a2ddb7a8a8d
+      - 1e51514d8fee2a9135efcf3d7fead6d103299dc6bf377542ec5765cf7f752dd4
+      - 6
+      - false
+    - - monster.sand-scorpion.attack
       - v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a
       - sprite.monster.sand-scorpion.attack.v2.image
       - v2-edit-2026-12-13_22-25-14-a57b8374-edit-2026-12-14_15-28-03-c70cb32a
@@ -969,16 +1130,30 @@ registrations:
     playback_fps: 6
     repository: slime-workflow
   version: v1-6fps
+- managementId: sprite.monster.sand-scorpion.attack.v1.animation
+  sheet:
+  - monster.sand-scorpion.attack
+  - v1
+  source:
+    repository: openai-playground
+  version: v1
+- image: original
+  managementId: sprite.monster.sand-scorpion.attack.v1.image
+  source:
+    repository: openai-playground
+  version: v1
 - managementId: sprite.monster.sand-scorpion.attack.v2.animation
   sheet:
   - monster.sand-scorpion.attack
   - v2.edit-2026-12-13_22-25-14-a57b8374.edit-2026-12-14_15-28-03-c70cb32a
   source:
+    lifecycle_status: retired
     repository: openai-playground
   version: v2-edit-2026-12-13_22-25-14-a57b8374-edit-2026-12-14_15-28-03-c70cb32a
 - image: original
   managementId: sprite.monster.sand-scorpion.attack.v2.image
   source:
+    lifecycle_status: retired
     repository: openai-playground
   version: v2-edit-2026-12-13_22-25-14-a57b8374-edit-2026-12-14_15-28-03-c70cb32a
 - managementId: sprite.monster.sand-scorpion.hurt.v1.animation

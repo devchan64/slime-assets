@@ -15,6 +15,13 @@ image_versions:
       - 1774
       - 887
       - /registered-assets/assets/sprites/monsters/standing-v1/down-left-v1/field-rabbit-idle-v1.png
+    - - sprite.monster.field-rabbit.attack.v1.image
+      - v1
+      - assets/sprites/monsters/registered/field-rabbit/attack-v1/sheet.png
+      - 4bba8e7f1c2b07af2c47379d72a87712df586a57bb67e668f8d78d27704c5f0a
+      - 1626
+      - 846
+      - /registered-assets/assets/sprites/monsters/registered/field-rabbit/attack-v1/sheet.png
     - - sprite.monster.field-rabbit.attack.v2.image
       - v2-edit-2026-12-13_22-57-54-260843d8-edit-2026-12-14_15-27-24-8b0f53a6
       - assets/sprites/monsters/registered/field-rabbit/attack-v2/sheet.png
@@ -60,7 +67,7 @@ sprite_action_bindings:
       - battle
       - attack
       - monster.field-rabbit.attack
-      - v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6
+      - v1
       - attack.down_left
       - null
       - '317.25'
@@ -105,6 +112,54 @@ sprite_clip_frames:
     - frame_id
     - duration_ms
   rows:
+    - - monster.field-rabbit.attack
+      - v1
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.field-rabbit.attack
+      - v1
+      - attack.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.field-rabbit.attack
+      - v1
+      - attack.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.field-rabbit.attack
+      - v1
+      - attack.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.field-rabbit.attack
+      - v1
+      - attack.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.field-rabbit.attack
+      - v1
+      - attack.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.field-rabbit.attack
+      - v1
+      - attack.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.field-rabbit.attack
+      - v1
+      - attack.down_left
+      - 7
+      - frame.7
+      - 166
     - - monster.field-rabbit.attack
       - v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6
       - attack.down_left
@@ -357,6 +412,14 @@ sprite_clips:
     - next_clip_id
   rows:
     - - monster.field-rabbit.attack
+      - v1
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
+    - - monster.field-rabbit.attack
       - v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6
       - attack.down_left
       - 0
@@ -409,6 +472,86 @@ sprite_frames:
     - anchor_x
     - anchor_y
   rows:
+    - - monster.field-rabbit.attack
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 385
+      - 423
+      - '190'
+      - '402'
+    - - monster.field-rabbit.attack
+      - v1
+      - frame.1
+      - 1
+      - 385
+      - 0
+      - 377
+      - 368
+      - '204'
+      - '347'
+    - - monster.field-rabbit.attack
+      - v1
+      - frame.2
+      - 2
+      - 762
+      - 0
+      - 370
+      - 406
+      - '200'
+      - '386'
+    - - monster.field-rabbit.attack
+      - v1
+      - frame.3
+      - 3
+      - 1132
+      - 0
+      - 465
+      - 395
+      - '252'
+      - '406'
+    - - monster.field-rabbit.attack
+      - v1
+      - frame.4
+      - 4
+      - 0
+      - 423
+      - 481
+      - 416
+      - '261'
+      - '427'
+    - - monster.field-rabbit.attack
+      - v1
+      - frame.5
+      - 5
+      - 481
+      - 423
+      - 366
+      - 413
+      - '198'
+      - '392'
+    - - monster.field-rabbit.attack
+      - v1
+      - frame.6
+      - 6
+      - 847
+      - 423
+      - 383
+      - 392
+      - '208'
+      - '371'
+    - - monster.field-rabbit.attack
+      - v1
+      - frame.7
+      - 7
+      - 1230
+      - 423
+      - 396
+      - 423
+      - '215'
+      - '402'
     - - monster.field-rabbit.attack
       - v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6
       - frame.0
@@ -847,6 +990,27 @@ sprite_sheet_versions:
     - has_markers
   rows:
     - - monster.field-rabbit.attack
+      - v1
+      - sprite.monster.field-rabbit.attack.v1.image
+      - v1
+      - assets/sprites/monsters/registered/field-rabbit/attack-v1/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 19
+        gameBodyHeight: 40
+        referenceBodyHeight: 324.75
+        registration:
+          managementId: sprite.monster.field-rabbit.attack.v2.source
+          sha256: 41e9726a2fec157c7e20a37285bde94061871866b50f4016cbf0b8235b8e4bf6
+          source:
+            repository: openai-playground
+          version: v2-edit-2026-12-13_22-57-54-260843d8-edit-2026-12-14_15-27-24-8b0f53a6
+        source: openai-playground
+      - 61b927f84ecaabfb2e96dd8389f223eff595591b89edd1263b5376238445adb1
+      - b05d08639deefa1288e0e6f5688b58b32a3a9238d41b1e160fdba13884a35658
+      - 6
+      - false
+    - - monster.field-rabbit.attack
       - v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6
       - sprite.monster.field-rabbit.attack.v2.image
       - v2-edit-2026-12-13_22-57-54-260843d8-edit-2026-12-14_15-27-24-8b0f53a6
@@ -999,18 +1163,32 @@ registrations:
     repository: slime-workflow
   version: rabbit-idle-eight-frames-v2-6fps
 - managementId: sprite.monster.field-rabbit.attack.v1.animation
-  path: assets/sprites/monsters/registered/field-rabbit/attack-v1/sheet.animation.json
+  sheet:
+  - monster.field-rabbit.attack
+  - v1
+  source:
+    repository: openai-playground
+  version: v1
+- managementId: sprite.monster.field-rabbit.attack.v1.animation
+  path: assets/sprites/monsters/history/field-rabbit/attack-v1/sheet.animation.json
   sha256: 632174223aa847e28ed7cd52889ffbd06aff06b40359d3487de5619c0d2479ac
   source:
     lifecycle_status: retired
+    original_path: assets/sprites/monsters/registered/field-rabbit/attack-v1/sheet.animation.json
     repository: openai-playground
     retirement_reason: 사용자 요청으로 다른 토끼 공격 시트를 채택하고 이 시트를 삭제
   version: v1-edit-2026-12-13_21-19-13-aa9261ed-edit-2026-12-13_21-19-45-6490925d
+- image: original
+  managementId: sprite.monster.field-rabbit.attack.v1.image
+  source:
+    repository: openai-playground
+  version: v1
 - managementId: sprite.monster.field-rabbit.attack.v1.image
-  path: assets/sprites/monsters/registered/field-rabbit/attack-v1/sheet.png
+  path: assets/sprites/monsters/history/field-rabbit/attack-v1/sheet.png
   sha256: 796788e9e1eac13d799e08bcf31406fc8c6002f27e07589c3cebac115e47ccff
   source:
     lifecycle_status: retired
+    original_path: assets/sprites/monsters/registered/field-rabbit/attack-v1/sheet.png
     repository: openai-playground
     retirement_reason: 사용자 요청으로 다른 토끼 공격 시트를 채택하고 이 시트를 삭제
   version: v1-edit-2026-12-13_21-19-13-aa9261ed-edit-2026-12-13_21-19-45-6490925d
@@ -1027,11 +1205,13 @@ registrations:
   - monster.field-rabbit.attack
   - v2.edit-2026-12-13_22-57-54-260843d8.edit-2026-12-14_15-27-24-8b0f53a6
   source:
+    lifecycle_status: retired
     repository: openai-playground
   version: v2-edit-2026-12-13_22-57-54-260843d8-edit-2026-12-14_15-27-24-8b0f53a6
 - image: original
   managementId: sprite.monster.field-rabbit.attack.v2.image
   source:
+    lifecycle_status: retired
     repository: openai-playground
   version: v2-edit-2026-12-13_22-57-54-260843d8-edit-2026-12-14_15-27-24-8b0f53a6
 - managementId: sprite.monster.field-rabbit.hurt.v1.animation

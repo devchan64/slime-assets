@@ -71,6 +71,13 @@ image_versions:
       - 990
       - 768
       - /registered-assets/assets/characters/raon/animations/ready/ready-v1.png
+    - - sprite.image.characters.raon.walk-cycle.v1
+      - v1
+      - assets/characters/raon/animations/walk/walk-cycle-v1.png
+      - 813af6591dfede2d2ca631ac26a2bb7e47bf1abde2400ef45ff90a7860daaa19
+      - 595
+      - 512
+      - /registered-assets/assets/characters/raon/animations/walk/walk-cycle-v1.png
     - - sprite.image.characters.raon.walk.v1
       - v1
       - assets/characters/raon/animations/walk/walk-v1.png
@@ -145,8 +152,8 @@ sprite_action_bindings:
     - - raon
       - story
       - walk
-      - character.raon.walk
-      - v2.edit-2026-12-19_08-36-37-1009aa7d
+      - character.raon.walk-cycle
+      - v1
       - walk.down_right
       - 6
       - '245.05511811023624'
@@ -1241,6 +1248,66 @@ sprite_clip_frames:
       - 9
       - frame.9
       - 167
+    - - character.raon.walk-cycle
+      - v1
+      - walk.down_right
+      - 0
+      - frame.0
+      - 167
+    - - character.raon.walk-cycle
+      - v1
+      - walk.down_right
+      - 1
+      - frame.1
+      - 166
+    - - character.raon.walk-cycle
+      - v1
+      - walk.down_right
+      - 2
+      - frame.2
+      - 167
+    - - character.raon.walk-cycle
+      - v1
+      - walk.down_right
+      - 3
+      - frame.3
+      - 167
+    - - character.raon.walk-cycle
+      - v1
+      - walk.down_right
+      - 4
+      - frame.4
+      - 166
+    - - character.raon.walk-cycle
+      - v1
+      - walk.down_right
+      - 5
+      - frame.5
+      - 167
+    - - character.raon.walk-cycle
+      - v1
+      - walk.down_right
+      - 6
+      - frame.6
+      - 167
+    - - character.raon.walk-cycle
+      - v1
+      - walk.down_right
+      - 7
+      - frame.7
+      - 166
+    - - character.raon.walk-cycle
+      - v1
+      - walk.down_right
+      - 8
+      - frame.8
+      - 167
+    - - character.raon.walk-cycle
+      - v1
+      - walk.down_right
+      - 9
+      - frame.9
+      - 167
 sprite_clips:
   columns:
     - animation_id
@@ -1358,6 +1425,14 @@ sprite_clips:
       - null
     - - character.raon.walk
       - v2.edit-2026-12-19_08-36-37-1009aa7d
+      - walk.down_right
+      - 0
+      - walk
+      - down_right
+      - true
+      - null
+    - - character.raon.walk-cycle
+      - v1
       - walk.down_right
       - 0
       - walk
@@ -3117,6 +3192,106 @@ sprite_frames:
       - 256
       - '59'
       - '253.00787401574803'
+    - - character.raon.walk-cycle
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 119
+      - 256
+      - '59'
+      - '253.00787401574803'
+    - - character.raon.walk-cycle
+      - v1
+      - frame.1
+      - 1
+      - 119
+      - 0
+      - 119
+      - 256
+      - '59'
+      - '253.00787401574803'
+    - - character.raon.walk-cycle
+      - v1
+      - frame.2
+      - 2
+      - 238
+      - 0
+      - 119
+      - 256
+      - '59'
+      - '253.00787401574803'
+    - - character.raon.walk-cycle
+      - v1
+      - frame.3
+      - 3
+      - 357
+      - 0
+      - 119
+      - 256
+      - '59'
+      - '253.00787401574803'
+    - - character.raon.walk-cycle
+      - v1
+      - frame.4
+      - 4
+      - 476
+      - 0
+      - 119
+      - 256
+      - '59'
+      - '253.00787401574803'
+    - - character.raon.walk-cycle
+      - v1
+      - frame.5
+      - 5
+      - 0
+      - 256
+      - 119
+      - 256
+      - '59'
+      - '253.00787401574803'
+    - - character.raon.walk-cycle
+      - v1
+      - frame.6
+      - 6
+      - 119
+      - 256
+      - 119
+      - 256
+      - '59'
+      - '253.00787401574803'
+    - - character.raon.walk-cycle
+      - v1
+      - frame.7
+      - 7
+      - 238
+      - 256
+      - 119
+      - 256
+      - '59'
+      - '253.00787401574803'
+    - - character.raon.walk-cycle
+      - v1
+      - frame.8
+      - 8
+      - 357
+      - 256
+      - 119
+      - 256
+      - '59'
+      - '253.00787401574803'
+    - - character.raon.walk-cycle
+      - v1
+      - frame.9
+      - 9
+      - 476
+      - 256
+      - 119
+      - 256
+      - '59'
+      - '253.00787401574803'
 sprite_markers:
   columns:
     - animation_id
@@ -3473,6 +3648,32 @@ sprite_sheet_versions:
       - c6007be859379b0b5ea712666febffb51ae525af7d09dae0742b64dbbd2ee7b4
       - 6
       - true
+    - - character.raon.walk-cycle
+      - v1
+      - sprite.image.characters.raon.walk-cycle.v1
+      - v1
+      - assets/characters/raon/animations/walk/walk-cycle-v1.animation.json
+      - expectedBinding:
+        - raon
+        - story
+        - walk
+        - character.raon.walk
+        - v1
+        - walk.down_right
+        - 12
+        - '247'
+        - '1'
+        - null
+        referenceBodyHeight: 245.05511811023624
+        replaceBinding:
+        - raon
+        - story
+        - walk
+        source: slime-workflow
+      - 6faefe371711669a8273c00a435d65eec1d7cb576f30f3b6e0755528a70e6b21
+      - c6007be859379b0b5ea712666febffb51ae525af7d09dae0742b64dbbd2ee7b4
+      - 6
+      - true
 registrations:
 - managementId: sprite.animation.characters.raon.attack.v1
   sheet:
@@ -3506,11 +3707,19 @@ registrations:
   source:
     repository: slime-workflow-2026-12-19_15-10-32-aa47bb82
   version: v1-edit-2026-12-19_16-42-26-2d40986e
+- managementId: sprite.animation.characters.raon.walk-cycle.v1
+  sheet:
+  - character.raon.walk-cycle
+  - v1
+  source:
+    repository: slime-workflow
+  version: v1
 - managementId: sprite.animation.characters.raon.walk.v1
   sheet:
   - character.raon.walk
   - v1.edit-2026-12-18_22-06-38-32aedfaa
   source:
+    lifecycle_status: retired
     operation: 라온 걷기 20프레임 루프와 팔 사이 마스크 보정, 64색 투명 시트 채택 · 2026-12-18_21-24-48-58847ad7
     repository: slime-workflow
   version: v1-edit-2026-12-18_22-06-38-32aedfaa
@@ -3519,6 +3728,7 @@ registrations:
   - character.raon.walk
   - v2.edit-2026-12-19_08-36-37-1009aa7d
   source:
+    lifecycle_status: retired
     repository: slime-workflow
   version: v2-edit-2026-12-19_08-36-37-1009aa7d
 - image: original
@@ -3545,14 +3755,21 @@ registrations:
   source:
     repository: slime-workflow-2026-12-19_15-10-32-aa47bb82
   version: v1-edit-2026-12-19_16-42-26-2d40986e
+- image: original
+  managementId: sprite.image.characters.raon.walk-cycle.v1
+  source:
+    repository: slime-workflow
+  version: v1
 - image: dimensions
   managementId: sprite.image.characters.raon.walk.v1
   source:
+    lifecycle_status: retired
     operation: 라온 걷기 20프레임 루프와 팔 사이 마스크 보정, 64색 투명 시트 채택 · 2026-12-18_21-24-48-58847ad7
     repository: slime-workflow
   version: v1-edit-2026-12-18_22-06-38-32aedfaa
 - image: original
   managementId: sprite.image.characters.raon.walk.v2
   source:
+    lifecycle_status: retired
     repository: slime-workflow
   version: v2-edit-2026-12-19_08-36-37-1009aa7d

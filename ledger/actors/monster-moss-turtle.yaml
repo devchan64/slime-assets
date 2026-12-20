@@ -15,6 +15,13 @@ image_versions:
       - 1774
       - 887
       - /registered-assets/assets/sprites/monsters/standing-v1/down-left-v1/moss-turtle-idle-v1.png
+    - - sprite.monster.moss-turtle.attack.v1.image
+      - v1
+      - assets/sprites/monsters/registered/moss-turtle/attack-v1/sheet.png
+      - 9218d08b186ebbf52fc8798eb1416142eeddaac24907f2ef16b4d97c6a16bdbf
+      - 1824
+      - 749
+      - /registered-assets/assets/sprites/monsters/registered/moss-turtle/attack-v1/sheet.png
     - - sprite.monster.moss-turtle.attack.v3.image
       - v3-edit-2026-12-13_22-32-35-67487276-edit-2026-12-14_15-27-43-f1869a42
       - assets/sprites/monsters/registered/moss-turtle/attack-v3/sheet.png
@@ -60,7 +67,7 @@ sprite_action_bindings:
       - battle
       - attack
       - monster.moss-turtle.attack
-      - v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42
+      - v1
       - attack.down_left
       - null
       - '274.5'
@@ -105,6 +112,54 @@ sprite_clip_frames:
     - frame_id
     - duration_ms
   rows:
+    - - monster.moss-turtle.attack
+      - v1
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.moss-turtle.attack
+      - v1
+      - attack.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.moss-turtle.attack
+      - v1
+      - attack.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.moss-turtle.attack
+      - v1
+      - attack.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.moss-turtle.attack
+      - v1
+      - attack.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.moss-turtle.attack
+      - v1
+      - attack.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.moss-turtle.attack
+      - v1
+      - attack.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.moss-turtle.attack
+      - v1
+      - attack.down_left
+      - 7
+      - frame.7
+      - 166
     - - monster.moss-turtle.attack
       - v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42
       - attack.down_left
@@ -357,6 +412,14 @@ sprite_clips:
     - next_clip_id
   rows:
     - - monster.moss-turtle.attack
+      - v1
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
+    - - monster.moss-turtle.attack
       - v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42
       - attack.down_left
       - 0
@@ -409,6 +472,86 @@ sprite_frames:
     - anchor_x
     - anchor_y
   rows:
+    - - monster.moss-turtle.attack
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 426
+      - 366
+      - '236'
+      - '345'
+    - - monster.moss-turtle.attack
+      - v1
+      - frame.1
+      - 1
+      - 426
+      - 0
+      - 432
+      - 344
+      - '239'
+      - '322'
+    - - monster.moss-turtle.attack
+      - v1
+      - frame.2
+      - 2
+      - 858
+      - 0
+      - 408
+      - 382
+      - '227'
+      - '360'
+    - - monster.moss-turtle.attack
+      - v1
+      - frame.3
+      - 3
+      - 1266
+      - 0
+      - 495
+      - 363
+      - '270'
+      - '341'
+    - - monster.moss-turtle.attack
+      - v1
+      - frame.4
+      - 4
+      - 0
+      - 382
+      - 499
+      - 339
+      - '272'
+      - '317'
+    - - monster.moss-turtle.attack
+      - v1
+      - frame.5
+      - 5
+      - 499
+      - 382
+      - 461
+      - 361
+      - '253'
+      - '340'
+    - - monster.moss-turtle.attack
+      - v1
+      - frame.6
+      - 6
+      - 960
+      - 382
+      - 436
+      - 366
+      - '241'
+      - '344'
+    - - monster.moss-turtle.attack
+      - v1
+      - frame.7
+      - 7
+      - 1396
+      - 382
+      - 428
+      - 367
+      - '237'
+      - '346'
     - - monster.moss-turtle.attack
       - v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42
       - frame.0
@@ -847,6 +990,24 @@ sprite_sheet_versions:
     - has_markers
   rows:
     - - monster.moss-turtle.attack
+      - v1
+      - sprite.monster.moss-turtle.attack.v1.image
+      - v1
+      - assets/sprites/monsters/registered/moss-turtle/attack-v1/sheet.animation.json
+      - gameBodyHeight: 40
+        referenceBodyHeight: 300.75
+        registration:
+          managementId: sprite.monster.moss-turtle.attack.v3.source
+          sha256: 88517ce6ddc2617befb2481d186a0f953612f83527a48611e64c197d0576cf84
+          source:
+            repository: openai-playground
+          version: v3-edit-2026-12-13_22-32-35-67487276-edit-2026-12-14_15-27-43-f1869a42
+        source: openai-playground
+      - 9001861b9e92fb38b48315091ac368396d10783b15f6ef3d518077bc457c26ae
+      - aa25b3b449dff9d56cfc68d75a86e0c854d394181caa79b001e3b84fe8a9dd0d
+      - 6
+      - false
+    - - monster.moss-turtle.attack
       - v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42
       - sprite.monster.moss-turtle.attack.v3.image
       - v3-edit-2026-12-13_22-32-35-67487276-edit-2026-12-14_15-27-43-f1869a42
@@ -962,16 +1123,30 @@ registrations:
     playback_fps: 6
     repository: slime-workflow
   version: v1-6fps
+- managementId: sprite.monster.moss-turtle.attack.v1.animation
+  sheet:
+  - monster.moss-turtle.attack
+  - v1
+  source:
+    repository: openai-playground
+  version: v1
+- image: original
+  managementId: sprite.monster.moss-turtle.attack.v1.image
+  source:
+    repository: openai-playground
+  version: v1
 - managementId: sprite.monster.moss-turtle.attack.v3.animation
   sheet:
   - monster.moss-turtle.attack
   - v3.edit-2026-12-13_22-32-35-67487276.edit-2026-12-14_15-27-43-f1869a42
   source:
+    lifecycle_status: retired
     repository: openai-playground
   version: v3-edit-2026-12-13_22-32-35-67487276-edit-2026-12-14_15-27-43-f1869a42
 - image: original
   managementId: sprite.monster.moss-turtle.attack.v3.image
   source:
+    lifecycle_status: retired
     repository: openai-playground
   version: v3-edit-2026-12-13_22-32-35-67487276-edit-2026-12-14_15-27-43-f1869a42
 - managementId: sprite.monster.moss-turtle.hurt.v1.animation

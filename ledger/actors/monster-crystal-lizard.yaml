@@ -15,6 +15,13 @@ image_versions:
       - 1774
       - 887
       - /registered-assets/assets/sprites/monsters/standing-v1/down-left-v1/crystal-lizard-idle-v1.png
+    - - sprite.monster.crystal-lizard.attack.v1.image
+      - v1
+      - assets/sprites/monsters/registered/crystal-lizard/attack-v1/sheet.png
+      - cf7a026c7e70eeb08c1973c00a6e71b1022e7dea24c4763e4d6e1afe1afe9ffe
+      - 2026
+      - 669
+      - /registered-assets/assets/sprites/monsters/registered/crystal-lizard/attack-v1/sheet.png
     - - sprite.monster.crystal-lizard.attack.v3.image
       - v3
       - assets/sprites/monsters/registered/crystal-lizard/attack-v3/sheet.png
@@ -60,7 +67,7 @@ sprite_action_bindings:
       - battle
       - attack
       - monster.crystal-lizard.attack
-      - v3
+      - v1
       - attack.down_left
       - null
       - '250.5'
@@ -105,6 +112,54 @@ sprite_clip_frames:
     - frame_id
     - duration_ms
   rows:
+    - - monster.crystal-lizard.attack
+      - v1
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.crystal-lizard.attack
+      - v1
+      - attack.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.crystal-lizard.attack
+      - v1
+      - attack.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.crystal-lizard.attack
+      - v1
+      - attack.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.crystal-lizard.attack
+      - v1
+      - attack.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.crystal-lizard.attack
+      - v1
+      - attack.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.crystal-lizard.attack
+      - v1
+      - attack.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.crystal-lizard.attack
+      - v1
+      - attack.down_left
+      - 7
+      - frame.7
+      - 166
     - - monster.crystal-lizard.attack
       - v3
       - attack.down_left
@@ -357,6 +412,14 @@ sprite_clips:
     - next_clip_id
   rows:
     - - monster.crystal-lizard.attack
+      - v1
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
+    - - monster.crystal-lizard.attack
       - v3
       - attack.down_left
       - 0
@@ -409,6 +472,86 @@ sprite_frames:
     - anchor_x
     - anchor_y
   rows:
+    - - monster.crystal-lizard.attack
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 480
+      - 334
+      - '240'
+      - '313'
+    - - monster.crystal-lizard.attack
+      - v1
+      - frame.1
+      - 1
+      - 480
+      - 0
+      - 487
+      - 310
+      - '243'
+      - '289'
+    - - monster.crystal-lizard.attack
+      - v1
+      - frame.2
+      - 2
+      - 967
+      - 0
+      - 523
+      - 333
+      - '261'
+      - '312'
+    - - monster.crystal-lizard.attack
+      - v1
+      - frame.3
+      - 3
+      - 1490
+      - 0
+      - 528
+      - 304
+      - '264'
+      - '283'
+    - - monster.crystal-lizard.attack
+      - v1
+      - frame.4
+      - 4
+      - 0
+      - 334
+      - 516
+      - 313
+      - '258'
+      - '292'
+    - - monster.crystal-lizard.attack
+      - v1
+      - frame.5
+      - 5
+      - 516
+      - 334
+      - 491
+      - 323
+      - '245'
+      - '302'
+    - - monster.crystal-lizard.attack
+      - v1
+      - frame.6
+      - 6
+      - 1007
+      - 334
+      - 529
+      - 327
+      - '264'
+      - '306'
+    - - monster.crystal-lizard.attack
+      - v1
+      - frame.7
+      - 7
+      - 1536
+      - 334
+      - 490
+      - 335
+      - '245'
+      - '314'
     - - monster.crystal-lizard.attack
       - v3
       - frame.0
@@ -847,6 +990,24 @@ sprite_sheet_versions:
     - has_markers
   rows:
     - - monster.crystal-lizard.attack
+      - v1
+      - sprite.monster.crystal-lizard.attack.v1.image
+      - v1
+      - assets/sprites/monsters/registered/crystal-lizard/attack-v1/sheet.animation.json
+      - gameBodyHeight: 80
+        referenceBodyHeight: 267.0
+        registration:
+          managementId: sprite.monster.crystal-lizard.attack.v3.source
+          sha256: 30a3cd0ac255d432513cde4040781ff4d13926ed6c0384b1be57e46b6bbddca9
+          source:
+            repository: openai-playground
+          version: v3
+        source: openai-playground
+      - 455fde356fc08d3bed48e1212c3ed790834b0d63700a4e428894c3e1b17f5688
+      - 62727a733a1830823c127ee24c31e7f5aed35e9bc3c0639e4f0a0cd06d29ebea
+      - 6
+      - false
+    - - monster.crystal-lizard.attack
       - v3
       - sprite.monster.crystal-lizard.attack.v3.image
       - v3
@@ -975,16 +1136,30 @@ registrations:
     referenceSha256: c861b39880cb621fbd1312be0a085583633d6c36e98757ed1183a165e09ffe82
     repository: slime-workflow
   version: crystal-lizard-idle-v1-eight-frames-v2-6fps
+- managementId: sprite.monster.crystal-lizard.attack.v1.animation
+  sheet:
+  - monster.crystal-lizard.attack
+  - v1
+  source:
+    repository: openai-playground
+  version: v1
+- image: original
+  managementId: sprite.monster.crystal-lizard.attack.v1.image
+  source:
+    repository: openai-playground
+  version: v1
 - managementId: sprite.monster.crystal-lizard.attack.v3.animation
   sheet:
   - monster.crystal-lizard.attack
   - v3
   source:
+    lifecycle_status: retired
     repository: openai-playground
   version: v3
 - image: original
   managementId: sprite.monster.crystal-lizard.attack.v3.image
   source:
+    lifecycle_status: retired
     repository: openai-playground
   version: v3
 - managementId: sprite.monster.crystal-lizard.hurt.v1.animation

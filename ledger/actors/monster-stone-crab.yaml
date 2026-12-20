@@ -15,6 +15,13 @@ image_versions:
       - 1774
       - 887
       - /registered-assets/assets/sprites/monsters/standing-v1/down-left-v1/stone-crab-idle-v1.png
+    - - sprite.monster.stone-crab.attack.battle.v1.image
+      - v1
+      - assets/sprites/monsters/registered/stone-crab/attack-v1/sheet.png
+      - 5aaa528394dfff111ca36c006d385ea32b926cb98badce78f8eae38a91ee5ed8
+      - 2164
+      - 617
+      - /registered-assets/assets/sprites/monsters/registered/stone-crab/attack-v1/sheet.png
     - - sprite.monster.stone-crab.attack.v2.image
       - v2-edit-2026-12-13_22-19-52-8057008e-edit-2026-12-14_15-28-09-d56a6a7f
       - assets/sprites/monsters/registered/stone-crab/attack-v2/sheet.png
@@ -60,7 +67,7 @@ sprite_action_bindings:
       - battle
       - attack
       - monster.stone-crab.attack
-      - v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f
+      - v1
       - attack.down_left
       - null
       - '232.5'
@@ -105,6 +112,54 @@ sprite_clip_frames:
     - frame_id
     - duration_ms
   rows:
+    - - monster.stone-crab.attack
+      - v1
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.stone-crab.attack
+      - v1
+      - attack.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.stone-crab.attack
+      - v1
+      - attack.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.stone-crab.attack
+      - v1
+      - attack.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.stone-crab.attack
+      - v1
+      - attack.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.stone-crab.attack
+      - v1
+      - attack.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.stone-crab.attack
+      - v1
+      - attack.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.stone-crab.attack
+      - v1
+      - attack.down_left
+      - 7
+      - frame.7
+      - 166
     - - monster.stone-crab.attack
       - v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f
       - attack.down_left
@@ -357,6 +412,14 @@ sprite_clips:
     - next_clip_id
   rows:
     - - monster.stone-crab.attack
+      - v1
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
+    - - monster.stone-crab.attack
       - v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f
       - attack.down_left
       - 0
@@ -409,6 +472,86 @@ sprite_frames:
     - anchor_x
     - anchor_y
   rows:
+    - - monster.stone-crab.attack
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 541
+      - 310
+      - '289'
+      - '289'
+    - - monster.stone-crab.attack
+      - v1
+      - frame.1
+      - 1
+      - 541
+      - 0
+      - 541
+      - 310
+      - '289'
+      - '289'
+    - - monster.stone-crab.attack
+      - v1
+      - frame.2
+      - 2
+      - 1082
+      - 0
+      - 541
+      - 310
+      - '289'
+      - '289'
+    - - monster.stone-crab.attack
+      - v1
+      - frame.3
+      - 3
+      - 1623
+      - 0
+      - 541
+      - 310
+      - '289'
+      - '288'
+    - - monster.stone-crab.attack
+      - v1
+      - frame.4
+      - 4
+      - 0
+      - 310
+      - 541
+      - 307
+      - '289'
+      - '285'
+    - - monster.stone-crab.attack
+      - v1
+      - frame.5
+      - 5
+      - 541
+      - 310
+      - 541
+      - 307
+      - '289'
+      - '286'
+    - - monster.stone-crab.attack
+      - v1
+      - frame.6
+      - 6
+      - 1082
+      - 310
+      - 541
+      - 307
+      - '289'
+      - '285'
+    - - monster.stone-crab.attack
+      - v1
+      - frame.7
+      - 7
+      - 1623
+      - 310
+      - 541
+      - 307
+      - '289'
+      - '286'
     - - monster.stone-crab.attack
       - v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f
       - frame.0
@@ -847,6 +990,24 @@ sprite_sheet_versions:
     - has_markers
   rows:
     - - monster.stone-crab.attack
+      - v1
+      - sprite.monster.stone-crab.attack.battle.v1.image
+      - v1
+      - assets/sprites/monsters/registered/stone-crab/attack-v1/sheet.animation.json
+      - gameBodyHeight: 40
+        referenceBodyHeight: 256.5
+        registration:
+          managementId: sprite.monster.stone-crab.attack.v2.source
+          sha256: e5f6a637ac975e3fc178e460b5b70ba454cd38165d59432f3a0b3dfa19a3ef3e
+          source:
+            repository: openai-playground
+          version: v2-edit-2026-12-13_22-19-52-8057008e-edit-2026-12-14_15-28-09-d56a6a7f
+        source: openai-playground
+      - 5f0149551c093b3f0a117ffb6f82dafcb53d0374efd4e2bb32a6f8a8e66cddb3
+      - 129b9bd15e84e91938a35e7c91add13e2480b4e4822f57281ff6699ad71f3ce5
+      - 6
+      - false
+    - - monster.stone-crab.attack
       - v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f
       - sprite.monster.stone-crab.attack.v2.image
       - v2-edit-2026-12-13_22-19-52-8057008e-edit-2026-12-14_15-28-09-d56a6a7f
@@ -997,19 +1158,33 @@ registrations:
     referenceSha256: 1ba301e88e9f73435a8c49658f039fb010e56c3779393ddda10bc31a2bced39e
     repository: slime-workflow
   version: stone-crab-idle-v1-eight-frames-v2-6fps
+- managementId: sprite.monster.stone-crab.attack.battle.v1.animation
+  sheet:
+  - monster.stone-crab.attack
+  - v1
+  source:
+    repository: openai-playground
+  version: v1
+- image: original
+  managementId: sprite.monster.stone-crab.attack.battle.v1.image
+  source:
+    repository: openai-playground
+  version: v1
 - managementId: sprite.monster.stone-crab.attack.v1.animation
-  path: assets/sprites/monsters/registered/stone-crab/attack-v1/sheet.animation.json
+  path: assets/sprites/monsters/history/stone-crab/attack-v1/sheet.animation.json
   sha256: 3524cb33859e386fa0d2864bac3ea4bd5bb1330c39ee590e0c4c0c352b45b604
   source:
     lifecycle_status: retired
+    original_path: assets/sprites/monsters/registered/stone-crab/attack-v1/sheet.animation.json
     repository: openai-playground
     retirement_reason: 사용자 요청으로 측면 공격 시트를 새로 채택하고 기존 시트 삭제
   version: v1
 - managementId: sprite.monster.stone-crab.attack.v1.image
-  path: assets/sprites/monsters/registered/stone-crab/attack-v1/sheet.png
+  path: assets/sprites/monsters/history/stone-crab/attack-v1/sheet.png
   sha256: 5657c8cfcc5e4bbb63e3f8fe5f8f850ee847c4d1f84a2c8a0a38d3b407d10207
   source:
     lifecycle_status: retired
+    original_path: assets/sprites/monsters/registered/stone-crab/attack-v1/sheet.png
     repository: openai-playground
     retirement_reason: 사용자 요청으로 측면 공격 시트를 새로 채택하고 기존 시트 삭제
   version: v1
@@ -1026,11 +1201,13 @@ registrations:
   - monster.stone-crab.attack
   - v2.edit-2026-12-13_22-19-52-8057008e.edit-2026-12-14_15-28-09-d56a6a7f
   source:
+    lifecycle_status: retired
     repository: openai-playground
   version: v2-edit-2026-12-13_22-19-52-8057008e-edit-2026-12-14_15-28-09-d56a6a7f
 - image: original
   managementId: sprite.monster.stone-crab.attack.v2.image
   source:
+    lifecycle_status: retired
     repository: openai-playground
   version: v2-edit-2026-12-13_22-19-52-8057008e-edit-2026-12-14_15-28-09-d56a6a7f
 - managementId: sprite.monster.stone-crab.hurt.v1.animation

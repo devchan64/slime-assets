@@ -248,7 +248,7 @@ rows:
       columns: 4
       frames: 8
       id: lake-fog-v1
-      image: assets/sprites/effects/terrain/lake-fog-sheet-v2.png
+      image: assets/sprites/effects/terrain/lake-fog-loop-sheet-v1.png
       name: 호수 안개
       renderer: fog
       rows: 2
@@ -302,16 +302,16 @@ rows:
       name: 나방 무리
       renderer: swarm
       rows: 2
-  - - safe-barrier-aura-v2
+  - - safe-barrier-aura-v1
     - columns: 4
       frames: 8
-      id: safe-barrier-aura-v2
-      image: assets/sprites/effects/safe-barrier/safe-barrier-aura-v2-source.png
+      id: safe-barrier-aura-v1
+      image: assets/sprites/effects/safe-barrier/safe-barrier-aura-loop-v1-source.png
       name: 결계탑 오라
       renderer: safe-barrier-aura
       rows: 2
-  - - waypoint-guide-v4
-    - animation: assets/sprites/effects/waypoint/waypoint-guide-v4.animation.json
+  - - waypoint-guide-v1
+    - animation: assets/sprites/effects/waypoint/waypoint-guide-v1.animation.json
       animationData:
         animationId: scenery.waypoint.guide
         clips:
@@ -414,27 +414,37 @@ rows:
         sheet:
           height: 887
           width: 1774
-        version: '4'
+        version: '1'
       columns: 4
       frames: 8
-      id: waypoint-guide-v4
-      image: assets/sprites/effects/waypoint/waypoint-guide-v4.png
+      id: waypoint-guide-v1
+      image: assets/sprites/effects/waypoint/waypoint-guide-v1.png
       name: 웨이포인트 안내
       renderer: waypoint-animation
       rows: 2
 registrations:
-- effect: waypoint-guide-v4
+- effect: waypoint-guide-v1
   managementId: animation.scenery.waypoint-guide
   source:
     artifact: waypoint-droplet-ring-8-frame-candidate.png
     operation: 사용자가 선택한 8프레임 원본 및 프레임 좌표 등록
     repository: codex-imagegen
+  version: v1
+- managementId: animation.scenery.waypoint-guide
+  path: assets/sprites/effects/waypoint/waypoint-guide-v4.animation.json
+  sha256: 95df6a0c56cd661cc708bac94bf63a3d70dde17501b92b3fefcbef49061b1aa1
+  source:
+    artifact: waypoint-droplet-ring-8-frame-candidate.png
+    lifecycle_status: retired
+    operation: 사용자가 선택한 8프레임 원본 및 프레임 좌표 등록
+    repository: codex-imagegen
   version: v4
 - managementId: catalog.effects
   path: assets/sprites/effects/catalog.yaml
-  sha256: 29c42ead05c92b15d82b729d433459a71da1b6a8ff8eaeb9cdfd142587966118
+  sha256: 38f68272931b1594dbe9d7c2bd824016eff59515729949778f0c1d4007c2c521
   source:
     operation: 웨이포인트·결계탑 오라를 빌보드와 분리
+    previous_sha256: 29c42ead05c92b15d82b729d433459a71da1b6a8ff8eaeb9cdfd142587966118
   version: v1
 - height: 1254
   managementId: image.effects.battle.healing-v1
@@ -529,6 +539,7 @@ registrations:
   sha256: 11540dbeba073140fc427826cc434d1f77492b92cf23ddb365d1a80d0a186a1e
   source:
     artifact: exec-48f2920f-f688-4997-be98-aa9070ee1175.png
+    lifecycle_status: retired
     processing: 4x2 8프레임 수직 오러 벽; 표시 높이와 불투명도는 공용 렌더러 프로필에서 관리
     repository: codex-imagegen
   version: source-v2
@@ -547,10 +558,31 @@ registrations:
   path: assets/sprites/effects/terrain/lake-fog-sheet-v2.png
   sha256: f0c85c42282e6467a5e01d60d53d57381660aa18312c6ad70a779efd37d15a91
   source:
+    lifecycle_status: retired
     operation: ImageGen 안개 시트 재생성 · 프레임 여백 보정
     repository: slime-workflow
   version: v2
   width: 1774
+- height: 887
+  managementId: image.effects.lake-fog.loop
+  path: assets/sprites/effects/terrain/lake-fog-loop-sheet-v1.png
+  sha256: f0c85c42282e6467a5e01d60d53d57381660aa18312c6ad70a779efd37d15a91
+  source:
+    operation: ImageGen 안개 시트 재생성 · 프레임 여백 보정
+    repository: slime-workflow
+  version: v1
+  width: 1774
+- height: 222
+  managementId: image.effects.safe-barrier-aura.loop
+  name: 타워 안전지대 연속 오러 벽 시트
+  path: assets/sprites/effects/safe-barrier/safe-barrier-aura-loop-v1-source.png
+  sha256: 11540dbeba073140fc427826cc434d1f77492b92cf23ddb365d1a80d0a186a1e
+  source:
+    artifact: exec-48f2920f-f688-4997-be98-aa9070ee1175.png
+    processing: 4x2 8프레임 수직 오러 벽; 표시 높이와 불투명도는 공용 렌더러 프로필에서 관리
+    repository: codex-imagegen
+  version: v1
+  width: 444
 - height: 887
   managementId: image.effects.terrain.firefly-swarm-v1
   name: 반딧불 무리 8프레임 시트
@@ -636,6 +668,16 @@ registrations:
     repository: slime-workflow
   version: source-v1
   width: 1774
+- height: 887
+  managementId: image.effects.waypoint-guide.loop
+  path: assets/sprites/effects/waypoint/waypoint-guide-v1.png
+  sha256: f22883719e1b1b084984be21ad76af203851681bdef3000032ca312a929c59fc
+  source:
+    artifact: waypoint-droplet-ring-8-frame-candidate.png
+    operation: 사용자가 선택한 8프레임 원본 및 프레임 좌표 등록
+    repository: codex-imagegen
+  version: v1
+  width: 1774
 - height: 112
   managementId: image.field-route.dandelion-drift
   path: assets/sprites/effects/field-route/dandelion-drift-v1.webp
@@ -687,6 +729,7 @@ registrations:
   sha256: f22883719e1b1b084984be21ad76af203851681bdef3000032ca312a929c59fc
   source:
     artifact: waypoint-droplet-ring-8-frame-candidate.png
+    lifecycle_status: retired
     operation: 사용자가 선택한 8프레임 원본 및 프레임 좌표 등록
     repository: codex-imagegen
   version: v4
