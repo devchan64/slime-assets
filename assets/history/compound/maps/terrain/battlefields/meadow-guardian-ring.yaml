@@ -1,0 +1,117 @@
+managementId: config.terrain.battlefields.meadow-guardian-ring
+data:
+  terrainMovementVersion: 2
+  columns: 12
+  rows: 12
+  elevations:
+  - '000000000000'
+  - '000111110000'
+  - '001111111100'
+  - '011111111110'
+  - '001111111110'
+  - '001111111110'
+  - '001111111110'
+  - '011111111110'
+  - '011111111100'
+  - '011111111100'
+  - '001111111000'
+  - '000111110000'
+  name: 고목 수호자의 터
+  description: 고목 수호자가 머무는 초원 공터. 그루터기와 수풀, 돌 사이로 길이 이어진다.
+  terrain:
+  - ffggggHffggg
+  - gggggfHggggg
+  - gggfyggtggff
+  - gffgggHgffgg
+  - HHHHHHHHHHHH
+  - ggggffgggggf
+  - ggffgggggffg
+  - ffggggggfggg
+  - ggggtffbgggg
+  - gggffgggggff
+  - gggffgggggff
+  - gggffgggggff
+  allySpawns:
+  - - 1
+    - 3
+  - - 1
+    - 4
+  - - 1
+    - 5
+  - - 1
+    - 6
+  enemySpawns:
+  - - 10
+    - 8
+  - - 10
+    - 7
+  - - 10
+    - 6
+  - - 10
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: guardian-obstacle-1
+    kind: decoration
+    position:
+      column: 4
+      row: 2
+    textureKey: old-stump-v1
+    role: obstacle
+    blockedCells:
+    - - 4
+      - 2
+  - id: guardian-obstacle-2
+    kind: decoration
+    position:
+      column: 7
+      row: 2
+    textureKey: orchard-chunky-shrub-v1
+    role: obstacle
+    blockedCells:
+    - - 7
+      - 2
+  - id: guardian-obstacle-3
+    kind: decoration
+    position:
+      column: 4
+      row: 8
+    textureKey: berry-shrub-v1
+    role: obstacle
+    blockedCells:
+    - - 4
+      - 8
+  - id: guardian-obstacle-4
+    kind: decoration
+    position:
+      column: 7
+      row: 8
+    textureKey: field-mill-ridge-weathered-stones-4-v1
+    role: obstacle
+    blockedCells:
+    - - 7
+      - 8
+  - id: guardian-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 1
+    textureKey: meadow-daisy-small-v1
+  - id: guardian-scenery-2
+    kind: decoration
+    position:
+      column: 9
+      row: 1
+    textureKey: yellow-dandelions-v1
+  - id: guardian-scenery-3
+    kind: decoration
+    position:
+      column: 0
+      row: 9
+    textureKey: meadow-daisy-fringe-v1
+  - id: guardian-scenery-4
+    kind: decoration
+    position:
+      column: 10
+      row: 10
+    textureKey: meadow-daisy-groundcover-v1

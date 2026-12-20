@@ -170,6 +170,8 @@ class RepositoryLedgerTests(unittest.TestCase):
         lake = {f'mist-lake-field-{n}' for n in (2, 3, 5, 7, 8, 11)}
         archived = root / 'assets/history/compound/maps/terrain/battlefields'
         names = {path.stem for path in archived.glob('*.yaml')}
+        self.assertIn('meadow-guardian-ring', names)
+        names.remove('meadow-guardian-ring')
         self.assertEqual(len(names), 142)
         self.assertTrue(lake <= names)
         for name in sorted(names):
@@ -179,6 +181,65 @@ class RepositoryLedgerTests(unittest.TestCase):
             _, folder, filename = relative.split('/')
             self.assertEqual(includes[folder][Path(filename).stem], f'{folder}/{filename}')
         self.check_map_history(by_path, previous, 'compound')
+
+    def test_confirmed_maps_use_v1_and_keep_compound_registrations(self):
+        from asset_service.registrations import read_catalog
+
+        root = Path(__file__).resolve().parents[1]
+        by_path = {row['path']: row for row in read_catalog(root)['assets']}
+        maps = root / 'assets/maps'
+        runtime = {p for p in by_path if p.startswith('assets/maps/')}
+        self.assertEqual(runtime, {p.relative_to(root).as_posix() for p in maps.rglob('*.yaml')})
+        for path in runtime:
+            self.assertEqual(by_path[path]['version'], 'v1', path)
+            self.assertNotEqual(by_path[path]['source'].get('lifecycle_status'), 'retired', path)
+
+        previous = {
+            'battlefield_encounters.yaml': 'battlefield-retirement-v1',
+            'field_tiles/ash-edge.yaml': '2026-10-20-ash-recovery-v1',
+            'field_tiles/cinder-path.yaml': 'cinder-remodel-v1-basalt-ground-v1-ridge-remodel-v1-access-v1',
+            'field_tiles/clover-bank.yaml': 'clover-remodel-v1',
+            'field_tiles/codes.yaml': 'retire-stump-v1',
+            'field_tiles/crystal-cut.yaml': 'crystal-remodel-v1-detail-v1-ore-v1-dense-v1-footprints-v1',
+            'field_tiles/granary-flats.yaml': 'shared-material-codes-v1-granary-v1-wheat-v1',
+            'field_tiles/grove.yaml': 'retire-stump-v1',
+            'field_tiles/lantern-wood.yaml': 'retire-stump-v1',
+            'field_tiles/meadow.yaml': 'shared-material-codes-v1',
+            'field_tiles/mist-lake.yaml': 'shared-material-codes-v1',
+            'field_tiles/moss-clearing.yaml': 'retire-stump-v1',
+            'field_tiles/old-orchard.yaml': 'retire-stump-v1',
+            'field_tiles/pebble-shore.yaml': 'field-objects-v1',
+            'field_tiles/reed-crossing.yaml': 'shared-material-codes-v1',
+            'field_tiles/root-trail.yaml': 'retire-stump-v1',
+            'field_tiles/salt-flat.yaml': 'field-objects-v1',
+            'field_tiles/silver-marsh.yaml': 'shared-material-codes-v1',
+            'field_tiles/windrow-road.yaml': 'retire-stump-v1',
+            'sprite-display-properties.yaml': '2026-10-20-complete-billboard-properties-v1',
+            'terrain/battlefields/meadow-guardian-ring.yaml': 'battlefield-minimum-12-v1',
+            'terrain/index.yaml': 'battlefield-retirement-v1',
+            'terrain/maps/ash-edge.yaml': '2026-10-20-ash-recovery-v1',
+            'terrain/maps/cinder-path.yaml': 'cinder-remodel-v1-ridge-remodel-v1-access-v1',
+            'terrain/maps/clover-bank.yaml': 'clover-remodel-v1',
+            'terrain/maps/dry-creek.yaml': 'v1-creek-v1-creek-v1',
+            'terrain/maps/granary-flats.yaml': 'v1-granary-v1',
+            'terrain/maps/grove.yaml': 'retire-stump-v1',
+            'world-map.yaml': 'v1-compact-spacing-v1',
+        }
+        spawn_maps = (
+            'ash-edge', 'boar-ridge', 'brine-bank', 'broken-quarry', 'cinder-path', 'clover-bank',
+            'crystal-cut', 'dry-creek', 'granary-flats', 'grove', 'lantern-wood', 'meadow',
+            'mill-ridge', 'mist-lake', 'moss-clearing', 'old-orchard', 'pebble-shore',
+            'reed-crossing', 'root-trail', 'salt-flat', 'silver-marsh', 'wind-hills',
+            'windrow-road',
+        )
+        for name in spawn_maps:
+            previous[f'map_spawns/{name}.yaml'] = 'ward-radius-reduced-v1'
+        self.check_map_history(by_path, previous, 'compound')
+        for folder in ('map_spawns', 'field_tiles', 'terrain'):
+            index = yaml.safe_load((maps / folder / 'index.yaml').read_bytes())
+            for group in index['data']['includes'].values():
+                for filename in group.values():
+                    self.assertIn(f'assets/maps/{folder}/{filename}', runtime)
 
     def check_map_history(self, by_path, versions, archive):
         from hashlib import sha256

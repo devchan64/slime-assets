@@ -1,4 +1,15 @@
 registrations:
+- managementId: config.battlefield-encounters
+  path: assets/history/compound/maps/battlefield_encounters.yaml
+  sha256: f1e7eac29cfd05a040d59795b5ab6b76648a1ae4211d6e9622b93344976ae27e
+  source:
+    lifecycle_status: retired
+    operation: 미사용 전장 55개 폐기 및 지형별 검증 대상 갱신
+    original_path: assets/maps/battlefield_encounters.yaml
+    path: assets/maps/battlefield_encounters.yaml
+    repository: slime-assets
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: battlefield-retirement-v1
 - managementId: config.city-layouts.grainstead
   path: assets/history/compound/maps/city_layouts/grainstead.yaml
   sha256: 1f99fcced09c8d3ac8328f058683cf1c0712918670f4415e5088dd295efe5a3b
@@ -65,6 +76,17 @@ registrations:
     repository: slime-server-private
     retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
   version: v5-no-shield-v1
+- managementId: config.field-tiles.ash-edge
+  path: assets/history/compound/maps/field_tiles/ash-edge.yaml
+  sha256: 4ac7812cdd0965d3fd37cc9fad2a21bc23f0d201f5136cd536c00b0af51ef478
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    original_path: assets/maps/field_tiles/ash-edge.yaml
+    path: config/field_tiles/ash-edge.yaml
+    repository: slime-server-private
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: 2026-10-20-ash-recovery-v1
 - managementId: config.field-tiles.boar-ridge
   path: assets/history/compound/maps/field_tiles/boar-ridge.yaml
   sha256: 11d2b7e03970d136ff1b53d2653ace0acf92c80cb37a5e0001530a947fc8bd94
@@ -98,6 +120,50 @@ registrations:
     repository: slime-server-private
     retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
   version: shared-material-codes-v2-quarry-v1-contact-fit-v1-contact-fit-v1-contact-fit-v1-contact-fit-v1-contact-fit-v1-quarry-detail-v2-natural-v3-natural-v3-clear-sign-v1
+- managementId: config.field-tiles.cinder-path
+  path: assets/history/compound/maps/field_tiles/cinder-path.yaml
+  sha256: f95dfcf1b77afdfec014d6e19354c39a3faad85dc0f35cf6b08e33594d2d7885
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    original_path: assets/maps/field_tiles/cinder-path.yaml
+    path: config/field_tiles/cinder-path.yaml
+    repository: slime-server-private
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: cinder-remodel-v1-basalt-ground-v1-ridge-remodel-v1-access-v1
+- managementId: config.field-tiles.clover-bank
+  path: assets/history/compound/maps/field_tiles/clover-bank.yaml
+  sha256: 8a36a12ef1668fa8237732812675bc5a223fd7749e00a37a7e631bae234eb2a0
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    original_path: assets/maps/field_tiles/clover-bank.yaml
+    path: config/field_tiles/clover-bank.yaml
+    repository: slime-server-private
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: clover-remodel-v1
+- managementId: config.field-tiles.codes
+  path: assets/history/compound/maps/field_tiles/codes.yaml
+  sha256: 22aa7aac5c6b1a72a8058cdb5cb3b81f656e93168046519a018b33aa5957d1c4
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    original_path: assets/maps/field_tiles/codes.yaml
+    path: config/field_tiles/codes.yaml
+    repository: slime-server-private
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: retire-stump-v1
+- managementId: config.field-tiles.crystal-cut
+  path: assets/history/compound/maps/field_tiles/crystal-cut.yaml
+  sha256: 3799f205c8af826e19629d421c69d0f5b3d3309ef5ba76c511eb3e55bc5b7715
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    original_path: assets/maps/field_tiles/crystal-cut.yaml
+    path: config/field_tiles/crystal-cut.yaml
+    repository: slime-server-private
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: crystal-remodel-v1-detail-v1-ore-v1-dense-v1-footprints-v1
 - managementId: config.field-tiles.dawn-overlook
   path: assets/history/compound/maps/field_tiles/dawn-overlook.yaml
   sha256: 482b63f7ea866281797afe58b0ee2d7d61992191850c50c12ae337a445ce73b1
@@ -120,6 +186,28 @@ registrations:
     repository: slime-server-private
     retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
   version: shared-material-codes-v2-creek-v1-creek-v1
+- managementId: config.field-tiles.granary-flats
+  path: assets/history/compound/maps/field_tiles/granary-flats.yaml
+  sha256: 52a8f3454d8a589ce2bb3579e3b4b6a2fc95b0d7ce95f5c9ecbccb82aa49bcc2
+  source:
+    lifecycle_status: retired
+    operation: 런타임 맵 원본 작성
+    original_path: assets/maps/field_tiles/granary-flats.yaml
+    path: assets/maps/field_tiles/granary-flats.yaml
+    repository: slime-assets
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: shared-material-codes-v1-granary-v1-wheat-v1
+- managementId: config.field-tiles.grove
+  path: assets/history/compound/maps/field_tiles/grove.yaml
+  sha256: f46a47b7fc7ec8bab455b8069162c15a66d520f4b656b376aea7b6237a2adf27
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    original_path: assets/maps/field_tiles/grove.yaml
+    path: config/field_tiles/grove.yaml
+    repository: slime-server-private
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: retire-stump-v1
 - managementId: config.field-tiles.index
   path: assets/history/v2/maps/field_tiles/index.yaml
   sha256: 3cab2807a1947d695a26251493455c2a73a16f303e23bac299521266c7d85b9d
@@ -131,6 +219,28 @@ registrations:
     repository: slime-assets
     retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
   version: v2
+- managementId: config.field-tiles.lantern-wood
+  path: assets/history/compound/maps/field_tiles/lantern-wood.yaml
+  sha256: b94fd472592c5a5a1386da4f2536b55bb6d2b09063744f942b0028862ee9515d
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    original_path: assets/maps/field_tiles/lantern-wood.yaml
+    path: config/field_tiles/lantern-wood.yaml
+    repository: slime-server-private
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: retire-stump-v1
+- managementId: config.field-tiles.meadow
+  path: assets/history/compound/maps/field_tiles/meadow.yaml
+  sha256: 7be850bb723c6a12732eb3affa253365cbeda34259237ac0f61b1b5974f7581c
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    original_path: assets/maps/field_tiles/meadow.yaml
+    path: config/field_tiles/meadow.yaml
+    repository: slime-server-private
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: shared-material-codes-v1
 - managementId: config.field-tiles.mill-ridge
   path: assets/history/compound/maps/field_tiles/mill-ridge.yaml
   sha256: 5c05e47fa7910335267421e16ac729fd3ec310d3c4bf7310626df4173fb2f9d0
@@ -142,6 +252,94 @@ registrations:
     repository: slime-assets
     retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
   version: shared-material-codes-v2
+- managementId: config.field-tiles.mist-lake
+  path: assets/history/compound/maps/field_tiles/mist-lake.yaml
+  sha256: 004f73729c6620c46f6ff5f4e76879ae27d46e2bc4dba7966145e743d366ec8e
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    original_path: assets/maps/field_tiles/mist-lake.yaml
+    path: config/field_tiles/mist-lake.yaml
+    repository: slime-server-private
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: shared-material-codes-v1
+- managementId: config.field-tiles.moss-clearing
+  path: assets/history/compound/maps/field_tiles/moss-clearing.yaml
+  sha256: 68674fd438aa20916a78b14f112850ac795798439c96c22bcab2ae52e1eb392c
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    original_path: assets/maps/field_tiles/moss-clearing.yaml
+    path: config/field_tiles/moss-clearing.yaml
+    repository: slime-server-private
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: retire-stump-v1
+- managementId: config.field-tiles.old-orchard
+  path: assets/history/compound/maps/field_tiles/old-orchard.yaml
+  sha256: 6a6e4c230a56b3263181460500a37b2d5123e51cbd6c2cf016a01260b3191632
+  source:
+    lifecycle_status: retired
+    operation: 도시·필드 확장 및 양방향 관문 연결
+    original_path: assets/maps/field_tiles/old-orchard.yaml
+    path: assets/maps/field_tiles/old-orchard.yaml
+    repository: slime-assets
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: retire-stump-v1
+- managementId: config.field-tiles.pebble-shore
+  path: assets/history/compound/maps/field_tiles/pebble-shore.yaml
+  sha256: 3ac37c6993f033096765a85c928fee9633e4fd3e9aa9a52489652d3364148fa4
+  source:
+    lifecycle_status: retired
+    operation: 도시·필드 확장 및 양방향 관문 연결
+    original_path: assets/maps/field_tiles/pebble-shore.yaml
+    path: assets/maps/field_tiles/pebble-shore.yaml
+    repository: slime-assets
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: field-objects-v1
+- managementId: config.field-tiles.reed-crossing
+  path: assets/history/compound/maps/field_tiles/reed-crossing.yaml
+  sha256: cc994618313cf0bc97e35f6905a7b2016e8479c65e4bbdcf634a2f39695fa943
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    original_path: assets/maps/field_tiles/reed-crossing.yaml
+    path: config/field_tiles/reed-crossing.yaml
+    repository: slime-server-private
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: shared-material-codes-v1
+- managementId: config.field-tiles.root-trail
+  path: assets/history/compound/maps/field_tiles/root-trail.yaml
+  sha256: a9eae8bf5c8c38b32b496c1958fdb80be5035d26a72935259c0e0d2924ea4f18
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    original_path: assets/maps/field_tiles/root-trail.yaml
+    path: config/field_tiles/root-trail.yaml
+    repository: slime-server-private
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: retire-stump-v1
+- managementId: config.field-tiles.salt-flat
+  path: assets/history/compound/maps/field_tiles/salt-flat.yaml
+  sha256: 78043db4e7be8a5fdbd154f45ba3772bf9a0dc838e57aa5e2c60f2f15cd77d0a
+  source:
+    lifecycle_status: retired
+    operation: 런타임 맵 원본 작성
+    original_path: assets/maps/field_tiles/salt-flat.yaml
+    path: assets/maps/field_tiles/salt-flat.yaml
+    repository: slime-assets
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: field-objects-v1
+- managementId: config.field-tiles.silver-marsh
+  path: assets/history/compound/maps/field_tiles/silver-marsh.yaml
+  sha256: c87e84f96952fc6ac4dd134d1f500feb530a1e0849922332140069cbd0b8686a
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    original_path: assets/maps/field_tiles/silver-marsh.yaml
+    path: config/field_tiles/silver-marsh.yaml
+    repository: slime-server-private
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: shared-material-codes-v1
 - managementId: config.field-tiles.wind-hills
   path: assets/history/compound/maps/field_tiles/wind-hills.yaml
   sha256: fbf7a8f9fe9cad55266ac396dd718486aa6c113520426807386fded5a473f56c
@@ -153,6 +351,17 @@ registrations:
     repository: slime-server-private
     retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
   version: shared-material-codes-v2
+- managementId: config.field-tiles.windrow-road
+  path: assets/history/compound/maps/field_tiles/windrow-road.yaml
+  sha256: 7056a9fa837c67a98d93356437c3a8e5c25e73c9497b189aab277c1de8df4614
+  source:
+    lifecycle_status: retired
+    operation: 런타임 맵 원본 작성
+    original_path: assets/maps/field_tiles/windrow-road.yaml
+    path: assets/maps/field_tiles/windrow-road.yaml
+    repository: slime-assets
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: retire-stump-v1
 - managementId: config.field-waypoints.index
   path: assets/history/v2/maps/field_waypoints/index.yaml
   sha256: 212347c6c7c81263d4cd196e68ee32bfe59f858e74ac023b3537fce527e3a889
@@ -208,6 +417,83 @@ registrations:
     repository: slime-assets
     retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
   version: v2
+- managementId: config.map-spawns.ash-edge
+  path: assets/history/compound/maps/map_spawns/ash-edge.yaml
+  sha256: 0cd6f9628343969b1c7e31e5329a56c1713ad2f2d84205e16149c38505df4725
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    original_path: assets/maps/map_spawns/ash-edge.yaml
+    path: config/map_spawns/ash-edge.yaml
+    repository: slime-server-private
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: ward-radius-reduced-v1
+- managementId: config.map-spawns.boar-ridge
+  path: assets/history/compound/maps/map_spawns/boar-ridge.yaml
+  sha256: 1166dfea54d1170ca63910284b116e6945fbd2baf3bedf0b8185556463200341
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    original_path: assets/maps/map_spawns/boar-ridge.yaml
+    path: config/map_spawns/boar-ridge.yaml
+    repository: slime-server-private
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: ward-radius-reduced-v1
+- managementId: config.map-spawns.brine-bank
+  path: assets/history/compound/maps/map_spawns/brine-bank.yaml
+  sha256: 3530b8c2b1e54428772befb704b9253c707dc4917db137de3a4fca25f4e0da2f
+  source:
+    lifecycle_status: retired
+    operation: 런타임 맵 원본 작성
+    original_path: assets/maps/map_spawns/brine-bank.yaml
+    path: assets/maps/map_spawns/brine-bank.yaml
+    repository: slime-assets
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: ward-radius-reduced-v1
+- managementId: config.map-spawns.broken-quarry
+  path: assets/history/compound/maps/map_spawns/broken-quarry.yaml
+  sha256: e4cea3655374a0c51e24d3a6c5d08b8db0ea785f385759c4edb888ad9637db5e
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    original_path: assets/maps/map_spawns/broken-quarry.yaml
+    path: config/map_spawns/broken-quarry.yaml
+    repository: slime-server-private
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: ward-radius-reduced-v1
+- managementId: config.map-spawns.cinder-path
+  path: assets/history/compound/maps/map_spawns/cinder-path.yaml
+  sha256: e44d87b0e03d4a88906849077aa391762da33630fd31eacf5134f6c5988292f2
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    original_path: assets/maps/map_spawns/cinder-path.yaml
+    path: config/map_spawns/cinder-path.yaml
+    repository: slime-server-private
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: ward-radius-reduced-v1
+- managementId: config.map-spawns.clover-bank
+  path: assets/history/compound/maps/map_spawns/clover-bank.yaml
+  sha256: 3087bef494c91140d853ffee57ad56a19c5922ca2e2d6b615fd1ba1465a8245e
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    original_path: assets/maps/map_spawns/clover-bank.yaml
+    path: config/map_spawns/clover-bank.yaml
+    repository: slime-server-private
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: ward-radius-reduced-v1
+- managementId: config.map-spawns.crystal-cut
+  path: assets/history/compound/maps/map_spawns/crystal-cut.yaml
+  sha256: efced438452f20b68ed0f6a2e31b4acbded69ee8e009c26d8d6a33ba5f1ef856
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    original_path: assets/maps/map_spawns/crystal-cut.yaml
+    path: config/map_spawns/crystal-cut.yaml
+    repository: slime-server-private
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: ward-radius-reduced-v1
 - managementId: config.map-spawns.dawn-overlook
   path: assets/history/compound/maps/map_spawns/dawn-overlook.yaml
   sha256: 68d3eb3068249436751079ab534ae05cecbfbf208f2ee3a58744d9f522bac592
@@ -219,6 +505,39 @@ registrations:
     repository: slime-server-private
     retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
   version: ward-radius-reduced-v1-south-water-v3
+- managementId: config.map-spawns.dry-creek
+  path: assets/history/compound/maps/map_spawns/dry-creek.yaml
+  sha256: e120889b3dfc447fd2f3cb0051b753c61d7ab0e1e4271b373a4fcbcb7f6508fd
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    original_path: assets/maps/map_spawns/dry-creek.yaml
+    path: config/map_spawns/dry-creek.yaml
+    repository: slime-server-private
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: ward-radius-reduced-v1
+- managementId: config.map-spawns.granary-flats
+  path: assets/history/compound/maps/map_spawns/granary-flats.yaml
+  sha256: 15b9521f552f732be9ec3f32a191d30b144c6ee6e958f84b062d4fdf6cf30895
+  source:
+    lifecycle_status: retired
+    operation: 런타임 맵 원본 작성
+    original_path: assets/maps/map_spawns/granary-flats.yaml
+    path: assets/maps/map_spawns/granary-flats.yaml
+    repository: slime-assets
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: ward-radius-reduced-v1
+- managementId: config.map-spawns.grove
+  path: assets/history/compound/maps/map_spawns/grove.yaml
+  sha256: 085c3406e3335dce45d95f37c50446974c3ca44f0db88e1eb8025f8de0c63f65
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    original_path: assets/maps/map_spawns/grove.yaml
+    path: config/map_spawns/grove.yaml
+    repository: slime-server-private
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: ward-radius-reduced-v1
 - managementId: config.map-spawns.index
   path: assets/history/v2/maps/map_spawns/index.yaml
   sha256: 873cacfad466f750ee46d607a80f6137299ddb5564eef4e80404c0a042df33ec
@@ -230,6 +549,149 @@ registrations:
     repository: slime-assets
     retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
   version: v2
+- managementId: config.map-spawns.lantern-wood
+  path: assets/history/compound/maps/map_spawns/lantern-wood.yaml
+  sha256: c190b0490645ae489b40dc649976e2215737166ce2bb7d61cf35622e1d838aa6
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    original_path: assets/maps/map_spawns/lantern-wood.yaml
+    path: config/map_spawns/lantern-wood.yaml
+    repository: slime-server-private
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: ward-radius-reduced-v1
+- managementId: config.map-spawns.meadow
+  path: assets/history/compound/maps/map_spawns/meadow.yaml
+  sha256: 3c31da4ce9db45abb4295b67fc80fc6887edb02def47e0f147976b32d479e250
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    original_path: assets/maps/map_spawns/meadow.yaml
+    path: config/map_spawns/meadow.yaml
+    repository: slime-server-private
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: ward-radius-reduced-v1
+- managementId: config.map-spawns.mill-ridge
+  path: assets/history/compound/maps/map_spawns/mill-ridge.yaml
+  sha256: 2559954a3779220342a60467de6d7f3916755a2406585e2a7441b1406291b3d8
+  source:
+    lifecycle_status: retired
+    operation: 런타임 맵 원본 작성
+    original_path: assets/maps/map_spawns/mill-ridge.yaml
+    path: assets/maps/map_spawns/mill-ridge.yaml
+    repository: slime-assets
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: ward-radius-reduced-v1
+- managementId: config.map-spawns.mist-lake
+  path: assets/history/compound/maps/map_spawns/mist-lake.yaml
+  sha256: 79e7ba3b3d9fa6d3d79872e80623ca3c0e20a8322a75fad6d09a91d82f74270e
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    original_path: assets/maps/map_spawns/mist-lake.yaml
+    path: config/map_spawns/mist-lake.yaml
+    repository: slime-server-private
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: ward-radius-reduced-v1
+- managementId: config.map-spawns.moss-clearing
+  path: assets/history/compound/maps/map_spawns/moss-clearing.yaml
+  sha256: deb6c38840f556bf66e65a8a0d268e667eb90014bcab175bca915855a0bba7b6
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    original_path: assets/maps/map_spawns/moss-clearing.yaml
+    path: config/map_spawns/moss-clearing.yaml
+    repository: slime-server-private
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: ward-radius-reduced-v1
+- managementId: config.map-spawns.old-orchard
+  path: assets/history/compound/maps/map_spawns/old-orchard.yaml
+  sha256: c474cd51dd96687d9e67978241e30c7021b7787c959b1a0983a2b7acda5c3a16
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    original_path: assets/maps/map_spawns/old-orchard.yaml
+    path: config/map_spawns/old-orchard.yaml
+    repository: slime-server-private
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: ward-radius-reduced-v1
+- managementId: config.map-spawns.pebble-shore
+  path: assets/history/compound/maps/map_spawns/pebble-shore.yaml
+  sha256: 23d5258ac12a31a6e442fde2c352c052ff7a3bb12ccd93c8273c7c7fb7d9b521
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    original_path: assets/maps/map_spawns/pebble-shore.yaml
+    path: config/map_spawns/pebble-shore.yaml
+    repository: slime-server-private
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: ward-radius-reduced-v1
+- managementId: config.map-spawns.reed-crossing
+  path: assets/history/compound/maps/map_spawns/reed-crossing.yaml
+  sha256: 2af97d602dfbeb8c5d6646b1914685ec59ced7ba83b03e67061de111d7a94979
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    original_path: assets/maps/map_spawns/reed-crossing.yaml
+    path: config/map_spawns/reed-crossing.yaml
+    repository: slime-server-private
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: ward-radius-reduced-v1
+- managementId: config.map-spawns.root-trail
+  path: assets/history/compound/maps/map_spawns/root-trail.yaml
+  sha256: 8f648234ecf2f78822486e307da2fb35dda535c0adf93b82cfd953172a33a51d
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    original_path: assets/maps/map_spawns/root-trail.yaml
+    path: config/map_spawns/root-trail.yaml
+    repository: slime-server-private
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: ward-radius-reduced-v1
+- managementId: config.map-spawns.salt-flat
+  path: assets/history/compound/maps/map_spawns/salt-flat.yaml
+  sha256: 25a3685ae3a58eaf7746e418393b5201c26d32c12f009c192e5963a49cb0004c
+  source:
+    lifecycle_status: retired
+    operation: 런타임 맵 원본 작성
+    original_path: assets/maps/map_spawns/salt-flat.yaml
+    path: assets/maps/map_spawns/salt-flat.yaml
+    repository: slime-assets
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: ward-radius-reduced-v1
+- managementId: config.map-spawns.silver-marsh
+  path: assets/history/compound/maps/map_spawns/silver-marsh.yaml
+  sha256: 22a611eaa7b23df8136bfb15cbdb7c296aa40de71ebf0bc37eabdaab820037fd
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    original_path: assets/maps/map_spawns/silver-marsh.yaml
+    path: config/map_spawns/silver-marsh.yaml
+    repository: slime-server-private
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: ward-radius-reduced-v1
+- managementId: config.map-spawns.wind-hills
+  path: assets/history/compound/maps/map_spawns/wind-hills.yaml
+  sha256: 19cebe7653465ae2d5d6d9256a1867d521e2a8cb58f263220c63afea564852ab
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    original_path: assets/maps/map_spawns/wind-hills.yaml
+    path: config/map_spawns/wind-hills.yaml
+    repository: slime-server-private
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: ward-radius-reduced-v1
+- managementId: config.map-spawns.windrow-road
+  path: assets/history/compound/maps/map_spawns/windrow-road.yaml
+  sha256: ede8eda07cb6fb1be0f68be97ab6a4abd867597e40b84a38a3508f1482c0a8d8
+  source:
+    lifecycle_status: retired
+    operation: 런타임 맵 원본 작성
+    original_path: assets/maps/map_spawns/windrow-road.yaml
+    path: assets/maps/map_spawns/windrow-road.yaml
+    repository: slime-assets
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: ward-radius-reduced-v1
 - managementId: config.terrain.battlefields.ash-edge-field-1
   path: assets/history/compound/maps/terrain/battlefields/ash-edge-field-1.yaml
   sha256: adcd535a3ccdc7202d4286449b42dc2868b2f1b698741d8e02da92ade37cc447
@@ -1066,6 +1528,17 @@ registrations:
     repository: slime-assets
     retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
   version: map-field-design-v2
+- managementId: config.terrain.battlefields.meadow-guardian-ring
+  path: assets/history/compound/maps/terrain/battlefields/meadow-guardian-ring.yaml
+  sha256: de8a62b37598b8735162286e6f21cad99fa9f064cf381d9d7f32d6f1ae5e0a8e
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    original_path: assets/maps/terrain/battlefields/meadow-guardian-ring.yaml
+    path: config/terrain/battlefields/meadow-guardian-ring.yaml
+    repository: slime-server-private
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: battlefield-minimum-12-v1
 - managementId: config.terrain.battlefields.mill-ridge-field-1
   path: assets/history/compound/maps/terrain/battlefields/mill-ridge-field-1.yaml
   sha256: b45a8098865e9829e87ab4800b0dacd43723c2ae72ba0e61447840f84c1e207b
@@ -1792,6 +2265,28 @@ registrations:
     repository: slime-assets
     retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
   version: map-field-design-v2
+- managementId: config.terrain.index
+  path: assets/history/compound/maps/terrain/index.yaml
+  sha256: b78352f7bfd31adabdb048fe98899f192cebfd65db7658246ebc071291cf3a20
+  source:
+    lifecycle_status: retired
+    operation: 미사용 전장 55개 폐기 및 지형별 검증 대상 갱신
+    original_path: assets/maps/terrain/index.yaml
+    path: assets/maps/terrain/index.yaml
+    repository: slime-assets
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: battlefield-retirement-v1
+- managementId: config.terrain.maps.ash-edge
+  path: assets/history/compound/maps/terrain/maps/ash-edge.yaml
+  sha256: adc5f97f9d7771c112a3a8928d1c269763dd1c11fd34c470f8b0bcfcd74a56b9
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    original_path: assets/maps/terrain/maps/ash-edge.yaml
+    path: config/terrain/maps/ash-edge.yaml
+    repository: slime-server-private
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: 2026-10-20-ash-recovery-v1
 - managementId: config.terrain.maps.boar-ridge
   path: assets/history/compound/maps/terrain/maps/boar-ridge.yaml
   sha256: a912bebbd4274924e453035040ff611420f4c2041dfc464aea937127910f1720
@@ -1825,6 +2320,28 @@ registrations:
     repository: slime-server-private
     retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
   version: field-detail-v2-quarry-v1-contact-fit-v1-contact-fit-v1-quarry-detail-v2-natural-v3-natural-v3
+- managementId: config.terrain.maps.cinder-path
+  path: assets/history/compound/maps/terrain/maps/cinder-path.yaml
+  sha256: 727b423e529fa0c4257f3be69142d6a3cbbf28ad6f88d2f44ea63a4b5e10cb80
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    original_path: assets/maps/terrain/maps/cinder-path.yaml
+    path: config/terrain/maps/cinder-path.yaml
+    repository: slime-server-private
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: cinder-remodel-v1-ridge-remodel-v1-access-v1
+- managementId: config.terrain.maps.clover-bank
+  path: assets/history/compound/maps/terrain/maps/clover-bank.yaml
+  sha256: 3fa9b54d2345395f0c8c46f3633af6cc7473148b8574f2be26632289d28b870a
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    original_path: assets/maps/terrain/maps/clover-bank.yaml
+    path: config/terrain/maps/clover-bank.yaml
+    repository: slime-server-private
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: clover-remodel-v1
 - managementId: config.terrain.maps.crystal-cut
   path: assets/history/compound/maps/terrain/maps/crystal-cut.yaml
   sha256: df5c2583899b2c4a88433d668eb506fd323614d875d81667b56e03695dfaab76
@@ -1847,6 +2364,39 @@ registrations:
     repository: slime-server-private
     retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
   version: field-detail-v2-dawn-v1-valley-v1-ridge-v2-south-water-v3-ridge-v4-river-v5
+- managementId: config.terrain.maps.dry-creek
+  path: assets/history/compound/maps/terrain/maps/dry-creek.yaml
+  sha256: 0caca73a5b6a19d324ead8c0ea46f7b1f7be6b2c9ccaf2c1dcfb17aa1643ea9e
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    original_path: assets/maps/terrain/maps/dry-creek.yaml
+    path: config/terrain/maps/dry-creek.yaml
+    repository: slime-server-private
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: v1-creek-v1-creek-v1
+- managementId: config.terrain.maps.granary-flats
+  path: assets/history/compound/maps/terrain/maps/granary-flats.yaml
+  sha256: c4428b47f5759ff34160924a33cb658e622ce26a35528ed56170dd96165af68e
+  source:
+    lifecycle_status: retired
+    operation: 런타임 맵 원본 작성
+    original_path: assets/maps/terrain/maps/granary-flats.yaml
+    path: assets/maps/terrain/maps/granary-flats.yaml
+    repository: slime-assets
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: v1-granary-v1
+- managementId: config.terrain.maps.grove
+  path: assets/history/compound/maps/terrain/maps/grove.yaml
+  sha256: 3ddb03a723e5eb76e61249b1bb1b274aa235a43ac47da9aefa4861835a439849
+  source:
+    lifecycle_status: retired
+    operation: 맵 배치·통행 원본 이전
+    original_path: assets/maps/terrain/maps/grove.yaml
+    path: config/terrain/maps/grove.yaml
+    repository: slime-server-private
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: retire-stump-v1
 - managementId: config.terrain.maps.mill-ridge
   path: assets/history/compound/maps/terrain/maps/mill-ridge.yaml
   sha256: 975998428ad0b98369e478620b2dca44600ec1c6b13d39c6d32a644212a4a0dd
@@ -1869,3 +2419,23 @@ registrations:
     repository: slime-server-private
     retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
   version: wind-hills-ridges-v3
+- managementId: config.world-map.presentation
+  path: assets/history/compound/maps/world-map.yaml
+  sha256: a6ad7db91ee1f925efcfbd12862f831171730ee42e24a90fa37165a918f20e0e
+  source:
+    lifecycle_status: retired
+    operation: 기존 월드맵 상대 좌표를 표시 전용 원본으로 분리; 이동 연결은 기존 웨이포인트 원본 유지
+    original_path: assets/maps/world-map.yaml
+    repository: slime-server-private
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+  version: v1-compact-spacing-v1
+- managementId: map.sprite-display-properties
+  path: assets/history/compound/maps/sprite-display-properties.yaml
+  sha256: fe03c78383de9452242efdda486060e2b7751287692f3328612027478145461d
+  source:
+    description: 에셋 공통 앵커·바닥 크기·표시 높이
+    lifecycle_status: retired
+    original_path: assets/maps/sprite-display-properties.yaml
+    retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
+    type: authored
+  version: 2026-10-20-complete-billboard-properties-v1
