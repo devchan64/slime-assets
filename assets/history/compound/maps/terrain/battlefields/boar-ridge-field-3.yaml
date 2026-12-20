@@ -1,0 +1,113 @@
+data:
+  allySpawns:
+  - - 1
+    - 3
+  - - 1
+    - 4
+  - - 1
+    - 5
+  - - 1
+    - 6
+  - - 2
+    - 3
+  - - 2
+    - 4
+  - - 2
+    - 5
+  - - 2
+    - 6
+  columns: 12
+  description: 수풀과 그루터기 주변으로 식생이 자라는 능선 가장자리다.
+  elevations:
+  - '000000111111'
+  - '000000111111'
+  - '000000111110'
+  - '000000111110'
+  - '000001111110'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  enemySpawns:
+  - - 10
+    - 8
+  - - 10
+    - 7
+  - - 10
+    - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  name: 강모 능선 · 수풀과 그루터기 3
+  objects:
+  - blockedCells:
+    - - 4
+      - 2
+    id: ridge-obstacle-1
+    kind: decoration
+    position:
+      column: 4
+      row: 2
+    role: obstacle
+    textureKey: berry-variant-3-v1
+  - blockedCells:
+    - - 7
+      - 7
+    id: ridge-obstacle-2
+    kind: decoration
+    position:
+      column: 7
+      row: 7
+    role: obstacle
+    textureKey: stump-variant-1-v1
+  - id: ridge-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 1
+    textureKey: orchard-chunky-fern-v1
+  - id: ridge-scenery-2
+    kind: decoration
+    position:
+      column: 9
+      row: 1
+    textureKey: dry-grass-v1
+  - id: ridge-scenery-3
+    kind: decoration
+    position:
+      column: 8
+      row: 0
+    textureKey: fern-variant-2-v1
+  - id: ridge-scenery-4
+    kind: decoration
+    position:
+      column: 2
+      row: 10
+    textureKey: orchard-chunky-grass-v1
+  obstacleLayout: explicit
+  rows: 12
+  terrain:
+  - lllllRRsssss
+  - lllllRRssssR
+  - glllbRRsssRR
+  - ggllRRRsssRR
+  - gggRRRsssRRR
+  - gggRRRRRRRRR
+  - gggRRRRRRRRR
+  - gggRRRRbRRRR
+  - RRgRRRRRRRRR
+  - RRRRRRRRRRRR
+  - RRRRRRRRRRRR
+  - ggRRRRRRRRRR
+  terrainMovementVersion: 2
+managementId: config.terrain.battlefields.boar-ridge-field-3

@@ -1,0 +1,115 @@
+data:
+  allySpawns:
+  - - 1
+    - 3
+  - - 1
+    - 4
+  - - 1
+    - 5
+  - - 1
+    - 6
+  - - 2
+    - 3
+  - - 2
+    - 4
+  - - 2
+    - 5
+  - - 2
+    - 6
+  columns: 12
+  description: 풀밭의 열매 수풀과 쓰러진 나무 사이를 지난다.
+  elevations:
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  enemySpawns:
+  - - 10
+    - 8
+  - - 10
+    - 7
+  - - 10
+    - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  name: 이끼 공터 · 수풀과 쓰러진 나무 3
+  objects:
+  - blockedCells:
+    - - 4
+      - 2
+    - - 4
+      - 3
+    id: moss-obstacle-1
+    kind: decoration
+    position:
+      column: 4
+      row: 2
+    role: obstacle
+    textureKey: log-variant-1-v1
+  - blockedCells:
+    - - 7
+      - 6
+    id: moss-obstacle-2
+    kind: decoration
+    position:
+      column: 7
+      row: 6
+    role: obstacle
+    textureKey: berry-variant-3-v1
+  - id: moss-scenery-1
+    kind: decoration
+    position:
+      column: 3
+      row: 0
+    textureKey: town-iseulon-soft-fern-cluster-v1
+  - id: moss-scenery-2
+    kind: decoration
+    position:
+      column: 9
+      row: 1
+    textureKey: grass-clump-v1
+  - id: moss-scenery-3
+    kind: decoration
+    position:
+      column: 11
+      row: 2
+    textureKey: mushroom-variant-2-v1
+  - id: moss-scenery-4
+    kind: decoration
+    position:
+      column: 2
+      row: 10
+    textureKey: fern-variant-2-v1
+  obstacleLayout: explicit
+  rows: 12
+  terrain:
+  - mmmmmmmgmmmm
+  - mmmmgggggggm
+  - mmggtggggggg
+  - mgggtggggggg
+  - mggggggggggg
+  - ggggmmmgmmmg
+  - ggggmmmtmmmg
+  - ggggmmmgmmmg
+  - ggggmmgmmmmm
+  - gggggggmmmmg
+  - gggggggmmmmm
+  - gggggmmmmmmm
+  terrainMovementVersion: 2
+managementId: config.terrain.battlefields.moss-clearing-field-3

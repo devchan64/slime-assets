@@ -1,0 +1,113 @@
+managementId: config.terrain.battlefields.old-orchard-field-3
+data:
+  columns: 12
+  rows: 12
+  terrainMovementVersion: 2
+  elevations:
+  - '111111111000'
+  - '111111111000'
+  - '111111111000'
+  - '111111111000'
+  - '111111110000'
+  - '111111110000'
+  - '111111110000'
+  - '111111111000'
+  - '111111111000'
+  - '111111111000'
+  - '111111111000'
+  - '000111100000'
+  name: 묵은 과수원 · 이끼와 묵은 수풀 3
+  description: 이끼 지면에 자란 마른 수풀과 관목을 지난다.
+  terrain:
+  - mmmmmmmmmmmm
+  - mlmmmmmmmmmm
+  - llltmmmmmmmm
+  - llmlmmmmmmmm
+  - lmmmmmmmmmmm
+  - mmmmmmmtmmmm
+  - mmmmmmmmmmmm
+  - mmmmmmmmlmmm
+  - mmmmmmmllmml
+  - mmmmmmmmlllm
+  - mmmmmmmmmlmm
+  - mmmmmmmmmmmm
+  allySpawns:
+  - - 1
+    - 3
+  - - 1
+    - 4
+  - - 1
+    - 5
+  - - 1
+    - 6
+  - - 2
+    - 3
+  - - 2
+    - 4
+  - - 2
+    - 5
+  - - 2
+    - 6
+  enemySpawns:
+  - - 10
+    - 8
+  - - 10
+    - 7
+  - - 10
+    - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: orchard-obstacle-1
+    kind: decoration
+    position:
+      column: 3
+      row: 2
+    textureKey: orchard-chunky-dryshrub-v1
+    role: obstacle
+    blockedCells:
+    - - 3
+      - 2
+  - id: orchard-obstacle-2
+    kind: decoration
+    position:
+      column: 7
+      row: 5
+    textureKey: orchard-chunky-shrub-v1
+    role: obstacle
+    blockedCells:
+    - - 7
+      - 5
+  - id: orchard-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 2
+    textureKey: ivy-clump-v1
+  - id: orchard-scenery-2
+    kind: decoration
+    position:
+      column: 9
+      row: 10
+    textureKey: fallen-apples-v1
+  - id: orchard-scenery-3
+    kind: decoration
+    position:
+      column: 10
+      row: 2
+    textureKey: orchard-chunky-flower-v1
+  - id: orchard-scenery-4
+    kind: decoration
+    position:
+      column: 3
+      row: 10
+    textureKey: clover-clump-v1

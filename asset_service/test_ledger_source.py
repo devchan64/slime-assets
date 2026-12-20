@@ -151,6 +151,35 @@ class RepositoryLedgerTests(unittest.TestCase):
             group = 'layouts' if folder == 'city_layouts' else 'maps'
             self.assertEqual(index['data']['includes'][group][Path(filename).stem], filename)
 
+    def test_terrain_v1_preserves_field_and_battlefield_versions(self):
+        from asset_service.registrations import read_catalog
+
+        root = Path(__file__).resolve().parents[1]
+        by_path = {row['path']: row for row in read_catalog(root)['assets']}
+        terrain = root / 'assets/maps/terrain'
+        includes = yaml.safe_load((terrain / 'index.yaml').read_bytes())['data']['includes']
+        previous = {
+            'terrain/maps/boar-ridge.yaml': 'field-detail-v2',
+            'terrain/maps/brine-bank.yaml': 'field-detail-v2',
+            'terrain/maps/broken-quarry.yaml': 'field-detail-v2-quarry-v1-contact-fit-v1-contact-fit-v1-quarry-detail-v2-natural-v3-natural-v3',
+            'terrain/maps/crystal-cut.yaml': 'field-detail-v2-detail-v1-footprints-v1',
+            'terrain/maps/dawn-overlook.yaml': 'field-detail-v2-dawn-v1-valley-v1-ridge-v2-south-water-v3-ridge-v4-river-v5',
+            'terrain/maps/mill-ridge.yaml': 'field-detail-v2',
+            'terrain/maps/wind-hills.yaml': 'wind-hills-ridges-v3',
+        }
+        lake = {f'mist-lake-field-{n}' for n in (2, 3, 5, 7, 8, 11)}
+        archived = root / 'assets/history/compound/maps/terrain/battlefields'
+        names = {path.stem for path in archived.glob('*.yaml')}
+        self.assertEqual(len(names), 142)
+        self.assertTrue(lake <= names)
+        for name in sorted(names):
+            previous[f'terrain/battlefields/{name}.yaml'] = (
+                'mist-lake-regions-v3' if name in lake else 'map-field-design-v2')
+        for relative in previous:
+            _, folder, filename = relative.split('/')
+            self.assertEqual(includes[folder][Path(filename).stem], f'{folder}/{filename}')
+        self.check_map_history(by_path, previous, 'compound')
+
     def check_map_history(self, by_path, versions, archive):
         from hashlib import sha256
 

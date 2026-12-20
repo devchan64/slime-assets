@@ -1,0 +1,113 @@
+managementId: config.terrain.battlefields.boar-ridge-field-1
+data:
+  columns: 12
+  rows: 12
+  terrainMovementVersion: 2
+  elevations:
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '001111111110'
+  - '000111111110'
+  - '000111111110'
+  - '000111111100'
+  - '000111111100'
+  - '000111111000'
+  - '000111110000'
+  - '000111110000'
+  - '001111110000'
+  name: 강모 능선 · 바위와 마른 관목 1
+  description: 바위와 마른 관목 사이에 풀이 자라는 능선이다.
+  terrain:
+  - lRRRRRRRRRgg
+  - lRRRRRRRRRgg
+  - llRRRbRRRRRg
+  - llRRsssssRRg
+  - llRRssssssRg
+  - llRRsssssRRg
+  - llRRsssssRRg
+  - llRRsssssRRg
+  - llRRssssRRRg
+  - lRRRssbRRRgg
+  - lRRRsssRRRgg
+  - RRRsssRRRggR
+  allySpawns:
+  - - 1
+    - 3
+  - - 1
+    - 4
+  - - 1
+    - 5
+  - - 1
+    - 6
+  - - 2
+    - 3
+  - - 2
+    - 4
+  - - 2
+    - 5
+  - - 2
+    - 6
+  enemySpawns:
+  - - 10
+    - 8
+  - - 10
+    - 7
+  - - 10
+    - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: ridge-obstacle-1
+    kind: decoration
+    position:
+      column: 5
+      row: 2
+    textureKey: cinder-path-cooled-rocks-v1
+    role: obstacle
+    blockedCells:
+    - - 5
+      - 2
+  - id: ridge-obstacle-2
+    kind: decoration
+    position:
+      column: 6
+      row: 9
+    textureKey: orchard-chunky-dryshrub-v1
+    role: obstacle
+    blockedCells:
+    - - 6
+      - 9
+  - id: ridge-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 1
+    textureKey: dry-grass-v1
+  - id: ridge-scenery-2
+    kind: decoration
+    position:
+      column: 9
+      row: 1
+    textureKey: orchard-chunky-grass-v1
+  - id: ridge-scenery-3
+    kind: decoration
+    position:
+      column: 11
+      row: 2
+    textureKey: sapling-variant-1-v1
+  - id: ridge-scenery-4
+    kind: decoration
+    position:
+      column: 2
+      row: 10
+    textureKey: orchard-chunky-fern-v1

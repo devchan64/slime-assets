@@ -1,0 +1,148 @@
+data:
+  allySpawns:
+  - - 1
+    - 3
+  - - 1
+    - 4
+  - - 1
+    - 5
+  - - 1
+    - 6
+  - - 2
+    - 3
+  - - 2
+    - 4
+  - - 2
+    - 5
+  - - 2
+    - 6
+  columns: 12
+  description: 능선길 곁의 관목을 돌아 이동한다.
+  elevations:
+  - '110000000000'
+  - '100000000000'
+  - '100000000000'
+  - '100000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  enemySpawns:
+  - - 10
+    - 8
+  - - 10
+    - 7
+  - - 10
+    - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  groundOverrides:
+  - position:
+      column: 7
+      row: 6
+    textureKey: grass
+  - position:
+      column: 8
+      row: 6
+    textureKey: grass
+  - position:
+      column: 8
+      row: 7
+    textureKey: grass
+  - position:
+      column: 5
+      row: 9
+    textureKey: grass
+  - position:
+      column: 5
+      row: 10
+    textureKey: grass
+  - position:
+      column: 6
+      row: 10
+    textureKey: grass
+  name: 강모 능선 · 관목이 있는 능선길 5
+  objects:
+  - blockedCells:
+    - - 4
+      - 1
+    id: ridge-obstacle-1
+    kind: decoration
+    position:
+      column: 4
+      row: 1
+    role: obstacle
+    textureKey: orchard-chunky-shrub-v1
+  - blockedCells:
+    - - 7
+      - 6
+    id: ridge-obstacle-2
+    kind: decoration
+    position:
+      column: 7
+      row: 6
+    role: obstacle
+    textureKey: orchard-chunky-dryshrub-v1
+  - blockedCells:
+    - - 5
+      - 9
+    id: ridge-obstacle-3
+    kind: decoration
+    position:
+      column: 5
+      row: 9
+    role: obstacle
+    textureKey: berry-variant-3-v1
+  - id: ridge-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 0
+    textureKey: dry-grass-v1
+  - id: ridge-scenery-2
+    kind: decoration
+    position:
+      column: 9
+      row: 1
+    textureKey: dry-grass-variant-1-v1
+  - id: ridge-scenery-3
+    kind: decoration
+    position:
+      column: 11
+      row: 8
+    textureKey: orchard-chunky-fern-v1
+  - id: ridge-scenery-4
+    kind: decoration
+    position:
+      column: 2
+      row: 10
+    textureKey: orchard-chunky-grass-v1
+  obstacleLayout: explicit
+  rows: 12
+  terrain:
+  - sRRRgHHHglRR
+  - RRRgbHHHglRR
+  - RRRggHHHglRR
+  - RRggHHHggRRR
+  - RRggHHHggRRR
+  - RRggHHHggRRR
+  - RRggHHHbHHHH
+  - RRggHHHHHHHH
+  - HHHHHHHHHHHH
+  - HHHHHbHHgRRR
+  - HHHHHggggRRR
+  - RRRlllglgRRR
+  terrainMovementVersion: 2
+managementId: config.terrain.battlefields.boar-ridge-field-5

@@ -1,0 +1,125 @@
+managementId: config.terrain.battlefields.root-trail-field-3
+data:
+  columns: 12
+  rows: 12
+  terrainMovementVersion: 2
+  elevations:
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  name: 뿌리 오솔길 · 낙엽과 쓰러진 나무 3
+  description: 낙엽 위에 쓰러진 나무와 그루터기가 남아 있다.
+  terrain:
+  - mmmlllllllll
+  - mmllllllllll
+  - mmlltlllllll
+  - mllltlllllll
+  - llllllllllll
+  - lllllllyllll
+  - llllllllllll
+  - llllllllllmm
+  - llllltlllmmm
+  - lllllllllmmm
+  - llllllllllmm
+  - llllllllllmm
+  allySpawns:
+  - - 1
+    - 3
+  - - 1
+    - 4
+  - - 1
+    - 5
+  - - 1
+    - 6
+  - - 2
+    - 3
+  - - 2
+    - 4
+  - - 2
+    - 5
+  - - 2
+    - 6
+  enemySpawns:
+  - - 10
+    - 8
+  - - 10
+    - 7
+  - - 10
+    - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: root-trail-obstacle-1
+    kind: decoration
+    position:
+      column: 4
+      row: 2
+    textureKey: log-variant-1-v1
+    role: obstacle
+    blockedCells:
+    - - 4
+      - 2
+    - - 4
+      - 3
+  - id: root-trail-obstacle-2
+    kind: decoration
+    position:
+      column: 7
+      row: 5
+    textureKey: stump-variant-2-v1
+    role: obstacle
+    blockedCells:
+    - - 7
+      - 5
+  - id: root-trail-obstacle-3
+    kind: decoration
+    position:
+      column: 5
+      row: 8
+    textureKey: orchard-chunky-shrub-v1
+    role: obstacle
+    blockedCells:
+    - - 5
+      - 8
+  - id: root-trail-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 2
+    textureKey: fern-variant-2-v1
+  - id: root-trail-scenery-2
+    kind: decoration
+    position:
+      column: 8
+      row: 0
+    textureKey: broadleaf-weed-v1
+  - id: root-trail-scenery-3
+    kind: decoration
+    position:
+      column: 11
+      row: 2
+    textureKey: fern-variant-3-v1
+  - id: root-trail-scenery-4
+    kind: decoration
+    position:
+      column: 3
+      row: 10
+    textureKey: wildflower-clump-v1

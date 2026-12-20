@@ -1,0 +1,115 @@
+managementId: config.terrain.battlefields.grove-field-3
+data:
+  columns: 12
+  rows: 12
+  terrainMovementVersion: 2
+  elevations:
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  name: 푸른 숲 · 고사리 숲 공터 3
+  description: 고사리와 작은 들꽃, 운반 상자가 놓인 숲 공터다.
+  terrain:
+  - llllmmmmmmmm
+  - mlllllllllll
+  - mlllllllllll
+  - mmllllllllll
+  - mmmlllmmmmll
+  - lmmllmmmmmmm
+  - llmmmtmmmmmm
+  - lllllmlmmlmm
+  - llllmmmmlllm
+  - llllllllllll
+  - mmmmllmmllll
+  - mmmmmmmmmlll
+  allySpawns:
+  - - 1
+    - 3
+  - - 1
+    - 4
+  - - 1
+    - 5
+  - - 1
+    - 6
+  - - 2
+    - 3
+  - - 2
+    - 4
+  - - 2
+    - 5
+  - - 2
+    - 6
+  enemySpawns:
+  - - 10
+    - 8
+  - - 10
+    - 7
+  - - 10
+    - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: grove-obstacle-1
+    kind: decoration
+    position:
+      column: 5
+      row: 6
+    textureKey: field-grove-cargo-crate-4-v1
+    role: obstacle
+    blockedCells:
+    - - 5
+      - 6
+  - id: grove-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 0
+    textureKey: fern-variant-2-v1
+  - id: grove-scenery-2
+    kind: decoration
+    position:
+      column: 6
+      row: 1
+    textureKey: wildflower-clump-v1
+  - id: grove-scenery-3
+    kind: decoration
+    position:
+      column: 11
+      row: 4
+    textureKey: fern-variant-3-v1
+  - id: grove-scenery-4
+    kind: decoration
+    position:
+      column: 0
+      row: 9
+    textureKey: fern-clump-v1
+  - id: grove-scenery-5
+    kind: decoration
+    position:
+      column: 5
+      row: 10
+    textureKey: broadleaf-weed-v1
+  - id: grove-scenery-6
+    kind: decoration
+    position:
+      column: 10
+      row: 11
+    textureKey: fern-variant-1-v1

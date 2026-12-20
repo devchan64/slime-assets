@@ -1,0 +1,113 @@
+managementId: config.terrain.battlefields.clover-bank-field-5
+data:
+  columns: 12
+  rows: 12
+  terrainMovementVersion: 2
+  elevations:
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '100000000000'
+  - '110000000001'
+  - '111000000001'
+  - '111000000011'
+  - '111000000011'
+  - '111000000011'
+  - '111000000011'
+  - '111100000011'
+  name: 토끼풀 언덕 · 토끼풀 곁의 길 5
+  description: 오솔길 옆 수풀과 운반 포대를 돌아간다.
+  terrain:
+  - fffffHHHffff
+  - ffffftHHffff
+  - fffffHHHffff
+  - gffffHHHffff
+  - ggffffHHHffg
+  - gggfffHHHfgg
+  - ggggffHHHfgg
+  - ggggffHHtggg
+  - ggggHHHffBBB
+  - ggggHHHffgBB
+  - ggggHHHffggg
+  - ggggHHHffggg
+  allySpawns:
+  - - 1
+    - 3
+  - - 1
+    - 4
+  - - 1
+    - 5
+  - - 1
+    - 6
+  - - 2
+    - 3
+  - - 2
+    - 4
+  - - 2
+    - 5
+  - - 2
+    - 6
+  enemySpawns:
+  - - 10
+    - 8
+  - - 10
+    - 7
+  - - 10
+    - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: clover-obstacle-1
+    kind: decoration
+    position:
+      column: 5
+      row: 1
+    textureKey: town-grainstead-hazel-leaf-shrub-v1
+    role: obstacle
+    blockedCells:
+    - - 5
+      - 1
+  - id: clover-obstacle-2
+    kind: decoration
+    position:
+      column: 8
+      row: 7
+    textureKey: town-grain-sacks-v1
+    role: obstacle
+    blockedCells:
+    - - 8
+      - 7
+  - id: clover-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 2
+    textureKey: clover-variant-3-v1
+  - id: clover-scenery-2
+    kind: decoration
+    position:
+      column: 8
+      row: 0
+    textureKey: wildflower-clump-v1
+  - id: clover-scenery-3
+    kind: decoration
+    position:
+      column: 11
+      row: 10
+    textureKey: clover-clump-v1
+  - id: clover-scenery-4
+    kind: decoration
+    position:
+      column: 4
+      row: 11
+    textureKey: clover-variant-1-v1

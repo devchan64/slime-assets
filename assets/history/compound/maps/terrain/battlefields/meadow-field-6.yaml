@@ -1,0 +1,123 @@
+data:
+  allySpawns:
+  - - 1
+    - 3
+  - - 1
+    - 4
+  - - 1
+    - 5
+  - - 1
+    - 6
+  - - 2
+    - 3
+  - - 2
+    - 4
+  - - 2
+    - 5
+  - - 2
+    - 6
+  columns: 12
+  description: 세 수풀 주변에 데이지가 피어 있는 완만한 둔덕이다.
+  elevations:
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  enemySpawns:
+  - - 10
+    - 8
+  - - 10
+    - 7
+  - - 10
+    - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  name: 이슬 초원 · 수풀이 있는 꽃밭 6
+  objects:
+  - blockedCells:
+    - - 5
+      - 1
+    id: meadow-obstacle-1
+    kind: decoration
+    position:
+      column: 5
+      row: 1
+    role: obstacle
+    textureKey: berry-variant-3-v1
+  - blockedCells:
+    - - 7
+      - 5
+    id: meadow-obstacle-2
+    kind: decoration
+    position:
+      column: 7
+      row: 5
+    role: obstacle
+    textureKey: town-grainstead-hazel-leaf-shrub-v1
+  - blockedCells:
+    - - 4
+      - 9
+    id: meadow-obstacle-3
+    kind: decoration
+    position:
+      column: 4
+      row: 9
+    role: obstacle
+    textureKey: berry-variant-3-v1
+  - id: meadow-scenery-1
+    kind: decoration
+    position:
+      column: 3
+      row: 0
+    textureKey: meadow-daisy-groundcover-v1
+  - id: meadow-scenery-2
+    kind: decoration
+    position:
+      column: 9
+      row: 1
+    textureKey: yellow-dandelions-v1
+  - id: meadow-scenery-3
+    kind: decoration
+    position:
+      column: 11
+      row: 8
+    textureKey: meadow-daisy-fringe-v1
+  - id: meadow-scenery-4
+    kind: decoration
+    position:
+      column: 2
+      row: 10
+    textureKey: meadow-daisy-small-v1
+  obstacleLayout: explicit
+  rows: 12
+  terrain:
+  - ffffggggggff
+  - ffffgtggffff
+  - ffffgggffffg
+  - fffgggffffgg
+  - fffgfgfgfffg
+  - ffffffftfffg
+  - ffggfffggggf
+  - ffgggffggggf
+  - ffgggffggggf
+  - fgggtffggggf
+  - fggggffggggf
+  - gggggffggggf
+  terrainMovementVersion: 2
+managementId: config.terrain.battlefields.meadow-field-6

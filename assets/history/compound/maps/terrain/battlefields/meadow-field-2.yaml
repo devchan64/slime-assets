@@ -1,0 +1,119 @@
+data:
+  allySpawns:
+  - - 1
+    - 3
+  - - 1
+    - 4
+  - - 1
+    - 5
+  - - 1
+    - 6
+  - - 2
+    - 3
+  - - 2
+    - 4
+  - - 2
+    - 5
+  - - 2
+    - 6
+  columns: 12
+  description: 열매 수풀을 피해 꽃이 핀 초원을 지난다.
+  elevations:
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  enemySpawns:
+  - - 10
+    - 8
+  - - 10
+    - 7
+  - - 10
+    - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  name: 이슬 초원 · 열매 수풀 사이 2
+  objects:
+  - blockedCells:
+    - - 5
+      - 2
+    id: meadow-obstacle-1
+    kind: decoration
+    position:
+      column: 5
+      row: 2
+    role: obstacle
+    textureKey: berry-variant-3-v1
+  - blockedCells:
+    - - 7
+      - 7
+    id: meadow-obstacle-2
+    kind: decoration
+    position:
+      column: 7
+      row: 7
+    role: obstacle
+    textureKey: orchard-chunky-shrub-v1
+  - id: meadow-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 0
+    textureKey: meadow-daisy-fringe-v1
+  - id: meadow-scenery-2
+    kind: decoration
+    position:
+      column: 9
+      row: 1
+    textureKey: yellow-dandelions-v1
+  - id: meadow-scenery-3
+    kind: decoration
+    position:
+      column: 11
+      row: 7
+    textureKey: meadow-daisy-small-v1
+  - id: meadow-scenery-4
+    kind: decoration
+    position:
+      column: 2
+      row: 10
+    textureKey: meadow-daisy-groundcover-v1
+  - id: meadow-scenery-5
+    kind: decoration
+    position:
+      column: 8
+      row: 11
+    textureKey: meadow-daisy-fringe-v1
+  obstacleLayout: explicit
+  rows: 12
+  terrain:
+  - ggggffgggfgg
+  - gggffggggfgg
+  - gfffgtgfgfgg
+  - ffggggfffffg
+  - fggggffgffgf
+  - fgggffgggfff
+  - fffgfgggfffg
+  - fggggggtffgg
+  - fgggfgggfggg
+  - fggffggffggf
+  - fggffggffggf
+  - fggffggffggf
+  terrainMovementVersion: 2
+managementId: config.terrain.battlefields.meadow-field-2

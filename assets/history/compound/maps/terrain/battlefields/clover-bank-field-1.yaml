@@ -1,0 +1,119 @@
+managementId: config.terrain.battlefields.clover-bank-field-1
+data:
+  columns: 12
+  rows: 12
+  terrainMovementVersion: 2
+  elevations:
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000011111110'
+  - '000111111111'
+  - '001111111111'
+  - '001111111111'
+  - '001111111111'
+  - '001111111111'
+  - '001111111111'
+  - '001111111111'
+  name: 토끼풀 언덕 · 토끼굴과 꽃밭 1
+  description: 토끼굴과 수풀 주변에 토끼풀이 자란다.
+  terrain:
+  - ffffffffffff
+  - ffffffffffff
+  - fffffttfffff
+  - ffffgttggggf
+  - fffggggggggg
+  - ffgggggggggg
+  - fggggggggggg
+  - fggggggggggg
+  - fgggggtggggg
+  - fggggggggggg
+  - fggggggggggg
+  - fggggggggggg
+  allySpawns:
+  - - 1
+    - 3
+  - - 1
+    - 4
+  - - 1
+    - 5
+  - - 1
+    - 6
+  - - 2
+    - 3
+  - - 2
+    - 4
+  - - 2
+    - 5
+  - - 2
+    - 6
+  enemySpawns:
+  - - 10
+    - 8
+  - - 10
+    - 7
+  - - 10
+    - 6
+  - - 10
+    - 5
+  - - 9
+    - 8
+  - - 9
+    - 7
+  - - 9
+    - 6
+  - - 9
+    - 5
+  obstacleLayout: explicit
+  objects:
+  - id: clover-obstacle-1
+    kind: decoration
+    position:
+      column: 5
+      row: 2
+    textureKey: clover-bank-rabbit-burrow-v1
+    role: obstacle
+    blockedCells:
+    - - 5
+      - 2
+    - - 6
+      - 2
+    - - 5
+      - 3
+    - - 6
+      - 3
+  - id: clover-obstacle-2
+    kind: decoration
+    position:
+      column: 6
+      row: 8
+    textureKey: town-grainstead-hazel-leaf-shrub-v1
+    role: obstacle
+    blockedCells:
+    - - 6
+      - 8
+  - id: clover-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 1
+    textureKey: clover-variant-1-v1
+  - id: clover-scenery-2
+    kind: decoration
+    position:
+      column: 9
+      row: 1
+    textureKey: wildflower-clump-v1
+  - id: clover-scenery-3
+    kind: decoration
+    position:
+      column: 5
+      row: 11
+    textureKey: clover-variant-3-v1
+  - id: clover-scenery-4
+    kind: decoration
+    position:
+      column: 2
+      row: 10
+    textureKey: town-grainstead-field-clover-cushion-v1
