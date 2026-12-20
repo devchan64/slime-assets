@@ -82,6 +82,62 @@ class RepositoryLedgerTests(unittest.TestCase):
                 for row in (active, archived):
                     self.assertEqual(sha256((root / row['path']).read_bytes()).hexdigest(), row['sha256'])
 
+    def test_edited_sheet_v1_preserves_images_clips_markers_and_placement(self):
+        import json
+        from asset_service.animation_projection import project_ledger
+        from asset_service.registrations import read_catalog
+        from asset_service.table_ledger import load_actor_tables, read_ledger_manifest
+
+        root = Path(__file__).resolve().parents[1]
+        ledger = root / 'ledger'
+        assets = {entry['path']: entry for entry in read_catalog(root)['assets']}
+        tables = load_actor_tables(ledger, read_ledger_manifest(ledger))
+        projections = project_ledger(ledger)
+        sheets = {(row[4], row[6]): row for row in tables['sprite_sheet_versions'].values()}
+        companions = ('barden daon doyun edran eungyeol goram haje harin injured-traveler irek '
+                      'isol jiseo mire mora narin prisoner roen seon tesa yeonsu yuna').split()
+        prefixes = {f'assets/characters/{name}/animations/{action}/{action}-v1'
+                    for action, names in [('idle', companions + ['dami', 'raon', 'sabel']),
+                                          ('walk', companions), ('ready', ['doyun', 'mire', 'raon']),
+                                          ('attack', ['doyun', 'mire', 'raon'])] for name in names}
+        for path in ('boxing/boxing-v1', 'idle/idle-26frames-v1', 'longsword-ready/ready-v1',
+                     'longsword-slash/slash-v1', 'rest/rest-32frames-v1', 'walk/walk-v1'):
+            prefixes.add('assets/characters/default/animations/light-leather/' + path)
+        common = ('beast crystal-bat ember-hedgehog field-rabbit giant mist-frog moss-turtle '
+                  'reed-crawler ridge-boar sand-scorpion slime stone-crab').split()
+        for action, names in [('hurt', common + ['lantern-moth']),
+                              ('ready', common + ['captain', 'guard', 'pursuer']),
+                              ('attack', ['captain', 'guard', 'lantern-moth', 'pursuer']),
+                              ('walk', ['captain', 'pursuer', 'serk']),
+                              ('idle', ['field-rabbit', 'pursuer', 'serk'])]:
+            prefixes.update(f'assets/sprites/monsters/registered/{name}/{action}-v1/sheet' for name in names)
+        self.assertEqual(len(prefixes), 95)
+        for prefix in sorted(prefixes):
+            png, meta = prefix + '.png', prefix + '.animation.json'
+            with self.subTest(path=meta):
+                sheet = next(row for row in tables['sprite_sheet_versions'].values()
+                             if row[4] == meta and 'sheetHistoryId' in row[5]
+                             and any(e['path'] == meta and '-edit-' in e['version']
+                                     for e in row[5].get('previousRegistrations', [])))
+                source, digest = sheet[5:7]
+                previous = {entry['path']: entry for entry in source['previousRegistrations']}
+                image = tables['image_versions'][tuple(sheet[2:4])]
+                old_hash = previous[meta]['sha256']
+                old = sheets[meta, old_hash]
+                self.assertEqual(previous[png]['version'], previous[meta]['version'])
+                for path in (png, meta):
+                    self.assertEqual(assets[path]['version'], 'v1')
+                    self.assertEqual(assets[path]['managementId'], previous[path]['managementId'])
+                old_image = tables['image_versions'][tuple(old[2:4])]
+                self.assertEqual(old_image[2:4], [png, previous[png]['sha256']])
+                self.assertEqual(image[2:], old_image[2:])
+                for key, value in old[5].items():
+                    if key != 'previousRegistrations':
+                        self.assertEqual(source[key], value)
+                original = json.loads(projections[meta][old_hash])
+                confirmed = json.loads(projections[meta][digest])
+                self.assertEqual(confirmed, dict(original, version='v1', historyId=source['sheetHistoryId']))
+
     def test_monster_idle_v1_preserves_original_sheet_and_registration_pair(self):
         import json
         from hashlib import sha256
