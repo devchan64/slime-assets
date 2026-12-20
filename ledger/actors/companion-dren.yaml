@@ -7,7 +7,21 @@ image_versions:
     - image_width
     - image_height
     - published_path
-  rows: []
+  rows:
+    - - sprite.image.characters.dren.idle.v1
+      - v1
+      - assets/characters/dren/animations/idle/idle-v1.png
+      - 9eb1e6786b1a1e2e565c92e7b04b0db6c6169ab1a1f83ccabd3da7bad0f13524
+      - 1024
+      - 1024
+      - /registered-assets/assets/characters/dren/animations/idle/idle-v1.png
+    - - sprite.image.characters.dren.walk.v1
+      - v1
+      - assets/characters/dren/animations/walk/walk-v1.png
+      - 32d8ca4c5adc9b665665437a9b2075f74e21248856e413bcf7859895ff9028fb
+      - 1536
+      - 512
+      - /registered-assets/assets/characters/dren/animations/walk/walk-v1.png
 sprite_action_bindings:
   columns:
     - profile_id
@@ -20,7 +34,27 @@ sprite_action_bindings:
     - body_height
     - scale_ratio
     - fixed_frame_index
-  rows: []
+  rows:
+    - - dren
+      - story
+      - idle
+      - character.dren.idle
+      - v1
+      - idle.down_right
+      - 6
+      - '252'
+      - '1'
+      - null
+    - - dren
+      - story
+      - walk
+      - character.dren.walk
+      - v1
+      - walk.down_right
+      - 6
+      - '252'
+      - '1'
+      - null
 sprite_clip_frames:
   columns:
     - animation_id
@@ -29,7 +63,175 @@ sprite_clip_frames:
     - frame_index
     - frame_id
     - duration_ms
-  rows: []
+  rows:
+    - - character.dren.idle
+      - v1
+      - idle.down_right
+      - 0
+      - frame.0
+      - 167
+    - - character.dren.idle
+      - v1
+      - idle.down_right
+      - 1
+      - frame.1
+      - 166
+    - - character.dren.idle
+      - v1
+      - idle.down_right
+      - 2
+      - frame.2
+      - 167
+    - - character.dren.idle
+      - v1
+      - idle.down_right
+      - 3
+      - frame.3
+      - 167
+    - - character.dren.idle
+      - v1
+      - idle.down_right
+      - 4
+      - frame.4
+      - 166
+    - - character.dren.idle
+      - v1
+      - idle.down_right
+      - 5
+      - frame.5
+      - 167
+    - - character.dren.idle
+      - v1
+      - idle.down_right
+      - 6
+      - frame.6
+      - 167
+    - - character.dren.idle
+      - v1
+      - idle.down_right
+      - 7
+      - frame.7
+      - 166
+    - - character.dren.idle
+      - v1
+      - idle.down_right
+      - 8
+      - frame.8
+      - 167
+    - - character.dren.idle
+      - v1
+      - idle.down_right
+      - 9
+      - frame.9
+      - 167
+    - - character.dren.idle
+      - v1
+      - idle.down_right
+      - 10
+      - frame.10
+      - 166
+    - - character.dren.idle
+      - v1
+      - idle.down_right
+      - 11
+      - frame.11
+      - 167
+    - - character.dren.idle
+      - v1
+      - idle.down_right
+      - 12
+      - frame.12
+      - 167
+    - - character.dren.idle
+      - v1
+      - idle.down_right
+      - 13
+      - frame.13
+      - 166
+    - - character.dren.idle
+      - v1
+      - idle.down_right
+      - 14
+      - frame.14
+      - 167
+    - - character.dren.idle
+      - v1
+      - idle.down_right
+      - 15
+      - frame.15
+      - 167
+    - - character.dren.walk
+      - v1
+      - walk.down_right
+      - 0
+      - frame.0
+      - 167
+    - - character.dren.walk
+      - v1
+      - walk.down_right
+      - 1
+      - frame.1
+      - 166
+    - - character.dren.walk
+      - v1
+      - walk.down_right
+      - 2
+      - frame.2
+      - 167
+    - - character.dren.walk
+      - v1
+      - walk.down_right
+      - 3
+      - frame.3
+      - 167
+    - - character.dren.walk
+      - v1
+      - walk.down_right
+      - 4
+      - frame.4
+      - 166
+    - - character.dren.walk
+      - v1
+      - walk.down_right
+      - 5
+      - frame.5
+      - 167
+    - - character.dren.walk
+      - v1
+      - walk.down_right
+      - 6
+      - frame.6
+      - 167
+    - - character.dren.walk
+      - v1
+      - walk.down_right
+      - 7
+      - frame.7
+      - 166
+    - - character.dren.walk
+      - v1
+      - walk.down_right
+      - 8
+      - frame.8
+      - 167
+    - - character.dren.walk
+      - v1
+      - walk.down_right
+      - 9
+      - frame.9
+      - 167
+    - - character.dren.walk
+      - v1
+      - walk.down_right
+      - 10
+      - frame.10
+      - 166
+    - - character.dren.walk
+      - v1
+      - walk.down_right
+      - 11
+      - frame.11
+      - 167
 sprite_clips:
   columns:
     - animation_id
@@ -40,7 +242,23 @@ sprite_clips:
     - direction
     - loop
     - next_clip_id
-  rows: []
+  rows:
+    - - character.dren.idle
+      - v1
+      - idle.down_right
+      - 0
+      - idle
+      - down_right
+      - true
+      - null
+    - - character.dren.walk
+      - v1
+      - walk.down_right
+      - 0
+      - walk
+      - down_right
+      - true
+      - null
 sprite_frames:
   columns:
     - animation_id
@@ -53,7 +271,287 @@ sprite_frames:
     - height
     - anchor_x
     - anchor_y
-  rows: []
+  rows:
+    - - character.dren.idle
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.dren.idle
+      - v1
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.dren.idle
+      - v1
+      - frame.10
+      - 10
+      - 512
+      - 512
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.dren.idle
+      - v1
+      - frame.11
+      - 11
+      - 768
+      - 512
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.dren.idle
+      - v1
+      - frame.12
+      - 12
+      - 0
+      - 768
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.dren.idle
+      - v1
+      - frame.13
+      - 13
+      - 256
+      - 768
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.dren.idle
+      - v1
+      - frame.14
+      - 14
+      - 512
+      - 768
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.dren.idle
+      - v1
+      - frame.15
+      - 15
+      - 768
+      - 768
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.dren.idle
+      - v1
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.dren.idle
+      - v1
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.dren.idle
+      - v1
+      - frame.4
+      - 4
+      - 0
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.dren.idle
+      - v1
+      - frame.5
+      - 5
+      - 256
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.dren.idle
+      - v1
+      - frame.6
+      - 6
+      - 512
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.dren.idle
+      - v1
+      - frame.7
+      - 7
+      - 768
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.dren.idle
+      - v1
+      - frame.8
+      - 8
+      - 0
+      - 512
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.dren.idle
+      - v1
+      - frame.9
+      - 9
+      - 256
+      - 512
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.dren.walk
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.dren.walk
+      - v1
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.dren.walk
+      - v1
+      - frame.10
+      - 10
+      - 1024
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.dren.walk
+      - v1
+      - frame.11
+      - 11
+      - 1280
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.dren.walk
+      - v1
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.dren.walk
+      - v1
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.dren.walk
+      - v1
+      - frame.4
+      - 4
+      - 1024
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.dren.walk
+      - v1
+      - frame.5
+      - 5
+      - 1280
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.dren.walk
+      - v1
+      - frame.6
+      - 6
+      - 0
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.dren.walk
+      - v1
+      - frame.7
+      - 7
+      - 256
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.dren.walk
+      - v1
+      - frame.8
+      - 8
+      - 512
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.dren.walk
+      - v1
+      - frame.9
+      - 9
+      - 768
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
 sprite_markers:
   columns:
     - animation_id
@@ -90,4 +588,61 @@ sprite_sheet_versions:
     - source_sha256
     - fps
     - has_markers
-  rows: []
+  rows:
+    - - character.dren.idle
+      - v1
+      - sprite.image.characters.dren.idle.v1
+      - v1
+      - assets/characters/dren/animations/idle/idle-v1.animation.json
+      - expectedBinding: null
+        referenceBodyHeight: 252
+        replaceBinding:
+        - dren
+        - story
+        - idle
+        source: slime-workflow-2026-12-20_19-30-07-d777d900
+      - 49ff052a76409e5c66e96ecf6ad76281033b25d9f6f93b535a38141a9280174c
+      - 401dba319e88b2fa5fe31cc2da981b3899c514d6c491e7ec2559409f97622163
+      - 6
+      - false
+    - - character.dren.walk
+      - v1
+      - sprite.image.characters.dren.walk.v1
+      - v1
+      - assets/characters/dren/animations/walk/walk-v1.animation.json
+      - expectedBinding: null
+        referenceBodyHeight: 252
+        replaceBinding:
+        - dren
+        - story
+        - walk
+        source: slime-workflow-2026-12-20_19-32-29-3413582d
+      - 39fb2c5dac1cb58fd871bcbb7b8c6a30a0e4d7d249c1c1de21c09143751b6e6e
+      - 1c1343ed6e2ce48aa19d47cb023b69e00ec49f707e30c6a3d23a405fa93fa4e8
+      - 6
+      - false
+registrations:
+- managementId: sprite.animation.characters.dren.idle.v1
+  sheet:
+  - character.dren.idle
+  - v1
+  source:
+    repository: slime-workflow-2026-12-20_19-30-07-d777d900
+  version: v1
+- managementId: sprite.animation.characters.dren.walk.v1
+  sheet:
+  - character.dren.walk
+  - v1
+  source:
+    repository: slime-workflow-2026-12-20_19-32-29-3413582d
+  version: v1
+- image: original
+  managementId: sprite.image.characters.dren.idle.v1
+  source:
+    repository: slime-workflow-2026-12-20_19-30-07-d777d900
+  version: v1
+- image: original
+  managementId: sprite.image.characters.dren.walk.v1
+  source:
+    repository: slime-workflow-2026-12-20_19-32-29-3413582d
+  version: v1
