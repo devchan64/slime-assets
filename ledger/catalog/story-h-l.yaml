@@ -10,11 +10,23 @@ registrations:
   version: v1
   width: 256
 - height: 256
-  managementId: image.backend.story.harin-face-v1.webp
+  managementId: image.backend.story.harin-face
   path: assets/story/portraits/harin-face-v1.webp
+  sha256: 3538dd188e1a3b300e6ab7d67e34cd5f927bae79485d27345f869c7dafc0c1d3
+  source:
+    artifact: baseline/npc/harin/character-harin-face-front-square-v1.webp
+    repository: slime-workflow
+    sha256: 8132b73551c8aa548e7c302a228c5f275d6dd10cd992b59eeee44d5fdd655b8d
+  version: v1
+  width: 256
+- height: 256
+  managementId: image.backend.story.harin-face-v1.webp
+  path: assets/story/history/portraits/harin-face-v1.webp
   sha256: 4d4f95dffe3b7a37252022a805345ce368774eb667363e97a59d0ea801ebc251
   source:
     artifact: harin-face-v1.webp
+    lifecycle_status: retired
+    original_path: assets/story/portraits/harin-face-v1.webp
     repository: slime-server-private
   version: v1
   width: 256
@@ -24,6 +36,8 @@ registrations:
   sha256: 3538dd188e1a3b300e6ab7d67e34cd5f927bae79485d27345f869c7dafc0c1d3
   source:
     artifact: baseline/npc/harin/character-harin-face-front-square-v1.webp
+    canonical_path: assets/story/portraits/harin-face-v1.webp
+    lifecycle_status: retired
     repository: slime-workflow
     sha256: 8132b73551c8aa548e7c302a228c5f275d6dd10cd992b59eeee44d5fdd655b8d
   version: v2

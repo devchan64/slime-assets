@@ -1017,12 +1017,25 @@ registrations:
   version: v1
   width: 512
 - height: 512
+  managementId: image.scenery.bridge-timber-components
+  name: 공통 아치 구조 목교 스프라이트
+  path: assets/buildings/bridge-timber-components-v1.png
+  sha256: 0cc949e770151b164c0972d677b1863821e68a5298557663cb56d03ff23bdffb
+  source:
+    artifact: exec-c9ee59f8-936a-44d5-8718-32e31b4abe60.png
+    processing: 생성 RGBA 원본 보존; 석교 아틀라스 참조 목재 재질 변환; 공통 렌더러 UV로 부재 분리
+    repository: codex-imagegen
+  version: v1
+  width: 512
+- height: 512
   managementId: image.scenery.bridge-timber-components-v1
   name: 목교 분할 구조 스프라이트
-  path: assets/buildings/bridge-timber-components-v1.png
+  path: assets/buildings/archive-bridge-timber-components-v1.png
   sha256: 785058d1d920b29296245a6827a8f319d9c212ba29891a718235975634711663
   source:
     artifact: exec-e5c6e181-dcdc-4536-9ae0-44da7bebd9b9.png
+    lifecycle_status: retired
+    original_path: assets/buildings/bridge-timber-components-v1.png
     processing: 공용 map-assets resize로 512×512 RGBA 정규화; 생성 원본 별도 보존; 공용 렌더러 UV 영역으로 구성요소 분리
     repository: codex-imagegen
   version: v1
@@ -1034,6 +1047,8 @@ registrations:
   sha256: 0cc949e770151b164c0972d677b1863821e68a5298557663cb56d03ff23bdffb
   source:
     artifact: exec-c9ee59f8-936a-44d5-8718-32e31b4abe60.png
+    canonical_path: assets/buildings/bridge-timber-components-v1.png
+    lifecycle_status: retired
     processing: 생성 RGBA 원본 보존; 석교 아틀라스 참조 목재 재질 변환; 공통 렌더러 UV로 부재 분리
     repository: codex-imagegen
   version: v2
@@ -2421,10 +2436,22 @@ registrations:
   width: 512
 - height: 410
   managementId: image.scenery.town.grainstead-farm-house
+  path: assets/buildings/town-grainstead-farm-house-v1.png
+  sha256: eb4b8071066749e5bb6c3265ed41419eae4605ed6ab9d1ced87c56970c7357dd
+  source:
+    artifact: town-grainstead-farm-house-v2.png
+    operation: 바닥 그리드 직교투영 베이스라인 재생성
+    repository: codex-imagegen
+  version: v1
+  width: 512
+- height: 410
+  managementId: image.scenery.town.grainstead-farm-house
   path: assets/buildings/town-grainstead-farm-house-v2.png
   sha256: eb4b8071066749e5bb6c3265ed41419eae4605ed6ab9d1ced87c56970c7357dd
   source:
     artifact: town-grainstead-farm-house-v2.png
+    canonical_path: assets/buildings/town-grainstead-farm-house-v1.png
+    lifecycle_status: retired
     operation: 바닥 그리드 직교투영 베이스라인 재생성
     repository: codex-imagegen
   version: v2
@@ -2442,10 +2469,22 @@ registrations:
   width: 512
 - height: 410
   managementId: image.scenery.town.grainstead-guild
+  path: assets/buildings/town-grainstead-guild-v1.png
+  sha256: d2ddadb2fbcc0c44f45e5cc88331220de51d5d9fce23c7b731710f8f721d078c
+  source:
+    artifact: town-grainstead-guild-v2.png
+    operation: 바닥 그리드 직교투영 베이스라인 재생성
+    repository: codex-imagegen
+  version: v1
+  width: 512
+- height: 410
+  managementId: image.scenery.town.grainstead-guild
   path: assets/buildings/town-grainstead-guild-v2.png
   sha256: d2ddadb2fbcc0c44f45e5cc88331220de51d5d9fce23c7b731710f8f721d078c
   source:
     artifact: town-grainstead-guild-v2.png
+    canonical_path: assets/buildings/town-grainstead-guild-v1.png
+    lifecycle_status: retired
     operation: 바닥 그리드 직교투영 베이스라인 재생성
     repository: codex-imagegen
   version: v2
@@ -2485,10 +2524,22 @@ registrations:
   width: 512
 - height: 410
   managementId: image.scenery.town.grainstead-mill-house
+  path: assets/buildings/town-grainstead-mill-house-v1.png
+  sha256: 9dbb3ed56e0b291696ef7aefcd2b93c1a5bfa1985ef32fac0b285db991e6e3fc
+  source:
+    artifact: town-grainstead-mill-house-v2.png
+    operation: 바닥 그리드 직교투영 베이스라인 재생성
+    repository: codex-imagegen
+  version: v1
+  width: 512
+- height: 410
+  managementId: image.scenery.town.grainstead-mill-house
   path: assets/buildings/town-grainstead-mill-house-v2.png
   sha256: 9dbb3ed56e0b291696ef7aefcd2b93c1a5bfa1985ef32fac0b285db991e6e3fc
   source:
     artifact: town-grainstead-mill-house-v2.png
+    canonical_path: assets/buildings/town-grainstead-mill-house-v1.png
+    lifecycle_status: retired
     operation: 바닥 그리드 직교투영 베이스라인 재생성
     repository: codex-imagegen
   version: v2
@@ -2506,10 +2557,22 @@ registrations:
   width: 512
 - height: 410
   managementId: image.scenery.town.grainstead-workshop
+  path: assets/buildings/town-grainstead-workshop-v1.png
+  sha256: ee01fb13c31180b8a30887b3df31b58bc4e63fe35e2d3fa957ee9a0a48a33c84
+  source:
+    artifact: town-grainstead-workshop-v2.png
+    operation: 바닥 그리드 직교투영 베이스라인 재생성
+    repository: codex-imagegen
+  version: v1
+  width: 512
+- height: 410
+  managementId: image.scenery.town.grainstead-workshop
   path: assets/buildings/town-grainstead-workshop-v2.png
   sha256: ee01fb13c31180b8a30887b3df31b58bc4e63fe35e2d3fa957ee9a0a48a33c84
   source:
     artifact: town-grainstead-workshop-v2.png
+    canonical_path: assets/buildings/town-grainstead-workshop-v1.png
+    lifecycle_status: retired
     operation: 바닥 그리드 직교투영 베이스라인 재생성
     repository: codex-imagegen
   version: v2

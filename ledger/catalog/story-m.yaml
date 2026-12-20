@@ -20,11 +20,32 @@ registrations:
   version: v2
   width: 256
 - height: 256
-  managementId: image.backend.story.mora-face-v1.webp
+  managementId: image.backend.story.mora-face
   path: assets/story/portraits/mora-face-v1.webp
+  sha256: e0ee9393a79bcb6ed10282a9d19510c503178adfad12851bc56b715f12e1a35a
+  source:
+    artifact: baseline/npc/mora/character-mora-face-front-square-v1.webp
+    repository: slime-workflow
+    sha256: bf63f508218467e3128afc45c38df1cdb4a017053b95bd08aae3510a19554133
+  version: v1
+  width: 256
+- height: 256
+  managementId: image.backend.story.mora-face-alt
+  path: assets/story/portraits/mora-face-alt-v1.webp
+  sha256: 99ea05cac422465297618454c16faef5bb4d35325a6f4fc4fb267e5abac12bab
+  source:
+    artifact: mora-face-v2.webp
+    repository: slime-assets
+  version: v1
+  width: 256
+- height: 256
+  managementId: image.backend.story.mora-face-v1.webp
+  path: assets/story/history/portraits/mora-face-v1.webp
   sha256: a5d326f14bdad7caba2d6a0b3aafd27bd289f081b55256c9c93c4b9d15661cd7
   source:
     artifact: mora-face-v1.webp
+    lifecycle_status: retired
+    original_path: assets/story/portraits/mora-face-v1.webp
     repository: slime-server-private
   version: v1
   width: 256
@@ -34,6 +55,8 @@ registrations:
   sha256: 99ea05cac422465297618454c16faef5bb4d35325a6f4fc4fb267e5abac12bab
   source:
     artifact: mora-face-v2.webp
+    canonical_path: assets/story/portraits/mora-face-alt-v1.webp
+    lifecycle_status: retired
     repository: slime-assets
   version: v2
   width: 256
@@ -43,6 +66,8 @@ registrations:
   sha256: e0ee9393a79bcb6ed10282a9d19510c503178adfad12851bc56b715f12e1a35a
   source:
     artifact: baseline/npc/mora/character-mora-face-front-square-v1.webp
+    canonical_path: assets/story/portraits/mora-face-v1.webp
+    lifecycle_status: retired
     repository: slime-workflow
     sha256: bf63f508218467e3128afc45c38df1cdb4a017053b95bd08aae3510a19554133
   version: v3

@@ -1,10 +1,22 @@
 registrations:
 - height: 256
-  managementId: image.backend.story.raon-face-v1.webp
+  managementId: image.backend.story.raon-face
   path: assets/story/portraits/raon-face-v1.webp
+  sha256: 40f6079a883ff897b8c5a83ad4aaa8ef0bacaa038cf06f4a28d29235909e0d2e
+  source:
+    artifact: baseline/npc/raon/character-raon-face-front-square-v1.webp
+    repository: slime-workflow
+    sha256: e6acdb9a9c975739a10e0f7bb8cf38385061cd3a35eedba769ed93d377b2bc5f
+  version: v1
+  width: 256
+- height: 256
+  managementId: image.backend.story.raon-face-v1.webp
+  path: assets/story/history/portraits/raon-face-v1.webp
   sha256: 026b080afac39c2e340266837b85725a2e1d4a72d2c24c4478f1faf21e475118
   source:
     artifact: raon-face-v1.webp
+    lifecycle_status: retired
+    original_path: assets/story/portraits/raon-face-v1.webp
     repository: slime-server-private
   version: v1
   width: 256
@@ -14,6 +26,8 @@ registrations:
   sha256: 40f6079a883ff897b8c5a83ad4aaa8ef0bacaa038cf06f4a28d29235909e0d2e
   source:
     artifact: baseline/npc/raon/character-raon-face-front-square-v1.webp
+    canonical_path: assets/story/portraits/raon-face-v1.webp
+    lifecycle_status: retired
     repository: slime-workflow
     sha256: e6acdb9a9c975739a10e0f7bb8cf38385061cd3a35eedba769ed93d377b2bc5f
   version: v3
