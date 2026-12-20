@@ -147,6 +147,15 @@ class StorySpriteMergeTests(unittest.TestCase):
             current.parent.mkdir(parents=True)
             current.write_bytes(header)
             self.assertEqual(collect_source_hashes(root, tables), {path: digest})
+            # 공개 v1은 이전 v1 행이 아닌 이번 등록 이력의 PNG를 검증한다.
+            image = tables['image_versions'].pop(key)
+            image[1] = 'v1-edit-job'
+            tables['image_versions'][tuple(image[:2])] = image
+            registration = tables[TABLE].pop(key)
+            registration[1] = 'v1'
+            registration[3]['source']['sheetHistoryId'] = 'job'
+            tables[TABLE][tuple(registration[:2])] = registration
+            self.assertEqual(collect_source_hashes(root, tables), {path: digest})
             archive = root / 'assets/versions' / (digest + '.png')
             archive.parent.mkdir()
             archive.write_bytes(header)

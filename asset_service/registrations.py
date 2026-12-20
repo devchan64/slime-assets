@@ -123,7 +123,7 @@ def split_entries(entries, tables):
             if maps[path[12:]] != key[0]:
                 raise ValueError('맵 관리 ID 불일치 ' + path)
             owner = map_owner_path(path[12:], maps)
-        image = tables['image_versions'].get(key)
+        image = tables['image_versions'].get(image_history_key(key, entry['source']))
         if image:
             if image[2:4] != [path, entry['sha256']] or ('width' in entry and image[4:6] != [entry['width'], entry['height']]):
                 raise ValueError('불변 이미지 등록 충돌 ' + path)
@@ -145,13 +145,23 @@ def split_entries(entries, tables):
     return rows
 
 
+def image_history_key(key, source):
+    """공개 등록 버전은 v1, 같은 ID의 이미지 이력은 작업 단위로 구분한다."""
+    if 'sheetHistoryId' not in source:
+        return key
+    history = source['sheetHistoryId']
+    if key[1] != 'v1' or not isinstance(history, str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,80}', history):
+        raise ValueError('시트 이력 ID 오류')
+    return key[0], 'v1-edit-' + history
+
+
 def expand_entries(rows, tables):
     from asset_service.animation_projection import effect_bytes
     entries = []
     for key, (management_id, version, owner, attributes) in sorted(rows.items()):
         data = dict(attributes, managementId=management_id, version=version)
         if 'image' in data:
-            image = tables['image_versions'][key]
+            image = tables['image_versions'][image_history_key(key, data['source'])]
             data.update(path=image[2], sha256=image[3])
             if data.pop('image') == 'dimensions':
                 data.update(width=image[4], height=image[5])

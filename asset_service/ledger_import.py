@@ -9,6 +9,7 @@ from psycopg import sql
 from psycopg.types.json import Jsonb
 
 from asset_service.content_asset_seed import ContentImageSeed
+from asset_service.registrations import image_history_key
 from asset_service.ledger_publisher import ledger_file_hashes, lock_asset_ledger, verify_ledger_tree, dev_ledger_enabled
 from asset_service.table_ledger import (
     MAP_TABLE_NAMES, load_map_tables, ACTOR_TABLE_NAMES, load_actor_tables, IMMUTABLE_TABLE_NAMES, LEDGER_MANIFEST_NAME, PUBLIC_TABLE_LAYOUTS,
@@ -88,7 +89,7 @@ def retired_sprite_images(tables):
         if data['source'].get('lifecycle_status') != 'retired':
             continue
         if 'image' in data:
-            retired_images.add(key)
+            retired_images.add(image_history_key(key, data['source']))
         if 'sheet' in data:
             retired_sheets.add(tuple(data['sheet']))
     candidates, required = set(), set()
@@ -104,13 +105,17 @@ def retired_sprite_images(tables):
 def collect_source_hashes(current_repository_root, current_table_records, *, pending_publish=False):
     # 같은 관리 ID와 경로의 이전 버전은 메타데이터만 보존한다.
     images = current_table_records['image_versions']
-    registered = {key for key, row in current_table_records.get('asset_registrations', {}).items()
-                  if 'image' in row[3] and key in images}
+    registered = {}
+    for key, row in current_table_records.get('asset_registrations', {}).items():
+        if 'image' in row[3]:
+            source = row[3]['source']
+            image_key = image_history_key(key, source)
+            if image_key in images:
+                registered[image_key] = source
     active_paths = {(key[0], images[key][2]) for key in registered}
     # 폐기된 경로의 불변 행은 유지하고 등록된 동일 원본만 검증한다.
     billboard_aliases = {}
-    for active_key in registered:
-        source = current_table_records['asset_registrations'][active_key][3]['source']
+    for active_key, source in registered.items():
         previous = source.get('previous_image_path')
         if previous and source.get('lifecycle_status') != 'retired':
             active = images[active_key]

@@ -142,5 +142,38 @@ class CompanionSpriteDeliveryTests(unittest.TestCase):
             self.assertEqual(apply.call_args.args[2]['sprite_action_bindings'][current_attack_key][4], 'v2')
 
 
+class ConfirmedSheetHistoryTests(unittest.TestCase):
+    def test_public_v1_round_trip_keeps_both_images_and_sheets(self):
+        from hashlib import sha256
+        from asset_service.animation_projection import canonical_animation, restore_animation
+        from asset_service.registrations import split_entries, expand_entries
+        from asset_service.sprite_ledger import split_sprite_sheet
+        tables = {name: {} for name in PUBLIC_TABLE_LAYOUTS}
+        prefix = 'assets/characters/mire/animations/attack/attack-v1'
+        doc = dict(animationId='character.mire.attack', version='v1', sheet=dict(width=4, height=4),
+                   frames=[dict(frameId='a', rect=dict(x=0,y=0,width=4,height=4),anchor=dict(x=2,y=3))],
+                   clips=[dict(clipId='attack', action='attack', direction='down_right', loop=False,
+                               nextClipId=None, frames=[dict(frameId='a', durationMs=167)])],
+                   markers=[dict(clipId='attack', frameIndex=0, type='hit')])
+        for history in (None, 'job-2'):
+            source = {'repository': 'local'}
+            if history:
+                doc['historyId'] = history
+                source['sheetHistoryId'] = history
+            raw = canonical_animation(doc)
+            entries = [dict(managementId='a', version='v1', path=prefix+'.png', source=source,
+                            sha256=('a' if history else 'b')*64),
+                       dict(managementId='b', version='v1', path=prefix+'.animation.json', source=source,
+                            sha256=sha256(raw).hexdigest())]
+            split_sprite_sheet(tables, doc, [*entries, source])
+            rows = split_entries(entries, tables)
+            self.assertEqual(expand_entries(rows, tables), entries)
+            self.assertEqual(restore_animation(tables, tables['sprite_sheet_versions'][tuple(rows['b','v1'][3]['sheet'])]), raw)
+        self.assertEqual(len(tables['image_versions']), 2)
+        self.assertEqual(len(tables['sprite_sheet_versions']), 2)
+        with self.assertRaisesRegex(ValueError, '이력'):
+            split_sprite_sheet(tables, dict(doc, historyId='wrong'), [*entries, source])
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -29,6 +29,11 @@ def restore_animation(tables, sheet):
         def coordinate(value, decimals):
             return float(value) if decimals or '.' in value else int(value)
         result = dict(animationId=sheet[0], version=sheet[1])
+        if 'sheetHistoryId' in sheet[5]:
+            history = sheet[5]['sheetHistoryId']
+            if sheet[1] != 'v1.edit-' + history or sheet[3] != 'v1-edit-' + history:
+                raise ValueError('시트 이력 불일치 ' + sheet[4])
+            result.update(version='v1', historyId=history)
         if sheet[8] is not None and not late_fps:
             result['fps'] = sheet[8]
         result['sheet'] = size
