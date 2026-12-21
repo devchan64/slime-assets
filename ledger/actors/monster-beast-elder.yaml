@@ -22,6 +22,13 @@ image_versions:
       - 1820
       - 746
       - /registered-assets/assets/sprites/monsters/registered/beast-elder/hurt-v1/sheet.png
+    - - sprite.monster.beast-elder.idle.v1.image
+      - v1
+      - assets/sprites/monsters/registered/beast-elder/idle-v1/sheet.png
+      - 70c68cd2b759e58e0953c39458b6d7fe25f971f54b5f2aa9d53ce3a2f72f64ab
+      - 1536
+      - 752
+      - /registered-assets/assets/sprites/monsters/registered/beast-elder/idle-v1/sheet.png
     - - sprite.monster.beast-elder.ready.v1.image
       - v1
       - assets/sprites/monsters/registered/beast-elder/ready-v1/sheet.png
@@ -70,6 +77,16 @@ sprite_action_bindings:
       - ready.down_left
       - null
       - '266.25'
+      - '1'
+      - null
+    - - beast-elder
+      - field
+      - idle
+      - monster.beast-elder.idle
+      - v1
+      - idle.down_left
+      - 6
+      - '282'
       - '1'
       - null
 sprite_clip_frames:
@@ -177,6 +194,54 @@ sprite_clip_frames:
       - 7
       - frame.7
       - 166
+    - - monster.beast-elder.idle
+      - v1
+      - idle.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.beast-elder.idle
+      - v1
+      - idle.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.beast-elder.idle
+      - v1
+      - idle.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.beast-elder.idle
+      - v1
+      - idle.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.beast-elder.idle
+      - v1
+      - idle.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.beast-elder.idle
+      - v1
+      - idle.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.beast-elder.idle
+      - v1
+      - idle.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.beast-elder.idle
+      - v1
+      - idle.down_left
+      - 7
+      - frame.7
+      - 166
     - - monster.beast-elder.ready
       - v1
       - ready.down_left
@@ -251,6 +316,14 @@ sprite_clips:
       - hurt
       - down_left
       - false
+      - null
+    - - monster.beast-elder.idle
+      - v1
+      - idle.down_left
+      - 0
+      - idle
+      - down_left
+      - true
       - null
     - - monster.beast-elder.ready
       - v1
@@ -433,6 +506,86 @@ sprite_frames:
       - 373
       - '252.3'
       - '350'
+    - - monster.beast-elder.idle
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 384
+      - 376
+      - '225'
+      - '338'
+    - - monster.beast-elder.idle
+      - v1
+      - frame.1
+      - 1
+      - 384
+      - 0
+      - 384
+      - 376
+      - '225'
+      - '338'
+    - - monster.beast-elder.idle
+      - v1
+      - frame.2
+      - 2
+      - 768
+      - 0
+      - 384
+      - 376
+      - '225'
+      - '338'
+    - - monster.beast-elder.idle
+      - v1
+      - frame.3
+      - 3
+      - 1152
+      - 0
+      - 384
+      - 376
+      - '225'
+      - '338'
+    - - monster.beast-elder.idle
+      - v1
+      - frame.4
+      - 4
+      - 0
+      - 376
+      - 384
+      - 376
+      - '225'
+      - '338'
+    - - monster.beast-elder.idle
+      - v1
+      - frame.5
+      - 5
+      - 384
+      - 376
+      - 384
+      - 376
+      - '225'
+      - '338'
+    - - monster.beast-elder.idle
+      - v1
+      - frame.6
+      - 6
+      - 768
+      - 376
+      - 384
+      - 376
+      - '225'
+      - '338'
+    - - monster.beast-elder.idle
+      - v1
+      - frame.7
+      - 7
+      - 1152
+      - 376
+      - 384
+      - 376
+      - '225'
+      - '338'
     - - monster.beast-elder.ready
       - v1
       - frame.0
@@ -575,6 +728,26 @@ sprite_sheet_versions:
       - 03a99274aa22560c98bb65f67eb411208a2991e3fc27246343efc05536e0f741
       - 6
       - false
+    - - monster.beast-elder.idle
+      - v1
+      - sprite.monster.beast-elder.idle.v1.image
+      - v1
+      - assets/sprites/monsters/registered/beast-elder/idle-v1/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 48.0
+        fieldReferenceHeight: 309.0
+        fieldShadow:
+          height: 0.5
+          kind: ground
+          width: 1
+        gameBodyHeight: 80
+        referenceBodyHeight: 309.0
+        source: slime-workflow-2026-12-21_19-15-27-5b52e99d
+      - f67bbc036fc1d8e1190afdca57e33e78c1de85708a4a2a46c6a0fb3946a85272
+      - 3bf3437583b437494065273bfb637beded805a40fad10e0a3d731eeeb0f7b919
+      - 6
+      - false
     - - monster.beast-elder.ready
       - v1
       - sprite.monster.beast-elder.ready.v1.image
@@ -609,6 +782,18 @@ registrations:
   managementId: sprite.monster.beast-elder.hurt.v1.image
   source:
     repository: slime-workflow-2026-12-21_19-01-03-49eaf266
+  version: v1
+- managementId: sprite.monster.beast-elder.idle.v1.animation
+  sheet:
+  - monster.beast-elder.idle
+  - v1
+  source:
+    repository: slime-workflow-2026-12-21_19-15-27-5b52e99d
+  version: v1
+- image: original
+  managementId: sprite.monster.beast-elder.idle.v1.image
+  source:
+    repository: slime-workflow-2026-12-21_19-15-27-5b52e99d
   version: v1
 - managementId: sprite.monster.beast-elder.ready.v1.animation
   sheet:
