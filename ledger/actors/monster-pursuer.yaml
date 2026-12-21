@@ -36,6 +36,20 @@ image_versions:
       - 1024
       - 512
       - /registered-assets/assets/sprites/monsters/registered/pursuer/attack-v1/sheet.png
+    - - sprite.monster.pursuer.hurt.v1.image
+      - v1
+      - assets/sprites/monsters/registered/pursuer/hurt-v1/sheet.png
+      - a968ef4aa998cfa9d55a35311784fe498e82b62a9f60fb96d04ea2a38fa4e2dd
+      - 1024
+      - 512
+      - /registered-assets/assets/sprites/monsters/registered/pursuer/hurt-v1/sheet.png
+    - - sprite.monster.pursuer.hurt.v1.image
+      - v1-edit-2026-12-21_11-40-09-5fe7374e
+      - assets/sprites/monsters/registered/pursuer/hurt-v1/sheet.png
+      - a968ef4aa998cfa9d55a35311784fe498e82b62a9f60fb96d04ea2a38fa4e2dd
+      - 1024
+      - 512
+      - /registered-assets/assets/sprites/monsters/registered/pursuer/hurt-v1/sheet.png
     - - sprite.monster.pursuer.idle.v1.image
       - v1
       - assets/sprites/monsters/registered/pursuer/idle-v1/sheet.png
@@ -177,6 +191,16 @@ sprite_action_bindings:
       - null
       - '192'
       - '1.2233009708737863'
+      - null
+    - - pursuer
+      - battle
+      - hurt
+      - monster.pursuer.hurt
+      - v1.edit-2026-12-21_11-40-09-5fe7374e
+      - hurt.down_left
+      - null
+      - '192'
+      - '1'
       - null
     - - pursuer
       - battle
@@ -406,6 +430,102 @@ sprite_clip_frames:
     - - monster.pursuer.attack
       - v1.edit-2026-12-21_10-28-03-af1d4b08
       - attack.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.pursuer.hurt
+      - v1
+      - hurt.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.pursuer.hurt
+      - v1
+      - hurt.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.pursuer.hurt
+      - v1
+      - hurt.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.pursuer.hurt
+      - v1
+      - hurt.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.pursuer.hurt
+      - v1
+      - hurt.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.pursuer.hurt
+      - v1
+      - hurt.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.pursuer.hurt
+      - v1
+      - hurt.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.pursuer.hurt
+      - v1
+      - hurt.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.pursuer.hurt
+      - v1.edit-2026-12-21_11-40-09-5fe7374e
+      - hurt.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.pursuer.hurt
+      - v1.edit-2026-12-21_11-40-09-5fe7374e
+      - hurt.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.pursuer.hurt
+      - v1.edit-2026-12-21_11-40-09-5fe7374e
+      - hurt.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.pursuer.hurt
+      - v1.edit-2026-12-21_11-40-09-5fe7374e
+      - hurt.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.pursuer.hurt
+      - v1.edit-2026-12-21_11-40-09-5fe7374e
+      - hurt.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.pursuer.hurt
+      - v1.edit-2026-12-21_11-40-09-5fe7374e
+      - hurt.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.pursuer.hurt
+      - v1.edit-2026-12-21_11-40-09-5fe7374e
+      - hurt.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.pursuer.hurt
+      - v1.edit-2026-12-21_11-40-09-5fe7374e
+      - hurt.down_left
       - 7
       - frame.7
       - 166
@@ -1904,6 +2024,22 @@ sprite_clips:
       - down_left
       - false
       - null
+    - - monster.pursuer.hurt
+      - v1
+      - hurt.down_left
+      - 0
+      - hurt
+      - down_left
+      - false
+      - null
+    - - monster.pursuer.hurt
+      - v1.edit-2026-12-21_11-40-09-5fe7374e
+      - hurt.down_left
+      - 0
+      - hurt
+      - down_left
+      - false
+      - null
     - - monster.pursuer.idle
       - v1
       - idle.down_left
@@ -2373,6 +2509,166 @@ sprite_frames:
       - 256
       - '206'
       - '247'
+    - - monster.pursuer.hurt
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '158'
+      - '253'
+    - - monster.pursuer.hurt
+      - v1
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '158'
+      - '253'
+    - - monster.pursuer.hurt
+      - v1
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '158'
+      - '253'
+    - - monster.pursuer.hurt
+      - v1
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '158'
+      - '253'
+    - - monster.pursuer.hurt
+      - v1
+      - frame.4
+      - 4
+      - 0
+      - 256
+      - 256
+      - 256
+      - '158'
+      - '253'
+    - - monster.pursuer.hurt
+      - v1
+      - frame.5
+      - 5
+      - 256
+      - 256
+      - 256
+      - 256
+      - '158'
+      - '253'
+    - - monster.pursuer.hurt
+      - v1
+      - frame.6
+      - 6
+      - 512
+      - 256
+      - 256
+      - 256
+      - '158'
+      - '253'
+    - - monster.pursuer.hurt
+      - v1
+      - frame.7
+      - 7
+      - 768
+      - 256
+      - 256
+      - 256
+      - '158'
+      - '253'
+    - - monster.pursuer.hurt
+      - v1.edit-2026-12-21_11-40-09-5fe7374e
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '158'
+      - '253'
+    - - monster.pursuer.hurt
+      - v1.edit-2026-12-21_11-40-09-5fe7374e
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '158'
+      - '253'
+    - - monster.pursuer.hurt
+      - v1.edit-2026-12-21_11-40-09-5fe7374e
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '158'
+      - '253'
+    - - monster.pursuer.hurt
+      - v1.edit-2026-12-21_11-40-09-5fe7374e
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '158'
+      - '253'
+    - - monster.pursuer.hurt
+      - v1.edit-2026-12-21_11-40-09-5fe7374e
+      - frame.4
+      - 4
+      - 0
+      - 256
+      - 256
+      - 256
+      - '158'
+      - '253'
+    - - monster.pursuer.hurt
+      - v1.edit-2026-12-21_11-40-09-5fe7374e
+      - frame.5
+      - 5
+      - 256
+      - 256
+      - 256
+      - 256
+      - '158'
+      - '253'
+    - - monster.pursuer.hurt
+      - v1.edit-2026-12-21_11-40-09-5fe7374e
+      - frame.6
+      - 6
+      - 512
+      - 256
+      - 256
+      - 256
+      - '158'
+      - '253'
+    - - monster.pursuer.hurt
+      - v1.edit-2026-12-21_11-40-09-5fe7374e
+      - frame.7
+      - 7
+      - 768
+      - 256
+      - 256
+      - 256
+      - '158'
+      - '253'
     - - monster.pursuer.idle
       - v1
       - frame.0
@@ -4820,6 +5116,12 @@ sprite_markers:
       - 4
       - hit
       - 0
+    - - monster.pursuer.hurt
+      - v1.edit-2026-12-21_11-40-09-5fe7374e
+      - hurt.down_left
+      - 1
+      - hurtStart
+      - 0
 sprite_profiles:
   columns:
     - profile_id
@@ -4932,6 +5234,42 @@ sprite_sheet_versions:
         source: slime-workflow-2026-12-21_10-27-21-d3ba4cae
       - 0e5021233d21166b57c839becd6b253631e57552432859439348bf61c8c23477
       - dae07bbf96839d3cf5fe6be046bbf373e7b055641fd18341a233277ac515feeb
+      - 6
+      - true
+    - - monster.pursuer.hurt
+      - v1
+      - sprite.monster.pursuer.hurt.v1.image
+      - v1
+      - assets/sprites/monsters/registered/pursuer/hurt-v1/sheet.animation.json
+      - mirroredFrames: false
+        source: slime-workflow-2026-12-21_11-32-08-498f089f
+      - d23399a0617ddb0d8d448f58a8aee59a36f9ef1763f099e8df4d2b9716ba841c
+      - 277af2183617d158166ed20fa3a4a7955a3c84e86e0155ccbd3a909f5168bf98
+      - 6
+      - false
+    - - monster.pursuer.hurt
+      - v1.edit-2026-12-21_11-40-09-5fe7374e
+      - sprite.monster.pursuer.hurt.v1.image
+      - v1-edit-2026-12-21_11-40-09-5fe7374e
+      - assets/sprites/monsters/registered/pursuer/hurt-v1/sheet.animation.json
+      - mirroredFrames: false
+        previousRegistrations:
+        - managementId: sprite.monster.pursuer.hurt.v1.animation
+          path: assets/sprites/monsters/registered/pursuer/hurt-v1/sheet.animation.json
+          sha256: d23399a0617ddb0d8d448f58a8aee59a36f9ef1763f099e8df4d2b9716ba841c
+          source:
+            repository: slime-workflow-2026-12-21_11-32-08-498f089f
+          version: v1
+        - managementId: sprite.monster.pursuer.hurt.v1.image
+          path: assets/sprites/monsters/registered/pursuer/hurt-v1/sheet.png
+          sha256: a968ef4aa998cfa9d55a35311784fe498e82b62a9f60fb96d04ea2a38fa4e2dd
+          source:
+            repository: slime-workflow-2026-12-21_11-32-08-498f089f
+          version: v1
+        sheetHistoryId: 2026-12-21_11-40-09-5fe7374e
+        source: slime-workflow-2026-12-21_11-32-08-498f089f
+      - f64d494b96a03f613a60600699ec5211e94f901d1c2e4a371377aa2215f44099
+      - b6a536654b67f286c8f40e11d715b78593c16db3a23f96ca2c11336da78a911e
       - 6
       - true
     - - monster.pursuer.idle
@@ -5379,6 +5717,20 @@ registrations:
   source:
     repository: slime-workflow-2026-12-21_10-27-21-d3ba4cae
     sheetHistoryId: 2026-12-21_10-28-03-af1d4b08
+  version: v1
+- managementId: sprite.monster.pursuer.hurt.v1.animation
+  sheet:
+  - monster.pursuer.hurt
+  - v1.edit-2026-12-21_11-40-09-5fe7374e
+  source:
+    repository: slime-workflow-2026-12-21_11-32-08-498f089f
+    sheetHistoryId: 2026-12-21_11-40-09-5fe7374e
+  version: v1
+- image: original
+  managementId: sprite.monster.pursuer.hurt.v1.image
+  source:
+    repository: slime-workflow-2026-12-21_11-32-08-498f089f
+    sheetHistoryId: 2026-12-21_11-40-09-5fe7374e
   version: v1
 - managementId: sprite.monster.pursuer.idle.v1.animation
   sheet:
