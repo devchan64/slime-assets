@@ -29,6 +29,13 @@ image_versions:
       - 1024
       - 512
       - /registered-assets/assets/sprites/monsters/registered/captain/attack-v1/sheet.png
+    - - sprite.monster.captain.attack.v1.image
+      - v1-edit-2026-12-21_10-20-45-4c71b68c
+      - assets/sprites/monsters/registered/captain/attack-v1/sheet.png
+      - 69693cd62e85d1825fcccd690c36a4258572ac283adaf5e7da4b42df065ae372
+      - 1024
+      - 512
+      - /registered-assets/assets/sprites/monsters/registered/captain/attack-v1/sheet.png
     - - sprite.monster.captain.idle.v1.image
       - v1
       - assets/sprites/monsters/registered/captain/idle-v1/sheet.png
@@ -158,11 +165,11 @@ sprite_action_bindings:
       - battle
       - attack
       - monster.captain.attack
-      - v1.edit-2026-12-20_22-58-26-7c6a53bb
+      - v1.edit-2026-12-21_10-20-45-4c71b68c
       - attack.down_left
       - null
       - '192'
-      - '1.3125'
+      - '1.2475247524752475'
       - null
     - - captain
       - battle
@@ -343,6 +350,54 @@ sprite_clip_frames:
       - 167
     - - monster.captain.attack
       - v1.edit-2026-12-20_22-58-26-7c6a53bb
+      - attack.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.captain.attack
+      - v1.edit-2026-12-21_10-20-45-4c71b68c
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.captain.attack
+      - v1.edit-2026-12-21_10-20-45-4c71b68c
+      - attack.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.captain.attack
+      - v1.edit-2026-12-21_10-20-45-4c71b68c
+      - attack.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.captain.attack
+      - v1.edit-2026-12-21_10-20-45-4c71b68c
+      - attack.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.captain.attack
+      - v1.edit-2026-12-21_10-20-45-4c71b68c
+      - attack.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.captain.attack
+      - v1.edit-2026-12-21_10-20-45-4c71b68c
+      - attack.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.captain.attack
+      - v1.edit-2026-12-21_10-20-45-4c71b68c
+      - attack.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.captain.attack
+      - v1.edit-2026-12-21_10-20-45-4c71b68c
       - attack.down_left
       - 7
       - frame.7
@@ -1702,6 +1757,14 @@ sprite_clips:
       - down_left
       - false
       - null
+    - - monster.captain.attack
+      - v1.edit-2026-12-21_10-20-45-4c71b68c
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
     - - monster.captain.idle
       - v1
       - idle.down_left
@@ -2082,6 +2145,86 @@ sprite_frames:
       - 256
       - 256
       - '173'
+      - '254'
+    - - monster.captain.attack
+      - v1.edit-2026-12-21_10-20-45-4c71b68c
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '202'
+      - '254'
+    - - monster.captain.attack
+      - v1.edit-2026-12-21_10-20-45-4c71b68c
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '202'
+      - '254'
+    - - monster.captain.attack
+      - v1.edit-2026-12-21_10-20-45-4c71b68c
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '202'
+      - '254'
+    - - monster.captain.attack
+      - v1.edit-2026-12-21_10-20-45-4c71b68c
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '202'
+      - '254'
+    - - monster.captain.attack
+      - v1.edit-2026-12-21_10-20-45-4c71b68c
+      - frame.4
+      - 4
+      - 0
+      - 256
+      - 256
+      - 256
+      - '202'
+      - '254'
+    - - monster.captain.attack
+      - v1.edit-2026-12-21_10-20-45-4c71b68c
+      - frame.5
+      - 5
+      - 256
+      - 256
+      - 256
+      - 256
+      - '202'
+      - '254'
+    - - monster.captain.attack
+      - v1.edit-2026-12-21_10-20-45-4c71b68c
+      - frame.6
+      - 6
+      - 512
+      - 256
+      - 256
+      - 256
+      - '202'
+      - '254'
+    - - monster.captain.attack
+      - v1.edit-2026-12-21_10-20-45-4c71b68c
+      - frame.7
+      - 7
+      - 768
+      - 256
+      - 256
+      - 256
+      - '202'
       - '254'
     - - monster.captain.idle
       - v1
@@ -4304,6 +4447,12 @@ sprite_markers:
       - 4
       - hit
       - 0
+    - - monster.captain.attack
+      - v1.edit-2026-12-21_10-20-45-4c71b68c
+      - attack.down_left
+      - 4
+      - hit
+      - 0
 sprite_profiles:
   columns:
     - profile_id
@@ -4385,6 +4534,37 @@ sprite_sheet_versions:
         source: slime-workflow-2026-12-19_20-17-49-8ab1367c
       - 452edf6e61dcc2587fa227c0bc3e842b673f2293a8aec6b4815099e7e9b04b01
       - 771a7d6c3594f0e2eefea9c7faf67624ff624f6a0ae8b98fbecf8a314d668e98
+      - 6
+      - true
+    - - monster.captain.attack
+      - v1.edit-2026-12-21_10-20-45-4c71b68c
+      - sprite.monster.captain.attack.v1.image
+      - v1-edit-2026-12-21_10-20-45-4c71b68c
+      - assets/sprites/monsters/registered/captain/attack-v1/sheet.animation.json
+      - battleShadow:
+          height: 0.1
+          opacity: 0.45
+          width: 0.48
+        mirroredFrames: false
+        previousRegistrations:
+        - managementId: sprite.monster.captain.attack.v1.animation
+          path: assets/sprites/monsters/registered/captain/attack-v1/sheet.animation.json
+          sha256: 452edf6e61dcc2587fa227c0bc3e842b673f2293a8aec6b4815099e7e9b04b01
+          source:
+            repository: slime-workflow-2026-12-19_20-17-49-8ab1367c
+            sheetHistoryId: 2026-12-20_22-58-26-7c6a53bb
+          version: v1
+        - managementId: sprite.monster.captain.attack.v1.image
+          path: assets/sprites/monsters/registered/captain/attack-v1/sheet.png
+          sha256: 3a3ac34f879447ff7fe16e96431e318ba81fbba61688282df3777f92a7f56a19
+          source:
+            repository: slime-workflow-2026-12-19_20-17-49-8ab1367c
+            sheetHistoryId: 2026-12-20_22-58-26-7c6a53bb
+          version: v1
+        sheetHistoryId: 2026-12-21_10-20-45-4c71b68c
+        source: slime-workflow-2026-12-21_10-19-34-4400142f
+      - b91ecc54cdf54e4a8c5229e3a74acd0203bdb8fe40007850af5e0a39d705ff3a
+      - 22ed57a808d995244351da9af322f229ad31aa037938964c09767ebae72b73d3
       - 6
       - true
     - - monster.captain.idle
@@ -4784,16 +4964,16 @@ registrations:
 - managementId: sprite.monster.captain.attack.v1.animation
   sheet:
   - monster.captain.attack
-  - v1.edit-2026-12-20_22-58-26-7c6a53bb
+  - v1.edit-2026-12-21_10-20-45-4c71b68c
   source:
-    repository: slime-workflow-2026-12-19_20-17-49-8ab1367c
-    sheetHistoryId: 2026-12-20_22-58-26-7c6a53bb
+    repository: slime-workflow-2026-12-21_10-19-34-4400142f
+    sheetHistoryId: 2026-12-21_10-20-45-4c71b68c
   version: v1
 - image: original
   managementId: sprite.monster.captain.attack.v1.image
   source:
-    repository: slime-workflow-2026-12-19_20-17-49-8ab1367c
-    sheetHistoryId: 2026-12-20_22-58-26-7c6a53bb
+    repository: slime-workflow-2026-12-21_10-19-34-4400142f
+    sheetHistoryId: 2026-12-21_10-20-45-4c71b68c
   version: v1
 - managementId: sprite.monster.captain.idle.v1.animation
   sheet:
