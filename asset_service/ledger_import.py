@@ -257,6 +257,25 @@ def use_pending_sprite_hashes(inputs, merged, incoming, database):
             inputs[path] = digest
 
 
+def recover_ui_base(root, descriptors, incoming, database, published_hash):
+    """UI 등록부만 DB 값으로 되돌려 직전 발행본이 재현되는지 확인한다."""
+    from copy import deepcopy
+    from asset_service.registrations import TABLE, attach_sections
+    rows = {key: row for key, row in incoming[TABLE].items() if row[2] != 'catalog/ui.yaml'}
+    previous_ui = {key: row for key, row in database[TABLE].items() if row[2] == 'catalog/ui.yaml'}
+    if rows.keys() & previous_ui.keys():
+        return None
+    rows.update(previous_ui)
+    if rows == incoming[TABLE]:
+        return None
+    candidate = deepcopy(descriptors)
+    attach_sections(root, candidate, {}, rows)
+    if ledger_file_hashes(candidate)[LEDGER_MANIFEST_NAME] != published_hash:
+        return None
+    return {name: calculate_record_hashes(rows if name == TABLE else records)
+            for name, records in incoming.items()}
+
+
 def recover_story_base(root, descriptors, incoming, database, published_hash, *, committed=False):
     """스토리 변경분만 제외해 직전 발행 세대를 정확히 재현할 수 있을 때만 사용한다."""
     from copy import deepcopy
@@ -442,6 +461,9 @@ def import_committed_ledger(current_connection_factory, current_repository_root,
                 recovered = recover_story_base(current_ledger_root, incoming_table_descriptors,
                     incoming_file_tables, previous_database_tables, current_sync_record['published_hash'],
                     committed=approved_story_hashes is not None or not read_git_output(current_repository_root, 'diff', '--name-only', current_commit_id, '--', 'ledger/catalog'))
+                if recovered is None and not story_changes_only:
+                    recovered = recover_ui_base(current_ledger_root, incoming_table_descriptors,
+                        incoming_file_tables, previous_database_tables, current_sync_record['published_hash'])
                 if recovered is None and story_changes_only:
                     raise LedgerMergeConflict('스토리 외 원장 변경이 있습니다. 작업 원장과 DB를 검토하세요.')
                 if recovered is not None:

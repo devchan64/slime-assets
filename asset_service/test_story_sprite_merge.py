@@ -2,7 +2,7 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
-from asset_service.ledger_import import recover_story_base, merge_table_records, LedgerMergeConflict
+from asset_service.ledger_import import recover_ui_base, recover_story_base, merge_table_records, LedgerMergeConflict
 from asset_service.ledger_publisher import ledger_file_hashes, LedgerPublicationConflict
 from asset_service.ledger_worker import TableLedgerWorker
 from asset_service.registrations import TABLE, attach_sections
@@ -10,6 +10,26 @@ from asset_service.table_ledger import PUBLIC_TABLE_LAYOUTS
 
 
 class StorySpriteMergeTests(unittest.TestCase):
+    def test_ui_edit_preserves_pending_sprite_when_manifest_matches(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            descriptors = {name: {"count": 0, "files": {}} for name in PUBLIC_TABLE_LAYOUTS}
+            key = ('labels', 'v1')
+            old = {key: ['labels', 'v1', 'catalog/ui.yaml', {'path': 'old'}]}
+            new = {key: ['labels', 'v1', 'catalog/ui.yaml', {'path': 'new'}]}
+            attach_sections(root, descriptors, {}, old)
+            published = ledger_file_hashes(descriptors)['manifest.yaml']
+            attach_sections(root, descriptors, {}, new)
+            name = 'sprite_action_bindings'
+            before = {('captain', 'field', 'idle'): ['captain', 'field', 'idle', 'old']}
+            after = {('captain', 'field', 'idle'): ['captain', 'field', 'idle', 'new']}
+            incoming = {TABLE: new, name: before}
+            database = {TABLE: old, name: after}
+            base = recover_ui_base(root, descriptors, incoming, database, published)
+            self.assertEqual(merge_table_records(TABLE, base[TABLE], old, new), new)
+            self.assertEqual(merge_table_records(name, base[name], after, before), after)
+            self.assertIsNone(recover_ui_base(root, descriptors, incoming, database, '0' * 64))
+
     def test_previous_manifest_must_match_exactly(self):
         with TemporaryDirectory() as folder:
             root = Path(folder)
