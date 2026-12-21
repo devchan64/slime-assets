@@ -116,6 +116,18 @@ def collect_source_hashes(current_repository_root, current_table_records, *, pen
     # 폐기된 경로의 불변 행은 유지하고 등록된 동일 원본만 검증한다.
     billboard_aliases = {}
     for active_key, source in registered.items():
+        # 교체 후에도 최초 v1 원본이 보존하는 v2 이전 경로를 해석한다.
+        if 'billboardImageVersion' in source:
+            original_image_key = (active_key[0], 'v1')
+            original_image_row = images.get(original_image_key)
+            for previous_registration in source.get('previousRegistrations', []):
+                if (original_image_row and previous_registration.get('managementId') == active_key[0]
+                        and previous_registration.get('version') == 'v1'
+                        and previous_registration.get('path') == original_image_row[2]
+                        and previous_registration.get('sha256') == original_image_row[3]):
+                    active_key = original_image_key
+                    source = previous_registration['source']
+                    break
         previous = source.get('previous_image_path')
         if previous and source.get('lifecycle_status') != 'retired':
             active = images[active_key]

@@ -29,6 +29,7 @@ token 모드에서는 모든 경로에 `Authorization: Bearer <서비스 토큰>
 | GET `/billboards?type=...` | 분류별 커서 조회 |
 | GET `/billboards/{id}` | 속성·이미지 참조 조회 |
 | PATCH `/billboards/{id}` | expectedRevision·requestId 기반 속성 편집 |
+| POST `/billboards/{id}/image` | 이미지 교체 시 DB 키는 `source-sha256-<해시>`, 발행 등록은 동일 관리 ID의 `v1`로 유지한다. `source.billboardImageVersion`과 `source.previousRegistrations`로 불변 이미지와 이전 등록을 복원한다. |
 | POST `/seed/billboards` | 빌보드 최초 적재·동일 입력 재전송 |
 | POST `/seed/bundle` | 빈 DB에 빌보드·맵·이펙트와 등록부·스프라이트 참조를 원자 적재 |
 | GET `/effects` | 이펙트 원장 조회 |

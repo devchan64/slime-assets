@@ -357,16 +357,22 @@ asyncio.run(verify_receipt_result())'''
             current_test_case.assertEqual(current_api_client.get('/internal/v1/content/billboards/test-grass').json()['revision'],2)
 
     def test_image_version_is_immutable_and_previous_image_remains(current_test_case):
-        current_image_record={'imageId':'image.test-grass','version':'v2','path':'assets/billboards/test-grass-v2.png',
-            'sha256':'b'*64,'width':128,'height':128,'publishedPath':'/assets/test-grass-v2.png'}
+        current_image_digest = 'b'*64
+        current_image_path = 'assets/billboards/versions/'+current_image_digest+'.png'
+        current_image_record={'imageId':'image.test-grass','version':'source-sha256-'+current_image_digest,
+            'path':current_image_path,'sha256':current_image_digest,'width':128,'height':128,
+            'publishedPath':'/assets/'+current_image_path}
         current_save_payload={'requestId':'image-change','expectedRevision':1,
             'properties':current_test_case.current_property_values,'image':current_image_record}
         with current_test_case.open_asset_test_client() as current_api_client:
+            for invalid_image_change in ({'version':'v2'}, {'version':'v1'}, {'imageId':'image.other'}, {'sha256':'c'*64}):
+                current_test_case.assertEqual(current_api_client.post('/internal/v1/content/billboards/test-grass/image',
+                    json=current_save_payload | {'image':current_image_record | invalid_image_change}).status_code,422)
             current_saved_response=current_api_client.post('/internal/v1/content/billboards/test-grass/image',json=current_save_payload)
             current_test_case.assertEqual(current_saved_response.status_code,200,current_saved_response.text)
             current_test_case.assertEqual(current_api_client.post('/internal/v1/content/billboards/test-grass/image',json=current_save_payload).json(),current_saved_response.json())
             current_test_case.assertEqual(current_api_client.post('/internal/v1/content/billboards/test-grass/image',json=current_save_payload | {
-                'requestId':'image-conflict','expectedRevision':2,'image':current_image_record | {'sha256':'c'*64}}).status_code,409)
+                'requestId':'image-conflict','expectedRevision':2,'image':current_image_record | {'width':129}}).status_code,409)
             for current_image_digest in ('a'*64,'b'*64):
                 current_test_case.assertEqual(current_api_client.get('/internal/v1/content/images/'+current_image_digest).status_code,200)
             current_test_case.assertEqual(current_api_client.get('/internal/v1/content/images/invalid').status_code,422)

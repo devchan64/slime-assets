@@ -43,6 +43,17 @@ def save_billboard_property_values(current_database_connection, current_asset_id
     if current_asset_record['asset_revision'] != current_save_request.expectedRevision:
         raise ContentRevisionConflict('에셋이 변경되었습니다. 최신 값을 조회하세요.')
     if current_image_record is not None:
+        if (current_image_record.imageId != current_asset_record['image_id']
+                or current_image_record.version != 'source-sha256-' + current_image_record.sha256
+                or current_image_record.path != 'assets/billboards/versions/' + current_image_record.sha256 + '.png'
+                or not current_image_record.publishedPath.endswith('/' + current_image_record.path)):
+            raise ValueError('빌보드 이미지 관리 ID 또는 불변 경로·버전 오류')
+        # 등록부는 원본 경로가 유일해야 한다. 충돌은 DB 포인터 변경 전에 거절한다.
+        if current_database_connection.execute('''SELECT 1 FROM content.billboard_assets
+                JOIN content.image_versions USING(image_id,image_version)
+                WHERE source_path=%s AND (asset_id<>%s OR image_version<>%s)''',
+                (current_image_record.path, current_asset_identifier, current_image_record.version)).fetchone():
+            raise ContentRevisionConflict('이미 등록된 빌보드 원본 경로입니다.')
         if current_asset_record['metadata'].get('metadataReferences'):
             raise ValueError('프레임 메타데이터가 있는 이미지는 별도 검수가 필요합니다.')
         current_database_connection.execute('INSERT INTO content.image_versions (image_id,image_version,source_path,image_sha256,image_width,image_height,published_path) VALUES(%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING',

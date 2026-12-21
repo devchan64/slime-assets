@@ -124,6 +124,10 @@ def split_entries(entries, tables):
                 raise ValueError('맵 관리 ID 불일치 ' + path)
             owner = map_owner_path(path[12:], maps)
         image = tables['image_versions'].get(image_history_key(key, entry['source']))
+        if 'billboardImageVersion' in entry['source']:
+            if (not image or path != 'assets/billboards/versions/' + entry['sha256'] + '.png'
+                    or entry['source']['billboardImageVersion'] != 'source-sha256-' + entry['sha256']):
+                raise ValueError('빌보드 이미지 이력 불일치 ' + path)
         if image:
             if image[2:4] != [path, entry['sha256']] or ('width' in entry and image[4:6] != [entry['width'], entry['height']]):
                 raise ValueError('불변 이미지 등록 충돌 ' + path)
@@ -147,6 +151,12 @@ def split_entries(entries, tables):
 
 def image_history_key(key, source):
     """공개 등록 버전은 v1, 같은 ID의 이미지 이력은 작업 단위로 구분한다."""
+    if 'billboardImageVersion' in source:
+        image_version_key = source['billboardImageVersion']
+        if (key[1] != 'v1' or 'sheetHistoryId' in source or not isinstance(image_version_key, str)
+                or not re.fullmatch(r'source-sha256-[a-f0-9]{64}', image_version_key)):
+            raise ValueError('빌보드 이미지 이력 키 오류')
+        return key[0], image_version_key
     if 'sheetHistoryId' not in source:
         return key
     history = source['sheetHistoryId']
