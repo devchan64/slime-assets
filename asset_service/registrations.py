@@ -150,19 +150,19 @@ def split_entries(entries, tables):
 
 
 def image_history_key(key, source):
-    """공개 등록 버전은 v1, 같은 ID의 이미지 이력은 작업 단위로 구분한다."""
+    """공개 등록 버전은 main 또는 기존 v1, 같은 ID의 이미지 이력은 작업 단위로 구분한다."""
     if 'billboardImageVersion' in source:
         image_version_key = source['billboardImageVersion']
-        if (key[1] != 'v1' or 'sheetHistoryId' in source or not isinstance(image_version_key, str)
+        if (key[1] not in ('main', 'v1') or 'sheetHistoryId' in source or not isinstance(image_version_key, str)
                 or not re.fullmatch(r'source-sha256-[a-f0-9]{64}', image_version_key)):
             raise ValueError('빌보드 이미지 이력 키 오류')
         return key[0], image_version_key
     if 'sheetHistoryId' not in source:
         return key
     history = source['sheetHistoryId']
-    if key[1] != 'v1' or not isinstance(history, str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,80}', history):
+    if key[1] not in ('main', 'v1') or not isinstance(history, str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,80}', history):
         raise ValueError('시트 이력 ID 오류')
-    return key[0], 'v1-edit-' + history
+    return key[0], key[1] + '-edit-' + history
 
 
 def expand_entries(rows, tables):

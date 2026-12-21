@@ -22,17 +22,17 @@ def split_sprite_sheet(current_table_rows, current_sheet_data, current_registry_
     if 'historyId' in current_sheet_data or 'sheetHistoryId' in current_source_entry:
         from asset_service.registrations import image_history_key
         history = current_sheet_data.get('historyId')
-        if not history or current_sheet_key[1] != 'v1' or current_source_entry.get('sheetHistoryId') != history:
+        if not history or current_sheet_key[1] not in ('main', 'v1') or current_source_entry.get('sheetHistoryId') != history:
             raise ValueError('시트 이력과 확정본 불일치')
         # 원장 재검증은 내부 키를 제공하고 편집기 전달은 공개 등록 쌍을 제공한다.
         if 'source' in current_image_entry:
-            if any(entry['version'] != 'v1' or entry['source'].get('sheetHistoryId') != history
+            if any(entry['version'] != current_sheet_key[1] or entry['source'].get('sheetHistoryId') != history
                    for entry in (current_image_entry, current_metadata_entry)):
                 raise ValueError('등록 쌍 이력 불일치')
             current_image_key = list(image_history_key(current_image_key, current_image_entry['source']))
-        if current_image_key[1] != 'v1-edit-' + history:
+        if current_image_key[1] != current_sheet_key[1] + '-edit-' + history:
             raise ValueError('이미지 이력 불일치')
-        current_sheet_key[1] = 'v1.edit-' + history
+        current_sheet_key[1] = current_sheet_key[1] + '.edit-' + history
     current_image_path = current_image_entry['path']
     current_sheet_size = current_sheet_data['sheet']
     insert_sprite_record(current_table_rows, 'image_versions', current_image_key + [

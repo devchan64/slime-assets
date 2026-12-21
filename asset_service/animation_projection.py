@@ -31,9 +31,10 @@ def restore_animation(tables, sheet):
         result = dict(animationId=sheet[0], version=sheet[1])
         if 'sheetHistoryId' in sheet[5]:
             history = sheet[5]['sheetHistoryId']
-            if sheet[1] != 'v1.edit-' + history or sheet[3] != 'v1-edit-' + history:
+            label = sheet[1].split('.edit-')[0]
+            if label not in ('main', 'v1') or sheet[1] != label + '.edit-' + history or sheet[3] != label + '-edit-' + history:
                 raise ValueError('시트 이력 불일치 ' + sheet[4])
-            result.update(version='v1', historyId=history)
+            result.update(version=label, historyId=history)
         if sheet[8] is not None and not late_fps:
             result['fps'] = sheet[8]
         result['sheet'] = size

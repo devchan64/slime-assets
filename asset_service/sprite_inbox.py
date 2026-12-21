@@ -86,7 +86,7 @@ def apply_sprite_delivery(current_database_connection, current_delivery_data):
     reconfirm = current_delivery_record.get('reconfirmCompanion') is True
     if reconfirm:
         if (not current_metadata_path.startswith('assets/characters/')
-                or not current_sheet_key[1].startswith('v1.edit-')
+                or not current_sheet_key[1].startswith(('v1.edit-', 'main.edit-'))
                 or 'newProfileName' in current_source_data or not current_delivery_record['before']):
             raise ValueError('동료 재확정 경로 또는 버전 오류')
         matches = [row for row in current_existing_sheets.values()
