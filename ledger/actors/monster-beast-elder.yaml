@@ -1,0 +1,624 @@
+image_versions:
+  columns:
+    - image_id
+    - image_version
+    - source_path
+    - image_sha256
+    - image_width
+    - image_height
+    - published_path
+  rows:
+    - - sprite.monster.beast-elder.attack.v1.image
+      - v1
+      - assets/sprites/monsters/registered/beast-elder/attack-v1/sheet.png
+      - 4aef82af36ccb81a8161a56ac095b27d1d09ebc2f3e9ea18a7832ae899b387f7
+      - 1980
+      - 630
+      - /registered-assets/assets/sprites/monsters/registered/beast-elder/attack-v1/sheet.png
+    - - sprite.monster.beast-elder.hurt.v1.image
+      - v1
+      - assets/sprites/monsters/registered/beast-elder/hurt-v1/sheet.png
+      - fcf6886b6e39a2c857270f2a96555895d351ee5c5912b45492dee88705b9f4b4
+      - 1820
+      - 746
+      - /registered-assets/assets/sprites/monsters/registered/beast-elder/hurt-v1/sheet.png
+    - - sprite.monster.beast-elder.ready.v1.image
+      - v1
+      - assets/sprites/monsters/registered/beast-elder/ready-v1/sheet.png
+      - ea03f898d236bbd93aaad16560de3baeb70fc63aff932a0b73183966d139a875
+      - 1536
+      - 684
+      - /registered-assets/assets/sprites/monsters/registered/beast-elder/ready-v1/sheet.png
+sprite_action_bindings:
+  columns:
+    - profile_id
+    - context
+    - action
+    - animation_id
+    - sheet_version
+    - clip_id
+    - playback_fps
+    - body_height
+    - scale_ratio
+    - fixed_frame_index
+  rows:
+    - - beast-elder
+      - battle
+      - attack
+      - monster.beast-elder.attack
+      - v1
+      - attack.down_left
+      - null
+      - '259.5'
+      - '1'
+      - null
+    - - beast-elder
+      - battle
+      - hurt
+      - monster.beast-elder.hurt
+      - v1
+      - hurt.down_left
+      - null
+      - '267'
+      - '1'
+      - null
+    - - beast-elder
+      - battle
+      - ready
+      - monster.beast-elder.ready
+      - v1
+      - ready.down_left
+      - null
+      - '266.25'
+      - '1'
+      - null
+sprite_clip_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - frame_id
+    - duration_ms
+  rows:
+    - - monster.beast-elder.attack
+      - v1
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.beast-elder.attack
+      - v1
+      - attack.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.beast-elder.attack
+      - v1
+      - attack.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.beast-elder.attack
+      - v1
+      - attack.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.beast-elder.attack
+      - v1
+      - attack.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.beast-elder.attack
+      - v1
+      - attack.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.beast-elder.attack
+      - v1
+      - attack.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.beast-elder.attack
+      - v1
+      - attack.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.beast-elder.hurt
+      - v1
+      - hurt.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.beast-elder.hurt
+      - v1
+      - hurt.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.beast-elder.hurt
+      - v1
+      - hurt.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.beast-elder.hurt
+      - v1
+      - hurt.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.beast-elder.hurt
+      - v1
+      - hurt.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.beast-elder.hurt
+      - v1
+      - hurt.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.beast-elder.hurt
+      - v1
+      - hurt.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.beast-elder.hurt
+      - v1
+      - hurt.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.beast-elder.ready
+      - v1
+      - ready.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.beast-elder.ready
+      - v1
+      - ready.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.beast-elder.ready
+      - v1
+      - ready.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.beast-elder.ready
+      - v1
+      - ready.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.beast-elder.ready
+      - v1
+      - ready.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.beast-elder.ready
+      - v1
+      - ready.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.beast-elder.ready
+      - v1
+      - ready.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.beast-elder.ready
+      - v1
+      - ready.down_left
+      - 7
+      - frame.7
+      - 166
+sprite_clips:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - clip_order
+    - action
+    - direction
+    - loop
+    - next_clip_id
+  rows:
+    - - monster.beast-elder.attack
+      - v1
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
+    - - monster.beast-elder.hurt
+      - v1
+      - hurt.down_left
+      - 0
+      - hurt
+      - down_left
+      - false
+      - null
+    - - monster.beast-elder.ready
+      - v1
+      - ready.down_left
+      - 0
+      - ready
+      - down_left
+      - true
+      - null
+sprite_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - frame_id
+    - frame_order
+    - rect_x
+    - rect_y
+    - width
+    - height
+    - anchor_x
+    - anchor_y
+  rows:
+    - - monster.beast-elder.attack
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 495
+      - 315
+      - '281'
+      - '311'
+    - - monster.beast-elder.attack
+      - v1
+      - frame.1
+      - 1
+      - 495
+      - 0
+      - 495
+      - 315
+      - '281'
+      - '311'
+    - - monster.beast-elder.attack
+      - v1
+      - frame.2
+      - 2
+      - 990
+      - 0
+      - 495
+      - 315
+      - '281'
+      - '311'
+    - - monster.beast-elder.attack
+      - v1
+      - frame.3
+      - 3
+      - 1485
+      - 0
+      - 495
+      - 315
+      - '281'
+      - '311'
+    - - monster.beast-elder.attack
+      - v1
+      - frame.4
+      - 4
+      - 0
+      - 315
+      - 495
+      - 315
+      - '281'
+      - '311'
+    - - monster.beast-elder.attack
+      - v1
+      - frame.5
+      - 5
+      - 495
+      - 315
+      - 495
+      - 315
+      - '281'
+      - '311'
+    - - monster.beast-elder.attack
+      - v1
+      - frame.6
+      - 6
+      - 990
+      - 315
+      - 495
+      - 315
+      - '281'
+      - '311'
+    - - monster.beast-elder.attack
+      - v1
+      - frame.7
+      - 7
+      - 1485
+      - 315
+      - 495
+      - 315
+      - '281'
+      - '311'
+    - - monster.beast-elder.hurt
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 455
+      - 373
+      - '252.3'
+      - '350'
+    - - monster.beast-elder.hurt
+      - v1
+      - frame.1
+      - 1
+      - 455
+      - 0
+      - 455
+      - 373
+      - '252.3'
+      - '350'
+    - - monster.beast-elder.hurt
+      - v1
+      - frame.2
+      - 2
+      - 910
+      - 0
+      - 455
+      - 373
+      - '252.3'
+      - '350'
+    - - monster.beast-elder.hurt
+      - v1
+      - frame.3
+      - 3
+      - 1365
+      - 0
+      - 455
+      - 373
+      - '252.3'
+      - '350'
+    - - monster.beast-elder.hurt
+      - v1
+      - frame.4
+      - 4
+      - 0
+      - 373
+      - 455
+      - 373
+      - '252.3'
+      - '350'
+    - - monster.beast-elder.hurt
+      - v1
+      - frame.5
+      - 5
+      - 455
+      - 373
+      - 455
+      - 373
+      - '252.3'
+      - '350'
+    - - monster.beast-elder.hurt
+      - v1
+      - frame.6
+      - 6
+      - 910
+      - 373
+      - 455
+      - 373
+      - '252.3'
+      - '350'
+    - - monster.beast-elder.hurt
+      - v1
+      - frame.7
+      - 7
+      - 1365
+      - 373
+      - 455
+      - 373
+      - '252.3'
+      - '350'
+    - - monster.beast-elder.ready
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 384
+      - 342
+      - '236'
+      - '324'
+    - - monster.beast-elder.ready
+      - v1
+      - frame.1
+      - 1
+      - 384
+      - 0
+      - 384
+      - 342
+      - '236.41'
+      - '324'
+    - - monster.beast-elder.ready
+      - v1
+      - frame.2
+      - 2
+      - 768
+      - 0
+      - 384
+      - 342
+      - '235.83'
+      - '324'
+    - - monster.beast-elder.ready
+      - v1
+      - frame.3
+      - 3
+      - 1152
+      - 0
+      - 384
+      - 342
+      - '235.83'
+      - '324'
+    - - monster.beast-elder.ready
+      - v1
+      - frame.4
+      - 4
+      - 0
+      - 342
+      - 384
+      - 342
+      - '235.81'
+      - '324'
+    - - monster.beast-elder.ready
+      - v1
+      - frame.5
+      - 5
+      - 384
+      - 342
+      - 384
+      - 342
+      - '236'
+      - '324'
+    - - monster.beast-elder.ready
+      - v1
+      - frame.6
+      - 6
+      - 768
+      - 342
+      - 384
+      - 342
+      - '236.01000000000002'
+      - '324'
+    - - monster.beast-elder.ready
+      - v1
+      - frame.7
+      - 7
+      - 1152
+      - 342
+      - 384
+      - 342
+      - '235.59'
+      - '324'
+sprite_markers:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - marker_type
+    - marker_order
+  rows: []
+sprite_profiles:
+  columns:
+    - profile_id
+    - actor_kind
+    - display_name
+    - artwork_direction
+    - retired
+    - height_percent
+  rows:
+    - - beast-elder
+      - monster
+      - beast-elder
+      - down_left
+      - false
+      - null
+sprite_sheet_versions:
+  columns:
+    - animation_id
+    - sheet_version
+    - image_id
+    - image_version
+    - metadata_path
+    - source_metadata
+    - metadata_sha256
+    - source_sha256
+    - fps
+    - has_markers
+  rows:
+    - - monster.beast-elder.attack
+      - v1
+      - sprite.monster.beast-elder.attack.v1.image
+      - v1
+      - assets/sprites/monsters/registered/beast-elder/attack-v1/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 7.0
+        gameBodyHeight: 80
+        referenceBodyHeight: 309.0
+        source: slime-workflow-2026-12-21_19-01-03-3f99bed0
+      - 748877c5ba8b43d277555dcc90348ea610bd17bb5b4ec86e0d91e49302e6ac75
+      - 09542e19e0984e2e46f8099b944f888ad36e28728d71abee1564ef986d4ff4c8
+      - 6
+      - false
+    - - monster.beast-elder.hurt
+      - v1
+      - sprite.monster.beast-elder.hurt.v1.image
+      - v1
+      - assets/sprites/monsters/registered/beast-elder/hurt-v1/sheet.animation.json
+      - source: slime-workflow-2026-12-21_19-01-03-49eaf266
+      - f295fff2fd10dd6a8deebad7115ec086d58cf8d8a32f8136a1a2959f23f146f1
+      - 03a99274aa22560c98bb65f67eb411208a2991e3fc27246343efc05536e0f741
+      - 6
+      - false
+    - - monster.beast-elder.ready
+      - v1
+      - sprite.monster.beast-elder.ready.v1.image
+      - v1
+      - assets/sprites/monsters/registered/beast-elder/ready-v1/sheet.animation.json
+      - source: slime-workflow-2026-12-21_19-01-03-c3e70a9d
+      - 8498c4565fa6b5a32a29e7feca0800b469d67113f029e7b3cec33a6ec84e77bc
+      - d02d972b7ef6459e399cfe346cb528a0d69491a52d9b94b6d17a160d9b789747
+      - 6
+      - false
+registrations:
+- managementId: sprite.monster.beast-elder.attack.v1.animation
+  sheet:
+  - monster.beast-elder.attack
+  - v1
+  source:
+    repository: slime-workflow-2026-12-21_19-01-03-3f99bed0
+  version: v1
+- image: original
+  managementId: sprite.monster.beast-elder.attack.v1.image
+  source:
+    repository: slime-workflow-2026-12-21_19-01-03-3f99bed0
+  version: v1
+- managementId: sprite.monster.beast-elder.hurt.v1.animation
+  sheet:
+  - monster.beast-elder.hurt
+  - v1
+  source:
+    repository: slime-workflow-2026-12-21_19-01-03-49eaf266
+  version: v1
+- image: original
+  managementId: sprite.monster.beast-elder.hurt.v1.image
+  source:
+    repository: slime-workflow-2026-12-21_19-01-03-49eaf266
+  version: v1
+- managementId: sprite.monster.beast-elder.ready.v1.animation
+  sheet:
+  - monster.beast-elder.ready
+  - v1
+  source:
+    repository: slime-workflow-2026-12-21_19-01-03-c3e70a9d
+  version: v1
+- image: original
+  managementId: sprite.monster.beast-elder.ready.v1.image
+  source:
+    repository: slime-workflow-2026-12-21_19-01-03-c3e70a9d
+  version: v1

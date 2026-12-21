@@ -1,0 +1,621 @@
+image_versions:
+  columns:
+    - image_id
+    - image_version
+    - source_path
+    - image_sha256
+    - image_width
+    - image_height
+    - published_path
+  rows:
+    - - sprite.monster.orchard-moss-turtle.attack.v1.image
+      - v1
+      - assets/sprites/monsters/registered/orchard-moss-turtle/attack-v1/sheet.png
+      - f1f06cad7fce0d9416ff27bc0d9c84ccbde0bd5532b5ae2ab01daa7d78f5c8c4
+      - 1284
+      - 512
+      - /registered-assets/assets/sprites/monsters/registered/orchard-moss-turtle/attack-v1/sheet.png
+    - - sprite.monster.orchard-moss-turtle.hurt.v1.image
+      - v1
+      - assets/sprites/monsters/registered/orchard-moss-turtle/hurt-v1/sheet.png
+      - 44f57900496ea7488df2ada41688f06d7b9b0ec4f84a25a1b7f9668d8be8ed1a
+      - 1184
+      - 512
+      - /registered-assets/assets/sprites/monsters/registered/orchard-moss-turtle/hurt-v1/sheet.png
+    - - sprite.monster.orchard-moss-turtle.ready.v1.image
+      - v1
+      - assets/sprites/monsters/registered/orchard-moss-turtle/ready-v1/sheet.png
+      - a2022aa9d2b7992a0591685df942a88931fbf18dab827d7025b1d853cb9bf32b
+      - 1232
+      - 512
+      - /registered-assets/assets/sprites/monsters/registered/orchard-moss-turtle/ready-v1/sheet.png
+sprite_action_bindings:
+  columns:
+    - profile_id
+    - context
+    - action
+    - animation_id
+    - sheet_version
+    - clip_id
+    - playback_fps
+    - body_height
+    - scale_ratio
+    - fixed_frame_index
+  rows:
+    - - orchard-moss-turtle
+      - battle
+      - attack
+      - monster.orchard-moss-turtle.attack
+      - v1
+      - attack.down_left
+      - null
+      - '181.55905511811025'
+      - '1.1173020527859236'
+      - null
+    - - orchard-moss-turtle
+      - battle
+      - hurt
+      - monster.orchard-moss-turtle.hurt
+      - v1
+      - hurt.down_left
+      - null
+      - '189.48461538461538'
+      - '1.1436950146627565'
+      - null
+    - - orchard-moss-turtle
+      - battle
+      - ready
+      - monster.orchard-moss-turtle.ready
+      - v1
+      - ready.down_left
+      - null
+      - '211.1700879765396'
+      - '1'
+      - null
+sprite_clip_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - frame_id
+    - duration_ms
+  rows:
+    - - monster.orchard-moss-turtle.attack
+      - v1
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.orchard-moss-turtle.attack
+      - v1
+      - attack.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.orchard-moss-turtle.attack
+      - v1
+      - attack.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.orchard-moss-turtle.attack
+      - v1
+      - attack.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.orchard-moss-turtle.attack
+      - v1
+      - attack.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.orchard-moss-turtle.attack
+      - v1
+      - attack.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.orchard-moss-turtle.attack
+      - v1
+      - attack.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.orchard-moss-turtle.attack
+      - v1
+      - attack.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.orchard-moss-turtle.hurt
+      - v1
+      - hurt.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.orchard-moss-turtle.hurt
+      - v1
+      - hurt.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.orchard-moss-turtle.hurt
+      - v1
+      - hurt.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.orchard-moss-turtle.hurt
+      - v1
+      - hurt.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.orchard-moss-turtle.hurt
+      - v1
+      - hurt.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.orchard-moss-turtle.hurt
+      - v1
+      - hurt.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.orchard-moss-turtle.hurt
+      - v1
+      - hurt.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.orchard-moss-turtle.hurt
+      - v1
+      - hurt.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.orchard-moss-turtle.ready
+      - v1
+      - ready.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.orchard-moss-turtle.ready
+      - v1
+      - ready.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.orchard-moss-turtle.ready
+      - v1
+      - ready.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.orchard-moss-turtle.ready
+      - v1
+      - ready.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.orchard-moss-turtle.ready
+      - v1
+      - ready.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.orchard-moss-turtle.ready
+      - v1
+      - ready.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.orchard-moss-turtle.ready
+      - v1
+      - ready.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.orchard-moss-turtle.ready
+      - v1
+      - ready.down_left
+      - 7
+      - frame.7
+      - 166
+sprite_clips:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - clip_order
+    - action
+    - direction
+    - loop
+    - next_clip_id
+  rows:
+    - - monster.orchard-moss-turtle.attack
+      - v1
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
+    - - monster.orchard-moss-turtle.hurt
+      - v1
+      - hurt.down_left
+      - 0
+      - hurt
+      - down_left
+      - false
+      - null
+    - - monster.orchard-moss-turtle.ready
+      - v1
+      - ready.down_left
+      - 0
+      - ready
+      - down_left
+      - true
+      - null
+sprite_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - frame_id
+    - frame_order
+    - rect_x
+    - rect_y
+    - width
+    - height
+    - anchor_x
+    - anchor_y
+  rows:
+    - - monster.orchard-moss-turtle.attack
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 321
+      - 256
+      - '181.05857740585773'
+      - '240.11023622047244'
+    - - monster.orchard-moss-turtle.attack
+      - v1
+      - frame.1
+      - 1
+      - 321
+      - 0
+      - 321
+      - 256
+      - '181.05857740585773'
+      - '240.11023622047244'
+    - - monster.orchard-moss-turtle.attack
+      - v1
+      - frame.2
+      - 2
+      - 642
+      - 0
+      - 321
+      - 256
+      - '181.05857740585773'
+      - '240.11023622047244'
+    - - monster.orchard-moss-turtle.attack
+      - v1
+      - frame.3
+      - 3
+      - 963
+      - 0
+      - 321
+      - 256
+      - '181.05857740585773'
+      - '240.11023622047244'
+    - - monster.orchard-moss-turtle.attack
+      - v1
+      - frame.4
+      - 4
+      - 0
+      - 256
+      - 321
+      - 256
+      - '181.05857740585773'
+      - '240.11023622047244'
+    - - monster.orchard-moss-turtle.attack
+      - v1
+      - frame.5
+      - 5
+      - 321
+      - 256
+      - 321
+      - 256
+      - '181.05857740585773'
+      - '240.11023622047244'
+    - - monster.orchard-moss-turtle.attack
+      - v1
+      - frame.6
+      - 6
+      - 642
+      - 256
+      - 321
+      - 256
+      - '181.05857740585773'
+      - '240.11023622047244'
+    - - monster.orchard-moss-turtle.attack
+      - v1
+      - frame.7
+      - 7
+      - 963
+      - 256
+      - 321
+      - 256
+      - '181.05857740585773'
+      - '240.11023622047244'
+    - - monster.orchard-moss-turtle.hurt
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 296
+      - 256
+      - '165.68833702882483'
+      - '240.43076923076924'
+    - - monster.orchard-moss-turtle.hurt
+      - v1
+      - frame.1
+      - 1
+      - 296
+      - 0
+      - 296
+      - 256
+      - '165.68833702882483'
+      - '240.43076923076924'
+    - - monster.orchard-moss-turtle.hurt
+      - v1
+      - frame.2
+      - 2
+      - 592
+      - 0
+      - 296
+      - 256
+      - '165.68833702882483'
+      - '240.43076923076924'
+    - - monster.orchard-moss-turtle.hurt
+      - v1
+      - frame.3
+      - 3
+      - 888
+      - 0
+      - 296
+      - 256
+      - '165.68833702882483'
+      - '240.43076923076924'
+    - - monster.orchard-moss-turtle.hurt
+      - v1
+      - frame.4
+      - 4
+      - 0
+      - 256
+      - 296
+      - 256
+      - '165.68833702882483'
+      - '240.43076923076924'
+    - - monster.orchard-moss-turtle.hurt
+      - v1
+      - frame.5
+      - 5
+      - 296
+      - 256
+      - 296
+      - 256
+      - '165.68833702882483'
+      - '240.43076923076924'
+    - - monster.orchard-moss-turtle.hurt
+      - v1
+      - frame.6
+      - 6
+      - 592
+      - 256
+      - 296
+      - 256
+      - '165.68833702882483'
+      - '240.43076923076924'
+    - - monster.orchard-moss-turtle.hurt
+      - v1
+      - frame.7
+      - 7
+      - 888
+      - 256
+      - 296
+      - 256
+      - '165.68833702882483'
+      - '240.43076923076924'
+    - - monster.orchard-moss-turtle.ready
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 308
+      - 256
+      - '173.60097323600974'
+      - '247.34897360703812'
+    - - monster.orchard-moss-turtle.ready
+      - v1
+      - frame.1
+      - 1
+      - 308
+      - 0
+      - 308
+      - 256
+      - '173.6971289537713'
+      - '247.34897360703812'
+    - - monster.orchard-moss-turtle.ready
+      - v1
+      - frame.2
+      - 2
+      - 616
+      - 0
+      - 308
+      - 256
+      - '173.4604379562044'
+      - '247.34897360703812'
+    - - monster.orchard-moss-turtle.ready
+      - v1
+      - frame.3
+      - 3
+      - 924
+      - 0
+      - 308
+      - 256
+      - '173.49742092457421'
+      - '247.34897360703812'
+    - - monster.orchard-moss-turtle.ready
+      - v1
+      - frame.4
+      - 4
+      - 0
+      - 256
+      - 308
+      - 256
+      - '173.5935766423358'
+      - '247.34897360703812'
+    - - monster.orchard-moss-turtle.ready
+      - v1
+      - frame.5
+      - 5
+      - 308
+      - 256
+      - 308
+      - 256
+      - '173.327299270073'
+      - '247.34897360703812'
+    - - monster.orchard-moss-turtle.ready
+      - v1
+      - frame.6
+      - 6
+      - 616
+      - 256
+      - 308
+      - 256
+      - '173.57878345498784'
+      - '247.34897360703812'
+    - - monster.orchard-moss-turtle.ready
+      - v1
+      - frame.7
+      - 7
+      - 924
+      - 256
+      - 308
+      - 256
+      - '173.85985401459854'
+      - '247.34897360703812'
+sprite_markers:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - marker_type
+    - marker_order
+  rows: []
+sprite_profiles:
+  columns:
+    - profile_id
+    - actor_kind
+    - display_name
+    - artwork_direction
+    - retired
+    - height_percent
+  rows:
+    - - orchard-moss-turtle
+      - monster
+      - orchard-moss-turtle
+      - down_left
+      - false
+      - null
+sprite_sheet_versions:
+  columns:
+    - animation_id
+    - sheet_version
+    - image_id
+    - image_version
+    - metadata_path
+    - source_metadata
+    - metadata_sha256
+    - source_sha256
+    - fps
+    - has_markers
+  rows:
+    - - monster.orchard-moss-turtle.attack
+      - v1
+      - sprite.monster.orchard-moss-turtle.attack.v1.image
+      - v1
+      - assets/sprites/monsters/registered/orchard-moss-turtle/attack-v1/sheet.animation.json
+      - gameBodyHeight: 40
+        referenceBodyHeight: 198.9212598425197
+        source: slime-workflow-2026-12-21_19-01-03-3a43883b
+      - eb98e8bad61517fd8b38ce7773a97786ee50f8224ef987d3d7e517433155cabe
+      - 053a15bb66b2833089e078579fbcd4a4ced75c0e081f436bb32544b33931bf2a
+      - 6
+      - false
+    - - monster.orchard-moss-turtle.hurt
+      - v1
+      - sprite.monster.orchard-moss-turtle.hurt.v1.image
+      - v1
+      - assets/sprites/monsters/registered/orchard-moss-turtle/hurt-v1/sheet.animation.json
+      - source: slime-workflow-2026-12-21_19-01-03-d7cbb9d9
+      - e11027286e0a1cf0c5d9d92befe7f4fdb1f9a0b2d733d143804c16d3664c62cf
+      - 575dbe190eb238199c11abbe6a098f667c41c97521e255942561e018414aca49
+      - 6
+      - false
+    - - monster.orchard-moss-turtle.ready
+      - v1
+      - sprite.monster.orchard-moss-turtle.ready.v1.image
+      - v1
+      - assets/sprites/monsters/registered/orchard-moss-turtle/ready-v1/sheet.animation.json
+      - source: slime-workflow-2026-12-21_19-01-03-46e8c437
+      - 8205cceb37ff9171f6ac55bf89e201d25cc5cf7c598ea97bf9bf29361b1867e0
+      - e79b6e4225dcdc9b071f55cccb68531be0514a8e2323aa5041e5c89b972d8d2f
+      - 6
+      - false
+registrations:
+- managementId: sprite.monster.orchard-moss-turtle.attack.v1.animation
+  sheet:
+  - monster.orchard-moss-turtle.attack
+  - v1
+  source:
+    repository: slime-workflow-2026-12-21_19-01-03-3a43883b
+  version: v1
+- image: original
+  managementId: sprite.monster.orchard-moss-turtle.attack.v1.image
+  source:
+    repository: slime-workflow-2026-12-21_19-01-03-3a43883b
+  version: v1
+- managementId: sprite.monster.orchard-moss-turtle.hurt.v1.animation
+  sheet:
+  - monster.orchard-moss-turtle.hurt
+  - v1
+  source:
+    repository: slime-workflow-2026-12-21_19-01-03-d7cbb9d9
+  version: v1
+- image: original
+  managementId: sprite.monster.orchard-moss-turtle.hurt.v1.image
+  source:
+    repository: slime-workflow-2026-12-21_19-01-03-d7cbb9d9
+  version: v1
+- managementId: sprite.monster.orchard-moss-turtle.ready.v1.animation
+  sheet:
+  - monster.orchard-moss-turtle.ready
+  - v1
+  source:
+    repository: slime-workflow-2026-12-21_19-01-03-46e8c437
+  version: v1
+- image: original
+  managementId: sprite.monster.orchard-moss-turtle.ready.v1.image
+  source:
+    repository: slime-workflow-2026-12-21_19-01-03-46e8c437
+  version: v1

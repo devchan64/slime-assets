@@ -29,6 +29,13 @@ image_versions:
       - 1452
       - 835
       - /registered-assets/assets/sprites/monsters/registered/giant/attack-v1/sheet.png
+    - - sprite.monster.giant.attack.v1.image
+      - v1-edit-2026-12-21_19-01-03-c7f7704e
+      - assets/sprites/monsters/registered/giant/attack-v1/sheet.png
+      - bbe44d7a3735d9d258e3619f35326ff606721135c4e391692d25d440ef38519d
+      - 1448
+      - 768
+      - /registered-assets/assets/sprites/monsters/registered/giant/attack-v1/sheet.png
     - - sprite.monster.giant.attack.v3.image
       - v3-edit-2026-12-13_22-24-12-8c914d6c-edit-2026-12-14_15-27-30-34e032a3-edit-2026-12-14_21-48-45-bd4670b4-edit-2026-12-14_22-05-34-2510c754
       - assets/sprites/monsters/registered/giant/attack-v3/sheet.png
@@ -49,6 +56,13 @@ image_versions:
       - c06879596634c237c2eb9f8dd7cdb41fdc9b67c508a63726e1b698904187e4e6
       - 1528
       - 914
+      - /registered-assets/assets/sprites/monsters/registered/giant/hurt-v1/sheet.png
+    - - sprite.monster.giant.hurt.v1.image
+      - v1-edit-2026-12-21_19-01-03-eefca5f6
+      - assets/sprites/monsters/registered/giant/hurt-v1/sheet.png
+      - 1004564748828e8e40396808e2ae3c0f4413bc77ad05d94f3f472ce85804ab41
+      - 1464
+      - 768
       - /registered-assets/assets/sprites/monsters/registered/giant/hurt-v1/sheet.png
     - - sprite.monster.giant.idle.v1.image
       - v1
@@ -78,6 +92,13 @@ image_versions:
       - 1291
       - 848
       - /registered-assets/assets/sprites/monsters/registered/giant/ready-v1/sheet.png
+    - - sprite.monster.giant.ready.v1.image
+      - v1-edit-2026-12-21_19-01-03-4325ea59
+      - assets/sprites/monsters/registered/giant/ready-v1/sheet.png
+      - 2b2f6292ff3e0a1e09b3033a5f9130d0f5e874f6a93a18976a8d5674457d72fe
+      - 1144
+      - 768
+      - /registered-assets/assets/sprites/monsters/registered/giant/ready-v1/sheet.png
 sprite_action_bindings:
   columns:
     - profile_id
@@ -95,30 +116,30 @@ sprite_action_bindings:
       - battle
       - attack
       - monster.giant.attack
-      - v1
+      - v1.edit-2026-12-21_19-01-03-c7f7704e
       - attack.down_left
       - null
-      - '292.5'
-      - '1'
+      - '261.5294117647059'
+      - '1.103896103896104'
       - null
     - - giant
       - battle
       - hurt
       - monster.giant.hurt
-      - v1.edit-2026-12-20_22-58-27-f889a399
+      - v1.edit-2026-12-21_19-01-03-eefca5f6
       - hurt.down_left
       - null
-      - '342.75'
-      - '0.8409638554216867'
+      - '285.625'
+      - '0.99605069629166'
       - null
     - - giant
       - battle
       - ready
       - monster.giant.ready
-      - v1.edit-2026-12-20_22-58-27-ef5c282b
+      - v1.edit-2026-12-21_19-01-03-4325ea59
       - ready.down_left
       - null
-      - '311.25'
+      - '307.2077922077922'
       - '1'
       - null
     - - giant
@@ -189,6 +210,54 @@ sprite_clip_frames:
       - frame.7
       - 166
     - - monster.giant.attack
+      - v1.edit-2026-12-21_19-01-03-c7f7704e
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.giant.attack
+      - v1.edit-2026-12-21_19-01-03-c7f7704e
+      - attack.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.giant.attack
+      - v1.edit-2026-12-21_19-01-03-c7f7704e
+      - attack.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.giant.attack
+      - v1.edit-2026-12-21_19-01-03-c7f7704e
+      - attack.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.giant.attack
+      - v1.edit-2026-12-21_19-01-03-c7f7704e
+      - attack.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.giant.attack
+      - v1.edit-2026-12-21_19-01-03-c7f7704e
+      - attack.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.giant.attack
+      - v1.edit-2026-12-21_19-01-03-c7f7704e
+      - attack.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.giant.attack
+      - v1.edit-2026-12-21_19-01-03-c7f7704e
+      - attack.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.giant.attack
       - v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754
       - attack.down_left
       - 0
@@ -328,6 +397,54 @@ sprite_clip_frames:
       - 167
     - - monster.giant.hurt
       - v1.edit-2026-12-20_22-58-27-f889a399
+      - hurt.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.giant.hurt
+      - v1.edit-2026-12-21_19-01-03-eefca5f6
+      - hurt.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.giant.hurt
+      - v1.edit-2026-12-21_19-01-03-eefca5f6
+      - hurt.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.giant.hurt
+      - v1.edit-2026-12-21_19-01-03-eefca5f6
+      - hurt.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.giant.hurt
+      - v1.edit-2026-12-21_19-01-03-eefca5f6
+      - hurt.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.giant.hurt
+      - v1.edit-2026-12-21_19-01-03-eefca5f6
+      - hurt.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.giant.hurt
+      - v1.edit-2026-12-21_19-01-03-eefca5f6
+      - hurt.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.giant.hurt
+      - v1.edit-2026-12-21_19-01-03-eefca5f6
+      - hurt.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.giant.hurt
+      - v1.edit-2026-12-21_19-01-03-eefca5f6
       - hurt.down_left
       - 7
       - frame.7
@@ -616,6 +733,54 @@ sprite_clip_frames:
       - 167
     - - monster.giant.ready
       - v1.edit-2026-12-20_22-58-27-ef5c282b
+      - ready.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.giant.ready
+      - v1.edit-2026-12-21_19-01-03-4325ea59
+      - ready.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.giant.ready
+      - v1.edit-2026-12-21_19-01-03-4325ea59
+      - ready.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.giant.ready
+      - v1.edit-2026-12-21_19-01-03-4325ea59
+      - ready.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.giant.ready
+      - v1.edit-2026-12-21_19-01-03-4325ea59
+      - ready.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.giant.ready
+      - v1.edit-2026-12-21_19-01-03-4325ea59
+      - ready.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.giant.ready
+      - v1.edit-2026-12-21_19-01-03-4325ea59
+      - ready.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.giant.ready
+      - v1.edit-2026-12-21_19-01-03-4325ea59
+      - ready.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.giant.ready
+      - v1.edit-2026-12-21_19-01-03-4325ea59
       - ready.down_left
       - 7
       - frame.7
@@ -640,6 +805,14 @@ sprite_clips:
       - false
       - null
     - - monster.giant.attack
+      - v1.edit-2026-12-21_19-01-03-c7f7704e
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
+    - - monster.giant.attack
       - v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754
       - attack.down_left
       - 0
@@ -657,6 +830,14 @@ sprite_clips:
       - null
     - - monster.giant.hurt
       - v1.edit-2026-12-20_22-58-27-f889a399
+      - hurt.down_left
+      - 0
+      - hurt
+      - down_left
+      - false
+      - null
+    - - monster.giant.hurt
+      - v1.edit-2026-12-21_19-01-03-eefca5f6
       - hurt.down_left
       - 0
       - hurt
@@ -705,6 +886,14 @@ sprite_clips:
       - null
     - - monster.giant.ready
       - v1.edit-2026-12-20_22-58-27-ef5c282b
+      - ready.down_left
+      - 0
+      - ready
+      - down_left
+      - true
+      - null
+    - - monster.giant.ready
+      - v1.edit-2026-12-21_19-01-03-4325ea59
       - ready.down_left
       - 0
       - ready
@@ -805,6 +994,86 @@ sprite_frames:
       - '140'
       - '379'
     - - monster.giant.attack
+      - v1.edit-2026-12-21_19-01-03-c7f7704e
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 362
+      - 384
+      - '186.37'
+      - '362.32941176470587'
+    - - monster.giant.attack
+      - v1.edit-2026-12-21_19-01-03-c7f7704e
+      - frame.1
+      - 1
+      - 362
+      - 0
+      - 362
+      - 384
+      - '186.37'
+      - '362.32941176470587'
+    - - monster.giant.attack
+      - v1.edit-2026-12-21_19-01-03-c7f7704e
+      - frame.2
+      - 2
+      - 724
+      - 0
+      - 362
+      - 384
+      - '186.37'
+      - '362.32941176470587'
+    - - monster.giant.attack
+      - v1.edit-2026-12-21_19-01-03-c7f7704e
+      - frame.3
+      - 3
+      - 1086
+      - 0
+      - 362
+      - 384
+      - '186.37'
+      - '362.32941176470587'
+    - - monster.giant.attack
+      - v1.edit-2026-12-21_19-01-03-c7f7704e
+      - frame.4
+      - 4
+      - 0
+      - 384
+      - 362
+      - 384
+      - '186.37'
+      - '362.32941176470587'
+    - - monster.giant.attack
+      - v1.edit-2026-12-21_19-01-03-c7f7704e
+      - frame.5
+      - 5
+      - 362
+      - 384
+      - 362
+      - 384
+      - '186.37'
+      - '362.32941176470587'
+    - - monster.giant.attack
+      - v1.edit-2026-12-21_19-01-03-c7f7704e
+      - frame.6
+      - 6
+      - 724
+      - 384
+      - 362
+      - 384
+      - '186.37'
+      - '362.32941176470587'
+    - - monster.giant.attack
+      - v1.edit-2026-12-21_19-01-03-c7f7704e
+      - frame.7
+      - 7
+      - 1086
+      - 384
+      - 362
+      - 384
+      - '186.37'
+      - '362.32941176470587'
+    - - monster.giant.attack
       - v3.edit-2026-12-13_22-24-12-8c914d6c.edit-2026-12-14_15-27-30-34e032a3.edit-2026-12-14_21-48-45-bd4670b4.edit-2026-12-14_22-05-34-2510c754
       - frame.0
       - 0
@@ -1044,6 +1313,86 @@ sprite_frames:
       - 457
       - '169'
       - '435'
+    - - monster.giant.hurt
+      - v1.edit-2026-12-21_19-01-03-eefca5f6
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 366
+      - 384
+      - '142.963133640553'
+      - '364.5'
+    - - monster.giant.hurt
+      - v1.edit-2026-12-21_19-01-03-eefca5f6
+      - frame.1
+      - 1
+      - 366
+      - 0
+      - 366
+      - 384
+      - '142.963133640553'
+      - '364.5'
+    - - monster.giant.hurt
+      - v1.edit-2026-12-21_19-01-03-eefca5f6
+      - frame.2
+      - 2
+      - 732
+      - 0
+      - 366
+      - 384
+      - '142.963133640553'
+      - '364.5'
+    - - monster.giant.hurt
+      - v1.edit-2026-12-21_19-01-03-eefca5f6
+      - frame.3
+      - 3
+      - 1098
+      - 0
+      - 366
+      - 384
+      - '142.963133640553'
+      - '364.5'
+    - - monster.giant.hurt
+      - v1.edit-2026-12-21_19-01-03-eefca5f6
+      - frame.4
+      - 4
+      - 0
+      - 384
+      - 366
+      - 384
+      - '142.963133640553'
+      - '364.5'
+    - - monster.giant.hurt
+      - v1.edit-2026-12-21_19-01-03-eefca5f6
+      - frame.5
+      - 5
+      - 366
+      - 384
+      - 366
+      - 384
+      - '142.963133640553'
+      - '364.5'
+    - - monster.giant.hurt
+      - v1.edit-2026-12-21_19-01-03-eefca5f6
+      - frame.6
+      - 6
+      - 732
+      - 384
+      - 366
+      - 384
+      - '142.963133640553'
+      - '364.5'
+    - - monster.giant.hurt
+      - v1.edit-2026-12-21_19-01-03-eefca5f6
+      - frame.7
+      - 7
+      - 1098
+      - 384
+      - 366
+      - 384
+      - '142.963133640553'
+      - '364.5'
     - - monster.giant.idle
       - 2.imagegen-eight-frames.6fps
       - down_left.0
@@ -1524,6 +1873,86 @@ sprite_frames:
       - 416
       - '150.46'
       - '382'
+    - - monster.giant.ready
+      - v1.edit-2026-12-21_19-01-03-4325ea59
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 286
+      - 384
+      - '133.6'
+      - '367.1948051948052'
+    - - monster.giant.ready
+      - v1.edit-2026-12-21_19-01-03-4325ea59
+      - frame.1
+      - 1
+      - 286
+      - 0
+      - 286
+      - 384
+      - '133.4515789473684'
+      - '367.1948051948052'
+    - - monster.giant.ready
+      - v1.edit-2026-12-21_19-01-03-4325ea59
+      - frame.2
+      - 2
+      - 572
+      - 0
+      - 286
+      - 384
+      - '133.4515789473684'
+      - '367.1948051948052'
+    - - monster.giant.ready
+      - v1.edit-2026-12-21_19-01-03-4325ea59
+      - frame.3
+      - 3
+      - 858
+      - 0
+      - 286
+      - 384
+      - '133.37242105263158'
+      - '367.1948051948052'
+    - - monster.giant.ready
+      - v1.edit-2026-12-21_19-01-03-4325ea59
+      - frame.4
+      - 4
+      - 0
+      - 384
+      - 286
+      - 384
+      - '133.976'
+      - '367.1948051948052'
+    - - monster.giant.ready
+      - v1.edit-2026-12-21_19-01-03-4325ea59
+      - frame.5
+      - 5
+      - 286
+      - 384
+      - 286
+      - 384
+      - '133.976'
+      - '367.1948051948052'
+    - - monster.giant.ready
+      - v1.edit-2026-12-21_19-01-03-4325ea59
+      - frame.6
+      - 6
+      - 572
+      - 384
+      - 286
+      - 384
+      - '133.89684210526318'
+      - '367.1948051948052'
+    - - monster.giant.ready
+      - v1.edit-2026-12-21_19-01-03-4325ea59
+      - frame.7
+      - 7
+      - 858
+      - 384
+      - 286
+      - 384
+      - '134.05515789473685'
+      - '367.1948051948052'
 sprite_markers:
   columns:
     - animation_id
@@ -1581,6 +2010,42 @@ sprite_sheet_versions:
         source: openai-playground
       - 8c12da0918afaae20acb4f08fb2958640496269978ab002f6de1a02bb119aa93
       - 023f7c901ec5eef2209b5d9135af90ad74f5a2ecb754c7537107d75c4380a9c8
+      - 6
+      - true
+    - - monster.giant.attack
+      - v1.edit-2026-12-21_19-01-03-c7f7704e
+      - sprite.monster.giant.attack.v1.image
+      - v1-edit-2026-12-21_19-01-03-c7f7704e
+      - assets/sprites/monsters/registered/giant/attack-v1/sheet.animation.json
+      - battleShadow:
+          height: 0.1
+          opacity: 0.45
+          width: 0.48
+        gameBodyHeight: 120
+        previousRegistrations:
+        - managementId: sprite.monster.giant.attack.v1.image
+          path: assets/sprites/monsters/registered/giant/attack-v1/sheet.png
+          sha256: f3e6bcf93568bbbbc5c72c827ee405f320bfefe2ecf9e1a5164ba16871708b33
+          source:
+            repository: openai-playground
+          version: v1
+        - managementId: sprite.monster.giant.attack.v1.animation
+          path: assets/sprites/monsters/registered/giant/attack-v1/sheet.animation.json
+          sha256: 8c12da0918afaae20acb4f08fb2958640496269978ab002f6de1a02bb119aa93
+          source:
+            repository: openai-playground
+          version: v1
+        referenceBodyHeight: 295.7294117647059
+        registration:
+          managementId: sprite.monster.giant.attack.v3.source
+          sha256: 2574a9322af7d80608065528052e1edbf21cb97d21497e2f340d4387ba25a4d5
+          source:
+            repository: openai-playground
+          version: v3-edit-2026-12-13_22-24-12-8c914d6c-edit-2026-12-14_15-27-30-34e032a3-edit-2026-12-14_21-48-45-bd4670b4-edit-2026-12-14_22-05-34-2510c754
+        sheetHistoryId: 2026-12-21_19-01-03-c7f7704e
+        source: slime-workflow-2026-12-21_19-01-03-c7f7704e
+      - abe67f1646bbbcb68fa2e2737675da2704283e68f6eba4aed52567320507a209
+      - 955574b64e069f9300b9c4af259300d9710396cf5410b1eafa270f9ec95760ee
       - 6
       - true
     - - monster.giant.attack
@@ -1657,6 +2122,42 @@ sprite_sheet_versions:
         source: openai-playground
       - a0110e28a6f6fc0cbc43cf376ad84f6b9825e6d0da24e7438c7e91e8ff6f58bd
       - fcbf7b258f64c73b206d0ca858edaa460a07f2edcd0f7638c2edff5ddf5085ab
+      - 6
+      - true
+    - - monster.giant.hurt
+      - v1.edit-2026-12-21_19-01-03-eefca5f6
+      - sprite.monster.giant.hurt.v1.image
+      - v1-edit-2026-12-21_19-01-03-eefca5f6
+      - assets/sprites/monsters/registered/giant/hurt-v1/sheet.animation.json
+      - battleShadow:
+          height: 0.1
+          opacity: 0.45
+          width: 0.48
+        previousRegistrations:
+        - managementId: sprite.monster.giant.hurt.v1.image
+          path: assets/sprites/monsters/registered/giant/hurt-v1/sheet.png
+          sha256: c06879596634c237c2eb9f8dd7cdb41fdc9b67c508a63726e1b698904187e4e6
+          source:
+            repository: openai-playground
+            sheetHistoryId: 2026-12-20_22-58-27-f889a399
+          version: v1
+        - managementId: sprite.monster.giant.hurt.v1.animation
+          path: assets/sprites/monsters/registered/giant/hurt-v1/sheet.animation.json
+          sha256: a0110e28a6f6fc0cbc43cf376ad84f6b9825e6d0da24e7438c7e91e8ff6f58bd
+          source:
+            repository: openai-playground
+            sheetHistoryId: 2026-12-20_22-58-27-f889a399
+          version: v1
+        registration:
+          managementId: sprite.monster.giant.hurt.v1.source
+          sha256: 23a21258c6c8b07105c4adcff52e093ad8bb69810cd16316823eec75862b4faf
+          source:
+            repository: openai-playground
+          version: v1-edit-2026-12-14_15-27-32-fedde685-edit-2026-12-14_21-49-16-569f65d3-edit-2026-12-14_22-05-55-66fc836f
+        sheetHistoryId: 2026-12-21_19-01-03-eefca5f6
+        source: slime-workflow-2026-12-21_19-01-03-eefca5f6
+      - 5a9497cdf31d850eddcb73ffe287746f8771e60eaed2e069a9b2de61d1c702e0
+      - 90446310279c02e545fe502b35a568cfc7dbfa53f0eeaecfc4f022aba44ae558
       - 6
       - true
     - - monster.giant.idle
@@ -1850,6 +2351,38 @@ sprite_sheet_versions:
       - c09fa5e46b9f1b133f7206619cb5e249051dfb53a66d92cef2a56837d44ce4a5
       - 6
       - false
+    - - monster.giant.ready
+      - v1.edit-2026-12-21_19-01-03-4325ea59
+      - sprite.monster.giant.ready.v1.image
+      - v1-edit-2026-12-21_19-01-03-4325ea59
+      - assets/sprites/monsters/registered/giant/ready-v1/sheet.animation.json
+      - previousRegistrations:
+        - managementId: sprite.monster.giant.ready.v1.image
+          path: assets/sprites/monsters/registered/giant/ready-v1/sheet.png
+          sha256: ccfea7a8c8c2e8fddf44ff6246438a27034027bbb08a0270a434fd012392b69e
+          source:
+            repository: openai-playground
+            sheetHistoryId: 2026-12-20_22-58-27-ef5c282b
+          version: v1
+        - managementId: sprite.monster.giant.ready.v1.animation
+          path: assets/sprites/monsters/registered/giant/ready-v1/sheet.animation.json
+          sha256: c178eb6f941e5699c7dc9303c60d7209711d71c54ba935c351e0247a7570f362
+          source:
+            repository: openai-playground
+            sheetHistoryId: 2026-12-20_22-58-27-ef5c282b
+          version: v1
+        registration:
+          managementId: sprite.monster.giant.ready.v1.source
+          sha256: 32c109769c43707e76c72b70d9dae7938db6df88ba5b9c62af72a67048c577f3
+          source:
+            repository: openai-playground
+          version: v1-edit-2026-12-14_15-27-28-d17bf771
+        sheetHistoryId: 2026-12-21_19-01-03-4325ea59
+        source: slime-workflow-2026-12-21_19-01-03-4325ea59
+      - 4bf393064dd3992afb4883f90a50eb87c23facb38cde60b2e06575f974fe89da
+      - 591f66d00772075a3e2bc0e89c55ec14940c7003781c476692f8e8d6b2cd20ed
+      - 6
+      - false
 registrations:
 - frontend_path: src/assets/monsters/standing-v1/giant-idle-v1.png
   image: original
@@ -1883,14 +2416,16 @@ registrations:
 - managementId: sprite.monster.giant.attack.v1.animation
   sheet:
   - monster.giant.attack
-  - v1
+  - v1.edit-2026-12-21_19-01-03-c7f7704e
   source:
-    repository: openai-playground
+    repository: slime-workflow-2026-12-21_19-01-03-c7f7704e
+    sheetHistoryId: 2026-12-21_19-01-03-c7f7704e
   version: v1
 - image: original
   managementId: sprite.monster.giant.attack.v1.image
   source:
-    repository: openai-playground
+    repository: slime-workflow-2026-12-21_19-01-03-c7f7704e
+    sheetHistoryId: 2026-12-21_19-01-03-c7f7704e
   version: v1
 - managementId: sprite.monster.giant.attack.v3.animation
   sheet:
@@ -1909,16 +2444,16 @@ registrations:
 - managementId: sprite.monster.giant.hurt.v1.animation
   sheet:
   - monster.giant.hurt
-  - v1.edit-2026-12-20_22-58-27-f889a399
+  - v1.edit-2026-12-21_19-01-03-eefca5f6
   source:
-    repository: openai-playground
-    sheetHistoryId: 2026-12-20_22-58-27-f889a399
+    repository: slime-workflow-2026-12-21_19-01-03-eefca5f6
+    sheetHistoryId: 2026-12-21_19-01-03-eefca5f6
   version: v1
 - image: original
   managementId: sprite.monster.giant.hurt.v1.image
   source:
-    repository: openai-playground
-    sheetHistoryId: 2026-12-20_22-58-27-f889a399
+    repository: slime-workflow-2026-12-21_19-01-03-eefca5f6
+    sheetHistoryId: 2026-12-21_19-01-03-eefca5f6
   version: v1
 - managementId: sprite.monster.giant.idle.v1.animation
   sheet:
@@ -1937,14 +2472,14 @@ registrations:
 - managementId: sprite.monster.giant.ready.v1.animation
   sheet:
   - monster.giant.ready
-  - v1.edit-2026-12-20_22-58-27-ef5c282b
+  - v1.edit-2026-12-21_19-01-03-4325ea59
   source:
-    repository: openai-playground
-    sheetHistoryId: 2026-12-20_22-58-27-ef5c282b
+    repository: slime-workflow-2026-12-21_19-01-03-4325ea59
+    sheetHistoryId: 2026-12-21_19-01-03-4325ea59
   version: v1
 - image: original
   managementId: sprite.monster.giant.ready.v1.image
   source:
-    repository: openai-playground
-    sheetHistoryId: 2026-12-20_22-58-27-ef5c282b
+    repository: slime-workflow-2026-12-21_19-01-03-4325ea59
+    sheetHistoryId: 2026-12-21_19-01-03-4325ea59
   version: v1
