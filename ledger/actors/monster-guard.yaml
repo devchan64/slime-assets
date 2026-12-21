@@ -50,6 +50,20 @@ image_versions:
       - 1024
       - 512
       - /registered-assets/assets/sprites/monsters/registered/guard/attack-v1/sheet.png
+    - - sprite.monster.guard.hurt.v1.image
+      - v1
+      - assets/sprites/monsters/registered/guard/hurt-v1/sheet.png
+      - 29f5d362b293e4f73841bd5c0d06cbd455a0fcb107b74bb91b5864360e40e8af
+      - 1024
+      - 512
+      - /registered-assets/assets/sprites/monsters/registered/guard/hurt-v1/sheet.png
+    - - sprite.monster.guard.hurt.v1.image
+      - v1-edit-2026-12-21_11-29-58-9b1fca2c
+      - assets/sprites/monsters/registered/guard/hurt-v1/sheet.png
+      - 29f5d362b293e4f73841bd5c0d06cbd455a0fcb107b74bb91b5864360e40e8af
+      - 1024
+      - 512
+      - /registered-assets/assets/sprites/monsters/registered/guard/hurt-v1/sheet.png
     - - sprite.monster.guard.idle.v1.image
       - v1
       - assets/sprites/monsters/registered/guard/idle-v1/sheet.png
@@ -184,6 +198,16 @@ sprite_action_bindings:
       - null
       - '192'
       - '1.3351063829787233'
+      - null
+    - - guard
+      - battle
+      - hurt
+      - monster.guard.hurt
+      - v1.edit-2026-12-21_11-29-58-9b1fca2c
+      - hurt.down_left
+      - null
+      - '192'
+      - '1'
       - null
     - - guard
       - battle
@@ -509,6 +533,102 @@ sprite_clip_frames:
     - - monster.guard.attack
       - v1.edit-2026-12-21_10-25-39-65a6465f
       - attack.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.guard.hurt
+      - v1
+      - hurt.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.guard.hurt
+      - v1
+      - hurt.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.guard.hurt
+      - v1
+      - hurt.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.guard.hurt
+      - v1
+      - hurt.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.guard.hurt
+      - v1
+      - hurt.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.guard.hurt
+      - v1
+      - hurt.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.guard.hurt
+      - v1
+      - hurt.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.guard.hurt
+      - v1
+      - hurt.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.guard.hurt
+      - v1.edit-2026-12-21_11-29-58-9b1fca2c
+      - hurt.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.guard.hurt
+      - v1.edit-2026-12-21_11-29-58-9b1fca2c
+      - hurt.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.guard.hurt
+      - v1.edit-2026-12-21_11-29-58-9b1fca2c
+      - hurt.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.guard.hurt
+      - v1.edit-2026-12-21_11-29-58-9b1fca2c
+      - hurt.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.guard.hurt
+      - v1.edit-2026-12-21_11-29-58-9b1fca2c
+      - hurt.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.guard.hurt
+      - v1.edit-2026-12-21_11-29-58-9b1fca2c
+      - hurt.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.guard.hurt
+      - v1.edit-2026-12-21_11-29-58-9b1fca2c
+      - hurt.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.guard.hurt
+      - v1.edit-2026-12-21_11-29-58-9b1fca2c
+      - hurt.down_left
       - 7
       - frame.7
       - 166
@@ -1975,6 +2095,22 @@ sprite_clips:
       - down_left
       - false
       - null
+    - - monster.guard.hurt
+      - v1
+      - hurt.down_left
+      - 0
+      - hurt
+      - down_left
+      - false
+      - null
+    - - monster.guard.hurt
+      - v1.edit-2026-12-21_11-29-58-9b1fca2c
+      - hurt.down_left
+      - 0
+      - hurt
+      - down_left
+      - false
+      - null
     - - monster.guard.idle
       - v1
       - idle.down_left
@@ -2596,6 +2732,166 @@ sprite_frames:
       - 256
       - '204'
       - '242'
+    - - monster.guard.hurt
+      - v1
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '168'
+      - '254'
+    - - monster.guard.hurt
+      - v1
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '168'
+      - '254'
+    - - monster.guard.hurt
+      - v1
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '168'
+      - '254'
+    - - monster.guard.hurt
+      - v1
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '168'
+      - '254'
+    - - monster.guard.hurt
+      - v1
+      - frame.4
+      - 4
+      - 0
+      - 256
+      - 256
+      - 256
+      - '168'
+      - '254'
+    - - monster.guard.hurt
+      - v1
+      - frame.5
+      - 5
+      - 256
+      - 256
+      - 256
+      - 256
+      - '168'
+      - '254'
+    - - monster.guard.hurt
+      - v1
+      - frame.6
+      - 6
+      - 512
+      - 256
+      - 256
+      - 256
+      - '168'
+      - '254'
+    - - monster.guard.hurt
+      - v1
+      - frame.7
+      - 7
+      - 768
+      - 256
+      - 256
+      - 256
+      - '168'
+      - '254'
+    - - monster.guard.hurt
+      - v1.edit-2026-12-21_11-29-58-9b1fca2c
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '168'
+      - '254'
+    - - monster.guard.hurt
+      - v1.edit-2026-12-21_11-29-58-9b1fca2c
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '168'
+      - '254'
+    - - monster.guard.hurt
+      - v1.edit-2026-12-21_11-29-58-9b1fca2c
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '168'
+      - '254'
+    - - monster.guard.hurt
+      - v1.edit-2026-12-21_11-29-58-9b1fca2c
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '168'
+      - '254'
+    - - monster.guard.hurt
+      - v1.edit-2026-12-21_11-29-58-9b1fca2c
+      - frame.4
+      - 4
+      - 0
+      - 256
+      - 256
+      - 256
+      - '168'
+      - '254'
+    - - monster.guard.hurt
+      - v1.edit-2026-12-21_11-29-58-9b1fca2c
+      - frame.5
+      - 5
+      - 256
+      - 256
+      - 256
+      - 256
+      - '168'
+      - '254'
+    - - monster.guard.hurt
+      - v1.edit-2026-12-21_11-29-58-9b1fca2c
+      - frame.6
+      - 6
+      - 512
+      - 256
+      - 256
+      - 256
+      - '168'
+      - '254'
+    - - monster.guard.hurt
+      - v1.edit-2026-12-21_11-29-58-9b1fca2c
+      - frame.7
+      - 7
+      - 768
+      - 256
+      - 256
+      - 256
+      - '168'
+      - '254'
     - - monster.guard.idle
       - v1
       - frame.0
@@ -4975,6 +5271,12 @@ sprite_markers:
       - 4
       - hit
       - 0
+    - - monster.guard.hurt
+      - v1.edit-2026-12-21_11-29-58-9b1fca2c
+      - hurt.down_left
+      - 1
+      - hurtStart
+      - 0
 sprite_profiles:
   columns:
     - profile_id
@@ -5117,6 +5419,42 @@ sprite_sheet_versions:
         source: slime-workflow-2026-12-21_10-24-13-d27c0cca
       - 5f08f0692798a0f8c848c0efc2c2a5ca9ef46e855095b0cb5909eb2457c5070a
       - c89771f4d050122bb6fbcfff6de869197ba899c86d4ddc5ec506e9290477868c
+      - 6
+      - true
+    - - monster.guard.hurt
+      - v1
+      - sprite.monster.guard.hurt.v1.image
+      - v1
+      - assets/sprites/monsters/registered/guard/hurt-v1/sheet.animation.json
+      - mirroredFrames: false
+        source: slime-workflow-2026-12-21_11-28-52-df9e13e0
+      - 216ce1a3115c9ab070ad57f7e599abc11898c42e2e0b40042315c243bd5ceb50
+      - fc0217484c884e0d96b51554470f4124a6326e5cc3c635afe0adfa10a43cdda9
+      - 6
+      - false
+    - - monster.guard.hurt
+      - v1.edit-2026-12-21_11-29-58-9b1fca2c
+      - sprite.monster.guard.hurt.v1.image
+      - v1-edit-2026-12-21_11-29-58-9b1fca2c
+      - assets/sprites/monsters/registered/guard/hurt-v1/sheet.animation.json
+      - mirroredFrames: false
+        previousRegistrations:
+        - managementId: sprite.monster.guard.hurt.v1.animation
+          path: assets/sprites/monsters/registered/guard/hurt-v1/sheet.animation.json
+          sha256: 216ce1a3115c9ab070ad57f7e599abc11898c42e2e0b40042315c243bd5ceb50
+          source:
+            repository: slime-workflow-2026-12-21_11-28-52-df9e13e0
+          version: v1
+        - managementId: sprite.monster.guard.hurt.v1.image
+          path: assets/sprites/monsters/registered/guard/hurt-v1/sheet.png
+          sha256: 29f5d362b293e4f73841bd5c0d06cbd455a0fcb107b74bb91b5864360e40e8af
+          source:
+            repository: slime-workflow-2026-12-21_11-28-52-df9e13e0
+          version: v1
+        sheetHistoryId: 2026-12-21_11-29-58-9b1fca2c
+        source: slime-workflow-2026-12-21_11-28-52-df9e13e0
+      - a3805d0a8dbaaef9d151851ce138e14c6007b501685d6e69ed6130e8fdc5faab
+      - 2eb0d484b9b35a06527760b1d41dfdf1f2675ae1a5ffcc9e5b33161a8ee3c490
       - 6
       - true
     - - monster.guard.idle
@@ -5490,6 +5828,20 @@ registrations:
   source:
     repository: slime-workflow-2026-12-21_10-24-13-d27c0cca
     sheetHistoryId: 2026-12-21_10-25-39-65a6465f
+  version: v1
+- managementId: sprite.monster.guard.hurt.v1.animation
+  sheet:
+  - monster.guard.hurt
+  - v1.edit-2026-12-21_11-29-58-9b1fca2c
+  source:
+    repository: slime-workflow-2026-12-21_11-28-52-df9e13e0
+    sheetHistoryId: 2026-12-21_11-29-58-9b1fca2c
+  version: v1
+- image: original
+  managementId: sprite.monster.guard.hurt.v1.image
+  source:
+    repository: slime-workflow-2026-12-21_11-28-52-df9e13e0
+    sheetHistoryId: 2026-12-21_11-29-58-9b1fca2c
   version: v1
 - managementId: sprite.monster.guard.idle.v1.animation
   sheet:
