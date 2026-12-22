@@ -11,6 +11,15 @@ from asset_service.registrations import (
 
 
 class StoryCatalogTests(unittest.TestCase):
+    def test_episode_main_requires_matching_filename(self):
+        row = dict(managementId='image.backend.story.ms-s01-ep00-art-008', version='main',
+                   path='assets/story/illustrations/season-01/ep00-prologue/ms-s01-ep00-art-008-main.webp',
+                   sha256='a' * 64, source={})
+        validate_entries([row])
+        for version in ('v2', 'main2', 'r1'):
+            with self.assertRaises(ValueError):
+                validate_entries([dict(row, version=version)])
+
     def test_story_range_coverage(self):
         covered_initial_letters = ''.join(
             ascii_lowercase[ascii_lowercase.index(letter_range_name[0]):

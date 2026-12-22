@@ -63,7 +63,7 @@ def validate_entries(entries):
         if (key[0].startswith('image.backend.story.ms-s')
                 or path.startswith('assets/story/illustrations/season-')):
             episode = EPISODE_ART.fullmatch(key[0])
-            if not episode or not re.fullmatch(r'v[1-9][0-9]*', key[1]):
+            if not episode or not re.fullmatch(r'main|v[1-9][0-9]*', key[1]):
                 raise ValueError('스토리 에피소드 관리번호 또는 버전 오류 ' + path)
             folder = f'ep{episode[1]}-{STORY_EPISODES[int(episode[1])]}'
             name = key[0].removeprefix('image.backend.story.')
