@@ -11,7 +11,7 @@ print_asset_command_help() {
   setup    로컬 DB·계정·마이그레이션을 준비합니다.
   check    설정·DB 권한·원장 동기화를 검사하고 DB 변경을 롤백합니다.
 서비스 실행 (service):
-  start    원장을 DB에 동기화하고 로컬 개발 API와 소비 파일 전달 워커를 실행합니다.
+  start --watch  로컬 DB를 준비하고 API와 원장·소비 파일 전달 워커를 실행합니다.
 
   help     전체 또는 지정한 명령의 도움말을 표시합니다.
 
@@ -23,11 +23,11 @@ HELP
 print_asset_subcommand_help() {
     case "$1" in
         dev) printf '%s\n' '사용: ./scripts/asset.sh dev <install|setup|check> [옵션]' '개발 환경 설치·초기화·검사를 수행합니다.' ;;
-        service) printf '%s\n' '사용: ./scripts/asset.sh service start [--start-db]' '로컬 개발 API와 소비 파일 전달 워커를 실행합니다. 운영(prod) 실행은 지원하지 않습니다.' ;;
+        service) printf '%s\n' '사용: ./scripts/asset.sh service start [--watch|--start-db]' '로컬 개발 API와 소비 파일 전달 워커를 실행합니다. 운영(prod) 실행은 지원하지 않습니다.' ;;
         install) printf '%s\n' '사용: ./scripts/asset.sh dev install' '전용 가상환경에 의존성을 설치합니다. ASSET_BOOTSTRAP_PYTHON으로 Python을 지정할 수 있습니다.' ;;
         setup) printf '%s\n' '사용: ./scripts/asset.sh dev setup' '로컬 Compose DB, 계정과 비밀 파일을 준비하고 마이그레이션합니다. 영구 DB와 계정이 생성될 수 있습니다.' ;;
         check) printf '%s\n' '사용: ./scripts/asset.sh dev check [--start-db]' '설정·DB 권한·원장을 검사하고 DB 변경을 롤백합니다. 검사 중 쓰기 잠금을 사용합니다.' '  --start-db  준비된 로컬 Compose DB를 시작합니다.' ;;
-        start) printf '%s\n' '사용: ./scripts/asset.sh service start [--start-db]' '현재 로컬 원장을 검증해 DB와 동기화하고 로컬 API와 소비 파일 전달 워커를 전경 실행합니다.' '  --start-db  준비된 로컬 Compose DB를 시작합니다.' ;;
+        start) printf '%s\n' '사용: ./scripts/asset.sh service start [--watch|--start-db]' '현재 로컬 원장을 검증해 DB와 동기화하고 로컬 API와 소비 파일 전달 워커를 전경 실행합니다.' '  --watch     준비된 로컬 Compose DB를 시작하고 원장 발행과 소비 파일 전달을 계속 감시합니다.' '  --start-db  --watch와 동일한 기존 옵션입니다.' ;;
         *) printf '알 수 없는 명령: %s\n' "$1" >&2; return 2 ;;
     esac
 }
@@ -202,7 +202,8 @@ current_heartbeat_process=''
 
 print_asset_server_help() {
     cat <<'HELP'
-사용: scripts/asset.sh service start [--start-db] 또는 scripts/asset.sh dev check [--start-db]
+사용: scripts/asset.sh service start [--watch|--start-db] 또는 scripts/asset.sh dev check [--start-db]
+  --watch     service start에서 로컬 DB 시작과 원장·소비 파일 전달 감시를 함께 실행한다.
   --start-db  준비된 로컬 Compose 에셋 DB를 시작한다.
   --check     설정·권한·원장 동기화를 검증하고 DB 변경은 롤백한다.
 설정 파일: .local/asset-service.env (ASSET_SERVICE_ENV_FILE로 경로 지정 가능)
@@ -223,7 +224,7 @@ HELP
 }
 for current_argument_value in "$@"; do
     case "$current_argument_value" in
-        --start-db) current_start_database=true ;;
+        --watch|--start-db) current_start_database=true ;;
         --check) current_check_only=true ;;
         --help|-h) print_asset_server_help; exit 0 ;;
         *) printf '지원하지 않는 인자: %s\n' "$current_argument_value" >&2; exit 2 ;;
@@ -406,7 +407,7 @@ if not current_listen_port.isascii() or not current_listen_port.isdecimal() or n
 PY
 if "$current_start_database"; then
     if [[ "$ASSET_DB_HOST" != 127.0.0.1 || "$ASSET_DB_PORT" != 25432 ]]; then
-        emit_asset_server_trace error '--start-db는 127.0.0.1:25432 Compose 연결만 지원합니다.'
+        emit_asset_server_trace error '--watch와 --start-db는 127.0.0.1:25432 Compose 연결만 지원합니다.'
         exit 2
     fi
     emit_asset_server_trace database '에셋 DB 시작·준비 대기 (최대 60초)'
@@ -480,7 +481,7 @@ case "$asset_requested_command" in
         if [[ "$asset_requested_command" == install ]]; then run_asset_install_command; exit $?; fi
         run_asset_setup_command ;;
     check|start)
-        if (( $# > 1 )) || { (( $# == 1 )) && [[ "$1" != --start-db ]]; }; then
+        if (( $# > 1 )) || { (( $# == 1 )) && [[ "$1" != --start-db && "$asset_requested_command:$1" != start:--watch ]]; }; then
             printf '지원하지 않는 옵션입니다. 명령 도움말을 확인하세요.\n' >&2; exit 2
         fi
         if [[ "$asset_requested_command" == check ]]; then run_asset_start_command --check "$@"; exit $?; fi

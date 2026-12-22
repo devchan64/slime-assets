@@ -101,14 +101,14 @@ token 모드에서는 모든 경로에 `Authorization: Bearer <서비스 토큰>
 ./scripts/asset.sh dev install
 ./scripts/asset.sh dev setup
 ./scripts/asset.sh dev check
-./scripts/asset.sh service start
+./scripts/asset.sh service start --watch
 ```
 
 각 명령의 `--help`로도 사용법을 볼 수 있다. 각 명령은 통합 스크립트에서 직접 실행한다.
 
 ### 소비 파일 전달 워커
 
-`./scripts/asset.sh service start --start-db`는 준비된 DB와 API를 시작한다. DB가 이미 실행 중이면 `./scripts/asset.sh service start`를 사용한다. 두 경로 모두 API 수명에 맞춰 테이블 원장 발행과 소비 파일 전달 워커를 함께 실행한다. PostgreSQL 컨테이너 단독 실행, 설치, 초기화, `dev check`는 전달 워커를 실행하지 않는다.
+권장 명령 `./scripts/asset.sh service start --watch`는 준비된 Compose DB를 시작하고 API와 원장 발행·소비 파일 전달 워커를 실행한다. 기존 `--start-db`도 같은 동작을 유지한다. `--watch`의 감시 대상은 DB 변경과 전달 상태이며 Python 코드 자동 재시작은 포함하지 않는다. DB가 이미 실행 중이면 `./scripts/asset.sh service start`를 사용한다. 두 경로 모두 API 수명에 맞춰 테이블 원장 발행과 소비 파일 전달 워커를 함께 실행한다. PostgreSQL 컨테이너 단독 실행, 설치, 초기화, `dev check`는 전달 워커를 실행하지 않는다.
 
 - 관리 게이트웨이는 같은 에셋 API에 연결해야 한다. 기본 주소는 `127.0.0.1:8771`이며 다른 포트는 `.local/asset-service.env`의 `ASSET_DELIVERY_GATEWAY_PORT`로 지정한다. 별도의 주기 실행 명령은 필요 없다.
 - API 기동 직후 게이트웨이의 `map-assets database-status` 응답에서 서버 실행 ID와 테이블 발행 상태를 확인한다. 최초에 `database-sync`로 소비 파일을 검증하고 이후 60초마다 전달 대기 또는 로컬 영수증 누락·세대 차이가 있을 때 동기화한다. 관리 게이트웨이 연결 지연, 대상 불일치, 발행 오류는 API를 중단하지 않고 10초 후 다시 확인한다.
@@ -137,7 +137,7 @@ dev에서 종료할 때 변경 순서를 판단할 수 없는 원장 파일은 �
 
 `scripts/asset.sh service start`의 기본 `local` 환경은 기존 동작을 유지한다. 개발용 자동 감지를 위해 로컬 인증이나 DB 설정을 바꾸지 않는다.
 
-`scripts/asset.sh dev setup`으로 007까지 마이그레이션한 뒤 `scripts/asset.sh dev check`로 검사하고 `scripts/asset.sh service start`로 시작한다. 에셋 DB 전용 환경을 설정한 셸에서는 `python -m asset_service.ledger_sync --status`로 자동 출력 상태를 확인한다. 로컬 환경 파일을 사용하는 예시는 다음과 같다.
+`scripts/asset.sh dev setup`으로 007까지 마이그레이션한 뒤 `scripts/asset.sh dev check`로 검사하고 `scripts/asset.sh service start --watch`로 시작한다. 에셋 DB 전용 환경을 설정한 셸에서는 `python -m asset_service.ledger_sync --status`로 자동 출력 상태를 확인한다. 로컬 환경 파일을 사용하는 예시는 다음과 같다.
 
 ```bash
 .local/venvs/asset-service/bin/python -m dotenv -f .local/asset-service.env run -- .local/venvs/asset-service/bin/python -m asset_service.ledger_sync --status
@@ -251,7 +251,7 @@ Git 추적된 **현재 작업 트리**를 읽으며 fetch/pull/checkout은 하�
 ./scripts/asset.sh dev install
 ./scripts/asset.sh dev setup
 ./scripts/asset.sh dev check
-./scripts/asset.sh service start
+./scripts/asset.sh service start --watch
 ```
 
 API 시작 시 관리자 권한으로 스키마를 자동 변경하지 않는다. 이 변경은 로컬 기동 경로만 대상으로 하며
