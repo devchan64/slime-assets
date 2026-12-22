@@ -11,7 +11,7 @@ print_asset_command_help() {
   setup    로컬 DB·계정·마이그레이션을 준비합니다.
   check    설정·DB 권한·원장 동기화를 검사하고 DB 변경을 롤백합니다.
 서비스 실행 (service):
-  start    원장을 DB에 동기화하고 로컬 개발 API를 실행합니다.
+  start    원장을 DB에 동기화하고 로컬 개발 API와 소비 파일 전달 워커를 실행합니다.
 
   help     전체 또는 지정한 명령의 도움말을 표시합니다.
 
@@ -23,11 +23,11 @@ HELP
 print_asset_subcommand_help() {
     case "$1" in
         dev) printf '%s\n' '사용: ./scripts/asset.sh dev <install|setup|check> [옵션]' '개발 환경 설치·초기화·검사를 수행합니다.' ;;
-        service) printf '%s\n' '사용: ./scripts/asset.sh service start [--start-db]' '로컬 개발 API를 실행합니다. 운영(prod) 실행은 지원하지 않습니다.' ;;
+        service) printf '%s\n' '사용: ./scripts/asset.sh service start [--start-db]' '로컬 개발 API와 소비 파일 전달 워커를 실행합니다. 운영(prod) 실행은 지원하지 않습니다.' ;;
         install) printf '%s\n' '사용: ./scripts/asset.sh dev install' '전용 가상환경에 의존성을 설치합니다. ASSET_BOOTSTRAP_PYTHON으로 Python을 지정할 수 있습니다.' ;;
         setup) printf '%s\n' '사용: ./scripts/asset.sh dev setup' '로컬 Compose DB, 계정과 비밀 파일을 준비하고 마이그레이션합니다. 영구 DB와 계정이 생성될 수 있습니다.' ;;
         check) printf '%s\n' '사용: ./scripts/asset.sh dev check [--start-db]' '설정·DB 권한·원장을 검사하고 DB 변경을 롤백합니다. 검사 중 쓰기 잠금을 사용합니다.' '  --start-db  준비된 로컬 Compose DB를 시작합니다.' ;;
-        start) printf '%s\n' '사용: ./scripts/asset.sh service start [--start-db]' '현재 로컬 원장을 검증해 DB와 동기화하고 로컬 API를 전경 실행합니다.' '  --start-db  준비된 로컬 Compose DB를 시작합니다.' ;;
+        start) printf '%s\n' '사용: ./scripts/asset.sh service start [--start-db]' '현재 로컬 원장을 검증해 DB와 동기화하고 로컬 API와 소비 파일 전달 워커를 전경 실행합니다.' '  --start-db  준비된 로컬 Compose DB를 시작합니다.' ;;
         *) printf '알 수 없는 명령: %s\n' "$1" >&2; return 2 ;;
     esac
 }
@@ -53,7 +53,7 @@ load_asset_server_environment() {
         current_setting_name="${BASH_REMATCH[1]}"
         current_setting_value="${BASH_REMATCH[2]}"
         case "$current_setting_name" in
-            ASSET_SERVICE_AUTH_MODE|ASSET_DB_STAGE|ASSET_DB_HOST|ASSET_DB_PORT|ASSET_DB_NAME|ASSET_DB_USER|ASSET_DB_PASSWORD_FILE|SLIME_CONTENT_SERVICE_SECRET_FILE|ASSET_PYTHON_EXECUTABLE|ASSET_API_LISTEN_PORT|ASSET_SERVICE_ALLOWED_HOSTS) ;;
+            ASSET_SERVICE_AUTH_MODE|ASSET_DB_STAGE|ASSET_DB_HOST|ASSET_DB_PORT|ASSET_DB_NAME|ASSET_DB_USER|ASSET_DB_PASSWORD_FILE|SLIME_CONTENT_SERVICE_SECRET_FILE|ASSET_PYTHON_EXECUTABLE|ASSET_DELIVERY_GATEWAY_PORT|ASSET_API_LISTEN_PORT|ASSET_SERVICE_ALLOWED_HOSTS) ;;
             *) printf '환경 파일 %s행: 허용하지 않는 설정입니다. 비밀값은 별도 파일에 보관하세요.\n' "$current_line_number" >&2; return 2 ;;
         esac
         if [[ -v "current_seen_settings[$current_setting_name]" || -z "$current_setting_value" ]]; then
@@ -214,6 +214,7 @@ print_asset_server_help() {
 선택 환경변수:
   ASSET_PYTHON_EXECUTABLE  의존성이 설치된 Python (기본 .local/venvs/asset-service/bin/python)
   ASSET_API_LISTEN_PORT   API 포트 (기본 8791)
+  ASSET_DELIVERY_GATEWAY_PORT  로컬 관리 게이트웨이 포트 (기본 8771)
 기본 DB: local / 127.0.0.1:25432 / slime_assets_local
 매 실행 시 현재 로컬 원장과 DB를 검증·병합한다. 충돌 시 시작을 중단한다.
 대화형 시작 시 이 저장소의 기존 서버가 확인되면 재시작 여부를 묻습니다. Enter는 유지, y는 정상 종료 후 재시작입니다.

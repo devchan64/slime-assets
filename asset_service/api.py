@@ -1,6 +1,7 @@
 """기존 /internal/v1/content 계약의 개발 에셋 서비스. 미전환 명령은 등록하지 않는다."""
 from contextlib import asynccontextmanager, nullcontext
 from pathlib import Path as FileSystemPath
+from asset_service.consumer_delivery import ConsumerDeliveryWorker
 from asset_service.ledger_worker import TableLedgerWorker, read_table_ledger_status
 import hmac
 import os
@@ -100,7 +101,8 @@ class AssetRequestSizeLimit:
 
 
 def create_asset_service(current_connection_factory=None, current_ledger_root=None):
-    if current_connection_factory is None and current_ledger_root is None:
+    enable_consumer_delivery = current_connection_factory is None and current_ledger_root is None
+    if enable_consumer_delivery:
         current_ledger_root = FileSystemPath(__file__).resolve().parents[1]
     current_connection_factory = current_connection_factory or open_asset_service_connection
 
@@ -123,7 +125,9 @@ def create_asset_service(current_connection_factory=None, current_ledger_root=No
             validate_asset_runtime_connection(current_database_connection)
             read_content_generation_state(current_database_connection)
         with (TableLedgerWorker(current_connection_factory, current_ledger_root) if current_ledger_root else nullcontext()):
-            yield
+            with (ConsumerDeliveryWorker(current_ledger_root) if enable_consumer_delivery else nullcontext()) as current_delivery_worker:
+                current_service_application.state.consumer_delivery_worker = current_delivery_worker
+                yield
 
     def authenticate_asset_request(current_http_request: Request,
             current_authorization_value: Annotated[str,Header(alias='Authorization')]=''):
@@ -162,7 +166,10 @@ def create_asset_service(current_connection_factory=None, current_ledger_root=No
     def read_asset_service_status():
         with current_connection_factory() as current_database_connection:
             current_database_connection.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY')
-            return {**read_content_snapshot_health(current_database_connection), 'tableLedger': read_table_ledger_status(current_database_connection), 'capabilities': {'reviewedBillboardEffectRegistration': True, 'waypointEffectWrites': True, 'effectAlignmentUniqueness': True}}
+            current_delivery_worker = getattr(current_service_application.state, 'consumer_delivery_worker', None)
+            current_delivery_status = ({'consumerDelivery': current_delivery_worker.read_delivery_status()}
+                                       if current_delivery_worker else {})
+            return {**read_content_snapshot_health(current_database_connection), **current_delivery_status, 'tableLedger': read_table_ledger_status(current_database_connection), 'capabilities': {'reviewedBillboardEffectRegistration': True, 'waypointEffectWrites': True, 'effectAlignmentUniqueness': True}}
 
     @current_service_application.get('/internal/v1/content/types')
     def read_asset_type_catalog():

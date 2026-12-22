@@ -96,7 +96,7 @@ python -m asset_service.actor_height guest_example 105 --new-companion '예시 �
 ./scripts/asset.sh service start
 ```
 
-`setup`은 로컬 DB·계정 생성과 마이그레이션을 수행한다. `start`는 원장을 DB에 동기화한 후 API를 실행한다. `check`는 동기화를 검사하고 DB 변경을 롤백한다. 상세 설정과 `--start-db` 옵션은 [개발 에셋 API 안내](asset_service/README.md)를 따른다.
+`setup`은 로컬 DB·계정 생성과 마이그레이션을 수행한다. `start`는 원장을 DB에 동기화한 후 API와 [소비 파일 전달 워커](asset_service/README.md#소비-파일-전달-워커)를 함께 실행한다. 전달에는 로컬 관리 게이트웨이가 필요하다. `check`는 동기화를 검사하고 DB 변경을 롤백한다. 상세 설정과 `--start-db` 옵션은 [개발 에셋 API 안내](asset_service/README.md)를 따른다.
 
 ## 타일과 음악
 
