@@ -61,13 +61,14 @@ def validate_entries(entries):
         key = (entry['managementId'], entry['version'])
         path = entry['path']
         if (key[0].startswith('image.backend.story.ms-s')
-                or path.startswith('assets/story/illustrations/season-')):
+                or path.startswith(('assets/story/illustrations/season-', 'assets/story/illustrations/garam/'))):
             episode = EPISODE_ART.fullmatch(key[0])
             if not episode or not re.fullmatch(r'main|v[1-9][0-9]*', key[1]):
                 raise ValueError('스토리 에피소드 관리번호 또는 버전 오류 ' + path)
             folder = f'ep{episode[1]}-{STORY_EPISODES[int(episode[1])]}'
             name = key[0].removeprefix('image.backend.story.')
-            if path != f'assets/story/illustrations/season-01/{folder}/{name}-{key[1]}.webp':
+            if path not in {f'assets/story/illustrations/{story}/{folder}/{name}-{key[1]}.webp'
+                            for story in ('garam', 'season-01')}:
                 raise ValueError('스토리 에피소드 경로 불일치 ' + path)
         elif path.startswith('assets/story/illustrations/ms-art-') or key[0].startswith('image.backend.story.ms-art-'):
             story_asset_identifier = key[0].removeprefix('image.backend.story.')

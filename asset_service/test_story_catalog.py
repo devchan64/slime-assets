@@ -13,7 +13,7 @@ from asset_service.registrations import (
 class StoryCatalogTests(unittest.TestCase):
     def test_episode_main_requires_matching_filename(self):
         row = dict(managementId='image.backend.story.ms-s01-ep00-art-008', version='main',
-                   path='assets/story/illustrations/season-01/ep00-prologue/ms-s01-ep00-art-008-main.webp',
+                   path='assets/story/illustrations/garam/ep00-prologue/ms-s01-ep00-art-008-main.webp',
                    sha256='a' * 64, source={})
         validate_entries([row])
         for version in ('v2', 'main2', 'r1'):
@@ -65,7 +65,7 @@ class StoryCatalogTests(unittest.TestCase):
 
     def test_episode_owner_does_not_change_with_version(self):
         entry = dict(managementId='image.backend.story.ms-s01-ep04-art-003', version='v2',
-                     path='assets/story/illustrations/season-01/ep04-divided-roads/ms-s01-ep04-art-003-v2.webp',
+                     path='assets/story/illustrations/garam/ep04-divided-roads/ms-s01-ep04-art-003-v2.webp',
                      sha256='b' * 64, source={})
         self.assertEqual(story_catalog_owner(entry['managementId']), 'catalog/story-s01-ep04.yaml')
         validate_entries([entry])

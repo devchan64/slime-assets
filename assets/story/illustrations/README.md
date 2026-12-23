@@ -18,8 +18,8 @@
 
 | 용도 | 경로 예시 | 적용 기준 |
 |---|---|---|
-| 신규 장면·장소 삽화 | `assets/story/illustrations/season-01/ep00-prologue/ms-s01-ep00-art-020-v1.webp` | 대본의 삽화 ID와 파일명을 일치시킨다. |
-| 여러 장면에서 쓰는 단서 | `assets/story/illustrations/season-01/ep00-prologue/ms-s01-ep00-art-013-v1.webp` | 같은 그림을 사용하는 장면들이 하나의 식별자를 공유한다. |
+| 신규 장면·장소 삽화 | `assets/story/illustrations/garam/ep00-prologue/ms-s01-ep00-art-020-v1.webp` | 대본의 삽화 ID와 파일명을 일치시킨다. |
+| 여러 장면에서 쓰는 단서 | `assets/story/illustrations/garam/ep00-prologue/ms-s01-ep00-art-013-v1.webp` | 같은 그림을 사용하는 장면들이 하나의 식별자를 공유한다. |
 | 화자 초상화 | `assets/story/portraits/mire-face-v1.webp` | 얼굴 원화와 표시 규격은 저장소의 [초상화 지침](../../../AGENTS.md#스토리-대화-초상화)을 따른다. |
 
 가람편 삽화는 처음 사용한 에피소드의 폴더에 둔다. 폴더는 `ep00-prologue`부터 `ep07-epilogue`까지 기존 에피소드 문서에 대응한다. 최초 배정한 세 자리 번호와 소유 에피소드는 유지한다. 다른 에피소드에서는 복사 없이 소유 팔레트를 참조한다. 기존 그림을 재사용할 때는 최초 사용 에피소드에 등록하고 제작 대기표에서 제외한다.
