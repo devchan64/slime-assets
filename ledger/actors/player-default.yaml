@@ -71,6 +71,20 @@ image_versions:
       - 1364
       - 1106
       - /registered-assets/assets/characters/default/animations/light-leather/boxing/boxing-v1.png
+    - - image.character.default.light-leather.boxing-v1
+      - v1-edit-2026-12-23_08-23-04-b467aa54
+      - assets/characters/default/animations/light-leather/boxing/boxing-v1.png
+      - c0b2d3ef8bb12df2f76782ea65a746da76bb0a35d0c93c414965b9178c447fd8
+      - 1024
+      - 768
+      - /registered-assets/assets/characters/default/animations/light-leather/boxing/boxing-v1.png
+    - - image.character.default.light-leather.push-kick-main
+      - main-edit-2026-12-23_09-08-19-5148fe4f
+      - assets/characters/default/animations/light-leather/push-kick/push-kick-main.png
+      - 58e244c1f6c121d9c6a670a8b4a10dbc4583936bf45754911c105bdf64b150a7
+      - 1024
+      - 768
+      - /registered-assets/assets/characters/default/animations/light-leather/push-kick/push-kick-main.png
     - - image.frontend.src.assets.characters.character-default-white-shirt-rest-v2.rest-v2.png
       - light-armor-rest-32frames-v1-edit-2026-12-16_13-30-45-6cd128d2
       - assets/characters/default/animations/light-leather/rest/rest-32frames-v1.png
@@ -327,6 +341,16 @@ sprite_action_bindings:
       - null
     - - default
       - battle
+      - push-kick
+      - character.default.light-leather.push-kick
+      - main.edit-2026-12-23_09-08-19-5148fe4f
+      - push-kick.down_right
+      - 6
+      - '157'
+      - '1'
+      - null
+    - - default
+      - battle
       - ready
       - character.default.light-leather.longsword-ready
       - v1.edit-2026-12-21_16-16-43-58c2a927
@@ -490,6 +514,78 @@ sprite_clip_frames:
       - 7
       - down_right.7
       - 166
+    - - character.default.light-leather.boxing
+      - v1.edit-2026-12-23_08-23-04-b467aa54
+      - boxing.down_right
+      - 0
+      - boxing.0
+      - 167
+    - - character.default.light-leather.boxing
+      - v1.edit-2026-12-23_08-23-04-b467aa54
+      - boxing.down_right
+      - 1
+      - boxing.1
+      - 166
+    - - character.default.light-leather.boxing
+      - v1.edit-2026-12-23_08-23-04-b467aa54
+      - boxing.down_right
+      - 2
+      - boxing.2
+      - 167
+    - - character.default.light-leather.boxing
+      - v1.edit-2026-12-23_08-23-04-b467aa54
+      - boxing.down_right
+      - 3
+      - boxing.3
+      - 167
+    - - character.default.light-leather.boxing
+      - v1.edit-2026-12-23_08-23-04-b467aa54
+      - boxing.down_right
+      - 4
+      - boxing.4
+      - 166
+    - - character.default.light-leather.boxing
+      - v1.edit-2026-12-23_08-23-04-b467aa54
+      - boxing.down_right
+      - 5
+      - boxing.5
+      - 167
+    - - character.default.light-leather.boxing
+      - v1.edit-2026-12-23_08-23-04-b467aa54
+      - boxing.down_right
+      - 6
+      - boxing.6
+      - 167
+    - - character.default.light-leather.boxing
+      - v1.edit-2026-12-23_08-23-04-b467aa54
+      - boxing.down_right
+      - 7
+      - boxing.7
+      - 166
+    - - character.default.light-leather.boxing
+      - v1.edit-2026-12-23_08-23-04-b467aa54
+      - boxing.down_right
+      - 8
+      - boxing.8
+      - 167
+    - - character.default.light-leather.boxing
+      - v1.edit-2026-12-23_08-23-04-b467aa54
+      - boxing.down_right
+      - 9
+      - boxing.9
+      - 167
+    - - character.default.light-leather.boxing
+      - v1.edit-2026-12-23_08-23-04-b467aa54
+      - boxing.down_right
+      - 10
+      - boxing.10
+      - 166
+    - - character.default.light-leather.boxing
+      - v1.edit-2026-12-23_08-23-04-b467aa54
+      - boxing.down_right
+      - 11
+      - boxing.11
+      - 167
     - - character.default.light-leather.longsword-ready
       - v1
       - ready.down_right
@@ -1911,6 +2007,78 @@ sprite_clip_frames:
       - slash.down_right
       - 11
       - slash.11
+      - 167
+    - - character.default.light-leather.push-kick
+      - main.edit-2026-12-23_09-08-19-5148fe4f
+      - push-kick.down_right
+      - 0
+      - push-kick.0
+      - 167
+    - - character.default.light-leather.push-kick
+      - main.edit-2026-12-23_09-08-19-5148fe4f
+      - push-kick.down_right
+      - 1
+      - push-kick.1
+      - 166
+    - - character.default.light-leather.push-kick
+      - main.edit-2026-12-23_09-08-19-5148fe4f
+      - push-kick.down_right
+      - 2
+      - push-kick.2
+      - 167
+    - - character.default.light-leather.push-kick
+      - main.edit-2026-12-23_09-08-19-5148fe4f
+      - push-kick.down_right
+      - 3
+      - push-kick.3
+      - 167
+    - - character.default.light-leather.push-kick
+      - main.edit-2026-12-23_09-08-19-5148fe4f
+      - push-kick.down_right
+      - 4
+      - push-kick.4
+      - 166
+    - - character.default.light-leather.push-kick
+      - main.edit-2026-12-23_09-08-19-5148fe4f
+      - push-kick.down_right
+      - 5
+      - push-kick.5
+      - 167
+    - - character.default.light-leather.push-kick
+      - main.edit-2026-12-23_09-08-19-5148fe4f
+      - push-kick.down_right
+      - 6
+      - push-kick.6
+      - 167
+    - - character.default.light-leather.push-kick
+      - main.edit-2026-12-23_09-08-19-5148fe4f
+      - push-kick.down_right
+      - 7
+      - push-kick.7
+      - 166
+    - - character.default.light-leather.push-kick
+      - main.edit-2026-12-23_09-08-19-5148fe4f
+      - push-kick.down_right
+      - 8
+      - push-kick.8
+      - 167
+    - - character.default.light-leather.push-kick
+      - main.edit-2026-12-23_09-08-19-5148fe4f
+      - push-kick.down_right
+      - 9
+      - push-kick.9
+      - 167
+    - - character.default.light-leather.push-kick
+      - main.edit-2026-12-23_09-08-19-5148fe4f
+      - push-kick.down_right
+      - 10
+      - push-kick.10
+      - 166
+    - - character.default.light-leather.push-kick
+      - main.edit-2026-12-23_09-08-19-5148fe4f
+      - push-kick.down_right
+      - 11
+      - push-kick.11
       - 167
     - - character.default.light-leather.walk-cropped
       - light-leather-walk-6frames-v1
@@ -4021,6 +4189,14 @@ sprite_clips:
       - down_right
       - false
       - null
+    - - character.default.light-leather.boxing
+      - v1.edit-2026-12-23_08-23-04-b467aa54
+      - boxing.down_right
+      - 0
+      - boxing
+      - down_right
+      - false
+      - null
     - - character.default.light-leather.longsword-ready
       - v1
       - ready.down_right
@@ -4130,6 +4306,14 @@ sprite_clips:
       - slash.down_right
       - 0
       - slash
+      - down_right
+      - false
+      - null
+    - - character.default.light-leather.push-kick
+      - main.edit-2026-12-23_09-08-19-5148fe4f
+      - push-kick.down_right
+      - 0
+      - push-kick
       - down_right
       - false
       - null
@@ -4626,6 +4810,126 @@ sprite_frames:
       - 554
       - '167'
       - '520'
+    - - character.default.light-leather.boxing
+      - v1.edit-2026-12-23_08-23-04-b467aa54
+      - boxing.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '103.25'
+      - '254'
+    - - character.default.light-leather.boxing
+      - v1.edit-2026-12-23_08-23-04-b467aa54
+      - boxing.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '103.25'
+      - '254'
+    - - character.default.light-leather.boxing
+      - v1.edit-2026-12-23_08-23-04-b467aa54
+      - boxing.10
+      - 10
+      - 512
+      - 512
+      - 256
+      - 256
+      - '103.25'
+      - '254'
+    - - character.default.light-leather.boxing
+      - v1.edit-2026-12-23_08-23-04-b467aa54
+      - boxing.11
+      - 11
+      - 768
+      - 512
+      - 256
+      - 256
+      - '103.25'
+      - '254'
+    - - character.default.light-leather.boxing
+      - v1.edit-2026-12-23_08-23-04-b467aa54
+      - boxing.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '103.25'
+      - '254'
+    - - character.default.light-leather.boxing
+      - v1.edit-2026-12-23_08-23-04-b467aa54
+      - boxing.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '103.25'
+      - '254'
+    - - character.default.light-leather.boxing
+      - v1.edit-2026-12-23_08-23-04-b467aa54
+      - boxing.4
+      - 4
+      - 0
+      - 256
+      - 256
+      - 256
+      - '103.25'
+      - '254'
+    - - character.default.light-leather.boxing
+      - v1.edit-2026-12-23_08-23-04-b467aa54
+      - boxing.5
+      - 5
+      - 256
+      - 256
+      - 256
+      - 256
+      - '103.25'
+      - '254'
+    - - character.default.light-leather.boxing
+      - v1.edit-2026-12-23_08-23-04-b467aa54
+      - boxing.6
+      - 6
+      - 512
+      - 256
+      - 256
+      - 256
+      - '103.25'
+      - '254'
+    - - character.default.light-leather.boxing
+      - v1.edit-2026-12-23_08-23-04-b467aa54
+      - boxing.7
+      - 7
+      - 768
+      - 256
+      - 256
+      - 256
+      - '103.25'
+      - '254'
+    - - character.default.light-leather.boxing
+      - v1.edit-2026-12-23_08-23-04-b467aa54
+      - boxing.8
+      - 8
+      - 0
+      - 512
+      - 256
+      - 256
+      - '103.25'
+      - '254'
+    - - character.default.light-leather.boxing
+      - v1.edit-2026-12-23_08-23-04-b467aa54
+      - boxing.9
+      - 9
+      - 256
+      - 512
+      - 256
+      - 256
+      - '103.25'
+      - '254'
     - - character.default.light-leather.longsword-ready
       - v1
       - down_right.0
@@ -6996,6 +7300,126 @@ sprite_frames:
       - 384
       - '54'
       - '382'
+    - - character.default.light-leather.push-kick
+      - main.edit-2026-12-23_09-08-19-5148fe4f
+      - push-kick.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '69'
+      - '250'
+    - - character.default.light-leather.push-kick
+      - main.edit-2026-12-23_09-08-19-5148fe4f
+      - push-kick.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '69'
+      - '250'
+    - - character.default.light-leather.push-kick
+      - main.edit-2026-12-23_09-08-19-5148fe4f
+      - push-kick.10
+      - 10
+      - 512
+      - 512
+      - 256
+      - 256
+      - '69'
+      - '250'
+    - - character.default.light-leather.push-kick
+      - main.edit-2026-12-23_09-08-19-5148fe4f
+      - push-kick.11
+      - 11
+      - 768
+      - 512
+      - 256
+      - 256
+      - '69'
+      - '250'
+    - - character.default.light-leather.push-kick
+      - main.edit-2026-12-23_09-08-19-5148fe4f
+      - push-kick.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '69'
+      - '250'
+    - - character.default.light-leather.push-kick
+      - main.edit-2026-12-23_09-08-19-5148fe4f
+      - push-kick.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '69'
+      - '250'
+    - - character.default.light-leather.push-kick
+      - main.edit-2026-12-23_09-08-19-5148fe4f
+      - push-kick.4
+      - 4
+      - 0
+      - 256
+      - 256
+      - 256
+      - '69'
+      - '250'
+    - - character.default.light-leather.push-kick
+      - main.edit-2026-12-23_09-08-19-5148fe4f
+      - push-kick.5
+      - 5
+      - 256
+      - 256
+      - 256
+      - 256
+      - '69'
+      - '250'
+    - - character.default.light-leather.push-kick
+      - main.edit-2026-12-23_09-08-19-5148fe4f
+      - push-kick.6
+      - 6
+      - 512
+      - 256
+      - 256
+      - 256
+      - '69'
+      - '250'
+    - - character.default.light-leather.push-kick
+      - main.edit-2026-12-23_09-08-19-5148fe4f
+      - push-kick.7
+      - 7
+      - 768
+      - 256
+      - 256
+      - 256
+      - '69'
+      - '250'
+    - - character.default.light-leather.push-kick
+      - main.edit-2026-12-23_09-08-19-5148fe4f
+      - push-kick.8
+      - 8
+      - 0
+      - 512
+      - 256
+      - 256
+      - '69'
+      - '250'
+    - - character.default.light-leather.push-kick
+      - main.edit-2026-12-23_09-08-19-5148fe4f
+      - push-kick.9
+      - 9
+      - 256
+      - 512
+      - 256
+      - 256
+      - '69'
+      - '250'
     - - character.default.light-leather.walk-cropped
       - light-leather-walk-6frames-v1
       - down_right.0
@@ -10415,9 +10839,27 @@ sprite_markers:
     - marker_type
     - marker_order
   rows:
+    - - character.default.light-leather.boxing
+      - v1.edit-2026-12-23_08-23-04-b467aa54
+      - boxing.down_right
+      - 4
+      - hit
+      - 0
+    - - character.default.light-leather.boxing
+      - v1.edit-2026-12-23_08-23-04-b467aa54
+      - boxing.down_right
+      - 8
+      - hit
+      - 1
     - - character.default.light-leather.longsword-slash
       - v1.edit-2026-12-22_16-18-48-2853ea94
       - slash.down_right
+      - 6
+      - hit
+      - 0
+    - - character.default.light-leather.push-kick
+      - main.edit-2026-12-23_09-08-19-5148fe4f
+      - push-kick.down_right
       - 6
       - hit
       - 0
@@ -10549,6 +10991,50 @@ sprite_sheet_versions:
       - 5a5c9a8bdd4b554e0cbe5d56839c3ed634606eb22c012a6f51c77f3c6feed3ac
       - 6
       - false
+    - - character.default.light-leather.boxing
+      - v1.edit-2026-12-23_08-23-04-b467aa54
+      - image.character.default.light-leather.boxing-v1
+      - v1-edit-2026-12-23_08-23-04-b467aa54
+      - assets/characters/default/animations/light-leather/boxing/boxing-v1.animation.json
+      - background: transparent
+        bodyReference:
+          frameId: boxing.0
+          headY: 2
+        columns: 4
+        description: 기본 캐릭터 라이트아머 복싱 원투 main · r1 12프레임
+        frame_order: row-major
+        gameBodyHeight: 80
+        loop: false
+        playback_fps: 6
+        previousRegistrations:
+        - managementId: image.character.default.light-leather.boxing-v1
+          path: assets/characters/default/animations/light-leather/boxing/boxing-v1.png
+          sha256: 57033a5417397b3e7185d213ae8765217de8d81148f77fea8bedc1fdbbd6bf2e
+          source:
+            operation: 라이트아머 적용 및 8프레임 접지 앵커 정렬
+            path: baseline/player/default/default-boxing-8frames-v1.png
+            repository: slime-workflow
+            sheetHistoryId: 2026-12-20_22-58-25-e7f80e54
+          version: v1
+        - managementId: sprite.animation.characters.default.light-leather.boxing-v1
+          path: assets/characters/default/animations/light-leather/boxing/boxing-v1.animation.json
+          sha256: 143a57a0175c6939446f9bff7e669816c405d1dfa3b7808cbd66fa24a7902728
+          source:
+            operation: 라이트아머 적용 및 8프레임 접지 앵커 정렬
+            path: baseline/player/default/default-boxing-8frames-v1.png
+            repository: slime-workflow
+            sheetHistoryId: 2026-12-20_22-58-25-e7f80e54
+          version: v1
+        referenceBodyHeight: 252
+        rows: 3
+        schema_version: 1
+        sheetHistoryId: 2026-12-23_08-23-04-b467aa54
+        source: minimax-h3-ref2va-2026-12-22_21-34-46-b371c4fa-6fps-r1-256px
+        version: v1
+      - c15cc10f4a0ebae7546315728ed13322714182aba3fbcf3bc84cb187cb456896
+      - 6c81c93634a6f4a63d791c90685f41e384e16761235a4a1e8781f737d6307161
+      - 6
+      - true
     - - character.default.light-leather.longsword-ready
       - v1
       - sprite.image.characters.default.light-leather.longsword-ready.v1
@@ -11133,6 +11619,36 @@ sprite_sheet_versions:
         version: v1
       - b34a2e3f621be6cb54a91684b9cfe9849e5846bd919ed0d75b1a5c960d49ddba
       - d5b9ab7eb5a25587bd3f8c890fed57e9e3a6f0bfa65da048db5c4736788f505d
+      - 6
+      - true
+    - - character.default.light-leather.push-kick
+      - main.edit-2026-12-23_09-08-19-5148fe4f
+      - image.character.default.light-leather.push-kick-main
+      - main-edit-2026-12-23_09-08-19-5148fe4f
+      - assets/characters/default/animations/light-leather/push-kick/push-kick-main.animation.json
+      - background: transparent
+        bodyReference:
+          frameId: push-kick.0
+          headY: 93
+        columns: 4
+        description: 기본 캐릭터 라이트아머 롱소드 밀치기 main · r2 12프레임
+        expectedBinding: null
+        frame_order: row-major
+        gameBodyHeight: 80
+        loop: false
+        playback_fps: 6
+        referenceBodyHeight: 157
+        replaceBinding:
+        - default
+        - battle
+        - push-kick
+        rows: 3
+        schema_version: 1
+        sheetHistoryId: 2026-12-23_09-08-19-5148fe4f
+        source: minimax-h3-ref2va-2026-12-22_21-58-57-0a4b212c-6fps-r2-256px
+        version: main
+      - fe3271765f78f4bc0170bc6dac29e523dab663c3f593a78bb43469eaf5af1d11
+      - 10e91670743c73f2cb93b074c8f00fbacadb5c22d3bc0522fe2c46be44384dac
       - 6
       - true
     - - character.default.light-leather.walk-cropped
@@ -12377,11 +12893,19 @@ registrations:
 - image: original
   managementId: image.character.default.light-leather.boxing-v1
   source:
-    operation: 라이트아머 적용 및 8프레임 접지 앵커 정렬
-    path: baseline/player/default/default-boxing-8frames-v1.png
+    operation: minimax-h3-ref2va-2026-12-22_21-34-46-b371c4fa-6fps-r1-256px
+    path: baseline/player/default/sprite-sheets/default-boxing-one-two-right-12fps-v1.png
     repository: slime-workflow
-    sheetHistoryId: 2026-12-20_22-58-25-e7f80e54
+    sheetHistoryId: 2026-12-23_08-23-04-b467aa54
   version: v1
+- image: original
+  managementId: image.character.default.light-leather.push-kick-main
+  source:
+    operation: minimax-h3-ref2va-2026-12-22_21-58-57-0a4b212c-6fps-r2-256px
+    path: baseline/player/default/sprite-sheets/default-longsword-push-kick-right-22frames-main.png
+    repository: slime-workflow
+    sheetHistoryId: 2026-12-23_09-08-19-5148fe4f
+  version: main
 - frontend_path: src/assets/characters/default/rest-v2/rest-v2.png
   image: dimensions
   managementId: image.frontend.src.assets.characters.character-default-white-shirt-rest-v2.rest-v2.png
@@ -12403,12 +12927,12 @@ registrations:
 - managementId: sprite.animation.characters.default.light-leather.boxing-v1
   sheet:
   - character.default.light-leather.boxing
-  - v1.edit-2026-12-20_22-58-25-e7f80e54
+  - v1.edit-2026-12-23_08-23-04-b467aa54
   source:
-    operation: 라이트아머 적용 및 8프레임 접지 앵커 정렬
-    path: baseline/player/default/default-boxing-8frames-v1.png
+    operation: minimax-h3-ref2va-2026-12-22_21-34-46-b371c4fa-6fps-r1-256px
+    path: baseline/player/default/sprite-sheets/default-boxing-one-two-right-12fps-v1.png
     repository: slime-workflow
-    sheetHistoryId: 2026-12-20_22-58-25-e7f80e54
+    sheetHistoryId: 2026-12-23_08-23-04-b467aa54
   version: v1
 - managementId: sprite.animation.characters.default.light-leather.longsword-ready.v1
   sheet:
@@ -12426,6 +12950,16 @@ registrations:
     repository: minimax-h3-ref2va-2026-12-22_13-34-44-ac76fb1a-6fps-r3-384px
     sheetHistoryId: 2026-12-22_16-18-48-2853ea94
   version: v1
+- managementId: sprite.animation.characters.default.light-leather.push-kick-main
+  sheet:
+  - character.default.light-leather.push-kick
+  - main.edit-2026-12-23_09-08-19-5148fe4f
+  source:
+    operation: minimax-h3-ref2va-2026-12-22_21-58-57-0a4b212c-6fps-r2-256px
+    path: baseline/player/default/sprite-sheets/default-longsword-push-kick-right-22frames-main.png
+    repository: slime-workflow
+    sheetHistoryId: 2026-12-23_09-08-19-5148fe4f
+  version: main
 - managementId: sprite.animation.characters.default.light-leather.walk-cropped.v1
   sheet:
   - character.default.light-leather.walk-cropped
