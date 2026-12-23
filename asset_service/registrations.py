@@ -22,14 +22,17 @@ STORY_EPISODES = (
     'prologue', 'footprints', 'revenge', 'survivors',
     'divided-roads', 'manifestation', 'return', 'epilogue',
 )
-EPISODE_ART = re.compile(r'image\.backend\.story\.ms-s01-ep(0[0-7])-art-(?!000)[0-9]{3}')
+EPISODE_ART = re.compile(r'image\.backend\.story\.cs-garam-ep(0[0-7])-art-(?!000)[0-9]{3}')
+
+
+LEGACY_EPISODE_ART = re.compile(r'image\.backend\.story\.ms-s01-ep(0[0-7])-art-(?!000)[0-9]{3}')
 
 
 def story_catalog_owner(story_management_id):
     episode = EPISODE_ART.fullmatch(story_management_id)
     if episode:
-        return f'catalog/story-s01-ep{episode[1]}.yaml'
-    if story_management_id.startswith('image.backend.story.ms-s'):
+        return f'catalog/story-garam-ep{episode[1]}.yaml'
+    if story_management_id.startswith(('image.backend.story.ms-s', 'image.backend.story.cs-garam-')):
         raise ValueError('스토리 에피소드 관리번호 형식 오류 ' + story_management_id)
     # 숫자 삽화 ID는 첫 글자가 모두 같으므로 번호로 기존 구간에 분산한다.
     story_art_number = re.fullmatch(r'image\.backend\.story\.ms-art-([0-9]{4})', story_management_id)
@@ -60,9 +63,11 @@ def validate_entries(entries, *, allow_legacy_story_paths=False):
             raise ValueError('에셋 등록 값 오류')
         key = (entry['managementId'], entry['version'])
         path = entry['path']
-        if (key[0].startswith('image.backend.story.ms-s')
+        if (key[0].startswith(('image.backend.story.ms-s', 'image.backend.story.cs-garam-'))
                 or path.startswith(('assets/story/illustrations/season-', 'assets/story/illustrations/garam/'))):
             episode = EPISODE_ART.fullmatch(key[0])
+            if allow_legacy_story_paths and not episode:
+                episode = LEGACY_EPISODE_ART.fullmatch(key[0])
             if not episode or not re.fullmatch(r'main|v[1-9][0-9]*', key[1]):
                 raise ValueError('스토리 에피소드 관리번호 또는 버전 오류 ' + path)
             folder = f'ep{episode[1]}-{STORY_EPISODES[int(episode[1])]}'

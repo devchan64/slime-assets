@@ -52,14 +52,14 @@ class StorySpriteMergeTests(unittest.TestCase):
         with TemporaryDirectory() as folder:
             root = Path(folder)
             descriptors = {name: {"count": 0, "files": {}} for name in PUBLIC_TABLE_LAYOUTS}
-            key = ('image.backend.story.ms-s01-ep00-art-027', 'v2')
+            key = ('image.backend.story.cs-garam-ep00-art-027', 'v2')
             db = {key: [*key, 'catalog/story-m.yaml', {'path': 'v2'}]}
-            canonical = {key: [*key, 'catalog/story-s01-ep00.yaml', {'path': 'v2'}]}
+            canonical = {key: [*key, 'catalog/story-garam-ep00.yaml', {'path': 'v2'}]}
             attach_sections(root, descriptors, {}, canonical)
             published = ledger_file_hashes(descriptors)['manifest.yaml']
             base = recover_story_base(root, descriptors, {TABLE: canonical}, {TABLE: db}, published)
             self.assertEqual(merge_table_records(TABLE, base[TABLE], db, canonical), canonical)
-            changed = {key: [*key, 'catalog/story-s01-ep00.yaml', {'path': 'changed'}]}
+            changed = {key: [*key, 'catalog/story-garam-ep00.yaml', {'path': 'changed'}]}
             self.assertIsNone(recover_story_base(root, descriptors, {TABLE: changed}, {TABLE: db}, published))
             self.assertIsNone(recover_story_base(root, descriptors, {TABLE: canonical}, {TABLE: db}, 'wrong'))
 

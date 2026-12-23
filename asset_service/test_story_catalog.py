@@ -12,8 +12,8 @@ from asset_service.registrations import (
 
 class StoryCatalogTests(unittest.TestCase):
     def test_episode_main_requires_matching_filename(self):
-        row = dict(managementId='image.backend.story.ms-s01-ep00-art-008', version='main',
-                   path='assets/story/illustrations/garam/ep00-prologue/ms-s01-ep00-art-008-main.webp',
+        row = dict(managementId='image.backend.story.cs-garam-ep00-art-008', version='main',
+                   path='assets/story/illustrations/garam/ep00-prologue/cs-garam-ep00-art-008-main.webp',
                    sha256='a' * 64, source={})
         validate_entries([row])
         for version in ('v2', 'main2', 'r1'):
@@ -22,8 +22,8 @@ class StoryCatalogTests(unittest.TestCase):
 
     def test_legacy_episode_path_is_read_only(self):
         for version in ('main', 'v1', 'v4'):
-            key = ('image.backend.story.ms-s01-ep00-art-071', version)
-            path = f'assets/story/illustrations/season-01/ep00-prologue/ms-s01-ep00-art-071-{version}.webp'
+            key = ('image.backend.story.cs-garam-ep00-art-071', version)
+            path = f'assets/story/illustrations/season-01/ep00-prologue/cs-garam-ep00-art-071-{version}.webp'
             data = dict(path=path, sha256='a' * 64, source={})
             old, = expand_entries({key: [*key, story_catalog_owner(key[0]), data]}, {})
             with self.assertRaisesRegex(ValueError, '에피소드 경로'):
@@ -33,11 +33,11 @@ class StoryCatalogTests(unittest.TestCase):
     def test_retired_episode_requires_matching_active_reference(self):
         tables = {name: {} for name in ('sprite_profiles', 'sprite_sheet_versions', 'map_documents', 'effect_assets', 'image_versions')}
         prefix = 'assets/story/illustrations/garam/ep00-prologue/'
-        target = dict(managementId='image.backend.story.ms-s01-ep00-art-084', version='v1',
-                      path=prefix + 'ms-s01-ep00-art-084-v1.webp', width=960, height=640,
+        target = dict(managementId='image.backend.story.cs-garam-ep00-art-084', version='v1',
+                      path=prefix + 'cs-garam-ep00-art-084-v1.webp', width=960, height=640,
                       sha256='a' * 64, source={})
-        retired = dict(target, managementId='image.backend.story.ms-s01-ep00-art-071', version='v4',
-                       path=prefix + 'ms-s01-ep00-art-071-v4.webp',
+        retired = dict(target, managementId='image.backend.story.cs-garam-ep00-art-071', version='v4',
+                       path=prefix + 'cs-garam-ep00-art-071-v4.webp',
                        source=dict(lifecycle_status='retired', canonical_path=target['path']))
         split_entries([retired, target], tables)
         for change in (dict(sha256='b' * 64), dict(width=1), dict(height=1),
@@ -96,10 +96,10 @@ class StoryCatalogTests(unittest.TestCase):
                 validate_entries([dict(story_asset_versions[0], **invalid_story_change)])
 
     def test_episode_owner_does_not_change_with_version(self):
-        entry = dict(managementId='image.backend.story.ms-s01-ep04-art-003', version='v2',
-                     path='assets/story/illustrations/garam/ep04-divided-roads/ms-s01-ep04-art-003-v2.webp',
+        entry = dict(managementId='image.backend.story.cs-garam-ep04-art-003', version='v2',
+                     path='assets/story/illustrations/garam/ep04-divided-roads/cs-garam-ep04-art-003-v2.webp',
                      sha256='b' * 64, source={})
-        self.assertEqual(story_catalog_owner(entry['managementId']), 'catalog/story-s01-ep04.yaml')
+        self.assertEqual(story_catalog_owner(entry['managementId']), 'catalog/story-garam-ep04.yaml')
         validate_entries([entry])
         for changes in (dict(version='v1'), dict(path=entry['path'].replace('divided-roads', 'return')),
                         dict(managementId=entry['managementId'].replace('ep04', 'ep03')),
@@ -118,7 +118,7 @@ class StoryCatalogTests(unittest.TestCase):
                                   for letter_range_name in STORY_CATALOG_RANGES}
         registered_story_files.update(
             story_catalog_owner(row['managementId']) for row in assets
-            if row['managementId'].startswith('image.backend.story.ms-s'))
+            if row['managementId'].startswith('image.backend.story.cs-garam-'))
         self.assertEqual({story_file_path.relative_to(current_ledger_root).as_posix()
                           for story_file_path in (current_ledger_root / 'catalog').glob('story*.yaml')},
                          registered_story_files)
