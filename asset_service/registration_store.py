@@ -16,7 +16,7 @@ def update_entries(connection, previous, updated, *, root, previous_tables=None)
     from asset_service.ledger_import import apply_table_changes
     connection.execute('SELECT singleton FROM content.ledger_sync_state WHERE singleton FOR UPDATE')
     tables = reference_tables(connection)
-    original = {entry['path']: entry for entry in validate_entries(previous)}
+    original = {entry['path']: entry for entry in validate_entries(previous, allow_legacy_story_paths=True)}
     desired = {entry['path']: entry for entry in validate_entries(updated)}
     # 이펙트의 해시는 편집한 본문에서 파생되므로 충돌 검사는 편집 전 참조로 한다.
     baseline = previous_tables if previous_tables is not None else tables

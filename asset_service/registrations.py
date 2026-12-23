@@ -50,7 +50,7 @@ def canonical(value):
     return json.dumps(value, sort_keys=True, ensure_ascii=False, allow_nan=False, separators=(',', ':')).encode()
 
 
-def validate_entries(entries):
+def validate_entries(entries, *, allow_legacy_story_paths=False):
     seen = set()
     paths = set()
     for entry in entries:
@@ -67,9 +67,15 @@ def validate_entries(entries):
                 raise ValueError('스토리 에피소드 관리번호 또는 버전 오류 ' + path)
             folder = f'ep{episode[1]}-{STORY_EPISODES[int(episode[1])]}'
             name = key[0].removeprefix('image.backend.story.')
-            if path not in {f'assets/story/illustrations/{story}/{folder}/{name}-{key[1]}.webp'
-                            for story in ('garam', 'season-01')}:
+            suffix = f'{folder}/{name}-{key[1]}.webp'
+            legacy = f'assets/story/illustrations/season-01/{suffix}'
+            if path != f'assets/story/illustrations/garam/{suffix}' and not (
+                    allow_legacy_story_paths and path == legacy):
                 raise ValueError('스토리 에피소드 경로 불일치 ' + path)
+            if not allow_legacy_story_paths and 'canonical_path' in entry['source']:
+                target = entry['source']['canonical_path']
+                if not isinstance(target, str) or not target.startswith('assets/story/illustrations/garam/'):
+                    raise ValueError('스토리 현행 참조 경로 오류 ' + path)
         elif path.startswith('assets/story/illustrations/ms-art-') or key[0].startswith('image.backend.story.ms-art-'):
             story_asset_identifier = key[0].removeprefix('image.backend.story.')
             if (not re.fullmatch(r'image\.backend\.story\.ms-art-[0-9]{4}', key[0])
@@ -88,6 +94,20 @@ def validate_entries(entries):
     return entries
 
 
+def validate_story_references(entries):
+    """부분 편집 요청을 병합한 전체 등록에서 현행 참조의 대상과 원본을 대조한다."""
+    active = {entry['path']: entry for entry in entries
+              if EPISODE_ART.fullmatch(entry['managementId'])
+              and entry['source'].get('lifecycle_status') != 'retired'}
+    for entry in entries:
+        if not EPISODE_ART.fullmatch(entry['managementId']) or 'canonical_path' not in entry['source']:
+            continue
+        target = active.get(entry['source']['canonical_path'])
+        if target is None or target is entry or any(
+                entry.get(field) != target.get(field) for field in ('sha256', 'width', 'height')):
+            raise ValueError('스토리 현행 참조 대상 불일치 ' + entry['path'])
+
+
 def split_entries(entries, tables):
     from asset_service.map_ledger import map_owner_path
     from asset_service.table_ledger import reject_private_values
@@ -99,7 +119,9 @@ def split_entries(entries, tables):
         if 'animation' in document:
             effects[document['animation']].append(effect_id)
     rows = {}
-    for entry in validate_entries(entries):
+    validate_entries(entries)
+    validate_story_references(entries)
+    for entry in entries:
         reject_private_values(entry)
         data = entry.copy()
         key = data.pop('managementId'), data.pop('version')
@@ -184,7 +206,7 @@ def expand_entries(rows, tables):
             data.update(path=effect['animation'], sha256=sha256(effect_bytes(effect['animationData'])).hexdigest())
         order = ('managementId', 'version', 'path', 'name', 'width', 'height', 'sha256', 'source')
         entries.append({field:data[field] for field in (*order, *sorted(data.keys() - set(order))) if field in data})
-    return validate_entries(entries)
+    return validate_entries(entries, allow_legacy_story_paths=True)
 
 
 def split_file(raw):
