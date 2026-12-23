@@ -8,6 +8,13 @@ image_versions:
     - image_height
     - published_path
   rows:
+    - - sprite.monster.serk.hurt.main.image
+      - main-edit-2026-12-24_07-29-37-02e3a92d
+      - assets/sprites/monsters/registered/serk/hurt-main/sheet.png
+      - 33ef8487aeb673578cc7676005919e81884857dbd0436967a30dbc3c7db24cca
+      - 1024
+      - 512
+      - /registered-assets/assets/sprites/monsters/registered/serk/hurt-main/sheet.png
     - - sprite.monster.serk.idle.v1.image
       - v1
       - assets/sprites/monsters/registered/serk/idle-v1/sheet.png
@@ -106,6 +113,16 @@ sprite_action_bindings:
     - fixed_frame_index
   rows:
     - - serk
+      - battle
+      - hurt
+      - monster.serk.hurt
+      - main.edit-2026-12-24_07-29-37-02e3a92d
+      - hurt.down_left
+      - null
+      - '192'
+      - '1'
+      - null
+    - - serk
       - field
       - idle
       - monster.serk.idle
@@ -134,6 +151,54 @@ sprite_clip_frames:
     - frame_id
     - duration_ms
   rows:
+    - - monster.serk.hurt
+      - main.edit-2026-12-24_07-29-37-02e3a92d
+      - hurt.down_left
+      - 0
+      - hurt.0
+      - 167
+    - - monster.serk.hurt
+      - main.edit-2026-12-24_07-29-37-02e3a92d
+      - hurt.down_left
+      - 1
+      - hurt.1
+      - 166
+    - - monster.serk.hurt
+      - main.edit-2026-12-24_07-29-37-02e3a92d
+      - hurt.down_left
+      - 2
+      - hurt.2
+      - 167
+    - - monster.serk.hurt
+      - main.edit-2026-12-24_07-29-37-02e3a92d
+      - hurt.down_left
+      - 3
+      - hurt.3
+      - 167
+    - - monster.serk.hurt
+      - main.edit-2026-12-24_07-29-37-02e3a92d
+      - hurt.down_left
+      - 4
+      - hurt.4
+      - 166
+    - - monster.serk.hurt
+      - main.edit-2026-12-24_07-29-37-02e3a92d
+      - hurt.down_left
+      - 5
+      - hurt.5
+      - 167
+    - - monster.serk.hurt
+      - main.edit-2026-12-24_07-29-37-02e3a92d
+      - hurt.down_left
+      - 6
+      - hurt.6
+      - 167
+    - - monster.serk.hurt
+      - main.edit-2026-12-24_07-29-37-02e3a92d
+      - hurt.down_left
+      - 7
+      - hurt.7
+      - 166
     - - monster.serk.idle
       - v1
       - idle.down_left
@@ -1117,6 +1182,14 @@ sprite_clips:
     - loop
     - next_clip_id
   rows:
+    - - monster.serk.hurt
+      - main.edit-2026-12-24_07-29-37-02e3a92d
+      - hurt.down_left
+      - 0
+      - hurt
+      - down_left
+      - false
+      - null
     - - monster.serk.idle
       - v1
       - idle.down_left
@@ -1226,6 +1299,86 @@ sprite_frames:
     - anchor_x
     - anchor_y
   rows:
+    - - monster.serk.hurt
+      - main.edit-2026-12-24_07-29-37-02e3a92d
+      - hurt.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '159'
+      - '249'
+    - - monster.serk.hurt
+      - main.edit-2026-12-24_07-29-37-02e3a92d
+      - hurt.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '159'
+      - '249'
+    - - monster.serk.hurt
+      - main.edit-2026-12-24_07-29-37-02e3a92d
+      - hurt.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '159'
+      - '249'
+    - - monster.serk.hurt
+      - main.edit-2026-12-24_07-29-37-02e3a92d
+      - hurt.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '159'
+      - '249'
+    - - monster.serk.hurt
+      - main.edit-2026-12-24_07-29-37-02e3a92d
+      - hurt.4
+      - 4
+      - 0
+      - 256
+      - 256
+      - 256
+      - '159'
+      - '249'
+    - - monster.serk.hurt
+      - main.edit-2026-12-24_07-29-37-02e3a92d
+      - hurt.5
+      - 5
+      - 256
+      - 256
+      - 256
+      - 256
+      - '159'
+      - '249'
+    - - monster.serk.hurt
+      - main.edit-2026-12-24_07-29-37-02e3a92d
+      - hurt.6
+      - 6
+      - 512
+      - 256
+      - 256
+      - 256
+      - '159'
+      - '249'
+    - - monster.serk.hurt
+      - main.edit-2026-12-24_07-29-37-02e3a92d
+      - hurt.7
+      - 7
+      - 768
+      - 256
+      - 256
+      - 256
+      - '159'
+      - '249'
     - - monster.serk.idle
       - v1
       - frame.0
@@ -2854,7 +3007,13 @@ sprite_markers:
     - frame_index
     - marker_type
     - marker_order
-  rows: []
+  rows:
+    - - monster.serk.hurt
+      - main.edit-2026-12-24_07-29-37-02e3a92d
+      - hurt.down_left
+      - 1
+      - hurtStart
+      - 0
 sprite_profiles:
   columns:
     - profile_id
@@ -2883,6 +3042,39 @@ sprite_sheet_versions:
     - fps
     - has_markers
   rows:
+    - - monster.serk.hurt
+      - main.edit-2026-12-24_07-29-37-02e3a92d
+      - sprite.monster.serk.hurt.main.image
+      - main-edit-2026-12-24_07-29-37-02e3a92d
+      - assets/sprites/monsters/registered/serk/hurt-main/sheet.animation.json
+      - background: transparent
+        bodyReference:
+          frameId: hurt.0
+          headY: 19
+        columns: 4
+        description: 세르크 양손 도끼 피격 main · r1 개선본 8프레임
+        frame_order: row-major
+        loop: false
+        playback_fps: 6
+        referenceBodyHeight: 230
+        rows: 2
+        schema_version: 1
+        sheetHistoryId: 2026-12-24_07-29-37-02e3a92d
+        source: minimax-h3-i2v-2026-12-23_21-19-03-3cd5461f-6fps-r1
+        sourceFramesOneBased:
+        - 1
+        - 25
+        - 19
+        - 21
+        - 24
+        - 28
+        - 34
+        - 56
+        version: main
+      - 875d59f0d5008180914fdd433c10c472693c376891868897905b9fb6a1bd2a22
+      - 385d57f085d326358ec92f016a6ddc5899f99251b58df0dac1efe4da282daa10
+      - 6
+      - true
     - - monster.serk.idle
       - v1
       - sprite.monster.serk.idle.v1.image
@@ -3198,6 +3390,24 @@ sprite_sheet_versions:
       - 6
       - true
 registrations:
+- managementId: sprite.monster.serk.hurt.main.animation
+  sheet:
+  - monster.serk.hurt
+  - main.edit-2026-12-24_07-29-37-02e3a92d
+  source:
+    operation: minimax-h3-i2v-2026-12-23_21-19-03-3cd5461f-6fps-r1
+    path: baseline/npc/serk/character-serk-two-handed-axe-combat-side-v1.png
+    repository: slime-workflow
+    sheetHistoryId: 2026-12-24_07-29-37-02e3a92d
+  version: main
+- image: original
+  managementId: sprite.monster.serk.hurt.main.image
+  source:
+    operation: minimax-h3-i2v-2026-12-23_21-19-03-3cd5461f-6fps-r1
+    path: baseline/npc/serk/character-serk-two-handed-axe-combat-side-v1.png
+    repository: slime-workflow
+    sheetHistoryId: 2026-12-24_07-29-37-02e3a92d
+  version: main
 - managementId: sprite.monster.serk.idle.v1.animation
   sheet:
   - monster.serk.idle
