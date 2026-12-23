@@ -15,6 +15,13 @@ image_versions:
       - 1536
       - 512
       - /registered-assets/assets/characters/guild-novice/animations/idle/idle-main.png
+    - - image.character.guild-novice.walk-main
+      - main-edit-2026-12-23_21-10-26-b9bc648f
+      - assets/characters/guild-novice/animations/walk/walk-main.png
+      - 11092fa08af42969b08766e0f060d1a8ddd786ba5547b13699800894e6a9a8f4
+      - 1536
+      - 512
+      - /registered-assets/assets/characters/guild-novice/animations/walk/walk-main.png
 sprite_action_bindings:
   columns:
     - profile_id
@@ -36,6 +43,16 @@ sprite_action_bindings:
       - idle.down_right
       - 6
       - '250'
+      - '1'
+      - null
+    - - guild-novice
+      - story
+      - walk
+      - character.guild-novice.walk
+      - main.edit-2026-12-23_21-10-26-b9bc648f
+      - walk.down_right
+      - 6
+      - '247'
       - '1'
       - null
 sprite_clip_frames:
@@ -119,6 +136,78 @@ sprite_clip_frames:
       - 11
       - idle.11
       - 167
+    - - character.guild-novice.walk
+      - main.edit-2026-12-23_21-10-26-b9bc648f
+      - walk.down_right
+      - 0
+      - walk.0
+      - 167
+    - - character.guild-novice.walk
+      - main.edit-2026-12-23_21-10-26-b9bc648f
+      - walk.down_right
+      - 1
+      - walk.1
+      - 166
+    - - character.guild-novice.walk
+      - main.edit-2026-12-23_21-10-26-b9bc648f
+      - walk.down_right
+      - 2
+      - walk.2
+      - 167
+    - - character.guild-novice.walk
+      - main.edit-2026-12-23_21-10-26-b9bc648f
+      - walk.down_right
+      - 3
+      - walk.3
+      - 167
+    - - character.guild-novice.walk
+      - main.edit-2026-12-23_21-10-26-b9bc648f
+      - walk.down_right
+      - 4
+      - walk.4
+      - 166
+    - - character.guild-novice.walk
+      - main.edit-2026-12-23_21-10-26-b9bc648f
+      - walk.down_right
+      - 5
+      - walk.5
+      - 167
+    - - character.guild-novice.walk
+      - main.edit-2026-12-23_21-10-26-b9bc648f
+      - walk.down_right
+      - 6
+      - walk.6
+      - 167
+    - - character.guild-novice.walk
+      - main.edit-2026-12-23_21-10-26-b9bc648f
+      - walk.down_right
+      - 7
+      - walk.7
+      - 166
+    - - character.guild-novice.walk
+      - main.edit-2026-12-23_21-10-26-b9bc648f
+      - walk.down_right
+      - 8
+      - walk.8
+      - 167
+    - - character.guild-novice.walk
+      - main.edit-2026-12-23_21-10-26-b9bc648f
+      - walk.down_right
+      - 9
+      - walk.9
+      - 167
+    - - character.guild-novice.walk
+      - main.edit-2026-12-23_21-10-26-b9bc648f
+      - walk.down_right
+      - 10
+      - walk.10
+      - 166
+    - - character.guild-novice.walk
+      - main.edit-2026-12-23_21-10-26-b9bc648f
+      - walk.down_right
+      - 11
+      - walk.11
+      - 167
 sprite_clips:
   columns:
     - animation_id
@@ -135,6 +224,14 @@ sprite_clips:
       - idle.down_right
       - 0
       - idle
+      - down_right
+      - true
+      - null
+    - - character.guild-novice.walk
+      - main.edit-2026-12-23_21-10-26-b9bc648f
+      - walk.down_right
+      - 0
+      - walk
       - down_right
       - true
       - null
@@ -271,6 +368,126 @@ sprite_frames:
       - 256
       - '127'
       - '254'
+    - - character.guild-novice.walk
+      - main.edit-2026-12-23_21-10-26-b9bc648f
+      - walk.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '251'
+    - - character.guild-novice.walk
+      - main.edit-2026-12-23_21-10-26-b9bc648f
+      - walk.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '251'
+    - - character.guild-novice.walk
+      - main.edit-2026-12-23_21-10-26-b9bc648f
+      - walk.10
+      - 10
+      - 1024
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '251'
+    - - character.guild-novice.walk
+      - main.edit-2026-12-23_21-10-26-b9bc648f
+      - walk.11
+      - 11
+      - 1280
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '251'
+    - - character.guild-novice.walk
+      - main.edit-2026-12-23_21-10-26-b9bc648f
+      - walk.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '251'
+    - - character.guild-novice.walk
+      - main.edit-2026-12-23_21-10-26-b9bc648f
+      - walk.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '251'
+    - - character.guild-novice.walk
+      - main.edit-2026-12-23_21-10-26-b9bc648f
+      - walk.4
+      - 4
+      - 1024
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '251'
+    - - character.guild-novice.walk
+      - main.edit-2026-12-23_21-10-26-b9bc648f
+      - walk.5
+      - 5
+      - 1280
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '251'
+    - - character.guild-novice.walk
+      - main.edit-2026-12-23_21-10-26-b9bc648f
+      - walk.6
+      - 6
+      - 0
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '251'
+    - - character.guild-novice.walk
+      - main.edit-2026-12-23_21-10-26-b9bc648f
+      - walk.7
+      - 7
+      - 256
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '251'
+    - - character.guild-novice.walk
+      - main.edit-2026-12-23_21-10-26-b9bc648f
+      - walk.8
+      - 8
+      - 512
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '251'
+    - - character.guild-novice.walk
+      - main.edit-2026-12-23_21-10-26-b9bc648f
+      - walk.9
+      - 9
+      - 768
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '251'
 sprite_markers:
   columns:
     - animation_id
@@ -338,6 +555,35 @@ sprite_sheet_versions:
       - 8b27fc8af20ce7f32ebf209bfa25f7ae660cf828fb096ae05db1979372bff558
       - 6
       - true
+    - - character.guild-novice.walk
+      - main.edit-2026-12-23_21-10-26-b9bc648f
+      - image.character.guild-novice.walk-main
+      - main-edit-2026-12-23_21-10-26-b9bc648f
+      - assets/characters/guild-novice/animations/walk/walk-main.animation.json
+      - background: transparent
+        bodyReference:
+          frameId: walk.4
+          headY: 4
+        columns: 6
+        description: 초보 길드원 야외 걷기 main · r1 개선본 12프레임
+        expectedBinding: null
+        frame_order: row-major
+        loop: true
+        playback_fps: 6
+        referenceBodyHeight: 247
+        replaceBinding:
+        - guild-novice
+        - story
+        - walk
+        rows: 2
+        schema_version: 1
+        sheetHistoryId: 2026-12-23_21-10-26-b9bc648f
+        source: minimax-h3-i2v-2026-12-23_20-25-22-6e80e8b4-6fps-r1-256px
+        version: main
+      - 02795fb1da8e5a8eb93fce6f1ddb18134cbfcee3d7e90498e8bbde4f6fb58da1
+      - 648c6e1451717baa4e89882cf910d8a1fda1fbc48086d2211e1a929fae91a8cc
+      - 6
+      - true
 registrations:
 - image: original
   managementId: image.character.guild-novice.idle-main
@@ -346,6 +592,14 @@ registrations:
     path: baseline/npc/guild-novice/character-guild-novice-four-directions-main.png
     repository: slime-workflow
     sheetHistoryId: 2026-12-23_20-53-25-2ca28f2a
+  version: main
+- image: original
+  managementId: image.character.guild-novice.walk-main
+  source:
+    operation: minimax-h3-i2v-2026-12-23_20-25-22-6e80e8b4-6fps-r1-256px
+    path: baseline/npc/guild-novice/character-guild-novice-four-directions-main.png
+    repository: slime-workflow
+    sheetHistoryId: 2026-12-23_21-10-26-b9bc648f
   version: main
 - managementId: sprite.animation.characters.guild-novice.idle-main
   sheet:
@@ -356,4 +610,14 @@ registrations:
     path: baseline/npc/guild-novice/character-guild-novice-four-directions-main.png
     repository: slime-workflow
     sheetHistoryId: 2026-12-23_20-53-25-2ca28f2a
+  version: main
+- managementId: sprite.animation.characters.guild-novice.walk-main
+  sheet:
+  - character.guild-novice.walk
+  - main.edit-2026-12-23_21-10-26-b9bc648f
+  source:
+    operation: minimax-h3-i2v-2026-12-23_20-25-22-6e80e8b4-6fps-r1-256px
+    path: baseline/npc/guild-novice/character-guild-novice-four-directions-main.png
+    repository: slime-workflow
+    sheetHistoryId: 2026-12-23_21-10-26-b9bc648f
   version: main
