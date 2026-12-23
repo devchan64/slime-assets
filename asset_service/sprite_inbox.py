@@ -106,7 +106,7 @@ def apply_sprite_delivery(current_database_connection, current_delivery_data):
                     or current_source_data.get('replaceBinding') != list(binding)
                     or current_source_data.get('expectedBinding', False) is not None
                     or binding in current_bindings_table or reconfirm):
-                raise LedgerMergeConflict(f'기본 캐릭터 {player_action} 연결 충돌')
+                raise LedgerMergeConflict(f'가람 {player_action} 연결 충돌')
             clip, = current_sheet_data['clips']
             height = current_source_data.get('referenceBodyHeight')
             if (current_sheet_key[0] != f'character.default.light-leather.{player_action}'
