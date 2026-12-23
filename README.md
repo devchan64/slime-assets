@@ -6,6 +6,8 @@
 
 ## 원장 확인
 
+[가람편 삽화 이력 대응표](garam-illustration-history-main.csv)는 이전 제작 경로와 등록 경로를 현행 등록 ID 및 버전으로 연결한다. SHA-256은 등록 파일 기준이다. 같은 출처를 여러 버전이 사용하므로 경로로 검색한 뒤 버전까지 확인한다. 최신 등록 정보는 [카탈로그](ledger/catalog/)에서 확인한다.
+
 Python 3과 LibYAML을 지원하는 PyYAML로 저장소 루트에서 실행한다.
 
 ```bash
