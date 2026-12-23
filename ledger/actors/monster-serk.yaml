@@ -57,6 +57,13 @@ image_versions:
       - 440
       - 1024
       - /registered-assets/assets/sprites/monsters/registered/serk/idle-v1/sheet.png
+    - - sprite.monster.serk.ready.main.image
+      - main-edit-2026-12-24_07-33-25-b57a587d
+      - assets/sprites/monsters/registered/serk/ready-main/sheet.png
+      - 18c5e2e21be1b0cce23afcabeff94767e0bf18a243b768364bd781e973cf3d13
+      - 1280
+      - 512
+      - /registered-assets/assets/sprites/monsters/registered/serk/ready-main/sheet.png
     - - sprite.monster.serk.walk.v1.image
       - v1
       - assets/sprites/monsters/registered/serk/walk-v1/sheet.png
@@ -118,6 +125,16 @@ sprite_action_bindings:
       - monster.serk.hurt
       - main.edit-2026-12-24_07-29-37-02e3a92d
       - hurt.down_left
+      - null
+      - '192'
+      - '1'
+      - null
+    - - serk
+      - battle
+      - ready
+      - monster.serk.ready
+      - main.edit-2026-12-24_07-33-25-b57a587d
+      - ready.down_left
       - null
       - '192'
       - '1'
@@ -775,6 +792,66 @@ sprite_clip_frames:
       - 15
       - frame.15
       - 167
+    - - monster.serk.ready
+      - main.edit-2026-12-24_07-33-25-b57a587d
+      - ready.down_left
+      - 0
+      - ready.0
+      - 167
+    - - monster.serk.ready
+      - main.edit-2026-12-24_07-33-25-b57a587d
+      - ready.down_left
+      - 1
+      - ready.1
+      - 166
+    - - monster.serk.ready
+      - main.edit-2026-12-24_07-33-25-b57a587d
+      - ready.down_left
+      - 2
+      - ready.2
+      - 167
+    - - monster.serk.ready
+      - main.edit-2026-12-24_07-33-25-b57a587d
+      - ready.down_left
+      - 3
+      - ready.3
+      - 167
+    - - monster.serk.ready
+      - main.edit-2026-12-24_07-33-25-b57a587d
+      - ready.down_left
+      - 4
+      - ready.4
+      - 166
+    - - monster.serk.ready
+      - main.edit-2026-12-24_07-33-25-b57a587d
+      - ready.down_left
+      - 5
+      - ready.5
+      - 167
+    - - monster.serk.ready
+      - main.edit-2026-12-24_07-33-25-b57a587d
+      - ready.down_left
+      - 6
+      - ready.6
+      - 167
+    - - monster.serk.ready
+      - main.edit-2026-12-24_07-33-25-b57a587d
+      - ready.down_left
+      - 7
+      - ready.7
+      - 166
+    - - monster.serk.ready
+      - main.edit-2026-12-24_07-33-25-b57a587d
+      - ready.down_left
+      - 8
+      - ready.8
+      - 167
+    - - monster.serk.ready
+      - main.edit-2026-12-24_07-33-25-b57a587d
+      - ready.down_left
+      - 9
+      - ready.9
+      - 167
     - - monster.serk.walk
       - v1
       - walk.down_left
@@ -1235,6 +1312,14 @@ sprite_clips:
       - idle.down_left
       - 0
       - idle
+      - down_left
+      - true
+      - null
+    - - monster.serk.ready
+      - main.edit-2026-12-24_07-33-25-b57a587d
+      - ready.down_left
+      - 0
+      - ready
       - down_left
       - true
       - null
@@ -2339,6 +2424,106 @@ sprite_frames:
       - 256
       - '47'
       - '254'
+    - - monster.serk.ready
+      - main.edit-2026-12-24_07-33-25-b57a587d
+      - ready.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '149'
+      - '252'
+    - - monster.serk.ready
+      - main.edit-2026-12-24_07-33-25-b57a587d
+      - ready.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '149'
+      - '252'
+    - - monster.serk.ready
+      - main.edit-2026-12-24_07-33-25-b57a587d
+      - ready.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '149'
+      - '252'
+    - - monster.serk.ready
+      - main.edit-2026-12-24_07-33-25-b57a587d
+      - ready.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '149'
+      - '252'
+    - - monster.serk.ready
+      - main.edit-2026-12-24_07-33-25-b57a587d
+      - ready.4
+      - 4
+      - 1024
+      - 0
+      - 256
+      - 256
+      - '149'
+      - '252'
+    - - monster.serk.ready
+      - main.edit-2026-12-24_07-33-25-b57a587d
+      - ready.5
+      - 5
+      - 0
+      - 256
+      - 256
+      - 256
+      - '149'
+      - '252'
+    - - monster.serk.ready
+      - main.edit-2026-12-24_07-33-25-b57a587d
+      - ready.6
+      - 6
+      - 256
+      - 256
+      - 256
+      - 256
+      - '149'
+      - '252'
+    - - monster.serk.ready
+      - main.edit-2026-12-24_07-33-25-b57a587d
+      - ready.7
+      - 7
+      - 512
+      - 256
+      - 256
+      - 256
+      - '149'
+      - '252'
+    - - monster.serk.ready
+      - main.edit-2026-12-24_07-33-25-b57a587d
+      - ready.8
+      - 8
+      - 768
+      - 256
+      - 256
+      - 256
+      - '149'
+      - '252'
+    - - monster.serk.ready
+      - main.edit-2026-12-24_07-33-25-b57a587d
+      - ready.9
+      - 9
+      - 1024
+      - 256
+      - 256
+      - 256
+      - '149'
+      - '252'
     - - monster.serk.walk
       - v1
       - frame.0
@@ -3232,6 +3417,41 @@ sprite_sheet_versions:
       - cf9e02fe8968087e181ab1c89c06f9b57158847f1c5ebd8fc1fed26fd0e02c4d
       - 6
       - true
+    - - monster.serk.ready
+      - main.edit-2026-12-24_07-33-25-b57a587d
+      - sprite.monster.serk.ready.main.image
+      - main-edit-2026-12-24_07-33-25-b57a587d
+      - assets/sprites/monsters/registered/serk/ready-main/sheet.animation.json
+      - background: transparent
+        bodyReference:
+          frameId: ready.0
+          headY: 8
+        columns: 5
+        description: 세르크 양손 도끼 전투 준비 main · r1 개선본 10프레임
+        frame_order: row-major
+        loop: true
+        playback_fps: 6
+        referenceBodyHeight: 244
+        rows: 2
+        schema_version: 1
+        sheetHistoryId: 2026-12-24_07-33-25-b57a587d
+        source: minimax-h3-i2v-2026-12-23_21-18-26-0835a4dc-6fps-r1
+        sourceFramesOneBased:
+        - 39
+        - 42
+        - 45
+        - 49
+        - 53
+        - 20
+        - 24
+        - 28
+        - 32
+        - 36
+        version: main
+      - 544d9d424da580e074bfd439ffeb2bf7ed67bb2a8b7225a39c12f00a108dc444
+      - 50be72f8438eee311bfebc070fd8a340faa94e1aec7114fd99535b686b4b040b
+      - 6
+      - true
     - - monster.serk.walk
       - v1
       - sprite.monster.serk.walk.v1.image
@@ -3422,6 +3642,24 @@ registrations:
     repository: slime-workflow-2026-12-20_20-26-38-39b21edd
     sheetHistoryId: 2026-12-21_16-23-38-96956af3
   version: v1
+- managementId: sprite.monster.serk.ready.main.animation
+  sheet:
+  - monster.serk.ready
+  - main.edit-2026-12-24_07-33-25-b57a587d
+  source:
+    operation: minimax-h3-i2v-2026-12-23_21-18-26-0835a4dc-6fps-r1
+    path: baseline/npc/serk/character-serk-two-handed-axe-combat-side-v1.png
+    repository: slime-workflow
+    sheetHistoryId: 2026-12-24_07-33-25-b57a587d
+  version: main
+- image: original
+  managementId: sprite.monster.serk.ready.main.image
+  source:
+    operation: minimax-h3-i2v-2026-12-23_21-18-26-0835a4dc-6fps-r1
+    path: baseline/npc/serk/character-serk-two-handed-axe-combat-side-v1.png
+    repository: slime-workflow
+    sheetHistoryId: 2026-12-24_07-33-25-b57a587d
+  version: main
 - managementId: sprite.monster.serk.walk.v1.animation
   sheet:
   - monster.serk.walk
