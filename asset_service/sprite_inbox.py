@@ -96,12 +96,12 @@ def apply_sprite_delivery(current_database_connection, current_delivery_data):
             raise LedgerMergeConflict('동료 재확정 이전 시트 또는 출처 불일치')
     if current_delivery_record['before'] is None or reconfirm:
         player_action = {
-            f'assets/characters/default/animations/light-leather/{action}/{action}-main.animation.json': action
+            f'assets/characters/garam/animations/light-leather/{action}/{action}-main.animation.json': action
             for action in ('push-kick', 'heavy-slash', 'rising-slash', 'thrust', 'strong-strike')
         }.get(current_metadata_path)
         if player_action:
-            binding = ('default', 'battle', player_action)
-            profile = previous_database_tables['sprite_profiles'].get(('default',))
+            binding = ('garam', 'battle', player_action)
+            profile = previous_database_tables['sprite_profiles'].get(('garam',))
             if (not profile or profile[1] != 'player' or profile[3:5] != ['down_right', False]
                     or current_source_data.get('replaceBinding') != list(binding)
                     or current_source_data.get('expectedBinding', False) is not None

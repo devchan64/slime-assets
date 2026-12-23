@@ -75,7 +75,7 @@ def validate_table_record(current_table_name, current_row_values):
         actor_height_percent = current_row_values[5]
         if actor_height_percent is not None and (type(actor_height_percent) is not int or not 0 < actor_height_percent <= 2147483647):
             raise ValueError('인물 키 비율은 양의 정수여야 합니다.')
-        if current_row_values[:2] == ['default', 'player'] and actor_height_percent != 100:
+        if current_row_values[:2] == ['garam', 'player'] and actor_height_percent != 100:
             raise ValueError('가람의 기준 키 비율은 100입니다.')
     if current_table_name.startswith('map_'):
         validate_public_map_path(current_row_values[0])

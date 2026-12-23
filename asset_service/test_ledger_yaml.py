@@ -33,8 +33,8 @@ class LedgerYamlTests(unittest.TestCase):
                 build_table_files('sprite_profiles', {actor_profile_key: [
                     'guest', 'companion', '손님', 'down_right', False, actor_height_percent]})
         with self.assertRaises(ValueError):
-            build_table_files('sprite_profiles', {('default',): [
-                'default', 'player', '가람', 'down_right', False, 110]})
+            build_table_files('sprite_profiles', {('garam',): [
+                'garam', 'player', '가람', 'down_right', False, 110]})
 
     def test_actor_height_migration_preserves_conflicts(self):
         from asset_service.ledger_import import calculate_record_hashes, merge_table_records, LedgerMergeConflict

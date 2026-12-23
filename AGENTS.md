@@ -68,7 +68,7 @@
 - 후보·임시 파일은 `.tmp/`에 두고 커밋하지 않는다.
 
 ## 스프라이트 소유권
-- 캐릭터 원본은 `slime-assets/assets/characters/<character>/`의 `animations/`과 `emotion-cutins/`에 둔다. 기본 캐릭터는 `default`다. 몬스터·구조물·빌보드는 에셋 저장소의 `assets/sprites/monsters/`, `assets/buildings/`, `assets/billboards/`에서 관리한다. 애니메이션 시트·재생·앵커·출처 메타데이터와 불변 버전은 함께 관리한다. 등록부에 ID·불변 버전·출처·SHA-256을 보존한다.
+- 캐릭터 원본은 `slime-assets/assets/characters/<character>/`의 `animations/`과 `emotion-cutins/`에 둔다. 기본 캐릭터는 가람(프로필 ID `garam`)이다. 원본 폴더는 `garam`이며 기존 애니메이션 등록 ID는 보존한다. 몬스터·구조물·빌보드는 에셋 저장소의 `assets/sprites/monsters/`, `assets/buildings/`, `assets/billboards/`에서 관리한다. 애니메이션 시트·재생·앵커·출처 메타데이터와 불변 버전은 함께 관리한다. 등록부에 ID·불변 버전·출처·SHA-256을 보존한다.
 - 전투 컷인은 폐기했다. 전용 원본·표시 매핑은 등록부의 retired 이력으로 보존하고 신규 제작·활성 소비와 전용 프롬프트·프리셋·빈 작업 폴더 생성을 하지 않는다.
 - 신규 채택·수정은 에셋 저장소에 먼저 등록하고 소비자 잠금 목록과 참조를 갱신한다. 생성 중간 결과·후보·로그·모델은 워크플로우의 보관 정책을 따른다.
 

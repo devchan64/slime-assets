@@ -34,7 +34,7 @@ python3 -m venv .local/venvs/catalog
 
 필드, 전투판, 확대 전투 액션, 관전 화면과 관리도구 미리보기는 같은 인물별 비율을 사용한다. 각 화면에서 가람의 기준 신장에 비율을 한 번 적용한다. 공격자와 피격자 모두 같은 기준으로 계산한다.
 
-[캐릭터별 원장](ledger/actors/)의 `sprite_profiles.height_percent`가 인물별 키 비율의 단일 원본이다. 가람은 [기본 플레이어](ledger/actors/player-default.yaml)의 100%이며 필드에서 160cm가 카메라 확대 전 80px에 대응한다. [다미](ledger/actors/companion-dami.yaml)의 110%는 176cm, 88px다. 비율은 양의 정수이며 미지정(`null`)이면 기존 기본 신장이나 몬스터 체급을 유지한다. 동작의 원본 신체 높이와 발 앵커는 그대로 둔다. 각 동작의 배율은 화면상 신장을 해당 동작의 기준 신체 높이로 나누어 구한다.
+[캐릭터별 원장](ledger/actors/)의 `sprite_profiles.height_percent`가 인물별 키 비율의 단일 원본이다. 가람은 [기본 플레이어](ledger/actors/player-garam.yaml)의 100%이며 필드에서 160cm가 카메라 확대 전 80px에 대응한다. [다미](ledger/actors/companion-dami.yaml)의 110%는 176cm, 88px다. 비율은 양의 정수이며 미지정(`null`)이면 기존 기본 신장이나 몬스터 체급을 유지한다. 동작의 원본 신체 높이와 발 앵커는 그대로 둔다. 각 동작의 배율은 화면상 신장을 해당 동작의 기준 신체 높이로 나누어 구한다.
 
 ### 키 변경과 선등록
 

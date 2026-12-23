@@ -117,6 +117,8 @@ def split_entries(entries, tables):
     from asset_service.map_ledger import map_owner_path
     from asset_service.table_ledger import reject_private_values
     profiles = {row[0]: 'actors/' + row[1] + '-' + row[0] + '.yaml' for row in tables['sprite_profiles'].values()}
+    if profiles.get('garam') == 'actors/player-garam.yaml':
+        profiles['default'] = profiles['garam']
     sheets = {(row[4], row[6]): row[:2] for row in tables['sprite_sheet_versions'].values()}
     maps = {row[0]: row[1] for row in tables['map_documents'].values()}
     effects = defaultdict(list)

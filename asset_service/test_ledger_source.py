@@ -151,7 +151,7 @@ class RepositoryLedgerTests(unittest.TestCase):
                                           ('attack', ['doyun', 'mire', 'raon'])] for name in names}
         for path in ('boxing/boxing-v1', 'idle/idle-26frames-v1', 'longsword-ready/ready-v1',
                      'longsword-slash/slash-v1', 'rest/rest-32frames-v1', 'walk/walk-v1'):
-            prefixes.add('assets/characters/default/animations/light-leather/' + path)
+            prefixes.add('assets/characters/garam/animations/light-leather/' + path)
         common = ('beast crystal-bat ember-hedgehog field-rabbit giant mist-frog moss-turtle '
                   'reed-crawler ridge-boar sand-scorpion slime stone-crab').split()
         for action, names in [('hurt', common + ['lantern-moth']),
