@@ -95,22 +95,26 @@ def apply_sprite_delivery(current_database_connection, current_delivery_data):
                 or matches[0][7] != current_delivery_record['beforeSource']):
             raise LedgerMergeConflict('동료 재확정 이전 시트 또는 출처 불일치')
     if current_delivery_record['before'] is None or reconfirm:
-        if current_metadata_path == 'assets/characters/default/animations/light-leather/push-kick/push-kick-main.animation.json':
-            binding = ('default', 'battle', 'push-kick')
+        player_action = {
+            f'assets/characters/default/animations/light-leather/{action}/{action}-main.animation.json': action
+            for action in ('push-kick', 'heavy-slash', 'rising-slash')
+        }.get(current_metadata_path)
+        if player_action:
+            binding = ('default', 'battle', player_action)
             profile = previous_database_tables['sprite_profiles'].get(('default',))
             if (not profile or profile[1] != 'player' or profile[3:5] != ['down_right', False]
                     or current_source_data.get('replaceBinding') != list(binding)
                     or current_source_data.get('expectedBinding', False) is not None
                     or binding in current_bindings_table or reconfirm):
-                raise LedgerMergeConflict('기본 캐릭터 밀치기 연결 충돌')
+                raise LedgerMergeConflict(f'기본 캐릭터 {player_action} 연결 충돌')
             clip, = current_sheet_data['clips']
             height = current_source_data.get('referenceBodyHeight')
-            if (current_sheet_key[0] != 'character.default.light-leather.push-kick'
+            if (current_sheet_key[0] != f'character.default.light-leather.{player_action}'
                     or current_sheet_data['version'] != 'main' or current_sheet_data['fps'] != 6
-                    or clip['action'] != 'push-kick' or clip['direction'] != profile[3]
-                    or clip['clipId'] != 'push-kick.down_right' or clip['loop'] is not False
+                    or clip['action'] != player_action or clip['direction'] != profile[3]
+                    or clip['clipId'] != f'{player_action}.down_right' or clip['loop'] is not False
                     or type(height) not in (int, float) or not height > 0):
-                raise ValueError('밀치기 시트의 동작 또는 신체 기준 오류')
+                raise ValueError(f'{player_action} 시트의 동작 또는 신체 기준 오류')
             current_table_rows['sprite_action_bindings'][binding] = [
                 *binding, *current_sheet_key, clip['clipId'], 6, decimal_sprite_value(height), '1', None]
         elif current_metadata_path.startswith('assets/characters/'):
