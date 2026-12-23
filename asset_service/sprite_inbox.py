@@ -97,7 +97,7 @@ def apply_sprite_delivery(current_database_connection, current_delivery_data):
     if current_delivery_record['before'] is None or reconfirm:
         player_action = {
             f'assets/characters/default/animations/light-leather/{action}/{action}-main.animation.json': action
-            for action in ('push-kick', 'heavy-slash', 'rising-slash')
+            for action in ('push-kick', 'heavy-slash', 'rising-slash', 'thrust')
         }.get(current_metadata_path)
         if player_action:
             binding = ('default', 'battle', player_action)

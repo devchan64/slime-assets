@@ -113,6 +113,13 @@ image_versions:
       - 1024
       - 512
       - /registered-assets/assets/characters/default/animations/light-leather/rising-slash/rising-slash-main.png
+    - - image.character.default.light-leather.thrust-main
+      - main-edit-2026-12-23_09-59-58-aa5f0f74
+      - assets/characters/default/animations/light-leather/thrust/thrust-main.png
+      - f4707c5c7092d0b7271d28d8580c2eb8d706e8049af84ed41d620987c4987023
+      - 1024
+      - 512
+      - /registered-assets/assets/characters/default/animations/light-leather/thrust/thrust-main.png
     - - image.frontend.src.assets.characters.character-default-white-shirt-rest-v2.rest-v2.png
       - light-armor-rest-32frames-v1-edit-2026-12-16_13-30-45-6cd128d2
       - assets/characters/default/animations/light-leather/rest/rest-32frames-v1.png
@@ -412,6 +419,16 @@ sprite_action_bindings:
       - rising-slash.down_right
       - 6
       - '160'
+      - '1'
+      - null
+    - - default
+      - battle
+      - thrust
+      - character.default.light-leather.thrust
+      - main.edit-2026-12-23_09-59-58-aa5f0f74
+      - thrust.down_right
+      - 6
+      - '152'
       - '1'
       - null
     - - default
@@ -2386,6 +2403,54 @@ sprite_clip_frames:
       - rising-slash.down_right
       - 7
       - rising-slash.7
+      - 166
+    - - character.default.light-leather.thrust
+      - main.edit-2026-12-23_09-59-58-aa5f0f74
+      - thrust.down_right
+      - 0
+      - thrust.0
+      - 167
+    - - character.default.light-leather.thrust
+      - main.edit-2026-12-23_09-59-58-aa5f0f74
+      - thrust.down_right
+      - 1
+      - thrust.1
+      - 166
+    - - character.default.light-leather.thrust
+      - main.edit-2026-12-23_09-59-58-aa5f0f74
+      - thrust.down_right
+      - 2
+      - thrust.2
+      - 167
+    - - character.default.light-leather.thrust
+      - main.edit-2026-12-23_09-59-58-aa5f0f74
+      - thrust.down_right
+      - 3
+      - thrust.3
+      - 167
+    - - character.default.light-leather.thrust
+      - main.edit-2026-12-23_09-59-58-aa5f0f74
+      - thrust.down_right
+      - 4
+      - thrust.4
+      - 166
+    - - character.default.light-leather.thrust
+      - main.edit-2026-12-23_09-59-58-aa5f0f74
+      - thrust.down_right
+      - 5
+      - thrust.5
+      - 167
+    - - character.default.light-leather.thrust
+      - main.edit-2026-12-23_09-59-58-aa5f0f74
+      - thrust.down_right
+      - 6
+      - thrust.6
+      - 167
+    - - character.default.light-leather.thrust
+      - main.edit-2026-12-23_09-59-58-aa5f0f74
+      - thrust.down_right
+      - 7
+      - thrust.7
       - 166
     - - character.default.light-leather.walk-cropped
       - light-leather-walk-6frames-v1
@@ -4661,6 +4726,14 @@ sprite_clips:
       - rising-slash.down_right
       - 0
       - rising-slash
+      - down_right
+      - false
+      - null
+    - - character.default.light-leather.thrust
+      - main.edit-2026-12-23_09-59-58-aa5f0f74
+      - thrust.down_right
+      - 0
+      - thrust
       - down_right
       - false
       - null
@@ -8187,6 +8260,86 @@ sprite_frames:
       - 256
       - '36'
       - '250'
+    - - character.default.light-leather.thrust
+      - main.edit-2026-12-23_09-59-58-aa5f0f74
+      - thrust.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '57'
+      - '203'
+    - - character.default.light-leather.thrust
+      - main.edit-2026-12-23_09-59-58-aa5f0f74
+      - thrust.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '57'
+      - '203'
+    - - character.default.light-leather.thrust
+      - main.edit-2026-12-23_09-59-58-aa5f0f74
+      - thrust.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '57'
+      - '203'
+    - - character.default.light-leather.thrust
+      - main.edit-2026-12-23_09-59-58-aa5f0f74
+      - thrust.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '57'
+      - '203'
+    - - character.default.light-leather.thrust
+      - main.edit-2026-12-23_09-59-58-aa5f0f74
+      - thrust.4
+      - 4
+      - 0
+      - 256
+      - 256
+      - 256
+      - '57'
+      - '203'
+    - - character.default.light-leather.thrust
+      - main.edit-2026-12-23_09-59-58-aa5f0f74
+      - thrust.5
+      - 5
+      - 256
+      - 256
+      - 256
+      - 256
+      - '57'
+      - '203'
+    - - character.default.light-leather.thrust
+      - main.edit-2026-12-23_09-59-58-aa5f0f74
+      - thrust.6
+      - 6
+      - 512
+      - 256
+      - 256
+      - 256
+      - '57'
+      - '203'
+    - - character.default.light-leather.thrust
+      - main.edit-2026-12-23_09-59-58-aa5f0f74
+      - thrust.7
+      - 7
+      - 768
+      - 256
+      - 256
+      - 256
+      - '57'
+      - '203'
     - - character.default.light-leather.walk-cropped
       - light-leather-walk-6frames-v1
       - down_right.0
@@ -11660,6 +11813,12 @@ sprite_markers:
       - 5
       - hit
       - 0
+    - - character.default.light-leather.thrust
+      - main.edit-2026-12-23_09-59-58-aa5f0f74
+      - thrust.down_right
+      - 3
+      - hit
+      - 0
 sprite_profiles:
   columns:
     - profile_id
@@ -12636,6 +12795,36 @@ sprite_sheet_versions:
         version: main
       - db7333cefff15de1febf0ad02cfdeaf54f63d3e03d8b9dccae1b97c71a182bce
       - 61989e4104c03f2842898a568e8c7b9e7fdcd0f67213a55be4742fd228676c4a
+      - 6
+      - true
+    - - character.default.light-leather.thrust
+      - main.edit-2026-12-23_09-59-58-aa5f0f74
+      - image.character.default.light-leather.thrust-main
+      - main-edit-2026-12-23_09-59-58-aa5f0f74
+      - assets/characters/default/animations/light-leather/thrust/thrust-main.animation.json
+      - background: transparent
+        bodyReference:
+          frameId: thrust.0
+          headY: 51
+        columns: 4
+        description: 기본 캐릭터 라이트아머 롱소드 찌르기 main · r1 8프레임
+        expectedBinding: null
+        frame_order: row-major
+        gameBodyHeight: 80
+        loop: false
+        playback_fps: 6
+        referenceBodyHeight: 152
+        replaceBinding:
+        - default
+        - battle
+        - thrust
+        rows: 2
+        schema_version: 1
+        sheetHistoryId: 2026-12-23_09-59-58-aa5f0f74
+        source: minimax-h3-ref2va-2026-12-22_21-59-17-0b4b1386-6fps-r1-256px
+        version: main
+      - cee5e4d3f316f38de5787e8654be412d0878b112f7bbf3bfd13faaaabb796cea
+      - 5f18e53eb812ed797eab2d7c13259c41eae4bbdfae9a6cbff7b6cf2da047c50a
       - 6
       - true
     - - character.default.light-leather.walk-cropped
@@ -13909,6 +14098,14 @@ registrations:
     repository: slime-workflow
     sheetHistoryId: 2026-12-23_09-34-30-e4727e74
   version: main
+- image: original
+  managementId: image.character.default.light-leather.thrust-main
+  source:
+    operation: minimax-h3-ref2va-2026-12-22_21-59-17-0b4b1386-6fps-r1-256px
+    path: baseline/player/default/sprite-sheets/default-longsword-thrust-right-56frames-v1.png
+    repository: slime-workflow
+    sheetHistoryId: 2026-12-23_09-59-58-aa5f0f74
+  version: main
 - frontend_path: src/assets/characters/default/rest-v2/rest-v2.png
   image: dimensions
   managementId: image.frontend.src.assets.characters.character-default-white-shirt-rest-v2.rest-v2.png
@@ -13982,6 +14179,16 @@ registrations:
     path: baseline/player/default/sprite-sheets/default-longsword-rising-slash-right-37frames-v1.png
     repository: slime-workflow
     sheetHistoryId: 2026-12-23_09-34-30-e4727e74
+  version: main
+- managementId: sprite.animation.characters.default.light-leather.thrust-main
+  sheet:
+  - character.default.light-leather.thrust
+  - main.edit-2026-12-23_09-59-58-aa5f0f74
+  source:
+    operation: minimax-h3-ref2va-2026-12-22_21-59-17-0b4b1386-6fps-r1-256px
+    path: baseline/player/default/sprite-sheets/default-longsword-thrust-right-56frames-v1.png
+    repository: slime-workflow
+    sheetHistoryId: 2026-12-23_09-59-58-aa5f0f74
   version: main
 - managementId: sprite.animation.characters.default.light-leather.walk-cropped.v1
   sheet:
