@@ -8,6 +8,13 @@ image_versions:
     - image_height
     - published_path
   rows:
+    - - image.character.guild-novice.hurt-main
+      - main-edit-2026-12-24_19-45-27-bbdb7b57
+      - assets/characters/guild-novice/animations/hurt/hurt-main.png
+      - 758b054df7456c559c0fe6f7d01d14638f0bbf625c6c06b9fb2128d3201abe4f
+      - 768
+      - 512
+      - /registered-assets/assets/characters/guild-novice/animations/hurt/hurt-main.png
     - - image.character.guild-novice.idle-main
       - main-edit-2026-12-23_20-53-25-2ca28f2a
       - assets/characters/guild-novice/animations/idle/idle-main.png
@@ -42,6 +49,16 @@ sprite_action_bindings:
     - scale_ratio
     - fixed_frame_index
   rows:
+    - - guild-novice
+      - battle
+      - hurt
+      - character.guild-novice.hurt
+      - main.edit-2026-12-24_19-45-27-bbdb7b57
+      - hurt.down_right
+      - 6
+      - '190'
+      - '1'
+      - null
     - - guild-novice
       - battle
       - ready
@@ -81,6 +98,42 @@ sprite_clip_frames:
     - frame_id
     - duration_ms
   rows:
+    - - character.guild-novice.hurt
+      - main.edit-2026-12-24_19-45-27-bbdb7b57
+      - hurt.down_right
+      - 0
+      - hurt.0
+      - 167
+    - - character.guild-novice.hurt
+      - main.edit-2026-12-24_19-45-27-bbdb7b57
+      - hurt.down_right
+      - 1
+      - hurt.1
+      - 166
+    - - character.guild-novice.hurt
+      - main.edit-2026-12-24_19-45-27-bbdb7b57
+      - hurt.down_right
+      - 2
+      - hurt.2
+      - 167
+    - - character.guild-novice.hurt
+      - main.edit-2026-12-24_19-45-27-bbdb7b57
+      - hurt.down_right
+      - 3
+      - hurt.3
+      - 167
+    - - character.guild-novice.hurt
+      - main.edit-2026-12-24_19-45-27-bbdb7b57
+      - hurt.down_right
+      - 4
+      - hurt.4
+      - 166
+    - - character.guild-novice.hurt
+      - main.edit-2026-12-24_19-45-27-bbdb7b57
+      - hurt.down_right
+      - 5
+      - hurt.5
+      - 167
     - - character.guild-novice.idle
       - main.edit-2026-12-23_20-53-25-2ca28f2a
       - idle.down_right
@@ -308,6 +361,14 @@ sprite_clips:
     - loop
     - next_clip_id
   rows:
+    - - character.guild-novice.hurt
+      - main.edit-2026-12-24_19-45-27-bbdb7b57
+      - hurt.down_right
+      - 0
+      - hurt
+      - down_right
+      - false
+      - null
     - - character.guild-novice.idle
       - main.edit-2026-12-23_20-53-25-2ca28f2a
       - idle.down_right
@@ -345,6 +406,66 @@ sprite_frames:
     - anchor_x
     - anchor_y
   rows:
+    - - character.guild-novice.hurt
+      - main.edit-2026-12-24_19-45-27-bbdb7b57
+      - hurt.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '81'
+      - '223'
+    - - character.guild-novice.hurt
+      - main.edit-2026-12-24_19-45-27-bbdb7b57
+      - hurt.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '81'
+      - '223'
+    - - character.guild-novice.hurt
+      - main.edit-2026-12-24_19-45-27-bbdb7b57
+      - hurt.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '81'
+      - '223'
+    - - character.guild-novice.hurt
+      - main.edit-2026-12-24_19-45-27-bbdb7b57
+      - hurt.3
+      - 3
+      - 0
+      - 256
+      - 256
+      - 256
+      - '81'
+      - '223'
+    - - character.guild-novice.hurt
+      - main.edit-2026-12-24_19-45-27-bbdb7b57
+      - hurt.4
+      - 4
+      - 256
+      - 256
+      - 256
+      - 256
+      - '81'
+      - '223'
+    - - character.guild-novice.hurt
+      - main.edit-2026-12-24_19-45-27-bbdb7b57
+      - hurt.5
+      - 5
+      - 512
+      - 256
+      - 256
+      - 256
+      - '81'
+      - '223'
     - - character.guild-novice.idle
       - main.edit-2026-12-23_20-53-25-2ca28f2a
       - idle.0
@@ -713,7 +834,13 @@ sprite_markers:
     - frame_index
     - marker_type
     - marker_order
-  rows: []
+  rows:
+    - - character.guild-novice.hurt
+      - main.edit-2026-12-24_19-45-27-bbdb7b57
+      - hurt.down_right
+      - 1
+      - hurtStart
+      - 0
 sprite_profiles:
   columns:
     - profile_id
@@ -742,6 +869,42 @@ sprite_sheet_versions:
     - fps
     - has_markers
   rows:
+    - - character.guild-novice.hurt
+      - main.edit-2026-12-24_19-45-27-bbdb7b57
+      - image.character.guild-novice.hurt-main
+      - main-edit-2026-12-24_19-45-27-bbdb7b57
+      - assets/characters/guild-novice/animations/hurt/hurt-main.animation.json
+      - background: transparent
+        bodyReference:
+          frameId: hurt.0
+          headY: 33
+        columns: 3
+        description: 초보 길드원 창 피격 main · r1 6프레임
+        expectedBinding: null
+        frame_order: row-major
+        loop: false
+        playback_fps: 6
+        referenceBodyHeight: 190
+        replaceBinding:
+        - guild-novice
+        - battle
+        - hurt
+        rows: 2
+        schema_version: 1
+        sheetHistoryId: 2026-12-24_19-45-27-bbdb7b57
+        source: minimax-h3-i2v-2026-12-24_09-41-00-33a523f3-6fps-r1-256px
+        sourceFramesOneBased:
+        - 1
+        - 10
+        - 17
+        - 26
+        - 30
+        - 39
+        version: main
+      - 0aa17ee827f908306a7849773951ba98b8a34516680ce073dd5e55cb8559b190
+      - 5da61327ececc1e460fcd3ca7126fbd543f72bfac69fc3a9c279fb31d8f462a3
+      - 6
+      - true
     - - character.guild-novice.idle
       - main.edit-2026-12-23_20-53-25-2ca28f2a
       - image.character.guild-novice.idle-main
@@ -832,6 +995,14 @@ sprite_sheet_versions:
       - true
 registrations:
 - image: original
+  managementId: image.character.guild-novice.hurt-main
+  source:
+    operation: minimax-h3-i2v-2026-12-24_09-41-00-33a523f3-6fps-r1-256px
+    path: baseline/npc/guild-novice/character-guild-novice-spear-ready-main.png
+    repository: slime-workflow
+    sheetHistoryId: 2026-12-24_19-45-27-bbdb7b57
+  version: main
+- image: original
   managementId: image.character.guild-novice.idle-main
   source:
     operation: minimax-h3-i2v-2026-12-23_20-24-58-674dd040-6fps-compact-r2-256px
@@ -854,6 +1025,16 @@ registrations:
     path: baseline/npc/guild-novice/character-guild-novice-four-directions-main.png
     repository: slime-workflow
     sheetHistoryId: 2026-12-23_21-10-26-b9bc648f
+  version: main
+- managementId: sprite.animation.characters.guild-novice.hurt-main
+  sheet:
+  - character.guild-novice.hurt
+  - main.edit-2026-12-24_19-45-27-bbdb7b57
+  source:
+    operation: minimax-h3-i2v-2026-12-24_09-41-00-33a523f3-6fps-r1-256px
+    path: baseline/npc/guild-novice/character-guild-novice-spear-ready-main.png
+    repository: slime-workflow
+    sheetHistoryId: 2026-12-24_19-45-27-bbdb7b57
   version: main
 - managementId: sprite.animation.characters.guild-novice.idle-main
   sheet:

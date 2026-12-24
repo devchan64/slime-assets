@@ -112,6 +112,17 @@ class CompanionSpriteDeliveryTests(unittest.TestCase):
         self.delivery[2]['clips'] = [{'action': 'attack', 'clipId': 'attack.down_right'}]
         self.delivery[3].update(replaceBinding=['mire', 'battle', 'attack'], expectedBinding=None)
 
+    def test_hurt_uses_battle_binding(self):
+        self.delivery[0]['metadata'] = 'assets/characters/mire/animations/hurt/hurt-main.animation.json'
+        self.new['sprite_sheet_versions'] = {('character.mire.hurt', 'main'): ['new']}
+        self.delivery[2]['clips'] = [{'action': 'hurt', 'clipId': 'hurt.down_right'}]
+        self.delivery[3].update(replaceBinding=['mire', 'battle', 'hurt'], expectedBinding=None)
+        with patch('asset_service.sprite_inbox.read_public_table', side_effect=lambda db, name: self.old[name]), \
+             patch('asset_service.sprite_inbox.apply_table_changes') as apply:
+            apply_sprite_delivery(Mock(), self.delivery)
+            self.assertEqual(apply.call_args.args[2]['sprite_action_bindings'][('mire', 'battle', 'hurt')],
+                             ['mire', 'battle', 'hurt', 'character.mire.hurt', 'main', 'hurt.down_right', 6, '600', '1', None])
+
     def test_first_attack_requires_explicit_empty_binding(self):
         self.prepare_attack_delivery()
         del self.delivery[3]['expectedBinding']

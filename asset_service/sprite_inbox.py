@@ -120,7 +120,7 @@ def apply_sprite_delivery(current_database_connection, current_delivery_data):
         elif current_metadata_path.startswith('assets/characters/'):
             parts = current_metadata_path.split('/')
             if (len(parts) != 6 or parts[3] != 'animations' or
-                    not parts[2] or parts[4] not in ('idle', 'walk', 'ready', 'attack')):
+                    not parts[2] or parts[4] not in ('idle', 'walk', 'ready', 'attack', 'hurt')):
                 raise ValueError('신규 동료 시트 등록 경로 오류')
             current_actor_id = parts[2]
             if not COMPANION_ID_PATTERN.fullmatch(current_actor_id):
@@ -145,7 +145,7 @@ def apply_sprite_delivery(current_database_connection, current_delivery_data):
             current_action_name = current_clip_record['action']
             if current_action_name != parts[4] or current_sheet_key[0] != f'character.{current_actor_id}.{current_action_name}':
                 raise ValueError('동료 애니메이션 ID 또는 동작 불일치')
-            current_binding_key = (current_actor_id, 'battle' if current_action_name in ('ready', 'attack') else 'story', current_action_name)
+            current_binding_key = (current_actor_id, 'battle' if current_action_name in ('ready', 'attack', 'hurt') else 'story', current_action_name)
             previous_binding = current_bindings_table.get(current_binding_key)
             # 키만 등록된 프로필의 첫 전달도 대기부터 시작한다.
             if current_action_name != 'idle' and not any(key[0] == current_actor_id for key in current_bindings_table):
