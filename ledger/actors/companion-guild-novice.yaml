@@ -8,6 +8,13 @@ image_versions:
     - image_height
     - published_path
   rows:
+    - - image.character.guild-novice.attack-main
+      - main-edit-2026-12-24_20-08-07-55b5fb7d
+      - assets/characters/guild-novice/animations/attack/attack-main.png
+      - bfa1f2d0e571cc3b67cabfd728a91aa4b8a56f40f7796bd2f4436c75d490f11f
+      - 1536
+      - 768
+      - /registered-assets/assets/characters/guild-novice/animations/attack/attack-main.png
     - - image.character.guild-novice.hurt-main
       - main-edit-2026-12-24_19-45-27-bbdb7b57
       - assets/characters/guild-novice/animations/hurt/hurt-main.png
@@ -49,6 +56,16 @@ sprite_action_bindings:
     - scale_ratio
     - fixed_frame_index
   rows:
+    - - guild-novice
+      - battle
+      - attack
+      - character.guild-novice.attack
+      - main.edit-2026-12-24_20-08-07-55b5fb7d
+      - attack.down_right
+      - 6
+      - '229'
+      - '1'
+      - null
     - - guild-novice
       - battle
       - hurt
@@ -98,6 +115,54 @@ sprite_clip_frames:
     - frame_id
     - duration_ms
   rows:
+    - - character.guild-novice.attack
+      - main.edit-2026-12-24_20-08-07-55b5fb7d
+      - attack.down_right
+      - 0
+      - attack.0
+      - 167
+    - - character.guild-novice.attack
+      - main.edit-2026-12-24_20-08-07-55b5fb7d
+      - attack.down_right
+      - 1
+      - attack.1
+      - 166
+    - - character.guild-novice.attack
+      - main.edit-2026-12-24_20-08-07-55b5fb7d
+      - attack.down_right
+      - 2
+      - attack.2
+      - 167
+    - - character.guild-novice.attack
+      - main.edit-2026-12-24_20-08-07-55b5fb7d
+      - attack.down_right
+      - 3
+      - attack.3
+      - 167
+    - - character.guild-novice.attack
+      - main.edit-2026-12-24_20-08-07-55b5fb7d
+      - attack.down_right
+      - 4
+      - attack.4
+      - 166
+    - - character.guild-novice.attack
+      - main.edit-2026-12-24_20-08-07-55b5fb7d
+      - attack.down_right
+      - 5
+      - attack.5
+      - 167
+    - - character.guild-novice.attack
+      - main.edit-2026-12-24_20-08-07-55b5fb7d
+      - attack.down_right
+      - 6
+      - attack.6
+      - 167
+    - - character.guild-novice.attack
+      - main.edit-2026-12-24_20-08-07-55b5fb7d
+      - attack.down_right
+      - 7
+      - attack.7
+      - 166
     - - character.guild-novice.hurt
       - main.edit-2026-12-24_19-45-27-bbdb7b57
       - hurt.down_right
@@ -361,6 +426,14 @@ sprite_clips:
     - loop
     - next_clip_id
   rows:
+    - - character.guild-novice.attack
+      - main.edit-2026-12-24_20-08-07-55b5fb7d
+      - attack.down_right
+      - 0
+      - attack
+      - down_right
+      - false
+      - null
     - - character.guild-novice.hurt
       - main.edit-2026-12-24_19-45-27-bbdb7b57
       - hurt.down_right
@@ -406,6 +479,86 @@ sprite_frames:
     - anchor_x
     - anchor_y
   rows:
+    - - character.guild-novice.attack
+      - main.edit-2026-12-24_20-08-07-55b5fb7d
+      - attack.0
+      - 0
+      - 0
+      - 0
+      - 384
+      - 384
+      - '99'
+      - '306'
+    - - character.guild-novice.attack
+      - main.edit-2026-12-24_20-08-07-55b5fb7d
+      - attack.1
+      - 1
+      - 384
+      - 0
+      - 384
+      - 384
+      - '99'
+      - '306'
+    - - character.guild-novice.attack
+      - main.edit-2026-12-24_20-08-07-55b5fb7d
+      - attack.2
+      - 2
+      - 768
+      - 0
+      - 384
+      - 384
+      - '99'
+      - '306'
+    - - character.guild-novice.attack
+      - main.edit-2026-12-24_20-08-07-55b5fb7d
+      - attack.3
+      - 3
+      - 1152
+      - 0
+      - 384
+      - 384
+      - '99'
+      - '306'
+    - - character.guild-novice.attack
+      - main.edit-2026-12-24_20-08-07-55b5fb7d
+      - attack.4
+      - 4
+      - 0
+      - 384
+      - 384
+      - 384
+      - '99'
+      - '306'
+    - - character.guild-novice.attack
+      - main.edit-2026-12-24_20-08-07-55b5fb7d
+      - attack.5
+      - 5
+      - 384
+      - 384
+      - 384
+      - 384
+      - '99'
+      - '306'
+    - - character.guild-novice.attack
+      - main.edit-2026-12-24_20-08-07-55b5fb7d
+      - attack.6
+      - 6
+      - 768
+      - 384
+      - 384
+      - 384
+      - '99'
+      - '306'
+    - - character.guild-novice.attack
+      - main.edit-2026-12-24_20-08-07-55b5fb7d
+      - attack.7
+      - 7
+      - 1152
+      - 384
+      - 384
+      - 384
+      - '99'
+      - '306'
     - - character.guild-novice.hurt
       - main.edit-2026-12-24_19-45-27-bbdb7b57
       - hurt.0
@@ -835,6 +988,12 @@ sprite_markers:
     - marker_type
     - marker_order
   rows:
+    - - character.guild-novice.attack
+      - main.edit-2026-12-24_20-08-07-55b5fb7d
+      - attack.down_right
+      - 4
+      - hit
+      - 0
     - - character.guild-novice.hurt
       - main.edit-2026-12-24_19-45-27-bbdb7b57
       - hurt.down_right
@@ -869,6 +1028,44 @@ sprite_sheet_versions:
     - fps
     - has_markers
   rows:
+    - - character.guild-novice.attack
+      - main.edit-2026-12-24_20-08-07-55b5fb7d
+      - image.character.guild-novice.attack-main
+      - main-edit-2026-12-24_20-08-07-55b5fb7d
+      - assets/characters/guild-novice/animations/attack/attack-main.animation.json
+      - background: transparent
+        bodyReference:
+          frameId: attack.0
+          headY: 77
+        columns: 4
+        description: 초보 길드원 창 전진 찌르기 공격 main · r2 8프레임
+        expectedBinding: null
+        frame_order: row-major
+        loop: false
+        playback_fps: 6
+        referenceBodyHeight: 229
+        replaceBinding:
+        - guild-novice
+        - battle
+        - attack
+        rows: 2
+        schema_version: 1
+        sheetHistoryId: 2026-12-24_20-08-07-55b5fb7d
+        source: minimax-h3-i2v-2026-12-24_11-00-37-acfd99cb-6fps-r2-384px
+        sourceFramesOneBased:
+        - 1
+        - 11
+        - 15
+        - 18
+        - 21
+        - 39
+        - 43
+        - 56
+        version: main
+      - 9b13b2fc38f6ffa84b3fd7a356ee88b64f4db42b2bb5ecf44263e5bc3f1b8fb1
+      - 567b18ff709f2ceb236f4b1af0eef02b2922522e2572f3b436c645cad6db872a
+      - 6
+      - true
     - - character.guild-novice.hurt
       - main.edit-2026-12-24_19-45-27-bbdb7b57
       - image.character.guild-novice.hurt-main
@@ -995,6 +1192,14 @@ sprite_sheet_versions:
       - true
 registrations:
 - image: original
+  managementId: image.character.guild-novice.attack-main
+  source:
+    operation: minimax-h3-i2v-2026-12-24_11-00-37-acfd99cb-6fps-r2-384px
+    path: baseline/npc/guild-novice/character-guild-novice-spear-ready-main.png
+    repository: slime-workflow
+    sheetHistoryId: 2026-12-24_20-08-07-55b5fb7d
+  version: main
+- image: original
   managementId: image.character.guild-novice.hurt-main
   source:
     operation: minimax-h3-i2v-2026-12-24_09-41-00-33a523f3-6fps-r1-256px
@@ -1025,6 +1230,16 @@ registrations:
     path: baseline/npc/guild-novice/character-guild-novice-four-directions-main.png
     repository: slime-workflow
     sheetHistoryId: 2026-12-23_21-10-26-b9bc648f
+  version: main
+- managementId: sprite.animation.characters.guild-novice.attack-main
+  sheet:
+  - character.guild-novice.attack
+  - main.edit-2026-12-24_20-08-07-55b5fb7d
+  source:
+    operation: minimax-h3-i2v-2026-12-24_11-00-37-acfd99cb-6fps-r2-384px
+    path: baseline/npc/guild-novice/character-guild-novice-spear-ready-main.png
+    repository: slime-workflow
+    sheetHistoryId: 2026-12-24_20-08-07-55b5fb7d
   version: main
 - managementId: sprite.animation.characters.guild-novice.hurt-main
   sheet:
