@@ -8,6 +8,13 @@ image_versions:
     - image_height
     - published_path
   rows:
+    - - image.character.mire.hurt-main
+      - main-edit-2026-12-24_20-00-53-f2c28cfb
+      - assets/characters/mire/animations/hurt/hurt-main.png
+      - de37204fc11f17cab672b483f9cca50450cbf01571e3a5494477f2827ffd2a31
+      - 768
+      - 512
+      - /registered-assets/assets/characters/mire/animations/hurt/hurt-main.png
     - - sprite.image.characters.mire.attack.v1
       - v1
       - assets/characters/mire/animations/attack/attack-v1.png
@@ -267,6 +274,16 @@ sprite_action_bindings:
       - attack.down_right
       - 6
       - '245'
+      - '1'
+      - null
+    - - mire
+      - battle
+      - hurt
+      - character.mire.hurt
+      - main.edit-2026-12-24_20-00-53-f2c28cfb
+      - hurt.down_right
+      - 6
+      - '217'
       - '1'
       - null
     - - mire
@@ -2312,6 +2329,42 @@ sprite_clip_frames:
       - 9
       - walk.9
       - 167
+    - - character.mire.hurt
+      - main.edit-2026-12-24_20-00-53-f2c28cfb
+      - hurt.down_right
+      - 0
+      - hurt.0
+      - 167
+    - - character.mire.hurt
+      - main.edit-2026-12-24_20-00-53-f2c28cfb
+      - hurt.down_right
+      - 1
+      - hurt.1
+      - 166
+    - - character.mire.hurt
+      - main.edit-2026-12-24_20-00-53-f2c28cfb
+      - hurt.down_right
+      - 2
+      - hurt.2
+      - 167
+    - - character.mire.hurt
+      - main.edit-2026-12-24_20-00-53-f2c28cfb
+      - hurt.down_right
+      - 3
+      - hurt.3
+      - 167
+    - - character.mire.hurt
+      - main.edit-2026-12-24_20-00-53-f2c28cfb
+      - hurt.down_right
+      - 4
+      - hurt.4
+      - 166
+    - - character.mire.hurt
+      - main.edit-2026-12-24_20-00-53-f2c28cfb
+      - hurt.down_right
+      - 5
+      - hurt.5
+      - 167
     - - character.mire.idle
       - v1
       - idle.down_right
@@ -3392,6 +3445,14 @@ sprite_clips:
       - walk
       - down_right
       - true
+      - null
+    - - character.mire.hurt
+      - main.edit-2026-12-24_20-00-53-f2c28cfb
+      - hurt.down_right
+      - 0
+      - hurt
+      - down_right
+      - false
       - null
     - - character.mire.idle
       - v1
@@ -6790,6 +6851,66 @@ sprite_frames:
       - 768
       - '256'
       - '621'
+    - - character.mire.hurt
+      - main.edit-2026-12-24_20-00-53-f2c28cfb
+      - hurt.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '119'
+      - '248'
+    - - character.mire.hurt
+      - main.edit-2026-12-24_20-00-53-f2c28cfb
+      - hurt.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '119'
+      - '248'
+    - - character.mire.hurt
+      - main.edit-2026-12-24_20-00-53-f2c28cfb
+      - hurt.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '119'
+      - '248'
+    - - character.mire.hurt
+      - main.edit-2026-12-24_20-00-53-f2c28cfb
+      - hurt.3
+      - 3
+      - 0
+      - 256
+      - 256
+      - 256
+      - '119'
+      - '248'
+    - - character.mire.hurt
+      - main.edit-2026-12-24_20-00-53-f2c28cfb
+      - hurt.4
+      - 4
+      - 256
+      - 256
+      - 256
+      - 256
+      - '119'
+      - '248'
+    - - character.mire.hurt
+      - main.edit-2026-12-24_20-00-53-f2c28cfb
+      - hurt.5
+      - 5
+      - 512
+      - 256
+      - 256
+      - 256
+      - '119'
+      - '248'
     - - character.mire.idle
       - v1
       - frame.0
@@ -8397,6 +8518,12 @@ sprite_markers:
       - 10
       - hit
       - 0
+    - - character.mire.hurt
+      - main.edit-2026-12-24_20-00-53-f2c28cfb
+      - hurt.down_right
+      - 1
+      - hurtStart
+      - 0
 sprite_profiles:
   columns:
     - profile_id
@@ -9111,6 +9238,42 @@ sprite_sheet_versions:
       - c4500d8d46c9fd75cad0b78255150303c2d105dfafe8786caa673b29209d6ebf
       - 6
       - false
+    - - character.mire.hurt
+      - main.edit-2026-12-24_20-00-53-f2c28cfb
+      - image.character.mire.hurt-main
+      - main-edit-2026-12-24_20-00-53-f2c28cfb
+      - assets/characters/mire/animations/hurt/hurt-main.animation.json
+      - background: transparent
+        bodyReference:
+          frameId: hurt.0
+          headY: 31
+        columns: 3
+        description: 미레 지팡이 피격 main · r1 6프레임
+        expectedBinding: null
+        frame_order: row-major
+        loop: false
+        playback_fps: 6
+        referenceBodyHeight: 217
+        replaceBinding:
+        - mire
+        - battle
+        - hurt
+        rows: 2
+        schema_version: 1
+        sheetHistoryId: 2026-12-24_20-00-53-f2c28cfb
+        source: minimax-h3-i2v-2026-12-24_09-41-01-c0b614c5-6fps-r1-256px
+        sourceFramesOneBased:
+        - 1
+        - 9
+        - 12
+        - 16
+        - 28
+        - 39
+        version: main
+      - 7865b13110c91f44f08e8c65398c7c1646fc1d87ac3b6e41f8e8ff1435216216
+      - 96ac7165347be09780fe4f10d91bbca5fe791ee5062459998dbfdd6b8c47cd4a
+      - 6
+      - true
     - - character.mire.idle
       - v1
       - sprite.image.characters.mire.idle.v1
@@ -9647,6 +9810,14 @@ sprite_sheet_versions:
       - 6
       - true
 registrations:
+- image: original
+  managementId: image.character.mire.hurt-main
+  source:
+    operation: minimax-h3-i2v-2026-12-24_09-41-01-c0b614c5-6fps-r1-256px
+    path: baseline/npc/mire/character-mire-staff-combat-side-768x768-v1.png
+    repository: slime-workflow
+    sheetHistoryId: 2026-12-24_20-00-53-f2c28cfb
+  version: main
 - managementId: sprite.animation.characters.mire.attack.v1
   sheet:
   - character.mire.attack
@@ -9666,6 +9837,16 @@ registrations:
     reason: 전용 걷기 시트로 전환
     repository: slime-workflow
   version: v1
+- managementId: sprite.animation.characters.mire.hurt-main
+  sheet:
+  - character.mire.hurt
+  - main.edit-2026-12-24_20-00-53-f2c28cfb
+  source:
+    operation: minimax-h3-i2v-2026-12-24_09-41-01-c0b614c5-6fps-r1-256px
+    path: baseline/npc/mire/character-mire-staff-combat-side-768x768-v1.png
+    repository: slime-workflow
+    sheetHistoryId: 2026-12-24_20-00-53-f2c28cfb
+  version: main
 - managementId: sprite.animation.characters.mire.idle.v1
   sheet:
   - character.mire.idle
