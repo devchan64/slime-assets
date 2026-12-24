@@ -1,8 +1,14 @@
 # SLIME 공개 에셋
 
+문서 버전: main
+
 게임에서 채택한 맵·이미지·음원 원본과 출처, 버전, SHA-256을 관리한다. 공개 클라이언트를 실행하려면 이 저장소를 `slime-frontend`와 같은 상위 디렉터리에 둔다. 파일을 읽는 데 DB나 관리 API는 필요 없다.
 
 에이전트가 등록 정보를 바꿀 때는 [DB 상태별 편집과 재시작 복구](asset_service/README.md#에이전트의-에셋-편집)를 먼저 확인한다.
+
+## 시작 경로 선택
+
+공개 플레이는 이 폴더를 프론트엔드 옆에 두면 된다. 편집 담당자는 [개발 DB와 API](#개발-db와-api) 절차로 최초 설치와 검사를 진행한다. 워크스페이스 `slime.sh`의 asset-db는 PostgreSQL(25432), assets는 API(8791)와 전달 워커다. TUI에서 시작했다면 assets를 먼저 종료하고 발행 로그를 확인한 뒤 asset-db를 종료한다.
 
 ## 원장 확인
 
@@ -85,7 +91,7 @@ python -m asset_service.actor_height guest_example 105 --new-companion '예시 �
 
 `scripts/asset.sh`에서 의존성 설치, 로컬 DB 준비, 검사와 API 실행을 관리한다.
 
-`dev`는 로컬 개발 환경 준비와 검사를, `service`는 API 실행을 담당한다. 현재 `service start` 실행기는 local 전용이며 운영(prod) 서비스 실행은 지원하지 않는다.
+Linux에서 Bash, Python 3.10 이상의 venv·pip, Docker Compose와 flock을 준비한다. 최초 설치에는 아래 dev 명령을 순서대로 사용한다. `dev setup`은 기본 설정이 없으면 예제에서 `.local/asset-service.env`를 만들고 DB를 기동한다. 별도로 DB를 미리 생성할 필요가 없다. `dev start`는 준비된 DB를 시작하며 `service start`는 기본적으로 이미 실행 중인 로컬 DB에 연결한다. 운영 배포용 명령은 제공하지 않는다.
 
 ```bash
 ./scripts/asset.sh --help
@@ -93,10 +99,17 @@ python -m asset_service.actor_height guest_example 105 --new-companion '예시 �
 ./scripts/asset.sh dev install
 ./scripts/asset.sh dev setup
 ./scripts/asset.sh dev check
+# 통합 환경에서는 먼저 slime-workflow의 연결 파일을 준비하고 gateway를 시작한다.
 ./scripts/asset.sh dev start
 ```
 
-`setup`은 로컬 DB·계정 생성과 마이그레이션을 수행한다. `start`는 원장을 DB에 동기화한 후 API와 [소비 파일 전달 워커](asset_service/README.md#소비-파일-전달-워커)를 함께 실행한다. 전달에는 로컬 관리 게이트웨이가 필요하다. `check`는 동기화를 검사하고 DB 변경을 롤백한다. 상세 설정과 실행 방법은 [개발 에셋 API 안내](asset_service/README.md)를 따른다.
+`dev check`와 시작 전 동기화는 Git HEAD의 `ledger/manifest.yaml`을 확인한다. 소스 압축만 푼 디렉터리에서는 Git 검사가 실패한다. `git rev-parse --verify HEAD`로 확인한다. 게이트웨이의 연결 파일에서 serviceOrigin은 `http://127.0.0.1:8791`, assetRoot는 이 저장소의 절대 경로로 지정한다. 최초 전달 후 아래 출력의 state가 waiting이고 lastSuccessAt이 있어야 한다. API가 응답해도 retry이면 lastError를 확인한다.
+
+```bash
+curl -fsS http://127.0.0.1:8791/internal/v1/content/status | python3 -c 'import json,sys; print(json.load(sys.stdin)["consumerDelivery"])'
+```
+
+`setup`은 로컬 DB·계정 생성과 마이그레이션을 수행한다. `start`는 원장을 DB에 동기화한 후 API와 [소비 파일 전달 워커](asset_service/README.md#소비-파일-전달-워커)를 함께 실행한다. 전달에는 로컬 관리 게이트웨이가 필요하다. `check`는 동기화를 검사하고 DB 변경을 롤백한다. DB 상태는 `docker compose -f docker-compose.database.yml ps`로 확인한다. DB가 정지된 경우 `./scripts/asset.sh dev check --start-db`로 기동과 검사를 함께 진행한다. 실패하면 `.local/logs/asset-service/`의 해당 실행 로그를 확인한다. 상세 설정과 실행 방법은 [개발 에셋 API 안내](asset_service/README.md)를 따른다.
 
 ## 타일과 음악
 

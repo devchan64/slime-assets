@@ -6,6 +6,7 @@ print_asset_command_help() {
     cat <<'HELP'
 사용: ./scripts/asset.sh <dev|service> <명령> [옵션]
 
+공개 플레이에는 서버가 필요 없습니다. 편집용 최초 준비는 dev install → dev setup → dev check → dev start 순서입니다.
 개발 환경 (dev):
   install  API 전용 Python 환경과 의존성을 설치합니다.
   setup    로컬 DB·계정·마이그레이션을 준비합니다.
