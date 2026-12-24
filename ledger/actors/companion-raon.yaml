@@ -8,6 +8,13 @@ image_versions:
     - image_height
     - published_path
   rows:
+    - - image.character.raon.hurt-main
+      - main-edit-2026-12-24_20-03-51-6a99acb8
+      - assets/characters/raon/animations/hurt/hurt-main.png
+      - a0d6ce422560988e8bac04a8a35c1429f7a24f9c91631dc15da97a65f20ffced
+      - 768
+      - 512
+      - /registered-assets/assets/characters/raon/animations/hurt/hurt-main.png
     - - sprite.image.characters.raon.attack.v1
       - v1
       - assets/characters/raon/animations/attack/attack-v1.png
@@ -253,6 +260,16 @@ sprite_action_bindings:
       - attack.down_right
       - 6
       - '268'
+      - '1'
+      - null
+    - - raon
+      - battle
+      - hurt
+      - character.raon.hurt
+      - main.edit-2026-12-24_20-03-51-6a99acb8
+      - hurt.down_right
+      - 6
+      - '244'
       - '1'
       - null
     - - raon
@@ -1710,6 +1727,42 @@ sprite_clip_frames:
       - 9
       - walk.9
       - 167
+    - - character.raon.hurt
+      - main.edit-2026-12-24_20-03-51-6a99acb8
+      - hurt.down_right
+      - 0
+      - hurt.0
+      - 167
+    - - character.raon.hurt
+      - main.edit-2026-12-24_20-03-51-6a99acb8
+      - hurt.down_right
+      - 1
+      - hurt.1
+      - 166
+    - - character.raon.hurt
+      - main.edit-2026-12-24_20-03-51-6a99acb8
+      - hurt.down_right
+      - 2
+      - hurt.2
+      - 167
+    - - character.raon.hurt
+      - main.edit-2026-12-24_20-03-51-6a99acb8
+      - hurt.down_right
+      - 3
+      - hurt.3
+      - 167
+    - - character.raon.hurt
+      - main.edit-2026-12-24_20-03-51-6a99acb8
+      - hurt.down_right
+      - 4
+      - hurt.4
+      - 166
+    - - character.raon.hurt
+      - main.edit-2026-12-24_20-03-51-6a99acb8
+      - hurt.down_right
+      - 5
+      - hurt.5
+      - 167
     - - character.raon.idle
       - v1
       - idle.down_right
@@ -3150,6 +3203,14 @@ sprite_clips:
       - walk
       - down_right
       - true
+      - null
+    - - character.raon.hurt
+      - main.edit-2026-12-24_20-03-51-6a99acb8
+      - hurt.down_right
+      - 0
+      - hurt
+      - down_right
+      - false
       - null
     - - character.raon.idle
       - v1
@@ -5576,6 +5637,66 @@ sprite_frames:
       - 768
       - '256'
       - '603'
+    - - character.raon.hurt
+      - main.edit-2026-12-24_20-03-51-6a99acb8
+      - hurt.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '86'
+      - '252'
+    - - character.raon.hurt
+      - main.edit-2026-12-24_20-03-51-6a99acb8
+      - hurt.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '86'
+      - '252'
+    - - character.raon.hurt
+      - main.edit-2026-12-24_20-03-51-6a99acb8
+      - hurt.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '86'
+      - '252'
+    - - character.raon.hurt
+      - main.edit-2026-12-24_20-03-51-6a99acb8
+      - hurt.3
+      - 3
+      - 0
+      - 256
+      - 256
+      - 256
+      - '86'
+      - '252'
+    - - character.raon.hurt
+      - main.edit-2026-12-24_20-03-51-6a99acb8
+      - hurt.4
+      - 4
+      - 256
+      - 256
+      - 256
+      - 256
+      - '86'
+      - '252'
+    - - character.raon.hurt
+      - main.edit-2026-12-24_20-03-51-6a99acb8
+      - hurt.5
+      - 5
+      - 512
+      - 256
+      - 256
+      - 256
+      - '86'
+      - '252'
     - - character.raon.idle
       - v1
       - frame.0
@@ -7811,6 +7932,12 @@ sprite_markers:
       - 6
       - hit
       - 0
+    - - character.raon.hurt
+      - main.edit-2026-12-24_20-03-51-6a99acb8
+      - hurt.down_right
+      - 1
+      - hurtStart
+      - 0
 sprite_profiles:
   columns:
     - profile_id
@@ -8517,6 +8644,42 @@ sprite_sheet_versions:
       - ea1a1ec77ddc30e7d8901d574bb4a8b6dfe8a2a991da0e064f332e2a1a7885d6
       - 6
       - false
+    - - character.raon.hurt
+      - main.edit-2026-12-24_20-03-51-6a99acb8
+      - image.character.raon.hurt-main
+      - main-edit-2026-12-24_20-03-51-6a99acb8
+      - assets/characters/raon/animations/hurt/hurt-main.animation.json
+      - background: transparent
+        bodyReference:
+          frameId: hurt.0
+          headY: 8
+        columns: 3
+        description: 라온 롱소드 피격 main · r1 6프레임
+        expectedBinding: null
+        frame_order: row-major
+        loop: false
+        playback_fps: 6
+        referenceBodyHeight: 244
+        replaceBinding:
+        - raon
+        - battle
+        - hurt
+        rows: 2
+        schema_version: 1
+        sheetHistoryId: 2026-12-24_20-03-51-6a99acb8
+        source: minimax-h3-i2v-2026-12-24_09-41-01-12c54dfc-6fps-r1-256px
+        sourceFramesOneBased:
+        - 1
+        - 6
+        - 8
+        - 15
+        - 24
+        - 39
+        version: main
+      - 5155525bb6ec6a0434665ac8793bb0f13f6ce96d41b7c72307add7d6291bfcce
+      - eeda39534f1a8ee0d6cba04d4a02ecf552241bbf690720d558a530695f7e108f
+      - 6
+      - true
     - - character.raon.idle
       - v1
       - sprite.image.characters.raon.idle.v1
@@ -8926,6 +9089,14 @@ sprite_sheet_versions:
       - 6
       - true
 registrations:
+- image: original
+  managementId: image.character.raon.hurt-main
+  source:
+    operation: minimax-h3-i2v-2026-12-24_09-41-01-12c54dfc-6fps-r1-256px
+    path: baseline/npc/raon/character-raon-combat-side-768x768-v1.png
+    repository: slime-workflow
+    sheetHistoryId: 2026-12-24_20-03-51-6a99acb8
+  version: main
 - managementId: sprite.animation.characters.raon.attack.v1
   sheet:
   - character.raon.attack
@@ -8945,6 +9116,16 @@ registrations:
     reason: 전용 걷기 시트로 전환
     repository: slime-workflow
   version: v1
+- managementId: sprite.animation.characters.raon.hurt-main
+  sheet:
+  - character.raon.hurt
+  - main.edit-2026-12-24_20-03-51-6a99acb8
+  source:
+    operation: minimax-h3-i2v-2026-12-24_09-41-01-12c54dfc-6fps-r1-256px
+    path: baseline/npc/raon/character-raon-combat-side-768x768-v1.png
+    repository: slime-workflow
+    sheetHistoryId: 2026-12-24_20-03-51-6a99acb8
+  version: main
 - managementId: sprite.animation.characters.raon.idle.v1
   sheet:
   - character.raon.idle
