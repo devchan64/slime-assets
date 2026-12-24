@@ -8,6 +8,13 @@ image_versions:
     - image_height
     - published_path
   rows:
+    - - image.character.doyun.hurt-main
+      - main-edit-2026-12-24_19-51-26-d7764dc7
+      - assets/characters/doyun/animations/hurt/hurt-main.png
+      - c4872359ab0a9456fd2543bf637040831158127526af5dd47f92edbcc8c046e5
+      - 768
+      - 512
+      - /registered-assets/assets/characters/doyun/animations/hurt/hurt-main.png
     - - sprite.image.characters.doyun.attack.v1
       - v1
       - assets/characters/doyun/animations/attack/attack-v1.png
@@ -239,6 +246,16 @@ sprite_action_bindings:
       - attack.down_right
       - 6
       - '265'
+      - '1'
+      - null
+    - - doyun
+      - battle
+      - hurt
+      - character.doyun.hurt
+      - main.edit-2026-12-24_19-51-26-d7764dc7
+      - hurt.down_right
+      - 6
+      - '237'
       - '1'
       - null
     - - doyun
@@ -1299,6 +1316,42 @@ sprite_clip_frames:
       - attack.down_right
       - 11
       - frame.11
+      - 167
+    - - character.doyun.hurt
+      - main.edit-2026-12-24_19-51-26-d7764dc7
+      - hurt.down_right
+      - 0
+      - hurt.0
+      - 167
+    - - character.doyun.hurt
+      - main.edit-2026-12-24_19-51-26-d7764dc7
+      - hurt.down_right
+      - 1
+      - hurt.1
+      - 166
+    - - character.doyun.hurt
+      - main.edit-2026-12-24_19-51-26-d7764dc7
+      - hurt.down_right
+      - 2
+      - hurt.2
+      - 167
+    - - character.doyun.hurt
+      - main.edit-2026-12-24_19-51-26-d7764dc7
+      - hurt.down_right
+      - 3
+      - hurt.3
+      - 167
+    - - character.doyun.hurt
+      - main.edit-2026-12-24_19-51-26-d7764dc7
+      - hurt.down_right
+      - 4
+      - hurt.4
+      - 166
+    - - character.doyun.hurt
+      - main.edit-2026-12-24_19-51-26-d7764dc7
+      - hurt.down_right
+      - 5
+      - hurt.5
       - 167
     - - character.doyun.idle
       - v1
@@ -2788,6 +2841,14 @@ sprite_clips:
       - attack.down_right
       - 0
       - attack
+      - down_right
+      - false
+      - null
+    - - character.doyun.hurt
+      - main.edit-2026-12-24_19-51-26-d7764dc7
+      - hurt.down_right
+      - 0
+      - hurt
       - down_right
       - false
       - null
@@ -4632,6 +4693,66 @@ sprite_frames:
       - 384
       - '125'
       - '372'
+    - - character.doyun.hurt
+      - main.edit-2026-12-24_19-51-26-d7764dc7
+      - hurt.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '82'
+      - '252'
+    - - character.doyun.hurt
+      - main.edit-2026-12-24_19-51-26-d7764dc7
+      - hurt.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '82'
+      - '252'
+    - - character.doyun.hurt
+      - main.edit-2026-12-24_19-51-26-d7764dc7
+      - hurt.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '82'
+      - '252'
+    - - character.doyun.hurt
+      - main.edit-2026-12-24_19-51-26-d7764dc7
+      - hurt.3
+      - 3
+      - 0
+      - 256
+      - 256
+      - 256
+      - '82'
+      - '252'
+    - - character.doyun.hurt
+      - main.edit-2026-12-24_19-51-26-d7764dc7
+      - hurt.4
+      - 4
+      - 256
+      - 256
+      - 256
+      - 256
+      - '82'
+      - '252'
+    - - character.doyun.hurt
+      - main.edit-2026-12-24_19-51-26-d7764dc7
+      - hurt.5
+      - 5
+      - 512
+      - 256
+      - 256
+      - 256
+      - '82'
+      - '252'
     - - character.doyun.idle
       - v1
       - frame.0
@@ -6999,6 +7120,12 @@ sprite_markers:
       - 6
       - hit
       - 0
+    - - character.doyun.hurt
+      - main.edit-2026-12-24_19-51-26-d7764dc7
+      - hurt.down_right
+      - 1
+      - hurtStart
+      - 0
 sprite_profiles:
   columns:
     - profile_id
@@ -7542,6 +7669,42 @@ sprite_sheet_versions:
       - ea23fb221ffa29da8b2c8e158ed5bd438b8ef97f1f89bd05666c5d7daa2d2ed8
       - 6
       - true
+    - - character.doyun.hurt
+      - main.edit-2026-12-24_19-51-26-d7764dc7
+      - image.character.doyun.hurt-main
+      - main-edit-2026-12-24_19-51-26-d7764dc7
+      - assets/characters/doyun/animations/hurt/hurt-main.animation.json
+      - background: transparent
+        bodyReference:
+          frameId: hurt.0
+          headY: 15
+        columns: 3
+        description: 도윤 롱소드 피격 main · r1 6프레임
+        expectedBinding: null
+        frame_order: row-major
+        loop: false
+        playback_fps: 6
+        referenceBodyHeight: 237
+        replaceBinding:
+        - doyun
+        - battle
+        - hurt
+        rows: 2
+        schema_version: 1
+        sheetHistoryId: 2026-12-24_19-51-26-d7764dc7
+        source: minimax-h3-i2v-2026-12-24_09-41-00-d119ceba-6fps-r1-256px
+        sourceFramesOneBased:
+        - 1
+        - 9
+        - 13
+        - 23
+        - 27
+        - 39
+        version: main
+      - a792c2b4ea7264595366fd6dd972d113342c74515cc0bdfe4be7ab61c8a810e9
+      - 6d6807e49354ae285d0e63e9bcc78997f93397972fe115deede91e39f06fb98b
+      - 6
+      - true
     - - character.doyun.idle
       - v1
       - sprite.image.characters.doyun.idle.v1
@@ -7980,6 +8143,14 @@ sprite_sheet_versions:
       - 6
       - true
 registrations:
+- image: original
+  managementId: image.character.doyun.hurt-main
+  source:
+    operation: minimax-h3-i2v-2026-12-24_09-41-00-d119ceba-6fps-r1-256px
+    path: baseline/npc/doyun/character-doyun-longsword-eye-line-guard-v1.png
+    repository: slime-workflow
+    sheetHistoryId: 2026-12-24_19-51-26-d7764dc7
+  version: main
 - managementId: sprite.animation.characters.doyun.attack.v1
   sheet:
   - character.doyun.attack
@@ -7988,6 +8159,16 @@ registrations:
     repository: minimax-h3-i2v-2026-12-21_19-43-11-63d19374-6fps-r13-384px
     sheetHistoryId: 2026-12-22_08-34-15-08b1176c
   version: v1
+- managementId: sprite.animation.characters.doyun.hurt-main
+  sheet:
+  - character.doyun.hurt
+  - main.edit-2026-12-24_19-51-26-d7764dc7
+  source:
+    operation: minimax-h3-i2v-2026-12-24_09-41-00-d119ceba-6fps-r1-256px
+    path: baseline/npc/doyun/character-doyun-longsword-eye-line-guard-v1.png
+    repository: slime-workflow
+    sheetHistoryId: 2026-12-24_19-51-26-d7764dc7
+  version: main
 - managementId: sprite.animation.characters.doyun.idle.v1
   sheet:
   - character.doyun.idle
