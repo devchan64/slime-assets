@@ -130,6 +130,22 @@ class BuildingAnchorStoreTests(unittest.TestCase):
                 )
         connection.execute.assert_not_called()
 
+    def test_invalid_display_adjustments_precede_database_lock(self):
+        connection = MagicMock()
+        anchors = dict(anchorX=0, anchorY=16)
+        for change in (
+            dict(displayWidthAdjustment=1),
+            dict(displayHeightAdjustment=0, displayWidthAdjustment=1.5),
+            dict(displayHeightAdjustment=-139, displayWidthAdjustment=0),
+            dict(displayHeightAdjustment=0, displayWidthAdjustment=2049),
+        ):
+            request = dict(
+                requestId='size', expectedGeneration=3, expected=anchors, properties=anchors | change
+            )
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                save_building_anchor_values(connection, 'ward-tower-v1', request)
+        connection.execute.assert_not_called()
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -1,6 +1,10 @@
 """건물 앵커와 선택적 표시 크기 보정의 원장 계약."""
 
+import re
 from sys import float_info
+
+WARD_TOWER_ID = 'ward-tower-v1'
+TOWN_BUILDING_PATTERN = re.compile(r'town-[a-z0-9-]+-v[1-9][0-9]*')
 
 BUILDING_ANCHOR_FIELDS = frozenset(('anchorX', 'anchorY'))
 
@@ -17,6 +21,24 @@ BUILDING_SHADOW_PROPERTY_FIELDS = frozenset(BUILDING_SHADOW_DEFAULT_VALUES) | fr
 )
 
 BUILDING_DISPLAY_ADJUSTMENT_FIELDS = frozenset(('displayWidthAdjustment', 'displayHeightAdjustment'))
+
+
+def is_town_building_id(asset_id: object) -> bool:
+    return isinstance(asset_id, str) and TOWN_BUILDING_PATTERN.fullmatch(asset_id) is not None
+
+
+def validate_building_edit_properties(properties: dict) -> None:
+    """편집에서는 표시 크기를 생략해 기존 값을 유지하거나 너비와 높이를 함께 보낸다."""
+    validate_building_property_values(properties)
+    if not has_valid_building_anchors(properties):
+        raise ValueError('건물 앵커는 0~16 범위의 X·Y여야 합니다.')
+    supplied = BUILDING_DISPLAY_ADJUSTMENT_FIELDS.intersection(properties)
+    if supplied and supplied != BUILDING_DISPLAY_ADJUSTMENT_FIELDS:
+        raise ValueError('표시 너비와 높이 보정을 함께 지정하세요.')
+    for field in supplied:
+        value = properties[field]
+        if type(value) is not int or not -2048 <= value <= 2048:
+            raise ValueError('표시 크기 보정은 -2048~2048 범위의 정수여야 합니다.')
 
 
 def is_finite_building_number(value: object) -> bool:

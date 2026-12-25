@@ -2,21 +2,21 @@
 
 import hashlib
 import json
-import re
 from psycopg.types.json import Jsonb
 from asset_service.asset_edit_contracts import MANAGEMENT_GATEWAY_EDITOR, PENDING_SNAPSHOT_STATE
 from asset_service.content_building_properties import (
-    has_valid_building_anchors,
+    BUILDING_DISPLAY_ADJUSTMENT_FIELDS,
+    WARD_TOWER_ID,
+    is_town_building_id,
+    validate_building_edit_properties,
     validate_building_property_values,
     BUILDING_SHADOW_PROPERTY_FIELDS,
 )
 from asset_service.content_asset_store import ContentRevisionConflict
 
 
-def save_building_anchor_values(
-    current_database_connection, current_asset_identifier, current_request_payload
-):
-    if not re.fullmatch(r'(?:town-[a-z0-9-]+-v[1-9][0-9]*|ward-tower-v1)', current_asset_identifier):
+def validate_building_edit_request(current_asset_identifier, current_request_payload) -> str:
+    if current_asset_identifier != WARD_TOWER_ID and not is_town_building_id(current_asset_identifier):
         raise ValueError('건물 ID 오류')
     if not isinstance(current_request_payload, dict) or set(current_request_payload) != {
         'requestId',
@@ -32,29 +32,23 @@ def save_building_anchor_values(
         or type(current_request_payload['expectedGeneration']) is not int
     ):
         raise ValueError('요청 ID 또는 세대 오류')
-    for current_property_name in ('expected', 'properties'):
-        current_property_values = current_request_payload[current_property_name]
-        validate_building_property_values(current_property_values)
-        if (
-            not isinstance(current_property_values, dict)
-            or set(current_property_values) - BUILDING_SHADOW_PROPERTY_FIELDS
-            not in (
-                {'anchorX', 'anchorY'},
-                {'anchorX', 'anchorY', 'displayWidthAdjustment', 'displayHeightAdjustment'},
-            )
-            or not has_valid_building_anchors(current_property_values)
-            or any(
-                type(current_property_values[k]) is not int or not -2048 <= current_property_values[k] <= 2048
-                for k in ('displayWidthAdjustment', 'displayHeightAdjustment')
-                if k in current_property_values
-            )
-        ):
-            raise ValueError('건물 앵커는 0~16 범위의 X·Y여야 합니다.')
-    if current_asset_identifier == 'ward-tower-v1' and any(
-        current_request_payload['properties'].get(current_field_name, 0) < -138
-        for current_field_name in ('displayWidthAdjustment', 'displayHeightAdjustment')
+    validate_building_edit_properties(current_request_payload['expected'])
+    validate_building_edit_properties(current_request_payload['properties'])
+    if current_asset_identifier == WARD_TOWER_ID and any(
+        current_request_payload['properties'].get(field, 0) < -138
+        for field in BUILDING_DISPLAY_ADJUSTMENT_FIELDS
     ):
         raise ValueError('결계탑 크기 보정은 -138px 이상이어야 합니다.')
+    return current_request_identifier
+
+
+def save_building_anchor_values(
+    current_database_connection, current_asset_identifier, current_request_payload
+):
+    """세대 잠금 후 기존 영수증을 먼저 확인해 재시도 시 중복 저장을 막는다."""
+    current_request_identifier = validate_building_edit_request(
+        current_asset_identifier, current_request_payload
+    )
     current_request_hash = hashlib.sha256(
         json.dumps(
             {'asset': current_asset_identifier, 'request': current_request_payload},

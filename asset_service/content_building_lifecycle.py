@@ -2,13 +2,13 @@
 
 import hashlib
 import json
-import re
 
 from psycopg.types.json import Jsonb
 from asset_service.asset_edit_contracts import MANAGEMENT_GATEWAY_EDITOR, PENDING_SNAPSHOT_STATE
 from asset_service.content_asset_store import ContentRevisionConflict
 from asset_service.content_building_properties import (
     BUILDING_ANCHOR_FIELDS,
+    is_town_building_id,
     decode_building_property_record,
     has_valid_building_anchors,
 )
@@ -27,11 +27,10 @@ RETIRE_BUILDING_ACTION = 'retire'
 def validate_building_lifecycle_request(
     current_asset_identifier, current_request_payload, current_action_name
 ):
-    if (
-        current_action_name not in (REGISTER_BUILDING_ACTION, RETIRE_BUILDING_ACTION)
-        or not isinstance(current_asset_identifier, str)
-        or not re.fullmatch(r'town-[a-z0-9-]+-v[1-9][0-9]*', current_asset_identifier)
-    ):
+    if current_action_name not in (
+        REGISTER_BUILDING_ACTION,
+        RETIRE_BUILDING_ACTION,
+    ) or not is_town_building_id(current_asset_identifier):
         raise ValueError('건물 ID 또는 명령 오류. 공용 결계탑은 등록·폐기할 수 없습니다.')
     current_required_fields = {'requestId', 'expectedGeneration'} | (
         {'properties'} if current_action_name == REGISTER_BUILDING_ACTION else set()
