@@ -42,6 +42,25 @@ class LedgerStartupSyncTests(unittest.TestCase):
         with current_test_case.open_runtime_connection() as current_database_connection:
             return synchronize_ledger_bundle(current_database_connection, current_seed_bundle or current_test_case.current_seed_bundle, lambda: None)
 
+    def test_map_identifier_swap_is_atomic_and_repeatable(self):
+        documents = self.current_seed_bundle['maps']['documents']
+        first, second = 'map_names/alpha.yaml', 'map_names/beta.yaml'
+        documents[first] = {'managementId': 'map.alpha', 'data': {'name': 'A'}}
+        documents[second] = {'managementId': 'map.beta', 'data': {'name': 'B'}}
+        self.execute_startup_sync()
+        documents[first], documents[second] = documents[second], documents[first]
+        result = self.execute_startup_sync()
+        self.assertEqual(result['changes'], ['map:' + first, 'map:' + second])
+        self.assertEqual(self.execute_startup_sync()['changes'], [])
+        with self.open_runtime_connection() as connection:
+            rows = connection.execute(
+                'SELECT document_path,management_id,document_revision FROM content.map_documents'
+            ).fetchall()
+        by_path = {row['document_path']: row for row in rows}
+        for path in (first, second):
+            self.assertEqual(by_path[path]['management_id'], documents[path]['managementId'])
+            self.assertEqual(by_path[path]['document_revision'], result['generation'])
+
     def test_initial_repeat_update_and_revert(current_test_case):
         current_first_result = current_test_case.execute_startup_sync()
         current_test_case.assertEqual(current_first_result['generation'], 2)

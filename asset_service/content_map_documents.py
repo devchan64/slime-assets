@@ -484,7 +484,16 @@ def split_map_document_records(current_document_path, current_document_record, c
     )
 
 
-def insert_map_document_records(current_database_connection, current_document_path, current_document_record):
+def delete_map_document_records(connection, path):
+    """호출자의 트랜잭션에서 하위 행부터 제거한다. 같은 경로의 팔레트는 재삽입 후에도 유지한다."""
+    connection.execute('DELETE FROM content.map_grid_cells WHERE document_path=%s', (path,))
+    connection.execute('DELETE FROM content.map_object_records WHERE document_path=%s', (path,))
+    connection.execute('DELETE FROM content.map_documents WHERE document_path=%s', (path,))
+
+
+def insert_map_document_records(
+    current_database_connection, current_document_path, current_document_record, *, revision=1
+):
     current_footprint_sizes = {}
     if current_document_path.startswith(BATTLEFIELD_DOCUMENT_PREFIX):
         current_footprint_sizes = {
@@ -513,10 +522,11 @@ def insert_map_document_records(current_database_connection, current_document_pa
         ):
             raise ValueError('폐기된 빌보드는 배치할 수 없습니다: ' + current_object_record[2])
     current_database_connection.execute(
-        'INSERT INTO content.map_documents VALUES(%s,%s,1,%s,%s,%s)',
+        'INSERT INTO content.map_documents VALUES(%s,%s,%s,%s,%s,%s)',
         (
             current_document_path,
             current_document_record['managementId'],
+            revision,
             Jsonb(current_metadata_record),
             Jsonb(current_grid_formats),
             current_object_present,

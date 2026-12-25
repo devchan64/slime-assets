@@ -17,6 +17,7 @@ from asset_service.content_asset_store import ContentRevisionConflict
 from asset_service.content_effect_assets import seed_effect_asset_records, hash_effect_asset_document
 from asset_service.content_map_documents import (
     validate_map_identifiers,
+    delete_map_document_records,
     insert_map_document_records,
     read_map_document_records,
 )
@@ -264,48 +265,34 @@ def synchronize_billboard_records(current_database_connection, current_billboard
 def synchronize_map_documents(
     current_database_connection, current_desired_documents, current_generation_record
 ):
-    current_change_records = []
-    current_existing_documents = {
-        current_document_record['document_path']: current_document_record['document_revision']
-        for current_document_record in current_database_connection.execute(
+    """경로 이동과 관리 ID 교환을 위해 변경 대상의 기존 ID를 모두 해제한 뒤 삽입한다."""
+    revisions = {
+        row['document_path']: row['document_revision']
+        for row in current_database_connection.execute(
             'SELECT document_path,document_revision FROM content.map_documents'
         ).fetchall()
     }
-    for current_document_path in sorted(set(current_existing_documents) | set(current_desired_documents)):
-        current_document_exists = current_document_path in current_existing_documents
-        if (
-            current_document_exists
-            and current_document_path in current_desired_documents
-            and read_map_document_records(current_database_connection, current_document_path)
-            == current_desired_documents[current_document_path]
-        ):
-            continue
-        if current_document_exists:
-            for current_table_name in ('map_grid_cells', 'map_object_records', 'map_documents'):
-                current_database_connection.execute(
-                    sql.SQL('DELETE FROM content.{} WHERE document_path=%s').format(
-                        sql.Identifier(current_table_name)
-                    ),
-                    (current_document_path,),
-                )
-        if current_document_path in current_desired_documents:
+    changed_paths = []
+    for path in sorted(revisions.keys() | current_desired_documents.keys()):
+        if path in revisions and path in current_desired_documents:
+            if (
+                read_map_document_records(current_database_connection, path)
+                == current_desired_documents[path]
+            ):
+                continue
+        changed_paths.append(path)
+
+    for path in changed_paths:
+        if path in revisions:
+            delete_map_document_records(current_database_connection, path)
+    next_generation = current_generation_record['current_generation'] + 1
+    for path in changed_paths:
+        if path in current_desired_documents:
+            revision = max(revisions.get(path, 0) + 1, next_generation)
             insert_map_document_records(
-                current_database_connection,
-                current_document_path,
-                current_desired_documents[current_document_path],
+                current_database_connection, path, current_desired_documents[path], revision=revision
             )
-            current_database_connection.execute(
-                'UPDATE content.map_documents SET document_revision=%s WHERE document_path=%s',
-                (
-                    max(
-                        current_existing_documents.get(current_document_path, 0) + 1,
-                        current_generation_record['current_generation'] + 1,
-                    ),
-                    current_document_path,
-                ),
-            )
-        current_change_records.append(MAP_CHANGE_PREFIX + current_document_path)
-    return current_change_records
+    return [MAP_CHANGE_PREFIX + path for path in changed_paths]
 
 
 def retire_unlisted_billboards(current_database_connection, current_billboard_bundle):

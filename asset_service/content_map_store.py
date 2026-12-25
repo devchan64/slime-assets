@@ -8,6 +8,7 @@ from asset_service.asset_edit_contracts import MANAGEMENT_GATEWAY_EDITOR, PENDIN
 from asset_service.palette_store import reconcile_palette_edit, validate_palette_map_change
 from asset_service.content_asset_store import ContentRevisionConflict
 from asset_service.content_map_documents import (
+    delete_map_document_records,
     insert_map_document_records,
     read_map_document_records,
     split_map_document_records,
@@ -199,21 +200,12 @@ def write_map_changes(
     current_database_connection, current_after_records, current_revision_records, current_palette_edits
 ):
     for current_document_path, current_document_record in current_after_records.items():
-        current_database_connection.execute(
-            'DELETE FROM content.map_grid_cells WHERE document_path=%s', (current_document_path,)
-        )
-        current_database_connection.execute(
-            'DELETE FROM content.map_object_records WHERE document_path=%s', (current_document_path,)
-        )
-        current_database_connection.execute(
-            'DELETE FROM content.map_documents WHERE document_path=%s', (current_document_path,)
-        )
+        delete_map_document_records(current_database_connection, current_document_path)
         insert_map_document_records(
-            current_database_connection, current_document_path, current_document_record
-        )
-        current_database_connection.execute(
-            'UPDATE content.map_documents SET document_revision=%s WHERE document_path=%s',
-            (current_revision_records[current_document_path], current_document_path),
+            current_database_connection,
+            current_document_path,
+            current_document_record,
+            revision=current_revision_records[current_document_path],
         )
     for current_document_path, current_edit_record in current_palette_edits.items():
         current_database_connection.execute(
