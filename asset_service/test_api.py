@@ -222,6 +222,16 @@ class AssetServiceApiTests(unittest.TestCase):
             completion['manifestHash'] = 'b' * 64
             self.assertEqual(client.post(path + '/complete', json=completion).status_code, 409)
 
+    def test_origin_validation_preserves_local_clients(self):
+        with self.open_asset_test_client() as client:
+            path = '/internal/v1/content/types'
+            for origin in ('http://localhost', 'https://localhost/'):
+                with self.subTest(origin=origin):
+                    self.assertEqual(client.get(path, headers={'Origin': origin}).status_code, 200)
+            for origin in ('https://[', 'http://localhost/other', 'https://localhost?query=1'):
+                with self.subTest(origin=origin):
+                    self.assertEqual(client.get(path, headers={'Origin': origin}).status_code, 403)
+
     def test_auth_host_origin_and_size_rejected(current_test_case):
         with current_test_case.open_asset_test_client() as current_api_client:
             current_route_path='/internal/v1/content/types'

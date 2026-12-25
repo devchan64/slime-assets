@@ -154,6 +154,23 @@ class AssetRequestSizeLimit:
         await self.current_service_application(scope, receive_buffered_request, send)
 
 
+def matches_asset_origin(origin: str, host: str | None) -> bool:
+    """파싱할 수 없는 Origin도 허용 범위 밖의 출처와 동일하게 처리한다."""
+    try:
+        parts = urlsplit(origin)
+    except ValueError:
+        return False
+    return (
+        parts.scheme in ('http', 'https')
+        and parts.netloc == host
+        and not parts.username
+        and not parts.password
+        and parts.path in ('', '/')
+        and not parts.query
+        and not parts.fragment
+    )
+
+
 async def validate_asset_json(request: Request) -> None:
     """인증 후 원문을 검사해 FastAPI의 객체 변환에서 사라진 중복 키도 쓰기 전에 거부한다."""
     if request.scope['route'].body_field is not None:
@@ -217,19 +234,9 @@ def create_asset_service(current_connection_factory=None, current_ledger_root=No
             current_expected_value = 'Bearer ' + current_http_request.app.state.current_service_secret
             if not hmac.compare_digest(current_authorization_value.encode(), current_expected_value.encode()):
                 raise HTTPException(status_code=401, detail='에셋 관리 서비스 인증이 필요합니다.')
-        current_origin_value = current_http_request.headers.get('origin')
-        if current_origin_value:
-            current_origin_parts = urlsplit(current_origin_value)
-            if (
-                current_origin_parts.scheme not in ('http', 'https')
-                or current_origin_parts.netloc != current_http_request.headers.get('host')
-                or current_origin_parts.username
-                or current_origin_parts.password
-                or current_origin_parts.path not in ('', '/')
-                or current_origin_parts.query
-                or current_origin_parts.fragment
-            ):
-                raise HTTPException(status_code=403, detail='허용되지 않은 Origin입니다.')
+        origin = current_http_request.headers.get('origin')
+        if origin and not matches_asset_origin(origin, current_http_request.headers.get('host')):
+            raise HTTPException(status_code=403, detail='허용되지 않은 Origin입니다.')
 
     current_service_application = FastAPI(
         title='SLIME asset management',
