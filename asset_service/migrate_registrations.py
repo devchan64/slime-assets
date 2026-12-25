@@ -1,33 +1,60 @@
 """기존 등록 문서를 검사하고 모든 소유자 원장을 임시 디렉터리에서 복원 검증한다."""
+
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from asset_service.ledger_yaml import load_yaml
-from asset_service.registrations import TABLE, attach_sections, read_catalog, split_entries, validate_entries
+from asset_service.ledger_yaml import ASSET_MANIFEST_PATH, LEDGER_MANIFEST_NAME, load_yaml
+from asset_service.registrations import (
+    TABLE,
+    IMAGE_VERSION_TABLE,
+    is_retired_registration,
+    attach_sections,
+    read_catalog,
+    split_entries,
+    validate_entries,
+)
 from asset_service.table_ledger import build_ledger_manifest, read_ledger_manifest
 from asset_service.ledger_publisher import ledger_file_hashes, verify_ledger_tree
 
 
+LEGACY_REGISTRY_VERSION = 1
+SPRITE_TABLE_PREFIX = 'sprite_'
+PENDING_SPRITE_FILES = ('sprite-ready.json', 'sprite-update-pending.json')
+BACKGROUND_CATALOG_PATH = 'assets/audio/map-bgm.yaml'
+
+
 def migrate_entries(root, raw):
     source = load_yaml(raw)
-    if set(source) != {'schema_version','assets'} or source['schema_version'] != 1:
+    if (
+        not isinstance(source, dict)
+        or set(source) != {'schema_version', 'assets'}
+        or type(source['schema_version']) is not int
+        or source['schema_version'] != LEGACY_REGISTRY_VERSION
+        or not isinstance(source['assets'], list)
+    ):
         raise ValueError('등록부 문서 형식 오류')
     entries = validate_entries(source['assets'])
-    paths = {entry['path']:entry for entry in entries}
+    paths = {entry['path']: entry for entry in entries}
     for entry in entries:
         provenance = entry['source']
         path = provenance.get('path', '')
         if isinstance(path, str) and path.startswith('/home/') and '/.codex/generated_images/' in path:
             provenance['original_path_sha256'] = sha256(path.encode()).hexdigest()
             provenance['path'] = 'generated_images/' + path.split('/.codex/generated_images/')[1]
-    bgm = paths['assets/audio/map-bgm.yaml']
+    if BACKGROUND_CATALOG_PATH not in paths:
+        raise ValueError('배경음 카탈로그 등록 누락')
+    bgm = paths[BACKGROUND_CATALOG_PATH]
     catalog = (root / bgm['path']).read_bytes()
     for variants in load_yaml(catalog)['maps'].values():
         for track in variants.values():
             reference = paths[track['path']]
-            if (reference['managementId'] != track['management_id'] or reference['version'] != track['version']
-                    or reference['sha256'] != track['sha256'] or sha256((root / track['path']).read_bytes()).hexdigest() != track['sha256']):
+            if (
+                reference['managementId'] != track['management_id']
+                or reference['version'] != track['version']
+                or reference['sha256'] != track['sha256']
+                or sha256((root / track['path']).read_bytes()).hexdigest() != track['sha256']
+            ):
                 raise ValueError('배경음 트랙 등록 불일치')
     if bgm['sha256'] != sha256(catalog).hexdigest():
         bgm['source']['previous_catalog_sha256'] = bgm['sha256']
@@ -35,34 +62,44 @@ def migrate_entries(root, raw):
     return sorted(entries, key=lambda entry: (entry['managementId'], entry['version']))
 
 
-def prepare_conversion(root, entries, tables, target):
-    from asset_service.animation_projection import project_ledger
-    old = root / 'ledger'
-    manifest = load_yaml((old / 'manifest.yaml').read_bytes())
+def read_conversion_baseline(old):
+    """구 스키마를 읽은 시점의 바이트로 기준을 고정해 이후 파일 교체를 감지한다."""
+    manifest_bytes = (old / LEDGER_MANIFEST_NAME).read_bytes()
+    manifest = load_yaml(manifest_bytes)
+    if not isinstance(manifest, dict) or not isinstance(manifest.get('tables'), dict):
+        raise ValueError('이관 원장 매니페스트 형식 오류')
     descriptors = manifest['tables']
     if TABLE in descriptors:
         raise ValueError('이미 이관한 원장입니다.')
     for name in descriptors:
-        if name.startswith('sprite_') or name == 'image_versions':
+        if name.startswith(SPRITE_TABLE_PREFIX) or name == IMAGE_VERSION_TABLE:
             descriptors[name]['files'].update(manifest['actors'])
-    originals = {path:digest for item in descriptors.values() for path,digest in item['files'].items()}
-    originals['manifest.yaml'] = sha256((old / 'manifest.yaml').read_bytes()).hexdigest()
+    originals = {path: digest for item in descriptors.values() for path, digest in item['files'].items()}
+    originals[LEDGER_MANIFEST_NAME] = sha256(manifest_bytes).hexdigest()
     verify_ledger_tree(old, originals)
+    return descriptors, originals
+
+
+def prepare_conversion(root, entries, tables, target):
+    from asset_service.animation_projection import project_ledger
+
+    old = root / 'ledger'
+    descriptors, originals = read_conversion_baseline(old)
     rows = split_entries(entries, tables)
     files = {}
     attach_sections(old, descriptors, files, rows)
-    files['manifest.yaml'] = build_ledger_manifest(descriptors)
+    files[LEDGER_MANIFEST_NAME] = build_ledger_manifest(descriptors)
     for name in ledger_file_hashes(descriptors):
         output = target / 'ledger' / name
         output.parent.mkdir(exist_ok=True, parents=True)
         output.write_bytes(files[name] if name in files else (old / name).read_bytes())
-    verify_ledger_tree(target/'ledger', ledger_file_hashes(read_ledger_manifest(target/'ledger')))
+    verify_ledger_tree(target / 'ledger', ledger_file_hashes(read_ledger_manifest(target / 'ledger')))
     if read_catalog(target)['assets'] != entries:
         raise ValueError('등록부 원장 전수 비교 실패')
-    animations = project_ledger(target/'ledger')
+    animations = project_ledger(target / 'ledger')
     for entry in entries:
         path = entry['path']
-        if entry['source'].get('lifecycle_status') == 'retired':
+        if is_retired_registration(entry):
             continue
         if path in animations:
             if entry['sha256'] not in animations[path]:
@@ -77,35 +114,44 @@ def convert(root, path, connect):
     from asset_service.ledger_publisher import lock_asset_ledger, exchange_ledger_directories
     from asset_service.registration_store import reference_tables
     from asset_service.table_ledger import read_public_table
+
     with lock_asset_ledger(root) as lock, TemporaryDirectory(dir=lock) as temp, connect() as conn:
         conn.execute('SET TRANSACTION ISOLATION LEVEL SERIALIZABLE')
-        state = conn.execute('SELECT published_hash, EXISTS(SELECT FROM content.ledger_changes) AS pending '
-                             'FROM content.ledger_sync_state WHERE singleton FOR UPDATE').fetchone()
+        state = conn.execute(
+            'SELECT published_hash, EXISTS(SELECT FROM content.ledger_changes) AS pending '
+            'FROM content.ledger_sync_state WHERE singleton FOR UPDATE'
+        ).fetchone()
         tables = reference_tables(conn)
-        if tables[TABLE] or state['pending'] or any((lock / name).exists() for name in ('sprite-ready.json','sprite-update-pending.json')):
+        if tables[TABLE] or state['pending'] or any((lock / name).exists() for name in PENDING_SPRITE_FILES):
             raise ValueError('원장 변경 또는 이전 이관 내역 확인 필요')
         raw = path.read_bytes()
         entries = migrate_entries(root, raw)
         target = Path(temp)
         originals, rows = prepare_conversion(root, entries, tables, target)
-        if originals['manifest.yaml'] != state['published_hash']:
+        if originals[LEDGER_MANIFEST_NAME] != state['published_hash']:
             raise ValueError('발행 원장 불일치')
-        apply_table_changes(conn, tables, {**tables, TABLE:rows})
+        apply_table_changes(conn, tables, {**tables, TABLE: rows})
         if read_public_table(conn, TABLE) != rows:
             raise ValueError('등록 DB 전수 대조 실패')
-        conn.execute('DELETE FROM content.ledger_changes WHERE transaction_id=pg_current_xact_id() AND table_name=%s', (TABLE,))
-        digest = sha256((target/'ledger/manifest.yaml').read_bytes()).hexdigest()
-        conn.execute('UPDATE content.ledger_sync_state SET published_hash=%s,last_error=NULL WHERE singleton', (digest,))
-        verify_ledger_tree(root/'ledger', originals)
+        conn.execute(
+            'DELETE FROM content.ledger_changes WHERE transaction_id=pg_current_xact_id() AND table_name=%s',
+            (TABLE,),
+        )
+        digest = sha256((target / ASSET_MANIFEST_PATH).read_bytes()).hexdigest()
+        conn.execute(
+            'UPDATE content.ledger_sync_state SET published_hash=%s,last_error=NULL WHERE singleton',
+            (digest,),
+        )
+        verify_ledger_tree(root / 'ledger', originals)
         if raw != path.read_bytes():
             raise ValueError('이관 중 등록부 변경')
-        exchange_ledger_directories(target/'ledger', root/'ledger')
+        exchange_ledger_directories(target / 'ledger', root / 'ledger')
         try:
             if read_catalog(root)['assets'] != entries:
                 raise ValueError('발행 후 등록 정보 불일치')
             conn.commit()
         except BaseException:
-            exchange_ledger_directories(target/'ledger', root/'ledger')
+            exchange_ledger_directories(target / 'ledger', root / 'ledger')
             raise
         if raw != path.read_bytes():
             raise ValueError('원본 변경으로 삭제 중단')
