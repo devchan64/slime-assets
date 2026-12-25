@@ -1,7 +1,26 @@
 """원장의 정규화된 행에서 애니메이션을 복원한다. 외부 도구에서도 PyYAML로 같은 형식을 읽는다."""
+
 import hashlib
 import json
 from itertools import product
+
+IMAGE_VERSION_TABLE = 'image_versions'
+SPRITE_SHEET_TABLE = 'sprite_sheet_versions'
+EFFECT_ASSET_TABLE = 'effect_assets'
+ANIMATION_DOCUMENT_SUFFIX = '.animation.json'
+ANIMATION_ASSET_PREFIX = 'assets/'
+EFFECT_LEDGER_FILENAME = EFFECT_ASSET_TABLE + '.yaml'
+
+
+def validate_animation_path(path):
+    if (
+        not isinstance(path, str)
+        or not path.startswith(ANIMATION_ASSET_PREFIX)
+        or not path.endswith(ANIMATION_DOCUMENT_SUFFIX)
+        or any(part in ('', '.', '..') for part in path.split('/'))
+        or '\\' in path
+    ):
+        raise ValueError('애니메이션 경로 오류')
 
 
 def animation_bytes(data):
@@ -9,37 +28,55 @@ def animation_bytes(data):
 
 
 def canonical_animation(data):
-    return json.dumps(data, sort_keys=True, ensure_ascii=False, allow_nan=False, separators=(',', ':')).encode()
+    return json.dumps(
+        data, sort_keys=True, ensure_ascii=False, allow_nan=False, separators=(',', ':')
+    ).encode()
 
 
 def restore_animation(tables, sheet):
     def rows(name, key, order=3):
-        return sorted((row for row in tables[name].values() if row[:len(key)] == key), key=lambda row: row[order])
+        return sorted(
+            (row for row in tables[name].values() if row[: len(key)] == key), key=lambda row: row[order]
+        )
 
     key = sheet[:2]
-    image = tables['image_versions'][tuple(sheet[2:4])]
+    image = tables[IMAGE_VERSION_TABLE][tuple(sheet[2:4])]
     size = dict(width=image[4], height=image[5])
     frames = rows('sprite_frames', key)
     clips = rows('sprite_clips', key)
-    sequences = {clip[2]: [dict(frameId=row[4], durationMs=row[5])
-                           for row in rows('sprite_clip_frames', clip[:3])] for clip in clips}
+    sequences = {
+        clip[2]: [dict(frameId=row[4], durationMs=row[5]) for row in rows('sprite_clip_frames', clip[:3])]
+        for clip in clips
+    }
     markers = [dict(clipId=row[2], frameIndex=row[3], type=row[4]) for row in rows('sprite_markers', key, 5)]
     # 기존 잠금 해시에는 JSON 속성 순서와 정수 좌표의 소수점 표기까지 반영되어 있다.
     for decimal_x, decimal_y, late_fps, late_frames in product((False, True), repeat=4):
+
         def coordinate(value, decimals):
             return float(value) if decimals or '.' in value else int(value)
+
         result = dict(animationId=sheet[0], version=sheet[1])
         if 'sheetHistoryId' in sheet[5]:
             history = sheet[5]['sheetHistoryId']
             label = sheet[1].split('.edit-')[0]
-            if label not in ('main', 'v1') or sheet[1] != label + '.edit-' + history or sheet[3] != label + '-edit-' + history:
+            if (
+                label not in ('main', 'v1')
+                or sheet[1] != label + '.edit-' + history
+                or sheet[3] != label + '-edit-' + history
+            ):
                 raise ValueError('시트 이력 불일치 ' + sheet[4])
             result.update(version=label, historyId=history)
         if sheet[8] is not None and not late_fps:
             result['fps'] = sheet[8]
         result['sheet'] = size
-        result['frames'] = [dict(frameId=row[2], rect=dict(x=row[4], y=row[5], width=row[6], height=row[7]),
-                                 anchor=dict(x=coordinate(row[8], decimal_x), y=coordinate(row[9], decimal_y))) for row in frames]
+        result['frames'] = [
+            dict(
+                frameId=row[2],
+                rect=dict(x=row[4], y=row[5], width=row[6], height=row[7]),
+                anchor=dict(x=coordinate(row[8], decimal_x), y=coordinate(row[9], decimal_y)),
+            )
+            for row in frames
+        ]
         if sheet[8] is not None and late_fps:
             result['fps'] = sheet[8]
         result['clips'] = []
@@ -61,12 +98,14 @@ def restore_animation(tables, sheet):
 def effect_bytes(data):
     # JSONB가 객체 키를 재정렬해도 기존 등록 해시를 재현한다.
     order = 'animationId version fps sheet frameId rect anchor x y width height clipId action direction frames durationMs loop nextClipId clips markers frameIndex type'.split()
+
     def ordered(value):
         if isinstance(value, list):
             return list(map(ordered, value))
         if isinstance(value, dict):
             return {key: ordered(value[key]) for key in sorted(value, key=order.index)}
         return value
+
     return animation_bytes(ordered(data))
 
 
@@ -76,6 +115,7 @@ def project_ledger(root):
     else:
         from runpy import run_path
         from pathlib import Path
+
         yaml_helpers = run_path(str(Path(__file__).with_name('ledger_yaml.py')))
         load_yaml = yaml_helpers['load_yaml']
         read_verified_manifest = yaml_helpers['read_verified_manifest']
@@ -89,24 +129,31 @@ def project_ledger(root):
         if hashlib.sha256(raw).hexdigest() != digest:
             raise ValueError('원장 손상 ' + name)
         return load_yaml(raw)
+
     shared_images = {}
-    for name, digest in manifest['tables']['image_versions']['files'].items():
+    for name, digest in manifest['tables'][IMAGE_VERSION_TABLE]['files'].items():
         for row in checked(name, digest)['rows']:
             shared_images[tuple(row[:2])] = row
     result = {}
     for name, digest in manifest['actors'].items():
         document = checked(name, digest)
-        tables = {key: {i: row for i, row in enumerate(table['rows'])} for key, table in document.items() if key != 'registrations'}
-        tables['image_versions'] = shared_images | {tuple(row[:2]): row for row in document['image_versions']['rows']}
-        for sheet in document['sprite_sheet_versions']['rows']:
+        tables = {
+            key: {i: row for i, row in enumerate(table['rows'])}
+            for key, table in document.items()
+            if key != 'registrations'
+        }
+        tables[IMAGE_VERSION_TABLE] = shared_images | {
+            tuple(row[:2]): row for row in document[IMAGE_VERSION_TABLE]['rows']
+        }
+        for sheet in document[SPRITE_SHEET_TABLE]['rows']:
             path = sheet[4]
-            if not path.startswith('assets/') or '..' in path.split('/') or not path.endswith('.animation.json'):
-                raise ValueError('애니메이션 경로 오류')
+            validate_animation_path(path)
             result.setdefault(path, {})[sheet[6]] = restore_animation(tables, sheet).decode()
-    name = 'effect_assets.yaml'
-    effects = checked(name, manifest['tables']['effect_assets']['files'][name])
+    name = EFFECT_LEDGER_FILENAME
+    effects = checked(name, manifest['tables'][EFFECT_ASSET_TABLE]['files'][name])
     for _, effect in effects['rows']:
         if 'animation' in effect:
+            validate_animation_path(effect['animation'])
             raw = effect_bytes(effect['animationData'])
             result[effect['animation']] = {hashlib.sha256(raw).hexdigest(): raw.decode()}
     return result
@@ -114,4 +161,5 @@ def project_ledger(root):
 
 if __name__ == '__main__':
     from pathlib import Path
+
     print(json.dumps(project_ledger(Path(__file__).resolve().parents[1] / 'ledger'), ensure_ascii=False))

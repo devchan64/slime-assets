@@ -5,19 +5,18 @@ import json
 from pathlib import Path, PurePosixPath
 import re
 
+from asset_service.animation_projection import (
+    IMAGE_VERSION_TABLE, SPRITE_SHEET_TABLE, EFFECT_ASSET_TABLE, ANIMATION_DOCUMENT_SUFFIX,
+)
 from asset_service.asset_edit_contracts import BILLBOARD_VERSION_PREFIX, billboard_image_path
 from asset_service.ledger_yaml import LEDGER_MANIFEST_NAME, dump_yaml, load_yaml, read_verified_manifest
 
 TABLE = 'asset_registrations'
-IMAGE_VERSION_TABLE = 'image_versions'
-SPRITE_SHEET_TABLE = 'sprite_sheet_versions'
 SPRITE_PROFILE_TABLE = 'sprite_profiles'
-EFFECT_ASSET_TABLE = 'effect_assets'
 MAP_DOCUMENT_TABLE = 'map_documents'
 RETIRED_REGISTRATION_STATUS = 'retired'
 IMAGE_WITH_DIMENSIONS = 'dimensions'
 ORIGINAL_IMAGE_REFERENCE = 'original'
-ANIMATION_DOCUMENT_SUFFIX = '.animation.json'
 CATALOG = re.compile(r'catalog/[a-z][a-z0-9_-]*\.yaml')
 SECTION = b'registrations:\n'
 REQUIRED = {'managementId', 'version', 'path', 'sha256', 'source'}
