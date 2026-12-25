@@ -2,7 +2,7 @@
 from database.migrate import ASSET_STAGE_VARIABLE, ASSET_LOCAL_STAGE, ASSET_LOCAL_HOST, ASSET_HOST_VARIABLE
 from asset_service.ledger_json import load_ledger_json
 from asset_service.ledger_yaml import is_ledger_digest
-from asset_service.local_asset_paths import ASSET_ENVIRONMENT_PATH
+from asset_service.local_environment import load_local_environment
 from asset_service.registrations import (
     EFFECT_ASSET_TABLE, IMAGE_VERSION_TABLE, MAP_DOCUMENT_TABLE, SPRITE_PROFILE_TABLE, SPRITE_SHEET_TABLE,
     TABLE, expand_entries, split_entries, validate_entries,
@@ -140,14 +140,13 @@ def save_local_changes():
     import os
     from pathlib import Path
     import sys
-    from dotenv import load_dotenv
     from asset_service.connection import open_asset_service_connection
     from asset_service.ledger_publisher import export_committed_tables
 
     root = Path(__file__).resolve().parents[1]
     if Path.cwd() != root:
         raise ValueError('에셋 서비스 작업 경로 오류')
-    load_dotenv(root / ASSET_ENVIRONMENT_PATH)
+    load_local_environment(root)
     if (
         os.environ.get(ASSET_STAGE_VARIABLE, ASSET_LOCAL_STAGE) != ASSET_LOCAL_STAGE
         or os.environ.get(ASSET_HOST_VARIABLE) != ASSET_LOCAL_HOST

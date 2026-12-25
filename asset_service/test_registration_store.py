@@ -123,7 +123,7 @@ class LocalRegistrationInputTests(unittest.TestCase):
             with (
                 self.subTest(raw=raw),
                 patch.object(Path, 'cwd', return_value=root),
-                patch('dotenv.load_dotenv'),
+                patch.object(store, 'load_local_environment'),
                 patch.dict('os.environ', environment),
                 patch('sys.stdin', StringIO(raw)),
                 patch('sys.stderr', new_callable=StringIO) as errors,

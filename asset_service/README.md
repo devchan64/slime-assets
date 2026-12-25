@@ -146,7 +146,7 @@ API는 전경 실행하며 Ctrl+C로 이번 실행의 API만 종료한다. 시�
 
 의존성 설치기는 `.local/venvs/asset-service`에 전용 가상환경을 만들고 기존 requirements를 설치한다. 실행기는 기본으로 이 환경을 사용하므로 activate가 필요 없다. 시스템 Python과 다른 저장소 환경은 변경하지 않는다. 설치 실패 로그는 `.local/logs/asset-service/install-*.log`에서 확인한다. Ubuntu에서 venv 지원이 없으면 선택한 Python 버전에 맞는 venv 패키지를 먼저 설치한다.
 
-실행 설정은 `.local/asset-service.env`에서 읽는다. 파일에는 비밀값 대신 계정·접속 정보·비밀 파일 경로만 작성한다. 파일 값이 셸 환경변수보다 우선하며 다른 파일은 `ASSET_SERVICE_ENV_FILE`로 지정한다. `KEY=value` 형식만 지원하고 따옴표·export·변수/명령 치환·중복 키·미등록 키는 거절한다. 상대 파일 경로는 저장소 루트 기준이다. 예제의 asset_service_runtime 계정과 비밀 파일은 별도로 준비해야 하며 환경 파일 작성만으로 생성되지 않는다.
+실행기와 등록 CLI, 기존 API 보조 워커는 같은 Bash 해석기로 `.local/asset-service.env`를 읽는다. 등록 CLI와 보조 워커는 파일을 지정하지 않고 기본 파일도 없을 때 기존 환경변수만 사용한다. 파일에는 비밀값 대신 계정·접속 정보·비밀 파일 경로만 작성한다. 파일 값이 셸 환경변수보다 우선하며 다른 파일은 `ASSET_SERVICE_ENV_FILE`로 지정한다. `KEY=value` 형식만 지원하고 따옴표·export·변수/명령 치환·중복 키·미등록 키는 거절한다. 상대 파일 경로는 저장소 루트 기준이다. 예제의 asset_service_runtime 계정과 비밀 파일은 별도로 준비해야 하며 환경 파일 작성만으로 생성되지 않는다.
 
 현재 로컬 환경 파일은 `ASSET_SERVICE_AUTH_MODE=local-loopback`을 사용하며 API 토큰 파일은 필요 없다. 실행기는 127.0.0.1에 바인딩하고 프록시 전달 IP를 사용하지 않는다. 루프백 외 요청·다른 Origin은 거절한다. 무토큰 모드는 local에서만 허용하며 dev 원격 접속은 token 모드를 유지한다. 에셋 수정 API는 개발 서버(local/dev) 전용이고 prod 기동은 거절한다. DB 비밀번호 파일은 API 토큰과 별개로 필요하다.
 
