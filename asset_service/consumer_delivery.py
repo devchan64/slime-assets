@@ -99,11 +99,21 @@ def validate_delivery_target(status, instance_id):
         raise RuntimeError('소비 파일 전달 세대 상태 오류')
 
 
+def read_delivery_gateway_port() -> int:
+    """사전 검사와 전달 워커가 같은 기본 포트와 허용 범위를 사용한다."""
+    current_port_text = os.environ.get(DELIVERY_GATEWAY_PORT_KEY, str(DELIVERY_DEFAULT_PORT))
+    try:
+        current_gateway_port = int(current_port_text)
+    except ValueError:
+        raise ValueError('ASSET_DELIVERY_GATEWAY_PORT는 1~65535 정수여야 합니다.') from None
+    if not 1 <= current_gateway_port <= 65535:
+        raise ValueError('ASSET_DELIVERY_GATEWAY_PORT는 1~65535 정수여야 합니다.')
+    return current_gateway_port
+
+
 class ConsumerDeliveryWorker:
     def __init__(self, asset_repository_root):
-        self.management_gateway_port = int(os.environ.get(DELIVERY_GATEWAY_PORT_KEY, DELIVERY_DEFAULT_PORT))
-        if not 1 <= self.management_gateway_port <= 65535:
-            raise ValueError('ASSET_DELIVERY_GATEWAY_PORT는 1~65535 정수여야 합니다.')
+        self.management_gateway_port = read_delivery_gateway_port()
         self.asset_repository_root = asset_repository_root
         self.service_instance_id = str(uuid4())
         self.delivery_stop_event = Event()

@@ -295,6 +295,9 @@ fi
     done
 ) &
 current_heartbeat_process=$!
+# 기존 서버에 종료를 요청하기 전에도 다음 실행의 설정을 먼저 검증한다.
+emit_asset_server_trace validate '개발 연결 설정·의존성·비밀 파일 검사'
+"$ASSET_PYTHON_EXECUTABLE" -m scripts.check_asset_settings
 if ! "$current_check_only"; then
     # 같은 저장소에서 동시에 시작해 원장 동기화와 포트 바인딩이 겹치지 않게 한다.
     mkdir -p .local/asset-service-locks
@@ -348,28 +351,6 @@ if ! "$current_check_only"; then
         *) emit_asset_server_trace error "포트 $ASSET_API_LISTEN_PORT 사용 중이거나 기존 에셋 서버를 확인할 수 없습니다. 점유 프로세스와 인증 설정을 확인하세요."; exit 1 ;;
     esac
 fi
-emit_asset_server_trace validate '개발 연결 설정·의존성·비밀 파일 검사'
-"$ASSET_PYTHON_EXECUTABLE" - <<'PY'
-import os
-from pathlib import Path
-import uvicorn
-from database.migrate import read_asset_configuration, read_asset_database_secret
-from asset_service.api import ASSET_INTERNAL_API_APP
-if os.environ['ASSET_DB_STAGE'] != 'local':
-    raise ValueError('이 실행기는 단일 개발 서버의 local 단계 전용입니다.')
-current_connection_values = read_asset_configuration(os.environ)
-current_secret_variables = ['ASSET_DB_PASSWORD_FILE']
-from asset_service.local_api_contract import ASSET_AUTH_VARIABLE, ASSET_SECRET_VARIABLE, LOOPBACK_AUTH_MODE, TOKEN_AUTH_MODE
-if os.environ.get(ASSET_AUTH_VARIABLE, TOKEN_AUTH_MODE) != LOOPBACK_AUTH_MODE:
-    current_secret_variables.append(ASSET_SECRET_VARIABLE)
-for current_variable_name in current_secret_variables:
-    current_secret_path = os.environ.get(current_variable_name, '')
-    if not current_secret_path or not Path(current_secret_path).is_absolute():
-        raise ValueError(current_variable_name + '에 비밀 파일 절대 경로가 필요합니다.')
-    read_asset_database_secret(current_secret_path)
-from scripts.probe_asset_server import parse_listen_port
-parse_listen_port(os.environ['ASSET_API_LISTEN_PORT'])
-PY
 if "$current_start_database"; then
     if [[ "$ASSET_DB_HOST" != 127.0.0.1 || "$ASSET_DB_PORT" != 25432 ]]; then
         emit_asset_server_trace error 'dev start와 --start-db는 127.0.0.1:25432 Compose 연결만 지원합니다.'

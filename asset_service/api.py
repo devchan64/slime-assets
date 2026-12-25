@@ -248,6 +248,10 @@ def asset_service_lifespan(current_connection_factory, current_ledger_root, *, e
     @asynccontextmanager
     async def manage_asset_service_lifetime(current_service_application):
         configure_asset_authentication(current_service_application.state)
+        # 전달 설정 오류로 기동이 중단되면 원장 워커의 종료 발행도 시작하지 않는다.
+        delivery_worker_context = (
+            ConsumerDeliveryWorker(current_ledger_root) if enable_consumer_delivery else nullcontext()
+        )
         with current_connection_factory() as current_database_connection:
             validate_asset_runtime_connection(current_database_connection)
             read_content_generation_state(current_database_connection)
@@ -256,9 +260,7 @@ def asset_service_lifespan(current_connection_factory, current_ledger_root, *, e
             if current_ledger_root
             else nullcontext()
         ):
-            with (
-                ConsumerDeliveryWorker(current_ledger_root) if enable_consumer_delivery else nullcontext()
-            ) as current_delivery_worker:
+            with delivery_worker_context as current_delivery_worker:
                 current_service_application.state.consumer_delivery_worker = current_delivery_worker
                 yield
 
