@@ -313,9 +313,7 @@ def prepare_publication_files(
             raise ValueError('등록 정보 소유자 또는 참조 불일치')
         from asset_service.registration_integrity import verify_registration_sources
 
-        verify_registration_sources(
-            current_repository_root, registrations, references, current_database_connection
-        )
+        verify_registration_sources(current_repository_root, registrations, references, read_rows=read_rows)
     attach_sections(current_ledger_root, updated_table_descriptors, updated_file_bytes, registrations)
     if current_dirty_tables.intersection(SPRITE_SOURCE_TABLES):
         from asset_service.ledger_import import collect_source_hashes, verify_sprite_tables

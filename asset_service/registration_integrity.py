@@ -24,18 +24,20 @@ SHEET_RECONSTRUCTION_TABLES = (SPRITE_FRAME_TABLE, SPRITE_CLIP_TABLE, CLIP_FRAME
 
 
 def registration_source_tables(
-    registration_database_connection, registration_table_rows, current_asset_tables
+    registration_database_connection, registration_table_rows, current_asset_tables, *, read_rows=None
 ):
     """편집 요청에 시트가 있을 때만 같은 트랜잭션에서 복원에 필요한 나머지 표를 읽는다."""
-    if registration_database_connection is None or not any(
+    if (registration_database_connection is None and read_rows is None) or not any(
         'sheet' in current_registration_row[3]
         for current_registration_row in registration_table_rows.values()
     ):
         return current_asset_tables
     source_asset_tables = current_asset_tables.copy()
     for current_table_name in SHEET_RECONSTRUCTION_TABLES:
-        source_asset_tables[current_table_name] = read_public_table(
-            registration_database_connection, current_table_name
+        source_asset_tables[current_table_name] = (
+            read_rows(current_table_name)
+            if read_rows is not None
+            else read_public_table(registration_database_connection, current_table_name)
         )
     return source_asset_tables
 
@@ -64,9 +66,9 @@ def registration_source_digest(
         return file_digest(source_file_stream, sha256).hexdigest()
 
 
-def verify_registration_sources(root, rows, tables, connection=None):
+def verify_registration_sources(root, rows, tables, connection=None, *, read_rows=None):
     """편집 트랜잭션에서는 요청 행만, 발행 시에는 등록 테이블 전체를 검사한다."""
-    source_asset_tables = registration_source_tables(connection, rows, tables)
+    source_asset_tables = registration_source_tables(connection, rows, tables, read_rows=read_rows)
     for registered_asset_entry in expand_entries(rows, source_asset_tables):
         if is_retired_registration(registered_asset_entry):
             continue

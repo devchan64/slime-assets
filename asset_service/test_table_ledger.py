@@ -189,7 +189,7 @@ class TableLedgerTests(unittest.TestCase):
         import json
         import struct
         from asset_service.sprite_inbox import consume_sprite_delivery
-        from asset_service.table_ledger import hash_ledger_bytes
+        from asset_service.table_ledger import hash_ledger_bytes, read_public_table
         current_fixture_root = current_test_case.repository_root
         current_asset_prefix = 'assets/sprites/monsters/registered/bird/idle-v1/'
         current_asset_root = current_fixture_root/current_asset_prefix
@@ -228,7 +228,14 @@ class TableLedgerTests(unittest.TestCase):
                     'registrations':current_registry_entries,'previousRegistrations':previous_entries,
                     'animationText':json.dumps(current_animation_record),'before':previous_metadata_hash,'after':current_metadata_hash,'sourceMetadata':current_source_metadata,'beforeSource':previous_source_hash}))
                 consume_sprite_delivery(current_test_case.open_runtime_connection,current_fixture_root)
-                current_test_case.assertEqual(current_test_case.export_pending_changes(),not current_replay_index)
+                # 발행 검증은 같은 트랜잭션에서 읽은 시트 행을 사용해야 한다.
+                with patch(
+                    'asset_service.registration_integrity.read_public_table', wraps=read_public_table
+                ) as reload_rows:
+                    current_test_case.assertEqual(
+                        current_test_case.export_pending_changes(), not current_replay_index
+                    )
+                    reload_rows.assert_not_called()
             previous_metadata_hash=current_metadata_hash
             previous_entries=current_registry_entries
         current_descriptors=read_ledger_manifest(current_test_case.ledger_root)
