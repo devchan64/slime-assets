@@ -72,3 +72,49 @@ class RegistrationMigrationTests(TestCase):
                 migration.verify_active_assets(root, [active], {path: {historical: 'old'}})
             with self.assertRaisesRegex(ValueError, '활성 에셋 해시'):
                 migration.verify_active_assets(root, [old], {})
+
+    def test_catalog_validation_precedes_hash_replacement(self):
+        from hashlib import sha256
+
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            catalog = root / 'assets/audio/map-bgm.yaml'
+            catalog.parent.mkdir(parents=True)
+            track = {
+                'path': 'assets/audio/a.mp3',
+                'management_id': 'track',
+                'version': 'v1',
+                'sha256': sha256(b'track').hexdigest(),
+            }
+            (root / track['path']).write_bytes(b'track')
+            entries = [
+                dict(
+                    path='assets/audio/map-bgm.yaml',
+                    managementId='catalog',
+                    version='v1',
+                    sha256='0' * 64,
+                    source={'path': '/home/user/.codex/generated_images/source.png'},
+                ),
+                dict(
+                    path=track['path'], managementId='track', version='v1', sha256=track['sha256'], source={}
+                ),
+            ]
+            raw = dump_yaml({'schema_version': 1, 'assets': entries})
+            for maps in (
+                None,
+                {'town': []},
+                {'town': {'a': None}},
+                {'town': {'a': dict(track, path='assets/unregistered')}},
+                {'town': {'a': dict(track, version='v2')}},
+            ):
+                catalog.write_bytes(dump_yaml({'maps': maps}))
+                with self.subTest(maps=maps), self.assertRaisesRegex(ValueError, '배경음'):
+                    migration.migrate_entries(root, raw)
+            catalog.write_bytes(dump_yaml({'maps': {'town': {'a': track}}}))
+            migrated, _ = migration.migrate_entries(root, raw)
+            self.assertEqual(migrated['source']['path'], 'generated_images/source.png')
+            self.assertEqual(migrated['source']['previous_catalog_sha256'], '0' * 64)
+            self.assertEqual(migrated['sha256'], sha256(catalog.read_bytes()).hexdigest())
+            (root / track['path']).write_bytes(b'changed')
+            with self.assertRaisesRegex(ValueError, '배경음 트랙'):
+                migration.migrate_entries(root, raw)

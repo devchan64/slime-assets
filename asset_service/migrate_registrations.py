@@ -24,6 +24,58 @@ SPRITE_TABLE_PREFIX = 'sprite_'
 BACKGROUND_CATALOG_PATH = 'assets/audio/map-bgm.yaml'
 
 
+HOME_PREFIX = '/home/'
+GENERATED_IMAGE_DIRECTORY = 'generated_images/'
+GENERATED_IMAGE_MARKER = '/.codex/' + GENERATED_IMAGE_DIRECTORY
+
+
+def normalize_generated_source(source):
+    """사용자 홈 경로는 해시로만 남기고 생성 이미지의 상대 경로를 보존한다."""
+    path = source.get('path')
+    if not isinstance(path, str) or not path.startswith(HOME_PREFIX):
+        return
+    _, marker, filename = path.partition(GENERATED_IMAGE_MARKER)
+    if marker:
+        source['original_path_sha256'] = sha256(path.encode()).hexdigest()
+        source['path'] = GENERATED_IMAGE_DIRECTORY + filename
+
+
+def background_tracks(catalog):
+    maps = catalog.get('maps') if isinstance(catalog, dict) else None
+    if not isinstance(maps, dict):
+        raise ValueError('배경음 카탈로그 형식 오류')
+    for variants in maps.values():
+        if not isinstance(variants, dict):
+            raise ValueError('배경음 변형 목록 형식 오류')
+        for track in variants.values():
+            if not isinstance(track, dict) or not isinstance(track.get('path'), str):
+                raise ValueError('배경음 트랙 형식 오류')
+            yield track
+
+
+def reconcile_background_catalog(root, registrations):
+    """모든 트랙의 등록 정보와 파일이 일치한 뒤에만 메모리의 카탈로그 해시를 갱신한다."""
+    catalog = registrations.get(BACKGROUND_CATALOG_PATH)
+    if catalog is None:
+        raise ValueError('배경음 카탈로그 등록 누락')
+    raw = (root / BACKGROUND_CATALOG_PATH).read_bytes()
+    for track in background_tracks(load_yaml(raw)):
+        path = track['path']
+        reference = registrations.get(path)
+        if (
+            reference is None
+            or reference['managementId'] != track.get('management_id')
+            or reference['version'] != track.get('version')
+            or reference['sha256'] != track.get('sha256')
+            or sha256((root / path).read_bytes()).hexdigest() != reference['sha256']
+        ):
+            raise ValueError('배경음 트랙 등록 불일치 ' + path)
+    digest = sha256(raw).hexdigest()
+    if catalog['sha256'] != digest:
+        catalog['source']['previous_catalog_sha256'] = catalog['sha256']
+        catalog['sha256'] = digest
+
+
 def migrate_entries(root, raw):
     source = load_yaml(raw)
     if (
@@ -35,30 +87,9 @@ def migrate_entries(root, raw):
     ):
         raise ValueError('등록부 문서 형식 오류')
     entries = validate_entries(source['assets'])
-    paths = {entry['path']: entry for entry in entries}
     for entry in entries:
-        provenance = entry['source']
-        path = provenance.get('path', '')
-        if isinstance(path, str) and path.startswith('/home/') and '/.codex/generated_images/' in path:
-            provenance['original_path_sha256'] = sha256(path.encode()).hexdigest()
-            provenance['path'] = 'generated_images/' + path.split('/.codex/generated_images/')[1]
-    if BACKGROUND_CATALOG_PATH not in paths:
-        raise ValueError('배경음 카탈로그 등록 누락')
-    bgm = paths[BACKGROUND_CATALOG_PATH]
-    catalog = (root / bgm['path']).read_bytes()
-    for variants in load_yaml(catalog)['maps'].values():
-        for track in variants.values():
-            reference = paths[track['path']]
-            if (
-                reference['managementId'] != track['management_id']
-                or reference['version'] != track['version']
-                or reference['sha256'] != track['sha256']
-                or sha256((root / track['path']).read_bytes()).hexdigest() != track['sha256']
-            ):
-                raise ValueError('배경음 트랙 등록 불일치')
-    if bgm['sha256'] != sha256(catalog).hexdigest():
-        bgm['source']['previous_catalog_sha256'] = bgm['sha256']
-        bgm['sha256'] = sha256(catalog).hexdigest()
+        normalize_generated_source(entry['source'])
+    reconcile_background_catalog(root, {entry['path']: entry for entry in entries})
     return sorted(entries, key=lambda entry: (entry['managementId'], entry['version']))
 
 
