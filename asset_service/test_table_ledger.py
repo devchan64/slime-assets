@@ -488,3 +488,20 @@ edit.write_text(sys.stdin.read())
                 self.assertIn('asset_types', tables)
                 self.assertEqual(len(tables), len(set(tables)), tables)
                 read_rows.reset_mock()
+
+    def test_startup_checks_local_sources_against_verified_manifest(self):
+        from hashlib import sha256
+        from asset_service import ledger_startup
+
+        self.current_database_connection.execute("INSERT INTO content.asset_types VALUES ('tree','나무')")
+        self.export_pending_changes()
+        self.commit_test_ledger()
+        self.current_database_connection.execute("UPDATE content.asset_types SET display_name='수목'")
+        self.export_pending_changes()
+        digest = sha256((self.ledger_root / 'manifest.yaml').read_bytes()).hexdigest()
+        with patch.object(ledger_startup, 'read_ledger_manifest', wraps=read_ledger_manifest) as read_manifest:
+            result = ledger_startup.synchronize_table_startup(
+                self.open_runtime_connection, self.repository_root, check_only_mode=True
+            )
+            self.assertEqual(result, {'localOutput': digest, 'pending': False})
+            read_manifest.assert_called_once_with(self.ledger_root)

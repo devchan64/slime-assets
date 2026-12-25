@@ -7,6 +7,7 @@ from asset_service.ledger_import import (
     import_committed_ledger,
     read_git_output,
     LedgerMergeConflict,
+    verify_sprite_tables,
 )
 from asset_service.ledger_publisher import (
     ledger_file_hashes,
@@ -20,8 +21,19 @@ from asset_service.table_ledger import (
     LEDGER_MANIFEST_NAME,
     hash_ledger_bytes,
     read_ledger_manifest,
+    load_actor_tables,
+    load_ledger_table,
     resolve_ledger_path,
 )
+
+
+def verify_local_output_sources(repository_root, ledger_root, descriptors):
+    """검사 중 다른 세대가 발행돼도 처음 검증한 매니페스트의 해시로 원본을 대조한다."""
+    sources = load_actor_tables(ledger_root, descriptors)
+    for name in (EFFECT_ASSET_TABLE, TABLE):
+        sources[name] = load_ledger_table(ledger_root, name, descriptors[name])
+    collect_source_hashes(repository_root, sources)
+    verify_sprite_tables(repository_root, sources)
 
 
 def synchronize_table_startup(current_connection_factory, current_repository_root, check_only_mode):
@@ -37,7 +49,8 @@ def synchronize_table_startup(current_connection_factory, current_repository_roo
         if current_sync_record['published_hash'] or current_git_manifest:
             raise LedgerMergeConflict('원장 디렉터리 삭제를 확인하세요.')
         return {'pending': True} if current_sync_record['pending'] else None
-    current_file_hashes = ledger_file_hashes(read_ledger_manifest(current_ledger_root))
+    descriptors = read_ledger_manifest(current_ledger_root)
+    current_file_hashes = ledger_file_hashes(descriptors)
     verify_ledger_tree(current_ledger_root, current_file_hashes)
     current_manifest_hash = current_file_hashes[LEDGER_MANIFEST_NAME]
     current_transition_path = resolve_ledger_path(
@@ -56,19 +69,7 @@ def synchronize_table_startup(current_connection_factory, current_repository_roo
             != current_manifest_hash
         ):
             if check_only_mode:
-                from asset_service.ledger_import import verify_sprite_tables
-                from asset_service.table_ledger import load_actor_tables, load_ledger_table
-
-                current_descriptors = read_ledger_manifest(current_ledger_root)
-                current_source_rows = load_actor_tables(current_ledger_root, current_descriptors)
-                current_source_rows[EFFECT_ASSET_TABLE] = load_ledger_table(
-                    current_ledger_root, EFFECT_ASSET_TABLE, current_descriptors[EFFECT_ASSET_TABLE]
-                )
-                current_source_rows[TABLE] = load_ledger_table(
-                    current_ledger_root, TABLE, current_descriptors[TABLE]
-                )
-                collect_source_hashes(current_repository_root, current_source_rows)
-                verify_sprite_tables(current_repository_root, current_source_rows)
+                verify_local_output_sources(current_repository_root, current_ledger_root, descriptors)
             return {'localOutput': current_manifest_hash, 'pending': current_sync_record['pending']}
     return import_committed_ledger(
         current_connection_factory, current_repository_root, check_only_mode, allow_worktree=True
