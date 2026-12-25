@@ -50,6 +50,10 @@ from asset_service.registrations import (
 
 
 MONSTER_BODY_HEIGHT_RATIO = 0.75
+NEW_PROFILE_NAME = 'newProfileName'
+REPLACEMENT_BINDING_FIELD = 'replaceBinding'
+EXPECTED_BINDING_FIELD = 'expectedBinding'
+CHARACTER_ANIMATION_TEMPLATE = 'character.{}.{}'
 REFERENCE_BODY_HEIGHT = 'referenceBodyHeight'
 FACE_ENEMY_LEFT = 'faceEnemyLeft'
 RECONFIRM_COMPANION = 'reconfirmCompanion'
@@ -236,7 +240,7 @@ def validate_companion_reconfirmation(sprite_binding_edit):
     if (
         not sprite_binding_edit.current_metadata_path.startswith(CHARACTER_ASSET_PREFIX)
         or not sprite_binding_edit.current_sheet_key[1].startswith(SHEET_EDIT_PREFIXES)
-        or 'newProfileName' in sprite_binding_edit.current_source_data
+        or NEW_PROFILE_NAME in sprite_binding_edit.current_source_data
         or not sprite_binding_edit.current_delivery_record['before']
     ):
         raise ValueError('동료 재확정 경로 또는 버전 오류')
@@ -286,8 +290,8 @@ def prepare_player_binding(sprite_binding_edit, player_battle_action):
         not current_actor_profile
         or current_actor_profile[1] != PLAYER_PROFILE_KIND
         or current_actor_profile[3:5] != [RIGHT_FACING_DIRECTION, False]
-        or sprite_binding_edit.current_source_data.get('replaceBinding') != list(current_binding_key)
-        or sprite_binding_edit.current_source_data.get('expectedBinding', False) is not None
+        or sprite_binding_edit.current_source_data.get(REPLACEMENT_BINDING_FIELD) != list(current_binding_key)
+        or sprite_binding_edit.current_source_data.get(EXPECTED_BINDING_FIELD, False) is not None
         or current_binding_key in sprite_binding_edit.current_bindings_table
         or sprite_binding_edit.reconfirm_companion_sheet
     ):
@@ -315,7 +319,7 @@ def prepare_player_binding(sprite_binding_edit, player_battle_action):
     ]
 
 
-def prepare_companion_binding(sprite_binding_edit):
+def read_companion_target(sprite_binding_edit: SpriteBindingEdit) -> tuple[str, str]:
     metadata_path_parts = sprite_binding_edit.current_metadata_path.split('/')
     if (
         len(metadata_path_parts) != 6
@@ -327,24 +331,31 @@ def prepare_companion_binding(sprite_binding_edit):
     current_actor_id = metadata_path_parts[2]
     if not COMPANION_ID_PATTERN.fullmatch(current_actor_id):
         raise ValueError('동료 ID 형식 오류')
-    current_profile = sprite_binding_edit.previous_database_tables[SPRITE_PROFILE_TABLE].get(
+    return current_actor_id, metadata_path_parts[4]
+
+
+def prepare_companion_profile(
+    sprite_binding_edit: SpriteBindingEdit, current_actor_id: str, requested_action_name: str
+) -> None:
+    """첫 대기 동작만 신규 프로필을 준비할 수 있다. 기존 프로필의 신장은 유지한다."""
+    current_profile_row = sprite_binding_edit.previous_database_tables[SPRITE_PROFILE_TABLE].get(
         (current_actor_id,)
     )
-    creating_new_profile = 'newProfileName' in sprite_binding_edit.current_source_data
+    creating_new_profile = NEW_PROFILE_NAME in sprite_binding_edit.current_source_data
     if creating_new_profile:
-        companion_display_name = sprite_binding_edit.current_source_data['newProfileName']
-        if current_profile is not None:
+        companion_display_name = sprite_binding_edit.current_source_data[NEW_PROFILE_NAME]
+        if current_profile_row is not None:
             raise LedgerMergeConflict('동료 프로필 ID 충돌')
         if (
-            metadata_path_parts[4] != IDLE_ACTION_NAME
-            or sprite_binding_edit.current_source_data.get('expectedBinding') is not None
+            requested_action_name != IDLE_ACTION_NAME
+            or sprite_binding_edit.current_source_data.get(EXPECTED_BINDING_FIELD) is not None
             or not isinstance(companion_display_name, str)
             or not 1 <= len(companion_display_name) <= 64
             or not companion_display_name.isprintable()
             or companion_display_name.strip() != companion_display_name
         ):
             raise ValueError('최초 동료 대기 프로필 오류')
-        current_profile = [
+        current_profile_row = [
             current_actor_id,
             COMPANION_PROFILE_KIND,
             companion_display_name,
@@ -352,16 +363,22 @@ def prepare_companion_binding(sprite_binding_edit):
             False,
             100,
         ]
-        sprite_binding_edit.current_table_rows[SPRITE_PROFILE_TABLE][(current_actor_id,)] = current_profile
-    if not current_profile or current_profile[1] != COMPANION_PROFILE_KIND:
+        sprite_binding_edit.current_table_rows[SPRITE_PROFILE_TABLE][(current_actor_id,)] = current_profile_row
+    if not current_profile_row or current_profile_row[1] != COMPANION_PROFILE_KIND:
         raise ValueError('등록된 동료 프로필을 확인할 수 없습니다.')
-    if current_profile[4] is not False:
+    if current_profile_row[4] is not False:
         raise ValueError('퇴역한 동료의 동작은 변경할 수 없습니다.')
+
+
+def prepare_companion_binding(sprite_binding_edit: SpriteBindingEdit) -> None:
+    """프로필과 연결 행을 같은 변경 묶음에 준비한다. 검증이 실패하면 호출자가 묶음을 버린다."""
+    current_actor_id, requested_action_name = read_companion_target(sprite_binding_edit)
+    prepare_companion_profile(sprite_binding_edit, current_actor_id, requested_action_name)
     (current_clip_record,) = sprite_binding_edit.current_sheet_data['clips']
     current_action_name = current_clip_record['action']
     if (
-        current_action_name != metadata_path_parts[4]
-        or sprite_binding_edit.current_sheet_key[0] != f'character.{current_actor_id}.{current_action_name}'
+        current_action_name != requested_action_name
+        or sprite_binding_edit.current_sheet_key[0] != CHARACTER_ANIMATION_TEMPLATE.format(current_actor_id, current_action_name)
     ):
         raise ValueError('동료 애니메이션 ID 또는 동작 불일치')
     current_binding_key = (
@@ -372,15 +389,15 @@ def prepare_companion_binding(sprite_binding_edit):
     previous_binding_row = sprite_binding_edit.current_bindings_table.get(current_binding_key)
     # 키만 등록된 프로필의 첫 전달도 대기부터 시작한다.
     if current_action_name != IDLE_ACTION_NAME and not any(
-        key[0] == current_actor_id for key in sprite_binding_edit.current_bindings_table
+        existing_binding_key[0] == current_actor_id for existing_binding_key in sprite_binding_edit.current_bindings_table
     ):
         raise ValueError('동료 최초 등록은 대기 시트가 필요합니다.')
-    if sprite_binding_edit.current_source_data.get('replaceBinding') != list(current_binding_key):
+    if sprite_binding_edit.current_source_data.get(REPLACEMENT_BINDING_FIELD) != list(current_binding_key):
         raise ValueError('교체할 동료 동작 바인딩을 명시해야 합니다.')
     # 최초 대기·걷기·공격은 기존 바인딩이 없음을 명시적으로 검토한 경우에만 허용한다.
-    if 'expectedBinding' not in sprite_binding_edit.current_source_data:
+    if EXPECTED_BINDING_FIELD not in sprite_binding_edit.current_source_data:
         raise ValueError('검토한 동료 바인딩 정보(expectedBinding)가 필요합니다.')
-    if sprite_binding_edit.current_source_data['expectedBinding'] != previous_binding_row:
+    if sprite_binding_edit.current_source_data[EXPECTED_BINDING_FIELD] != previous_binding_row:
         raise LedgerMergeConflict('검토한 동료 동작 바인딩이 변경됐습니다.')
     current_body_height = character_body_height(sprite_binding_edit)
     if previous_binding_row:
