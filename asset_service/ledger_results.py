@@ -3,6 +3,9 @@
 from typing import Literal, TypedDict
 
 
+EXCLUDED_FILES_FIELD = 'excluded'
+
+
 class WaitingForPublication(TypedDict):
     pending: Literal[True]
 

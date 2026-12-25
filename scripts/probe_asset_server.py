@@ -9,6 +9,7 @@ import sys
 
 from asset_service.local_api_contract import (
     ASSET_AUTH_VARIABLE,
+    STATUS_GENERATION_FIELD, STATUS_PENDING_FIELD, parse_listen_port,
     ASSET_SECRET_VARIABLE,
     ASSET_STATUS_ROUTE,
     BEARER_PREFIX,
@@ -22,14 +23,6 @@ LISTEN_PORT_AVAILABLE = 0
 INVALID_LISTEN_PORT = 2
 ASSET_STATUS_CONFIRMED = 10
 LISTENER_STATUS_UNKNOWN = 11
-
-
-def parse_listen_port(current_port_text: str) -> int:
-    if current_port_text.isascii() and current_port_text.isdecimal():
-        current_listen_port = int(current_port_text)
-        if 1 <= current_listen_port <= 65535:
-            return current_listen_port
-    raise ValueError('API 포트는 1~65535 정수여야 합니다.')
 
 
 def read_probe_headers() -> dict[str, str]:
@@ -62,8 +55,8 @@ def probe_asset_listener(current_listen_port: int) -> int:
             if (
                 current_http_response.status == 200
                 and isinstance(current_status_payload, dict)
-                and is_nonnegative_integer(current_status_payload.get('generation'))
-                and isinstance(current_status_payload.get('pending'), bool)
+                and is_nonnegative_integer(current_status_payload.get(STATUS_GENERATION_FIELD))
+                and isinstance(current_status_payload.get(STATUS_PENDING_FIELD), bool)
             ):
                 return ASSET_STATUS_CONFIRMED
     except (OSError, ValueError, KeyError, TypeError, http.client.HTTPException):

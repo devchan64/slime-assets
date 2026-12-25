@@ -12,9 +12,8 @@ from asset_service.local_api_contract import ASSET_SECRET_VARIABLE, ASSET_AUTH_V
 from database.migrate import (
     ASSET_LOCAL_STAGE, ASSET_STAGE_VARIABLE, read_asset_configuration, read_asset_database_secret,
 )
-from scripts.probe_asset_server import parse_listen_port
+from asset_service.local_api_contract import API_LISTEN_PORT_VARIABLE, parse_listen_port
 
-API_LISTEN_PORT_VARIABLE = 'ASSET_API_LISTEN_PORT'
 DATABASE_PASSWORD_FILE_VARIABLE = 'ASSET_DB_PASSWORD_FILE'
 
 

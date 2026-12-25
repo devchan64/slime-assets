@@ -6,6 +6,8 @@ import threading
 from contextlib import contextmanager
 from threading import Event, Thread
 
+from asset_service.ledger_results import EXCLUDED_FILES_FIELD
+from asset_service.local_api_contract import API_LISTEN_PORT_VARIABLE, LEDGER_PENDING_COUNT_FIELD, parse_listen_port
 from asset_service.local_environment import load_local_environment
 from asset_service.sprite_inbox import consume_locked_sprite_delivery, lock_registration_files
 from asset_service.ledger_publisher import (
@@ -21,7 +23,6 @@ LEDGER_LISTEN_QUERY = 'LISTEN asset_ledger_changed'
 LEDGER_NOTIFICATION_SECONDS = 0.25
 LEDGER_RETRY_SECONDS = 2
 LEDGER_HEALTH_SECONDS = 5
-EXCLUDED_FILES_FIELD = 'excluded'
 
 
 @contextmanager
@@ -81,7 +82,7 @@ class TableLedgerWorker:
                 return
             with current_worker_instance.connection_factory() as current_database_connection:
                 current_ledger_status = read_table_ledger_status(current_database_connection)
-            if current_ledger_status['pending_transactions']:
+            if current_ledger_status[LEDGER_PENDING_COUNT_FIELD]:
                 raise RuntimeError('종료 시 원장 발행 대기 작업이 남았습니다.')
         print('종료 전 원장 동기화를 완료했습니다.', flush=True)
 
@@ -177,7 +178,7 @@ def follow_existing_service():
         if (
             os.environ.get(ASSET_STAGE_VARIABLE, ASSET_LOCAL_STAGE) != ASSET_LOCAL_STAGE
             or identify_asset_listener_process(
-                int(os.environ['ASSET_API_LISTEN_PORT']), current_repository_root
+                parse_listen_port(os.environ[API_LISTEN_PORT_VARIABLE]), current_repository_root
             )
             != current_expected_pid
         ):

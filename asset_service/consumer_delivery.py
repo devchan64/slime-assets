@@ -11,7 +11,16 @@ from uuid import uuid4
 from asset_service.ledger_json import load_ledger_json
 from asset_service.local_asset_paths import DELIVERY_RECEIPT_PATH
 from asset_service.ledger_yaml import load_yaml
-from asset_service.local_api_contract import is_nonnegative_integer
+from asset_service.local_api_contract import (
+    STATUS_GENERATION_FIELD,
+    STATUS_PENDING_FIELD,
+    STATUS_SNAPSHOT_GENERATION_FIELD,
+    STATUS_LEDGER_FIELD,
+    STATUS_DELIVERY_FIELD,
+    LEDGER_PENDING_COUNT_FIELD,
+    LEDGER_LAST_ERROR_FIELD,
+    is_nonnegative_integer,
+)
 from asset_service.table_ledger import resolve_ledger_path
 
 
@@ -77,21 +86,21 @@ def request_delivery_command(management_gateway_port, management_command_name):
 
 def validate_delivery_target(status, instance_id):
     """이 API의 원장 발행이 끝나고 DB 세대 범위가 유효한 경우에만 전달을 허용한다."""
-    worker = status.get('consumerDelivery')
+    worker = status.get(STATUS_DELIVERY_FIELD)
     if not isinstance(worker, dict) or worker.get('instanceId') != instance_id:
         raise RuntimeError('관리 게이트웨이가 현재 에셋 API에 연결되지 않았습니다.')
-    ledger = status.get('tableLedger')
-    if not isinstance(ledger, dict) or not is_nonnegative_integer(ledger.get('pending_transactions')):
+    ledger = status.get(STATUS_LEDGER_FIELD)
+    if not isinstance(ledger, dict) or not is_nonnegative_integer(ledger.get(LEDGER_PENDING_COUNT_FIELD)):
         raise RuntimeError('테이블 원장 발행 상태 오류')
-    if 'last_error' not in ledger or ledger['pending_transactions'] or ledger['last_error'] is not None:
+    if LEDGER_LAST_ERROR_FIELD not in ledger or ledger[LEDGER_PENDING_COUNT_FIELD] or ledger[LEDGER_LAST_ERROR_FIELD] is not None:
         raise RuntimeError('테이블 원장 발행 완료 대기')
-    generation = status.get('generation')
-    snapshot = status.get('snapshotGeneration')
+    generation = status.get(STATUS_GENERATION_FIELD)
+    snapshot = status.get(STATUS_SNAPSHOT_GENERATION_FIELD)
     if (
         not is_nonnegative_integer(generation)
         or not is_nonnegative_integer(snapshot)
         or snapshot > generation
-        or not isinstance(status.get('pending'), bool)
+        or not isinstance(status.get(STATUS_PENDING_FIELD), bool)
     ):
         raise RuntimeError('소비 파일 전달 세대 상태 오류')
 
@@ -155,17 +164,17 @@ class ConsumerDeliveryWorker:
             return None
         if not isinstance(receipt_document, dict):
             return None
-        receipt_generation = receipt_document.get('generation')
+        receipt_generation = receipt_document.get(STATUS_GENERATION_FIELD)
         return receipt_generation if is_nonnegative_integer(receipt_generation) else None
 
     def matches_delivery_receipt(self, current_asset_status):
         """현재 DB와 발행 세대가 모두 영수증과 일치해야 전달을 생략할 수 있다."""
-        current_generation_number = current_asset_status['generation']
+        current_generation_number = current_asset_status[STATUS_GENERATION_FIELD]
         return (
             is_nonnegative_integer(current_generation_number)
-            and is_nonnegative_integer(current_asset_status['snapshotGeneration'])
-            and current_asset_status['pending'] is False
-            and current_generation_number == current_asset_status['snapshotGeneration']
+            and is_nonnegative_integer(current_asset_status[STATUS_SNAPSHOT_GENERATION_FIELD])
+            and current_asset_status[STATUS_PENDING_FIELD] is False
+            and current_generation_number == current_asset_status[STATUS_SNAPSHOT_GENERATION_FIELD]
             and current_generation_number == self.read_receipt_generation()
         )
 
@@ -177,7 +186,7 @@ class ConsumerDeliveryWorker:
             and not self.sync_confirmation_pending
             and self.matches_delivery_receipt(current_asset_status)
         ):
-            return current_asset_status['generation']
+            return current_asset_status[STATUS_GENERATION_FIELD]
         if self.delivery_stop_event.is_set():
             return None
         # 최초 전달이나 미발행 세대는 영수증을 읽지 않고 동기화하므로 쓰기 대상도 확인한다.
@@ -198,11 +207,11 @@ class ConsumerDeliveryWorker:
     def verify_delivery_result(self, current_delivery_result):
         """명령 결과와 전달 후 DB 상태, 로컬 영수증이 같은 세대일 때만 확인을 마친다."""
         current_asset_status = self.read_target_status()
-        current_delivery_generation = current_asset_status['generation']
+        current_delivery_generation = current_asset_status[STATUS_GENERATION_FIELD]
         if (
             current_delivery_result.get('ledgerSynced') is not True
-            or not is_nonnegative_integer(current_delivery_result.get('generation'))
-            or current_delivery_generation != current_delivery_result.get('generation')
+            or not is_nonnegative_integer(current_delivery_result.get(STATUS_GENERATION_FIELD))
+            or current_delivery_generation != current_delivery_result.get(STATUS_GENERATION_FIELD)
             or not self.matches_delivery_receipt(current_asset_status)
         ):
             raise RuntimeError('소비 파일 전달 세대와 DB·로컬 영수증을 다시 확인합니다.')
