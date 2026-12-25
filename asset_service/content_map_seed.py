@@ -9,6 +9,12 @@ from asset_service.content_building_properties import (
     validate_building_property_values,
 )
 from psycopg.types.json import Jsonb
+from asset_service.seed_receipts import (
+    MAP_SEED_ID,
+    lock_seed_generation,
+    read_seed_receipt,
+    record_seed_result,
+)
 from asset_service.content_map_documents import (
     validate_map_identifiers,
     insert_map_document_records,
@@ -42,14 +48,8 @@ def initialize_map_seed_bundle(current_database_connection, current_seed_bundle)
             current_seed_bundle, ensure_ascii=False, sort_keys=True, separators=(',', ':'), allow_nan=False
         ).encode()
     ).hexdigest()
-    current_generation_record = current_database_connection.execute(
-        'SELECT * FROM content.generations WHERE singleton=true FOR UPDATE'
-    ).fetchone()
-    if current_generation_record is None:
-        raise ValueError('콘텐츠 스키마 초기화가 필요합니다.')
-    current_seed_receipt = current_database_connection.execute(
-        "SELECT * FROM content.change_receipts WHERE request_id='map-initial-seed'"
-    ).fetchone()
+    current_generation = lock_seed_generation(current_database_connection)
+    current_seed_receipt = read_seed_receipt(current_database_connection, MAP_SEED_ID)
     if current_seed_receipt is not None:
         if current_seed_receipt['request_sha256'] != current_bundle_hash:
             raise ValueError('맵 최초 시드가 이미 적재되었습니다.')
@@ -80,28 +80,10 @@ def initialize_map_seed_bundle(current_database_connection, current_seed_bundle)
         insert_map_document_records(
             current_database_connection, current_document_path, current_document_record
         )
-    current_next_generation = current_generation_record['current_generation'] + 1
     current_response_values = {
-        'generation': current_next_generation,
+        'generation': current_generation + 1,
         'count': len(current_map_documents),
         'sha256': current_bundle_hash,
     }
-    current_database_connection.execute(
-        'UPDATE content.generations SET current_generation=%s WHERE singleton=true',
-        (current_next_generation,),
-    )
-    current_database_connection.execute(
-        """INSERT INTO content.change_receipts
-        (request_id,request_sha256,content_generation,changed_by,before_values,after_values,response_values)
-        VALUES(%s,%s,%s,%s,%s,%s,%s)""",
-        (
-            'map-initial-seed',
-            current_bundle_hash,
-            current_next_generation,
-            'initial-seed',
-            Jsonb({}),
-            Jsonb(current_response_values),
-            Jsonb(current_response_values),
-        ),
-    )
+    record_seed_result(current_database_connection, MAP_SEED_ID, current_bundle_hash, current_response_values)
     return current_response_values

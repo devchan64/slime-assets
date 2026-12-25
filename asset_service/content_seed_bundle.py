@@ -1,6 +1,11 @@
 """전체 최초 적재를 단일 트랜잭션과 묶음 영수증으로 보호한다."""
 
-from psycopg.types.json import Jsonb
+from asset_service.seed_receipts import (
+    COMPLETE_SEED_ID,
+    lock_seed_generation,
+    read_seed_receipt,
+    record_seed_result,
+)
 from asset_service.content_asset_seed import BillboardSeedBundle, initialize_billboard_seed_bundle
 from asset_service.content_map_seed import initialize_map_seed_bundle
 from asset_service.content_effect_assets import seed_effect_asset_records, hash_effect_asset_document
@@ -51,7 +56,7 @@ def initialize_registry_seed_tables(current_database_connection, current_seed_bu
 
 
 def initialize_complete_seed_bundle(current_database_connection, current_seed_bundle, root):
-    if set(current_seed_bundle) not in (
+    if not isinstance(current_seed_bundle, dict) or set(current_seed_bundle) not in (
         {'billboards', 'maps'},
         {'billboards', 'maps', 'effects'},
         {'billboards', 'maps', 'effects', 'registrations', 'spriteTables'},
@@ -59,10 +64,8 @@ def initialize_complete_seed_bundle(current_database_connection, current_seed_bu
         raise ValueError('billboards·maps 시드 묶음이 필요합니다.')
     current_billboard_bundle = BillboardSeedBundle.model_validate(current_seed_bundle['billboards'])
     current_bundle_hash = hash_effect_asset_document(current_seed_bundle)
-    current_database_connection.execute('SELECT * FROM content.generations WHERE singleton=true FOR UPDATE')
-    current_seed_receipt = current_database_connection.execute(
-        "SELECT * FROM content.change_receipts WHERE request_id='complete-initial-seed'"
-    ).fetchone()
+    lock_seed_generation(current_database_connection)
+    current_seed_receipt = read_seed_receipt(current_database_connection, COMPLETE_SEED_ID)
     if current_seed_receipt:
         if current_seed_receipt['request_sha256'] != current_bundle_hash:
             raise ContentRevisionConflict(
@@ -79,28 +82,12 @@ def initialize_complete_seed_bundle(current_database_connection, current_seed_bu
     current_map_result = initialize_map_seed_bundle(current_database_connection, current_seed_bundle['maps'])
     if 'registrations' in current_seed_bundle:
         initialize_registry_seed_tables(current_database_connection, current_seed_bundle, root)
-    current_next_generation = current_map_result['generation'] + 1
-    current_database_connection.execute(
-        'UPDATE content.generations SET current_generation=%s WHERE singleton=true',
-        (current_next_generation,),
-    )
     current_response_values = {
         'billboards': current_billboard_result,
         'maps': current_map_result,
-        'generation': current_next_generation,
+        'generation': current_map_result['generation'] + 1,
     }
-    current_database_connection.execute(
-        """INSERT INTO content.change_receipts
-        (request_id,request_sha256,content_generation,changed_by,before_values,after_values,response_values)
-        VALUES(%s,%s,%s,%s,%s,%s,%s)""",
-        (
-            'complete-initial-seed',
-            current_bundle_hash,
-            current_next_generation,
-            'initial-seed',
-            Jsonb({}),
-            Jsonb(current_response_values),
-            Jsonb(current_response_values),
-        ),
+    record_seed_result(
+        current_database_connection, COMPLETE_SEED_ID, current_bundle_hash, current_response_values
     )
     return current_response_values
