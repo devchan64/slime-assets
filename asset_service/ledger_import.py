@@ -18,6 +18,7 @@ from asset_service.map_ledger import MAP_OBJECT_RECORDS_TABLE, assemble_map_docu
 from asset_service.ledger_yaml import LEDGER_DIRECTORY
 from asset_service.registrations import (
     SPRITE_METADATA_PREFIXES,
+    SPRITE_PROFILE_TABLE,
     RETIRED_REGISTRATION_STATUS,
     IMAGE_VERSION_TABLE,
     TABLE,
@@ -52,6 +53,7 @@ from asset_service.table_ledger import (
     resolve_ledger_path,
 )
 
+GARAM_PLAYER_PROFILE = ("garam", "player")
 DEV_MANIFEST_KEY = '_dev_manifest'
 LEDGER_CATALOG_PATH = f'{LEDGER_DIRECTORY}/catalog'
 JSON_TABLE_COLUMNS = {
@@ -480,6 +482,21 @@ def recover_story_base(root, descriptors, incoming, database, published_hash, *,
             for name, rows in incoming.items()}
 
 
+def matches_pre_height_baseline(current_table_name, current_local_record, current_baseline_hash) -> bool:
+    """신장 열 추가 전의 해시는 기존 다섯 열과 이관 기본값이 모두 일치할 때만 인정한다."""
+    if current_table_name != SPRITE_PROFILE_TABLE or not current_local_record or len(current_local_record) != 6:
+        return False
+    migrated_height_percent = 100 if tuple(current_local_record[:2]) == GARAM_PLAYER_PROFILE else None
+    return (
+        current_local_record[5] == migrated_height_percent
+        and hash_ledger_bytes(encode_ledger_value(current_local_record[:5])) == current_baseline_hash
+    )
+
+
+def optional_ledger_hash(current_table_record) -> str | None:
+    return hash_ledger_bytes(encode_ledger_value(current_table_record)) if current_table_record else None
+
+
 def merge_table_records(current_table_name, previous_row_hashes, current_database_rows, incoming_file_rows):
     current_merged_rows = {}
     for current_record_key in current_database_rows.keys() | incoming_file_rows.keys():
@@ -488,12 +505,9 @@ def merge_table_records(current_table_name, previous_row_hashes, current_databas
         current_chosen_record = current_local_record
         if current_local_record != current_remote_record:
             current_baseline_hash = previous_row_hashes.get(encode_ledger_value(current_record_key).decode())
-            current_database_hash = hash_ledger_bytes(encode_ledger_value(current_local_record)) if current_local_record else None
-            current_remote_hash = hash_ledger_bytes(encode_ledger_value(current_remote_record)) if current_remote_record else None
-            # 012 적용 직후 추가된 열만 달라진 로컬 행은 기존 5열 기준 해시와 비교한다.
-            if (current_table_name == 'sprite_profiles' and current_local_record and len(current_local_record) == 6
-                    and current_local_record[5] == (100 if current_local_record[:2] == ['garam', 'player'] else None)
-                    and hash_ledger_bytes(encode_ledger_value(current_local_record[:5])) == current_baseline_hash):
+            current_database_hash = optional_ledger_hash(current_local_record)
+            current_remote_hash = optional_ledger_hash(current_remote_record)
+            if matches_pre_height_baseline(current_table_name, current_local_record, current_baseline_hash):
                 current_database_hash = current_baseline_hash
             if current_database_hash == current_baseline_hash:
                 current_chosen_record = current_remote_record
@@ -989,6 +1003,31 @@ def record_import_baseline(current_database_connection, current_import_source: L
     )
 
 
+def prepare_verified_merge(
+    resolved_repository_root: Path,
+    current_import_source: LedgerImportSource,
+    current_database_tables: dict,
+    current_merge_base: LedgerMergeBase,
+    *,
+    allow_worktree_files: bool,
+    is_dev_shutdown: bool,
+) -> LedgerMergeResult:
+    """DB 쓰기 전 병합 결과와 원본을 검사한다. 작업 트리는 적용 직후에도 다시 대조한다."""
+    current_merge_result = merge_import_tables(
+        current_database_tables, current_import_source.tables, current_merge_base,
+        is_dev_shutdown=is_dev_shutdown,
+    )
+    verify_merged_sources(
+        current_import_source, current_merge_result, current_database_tables,
+        allow_worktree_files=allow_worktree_files,
+    )
+    if allow_worktree_files:
+        verify_worktree_files(
+            resolved_repository_root, current_import_source.commit, current_import_source.inputs
+        )
+    return current_merge_result
+
+
 def import_committed_ledger(
     current_connection_factory,
     current_repository_root,
@@ -1024,25 +1063,14 @@ def import_committed_ledger(
             is_dev_shutdown=dev_shutdown,
         )
         verify_import_inputs = verify_worktree_files if allow_worktree else verify_committed_files
-        current_merge_result = merge_import_tables(
-            current_database_tables,
-            current_import_source.tables,
-            current_merge_base,
-            is_dev_shutdown=dev_shutdown,
+        current_merge_result = prepare_verified_merge(
+            resolved_repository_root,
+            current_import_source, current_database_tables, current_merge_base,
+            allow_worktree_files=allow_worktree, is_dev_shutdown=dev_shutdown,
         )
         merged_database_tables = current_merge_result.merged_database_tables
         publication_file_tables = current_merge_result.publication_file_tables
         excluded_file_names = current_merge_result.excluded_file_names
-        verify_merged_sources(
-            current_import_source,
-            current_merge_result,
-            current_database_tables,
-            allow_worktree_files=allow_worktree,
-        )
-        if allow_worktree:
-            verify_import_inputs(
-                resolved_repository_root, current_import_source.commit, current_import_source.inputs
-            )
         if (
             locked_import_tables.current_sync_record['base_commit'] == current_import_source.commit
             and current_database_tables == current_import_source.tables

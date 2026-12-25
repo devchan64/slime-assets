@@ -10,6 +10,27 @@ from asset_service.ledger_worker import TableLedgerWorker
 
 
 class DevLedgerTests(unittest.TestCase):
+    def test_height_migration_keeps_local_edits_in_conflict_detection(self):
+        from asset_service.ledger_import import calculate_record_hashes
+
+        for current_actor_id, current_actor_kind, migrated_height_percent in (
+            ('garam', 'player', 100), ('guest', 'companion', None),
+        ):
+            current_profile_key = (current_actor_id,)
+            previous_profile_row = [current_actor_id, current_actor_kind, '기존', 'down_right', False]
+            previous_row_hashes = calculate_record_hashes({current_profile_key: previous_profile_row})
+            incoming_profile_rows = {current_profile_key: [*previous_profile_row[:2], '변경', 'down_right', False, migrated_height_percent]}
+
+            def merge_with_height(local_height_percent):
+                return merge_table_records(
+                    'sprite_profiles', previous_row_hashes,
+                    {current_profile_key: [*previous_profile_row, local_height_percent]}, incoming_profile_rows,
+                )
+
+            self.assertEqual(merge_with_height(migrated_height_percent), incoming_profile_rows)
+            with self.assertRaises(LedgerMergeConflict):
+                merge_with_height(110)
+
     def test_only_dev_detects_manifest_without_database_notification(self):
         with TemporaryDirectory() as directory:
             ledger = Path(directory) / 'ledger'
