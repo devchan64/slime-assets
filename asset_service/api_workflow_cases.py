@@ -155,48 +155,7 @@ class WorkflowIntegrationApiCases:
                             if not current_thread.is_alive() or time.monotonic() > current_start_deadline:
                                 raise RuntimeError('격리 에셋 서버 시작 실패')
                             time.sleep(0.05)
-                        current_program = '''import json, os, uuid, yaml
-from pathlib import Path
-from workflow.domains.map_assets.database_client import execute_content_api_request
-from workflow.domains.map_assets.database_snapshot import execute_content_snapshot_cycle
-from workflow.domains.map_assets.map_ledger_save import save_published_map_changes
-root = Path(os.environ['SLIME_ASSETS_ROOT'])
-assert execute_content_snapshot_cycle(None)['ledgerSynced']
-name = 'map_names/mist-lake.yaml'
-document = yaml.safe_load((root / 'assets/maps' / name).read_text())
-document['data']['ko'] = '공개 소비자 검증 호수'
-status = execute_content_api_request('GET', '/internal/v1/content/status')
-request = {'requestId': str(uuid.uuid4()), 'expectedGeneration': status['generation'],
-           'documents': [{'path': name, 'revision': 1, 'document': document}]}
-from unittest.mock import patch
-from workflow.domains.map_assets.source_consistency import inspect_hermes_map_sources
-attempts = []
-def lose_response(method, route, data):
-    assert route == '/internal/v1/content/registrations'
-    attempts.append(route)
-    execute_content_api_request(method, route, data)
-    raise RuntimeError('등록 발행 응답 유실')
-with patch('workflow.domains.map_assets.database_client.execute_content_api_request', side_effect=lose_response):
-    result = save_published_map_changes(root, 'mist-lake', request)
-assert len(attempts) == 1
-assert not (root/'.local/content-ledger/registration-pending.json').exists()
-assert inspect_hermes_map_sources(root, Path(os.environ['SLIME_MAP_CONSUMER_LOCK']))['status'] == 'matched'
-assert execute_content_snapshot_cycle(None)['ledgerSynced']
-assert result['saved'] and result['ledgerSynced'] and result['revisions'][name] == 2
-assert yaml.safe_load((root / 'assets/maps' / name).read_text()) == document
-# 다음 편집은 원본과 잠금을 쓴 뒤 등록 요청이 서버에 도달하기 전에 끊는다.
-document['data']['ko'] = '재시작 복구 호수'
-request.update(requestId=str(uuid.uuid4()), expectedGeneration=result['generation'])
-request['documents'][0]['revision'] = 2
-with patch('workflow.common.asset_registrations.submit_registration', side_effect=ConnectionError('전송 실패')):
-    try:
-        save_published_map_changes(root, 'mist-lake', request)
-    except RuntimeError as error:
-        assert '등록 반영 확인 대기' in str(error), error
-    else:
-        raise AssertionError('전송 실패 누락')
-assert (root/'.local/content-ledger/registration-pending.json').is_file()
-assert yaml.safe_load((root / 'assets/maps' / name).read_text()) == document'''
+                        current_program = (Path(__file__).with_name('integration_cases') / 'save_map_changes.py').read_text(encoding='utf-8')
                         current_environment = dict(os.environ, SLIME_CONTENT_STORAGE='database',
                             SLIME_ASSETS_ROOT=str(current_asset_root), SLIME_MAP_CONSUMER_LOCK=str(current_lock_path),
                             SLIME_CONTENT_SERVICE_ORIGIN='http://127.0.0.1:' + str(current_http_port))
@@ -207,26 +166,7 @@ assert yaml.safe_load((root / 'assets/maps' / name).read_text()) == document'''
                         with current_test_case.open_runtime_connection() as connection:
                             connection.execute("INSERT INTO content.sprite_profiles VALUES ('retry-bird','monster','새','down_left',false)")
                         export_committed_tables(current_test_case.open_runtime_connection, current_asset_root)
-                        recovery = '''import json, os, yaml
-from pathlib import Path
-from hashlib import sha256
-from workflow.common.asset_registrations import recover_registration
-from workflow.domains.map_assets.database_snapshot import execute_content_snapshot_cycle
-from workflow.domains.map_assets.source_consistency import inspect_hermes_map_sources
-from workflow.common.map_ledger import read_map_ledger
-root = Path(os.environ['SLIME_ASSETS_ROOT'])
-manifest = root/'ledger/manifest.yaml'
-pending = root/'.local/content-ledger/registration-pending.json'
-assert json.loads(pending.read_bytes())['manifest'] != sha256(manifest.read_bytes()).hexdigest()
-assert recover_registration(root)
-assert not pending.exists() and not recover_registration(root)
-assert execute_content_snapshot_cycle(None)['ledgerSynced']
-assert inspect_hermes_map_sources(root, Path(os.environ['SLIME_MAP_CONSUMER_LOCK']))['status'] == 'matched'
-name = 'map_names/mist-lake.yaml'
-documents, revisions, _ = read_map_ledger(root)
-assert revisions[name] == 3 and documents[name]['data']['ko'] == '재시작 복구 호수'
-assert yaml.safe_load((root/'assets/maps'/name).read_bytes()) == documents[name]
-assert (root/'ledger/actors/monster-retry-bird.yaml').exists()'''
+                        recovery = (Path(__file__).with_name('integration_cases') / 'recover_map_changes.py').read_text(encoding='utf-8')
                         result = subprocess.run([current_workflow_python, '-c', recovery], cwd=current_workflow_root,
                             env=current_environment, capture_output=True, text=True, timeout=180)
                         current_test_case.assertEqual(result.returncode, 0, result.stdout + result.stderr)
@@ -258,13 +198,6 @@ assert (root/'ledger/actors/monster-retry-bird.yaml').exists()'''
         sys.path.insert(0,str(current_workflow_root))
         current_test_case.addCleanup(sys.path.remove,str(current_workflow_root))
         from workflow.domains.map_assets import building_editor
-        from workflow.domains.hermes_agent import building_operations
-        from workflow.domains.hermes_agent.delegation_store import HermesDelegationStore
-        from workflow.domains.hermes_agent.service import HermesServiceManager
-        from workflow.domains.map_assets import resize
-        from workflow.common.management_gateway import ManagementCommandGateway, execute_management_command
-        from gateway.server import create_gateway_request_handler
-        from http.server import ThreadingHTTPServer
         with current_test_case.open_runtime_connection() as current_database_connection:
             current_seed_result=initialize_map_seed_bundle(current_database_connection,{'documents':{
                 'city_layouts/index.yaml':{'managementId':'map.city.index','data':{'includes':{'layouts':{}}}},
@@ -306,39 +239,7 @@ assert (root/'ledger/actors/monster-retry-bird.yaml').exists()'''
                         building_editor.execute_building_lifecycle(current_register_payload,'register')
                     current_register_result=building_editor.execute_building_lifecycle(current_register_payload,'register')
                     current_test_case.assertTrue(current_register_result['saved'])
-                    current_image_path=current_asset_root/'assets/buildings/town-http-test-v1.png'
-                    image_metadata = {
-                        'width': 8,
-                        'height': 8,
-                        'sha256': hashlib.sha256(current_image_path.read_bytes()).hexdigest(),
-                    }
-                    current_registry_records = {'assets/buildings/town-http-test-v1.png': image_metadata}
-                    current_hermes_manager=HermesServiceManager(current_asset_root/'hermes-jobs',current_asset_root/'hermes-sessions')
-                    current_gateway_service=ManagementCommandGateway({'hermes-agent':current_hermes_manager.handle_hermes_request,'map-assets':resize.handle_map_resize_request})
-                    current_gateway_server=ThreadingHTTPServer(('127.0.0.1',0),create_gateway_request_handler(current_gateway_service.handle))
-                    current_gateway_server.emit_gateway_trace=lambda *current_values:None
-                    current_gateway_thread=threading.Thread(target=current_gateway_server.serve_forever,daemon=True)
-                    current_gateway_thread.start()
-                    current_gateway_origin='http://127.0.0.1:'+str(current_gateway_server.server_port)
-                    try:
-                        with patch.dict(os.environ,{'SLIME_MANAGEMENT_GATEWAY_URL':current_gateway_origin,'SLIME_CONTENT_STORAGE':'database'}),patch.object(resize,'RESIZE_STORAGE_DIRECTORY',current_asset_root/'resize-locks'),patch.object(building_editor,'load_registered_tiles',return_value=(current_asset_root,current_registry_records)),patch.object(building_editor,'resolve_registered_asset',return_value=(current_image_path, image_metadata)),patch.object(building_operations,'HermesDelegationStore',return_value=HermesDelegationStore(current_asset_root/'receipts')):
-                            current_catalog_record=execute_management_command('hermes-agent','hermes-building-catalog',{'query':'town-http-test-v1'},current_gateway_origin)
-                            current_properties_value=current_catalog_record['items'][0]['display_properties']
-                            current_draft_record={'texture':'town-http-test-v1','generation':current_catalog_record['generation'],'expected':current_properties_value,'properties':{**current_properties_value,'anchorX':0.6}}
-                            current_review_record=execute_management_command('hermes-agent','hermes-building-preview',{'draft':current_draft_record},current_gateway_origin)
-                            current_save_payload={'request_id':'building_anchor_http','draft':current_draft_record,'review_sha256':current_review_record['review_sha256']}
-                            current_save_record=execute_management_command('hermes-agent','hermes-building-save',current_save_payload,current_gateway_origin)
-                            current_test_case.assertEqual(current_save_record['state'],'completed')
-                            current_test_case.assertTrue(execute_management_command('hermes-agent','hermes-building-save',current_save_payload,current_gateway_origin)['duplicate'])
-                            with current_test_case.assertRaisesRegex(ValueError,'세대'):
-                                execute_management_command('hermes-agent','hermes-building-preview',{'draft':current_draft_record},current_gateway_origin)
-                            current_updated_catalog=execute_management_command('hermes-agent','hermes-building-catalog',{'query':'town-http-test-v1'},current_gateway_origin)
-                            current_test_case.assertEqual(current_updated_catalog['items'][0]['display_properties']['anchorX'],0.6)
-                    finally:
-                        current_gateway_server.shutdown()
-                        current_gateway_thread.join(timeout=5)
-                        current_gateway_server.server_close()
-                        current_test_case.assertFalse(current_gateway_thread.is_alive(),'격리 게이트웨이 종료 실패')
+                    current_updated_catalog = current_test_case.verify_building_anchor_retry(current_asset_root)
                     current_retire_payload={'texture':'town-http-test-v1','generation':current_updated_catalog['generation'],'requestId':'building-http-retire'}
                     with current_test_case.assertRaisesRegex(OSError,'응답 유실'):
                         building_editor.execute_building_lifecycle(current_retire_payload,'retire')
@@ -497,12 +398,9 @@ assert (root/'ledger/actors/monster-retry-bird.yaml').exists()'''
         """격리 PostgreSQL과 HTTP에서 등록 거절, 발행 중단 및 재시도를 검증한다."""
         import base64
         import io
-        import socket
-        import time
-        import uvicorn
         import yaml
         from PIL import Image
-        from asset_service.registration_store import update_entries, reference_tables
+        from asset_service.registration_store import reference_tables
         from asset_service.registrations import TABLE, expand_entries, read_catalog
         from asset_service.ledger_publisher import export_committed_tables
         workflow = os.environ['ASSET_TEST_WORKFLOW_ROOT']
@@ -514,37 +412,8 @@ assert (root/'ledger/actors/monster-retry-bird.yaml').exists()'''
 
         test_migrations.AssetDatabaseMigrationTests.setUp(self)
         apply_asset_migrations(self.current_database_connection)
-        root = Path(self.current_resource_stack.enter_context(tempfile.TemporaryDirectory()))
-        image = root/'assets/buildings/town-large-v1.png'
-        image.parent.mkdir(parents=True)
-        Image.new('RGBA', (800, 400)).save(image)
-        catalog = root/'assets/billboards/catalog.yaml'
-        catalog.parent.mkdir()
-        catalog.write_text('families: {}\nbillboards: []\n')
-        source = image.relative_to(root).as_posix()
-        digest = hashlib.sha256(image.read_bytes()).hexdigest()
-        row = dict(managementId='large', version='v1', path=source, width=800, height=400, sha256=digest, source={})
-        lock = root/'sprite-assets.lock.yaml'
-        lock.write_text(yaml.safe_dump(dict(schema_version=1, repository='slime-assets',
-            files=[dict(path=source, source_path=source, sha256=digest)])))
-        with self.open_runtime_connection() as conn:
-            update_entries(conn, [], [row], root=root)
-            generation = conn.execute('SELECT current_generation FROM content.generations').fetchone()['current_generation']
-        export_committed_tables(self.open_runtime_connection, root)
-        listener = self.current_resource_stack.enter_context(socket.socket())
-        listener.bind(('127.0.0.1', 0))
-        self.current_resource_stack.enter_context(patch.dict(os.environ, SLIME_ASSETS_ROOT=str(root), SLIME_CONTENT_STORAGE='database',
-            ASSET_SERVICE_ALLOWED_HOSTS='127.0.0.1', SLIME_CONTENT_SERVICE_ORIGIN='http://127.0.0.1:'+str(listener.getsockname()[1])))
-        app = create_asset_service(self.open_runtime_connection, root)
-        server = uvicorn.Server(uvicorn.Config(app, log_level='error', ws='none'))
-        thread = threading.Thread(target=server.run, kwargs={'sockets':[listener]}, daemon=True)
-        thread.start()
-        self.addCleanup(thread.join, 10)
-        self.addCleanup(setattr, server, 'should_exit', True)
-        deadline = time.monotonic()+10
-        while not server.started:
-            self.assertTrue(thread.is_alive() and time.monotonic()<deadline)
-            time.sleep(0.05)
+        root, image, lock, generation = self.prepare_registration_files()
+        self.start_registration_server(root)
 
         marker = root/'.local/content-ledger/registration-pending.json'
         png = Image.new('RGBA', (8, 8))
@@ -598,3 +467,184 @@ assert (root/'ledger/actors/monster-retry-bird.yaml').exists()'''
         self.assertEqual(yaml.safe_load(lock.read_bytes())['files'][0]['sha256'], hashlib.sha256(image.read_bytes()).hexdigest())
         with Image.open(image) as resized:
             self.assertEqual(resized.size, (512, 256))
+
+    def verify_building_anchor_retry(current_test_case, current_asset_root):
+        from workflow.domains.map_assets import building_editor
+        from workflow.domains.hermes_agent import building_operations
+        from workflow.domains.hermes_agent.delegation_store import HermesDelegationStore
+        from workflow.domains.hermes_agent.service import HermesServiceManager
+        from workflow.domains.map_assets import resize
+        from workflow.common.management_gateway import ManagementCommandGateway, execute_management_command
+        from gateway.server import create_gateway_request_handler
+        from http.server import ThreadingHTTPServer
+
+        current_image_path = current_asset_root / 'assets/buildings/town-http-test-v1.png'
+        image_metadata = {
+            'width': 8,
+            'height': 8,
+            'sha256': hashlib.sha256(current_image_path.read_bytes()).hexdigest(),
+        }
+        current_registry_records = {'assets/buildings/town-http-test-v1.png': image_metadata}
+        current_hermes_manager = HermesServiceManager(
+            current_asset_root / 'hermes-jobs', current_asset_root / 'hermes-sessions'
+        )
+        current_gateway_service = ManagementCommandGateway(
+            {
+                'hermes-agent': current_hermes_manager.handle_hermes_request,
+                'map-assets': resize.handle_map_resize_request,
+            }
+        )
+        current_gateway_server = ThreadingHTTPServer(
+            ('127.0.0.1', 0), create_gateway_request_handler(current_gateway_service.handle)
+        )
+        current_gateway_server.emit_gateway_trace = lambda *current_values: None
+        current_gateway_thread = threading.Thread(target=current_gateway_server.serve_forever, daemon=True)
+        current_gateway_thread.start()
+        current_gateway_origin = 'http://127.0.0.1:' + str(current_gateway_server.server_port)
+        try:
+            with (
+                patch.dict(
+                    os.environ,
+                    {
+                        'SLIME_MANAGEMENT_GATEWAY_URL': current_gateway_origin,
+                        'SLIME_CONTENT_STORAGE': 'database',
+                    },
+                ),
+                patch.object(resize, 'RESIZE_STORAGE_DIRECTORY', current_asset_root / 'resize-locks'),
+                patch.object(
+                    building_editor,
+                    'load_registered_tiles',
+                    return_value=(current_asset_root, current_registry_records),
+                ),
+                patch.object(
+                    building_editor,
+                    'resolve_registered_asset',
+                    return_value=(current_image_path, image_metadata),
+                ),
+                patch.object(
+                    building_operations,
+                    'HermesDelegationStore',
+                    return_value=HermesDelegationStore(current_asset_root / 'receipts'),
+                ),
+            ):
+                current_catalog_record = execute_management_command(
+                    'hermes-agent',
+                    'hermes-building-catalog',
+                    {'query': 'town-http-test-v1'},
+                    current_gateway_origin,
+                )
+                current_properties_value = current_catalog_record['items'][0]['display_properties']
+                current_draft_record = {
+                    'texture': 'town-http-test-v1',
+                    'generation': current_catalog_record['generation'],
+                    'expected': current_properties_value,
+                    'properties': {**current_properties_value, 'anchorX': 0.6},
+                }
+                current_review_record = execute_management_command(
+                    'hermes-agent',
+                    'hermes-building-preview',
+                    {'draft': current_draft_record},
+                    current_gateway_origin,
+                )
+                current_save_payload = {
+                    'request_id': 'building_anchor_http',
+                    'draft': current_draft_record,
+                    'review_sha256': current_review_record['review_sha256'],
+                }
+                current_save_record = execute_management_command(
+                    'hermes-agent', 'hermes-building-save', current_save_payload, current_gateway_origin
+                )
+                current_test_case.assertEqual(current_save_record['state'], 'completed')
+                current_test_case.assertTrue(
+                    execute_management_command(
+                        'hermes-agent', 'hermes-building-save', current_save_payload, current_gateway_origin
+                    )['duplicate']
+                )
+                with current_test_case.assertRaisesRegex(ValueError, '세대'):
+                    execute_management_command(
+                        'hermes-agent',
+                        'hermes-building-preview',
+                        {'draft': current_draft_record},
+                        current_gateway_origin,
+                    )
+                current_updated_catalog = execute_management_command(
+                    'hermes-agent',
+                    'hermes-building-catalog',
+                    {'query': 'town-http-test-v1'},
+                    current_gateway_origin,
+                )
+                current_test_case.assertEqual(
+                    current_updated_catalog['items'][0]['display_properties']['anchorX'], 0.6
+                )
+        finally:
+            current_gateway_server.shutdown()
+            current_gateway_thread.join(timeout=5)
+            current_gateway_server.server_close()
+            current_test_case.assertFalse(current_gateway_thread.is_alive(), '격리 게이트웨이 종료 실패')
+        return current_updated_catalog
+
+    def start_registration_server(self, root):
+        """메모리의 임시 서버를 테스트 종료 시 소켓보다 먼저 닫는다."""
+        import socket
+        import time
+        import uvicorn
+
+        listener = self.current_resource_stack.enter_context(socket.socket())
+        listener.bind(('127.0.0.1', 0))
+        self.current_resource_stack.enter_context(
+            patch.dict(
+                os.environ,
+                SLIME_ASSETS_ROOT=str(root),
+                SLIME_CONTENT_STORAGE='database',
+                ASSET_SERVICE_ALLOWED_HOSTS='127.0.0.1',
+                SLIME_CONTENT_SERVICE_ORIGIN='http://127.0.0.1:' + str(listener.getsockname()[1]),
+            )
+        )
+        app = create_asset_service(self.open_runtime_connection, root)
+        server = uvicorn.Server(uvicorn.Config(app, log_level='error', ws='none'))
+        thread = threading.Thread(target=server.run, kwargs={'sockets': [listener]}, daemon=True)
+        thread.start()
+        self.addCleanup(thread.join, 10)
+        self.addCleanup(setattr, server, 'should_exit', True)
+        deadline = time.monotonic() + 10
+        while not server.started:
+            self.assertTrue(thread.is_alive() and time.monotonic() < deadline)
+            time.sleep(0.05)
+
+    def prepare_registration_files(
+        self,
+    ):
+        import yaml
+        from PIL import Image
+        from asset_service.registration_store import update_entries
+        from asset_service.ledger_publisher import export_committed_tables
+
+        root = Path(self.current_resource_stack.enter_context(tempfile.TemporaryDirectory()))
+        image = root / 'assets/buildings/town-large-v1.png'
+        image.parent.mkdir(parents=True)
+        Image.new('RGBA', (800, 400)).save(image)
+        catalog = root / 'assets/billboards/catalog.yaml'
+        catalog.parent.mkdir()
+        catalog.write_text('families: {}\nbillboards: []\n')
+        source = image.relative_to(root).as_posix()
+        digest = hashlib.sha256(image.read_bytes()).hexdigest()
+        row = dict(
+            managementId='large', version='v1', path=source, width=800, height=400, sha256=digest, source={}
+        )
+        lock = root / 'sprite-assets.lock.yaml'
+        lock.write_text(
+            yaml.safe_dump(
+                dict(
+                    schema_version=1,
+                    repository='slime-assets',
+                    files=[dict(path=source, source_path=source, sha256=digest)],
+                )
+            )
+        )
+        with self.open_runtime_connection() as conn:
+            update_entries(conn, [], [row], root=root)
+            generation = conn.execute('SELECT current_generation FROM content.generations').fetchone()[
+                'current_generation'
+            ]
+        export_committed_tables(self.open_runtime_connection, root)
+        return root, image, lock, generation
