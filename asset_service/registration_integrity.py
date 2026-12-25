@@ -1,30 +1,48 @@
 """등록 쓰기와 발행에서 같은 원본·논리 경로 계약을 검증한다."""
+
 from hashlib import file_digest, sha256
 
-from asset_service.animation_projection import effect_bytes, restore_animation
+from asset_service.animation_projection import (
+    CLIP_FRAME_TABLE,
+    SPRITE_CLIP_TABLE,
+    SPRITE_FRAME_TABLE,
+    SPRITE_MARKER_TABLE,
+    effect_bytes,
+    restore_animation,
+)
 from asset_service.image_dimensions import verify_image_dimensions
 from asset_service.registrations import (
-    ANIMATION_DOCUMENT_SUFFIX, EFFECT_ASSET_TABLE, IMAGE_VERSION_TABLE, SPRITE_SHEET_TABLE,
-    expand_entries, is_retired_registration,
+    ANIMATION_DOCUMENT_SUFFIX,
+    EFFECT_ASSET_TABLE,
+    SPRITE_SHEET_TABLE,
+    expand_entries,
+    is_retired_registration,
 )
-from asset_service.table_ledger import IMMUTABLE_TABLE_NAMES, read_public_table, resolve_ledger_path
+from asset_service.table_ledger import read_public_table, resolve_ledger_path
 
-SHEET_RECONSTRUCTION_TABLES = IMMUTABLE_TABLE_NAMES - {SPRITE_SHEET_TABLE, IMAGE_VERSION_TABLE}
+SHEET_RECONSTRUCTION_TABLES = (SPRITE_FRAME_TABLE, SPRITE_CLIP_TABLE, CLIP_FRAME_TABLE, SPRITE_MARKER_TABLE)
 
 
-def registration_source_tables(registration_database_connection, registration_table_rows, current_asset_tables):
+def registration_source_tables(
+    registration_database_connection, registration_table_rows, current_asset_tables
+):
     """편집 요청에 시트가 있을 때만 같은 트랜잭션에서 복원에 필요한 나머지 표를 읽는다."""
     if registration_database_connection is None or not any(
-        'sheet' in current_registration_row[3] for current_registration_row in registration_table_rows.values()
+        'sheet' in current_registration_row[3]
+        for current_registration_row in registration_table_rows.values()
     ):
         return current_asset_tables
     source_asset_tables = current_asset_tables.copy()
     for current_table_name in SHEET_RECONSTRUCTION_TABLES:
-        source_asset_tables[current_table_name] = read_public_table(registration_database_connection, current_table_name)
+        source_asset_tables[current_table_name] = read_public_table(
+            registration_database_connection, current_table_name
+        )
     return source_asset_tables
 
 
-def registration_source_digest(asset_repository_root, registered_asset_entry, registration_source_data, source_asset_tables):
+def registration_source_digest(
+    asset_repository_root, registered_asset_entry, registration_source_data, source_asset_tables
+):
     """시트와 이펙트의 논리 JSON은 파일이 없어도 원장 데이터로 복원할 수 있다."""
     if 'sheet' in registration_source_data:
         sprite_sheet_key = tuple(registration_source_data['sheet'])
@@ -55,7 +73,10 @@ def verify_registration_sources(root, rows, tables, connection=None):
         current_registration_key = registered_asset_entry['managementId'], registered_asset_entry['version']
         registration_source_data = rows[current_registration_key][3]
         actual_source_digest = registration_source_digest(
-            root, registered_asset_entry, registration_source_data, source_asset_tables,
+            root,
+            registered_asset_entry,
+            registration_source_data,
+            source_asset_tables,
         )
         if actual_source_digest != registered_asset_entry['sha256']:
             raise ValueError('등록 원본 SHA-256 불일치 ' + registered_asset_entry['path'])
