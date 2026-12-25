@@ -1,5 +1,4 @@
 """등록 정보의 정규화와 편집 충돌 검사를 한 트랜잭션에서 수행한다."""
-from asset_service.ledger_yaml import ASSET_MANIFEST_PATH
 from asset_service.registrations import (
     EFFECT_ASSET_TABLE, IMAGE_VERSION_TABLE, MAP_DOCUMENT_TABLE, SPRITE_PROFILE_TABLE, SPRITE_SHEET_TABLE,
     TABLE, expand_entries, split_entries, validate_entries,
@@ -107,6 +106,16 @@ def update_entries(connection, previous, updated, *, root, previous_tables=None)
     apply_table_changes(connection, current_asset_tables, {**current_asset_tables, TABLE: merged_registration_rows})
 
 
+def apply_registration_request(connection, root, changes):
+    from asset_service.ledger_publisher import lock_published_manifest
+
+    conflict_message = '등록 원장 세대 변경'
+    digest = lock_published_manifest(connection, root, conflict_message=conflict_message)
+    if changes.get('manifest', digest) != digest:
+        raise ValueError(conflict_message)
+    update_entries(connection, changes['before'], changes['after'], root=root)
+
+
 def save_local_changes():
     import json
     import os
@@ -130,12 +139,7 @@ def save_local_changes():
         raise SystemExit(3) from error
     with open_asset_service_connection() as connection:
         try:
-            from asset_service.table_ledger import hash_ledger_bytes
-            state = connection.execute('SELECT published_hash FROM content.ledger_sync_state WHERE singleton FOR UPDATE').fetchone()
-            digest = hash_ledger_bytes((root / ASSET_MANIFEST_PATH).read_bytes())
-            if state['published_hash'] != digest or changes.get('manifest', digest) != digest:
-                raise ValueError('등록 원장 세대 변경')
-            update_entries(connection, changes['before'], changes['after'], root=root)
+            apply_registration_request(connection, root, changes)
         except ValueError as error:
             print(error, file=sys.stderr)
             raise SystemExit(3) from error

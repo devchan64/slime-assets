@@ -3,10 +3,9 @@ import argparse
 import re
 from pathlib import Path
 
-from asset_service.ledger_yaml import ASSET_MANIFEST_PATH
 from asset_service.connection import open_asset_service_connection, validate_asset_runtime_connection
-from asset_service.ledger_publisher import export_committed_tables, lock_asset_ledger
-from asset_service.table_ledger import hash_ledger_bytes, validate_table_record
+from asset_service.ledger_publisher import export_committed_tables, lock_asset_ledger, lock_published_manifest
+from asset_service.table_ledger import validate_table_record
 
 
 def edit_actor_height(database_connection_handle, actor_profile_id, actor_height_percent,
@@ -52,10 +51,9 @@ def run_height_editor():
     asset_repository_root = Path(__file__).resolve().parents[1]
     with lock_asset_ledger(asset_repository_root), open_asset_service_connection() as current_asset_connection:
         validate_asset_runtime_connection(current_asset_connection)
-        published_ledger_state = current_asset_connection.execute(
-            'SELECT published_hash FROM content.ledger_sync_state WHERE singleton FOR UPDATE').fetchone()
-        if published_ledger_state['published_hash'] != hash_ledger_bytes((asset_repository_root / ASSET_MANIFEST_PATH).read_bytes()):
-            raise ValueError('에셋 DB와 작업 원장을 먼저 동기화하세요.')
+        lock_published_manifest(
+            current_asset_connection, asset_repository_root, conflict_message='에셋 DB와 작업 원장을 먼저 동기화하세요.'
+        )
         edit_actor_height(current_asset_connection, height_edit_options.profile_id, height_edit_options.height_percent,
                           expected_height_percent, height_edit_options.new_companion)
     export_committed_tables(open_asset_service_connection, asset_repository_root)

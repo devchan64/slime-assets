@@ -16,6 +16,7 @@ import os
 from pathlib import Path
 import tempfile
 
+from asset_service.ledger_yaml import ASSET_MANIFEST_PATH
 from asset_service.table_ledger import (
     MAP_TABLE_NAMES,
     build_map_files,
@@ -35,7 +36,8 @@ from asset_service.table_ledger import (
 
 LEDGER_LOCK_DIRECTORY = '.local/content-ledger'
 PUBLICATION_TRANSITION_FILE = 'publish-transition.json'
-LEDGER_MANIFEST_PATH = 'ledger/' + LEDGER_MANIFEST_NAME
+LEDGER_MANIFEST_PATH = ASSET_MANIFEST_PATH
+LOCK_PUBLISHED_HASH_QUERY = 'SELECT published_hash FROM content.ledger_sync_state WHERE singleton FOR UPDATE'
 SPRITE_BINDING_TABLE = 'sprite_action_bindings'
 SPRITE_SOURCE_TABLES = frozenset(
     (
@@ -48,6 +50,18 @@ SPRITE_SOURCE_TABLES = frozenset(
         'sprite_markers',
     )
 )
+
+
+def lock_published_manifest(connection, repository_root, *, conflict_message):
+    """호출자 트랜잭션이 끝날 때까지 발행 상태 행을 잠그고 작업 원장과 일치하는 해시를 반환한다."""
+    state = connection.execute(LOCK_PUBLISHED_HASH_QUERY).fetchone()
+    if not state or not state['published_hash']:
+        raise ValueError(conflict_message)
+    manifest = resolve_ledger_path(repository_root, LEDGER_MANIFEST_PATH)
+    digest = hash_ledger_bytes(manifest.read_bytes())
+    if state['published_hash'] != digest:
+        raise ValueError(conflict_message)
+    return digest
 
 
 def dev_ledger_enabled():

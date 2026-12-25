@@ -86,3 +86,25 @@ class RegistrationEditTests(unittest.TestCase):
         for invalid in (None, [], {}, dict(changes, after={})):
             with self.subTest(invalid=invalid), self.assertRaises(ValueError):
                 validate_registration_request(invalid, require_manifest=False)
+
+    def test_edit_requires_same_published_file_and_request_generation(self):
+        from asset_service.registration_store import apply_registration_request
+
+        root = self.asset_repository_root
+        manifest = root / 'ledger/manifest.yaml'
+        manifest.parent.mkdir()
+        manifest.write_bytes(b'current')
+        digest = sha256(manifest.read_bytes()).hexdigest()
+        connection = Mock()
+        for state, requested in ((None, digest), ({'published_hash': 'old'}, digest),
+                                 ({'published_hash': digest}, 'old'), ({'published_hash': digest}, None)):
+            with self.subTest(state=state, requested=requested), patch('asset_service.registration_store.update_entries') as write:
+                connection.execute.return_value.fetchone.return_value = state
+                with self.assertRaisesRegex(ValueError, '세대 변경'):
+                    apply_registration_request(connection, root, dict(before=[], after=[], manifest=requested))
+                write.assert_not_called()
+        for changes in (dict(before=[], after=[]), dict(before=[], after=[], manifest=digest)):
+            with patch('asset_service.registration_store.update_entries') as write:
+                connection.execute.return_value.fetchone.return_value = {'published_hash': digest}
+                apply_registration_request(connection, root, changes)
+                write.assert_called_once_with(connection, [], [], root=root)

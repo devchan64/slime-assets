@@ -459,7 +459,7 @@ def register_building_editor_routes(current_service_application, current_connect
 def register_asset_edit_routes(current_service_application, current_connection_factory, current_ledger_root):
     @current_service_application.post('/internal/v1/content/registrations')
     def edit_registrations(payload: dict):
-        from asset_service.registration_store import update_entries, validate_registration_request
+        from asset_service.registration_store import apply_registration_request, validate_registration_request
         from asset_service.ledger_publisher import export_committed_tables
         from asset_service.table_ledger import hash_ledger_bytes
 
@@ -468,15 +468,7 @@ def register_asset_edit_routes(current_service_application, current_connection_f
         validate_registration_request(payload, require_manifest=True)
         manifest = FileSystemPath(current_ledger_root) / ASSET_MANIFEST_PATH
         with current_connection_factory() as connection:
-            state = connection.execute(
-                'SELECT published_hash FROM content.ledger_sync_state WHERE singleton FOR UPDATE'
-            ).fetchone()
-            if (
-                state['published_hash'] != payload['manifest']
-                or hash_ledger_bytes(manifest.read_bytes()) != payload['manifest']
-            ):
-                raise ValueError('등록 원장 세대 변경')
-            update_entries(connection, payload['before'], payload['after'], root=current_ledger_root)
+            apply_registration_request(connection, current_ledger_root, payload)
         # 커밋 이후 실패는 요청 거절이 아니다. 워커가 ledger_changes를 재처리한다.
         try:
             export_committed_tables(current_connection_factory, current_ledger_root)
