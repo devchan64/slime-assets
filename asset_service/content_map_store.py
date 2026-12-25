@@ -6,7 +6,7 @@ import re
 from psycopg.types.json import Jsonb
 from asset_service.asset_edit_contracts import MANAGEMENT_GATEWAY_EDITOR, PENDING_SNAPSHOT_STATE
 from asset_service.palette_store import reconcile_palette_edit, validate_palette_map_change
-from asset_service.content_asset_store import ContentRevisionConflict
+from asset_service.edit_receipts import ContentRevisionConflict, lock_generation_edit, record_asset_edit
 from asset_service.content_map_documents import (
     delete_map_document_records,
     insert_map_document_records,
@@ -231,21 +231,15 @@ def save_content_map_documents(current_database_connection, current_request_payl
     current_request_hash = hashlib.sha256(
         json.dumps(current_request_payload, sort_keys=True, ensure_ascii=False, allow_nan=False).encode()
     ).hexdigest()
-    current_generation_record = current_database_connection.execute(
-        'SELECT * FROM content.generations WHERE singleton=true FOR UPDATE'
-    ).fetchone()
-    current_saved_receipt = current_database_connection.execute(
-        'SELECT * FROM content.change_receipts WHERE request_id=%s', (current_request_identifier,)
-    ).fetchone()
-    if current_saved_receipt:
-        if current_saved_receipt['request_sha256'] != current_request_hash:
-            raise ContentRevisionConflict('동일 요청 ID의 입력 불일치')
-        return current_saved_receipt['response_values']
-    if (
-        current_generation_record is None
-        or current_generation_record['current_generation'] != current_request_payload['expectedGeneration']
-    ):
-        raise ContentRevisionConflict('맵 또는 공용 에셋 속성이 변경되었습니다. 다시 검증하세요.')
+    edit = lock_generation_edit(
+        current_database_connection,
+        current_request_identifier,
+        current_request_hash,
+        current_request_payload['expectedGeneration'],
+        stale_message='맵 또는 공용 에셋 속성이 변경되었습니다. 다시 검증하세요.',
+    )
+    if edit.previous_response is not None:
+        return edit.previous_response
     current_document_changes = current_request_payload['documents']
     current_before_records, current_after_records, current_revision_records, current_palette_edits = (
         prepare_map_changes(current_database_connection, current_document_changes)
@@ -254,29 +248,18 @@ def save_content_map_documents(current_database_connection, current_request_payl
     write_map_changes(
         current_database_connection, current_after_records, current_revision_records, current_palette_edits
     )
-    current_next_generation = current_generation_record['current_generation'] + 1
     current_response_record = {
         'saved': True,
-        'generation': current_next_generation,
+        'generation': edit.next_generation,
         'revisions': current_revision_records,
         'snapshot': PENDING_SNAPSHOT_STATE,
     }
-    current_database_connection.execute(
-        'UPDATE content.generations SET current_generation=%s WHERE singleton=true',
-        (current_next_generation,),
-    )
-    current_database_connection.execute(
-        """INSERT INTO content.change_receipts
-        (request_id,request_sha256,content_generation,changed_by,before_values,after_values,response_values)
-        VALUES(%s,%s,%s,%s,%s,%s,%s)""",
-        (
-            current_request_identifier,
-            current_request_hash,
-            current_next_generation,
-            MANAGEMENT_GATEWAY_EDITOR,
-            Jsonb(current_before_records),
-            Jsonb(current_after_records),
-            Jsonb(current_response_record),
-        ),
+    record_asset_edit(
+        current_database_connection,
+        edit,
+        editor=MANAGEMENT_GATEWAY_EDITOR,
+        before=current_before_records,
+        after=current_after_records,
+        response=current_response_record,
     )
     return current_response_record

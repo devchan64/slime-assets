@@ -18,7 +18,9 @@ class EditReceiptTests(TestCase):
         edit.require_generation(2, '세대 충돌')
         self.assertEqual(edit.previous_response, response)
         with self.assertRaises(ValueError):
-            record_asset_edit(connection, edit, editor='test', before={}, after={}, response={'generation': 6})
+            record_asset_edit(
+                connection, edit, editor='test', before={}, after={}, response={'generation': 6}
+            )
         self.assertEqual(connection.execute.call_count, 2)
 
     def test_wrong_response_generation_fails_before_write(self):
@@ -28,5 +30,18 @@ class EditReceiptTests(TestCase):
         with self.assertRaises(ContentRevisionConflict):
             edit.require_generation(4, '세대 충돌')
         with self.assertRaises(ValueError):
-            record_asset_edit(connection, edit, editor='test', before={}, after={}, response={'generation': 5})
+            record_asset_edit(
+                connection, edit, editor='test', before={}, after={}, response={'generation': 5}
+            )
         self.assertEqual(connection.execute.call_count, 2)
+
+    def test_missing_generation_only_allows_existing_receipt(self):
+        from asset_service.edit_receipts import lock_generation_edit
+
+        connection = Mock()
+        receipt = {'request_sha256': 'a' * 64, 'response_values': {'generation': 2}}
+        connection.execute.return_value.fetchone.side_effect = [None, receipt, None, None]
+        edit = lock_generation_edit(connection, 'retry', 'a' * 64, 1, stale_message='세대 충돌')
+        self.assertEqual(edit.previous_response, receipt['response_values'])
+        with self.assertRaisesRegex(ContentRevisionConflict, '세대 충돌'):
+            lock_generation_edit(connection, 'new', 'b' * 64, 1, stale_message='세대 충돌')

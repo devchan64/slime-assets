@@ -5,7 +5,7 @@ import json
 
 from psycopg.types.json import Jsonb
 from asset_service.asset_edit_contracts import MANAGEMENT_GATEWAY_EDITOR, PENDING_SNAPSHOT_STATE
-from asset_service.content_asset_store import ContentRevisionConflict
+from asset_service.edit_receipts import lock_generation_edit, record_asset_edit
 from asset_service.content_building_properties import (
     BUILDING_ANCHOR_FIELDS,
     is_town_building_id,
@@ -109,22 +109,15 @@ def change_asset_building_lifecycle(
             allow_nan=False,
         ).encode()
     ).hexdigest()
-    current_generation_record = current_database_connection.execute(
-        'SELECT current_generation FROM content.generations WHERE singleton=true FOR UPDATE'
-    ).fetchone()
-    current_receipt_record = current_database_connection.execute(
-        'SELECT request_sha256,response_values FROM content.change_receipts WHERE request_id=%s',
-        (current_request_identifier,),
-    ).fetchone()
-    if current_receipt_record:
-        if current_receipt_record['request_sha256'] != current_request_hash:
-            raise ContentRevisionConflict('동일 요청 ID의 입력 불일치')
-        return current_receipt_record['response_values']
-    if (
-        current_generation_record is None
-        or current_generation_record['current_generation'] != current_request_payload['expectedGeneration']
-    ):
-        raise ContentRevisionConflict('콘텐츠가 변경되었습니다. 새로고침하세요.')
+    edit = lock_generation_edit(
+        current_database_connection,
+        current_request_identifier,
+        current_request_hash,
+        current_request_payload['expectedGeneration'],
+        stale_message='콘텐츠가 변경되었습니다. 새로고침하세요.',
+    )
+    if edit.previous_response is not None:
+        return edit.previous_response
     current_building_record = current_database_connection.execute(
         'SELECT * FROM content.building_properties WHERE asset_id=%s FOR UPDATE', (current_asset_identifier,)
     ).fetchone()
@@ -158,28 +151,19 @@ def change_asset_building_lifecycle(
         current_database_connection.execute(
             'DELETE FROM content.building_properties WHERE asset_id=%s', (current_asset_identifier,)
         )
-    current_next_generation = current_generation_record['current_generation'] + 1
     current_result_record = {
         'saved': True,
         'asset': current_asset_identifier,
         'action': current_action_name,
-        'generation': current_next_generation,
+        'generation': edit.next_generation,
         'snapshot': PENDING_SNAPSHOT_STATE,
     }
-    current_database_connection.execute(
-        'UPDATE content.generations SET current_generation=%s WHERE singleton=true',
-        (current_next_generation,),
-    )
-    current_database_connection.execute(
-        'INSERT INTO content.change_receipts (request_id,request_sha256,content_generation,changed_by,before_values,after_values,response_values) VALUES(%s,%s,%s,%s,%s,%s,%s)',
-        (
-            current_request_identifier,
-            current_request_hash,
-            current_next_generation,
-            MANAGEMENT_GATEWAY_EDITOR,
-            Jsonb(current_before_values),
-            Jsonb(current_after_values),
-            Jsonb(current_result_record),
-        ),
+    record_asset_edit(
+        current_database_connection,
+        edit,
+        editor=MANAGEMENT_GATEWAY_EDITOR,
+        before=current_before_values,
+        after=current_after_values,
+        response=current_result_record,
     )
     return current_result_record

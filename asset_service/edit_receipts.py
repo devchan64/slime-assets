@@ -13,11 +13,13 @@ class ContentRevisionConflict(ValueError):
 class LockedAssetEdit:
     request_id: str
     request_hash: str
-    current_generation: int
+    current_generation: int | None
     previous_response: dict | None
 
     @property
     def next_generation(self) -> int:
+        if self.current_generation is None:
+            raise ValueError('콘텐츠 DB 초기화가 필요합니다.')
         return self.current_generation + 1
 
     def require_generation(self, expected: int, message: str) -> None:
@@ -29,13 +31,18 @@ class LockedAssetEdit:
 
 
 def lock_asset_edit(
-    connection, request_id: str, request_hash: str, *, conflict_message: str
+    connection,
+    request_id: str,
+    request_hash: str,
+    *,
+    conflict_message: str,
+    generation_conflict: str | None = None,
 ) -> LockedAssetEdit:
     """세대 잠금 후 영수증을 먼저 확인한다. 이미 교체된 대상도 최초 응답으로 재시도할 수 있다."""
     generation = connection.execute(
         'SELECT current_generation FROM content.generations WHERE singleton=true FOR UPDATE'
     ).fetchone()
-    if generation is None:
+    if generation is None and generation_conflict is None:
         raise ValueError('콘텐츠 DB 초기화가 필요합니다.')
     receipt = connection.execute(
         'SELECT request_sha256,response_values FROM content.change_receipts WHERE request_id=%s',
@@ -43,12 +50,35 @@ def lock_asset_edit(
     ).fetchone()
     if receipt and receipt['request_sha256'] != request_hash:
         raise ContentRevisionConflict(conflict_message)
+    if generation is None and receipt is None:
+        raise ContentRevisionConflict(generation_conflict)
     return LockedAssetEdit(
         request_id,
         request_hash,
-        generation['current_generation'],
+        generation['current_generation'] if generation else None,
         receipt['response_values'] if receipt else None,
     )
+
+
+def lock_generation_edit(
+    connection,
+    request_id: str,
+    request_hash: str,
+    expected_generation: int,
+    *,
+    stale_message: str,
+    conflict_message: str = '동일 요청 ID의 입력 불일치',
+) -> LockedAssetEdit:
+    """세대 기준 편집은 완료된 영수증이 없을 때만 요청 세대를 확인한다."""
+    edit = lock_asset_edit(
+        connection,
+        request_id,
+        request_hash,
+        conflict_message=conflict_message,
+        generation_conflict=stale_message,
+    )
+    edit.require_generation(expected_generation, stale_message)
+    return edit
 
 
 def record_asset_edit(
