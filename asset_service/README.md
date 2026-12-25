@@ -29,7 +29,7 @@
 
 ## 실행 준비
 
-1. 이 저장소의 Python 환경에 `asset_service/requirements.txt`를 설치한다. 통합 검사는 별도로 `httpx==0.28.1`이 필요하다.
+1. 이 저장소의 Python 환경에 `asset_service/requirements.txt`를 설치한다. 테스트 환경에서는 대신 `python -m pip install -r asset_service/requirements-test.txt`로 API와 이미지 검사 의존성까지 설치한다.
 2. [DB 안내](../database/README.md)에 따라 명시적으로 마이그레이션한다. API는 스키마 생성·초기 시드를 자동 실행하지 않는다.
 3. DB 관리자가 전용 LOGIN 계정을 만들고 `asset_content_writer` 권한 그룹만 부여한다. 비밀번호는 비밀 관리 도구로 설정한다. 슈퍼유저·CREATEDB·CREATEROLE·REPLICATION·BYPASSRLS 권한이나 content 스키마 CREATE 권한을 주지 않는다. 서비스 시작 시 이를 검사한다.
 4. `ASSET_DB_STAGE`, `ASSET_DB_HOST`, `ASSET_DB_PORT`, `ASSET_DB_NAME`, `ASSET_DB_USER`, `ASSET_DB_PASSWORD_FILE`을 설정한다. 비밀 파일은 소유자만 접근 가능한 일반 파일이어야 한다. `SLIME_CONTENT_SERVICE_SECRET_FILE`에 별도의 API 인증 토큰 파일 경로를 설정한다. 비밀번호·토큰을 env 파일에 저장하지 않는다.
@@ -278,7 +278,7 @@ AWS 배포·리소스·운영 비용에는 변화가 없다. 서버 코드를 �
 격리 PostgreSQL 검증은 `ASSET_TEST_DATABASE_PORT`와 `ASSET_TEST_PASSWORD_FILE`을 지정하고
 `python -m unittest asset_service.test_ledger_sync asset_service.test_api`로 실행한다.
 테스트 DB의 사용자 이름은 `asset_test_owner`여야 하며 운영 DB에는 실행하지 않는다.
-API 테스트에는 별도 테스트 의존성 `httpx==0.28.1`이 필요하다.
+전투필드 HTTP 통합 테스트에는 `ASSET_TEST_GAME_SERVER_ROOT`, `ASSET_TEST_WORKFLOW_ROOT`, `ASSET_TEST_LEDGER_SOURCE_ROOT`, `ASSET_TEST_SEED_FILE`이 모두 필요하다. 시드 왕복 검사에서 워크플로 출력까지 확인하려면 워크플로와 에셋 원본 경로를 함께 지정한다.
 
 ### 건물 공용 속성
 

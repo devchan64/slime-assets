@@ -144,7 +144,11 @@ class ConversionPublicationTests(TestCase):
         from hashlib import sha256
         from unittest.mock import MagicMock
 
-        self.root = Path(self.enterContext(TemporaryDirectory()))
+        from contextlib import ExitStack
+
+        current_resource_stack = ExitStack()
+        self.addCleanup(current_resource_stack.close)
+        self.root = Path(current_resource_stack.enter_context(TemporaryDirectory()))
         self.registry = self.root / 'registry.yaml'
         self.registry.write_bytes(b'original')
         self.manifest = self.root / 'ledger/manifest.yaml'
@@ -163,14 +167,14 @@ class ConversionPublicationTests(TestCase):
             (target / 'ledger/manifest.yaml').write_bytes(b'new')
             return {'manifest.yaml': digest}, {}
 
-        self.enterContext(patch.object(migration, 'migrate_entries', return_value=[]))
-        self.enterContext(patch.object(migration, 'prepare_conversion', side_effect=stage))
-        self.enterContext(patch.object(migration, 'read_catalog', return_value={'assets': []}))
-        self.enterContext(
+        current_resource_stack.enter_context(patch.object(migration, 'migrate_entries', return_value=[]))
+        current_resource_stack.enter_context(patch.object(migration, 'prepare_conversion', side_effect=stage))
+        current_resource_stack.enter_context(patch.object(migration, 'read_catalog', return_value={'assets': []}))
+        current_resource_stack.enter_context(
             patch('asset_service.registration_store.reference_tables', return_value={migration.TABLE: {}})
         )
-        self.enterContext(patch('asset_service.ledger_import.apply_table_changes'))
-        self.enterContext(patch('asset_service.table_ledger.read_public_table', return_value={}))
+        current_resource_stack.enter_context(patch('asset_service.ledger_import.apply_table_changes'))
+        current_resource_stack.enter_context(patch('asset_service.table_ledger.read_public_table', return_value={}))
 
     def test_commit_failure_restores_original_ledger(self):
         self.connection.commit.side_effect = RuntimeError('commit failed')

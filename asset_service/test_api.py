@@ -17,7 +17,7 @@ from psycopg.rows import dict_row
 from fastapi.testclient import TestClient
 
 from database.migrate import apply_asset_migrations, read_asset_database_secret
-from database.test_migrations import AssetDatabaseMigrationTests
+from database import test_migrations
 from asset_service.api import create_asset_service, ASSET_REQUEST_MAXIMUM_BYTES
 from asset_service.content_asset_seed import initialize_billboard_seed_bundle
 from asset_service.content_map_store import save_content_map_documents
@@ -25,11 +25,11 @@ from asset_service.connection import validate_asset_runtime_connection
 
 
 class AssetServiceApiTests(unittest.TestCase):
-    setUpClass = classmethod(AssetDatabaseMigrationTests.setUpClass.__func__)
-    tearDownClass = classmethod(AssetDatabaseMigrationTests.tearDownClass.__func__)
+    setUpClass = classmethod(test_migrations.AssetDatabaseMigrationTests.setUpClass.__func__)
+    tearDownClass = classmethod(test_migrations.AssetDatabaseMigrationTests.tearDownClass.__func__)
 
     def setUp(current_test_case):
-        AssetDatabaseMigrationTests.setUp(current_test_case)
+        test_migrations.AssetDatabaseMigrationTests.setUp(current_test_case)
         apply_asset_migrations(current_test_case.current_database_connection)
         current_test_case.current_resource_stack = ExitStack()
         current_test_case.addCleanup(current_test_case.current_resource_stack.close)
@@ -467,7 +467,7 @@ asyncio.run(verify_receipt_result())'''
     def test_complete_seed_rollback_retry_and_effect_edit(current_test_case):
         from uuid import uuid4
         from asset_service.content_effect_assets import hash_effect_asset_document
-        AssetDatabaseMigrationTests.setUp(current_test_case)
+        test_migrations.AssetDatabaseMigrationTests.setUp(current_test_case)
         apply_asset_migrations(current_test_case.current_database_connection)
         current_effect_document = {'id':'test-glow','name':'검증 발광','image':'assets/sprites/effects/test.png',
             'renderer':'billboard','columns':4,'rows':2,'frames':8,
@@ -577,7 +577,7 @@ asyncio.run(verify_receipt_result())'''
     def test_current_ledger_seed_export_roundtrip(current_test_case):
         import json
         from asset_service.api import ASSET_SEED_MAXIMUM_BYTES
-        AssetDatabaseMigrationTests.setUp(current_test_case)
+        test_migrations.AssetDatabaseMigrationTests.setUp(current_test_case)
         apply_asset_migrations(current_test_case.current_database_connection)
         current_seed_bundle=json.loads(Path(os.environ['ASSET_TEST_SEED_FILE']).read_text())
         with current_test_case.open_asset_test_client() as current_api_client:
@@ -631,7 +631,7 @@ asyncio.run(verify_receipt_result())'''
             current_export_payload=current_export_response.json()['payload']
             current_test_case.assertIn(current_waypoint_replacement,current_export_payload['effects'])
             current_test_case.assertNotIn(current_waypoint_original,current_export_payload['effects'])
-            if os.environ.get('ASSET_TEST_LEDGER_SOURCE_ROOT'):
+            if os.environ.get('ASSET_TEST_LEDGER_SOURCE_ROOT') and os.environ.get('ASSET_TEST_WORKFLOW_ROOT'):
                 import subprocess
                 current_workflow_root=Path(os.environ['ASSET_TEST_WORKFLOW_ROOT']).resolve()
                 with tempfile.TemporaryDirectory() as current_directory_name:
@@ -670,7 +670,7 @@ asyncio.run(verify_receipt_result())'''
 
         if not os.environ.get('ASSET_TEST_SEED_FILE') or not os.environ.get('ASSET_TEST_LEDGER_SOURCE_ROOT'):
             current_test_case.skipTest('실제 시드와 공개 에셋 원본이 필요합니다.')
-        AssetDatabaseMigrationTests.setUp(current_test_case)
+        test_migrations.AssetDatabaseMigrationTests.setUp(current_test_case)
         apply_asset_migrations(current_test_case.current_database_connection)
         current_seed_bundle = json.loads(Path(os.environ['ASSET_TEST_SEED_FILE']).read_text())
         with current_test_case.open_asset_test_client() as current_api_client:
@@ -1225,9 +1225,9 @@ assert (root/'ledger/actors/monster-retry-bird.yaml').exists()'''
         from workflow.domains.map_assets.building_editor import execute_building_lifecycle
         from workflow.maintenance.resize_map_sprite_sources import resize_registered_sources
 
-        AssetDatabaseMigrationTests.setUp(self)
+        test_migrations.AssetDatabaseMigrationTests.setUp(self)
         apply_asset_migrations(self.current_database_connection)
-        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        root = Path(self.current_resource_stack.enter_context(tempfile.TemporaryDirectory()))
         image = root/'assets/buildings/town-large-v1.png'
         image.parent.mkdir(parents=True)
         Image.new('RGBA', (800, 400)).save(image)
@@ -1244,9 +1244,9 @@ assert (root/'ledger/actors/monster-retry-bird.yaml').exists()'''
             update_entries(conn, [], [row], root=root)
             generation = conn.execute('SELECT current_generation FROM content.generations').fetchone()['current_generation']
         export_committed_tables(self.open_runtime_connection, root)
-        listener = self.enterContext(socket.socket())
+        listener = self.current_resource_stack.enter_context(socket.socket())
         listener.bind(('127.0.0.1', 0))
-        self.enterContext(patch.dict(os.environ, SLIME_ASSETS_ROOT=str(root), SLIME_CONTENT_STORAGE='database',
+        self.current_resource_stack.enter_context(patch.dict(os.environ, SLIME_ASSETS_ROOT=str(root), SLIME_CONTENT_STORAGE='database',
             ASSET_SERVICE_ALLOWED_HOSTS='127.0.0.1', SLIME_CONTENT_SERVICE_ORIGIN='http://127.0.0.1:'+str(listener.getsockname()[1])))
         app = create_asset_service(self.open_runtime_connection, root)
         server = uvicorn.Server(uvicorn.Config(app, log_level='error', ws='none'))

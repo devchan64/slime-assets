@@ -6,17 +6,17 @@ import unittest
 import psycopg
 from psycopg.rows import dict_row
 from database.migrate import apply_asset_migrations, read_asset_database_secret
-from database.test_migrations import AssetDatabaseMigrationTests
+from database import test_migrations
 from asset_service.content_asset_store import ContentRevisionConflict
 from asset_service.ledger_sync import synchronize_ledger_bundle
 
 
 class LedgerStartupSyncTests(unittest.TestCase):
-    setUpClass = classmethod(AssetDatabaseMigrationTests.setUpClass.__func__)
-    tearDownClass = classmethod(AssetDatabaseMigrationTests.tearDownClass.__func__)
+    setUpClass = classmethod(test_migrations.AssetDatabaseMigrationTests.setUpClass.__func__)
+    tearDownClass = classmethod(test_migrations.AssetDatabaseMigrationTests.tearDownClass.__func__)
 
     def setUp(current_test_case):
-        AssetDatabaseMigrationTests.setUp(current_test_case)
+        test_migrations.AssetDatabaseMigrationTests.setUp(current_test_case)
         apply_asset_migrations(current_test_case.current_database_connection)
         current_test_case.current_seed_bundle = {'billboards': {'types': {'vegetation': '자연물'}, 'assets': [{
             'assetId': 'test-grass', 'assetType': 'vegetation', 'name': '검증 풀', 'metadata': {},

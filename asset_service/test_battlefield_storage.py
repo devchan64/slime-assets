@@ -5,6 +5,12 @@ from pathlib import Path
 from asset_service import test_api
 
 
+BATTLEFIELD_TEST_VARIABLES = (
+    'ASSET_TEST_GAME_SERVER_ROOT', 'ASSET_TEST_WORKFLOW_ROOT',
+    'ASSET_TEST_LEDGER_SOURCE_ROOT', 'ASSET_TEST_SEED_FILE',
+)
+
+
 class BattlefieldStorageTests(unittest.TestCase):
     setUpClass = classmethod(test_api.AssetServiceApiTests.setUpClass.__func__)
     tearDownClass = classmethod(test_api.AssetServiceApiTests.tearDownClass.__func__)
@@ -12,8 +18,10 @@ class BattlefieldStorageTests(unittest.TestCase):
     open_runtime_connection = test_api.AssetServiceApiTests.open_runtime_connection
     open_asset_test_client = test_api.AssetServiceApiTests.open_asset_test_client
 
-    @unittest.skipUnless(os.environ.get('ASSET_TEST_GAME_SERVER_ROOT') and os.environ.get('ASSET_TEST_SEED_FILE'),
-                         '격리 게임 서버와 실제 원장 시드가 필요합니다.')
+    @unittest.skipUnless(
+        all(os.environ.get(current_variable_name) for current_variable_name in BATTLEFIELD_TEST_VARIABLES),
+        '격리 게임 서버·워크플로·에셋 원본·원장 시드가 모두 필요합니다.',
+    )
     def test_battlefield_validation_and_publication_over_http(current_test_case):
         import json
         import shutil
