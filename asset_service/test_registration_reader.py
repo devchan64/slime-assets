@@ -44,3 +44,15 @@ class RegistrationReaderTests(TestCase):
                 tables = {} if descriptor is None else {'asset_registrations': descriptor}
                 with self.subTest(descriptor=descriptor), self.assertRaises(ValueError):
                     read_rows(Path(directory), dict(tables=tables, actors={}))
+
+    def test_invalid_source_rows_report_owner(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            name = 'effect_assets.yaml'
+            for raw in (b'null', b'rows: null', b'rows: [[[], {}]]', b'rows: [[spark]]',
+                        b'rows: [[spark, {}], [spark, {}]]'):
+                (root / name).write_bytes(raw)
+                descriptor = dict(files={name: sha256(raw).hexdigest()}, count=0, sha256=sha256().hexdigest())
+                manifest = dict(actors={}, tables={'asset_registrations': descriptor})
+                with self.subTest(raw=raw), self.assertRaisesRegex(ValueError, name):
+                    read_rows(root, manifest, include_sources=True)

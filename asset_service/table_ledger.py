@@ -8,7 +8,10 @@ import re
 from textwrap import indent
 
 from psycopg import sql
-from asset_service.registrations import CATALOG, TABLE, split_file, read_rows, sheet_actor_id
+from asset_service.animation_projection import EFFECT_ASSET_TABLE, IMAGE_VERSION_TABLE, SPRITE_SHEET_TABLE
+from asset_service.registrations import (
+    CATALOG, REGISTRATION_SOURCE_LAYOUTS, TABLE, read_rows, sheet_actor_id, split_file,
+)
 from asset_service.map_ledger import MAP_FILE_PATTERN, MAP_TABLE_NAMES, decode_map_files, encode_map_files
 from asset_service.ledger_yaml import (
     LEDGER_MANIFEST_NAME,
@@ -29,17 +32,14 @@ from asset_service.content_snapshots import PUBLIC_ASSET_METADATA_FIELDS
 PUBLIC_TABLE_LAYOUTS = {
     TABLE: (2, 'management_id version owner_file document'),
     'asset_types': (1, 'asset_type display_name'),
-    'image_versions': (
-        2,
-        'image_id image_version source_path image_sha256 image_width image_height published_path',
-    ),
+    IMAGE_VERSION_TABLE: REGISTRATION_SOURCE_LAYOUTS[IMAGE_VERSION_TABLE],
     'billboard_assets': (
         1,
         'asset_id asset_type display_name image_id image_version asset_revision retired metadata',
     ),
     'billboard_properties': (1, 'asset_id ' + ' '.join(BILLBOARD_PROPERTY_COLUMN_NAMES.values())),
     'building_properties': (1, 'asset_id anchor_x anchor_y display_adjustments'),
-    'effect_assets': (1, 'asset_id document'),
+    EFFECT_ASSET_TABLE: REGISTRATION_SOURCE_LAYOUTS[EFFECT_ASSET_TABLE],
     'map_documents': (
         1,
         'document_path management_id document_revision document_metadata grid_formats object_field_present',
@@ -52,10 +52,7 @@ PUBLIC_TABLE_LAYOUTS = {
         'document_path object_id object_order asset_id tile_column tile_row object_metadata',
     ),
     'sprite_profiles': (1, 'profile_id actor_kind display_name artwork_direction retired height_percent'),
-    'sprite_sheet_versions': (
-        2,
-        'animation_id sheet_version image_id image_version metadata_path source_metadata metadata_sha256 source_sha256 fps has_markers',
-    ),
+    SPRITE_SHEET_TABLE: REGISTRATION_SOURCE_LAYOUTS[SPRITE_SHEET_TABLE],
     'sprite_frames': (
         3,
         'animation_id sheet_version frame_id frame_order rect_x rect_y width height anchor_x anchor_y',

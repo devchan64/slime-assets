@@ -6,7 +6,7 @@ from pathlib import Path, PurePosixPath
 import re
 
 from asset_service.animation_projection import (
-    IMAGE_VERSION_TABLE, SPRITE_SHEET_TABLE, EFFECT_ASSET_TABLE, ANIMATION_DOCUMENT_SUFFIX, sheet_history_versions,
+    IMAGE_VERSION_TABLE, SPRITE_SHEET_TABLE, EFFECT_ASSET_TABLE, EFFECT_LEDGER_FILENAME, ANIMATION_DOCUMENT_SUFFIX, sheet_history_versions,
 )
 from asset_service.asset_edit_contracts import BILLBOARD_VERSION_PREFIX, billboard_image_path
 from asset_service.ledger_yaml import (
@@ -37,7 +37,20 @@ STANDING_MONSTER_PREFIX = MONSTER_SPRITE_PREFIX + MONSTER_STANDING_DIRECTORY + '
 SPRITE_METADATA_PREFIXES = (CHARACTER_ASSET_PREFIX, REGISTERED_MONSTER_PREFIX, STANDING_MONSTER_PREFIX)
 MONSTER_IDLE_SEPARATOR = '-idle-'
 EFFECT_SPRITE_PREFIX = 'assets/sprites/effects/'
-EFFECT_LEDGER_PATH = 'effect_assets.yaml'
+EFFECT_LEDGER_PATH = EFFECT_LEDGER_FILENAME
+ACTOR_FILE_PREFIX = 'actors/'
+SHARED_SOURCE_FILES = {EFFECT_LEDGER_PATH: EFFECT_ASSET_TABLE, IMAGE_VERSION_TABLE + '.yaml': IMAGE_VERSION_TABLE}
+REGISTRATION_SOURCE_LAYOUTS = {
+    IMAGE_VERSION_TABLE: (
+        2,
+        'image_id image_version source_path image_sha256 image_width image_height published_path',
+    ),
+    SPRITE_SHEET_TABLE: (
+        2,
+        'animation_id sheet_version image_id image_version metadata_path source_metadata metadata_sha256 source_sha256 fps has_markers',
+    ),
+    EFFECT_ASSET_TABLE: (1, 'asset_id document'),
+}
 MAP_ASSET_PREFIX = 'assets/maps/'
 CATEGORY_LEDGER_PATHS = {
     'billboards': 'billboard_assets.yaml',
@@ -345,6 +358,33 @@ def read_registration_section(owner_path, appendix):
         yield key, data
 
 
+def index_registration_sources(name: str, body: bytes, sources: dict) -> None:
+    """배우 파일은 여러 테이블을 담고 공용 파일은 테이블 본문만 담는다."""
+    if name in SHARED_SOURCE_FILES:
+        tables = {SHARED_SOURCE_FILES[name]: load_yaml(body)}
+    elif name.startswith(ACTOR_FILE_PREFIX):
+        tables = load_yaml(body)
+    else:
+        return
+    if not isinstance(tables, dict):
+        raise ValueError(f'에셋 참조 문서 오류: {name}')
+    for table, (key_size, columns) in REGISTRATION_SOURCE_LAYOUTS.items():
+        if table not in tables:
+            continue
+        document = tables[table]
+        if not isinstance(document, dict) or not isinstance(document.get('rows'), list):
+            raise ValueError(f'에셋 참조 행 목록 오류: {name} {table}')
+        width = len(columns.split())
+        for number, row in enumerate(document['rows'], start=1):
+            if (not isinstance(row, list) or len(row) != width
+                    or not all(isinstance(value, str) and value for value in row[:key_size])):
+                raise ValueError(f'에셋 참조 행 오류: {name} {table} {number}행')
+            key = tuple(row[:key_size])
+            if key in sources[table]:
+                raise ValueError(f'에셋 참조 중복: {name} {table} {key}')
+            sources[table][key] = row
+
+
 def read_rows(root, manifest, include_sources=False):
     descriptor = manifest['tables'].get(TABLE)
     if (
@@ -356,7 +396,7 @@ def read_rows(root, manifest, include_sources=False):
         raise ValueError('등록 원장 행 수 또는 해시 형식 오류')
     files = collect_ledger_file_hashes(manifest['tables'], manifest['actors'])
     rows = {}
-    sources = {name: {} for name in (IMAGE_VERSION_TABLE, SPRITE_SHEET_TABLE, EFFECT_ASSET_TABLE)}
+    sources = {name: {} for name in REGISTRATION_SOURCE_LAYOUTS}
     for name, digest in files.items():
         path = root / name
         if not path.resolve().is_relative_to(root.resolve()) or path.resolve() != path.absolute():
@@ -365,16 +405,8 @@ def read_rows(root, manifest, include_sources=False):
         if sha256(raw).hexdigest() != digest:
             raise ValueError('등록 원장 해시 불일치 ' + name)
         body, appendix = split_file(raw)
-        if include_sources and (name.startswith('actors/') or name in ('effect_assets.yaml', 'image_versions.yaml')):
-            doc = load_yaml(body)
-            if not name.startswith('actors/'):
-                doc = {path.stem:doc}
-            for table in sources.keys() & doc.keys():
-                for row in doc[table]['rows']:
-                    key = tuple(row[:1 if table == EFFECT_ASSET_TABLE else 2])
-                    if key in sources[table]:
-                        raise ValueError('에셋 참조 중복')
-                    sources[table][key] = row
+        if include_sources:
+            index_registration_sources(name, body, sources)
         if not appendix:
             continue
         for key, data in read_registration_section(name, appendix):
