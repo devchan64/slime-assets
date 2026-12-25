@@ -142,12 +142,7 @@ def split_map_tables(current_map_documents):
             raise ValueError('맵 원장 문서 구조 오류 ' + current_document_path)
         current_revision_number = current_document_record['revision']
         current_management_id = current_document_record['managementId']
-        if (
-            type(current_revision_number) is not int
-            or current_revision_number < 1
-            or not isinstance(current_management_id, str)
-            or not current_management_id
-        ):
+        if type(current_revision_number) is not int or current_revision_number < 1:
             raise ValueError('맵 문서 식별자 또는 수정 번호 오류 ' + current_document_path)
         (
             current_document_metadata,

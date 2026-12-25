@@ -9,6 +9,8 @@ BATTLEFIELD_DOCUMENT_PREFIX = 'terrain/battlefields/'
 TERRAIN_DOCUMENT_PREFIX = 'terrain/maps/'
 FIELD_TILE_PREFIX = 'field_tiles/'
 FIELD_TILE_METADATA = frozenset(('field_tiles/index.yaml', 'field_tiles/codes.yaml'))
+STRING_GRID_FORMAT = 'string'
+LIST_GRID_FORMAT = 'list'
 MAP_GRID_FIELD_NAMES = ('terrainRows', 'terrain', 'elevations')
 MAP_SHARED_PROPERTY_FIELDS = frozenset(
     (
@@ -270,16 +272,13 @@ def validate_battlefield_object_cells(
         raise ValueError(f'{current_object_context} 차단 좌표에 배치 위치 누락')
 
 
-def split_map_document_records(current_document_path, current_document_record, current_footprint_sizes=None):
-    validate_public_map_path(current_document_path)
-    if not isinstance(current_document_record, dict) or set(current_document_record) != {
-        'managementId',
-        'data',
-    }:
-        raise ValueError('맵 문서는 managementId·data만 허용합니다.')
-    current_document_data = deepcopy(current_document_record['data'])
-    if not isinstance(current_document_data, dict):
-        raise ValueError('맵 문서 data는 객체여야 합니다.')
+def validate_map_identifier(identifier, document_path):
+    if not isinstance(identifier, str) or not identifier:
+        raise ValueError('맵 문서 식별자 오류 ' + document_path)
+
+
+def extract_map_grids(current_document_path, current_document_data):
+    """문서 사본에서 격자만 꺼낸다. 지형의 숫자 rows는 행 수이므로 메타데이터에 남긴다."""
     current_grid_records = []
     current_grid_formats = {}
     for current_grid_name in (*MAP_GRID_FIELD_NAMES, 'rows'):
@@ -290,13 +289,13 @@ def split_map_document_records(current_document_path, current_document_record, c
             isinstance(current_row_values, (str, list)) for current_row_values in current_grid_values
         ):
             raise ValueError('맵 격자 형식 오류: ' + current_document_path + ':' + current_grid_name)
-        current_row_format = 'string' if isinstance(current_grid_values[0], str) else 'list'
+        current_row_format = STRING_GRID_FORMAT if isinstance(current_grid_values[0], str) else LIST_GRID_FORMAT
         current_grid_width = len(current_grid_values[0])
         if not current_grid_width:
             raise ValueError('빈 맵 격자')
         for current_row_index, current_row_values in enumerate(current_grid_values):
             if len(current_row_values) != current_grid_width or isinstance(current_row_values, str) != (
-                current_row_format == 'string'
+                current_row_format == STRING_GRID_FORMAT
             ):
                 raise ValueError('맵 격자의 행 형식·폭 불일치')
             for current_column_index, current_cell_value in enumerate(current_row_values):
@@ -311,6 +310,21 @@ def split_map_document_records(current_document_path, current_document_record, c
             'rows': len(current_grid_values),
         }
         del current_document_data[current_grid_name]
+    return current_grid_formats, current_grid_records
+
+
+def split_map_document_records(current_document_path, current_document_record, current_footprint_sizes=None):
+    validate_public_map_path(current_document_path)
+    if not isinstance(current_document_record, dict) or set(current_document_record) != {
+        'managementId',
+        'data',
+    }:
+        raise ValueError('맵 문서는 managementId·data만 허용합니다.')
+    validate_map_identifier(current_document_record['managementId'], current_document_path)
+    current_document_data = deepcopy(current_document_record['data'])
+    if not isinstance(current_document_data, dict):
+        raise ValueError('맵 문서 data는 객체여야 합니다.')
+    current_grid_formats, current_grid_records = extract_map_grids(current_document_path, current_document_data)
     current_object_present = 'objects' in current_document_data
     current_object_values = current_document_data.pop('objects', [])
     if not isinstance(current_object_values, list):
