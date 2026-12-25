@@ -582,17 +582,15 @@ def lock_import_tables(current_database_connection):
 
 def validate_partial_publication(current_repository_root, incoming_file_tables, output):
     from asset_service.registrations import TABLE, expand_entries, split_entries
-    from asset_service.registration_integrity import verify_registration_sources
+    from asset_service.registration_integrity import verify_active_sources
 
-    if split_entries(expand_entries(output[TABLE], output), output) != output[TABLE]:
+    entries = expand_entries(output[TABLE], output)
+    if split_entries(entries, output) != output[TABLE]:
         raise LedgerMergeConflict('부분 발행의 등록 참조가 일치하지 않습니다.')
     verify_sprite_tables(current_repository_root, output)
     if output[TABLE] != incoming_file_tables[TABLE]:
-        verify_registration_sources(
-            current_repository_root,
-            {key: row for key, row in output[TABLE].items() if incoming_file_tables[TABLE].get(key) != row},
-            output,
-        )
+        changed_keys = {key for key, row in output[TABLE].items() if incoming_file_tables[TABLE].get(key) != row}
+        verify_active_sources(current_repository_root, entries, output[TABLE], output, selected_keys=changed_keys)
 
 
 def apply_verified_table_changes(current_database_connection, previous_database_tables, merged_table_records):

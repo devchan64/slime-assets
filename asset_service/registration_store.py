@@ -79,7 +79,7 @@ def validate_registration_request(payload, *, require_manifest):
 def update_entries(connection, previous, updated, *, root, previous_tables=None):
     """호출자의 트랜잭션 안에서 충돌과 원본을 검사한 뒤 등록 변경을 적용한다. 커밋은 호출자가 맡는다."""
     from asset_service.ledger_import import apply_table_changes
-    from asset_service.registration_integrity import verify_registration_sources
+    from asset_service.registration_integrity import verify_active_sources
 
     validate_registration_lists(previous, updated)
     original_asset_entries = validate_entries(previous, allow_legacy_story_paths=True)
@@ -98,17 +98,16 @@ def update_entries(connection, previous, updated, *, root, previous_tables=None)
     )
     merged_registration_rows = split_entries(merged_asset_entries, current_asset_tables)
     expected_asset_entries = sorted(merged_asset_entries, key=registration_entry_key)
-    if expand_entries(merged_registration_rows, current_asset_tables) != expected_asset_entries:
+    restored_entries = expand_entries(merged_registration_rows, current_asset_tables)
+    if restored_entries != expected_asset_entries:
         raise ValueError('등록 정보 역변환 불일치')
 
     requested_registration_keys = set(map(registration_entry_key, requested_asset_entries))
     # 요청에서 그대로 둔 항목은 다른 편집에서 삭제됐을 수 있다. 병합 후 남은 항목만 원본과 대조한다.
-    requested_registration_rows = {
-        current_registration_key: merged_registration_rows[current_registration_key]
-        for current_registration_key in requested_registration_keys
-        if current_registration_key in merged_registration_rows
-    }
-    verify_registration_sources(root, requested_registration_rows, current_asset_tables, connection)
+    verify_active_sources(
+        root, restored_entries, merged_registration_rows, current_asset_tables, connection,
+        selected_keys=requested_registration_keys,
+    )
     apply_table_changes(connection, current_asset_tables, {**current_asset_tables, TABLE: merged_registration_rows})
 
 

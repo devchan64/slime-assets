@@ -71,13 +71,15 @@ def verify_registration_sources(root, rows, tables, connection=None, *, read_row
     verify_active_sources(root, entries, rows, tables, connection, read_rows=read_rows)
 
 
-def verify_active_sources(root, entries, rows, tables, connection=None, *, read_rows=None):
+def verify_active_sources(root, entries, rows, tables, connection=None, *, read_rows=None, selected_keys=None):
     """참조 검증을 마친 등록 항목 중 활성 시트가 있을 때만 복원용 상세 테이블을 조회한다."""
-    active = {
-        (entry['managementId'], entry['version']): entry
-        for entry in entries
-        if not is_retired_registration(entry)
-    }
+    active = {}
+    for entry in entries:
+        key = entry['managementId'], entry['version']
+        if selected_keys is not None and key not in selected_keys:
+            continue
+        if not is_retired_registration(entry):
+            active[key] = entry
     active_rows = {key: rows[key] for key in active}
     source_asset_tables = registration_source_tables(connection, active_rows, tables, read_rows=read_rows)
     for current_registration_key, registered_asset_entry in active.items():

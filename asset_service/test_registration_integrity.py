@@ -36,3 +36,14 @@ class RegistrationSourceTests(TestCase):
         sheet = [*key, *key, 'assets/bird.animation.json', {}, 'a' * 64, 'b' * 64, 6, False]
         integrity.verify_registration_sources(None, rows, {'sprite_sheet_versions': {key: sheet}}, read_rows=read)
         read.assert_not_called()
+
+    def test_only_requested_surviving_entries_require_source_files(self):
+        keys = [('bird', 'main'), ('tree', 'main')]
+        rows = {key: [*key, 'owner', {}] for key in keys}
+        entries = [dict(managementId=name, version=version, source={}, sha256='a' * 64)
+                   for name, version in keys]
+        with patch.object(integrity, 'registration_source_digest', return_value='a' * 64) as digest:
+            integrity.verify_active_sources(
+                None, entries, rows, {}, selected_keys={keys[0], ('deleted', 'main')}
+            )
+            digest.assert_called_once_with(None, entries[0], {}, {})

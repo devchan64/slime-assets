@@ -305,15 +305,15 @@ def prepare_publication_files(
     )
     registrations = read_rows(TABLE)
     if TABLE in current_dirty_tables and registrations:
+        from asset_service.registration_integrity import verify_active_sources
         from asset_service.registration_store import reference_tables
         from asset_service.registrations import expand_entries, split_entries
 
         references = reference_tables(current_database_connection, read_rows=read_rows)
-        if split_entries(expand_entries(registrations, references), references) != registrations:
+        entries = expand_entries(registrations, references)
+        if split_entries(entries, references) != registrations:
             raise ValueError('등록 정보 소유자 또는 참조 불일치')
-        from asset_service.registration_integrity import verify_registration_sources
-
-        verify_registration_sources(current_repository_root, registrations, references, read_rows=read_rows)
+        verify_active_sources(current_repository_root, entries, registrations, references, read_rows=read_rows)
     attach_sections(current_ledger_root, updated_table_descriptors, updated_file_bytes, registrations)
     if current_dirty_tables.intersection(SPRITE_SOURCE_TABLES):
         from asset_service.ledger_import import collect_source_hashes, verify_sprite_tables
