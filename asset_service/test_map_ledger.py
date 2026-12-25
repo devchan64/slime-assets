@@ -39,6 +39,16 @@ class MapLedgerTests(TestCase):
                 with self.assertRaisesRegex(ValueError, '인덱스'):
                     validate_map_references(documents)
 
+    def test_encounter_rejects_outside_or_invalid_obstacles(self):
+        for change in (
+            dict(blocked=[[2, 0]]), dict(blocked=[[0, 1]]), dict(blocked=None),
+            dict(bridges=None), dict(bridges=[dict(start=dict(column=0,row=0), end=dict(column=2,row=0))]),
+        ):
+            documents = build_map_fixture()
+            documents['terrain/maps/lake.yaml']['data'].update(change)
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, 'lake'):
+                validate_map_references(documents)
+
     def test_map_owner_round_trip(self):
         current_map_documents = build_map_fixture()
         current_map_tables = split_map_tables(current_map_documents)

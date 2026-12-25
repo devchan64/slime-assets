@@ -10,6 +10,7 @@ from asset_service.content_map_documents import (
     TERRAIN_DOCUMENT_PREFIX,
     FIELD_TILE_PREFIX,
 )
+from asset_service.terrain_bridges import bridge_deck_positions
 from asset_service.ledger_yaml import dump_yaml, load_yaml
 
 MAP_TABLE_NAMES = frozenset(('map_documents', 'map_grid_cells', 'map_object_records'))
@@ -182,6 +183,34 @@ def split_map_tables(current_map_documents):
     return current_map_tables
 
 
+def encounter_blocked_cells(surface, map_id):
+    columns, rows = surface['columns'], surface['rows']
+    blocked = surface.get('blocked', [])
+    if not isinstance(blocked, list):
+        raise ValueError('야외 필드 차단 좌표 오류 ' + map_id)
+    positions = set()
+    for cell in blocked:
+        if (
+            not isinstance(cell, list)
+            or len(cell) != 2
+            or any(type(value) is not int for value in cell)
+            or not 0 <= cell[0] < columns
+            or not 0 <= cell[1] < rows
+        ):
+            raise ValueError('야외 필드 차단 좌표 오류 ' + map_id)
+        positions.add(tuple(cell))
+    bridges = surface.get('bridges', [])
+    if not isinstance(bridges, list):
+        raise ValueError('야외 필드 교량 좌표 오류 ' + map_id)
+    # 지면의 차단 목록은 보존하고 조우 판정에서만 교량 상판을 제외한다.
+    for bridge in bridges:
+        try:
+            positions.difference_update(bridge_deck_positions(bridge, columns, rows))
+        except (KeyError, TypeError, ValueError) as error:
+            raise ValueError('야외 필드 교량 좌표 오류 ' + map_id) from error
+    return positions
+
+
 def validate_encounter_regions(current_map_documents, current_encounter_data):
     for current_map_id, current_region_data in current_encounter_data.get('mapRegions', {}).items():
         current_map_surface = current_map_documents[f'{TERRAIN_DOCUMENT_PREFIX}{current_map_id}.yaml']['data']
@@ -201,54 +230,7 @@ def validate_encounter_regions(current_map_documents, current_encounter_data):
         current_region_codes = set(''.join(current_region_data['rows'])) - {'.'}
         if current_region_codes != current_region_data['regions'].keys():
             raise ValueError('조우 구역 코드 불일치 ' + current_map_id)
-        current_blocked_cells = set()
-        for current_cell_record in current_map_surface.get('blocked', []):
-            if (
-                not isinstance(current_cell_record, list)
-                or len(current_cell_record) != 2
-                or any(
-                    type(current_axis_value) is not int or current_axis_value < 0
-                    for current_axis_value in current_cell_record
-                )
-            ):
-                raise ValueError('야외 필드 차단 좌표 오류 ' + current_map_id)
-            current_blocked_cells.add(tuple(current_cell_record))
-        # 교량 상판은 지면의 차단 목록에 남지만 실제 이동과 조우는 허용한다.
-        for current_bridge_record in current_map_surface.get('bridges', []):
-            try:
-                current_start_cell = current_bridge_record['start']
-                current_end_cell = current_bridge_record['end']
-                current_start_column, current_start_row = (
-                    current_start_cell['column'],
-                    current_start_cell['row'],
-                )
-                current_column_delta = current_end_cell['column'] - current_start_column
-                current_row_delta = current_end_cell['row'] - current_start_row
-                if (
-                    any(
-                        type(current_coordinate_value) is not int
-                        for current_coordinate_value in (
-                            current_start_column,
-                            current_start_row,
-                            current_end_cell['column'],
-                            current_end_cell['row'],
-                        )
-                    )
-                    or (current_column_delta == 0) == (current_row_delta == 0)
-                    or abs(current_column_delta) + abs(current_row_delta) < 2
-                ):
-                    raise ValueError('교량 구간 오류')
-                current_column_step = (current_column_delta > 0) - (current_column_delta < 0)
-                current_row_step = (current_row_delta > 0) - (current_row_delta < 0)
-                for current_step_index in range(1, abs(current_column_delta) + abs(current_row_delta)):
-                    current_blocked_cells.discard(
-                        (
-                            current_start_column + current_column_step * current_step_index,
-                            current_start_row + current_row_step * current_step_index,
-                        )
-                    )
-            except (KeyError, TypeError, ValueError) as current_bridge_error:
-                raise ValueError('야외 필드 교량 좌표 오류 ' + current_map_id) from current_bridge_error
+        current_blocked_cells = encounter_blocked_cells(current_map_surface, current_map_id)
         for current_row_index, current_region_row in enumerate(current_region_data['rows']):
             for current_column_index, current_region_code in enumerate(current_region_row):
                 if ((current_column_index, current_row_index) in current_blocked_cells) != (

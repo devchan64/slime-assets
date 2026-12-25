@@ -22,13 +22,25 @@ class TerrainBridgeDefinition(BaseModel):
 
     @model_validator(mode='after')
     def validate_bridge_span(current_bridge_record):
-        current_column_delta = current_bridge_record.end.column - current_bridge_record.start.column
-        current_row_delta = current_bridge_record.end.row - current_bridge_record.start.row
-        if (current_column_delta == 0) == (current_row_delta == 0) or abs(current_column_delta) + abs(
-            current_row_delta
-        ) < 2:
-            raise ValueError('교량은 중간 상판이 있는 직선 구간이어야 합니다.')
+        validate_straight_span(current_bridge_record.start, current_bridge_record.end)
         return current_bridge_record
+
+
+def validate_straight_span(start, end):
+    column_distance = abs(end.column - start.column)
+    row_distance = abs(end.row - start.row)
+    if (column_distance and row_distance) or column_distance + row_distance < 2:
+        raise ValueError('교량은 중간 상판이 있는 직선 구간이어야 합니다.')
+
+
+def bridge_deck_positions(bridge, columns, rows):
+    """조우 원장은 외형 속성 없이 양 끝 좌표만 있어도 진입점을 제외한 상판을 판정한다."""
+    start = BridgeCellPosition.model_validate(bridge['start'])
+    end = BridgeCellPosition.model_validate(bridge['end'])
+    validate_straight_span(start, end)
+    validate_bridge_bounds(start, end, columns, rows)
+    for cell in enumerate_bridge_cells(bridge)[1:-1]:
+        yield cell['column'], cell['row']
 
 
 def validate_bridge_bounds(start, end, column_count, row_count):
