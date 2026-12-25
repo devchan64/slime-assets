@@ -101,3 +101,21 @@ class MapDocumentRecordTests(TestCase):
                 split_map_document_records(self.path, self.document)
         tower['textureKey'] = 'ward-tower-v1'
         self.assertEqual(split_map_document_records(self.path, self.document)[4][0][2], 'ward-tower-v1')
+
+    def test_duplicate_management_id_fails_before_database_access(self):
+        from unittest.mock import Mock
+        from asset_service.content_map_seed import initialize_map_seed_bundle
+        from asset_service.ledger_sync import synchronize_ledger_bundle
+        from asset_service.map_ledger import split_map_tables
+
+        documents = {self.path: self.document, 'field_tiles/second.yaml': deepcopy(self.document)}
+        seed = dict(documents=documents, buildingProperties={})
+        connection = Mock()
+        conflict = 'sample.yaml.*second.yaml'
+        with self.assertRaisesRegex(ValueError, conflict):
+            split_map_tables({path: dict(doc, revision=1) for path, doc in documents.items()})
+        with self.assertRaisesRegex(ValueError, conflict):
+            initialize_map_seed_bundle(connection, seed)
+        with self.assertRaisesRegex(ValueError, conflict):
+            synchronize_ledger_bundle(connection, {'maps': seed}, Mock())
+        connection.execute.assert_not_called()

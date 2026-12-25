@@ -4,7 +4,11 @@ import hashlib
 import json
 from asset_service.content_building_properties import validate_building_property_values
 from psycopg.types.json import Jsonb
-from asset_service.content_map_documents import insert_map_document_records, split_map_document_records
+from asset_service.content_map_documents import (
+    validate_map_identifiers,
+    insert_map_document_records,
+    split_map_document_records,
+)
 
 
 def initialize_map_seed_bundle(current_database_connection, current_seed_bundle):
@@ -21,6 +25,7 @@ def initialize_map_seed_bundle(current_database_connection, current_seed_bundle)
         or not isinstance(current_building_properties, dict)
     ):
         raise ValueError('맵 시드 형식 오류')
+    validate_map_identifiers(current_map_documents)
     for current_document_path, current_document_record in current_map_documents.items():
         split_map_document_records(current_document_path, current_document_record)
     for current_asset_identifier, current_property_values in current_building_properties.items():

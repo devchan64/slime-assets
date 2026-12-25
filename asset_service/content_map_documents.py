@@ -288,6 +288,21 @@ def validate_map_identifier(identifier, document_path):
         raise ValueError('맵 문서 식별자 오류 ' + document_path)
 
 
+def validate_map_identifiers(documents):
+    """여러 경로가 같은 관리 ID를 사용하면 DB 잠금 전에 두 경로를 함께 알린다."""
+    if not isinstance(documents, dict):
+        raise ValueError('맵 문서 목록 형식 오류')
+    owners = {}
+    for path, document in documents.items():
+        if not isinstance(path, str) or not isinstance(document, dict):
+            raise ValueError('맵 문서 형식 오류')
+        identifier = document.get('managementId')
+        validate_map_identifier(identifier, path)
+        if identifier in owners:
+            raise ValueError(f'맵 관리 ID 중복 {identifier} ({owners[identifier]}, {path})')
+        owners[identifier] = path
+
+
 def extract_map_grids(current_document_path, current_document_data):
     """문서 사본에서 격자만 꺼낸다. 지형의 숫자 rows는 행 수이므로 메타데이터에 남긴다."""
     current_grid_records = []

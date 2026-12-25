@@ -6,6 +6,7 @@ from copy import deepcopy
 
 from asset_service.content_map_documents import (
     split_map_document_records,
+    validate_map_identifiers,
     restore_map_grid,
     restore_map_placement,
     BATTLEFIELD_DOCUMENT_PREFIX,
@@ -129,6 +130,7 @@ def assemble_map_documents(current_map_tables):
 
 
 def split_map_tables(current_map_documents):
+    validate_map_identifiers(current_map_documents)
     current_map_tables = {current_table_name: {} for current_table_name in MAP_TABLE_NAMES}
     for current_document_path, current_document_record in current_map_documents.items():
         if not isinstance(current_document_record, dict) or set(current_document_record) != {
