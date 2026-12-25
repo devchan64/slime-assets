@@ -633,6 +633,98 @@ def record_pending_publication(
     return current_dirty_tables
 
 
+DEV_EXCLUDED_KEY = '_dev_excluded'
+
+
+def initial_merge_base(connection, generation, sync, database, incoming, manifest_hash):
+    """첫 동기화에서는 초기 마이그레이션이나 발행 해시로 입증되는 행만 기준으로 삼는다."""
+    if sync['base_commit']:
+        return sync['base_hashes']
+    from asset_service.ledger_sync import is_initial_migration_state
+
+    if is_initial_migration_state(connection, generation):
+        return {'building_properties': calculate_record_hashes(database['building_properties'])}
+    if sync['published_hash'] == manifest_hash:
+        return {name: calculate_record_hashes(rows) for name, rows in incoming.items()}
+    if database != incoming:
+        raise LedgerMergeConflict(
+            '공통 기준이 없는 기존 DB입니다. 로컬 원장을 먼저 보존하고 기준을 확인하세요.'
+        )
+    return sync['base_hashes']
+
+
+def recover_worktree_base(
+    repository,
+    commit,
+    ledger,
+    descriptors,
+    incoming,
+    database,
+    published_hash,
+    *,
+    story_changes_only,
+    approved,
+):
+    catalog_committed = approved or not read_git_output(
+        repository, 'diff', '--name-only', commit, '--', 'ledger/catalog'
+    )
+    recovered = recover_story_base(
+        ledger, descriptors, incoming, database, published_hash, committed=catalog_committed
+    )
+    if recovered is not None:
+        return recovered
+    if story_changes_only:
+        raise LedgerMergeConflict('스토리 외 원장 변경이 있습니다. 작업 원장과 DB를 검토하세요.')
+    return recover_ui_base(ledger, descriptors, incoming, database, published_hash)
+
+
+def resolve_dev_base(connection, sync, database, unresolved, *, dev_shutdown):
+    """종료 발행에서만 기준이 없는 테이블을 제외 대상으로 넘긴다."""
+    pending = {
+        row['table_name']
+        for row in connection.execute('SELECT DISTINCT table_name FROM content.ledger_changes')
+    }
+    try:
+        return dev_merge_base(sync, database, pending or unresolved), pending
+    except LedgerMergeConflict:
+        if not dev_shutdown:
+            raise
+        return None, pending
+
+
+def merge_import_tables(database, incoming, base, pending, *, dev_shutdown):
+    if dev_shutdown:
+        from asset_service.dev_ledger_shutdown import partition_changes
+
+        return partition_changes(database, incoming, base, pending)
+    merged = {
+        name: merge_table_records(name, base.get(name, {}), database[name], incoming[name])
+        for name in PUBLIC_TABLE_LAYOUTS
+    }
+    return merged, incoming, []
+
+
+def record_unchanged_import(connection, incoming, manifest_hash):
+    connection.execute('DELETE FROM content.ledger_changes')
+    connection.execute(
+        'UPDATE content.ledger_sync_state SET published_hash=%s,last_error=NULL WHERE singleton',
+        (manifest_hash,),
+    )
+    if dev_ledger_enabled():
+        store_dev_base(
+            connection,
+            incoming,
+            manifest_hash,
+        )
+
+
+def finish_import(connection, commit, changed, pending, *, check_only):
+    """검사 전용 실행은 변경이 없는 경우에도 발행 상태 기록까지 되돌린다."""
+    if check_only:
+        connection.rollback()
+    return {'commit': commit, 'changes': sorted(changed), 'pending': pending, 'checkOnly': check_only}
+
+
 def import_committed_ledger(
     current_connection_factory,
     current_repository_root,
@@ -648,7 +740,6 @@ def import_committed_ledger(
         not dev_ledger_enabled() or not allow_worktree or check_only_mode or story_changes_only
     ):
         raise ValueError('부분 발행은 dev 종료 시에만 가능합니다.')
-    excluded = []
     pending_names = set()
     current_repository_root = Path(current_repository_root).resolve(strict=True)
     with (
@@ -677,105 +768,60 @@ def import_committed_ledger(
         current_generation_record, current_sync_record, previous_database_tables = lock_import_tables(
             current_database_connection
         )
-        previous_row_hashes = current_sync_record['base_hashes']
-        unresolved = previous_row_hashes.get('_dev_excluded')
+        manifest_hash = current_manifest_hashes[LEDGER_MANIFEST_NAME]
+        unresolved = current_sync_record['base_hashes'].get(DEV_EXCLUDED_KEY)
         if unresolved and not (dev_ledger_enabled() and allow_worktree and not story_changes_only):
             raise LedgerMergeConflict('dev 종료 시 제외한 원장을 먼저 해결하세요.')
-        if not current_sync_record['base_commit']:
-            from asset_service.ledger_sync import is_initial_migration_state
-
-            if is_initial_migration_state(current_database_connection, current_generation_record):
-                previous_row_hashes = {
-                    'building_properties': calculate_record_hashes(
-                        previous_database_tables['building_properties']
-                    )
-                }
-            elif current_sync_record['published_hash'] == current_manifest_hashes[LEDGER_MANIFEST_NAME]:
-                previous_row_hashes = {
-                    current_table_name: calculate_record_hashes(current_table_rows)
-                    for current_table_name, current_table_rows in incoming_file_tables.items()
-                }
-            elif previous_database_tables != incoming_file_tables:
-                raise LedgerMergeConflict(
-                    '공통 기준이 없는 기존 DB입니다. 로컬 원장을 먼저 보존하고 기준을 확인하세요.'
-                )
+        previous_row_hashes = initial_merge_base(
+            current_database_connection,
+            current_generation_record,
+            current_sync_record,
+            previous_database_tables,
+            incoming_file_tables,
+            manifest_hash,
+        )
         if approved_story_hashes is not None and (
             not story_changes_only
-            or approved_story_hashes
-            != (current_sync_record['published_hash'], current_manifest_hashes[LEDGER_MANIFEST_NAME])
+            or approved_story_hashes != (current_sync_record['published_hash'], manifest_hash)
         ):
             raise LedgerMergeConflict('승인한 스토리 원장과 현재 발행 세대가 다릅니다.')
         if story_changes_only and (not allow_worktree or not current_sync_record['published_hash']):
             raise LedgerMergeConflict('스토리 병합 기준이 없습니다.')
         if allow_worktree and current_sync_record['published_hash']:
             # 발행 후 Git 기준 행 해시가 이전 세대에 머물러 있을 수 있다.
-            if (
-                not unresolved
-                and current_sync_record['published_hash'] == current_manifest_hashes[LEDGER_MANIFEST_NAME]
-            ):
+            if not unresolved and current_sync_record['published_hash'] == manifest_hash:
                 previous_row_hashes = {
                     name: calculate_record_hashes(rows) for name, rows in incoming_file_tables.items()
                 }
             elif dev_ledger_enabled() and not story_changes_only:
-                pending_names = {
-                    row['table_name']
-                    for row in current_database_connection.execute(
-                        'SELECT DISTINCT table_name FROM content.ledger_changes'
-                    )
-                }
-                try:
-                    previous_row_hashes = dev_merge_base(
-                        current_sync_record, previous_database_tables, pending_names or unresolved
-                    )
-                except LedgerMergeConflict:
-                    if not dev_shutdown:
-                        raise
-                    previous_row_hashes = None
+                previous_row_hashes, pending_names = resolve_dev_base(
+                    current_database_connection,
+                    current_sync_record,
+                    previous_database_tables,
+                    unresolved,
+                    dev_shutdown=dev_shutdown,
+                )
             else:
-                recovered = recover_story_base(
+                recovered = recover_worktree_base(
+                    current_repository_root,
+                    current_commit_id,
                     current_ledger_root,
                     incoming_table_descriptors,
                     incoming_file_tables,
                     previous_database_tables,
                     current_sync_record['published_hash'],
-                    committed=approved_story_hashes is not None
-                    or not read_git_output(
-                        current_repository_root,
-                        'diff',
-                        '--name-only',
-                        current_commit_id,
-                        '--',
-                        'ledger/catalog',
-                    ),
+                    story_changes_only=story_changes_only,
+                    approved=approved_story_hashes is not None,
                 )
-                if recovered is None and not story_changes_only:
-                    recovered = recover_ui_base(
-                        current_ledger_root,
-                        incoming_table_descriptors,
-                        incoming_file_tables,
-                        previous_database_tables,
-                        current_sync_record['published_hash'],
-                    )
-                if recovered is None and story_changes_only:
-                    raise LedgerMergeConflict('스토리 외 원장 변경이 있습니다. 작업 원장과 DB를 검토하세요.')
                 if recovered is not None:
                     previous_row_hashes = recovered
-        if dev_shutdown:
-            from asset_service.dev_ledger_shutdown import partition_changes, publish_partial
-
-            merged_table_records, output, excluded = partition_changes(
-                previous_database_tables, incoming_file_tables, previous_row_hashes, pending_names
-            )
-        else:
-            merged_table_records = {
-                current_table_name: merge_table_records(
-                    current_table_name,
-                    previous_row_hashes.get(current_table_name, {}),
-                    previous_database_tables[current_table_name],
-                    incoming_file_tables[current_table_name],
-                )
-                for current_table_name in PUBLIC_TABLE_LAYOUTS
-            }
+        merged_table_records, output, excluded = merge_import_tables(
+            previous_database_tables,
+            incoming_file_tables,
+            previous_row_hashes,
+            pending_names,
+            dev_shutdown=dev_shutdown,
+        )
         if excluded:
             validate_partial_publication(current_repository_root, incoming_file_tables, output)
         if merged_table_records != incoming_file_tables:
@@ -791,20 +837,10 @@ def import_committed_ledger(
             current_sync_record['base_commit'] == current_commit_id
             and previous_database_tables == incoming_file_tables
         ):
-            current_database_connection.execute('DELETE FROM content.ledger_changes')
-            current_database_connection.execute(
-                'UPDATE content.ledger_sync_state SET published_hash=%s,last_error=NULL WHERE singleton',
-                (current_manifest_hashes[LEDGER_MANIFEST_NAME],),
+            record_unchanged_import(current_database_connection, incoming_file_tables, manifest_hash)
+            return finish_import(
+                current_database_connection, current_commit_id, [], [], check_only=check_only_mode
             )
-            if dev_ledger_enabled():
-                store_dev_base(
-                    current_database_connection,
-                    incoming_file_tables,
-                    current_manifest_hashes[LEDGER_MANIFEST_NAME],
-                )
-            if check_only_mode:
-                current_database_connection.rollback()
-            return {'commit': current_commit_id, 'changes': [], 'pending': [], 'checkOnly': check_only_mode}
         current_changed_tables = apply_verified_table_changes(
             current_database_connection, previous_database_tables, merged_table_records
         )
@@ -817,6 +853,8 @@ def import_committed_ledger(
             current_changed_tables,
         )
         if excluded:
+            from asset_service.dev_ledger_shutdown import publish_partial
+
             publish_partial(
                 current_database_connection,
                 current_repository_root,
@@ -834,15 +872,14 @@ def import_committed_ledger(
             published_hash=%s,last_error=NULL WHERE singleton""",
             (
                 current_commit_id,
-                Jsonb(snapshot_hashes(incoming_file_tables, current_manifest_hashes[LEDGER_MANIFEST_NAME])),
-                current_manifest_hashes[LEDGER_MANIFEST_NAME],
+                Jsonb(snapshot_hashes(incoming_file_tables, manifest_hash)),
+                manifest_hash,
             ),
         )
-        if check_only_mode:
-            current_database_connection.rollback()
-        return {
-            'commit': current_commit_id,
-            'changes': sorted(current_changed_tables),
-            'pending': current_dirty_tables,
-            'checkOnly': check_only_mode,
-        }
+        return finish_import(
+            current_database_connection,
+            current_commit_id,
+            current_changed_tables,
+            current_dirty_tables,
+            check_only=check_only_mode,
+        )
