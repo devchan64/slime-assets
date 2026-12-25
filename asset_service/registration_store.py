@@ -10,6 +10,8 @@ from asset_service.registrations import (
 from asset_service.table_ledger import PUBLIC_TABLE_LAYOUTS, read_public_table
 
 
+# 워크플로는 이 코드일 때만 최초 등록을 거절로 확정하고 복구 표식을 제거한다.
+REGISTRATION_REJECTED_EXIT_CODE = 3
 LOCAL_EDIT_FIELDS = frozenset(('before', 'after'))
 VERSIONED_EDIT_FIELDS = LOCAL_EDIT_FIELDS | {'manifest'}
 REGISTRATION_REFERENCE_TABLES = (TABLE, IMAGE_VERSION_TABLE, SPRITE_SHEET_TABLE, SPRITE_PROFILE_TABLE, EFFECT_ASSET_TABLE)
@@ -118,7 +120,8 @@ def update_entries(connection, previous, updated, *, root, previous_tables=None)
     apply_table_changes(connection, current_asset_tables, {**current_asset_tables, TABLE: merged_registration_rows})
 
 
-def apply_registration_request(connection, root, changes):
+def apply_registration_request(connection, root, changes: dict) -> None:
+    """매니페스트 잠금과 등록 변경을 호출자의 트랜잭션에 남긴다. 발행은 커밋 후에만 가능하다."""
     from asset_service.ledger_publisher import lock_published_manifest
 
     validate_registration_request(changes, require_manifest=False)
@@ -136,34 +139,37 @@ def parse_registration_request(raw: str | bytes, *, require_manifest: bool) -> d
     return changes
 
 
-def save_local_changes():
+def save_local_changes() -> None:
+    """입력과 DB 검증 거절만 코드 3으로 알린다. 커밋 후 발행 오류는 복구 대상으로 전달한다."""
     import os
     from pathlib import Path
     import sys
     from asset_service.connection import open_asset_service_connection
     from asset_service.ledger_publisher import export_committed_tables
 
-    root = Path(__file__).resolve().parents[1]
-    if Path.cwd() != root:
+    current_asset_root = Path(__file__).resolve().parents[1]
+    if Path.cwd() != current_asset_root:
         raise ValueError('에셋 서비스 작업 경로 오류')
-    load_local_environment(root)
+    load_local_environment(current_asset_root)
     if (
         os.environ.get(ASSET_STAGE_VARIABLE, ASSET_LOCAL_STAGE) != ASSET_LOCAL_STAGE
         or os.environ.get(ASSET_HOST_VARIABLE) != ASSET_LOCAL_HOST
     ):
         raise ValueError('로컬 등록 DB 연결을 확인하세요.')
     try:
-        changes = parse_registration_request(sys.stdin.read(), require_manifest=False)
-    except ValueError as error:
-        print(error, file=sys.stderr)
-        raise SystemExit(3) from error
-    with open_asset_service_connection() as connection:
+        requested_registration_changes = parse_registration_request(sys.stdin.read(), require_manifest=False)
+    except ValueError as registration_validation_error:
+        print(registration_validation_error, file=sys.stderr)
+        raise SystemExit(REGISTRATION_REJECTED_EXIT_CODE) from registration_validation_error
+    with open_asset_service_connection() as current_database_connection:
         try:
-            apply_registration_request(connection, root, changes)
-        except ValueError as error:
-            print(error, file=sys.stderr)
-            raise SystemExit(3) from error
-    export_committed_tables(open_asset_service_connection, root)
+            apply_registration_request(
+                current_database_connection, current_asset_root, requested_registration_changes
+            )
+        except ValueError as registration_validation_error:
+            print(registration_validation_error, file=sys.stderr)
+            raise SystemExit(REGISTRATION_REJECTED_EXIT_CODE) from registration_validation_error
+    export_committed_tables(open_asset_service_connection, current_asset_root)
 
 
 if __name__ == '__main__':

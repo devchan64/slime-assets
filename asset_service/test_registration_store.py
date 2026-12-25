@@ -152,3 +152,22 @@ class LocalRegistrationInputTests(unittest.TestCase):
                       dict(manifest='a' * 64, unknown=True)):
             with self.subTest(extra=extra), self.assertRaises(ValueError):
                 validate_registration_request(changes | extra, require_manifest=False)
+
+    def test_publication_failure_after_commit_is_not_a_registration_rejection(self) -> None:
+        from io import StringIO
+        from asset_service import registration_store as store
+
+        current_asset_root = Path(store.__file__).resolve().parents[1]
+        with (
+            patch.object(Path, 'cwd', return_value=current_asset_root),
+            patch.object(store, 'load_local_environment'),
+            patch.dict('os.environ', ASSET_DB_STAGE='local', ASSET_DB_HOST='127.0.0.1'),
+            patch('sys.stdin', StringIO('{"before":[],"after":[]}')),
+            patch('asset_service.connection.open_asset_service_connection') as open_database_connection,
+            patch.object(store, 'apply_registration_request') as apply_registration_request,
+            patch('asset_service.ledger_publisher.export_committed_tables', side_effect=ValueError('발행 중단')),
+            self.assertRaisesRegex(ValueError, '발행 중단'),
+        ):
+            store.save_local_changes()
+        apply_registration_request.assert_called_once()
+        open_database_connection.return_value.__exit__.assert_called_once_with(None, None, None)

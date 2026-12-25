@@ -28,8 +28,10 @@ BATTLEFIELD_PLACEMENT_PROPERTIES = ('groundFootprintColumns', 'groundFootprintRo
 
 
 def replace_billboard_image(
-    current_database_connection, current_asset_identifier, current_asset_record, current_image_record
-):
+    current_database_connection, current_asset_identifier: str, current_asset_record: dict,
+    current_image_record: ContentImageSeed,
+) -> None:
+    """같은 이미지 버전의 재사용은 원본 정보가 일치할 때만 허용한다. 이전 버전은 보존한다."""
     if (
         current_image_record.imageId != current_asset_record['image_id']
         or current_image_record.version != BILLBOARD_VERSION_PREFIX + current_image_record.sha256
@@ -84,8 +86,10 @@ def replace_billboard_image(
 
 
 def update_billboard_properties(
-    current_database_connection, current_asset_identifier, current_save_request, current_missing_fields
-):
+    current_database_connection, current_asset_identifier: str, current_save_request: BillboardSaveRequest,
+    current_missing_fields: set[str],
+) -> tuple[dict, dict]:
+    """영수증에 쓸 변경 전후 속성을 반환한다. 생략된 그라데이션은 잠근 행의 값으로 채운다."""
     current_property_record = current_database_connection.execute(
         'SELECT * FROM content.billboard_properties WHERE asset_id=%s', (current_asset_identifier,)
     ).fetchone()
@@ -129,7 +133,7 @@ def billboard_request_hash(
     return hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 
 
-def lock_active_billboard(current_database_connection, current_asset_identifier, expected_asset_revision):
+def lock_active_billboard(current_database_connection, current_asset_identifier: str, expected_asset_revision: int) -> dict:
     """재전송 영수증이 없을 때만 현재 리비전을 확인하고 트랜잭션 종료까지 행을 잠근다."""
     current_asset_record = current_database_connection.execute(
         'SELECT asset_revision,retired,image_id,image_version,metadata FROM content.billboard_assets WHERE asset_id=%s FOR UPDATE',

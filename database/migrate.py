@@ -91,7 +91,8 @@ def read_asset_database_secret(current_secret_path):
     return current_secret_value
 
 
-def load_asset_migrations(current_migration_root):
+def load_asset_migrations(current_migration_root: Path) -> list[tuple[str, str, str]]:
+    """잠금 전에 번호 누락을 검사하고 파일명, 원본 바이트의 SHA-256, 실행할 SQL을 순서대로 묶는다."""
     current_migration_records = []
     for current_migration_path in sorted(current_migration_root.iterdir()):
         if (

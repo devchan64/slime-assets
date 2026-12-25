@@ -6,8 +6,12 @@ import threading
 from contextlib import contextmanager
 from threading import Event, Thread
 
-from asset_service.ledger_results import EXCLUDED_FILES_FIELD
-from asset_service.local_api_contract import API_LISTEN_PORT_VARIABLE, LEDGER_PENDING_COUNT_FIELD, parse_listen_port
+from asset_service.ledger_results import EXCLUDED_FILES_FIELD, PartialLedgerPublication
+from asset_service.local_api_contract import (
+    API_LISTEN_PORT_VARIABLE,
+    LEDGER_PENDING_COUNT_FIELD,
+    parse_listen_port,
+)
 from asset_service.local_environment import load_local_environment
 from asset_service.sprite_inbox import consume_locked_sprite_delivery, lock_registration_files
 from asset_service.ledger_publisher import (
@@ -46,7 +50,8 @@ def protect_ledger_synchronization(exit_after_interrupt=False):
         raise KeyboardInterrupt
 
 
-def read_table_ledger_status(current_database_connection):
+def read_table_ledger_status(current_database_connection) -> dict:
+    """한 트랜잭션의 여러 테이블 변경은 한 건으로 센다. 소비자 전달 대기와 별개다."""
     current_status_record = current_database_connection.execute("""SELECT published_hash,base_commit,last_error,
         (SELECT count(DISTINCT transaction_id) FROM content.ledger_changes) AS pending_transactions
         FROM content.ledger_sync_state WHERE singleton""").fetchone()
@@ -66,18 +71,25 @@ class TableLedgerWorker:
         current_worker_instance.worker_thread.start()
         return current_worker_instance
 
-    def __exit__(current_worker_instance, *current_exit_arguments):
+    def __exit__(current_worker_instance, *current_exit_arguments) -> None:
+        """백그라운드 발행을 마친 후 마지막 변경을 확인한다. dev 부분 발행만 대기를 허용한다."""
         print('종료 전 DB 변경을 원장에 동기화합니다. 완료까지 기다려 주세요.', flush=True)
         with protect_ledger_synchronization():
             current_worker_instance.stop_requested.set()
             current_worker_instance.worker_thread.join()
             # dev에서는 마지막 시트 접수까지 포함해 종료 시 한 번만 부분 발행한다.
-            dev_shutdown = dev_ledger_enabled()
-            result = current_worker_instance.synchronize(dev_shutdown=dev_shutdown)
-            if dev_shutdown and isinstance(result, dict) and result.get(EXCLUDED_FILES_FIELD):
+            is_development_shutdown = dev_ledger_enabled()
+            current_publication_result = current_worker_instance.synchronize(
+                dev_shutdown=is_development_shutdown
+            )
+            if (
+                is_development_shutdown
+                and isinstance(current_publication_result, dict)
+                and current_publication_result.get(EXCLUDED_FILES_FIELD)
+            ):
                 logging.warning(
                     'dev 종료 · 충돌 원장 제외 · %s · 나머지 저장 완료. 제외한 DB 변경은 발행 대기로 유지합니다.',
-                    ', '.join(result[EXCLUDED_FILES_FIELD]),
+                    ', '.join(current_publication_result[EXCLUDED_FILES_FIELD]),
                 )
                 return
             with current_worker_instance.connection_factory() as current_database_connection:
@@ -86,51 +98,53 @@ class TableLedgerWorker:
                 raise RuntimeError('종료 시 원장 발행 대기 작업이 남았습니다.')
         print('종료 전 원장 동기화를 완료했습니다.', flush=True)
 
-    def synchronize(self, *, dev_shutdown=False):
+    def synchronize(self, *, dev_shutdown: bool = False) -> bool | PartialLedgerPublication:
         """등록 잠금을 유지하되 시트 접수는 먼저 커밋한다. 발행 실패 시 다음 주기에 DB 변경을 재발행한다."""
         with lock_registration_files(self.repository_root):
             consume_locked_sprite_delivery(self.connection_factory, self.repository_root)
             return self.publish_pending(dev_shutdown=dev_shutdown)
 
-    def publish_pending(self, *, dev_shutdown=False):
+    def publish_pending(self, *, dev_shutdown: bool = False) -> bool | PartialLedgerPublication:
         """충돌 병합 후 한 번만 재발행한다. 종료 시 제외된 파일은 DB 대기로 남긴다."""
         try:
             return export_committed_tables(self.connection_factory, self.repository_root)
         except LedgerPublicationConflict:
-            partial_result = self.merge_publication_conflict(dev_shutdown=dev_shutdown)
-            if partial_result is not None:
-                return partial_result
+            partial_publication_result = self.merge_publication_conflict(dev_shutdown=dev_shutdown)
+            if partial_publication_result is not None:
+                return partial_publication_result
         return export_committed_tables(self.connection_factory, self.repository_root)
 
-    def merge_publication_conflict(self, *, dev_shutdown):
+    def merge_publication_conflict(self, *, dev_shutdown: bool) -> PartialLedgerPublication | None:
         """발행 잠금을 놓은 뒤 병합한다. 개발 환경 외에서는 스토리 변경만 허용한다."""
         from asset_service.ledger_import import import_committed_ledger
 
-        development = dev_ledger_enabled()
-        if dev_shutdown and development:
-            result = import_committed_ledger(
+        is_development_stage = dev_ledger_enabled()
+        if dev_shutdown and is_development_stage:
+            current_publication_result = import_committed_ledger(
                 self.connection_factory, self.repository_root, allow_worktree=True, dev_shutdown=True
             )
-            return result if result.get(EXCLUDED_FILES_FIELD) else None
+            return (
+                current_publication_result if current_publication_result.get(EXCLUDED_FILES_FIELD) else None
+            )
 
         import_committed_ledger(
             self.connection_factory,
             self.repository_root,
             allow_worktree=True,
-            story_changes_only=not development,
+            story_changes_only=not is_development_stage,
         )
         return None
 
     def wait_for_ledger_change(self, listener_connection):
         # 통지가 없어도 주기적으로 원장을 대조하고, 종료 요청은 짧은 간격으로 확인한다.
-        poll_count = int(LEDGER_HEALTH_SECONDS / LEDGER_NOTIFICATION_SECONDS)
-        for _ in range(poll_count):
+        maximum_notification_polls = int(LEDGER_HEALTH_SECONDS / LEDGER_NOTIFICATION_SECONDS)
+        for _ in range(maximum_notification_polls):
             if self.stop_requested.is_set():
                 return
             if list(listener_connection.notifies(timeout=LEDGER_NOTIFICATION_SECONDS, stop_after=1)):
                 return
 
-    def listen_for_ledger_changes(self):
+    def listen_for_ledger_changes(self) -> None:
         with self.connection_factory() as listener_connection:
             listener_connection.autocommit = True
             listener_connection.execute(LEDGER_LISTEN_QUERY)
@@ -141,15 +155,15 @@ class TableLedgerWorker:
     def record_ledger_failure(self, export_error):
         # 실패한 수신 연결을 재사용하지 않는다. 상태 기록 실패도 재시도를 막지 않는다.
         try:
-            with self.connection_factory() as reporting_connection:
-                reporting_connection.execute(
+            with self.connection_factory() as failure_reporting_connection:
+                failure_reporting_connection.execute(
                     'UPDATE content.ledger_sync_state SET last_error=%s WHERE singleton',
                     (type(export_error).__name__,),
                 )
         except Exception:
             logging.exception('에셋 테이블 출력 상태 기록 실패')
 
-    def process_ledger_changes(current_worker_instance):
+    def process_ledger_changes(current_worker_instance) -> None:
         while not current_worker_instance.stop_requested.is_set():
             try:
                 current_worker_instance.listen_for_ledger_changes()
@@ -159,7 +173,7 @@ class TableLedgerWorker:
                 current_worker_instance.stop_requested.wait(LEDGER_RETRY_SECONDS)
 
 
-def follow_existing_service():
+def follow_existing_service() -> None:
     """업그레이드 중에는 이전 API가 종료될 때까지만 보조 워커를 실행한다."""
     import argparse
     import os
