@@ -2,7 +2,12 @@
 
 import hashlib
 import json
-from asset_service.content_building_properties import validate_building_property_values
+from asset_service.content_building_properties import (
+    MIGRATION_TOWER_ANCHOR_X,
+    MIGRATION_TOWER_ANCHOR_Y,
+    WARD_TOWER_ID,
+    validate_building_property_values,
+)
 from psycopg.types.json import Jsonb
 from asset_service.content_map_documents import (
     validate_map_identifiers,
@@ -28,8 +33,10 @@ def initialize_map_seed_bundle(current_database_connection, current_seed_bundle)
     validate_map_identifiers(current_map_documents)
     for current_document_path, current_document_record in current_map_documents.items():
         split_map_document_records(current_document_path, current_document_record)
-    for current_asset_identifier, current_property_values in current_building_properties.items():
-        validate_building_property_values(current_property_values)
+    building_adjustments = {
+        asset_id: validate_building_property_values(properties)
+        for asset_id, properties in current_building_properties.items()
+    }
     current_bundle_hash = hashlib.sha256(
         json.dumps(
             current_seed_bundle, ensure_ascii=False, sort_keys=True, separators=(',', ':'), allow_nan=False
@@ -54,14 +61,17 @@ def initialize_map_seed_bundle(current_database_connection, current_seed_bundle)
             """INSERT INTO content.building_properties(asset_id,anchor_x,anchor_y,display_adjustments)
             VALUES(%s,%s,%s,%s) ON CONFLICT (asset_id) DO UPDATE
             SET anchor_x=EXCLUDED.anchor_x,anchor_y=EXCLUDED.anchor_y,display_adjustments=EXCLUDED.display_adjustments
-            WHERE content.building_properties.asset_id='ward-tower-v1'
-              AND content.building_properties.anchor_x=0.5 AND content.building_properties.anchor_y=0.8203125
+            WHERE content.building_properties.asset_id=%s
+              AND content.building_properties.anchor_x=%s AND content.building_properties.anchor_y=%s
               AND content.building_properties.display_adjustments='{}'::jsonb RETURNING asset_id""",
             (
                 current_asset_identifier,
                 current_property_values['anchorX'],
                 current_property_values['anchorY'],
-                Jsonb(validate_building_property_values(current_property_values)),
+                Jsonb(building_adjustments[current_asset_identifier]),
+                WARD_TOWER_ID,
+                MIGRATION_TOWER_ANCHOR_X,
+                MIGRATION_TOWER_ANCHOR_Y,
             ),
         ).fetchone()
         if current_insert_result is None:

@@ -28,7 +28,12 @@ from asset_service.content_map_documents import (
 )
 from asset_service.content_snapshots import expire_previous_snapshot_runs
 from asset_service.ledger_source import AssetLedgerSource
-from asset_service.content_building_properties import validate_building_property_values
+from asset_service.content_building_properties import (
+    MIGRATION_TOWER_ANCHOR_X,
+    MIGRATION_TOWER_ANCHOR_Y,
+    WARD_TOWER_ID,
+    validate_building_property_values,
+)
 
 
 LEDGER_RECEIPT_PREFIX = 'ledger-startup-'
@@ -69,9 +74,9 @@ def is_initial_migration_state(current_database_connection, current_generation_r
     ).fetchall()
     if current_tower_records != [
         {
-            'asset_id': 'ward-tower-v1',
-            'anchor_x': Decimal('0.5'),
-            'anchor_y': Decimal('0.8203125'),
+            'asset_id': WARD_TOWER_ID,
+            'anchor_x': MIGRATION_TOWER_ANCHOR_X,
+            'anchor_y': MIGRATION_TOWER_ANCHOR_Y,
             'display_adjustments': {},
         }
     ]:

@@ -1,9 +1,12 @@
 """건물 앵커와 선택적 표시 크기 보정의 원장 계약."""
 
+from decimal import Decimal
 import re
 from sys import float_info
 
 WARD_TOWER_ID = 'ward-tower-v1'
+MIGRATION_TOWER_ANCHOR_X = Decimal('0.5')
+MIGRATION_TOWER_ANCHOR_Y = Decimal('0.8203125')
 TOWN_BUILDING_PATTERN = re.compile(r'town-[a-z0-9-]+-v[1-9][0-9]*')
 
 BUILDING_ANCHOR_FIELDS = frozenset(('anchorX', 'anchorY'))
