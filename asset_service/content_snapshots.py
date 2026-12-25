@@ -1,9 +1,12 @@
 """DB 스냅샷 세대와 외부 파일 게시 완료를 추적한다."""
 
-from asset_service.content_building_properties import decode_building_property_record
 import hashlib
 import json
 from uuid import uuid4
+
+from psycopg.errors import SerializationFailure
+
+from asset_service.content_building_properties import decode_building_property_record
 from asset_service.content_map_documents import validate_public_map_path
 from asset_service.content_asset_queries import BILLBOARD_QUERY_SELECT, build_billboard_response_record
 from asset_service.content_asset_store import ContentRevisionConflict
@@ -105,22 +108,34 @@ def expire_previous_snapshot_runs(connection):
         raise ContentRevisionConflict('파일 스냅샷이 이미 실행 중입니다.')
 
 
-def begin_content_snapshot_export(current_database_connection, current_replay_requested=False):
-    """호출자는 repeatable-read 트랜잭션을 사용한다."""
-    current_generation_record = current_database_connection.execute(
-        'SELECT * FROM content.generations WHERE singleton=true FOR UPDATE'
+def reserve_snapshot_generation(connection, replay):
+    """출력이 필요할 때만 세대 행의 버전을 갱신하며 실제 세대 번호는 유지한다."""
+    state = connection.execute(
+        'SELECT current_generation, snapshot_generation FROM content.generations WHERE singleton FOR UPDATE'
     ).fetchone()
-    if current_generation_record is None:
+    if state is None:
         raise ValueError('콘텐츠 DB 초기화가 필요합니다.')
-    expire_previous_snapshot_runs(current_database_connection)
-    if (
-        not current_replay_requested
-        and current_generation_record['current_generation']
-        == current_generation_record['snapshot_generation']
-    ):
-        return {'needed': False, 'generation': current_generation_record['current_generation']}
+    expire_previous_snapshot_runs(connection)
+    generation = state['current_generation']
+    if not replay and generation == state['snapshot_generation']:
+        return {'needed': False, 'generation': generation}
+
+    # 행 잠금만으로는 대기 중인 REPEATABLE READ 요청에 새 실행이 보이지 않는다.
+    # 같은 행에 새 버전을 남겨 이전 스냅샷의 잠금 요청이 직렬화 충돌로 끝나게 한다.
+    connection.execute('UPDATE content.generations SET current_generation=current_generation WHERE singleton')
+    return {'needed': True, 'generation': generation}
+
+
+def begin_content_snapshot_export(current_database_connection, current_replay_requested=False):
+    """REPEATABLE READ에서 실행을 예약한다. 충돌 시 호출자는 트랜잭션 전체를 롤백한다."""
+    try:
+        reservation = reserve_snapshot_generation(current_database_connection, current_replay_requested)
+    except SerializationFailure as error:
+        raise ContentRevisionConflict('스냅샷 준비 중 세대가 변경되었습니다. 다시 요청하세요.') from error
+    if not reservation['needed']:
+        return reservation
     current_snapshot_payload = read_content_snapshot_payload(
-        current_database_connection, current_generation_record['current_generation']
+        current_database_connection, reservation['generation']
     )
     current_payload_hash = hash_content_snapshot_payload(current_snapshot_payload)
     current_run_identifier = str(uuid4())

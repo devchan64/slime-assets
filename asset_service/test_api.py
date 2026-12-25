@@ -114,6 +114,24 @@ class AssetServiceApiTests(unittest.TestCase):
             current_test_case.assertEqual(current_complete_response.status_code,200,current_complete_response.text)
             current_test_case.assertFalse(current_api_client.get('/internal/v1/content/status').json()['pending'])
 
+    def test_overlapping_export_transactions_cannot_start_two_runs(self):
+        from asset_service.content_asset_store import ContentRevisionConflict
+        from asset_service.content_snapshots import begin_content_snapshot_export
+
+        with self.open_runtime_connection() as stale:
+            stale.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ')
+            # 두 요청이 같은 DB 상태를 읽은 뒤 한쪽이 먼저 발행 잠금을 얻는 순서를 재현한다.
+            stale.execute('SELECT current_generation FROM content.generations').fetchone()
+            with self.open_runtime_connection() as first:
+                first.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ')
+                run = begin_content_snapshot_export(first, True)
+            with self.assertRaises(ContentRevisionConflict):
+                begin_content_snapshot_export(stale, True)
+            stale.rollback()
+        with self.open_runtime_connection() as check:
+            active = check.execute("SELECT run_id FROM content.snapshot_runs WHERE state='running'").fetchall()
+            self.assertEqual([str(row['run_id']) for row in active], [run['runId']])
+
     def test_expired_snapshot_cannot_advance_generation(self):
         base = '/internal/v1/content/snapshots'
         with self.open_asset_test_client() as client:
