@@ -73,6 +73,31 @@ def request_delivery_command(management_gateway_port, management_command_name):
         management_http_connection.close()
 
 
+def is_nonnegative_integer(value):
+    return type(value) is int and value >= 0
+
+
+def validate_delivery_target(status, instance_id):
+    """이 API의 원장 발행이 끝나고 DB 세대 범위가 유효한 경우에만 전달을 허용한다."""
+    worker = status.get('consumerDelivery')
+    if not isinstance(worker, dict) or worker.get('instanceId') != instance_id:
+        raise RuntimeError('관리 게이트웨이가 현재 에셋 API에 연결되지 않았습니다.')
+    ledger = status.get('tableLedger')
+    if not isinstance(ledger, dict) or not is_nonnegative_integer(ledger.get('pending_transactions')):
+        raise RuntimeError('테이블 원장 발행 상태 오류')
+    if 'last_error' not in ledger or ledger['pending_transactions'] or ledger['last_error'] is not None:
+        raise RuntimeError('테이블 원장 발행 완료 대기')
+    generation = status.get('generation')
+    snapshot = status.get('snapshotGeneration')
+    if (
+        not is_nonnegative_integer(generation)
+        or not is_nonnegative_integer(snapshot)
+        or snapshot > generation
+        or not isinstance(status.get('pending'), bool)
+    ):
+        raise RuntimeError('소비 파일 전달 세대 상태 오류')
+
+
 class ConsumerDeliveryWorker:
     def __init__(self, asset_repository_root):
         self.management_gateway_port = int(os.environ.get(DELIVERY_GATEWAY_PORT_KEY, DELIVERY_DEFAULT_PORT))
@@ -105,11 +130,7 @@ class ConsumerDeliveryWorker:
 
     def read_target_status(self):
         current_asset_status = request_delivery_command(self.management_gateway_port, DELIVERY_STATUS_COMMAND)
-        if current_asset_status.get('consumerDelivery', {}).get('instanceId') != self.service_instance_id:
-            raise RuntimeError('관리 게이트웨이가 현재 에셋 API에 연결되지 않았습니다.')
-        ledger_publication_status = current_asset_status['tableLedger']
-        if ledger_publication_status['pending_transactions'] or ledger_publication_status['last_error']:
-            raise RuntimeError('테이블 원장 발행 완료 대기')
+        validate_delivery_target(current_asset_status, self.service_instance_id)
         return current_asset_status
 
     def read_receipt_generation(self):
@@ -121,15 +142,15 @@ class ConsumerDeliveryWorker:
         if not isinstance(receipt_document, dict):
             return None
         receipt_generation = receipt_document.get('generation')
-        return receipt_generation if type(receipt_generation) is int else None
+        return receipt_generation if is_nonnegative_integer(receipt_generation) else None
 
     def matches_delivery_receipt(self, current_asset_status):
         """현재 DB와 발행 세대가 모두 영수증과 일치해야 전달을 생략할 수 있다."""
         current_generation_number = current_asset_status['generation']
         return (
-            type(current_generation_number) is int
-            and type(current_asset_status['snapshotGeneration']) is int
-            and not current_asset_status['pending']
+            is_nonnegative_integer(current_generation_number)
+            and is_nonnegative_integer(current_asset_status['snapshotGeneration'])
+            and current_asset_status['pending'] is False
             and current_generation_number == current_asset_status['snapshotGeneration']
             and current_generation_number == self.read_receipt_generation()
         )
@@ -154,7 +175,7 @@ class ConsumerDeliveryWorker:
         current_delivery_generation = current_asset_status['generation']
         if (
             current_delivery_result.get('ledgerSynced') is not True
-            or type(current_delivery_result.get('generation')) is not int
+            or not is_nonnegative_integer(current_delivery_result.get('generation'))
             or current_delivery_generation != current_delivery_result.get('generation')
             or not self.matches_delivery_receipt(current_asset_status)
         ):

@@ -27,6 +27,26 @@ class ConsumerDeliveryTests(TestCase):
             consumerDelivery=self.current_delivery_worker.read_delivery_status(),
             tableLedger=dict(pending_transactions=0, last_error=None))
 
+    def test_malformed_status_stops_before_sync(self):
+        worker = self.current_delivery_worker
+        for change in (
+            dict(consumerDelivery=None),
+            dict(tableLedger=None),
+            dict(tableLedger=dict(pending_transactions=False, last_error=None)),
+            dict(tableLedger=dict(pending_transactions=0)),
+            dict(generation=True),
+            dict(snapshotGeneration=-1),
+            dict(snapshotGeneration=720),
+            dict(pending=0),
+        ):
+            status = self.current_asset_status | change
+            with self.subTest(change=change), patch.object(
+                consumer_delivery, 'request_delivery_command', return_value=status
+            ) as request:
+                with self.assertRaises(RuntimeError):
+                    worker.synchronize_consumer_files()
+                request.assert_called_once_with(worker.management_gateway_port, 'database-status')
+
     def test_wrong_gateway_or_pending_ledger_does_not_publish(self):
         for current_status_record in (dict(self.current_asset_status, consumerDelivery={}),
                 dict(self.current_asset_status, tableLedger=dict(pending_transactions=1, last_error=None)),
