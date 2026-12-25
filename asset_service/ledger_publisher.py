@@ -335,54 +335,73 @@ def prepare_publication_files(
     return updated_table_descriptors, updated_file_bytes
 
 
-def export_committed_tables(current_connection_factory, current_repository_root):
+def lock_pending_publication(current_database_connection) -> tuple[dict, set[str]]:
+    """트랜잭션 첫 쿼리부터 같은 스냅샷을 쓴다. 발행 실패 시 롤백으로 대기 행이 복원된다."""
+    current_database_connection.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ')
+    current_sync_record = current_database_connection.execute(
+        """SELECT published_hash, base_hashes ? %s AS excluded
+           FROM content.ledger_sync_state WHERE singleton FOR UPDATE""",
+        (DEV_EXCLUDED_KEY,),
+    ).fetchone()
+    if current_sync_record.get('excluded'):
+        raise LedgerPublicationConflict('종료 시 제외한 원장에 미해결 변경이 있습니다.')
+    current_dirty_tables = {
+        current_change_record['table_name']
+        for current_change_record in current_database_connection.execute(
+            'DELETE FROM content.ledger_changes RETURNING table_name'
+        )
+    }
+    if current_dirty_tables - PUBLIC_TABLE_LAYOUTS.keys():
+        raise ValueError('공개 목록에 없는 테이블입니다.')
+    return current_sync_record, current_dirty_tables
+
+
+def resolve_publication_recovery(
+    current_sync_record: dict, previous_table_descriptors: dict, current_transition_path: Path
+) -> dict | None:
+    """DB와 파일 해시가 다르면 교환 도중 중단된 같은 발행인지 확인한다."""
+    previous_manifest_hash = ledger_file_hashes(previous_table_descriptors).get(LEDGER_MANIFEST_NAME)
+    if current_sync_record['published_hash'] == previous_manifest_hash:
+        return None
+    if not matches_publication_transition(
+        current_transition_path, current_sync_record['published_hash'], previous_manifest_hash
+    ):
+        raise LedgerPublicationConflict('Git 원장이 변경되었습니다. DB와 병합한 뒤 출력하세요.')
+    return current_sync_record
+
+
+def export_committed_tables(current_connection_factory, current_repository_root) -> bool:
     """파일 교체 후 DB 커밋까지 성공해야 전환 기록을 지운다. 실패하면 다음 실행에서 세대를 대조한다."""
     current_repository_root = Path(current_repository_root).resolve(strict=True)
     with lock_asset_ledger(current_repository_root) as current_lock_directory:
         current_transition_path = publication_transition_path(current_lock_directory)
         with current_connection_factory() as current_database_connection:
-            current_database_connection.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ')
-            current_sync_record = current_database_connection.execute(
-                """SELECT published_hash, base_hashes ? %s AS excluded
-                   FROM content.ledger_sync_state WHERE singleton FOR UPDATE""",
-                (DEV_EXCLUDED_KEY,),
-            ).fetchone()
-            if current_sync_record.get('excluded'):
-                raise LedgerPublicationConflict('종료 시 제외한 원장에 미해결 변경이 있습니다.')
-            current_dirty_tables = {
-                current_change_record['table_name']
-                for current_change_record in current_database_connection.execute(
-                    'DELETE FROM content.ledger_changes RETURNING table_name'
-                )
-            }
+            current_sync_record, current_dirty_tables = lock_pending_publication(current_database_connection)
             if not current_dirty_tables:
                 # DB 통지가 없어도 완성된 원장 세대가 바뀌면 잠금을 놓고 가져온다.
-                if dev_ledger_enabled() and current_sync_record['published_hash']:
-                    if read_published_manifest_hash(current_repository_root) != current_sync_record['published_hash']:
-                        raise LedgerPublicationConflict('개발 원장의 새 세대가 확인되었습니다.')
+                published_manifest_hash = current_sync_record['published_hash']
+                if (
+                    dev_ledger_enabled()
+                    and published_manifest_hash
+                    and read_published_manifest_hash(current_repository_root) != published_manifest_hash
+                ):
+                    raise LedgerPublicationConflict('개발 원장의 새 세대가 확인되었습니다.')
                 return False
-            if current_dirty_tables - PUBLIC_TABLE_LAYOUTS.keys():
-                raise ValueError('공개 목록에 없는 테이블입니다.')
             current_ledger_root = resolve_ledger_path(current_repository_root, LEDGER_DIRECTORY)
             previous_table_descriptors = (
                 read_ledger_manifest(current_ledger_root) if current_ledger_root.exists() else {}
             )
-            previous_manifest_hash = ledger_file_hashes(previous_table_descriptors).get(LEDGER_MANIFEST_NAME)
-            recovery_state = None
-            if current_sync_record['published_hash'] != previous_manifest_hash:
-                if not matches_publication_transition(
-                    current_transition_path, current_sync_record['published_hash'], previous_manifest_hash
-                ):
-                    raise LedgerPublicationConflict('Git 원장이 변경되었습니다. DB와 병합한 뒤 출력하세요.')
-                recovery_state = current_sync_record
-            read_rows = publication_table_reader(current_database_connection)
+            publication_recovery_state = resolve_publication_recovery(
+                current_sync_record, previous_table_descriptors, current_transition_path
+            )
+            read_snapshot_rows = publication_table_reader(current_database_connection)
             updated_table_descriptors, updated_file_bytes = prepare_publication_files(
                 current_database_connection,
                 current_repository_root,
                 current_ledger_root,
                 previous_table_descriptors,
                 current_dirty_tables,
-                read_rows=read_rows,
+                read_rows=read_snapshot_rows,
             )
             updated_manifest_hash = hash_ledger_bytes(build_ledger_manifest(updated_table_descriptors))
             if dev_ledger_enabled():
@@ -391,7 +410,7 @@ def export_committed_tables(current_connection_factory, current_repository_root)
 
                 store_dev_base(
                     current_database_connection,
-                    {name: read_rows(name) for name in PUBLIC_TABLE_LAYOUTS},
+                    {current_table_name: read_snapshot_rows(current_table_name) for current_table_name in PUBLIC_TABLE_LAYOUTS},
                     updated_manifest_hash,
                 )
             publish_table_files(
@@ -400,7 +419,7 @@ def export_committed_tables(current_connection_factory, current_repository_root)
                 previous_table_descriptors,
                 updated_table_descriptors,
                 updated_file_bytes,
-                recovery_state=recovery_state,
+                recovery_state=publication_recovery_state,
             )
             current_database_connection.execute(
                 'UPDATE content.ledger_sync_state SET published_hash=%s,last_error=NULL WHERE singleton',
