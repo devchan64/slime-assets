@@ -114,3 +114,19 @@ class MapPaletteApiTests(unittest.TestCase):
             current_move_request['documents'][0]['revision'] = 3
             with current_test_case.assertRaisesRegex(ValueError, '하나로 결정'):
                 save_content_map_documents(current_database_connection, current_move_request)
+
+
+class PaletteInputTests(unittest.TestCase):
+    def test_invalid_document_precedes_palette_lookup(self):
+        from unittest.mock import Mock, patch
+        from asset_service.content_map_store import prepare_map_changes
+
+        db = Mock()
+        db.execute.return_value.fetchone.return_value = dict(document_revision=1, has_palette=True)
+        with patch('asset_service.content_map_store.reconcile_palette_edit') as reconcile:
+            for document in (None, {}, dict(managementId='map.test', data={})):
+                change = dict(path='terrain/battlefields/test.yaml', revision=1,
+                              preservePalette=True, document=document)
+                with self.subTest(document=document), self.assertRaises(ValueError):
+                    prepare_map_changes(db, [change])
+            reconcile.assert_not_called()

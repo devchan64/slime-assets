@@ -10,6 +10,7 @@ from asset_service.content_map_documents import (
 )
 from asset_service.map_palettes import (
     CITY_MAP_KIND,
+    MAP_GRID_BY_KIND,
     FIELD_MAP_KIND,
     BATTLE_MAP_KIND,
     BILLBOARD_PALETTE_KIND,
@@ -254,10 +255,20 @@ def read_palette_terrain_codes(current_database_connection, current_map_kind):
     return current_terrain_codes
 
 
+def validate_palette_grid(path: str, document: dict) -> None:
+    """문서 구조를 검사한 뒤 팔레트 복원에 필요한 문자열 격자가 있는지 확인한다."""
+    kind = MAP_KIND_BY_DIRECTORY.get(str(PurePosixPath(path).parent))
+    if kind is None:
+        raise ValueError(f'팔레트를 지원하지 않는 맵입니다: {path}')
+    rows = document['data'].get(MAP_GRID_BY_KIND[kind])
+    if not isinstance(rows, list) or not rows or not all(isinstance(row, str) for row in rows):
+        raise ValueError(f'팔레트 지형 격자 오류: {path}')
+
+
 def reconcile_palette_edit(current_database_connection, current_document_path, current_map_document):
     """배치 ID와 좌표를 기준으로 기존 별칭을 보존하고 새 재료는 유일한 후보만 연결한다."""
     from copy import deepcopy
-    from asset_service.map_palettes import MAP_GRID_BY_KIND, iterate_map_texture_slots
+    from asset_service.map_palettes import iterate_map_texture_slots
 
     current_saved_row = current_database_connection.execute(
         'SELECT document FROM content.map_palette_documents WHERE document_path=%s', (current_document_path,)

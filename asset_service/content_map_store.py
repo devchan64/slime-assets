@@ -5,7 +5,7 @@ import json
 import re
 from psycopg.types.json import Jsonb
 from asset_service.asset_edit_contracts import MANAGEMENT_GATEWAY_EDITOR, PENDING_SNAPSHOT_STATE
-from asset_service.palette_store import reconcile_palette_edit, validate_palette_map_change
+from asset_service.palette_store import reconcile_palette_edit, validate_palette_map_change, validate_palette_grid
 from asset_service.edit_receipts import ContentRevisionConflict, lock_generation_edit, record_asset_edit
 from asset_service.content_map_documents import (
     delete_map_document_records,
@@ -109,7 +109,10 @@ def prepare_map_changes(current_database_connection, current_document_changes):
             or current_old_record['document_revision'] != current_change_record['revision']
         ):
             raise ContentRevisionConflict('맵 문서 revision 불일치: ' + current_document_path)
+        current_document_record = current_change_record['document']
+        split_map_document_records(current_document_path, current_document_record)
         if current_old_record.get('has_palette') and current_change_record.get('preservePalette'):
+            validate_palette_grid(current_document_path, current_document_record)
             current_change_record = dict(
                 current_change_record,
                 paletteDocument=reconcile_palette_edit(
@@ -121,8 +124,6 @@ def prepare_map_changes(current_database_connection, current_document_changes):
             current_palette_edits[current_document_path] = current_change_record['paletteDocument']
         elif current_old_record.get('has_palette'):
             raise ContentRevisionConflict('팔레트 참조가 필요한 맵입니다. 편집 문서를 다시 조회하세요.')
-        current_document_record = current_change_record['document']
-        split_map_document_records(current_document_path, current_document_record)
         current_before_record = read_map_document_records(current_database_connection, current_document_path)
         validate_map_field_changes(
             current_document_path, current_document_record, current_before_record, current_old_record
