@@ -33,6 +33,9 @@
 | 사전 검사와 기동 조건 일치 | [설정 검사](../scripts/check_asset_settings.py) | `test_preflight_settings` | 불필요 |
 | 포트 점유와 인증 실패 구분 | [포트 확인](../scripts/probe_asset_server.py), [서버 식별](../scripts/stop_asset_server.py) | `test_startup_guards` | 불필요 |
 | 동료 프로필과 시트 연결 | [접수와 바인딩](sprite_inbox.py) | `test_companion_sprite_delivery` | 불필요 |
+| 스프라이트 행과 DB 열 순서 | [열 이름](sprite_row_columns.py), [원장 레이아웃](table_ledger.py) | `test_sprite_row_columns` | 불필요 |
+| 팔레트 버전과 이전 이미지 경로 | [팔레트](map_palettes.py), [이미지 검증](ledger_import.py) | `test_reference_resolution` | 불필요 |
+| 별도 프로세스의 검사 생략 방지 | [검사 실행 코드](integration_cases/__init__.py) | `test_integration_programs` | 불필요 |
 | 등록 경로와 이미지 원본 | [등록부 조합](registrations.py), [무결성](registration_integrity.py) | `test_registration_reader` | 불필요 |
 | 맵 배치와 격자 복원 | [맵 원장](map_ledger.py), [문서 분해](content_map_documents.py) | `test_map_ledger` | 불필요 |
 | 세대 잠금과 요청 재전송 | [편집 영수증](edit_receipts.py), [빌보드](content_asset_store.py), [건물](building_editor_store.py) | `test_edit_receipts` | 불필요 |
@@ -48,6 +51,36 @@
 
 ### 선택 검사에 필요한 입력
 
-- `ASSET_TEST_WORKFLOW_ROOT`는 워크플로 저장소다. 별도 Python 경로는 `ASSET_TEST_WORKFLOW_PYTHON`으로 지정한다. 영수증 조회 연계는 워크플로의 MCP 환경을 사용하며, `bwrap`이 설치된 경우 네임스페이스 생성 권한이 필요하다.
+- `ASSET_TEST_WORKFLOW_ROOT`는 워크플로 저장소다. 워크플로 하위 프로세스는 기본으로 그 안의 `.venv/bin/python`을 사용한다. 전투필드 검사의 기본값은 현재 검사를 실행하는 Python이다. 두 경우 모두 `ASSET_TEST_WORKFLOW_PYTHON`으로 바꿀 수 있다. 영수증 조회는 워크플로의 `.local/hermes-mcp/bin/python`을 사용하며, `bwrap`이 설치된 경우 네임스페이스 생성 권한이 필요하다.
 - `ASSET_TEST_SEED_FILE`은 시드 묶음 JSON의 절대 경로다. `ASSET_TEST_LEDGER_SOURCE_ROOT`는 복제할 에셋 저장소의 절대 경로다. 실제 맵 편집과 출력까지 확인하려면 두 값과 워크플로 경로를 함께 지정한다.
 - 전투필드 HTTP 검사는 위 세 경로와 `ASSET_TEST_GAME_SERVER_ROOT`가 필요하다. 기존 백엔드 웨이포인트 HTTP 검사는 워크플로 경로와 `ASSET_TEST_LEGACY_BACKEND_ROOT`가 필요하다. 두 서버 검사는 각각 지정된 저장소의 `app.content_internal_api`를 가져올 수 있어야 한다.
+
+### 현재 원장으로 시드 왕복 검사 실행
+
+[격리 DB 설정](../database/README.md#격리-통합-검사)을 마친 뒤 에셋 저장소 루트에서 실행한다. [원장 판독기](ledger_source.py)가 현재 작업 트리를 읽는다. 아래 명령은 임시 디렉터리에 시드를 만들고 검사 프로세스가 끝나면 삭제한다. 워크플로 출력까지 검사할 때는 앞에서 설명한 워크플로와 원본 경로를 먼저 설정한다.
+
+```bash
+python - <<'PYTHON'
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+from asset_service.ledger_source import AssetLedgerSource
+
+with tempfile.TemporaryDirectory() as temporary_seed_directory:
+    current_seed_path = Path(temporary_seed_directory).resolve() / 'seed.json'
+    current_seed_bundle = AssetLedgerSource(Path.cwd()).build_ledger_bundle()
+    current_seed_path.write_text(json.dumps(current_seed_bundle, ensure_ascii=False), encoding='utf-8')
+    subprocess.run(
+        [sys.executable, '-m', 'unittest', '-v',
+         'asset_service.test_api.AssetServiceApiTests.test_current_ledger_seed_export_roundtrip'],
+        env=dict(os.environ, ASSET_TEST_SEED_FILE=str(current_seed_path)),
+        check=True,
+    )
+PYTHON
+```
+
+[맵 저장](integration_cases/save_map_changes.py)과 [재시작 복구](integration_cases/recover_map_changes.py)는 같은 임시 원장을 이어서 사용한다. `asset_service.test_api.AssetServiceApiTests.test_public_map_editor_save_with_automatic_ledger`로 두 단계를 함께 실행한다. 하위 프로세스에서 단언문을 실행해야 하므로 `PYTHONOPTIMIZE`는 설정하지 않는다. [전투필드 발행](integration_cases/publish_battlefield_changes.py)과 [MCP 영수증 조회](integration_cases/check_map_receipt.py)에도 같은 조건이 적용된다.
