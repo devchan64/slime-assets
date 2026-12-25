@@ -56,3 +56,14 @@ class RegistrationReaderTests(TestCase):
                 manifest = dict(actors={}, tables={'asset_registrations': descriptor})
                 with self.subTest(raw=raw), self.assertRaisesRegex(ValueError, name):
                     read_rows(root, manifest, include_sources=True)
+
+    def test_invalid_references_identify_registration(self):
+        from asset_service.registrations import expand_entries
+
+        key = ('tree', 'main')
+        tables = dict(image_versions={}, sprite_sheet_versions={}, effect_assets={})
+        for reference in (dict(sheet='ab'), dict(sheet=[[], 'main']), dict(effect='missing'),
+                          dict(image='original'), dict(effect='a', sheet=['a', 'main'])):
+            rows = {key: [*key, 'entries.yaml', dict(source={}, **reference)]}
+            with self.subTest(reference=reference), self.assertRaisesRegex(ValueError, 'tree'):
+                expand_entries(rows, tables)

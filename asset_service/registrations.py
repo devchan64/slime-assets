@@ -13,6 +13,13 @@ from asset_service.ledger_yaml import (
     LEDGER_MANIFEST_NAME, collect_ledger_file_hashes, is_ledger_digest, dump_yaml, load_yaml, read_verified_manifest,
 )
 
+IMAGE_REFERENCE = 'image'
+SHEET_REFERENCE = 'sheet'
+EFFECT_REFERENCE = 'effect'
+REFERENCE_FIELDS = frozenset((IMAGE_REFERENCE, SHEET_REFERENCE, EFFECT_REFERENCE))
+ENTRY_FIELD_ORDER = ('managementId', 'version', 'path', 'name', 'width', 'height', 'sha256', 'source')
+
+
 TABLE = 'asset_registrations'
 SPRITE_PROFILE_TABLE = 'sprite_profiles'
 MAP_DOCUMENT_TABLE = 'map_documents'
@@ -273,17 +280,17 @@ def split_entries(entries, tables):
         if image:
             if image[2:4] != [path, entry['sha256']] or ('width' in entry and image[4:6] != [entry['width'], entry['height']]):
                 raise ValueError('불변 이미지 등록 충돌 ' + path)
-            data['image'] = IMAGE_WITH_DIMENSIONS if 'width' in data else ORIGINAL_IMAGE_REFERENCE
+            data[IMAGE_REFERENCE] = IMAGE_WITH_DIMENSIONS if 'width' in data else ORIGINAL_IMAGE_REFERENCE
             for field in ('path','sha256','width','height'):
                 data.pop(field, None)
         elif (path, entry['sha256']) in sheets:
-            data['sheet'] = sheets[path, entry['sha256']]
+            data[SHEET_REFERENCE] = sheets[path, entry['sha256']]
             del data['path'], data['sha256']
         elif path in effects:
             # 여러 이펙트가 같은 시트를 참조해도 SELECT 순서로 소유자가 바뀌지 않게 한다.
             existing = tables.get(TABLE, {}).get(key)
-            previous = existing[3].get('effect') if existing else None
-            data['effect'] = previous if previous in effects[path] else min(effects[path])
+            previous = existing[3].get(EFFECT_REFERENCE) if existing else None
+            data[EFFECT_REFERENCE] = previous if previous in effects[path] else min(effects[path])
             del data['path'], data['sha256']
         elif path.endswith(ANIMATION_DOCUMENT_SUFFIX) and not is_retired_registration(entry):
             raise ValueError('시트 또는 이펙트 참조 누락 ' + path)
@@ -305,24 +312,57 @@ def image_history_key(key, source):
     return key[0], image_version
 
 
-def expand_entries(rows, tables):
+def registration_source_row(tables: dict, table: str, key: tuple):
+    key_size, columns = REGISTRATION_SOURCE_LAYOUTS[table]
+    if len(key) != key_size or not all(isinstance(part, str) and part for part in key):
+        raise ValueError(f'{table} 참조 키 오류')
+    row = tables.get(table, {}).get(key)
+    if not isinstance(row, (list, tuple)) or len(row) != len(columns.split()):
+        raise ValueError(f'{table} 참조 행 누락 또는 형식 오류: {key}')
+    return row
+
+
+def restore_registration_reference(key: tuple, data: dict, tables: dict) -> None:
+    """등록 항목 사본에 원본 경로와 해시를 복원한다. 직접 등록한 파일은 그대로 둔다."""
     from asset_service.animation_projection import effect_bytes
+
+    references = REFERENCE_FIELDS.intersection(data)
+    if not references:
+        return
+    if len(references) != 1 or not isinstance(data.get('source'), dict):
+        raise ValueError('등록 출처 또는 참조 종류 오류')
+    if IMAGE_REFERENCE in references:
+        mode = data.pop(IMAGE_REFERENCE)
+        if mode not in (IMAGE_WITH_DIMENSIONS, ORIGINAL_IMAGE_REFERENCE):
+            raise ValueError('이미지 참조 형식 오류')
+        image = registration_source_row(tables, IMAGE_VERSION_TABLE, image_history_key(key, data['source']))
+        data.update(path=image[2], sha256=image[3])
+        if mode == IMAGE_WITH_DIMENSIONS:
+            data.update(width=image[4], height=image[5])
+    elif SHEET_REFERENCE in references:
+        sheet_key = data.pop(SHEET_REFERENCE)
+        if not isinstance(sheet_key, (list, tuple)):
+            raise ValueError('시트 참조 형식 오류')
+        sheet = registration_source_row(tables, SPRITE_SHEET_TABLE, tuple(sheet_key))
+        data.update(path=sheet[4], sha256=sheet[6])
+    else:
+        effect = registration_source_row(tables, EFFECT_ASSET_TABLE, (data.pop(EFFECT_REFERENCE),))[1]
+        if (not isinstance(effect, dict) or not isinstance(effect.get('animation'), str)
+                or not isinstance(effect.get('animationData'), dict)):
+            raise ValueError('이펙트 애니메이션 누락 또는 형식 오류')
+        data.update(path=effect['animation'], sha256=sha256(effect_bytes(effect['animationData'])).hexdigest())
+
+
+def expand_entries(rows, tables):
     entries = []
     for key, (management_id, version, owner, attributes) in sorted(rows.items()):
         data = dict(attributes, managementId=management_id, version=version)
-        if 'image' in data:
-            image = tables[IMAGE_VERSION_TABLE][image_history_key(key, data['source'])]
-            data.update(path=image[2], sha256=image[3])
-            if data.pop('image') == IMAGE_WITH_DIMENSIONS:
-                data.update(width=image[4], height=image[5])
-        elif 'sheet' in data:
-            sheet = tables[SPRITE_SHEET_TABLE][tuple(data.pop('sheet'))]
-            data.update(path=sheet[4], sha256=sheet[6])
-        elif 'effect' in data:
-            effect = tables[EFFECT_ASSET_TABLE][(data.pop('effect'),)][1]
-            data.update(path=effect['animation'], sha256=sha256(effect_bytes(effect['animationData'])).hexdigest())
-        order = ('managementId', 'version', 'path', 'name', 'width', 'height', 'sha256', 'source')
-        entries.append({field:data[field] for field in (*order, *sorted(data.keys() - set(order))) if field in data})
+        try:
+            restore_registration_reference(key, data, tables)
+        except ValueError as error:
+            raise ValueError(f'{owner} 등록 참조 오류 ({management_id}, {version}): {error}') from error
+        extra_fields = sorted(data.keys() - set(ENTRY_FIELD_ORDER))
+        entries.append({field: data[field] for field in (*ENTRY_FIELD_ORDER, *extra_fields) if field in data})
     return validate_entries(entries, allow_legacy_story_paths=True)
 
 
