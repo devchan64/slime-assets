@@ -5,7 +5,8 @@ import json
 import subprocess
 from pathlib import Path
 
-from asset_service.ledger_yaml import ASSET_MANIFEST_PATH, LedgerLoader, load_yaml
+from asset_service.ledger_yaml import LEDGER_DIRECTORY, ASSET_MANIFEST_PATH, LedgerLoader, load_yaml
+from asset_service.registrations import EFFECT_SPRITE_PREFIX, EFFECT_LEDGER_PATH
 from asset_service.content_asset_seed import BillboardSeedBundle
 from asset_service.content_map_documents import (
     SHARED_PROPERTY_DOCUMENT,
@@ -15,6 +16,29 @@ from asset_service.content_map_documents import (
 
 # 기존 호출부가 YAML 로더 이름으로 직접 참조하는 공개 별칭이다.
 LedgerUniqueLoader = LedgerLoader
+
+
+EFFECT_CATEGORY = 'effects'
+EFFECT_CATALOG_PATH = EFFECT_SPRITE_PREFIX + 'catalog.yaml'
+EFFECT_TABLE_PATH = f'{LEDGER_DIRECTORY}/{EFFECT_LEDGER_PATH}'
+
+
+def index_effect_documents(table: dict) -> dict[str, dict]:
+    """중복 행을 덮어쓰면 다른 애니메이션을 가져올 수 있어 색인 생성 중에 거부한다."""
+    rows = table.get('rows')
+    if not isinstance(rows, list):
+        raise ValueError('이펙트 원장 행 목록 오류')
+    documents = {}
+    for row in rows:
+        if not isinstance(row, list) or len(row) != 2:
+            raise ValueError('이펙트 원장 행 형식 오류')
+        asset_id, document = row
+        if not isinstance(asset_id, str) or not asset_id or not isinstance(document, dict):
+            raise ValueError('이펙트 원장 ID·문서 오류')
+        if asset_id in documents:
+            raise ValueError(f'이펙트 원장 ID 중복: {asset_id}')
+        documents[asset_id] = document
+    return documents
 
 
 class AssetLedgerSource:
@@ -209,26 +233,33 @@ class AssetLedgerSource:
         return current_map_documents
 
     def read_effect_records(current_ledger_source):
-        current_effect_document = current_ledger_source.read_ledger_document(
-            'assets/sprites/effects/catalog.yaml'
-        )
+        """이펙트 테이블이 없는 이전 원장은 카탈로그만 반환한다."""
+        catalog = current_ledger_source.read_ledger_document(EFFECT_CATALOG_PATH)
+        effects = catalog.get('effects')
         if (
-            set(current_effect_document) != {'schema_version', 'category', 'name', 'effects'}
-            or current_effect_document['schema_version'] != 1
-            or current_effect_document['category'] != 'effects'
+            set(catalog) != {'schema_version', 'category', 'name', 'effects'}
+            or catalog['schema_version'] != 1
+            or catalog['category'] != EFFECT_CATEGORY
+            or not isinstance(effects, list)
+            or not all(isinstance(effect, dict) and isinstance(effect.get('id'), str) for effect in effects)
         ):
             raise ValueError('이펙트 카탈로그 형식 오류')
-        if 'ledger/effect_assets.yaml' in current_ledger_source.current_tracked_paths:
-            effect_rows = dict(
-                current_ledger_source.read_ledger_document('ledger/effect_assets.yaml')['rows']
-            )
-            for effect in current_effect_document['effects']:
-                if 'animation' in effect:
-                    source = effect_rows[effect['id']]
-                    if source['animation'] != effect['animation']:
-                        raise ValueError('이펙트 애니메이션 참조 불일치')
-                    effect['animationData'] = source['animationData']
-        return current_effect_document['effects']
+        if EFFECT_TABLE_PATH not in current_ledger_source.current_tracked_paths:
+            return effects
+        documents = index_effect_documents(current_ledger_source.read_ledger_document(EFFECT_TABLE_PATH))
+        for effect in effects:
+            if 'animation' not in effect:
+                continue
+            asset_id = effect['id']
+            source = documents.get(asset_id)
+            if (
+                not source
+                or source.get('animation') != effect['animation']
+                or not isinstance(source.get('animationData'), dict)
+            ):
+                raise ValueError(f'이펙트 애니메이션 참조 불일치: {asset_id}')
+            effect['animationData'] = source['animationData']
+        return effects
 
     def build_ledger_bundle(current_ledger_source):
         current_catalog_index = current_ledger_source.read_ledger_document('assets/billboards/catalog.yaml')
