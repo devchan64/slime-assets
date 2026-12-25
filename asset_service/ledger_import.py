@@ -1,4 +1,5 @@
 """Git에서 검증한 테이블과 마지막 공유 상태, 로컬 DB를 기본키별로 비교한다."""
+
 from hashlib import new as new_digest
 from pathlib import Path
 import json
@@ -9,16 +10,48 @@ from psycopg import sql
 from psycopg.types.json import Jsonb
 
 from asset_service.content_asset_seed import ContentImageSeed
-from asset_service.registrations import ANIMATION_DOCUMENT_SUFFIX, EFFECT_SPRITE_PREFIX, image_history_key, is_retired_registration
-from asset_service.ledger_publisher import ledger_file_hashes, lock_asset_ledger, verify_ledger_tree, dev_ledger_enabled
+from asset_service.registrations import (
+    RETIRED_REGISTRATION_STATUS,
+    IMAGE_VERSION_TABLE,
+    TABLE,
+    SPRITE_SHEET_TABLE,
+    ANIMATION_DOCUMENT_SUFFIX,
+    EFFECT_SPRITE_PREFIX,
+    image_history_key,
+    is_retired_registration,
+)
+from asset_service.ledger_publisher import (
+    ledger_file_hashes,
+    lock_asset_ledger,
+    verify_ledger_tree,
+    dev_ledger_enabled,
+)
 from asset_service.table_ledger import (
-    MAP_TABLE_NAMES, load_map_tables, ACTOR_TABLE_NAMES, load_actor_tables, IMMUTABLE_TABLE_NAMES, LEDGER_MANIFEST_NAME, PUBLIC_TABLE_LAYOUTS,
-    encode_ledger_value, hash_ledger_bytes, load_ledger_table, read_ledger_manifest,
-    read_public_table, resolve_ledger_path,
+    MAP_TABLE_NAMES,
+    load_map_tables,
+    ACTOR_TABLE_NAMES,
+    load_actor_tables,
+    IMMUTABLE_TABLE_NAMES,
+    LEDGER_MANIFEST_NAME,
+    PUBLIC_TABLE_LAYOUTS,
+    encode_ledger_value,
+    hash_ledger_bytes,
+    load_ledger_table,
+    read_ledger_manifest,
+    read_public_table,
+    resolve_ledger_path,
 )
 
-JSON_TABLE_COLUMNS = {'source_metadata','document', 'metadata', 'display_adjustments', 'document_metadata',
-                      'grid_formats', 'object_metadata', 'cell_value'}
+JSON_TABLE_COLUMNS = {
+    'source_metadata',
+    'document',
+    'metadata',
+    'display_adjustments',
+    'document_metadata',
+    'grid_formats',
+    'object_metadata',
+    'cell_value',
+}
 
 
 class LedgerMergeConflict(ValueError):
@@ -26,8 +59,12 @@ class LedgerMergeConflict(ValueError):
 
 
 def read_git_output(current_repository_root, *current_git_arguments):
-    return subprocess.run(['git', '-c', 'core.fsmonitor=false', *current_git_arguments],
-                          cwd=current_repository_root, check=True, capture_output=True).stdout
+    return subprocess.run(
+        ['git', '-c', 'core.fsmonitor=false', *current_git_arguments],
+        cwd=current_repository_root,
+        check=True,
+        capture_output=True,
+    ).stdout
 
 
 def read_git_commit(current_repository_root):
@@ -35,26 +72,50 @@ def read_git_commit(current_repository_root):
 
 
 def verify_committed_files(current_repository_root, current_commit_id, current_file_hashes):
-    current_index_changes = read_git_output(current_repository_root,'diff','--cached','--no-renames','--name-only',
-                                             '-z',current_commit_id,'--','ledger','assets')
+    current_index_changes = read_git_output(
+        current_repository_root,
+        'diff',
+        '--cached',
+        '--no-renames',
+        '--name-only',
+        '-z',
+        current_commit_id,
+        '--',
+        'ledger',
+        'assets',
+    )
     for current_index_path in current_index_changes.decode().split('\0'):
         if current_index_path.startswith('ledger/') or current_index_path in current_file_hashes:
-            raise LedgerMergeConflict('스테이징된 변경을 먼저 보존하세요. '+current_index_path)
+            raise LedgerMergeConflict('스테이징된 변경을 먼저 보존하세요. ' + current_index_path)
     current_git_files = {}
-    for current_tree_item in read_git_output(current_repository_root, 'ls-tree', '-rz', current_commit_id, '--', 'ledger', 'assets').split(b'\0'):
+    for current_tree_item in read_git_output(
+        current_repository_root, 'ls-tree', '-rz', current_commit_id, '--', 'ledger', 'assets'
+    ).split(b'\0'):
         if current_tree_item:
             current_file_header, current_path_name = current_tree_item.split(b'\t', 1)
             current_file_mode, current_object_type, current_object_id = current_file_header.decode().split()
             if current_file_mode in ('100644', '100755') and current_object_type == 'blob':
                 current_git_files[current_path_name.decode()] = current_object_id
-    if {current_file_name for current_file_name in current_git_files if current_file_name.startswith('ledger/')} != {
-            current_file_name for current_file_name in current_file_hashes if current_file_name.startswith('ledger/')}:
+    if {
+        current_file_name
+        for current_file_name in current_git_files
+        if current_file_name.startswith('ledger/')
+    } != {
+        current_file_name
+        for current_file_name in current_file_hashes
+        if current_file_name.startswith('ledger/')
+    }:
         raise LedgerMergeConflict('커밋의 테이블 파일 목록이 현재 원장과 다릅니다.')
     for current_file_name, current_expected_hash in current_file_hashes.items():
         current_file_bytes = resolve_ledger_path(current_repository_root, current_file_name).read_bytes()
-        current_object_hash = new_digest('sha1' if len(current_commit_id) == 40 else 'sha256',
-            b'blob %d\0' % len(current_file_bytes) + current_file_bytes).hexdigest()
-        if current_git_files.get(current_file_name) != current_object_hash or hash_ledger_bytes(current_file_bytes) != current_expected_hash:
+        current_object_hash = new_digest(
+            'sha1' if len(current_commit_id) == 40 else 'sha256',
+            b'blob %d\0' % len(current_file_bytes) + current_file_bytes,
+        ).hexdigest()
+        if (
+            current_git_files.get(current_file_name) != current_object_hash
+            or hash_ledger_bytes(current_file_bytes) != current_expected_hash
+        ):
             raise LedgerMergeConflict('미커밋 변경 또는 원본 해시 불일치 ' + current_file_name)
     if read_git_commit(current_repository_root) != current_commit_id:
         raise LedgerMergeConflict('동기화 중 Git 커밋이 바뀌었습니다.')
@@ -66,16 +127,27 @@ def verify_worktree_files(current_repository_root, current_commit_id, current_fi
         raise LedgerMergeConflict('동기화 중 Git 커밋이 바뀌었습니다.')
     for current_file_name, current_expected_hash in current_file_hashes.items():
         current_file_path = resolve_ledger_path(current_repository_root, current_file_name)
-        if not current_file_path.is_file() or hash_ledger_bytes(current_file_path.read_bytes()) != current_expected_hash:
-            raise LedgerMergeConflict('동기화 중 원본이 변경되었거나 해시가 일치하지 않습니다. ' + current_file_name)
+        if (
+            not current_file_path.is_file()
+            or hash_ledger_bytes(current_file_path.read_bytes()) != current_expected_hash
+        ):
+            raise LedgerMergeConflict(
+                '동기화 중 원본이 변경되었거나 해시가 일치하지 않습니다. ' + current_file_name
+            )
 
 
 def resolve_version_source(current_repository_root, current_source_path, current_source_hash):
-    current_source_file = resolve_ledger_path(current_repository_root,current_source_path)
-    if current_source_file.is_file() and hash_ledger_bytes(current_source_file.read_bytes())==current_source_hash:
+    current_source_file = resolve_ledger_path(current_repository_root, current_source_path)
+    if (
+        current_source_file.is_file()
+        and hash_ledger_bytes(current_source_file.read_bytes()) == current_source_hash
+    ):
         return current_source_path
-    current_archive_name = 'assets/versions/'+current_source_hash+Path(current_source_path).suffix
-    if hash_ledger_bytes(resolve_ledger_path(current_repository_root,current_archive_name).read_bytes())!=current_source_hash:
+    current_archive_name = 'assets/versions/' + current_source_hash + Path(current_source_path).suffix
+    if (
+        hash_ledger_bytes(resolve_ledger_path(current_repository_root, current_archive_name).read_bytes())
+        != current_source_hash
+    ):
         raise ValueError('불변 원본 해시 불일치 ' + current_source_path)
     return current_archive_name
 
@@ -102,92 +174,170 @@ def retired_sprite_images(tables):
     return (candidates & retired_images) - required
 
 
-def collect_source_hashes(current_repository_root, current_table_records, *, pending_publish=False):
+ORIGINAL_BILLBOARD_VERSION = 'v1'
+LEGACY_BILLBOARD_VERSION = 'v2'
+BILLBOARD_SOURCE_DIRECTORY = 'assets/billboards/'
+SPRITE_METADATA_PREFIXES = (
+    'assets/characters/',
+    'assets/sprites/monsters/registered/',
+    'assets/sprites/monsters/standing-v1/',
+)
+PNG_FILE_SIGNATURE = b'\x89PNG\r\n\x1a\n'
+PNG_DIMENSION_HEADER_SIZE = 24
+
+
+def collect_billboard_aliases(images, registered):
+    # 폐기된 경로의 불변 행은 유지하고 등록된 동일 원본만 검증한다.
+    billboard_aliases = {}
+    for active_key, source in registered.items():
+        # 교체 후에도 최초 v1 원본이 보존하는 v2 이전 경로를 해석한다.
+        if 'billboardImageVersion' in source:
+            original_image_key = (active_key[0], ORIGINAL_BILLBOARD_VERSION)
+            original_image_row = images.get(original_image_key)
+            for previous_registration in source.get('previousRegistrations', []):
+                if (
+                    original_image_row
+                    and previous_registration.get('managementId') == active_key[0]
+                    and previous_registration.get('version') == ORIGINAL_BILLBOARD_VERSION
+                    and previous_registration.get('path') == original_image_row[2]
+                    and previous_registration.get('sha256') == original_image_row[3]
+                ):
+                    active_key = original_image_key
+                    source = previous_registration['source']
+                    break
+        previous = source.get('previous_image_path')
+        if previous and source.get('lifecycle_status') != RETIRED_REGISTRATION_STATUS:
+            active = images[active_key]
+            if (
+                not active[2].startswith(BILLBOARD_SOURCE_DIRECTORY)
+                or active[1] != ORIGINAL_BILLBOARD_VERSION
+                or not active[2].endswith('-v1.png')
+                or previous != active[2].removesuffix('-v1.png') + '-v2.png'
+            ):
+                raise ValueError('빌보드 이전 원본 경로 오류')
+            billboard_aliases[previous] = active
+    return billboard_aliases
+
+
+def collect_image_hashes(current_repository_root, current_table_records, *, pending_publish):
     # 같은 관리 ID와 경로의 이전 버전은 메타데이터만 보존한다.
-    images = current_table_records['image_versions']
+    images = current_table_records[IMAGE_VERSION_TABLE]
     registered = {}
-    for key, row in current_table_records.get('asset_registrations', {}).items():
+    for key, row in current_table_records.get(TABLE, {}).items():
         if 'image' in row[3]:
             source = row[3]['source']
             image_key = image_history_key(key, source)
             if image_key in images:
                 registered[image_key] = source
     active_paths = {(key[0], images[key][2]) for key in registered}
-    # 폐기된 경로의 불변 행은 유지하고 등록된 동일 원본만 검증한다.
-    billboard_aliases = {}
-    for active_key, source in registered.items():
-        # 교체 후에도 최초 v1 원본이 보존하는 v2 이전 경로를 해석한다.
-        if 'billboardImageVersion' in source:
-            original_image_key = (active_key[0], 'v1')
-            original_image_row = images.get(original_image_key)
-            for previous_registration in source.get('previousRegistrations', []):
-                if (original_image_row and previous_registration.get('managementId') == active_key[0]
-                        and previous_registration.get('version') == 'v1'
-                        and previous_registration.get('path') == original_image_row[2]
-                        and previous_registration.get('sha256') == original_image_row[3]):
-                    active_key = original_image_key
-                    source = previous_registration['source']
-                    break
-        previous = source.get('previous_image_path')
-        if previous and source.get('lifecycle_status') != 'retired':
-            active = images[active_key]
-            if (not active[2].startswith('assets/billboards/') or active[1] != 'v1'
-                    or not active[2].endswith('-v1.png') or previous != active[2].removesuffix('-v1.png') + '-v2.png'):
-                raise ValueError('빌보드 이전 원본 경로 오류')
-            billboard_aliases[previous] = active
+    billboard_aliases = collect_billboard_aliases(images, registered)
     current_source_hashes = {}
     retired = retired_sprite_images(current_table_records)
     for key, current_image_record in images.items():
         if key in retired:
             continue
-        current_image_seed = ContentImageSeed.model_validate(dict(zip(
-            ('imageId','version','path','sha256','width','height','publishedPath'), current_image_record, strict=True)))
+        current_image_seed = ContentImageSeed.model_validate(
+            dict(
+                zip(
+                    ('imageId', 'version', 'path', 'sha256', 'width', 'height', 'publishedPath'),
+                    current_image_record,
+                    strict=True,
+                )
+            )
+        )
         if key not in registered and (current_image_seed.imageId, current_image_seed.path) in active_paths:
             continue
         current_version_source = current_image_seed.path
         alias = billboard_aliases.get(current_version_source)
-        if key not in registered and key[1] == 'v2' and alias and alias[3:6] == current_image_record[3:6]:
+        if (
+            key not in registered
+            and key[1] == LEGACY_BILLBOARD_VERSION
+            and alias
+            and alias[3:6] == current_image_record[3:6]
+        ):
             current_version_source = alias[2]
         if pending_publish:
-            current_version_source = resolve_version_source(current_repository_root, current_version_source, current_image_seed.sha256)
-        elif hash_ledger_bytes(resolve_ledger_path(current_repository_root, current_version_source).read_bytes()) != current_image_seed.sha256:
+            current_version_source = resolve_version_source(
+                current_repository_root, current_version_source, current_image_seed.sha256
+            )
+        elif (
+            hash_ledger_bytes(
+                resolve_ledger_path(current_repository_root, current_version_source).read_bytes()
+            )
+            != current_image_seed.sha256
+        ):
             raise ValueError('등록 이미지 해시 불일치 ' + current_version_source)
         current_image_path = resolve_ledger_path(current_repository_root, current_version_source)
         with current_image_path.open('rb') as current_image_file:
-            current_png_header = current_image_file.read(24)
-        if current_png_header[:8] != b'\x89PNG\r\n\x1a\n' or struct.unpack('>II',current_png_header[16:24]) != (current_image_seed.width, current_image_seed.height):
+            current_png_header = current_image_file.read(PNG_DIMENSION_HEADER_SIZE)
+        if (
+            len(current_png_header) != PNG_DIMENSION_HEADER_SIZE
+            or not current_png_header.startswith(PNG_FILE_SIGNATURE)
+            or struct.unpack('>II', current_png_header[16:24])
+            != (current_image_seed.width, current_image_seed.height)
+        ):
             raise ValueError('이미지 규격 불일치 ' + current_image_seed.path)
-        if current_source_hashes.setdefault(current_version_source, current_image_seed.sha256) != current_image_seed.sha256:
+        if (
+            current_source_hashes.setdefault(current_version_source, current_image_seed.sha256)
+            != current_image_seed.sha256
+        ):
             raise ValueError('이미지 불변 버전 경로 충돌')
-    for current_sheet_record in current_table_records['sprite_sheet_versions'].values():
+    return current_source_hashes
+
+
+def validate_sprite_metadata_paths(current_table_records):
+    for current_sheet_record in current_table_records[SPRITE_SHEET_TABLE].values():
         current_asset_path = current_sheet_record[4]
-        if not current_asset_path.startswith(('assets/characters/', 'assets/sprites/monsters/registered/', 'assets/sprites/monsters/standing-v1/')):
+        if not current_asset_path.startswith(SPRITE_METADATA_PREFIXES):
             raise ValueError('스프라이트 메타데이터 경로 오류')
-        if '..' in current_asset_path.split('/') or not current_asset_path.endswith(ANIMATION_DOCUMENT_SUFFIX):
+        if '..' in current_asset_path.split('/') or not current_asset_path.endswith(
+            ANIMATION_DOCUMENT_SUFFIX
+        ):
             raise ValueError('애니메이션 논리 경로 오류')
+
+
+def collect_source_hashes(current_repository_root, current_table_records, *, pending_publish=False):
+    current_source_hashes = collect_image_hashes(
+        current_repository_root, current_table_records, pending_publish=pending_publish
+    )
+    validate_sprite_metadata_paths(current_table_records)
     if current_table_records.get('effect_assets'):
-        from asset_service.registrations import TABLE, expand_entries
+        from asset_service.registrations import expand_entries
+
         current_registry_entries = expand_entries(current_table_records[TABLE], current_table_records)
         for current_asset_id, current_document_record in current_table_records['effect_assets'].values():
-            for current_path_field in ('image','animation'):
+            for current_path_field in ('image', 'animation'):
                 if current_path_field not in current_document_record:
                     continue
                 current_asset_path = current_document_record[current_path_field]
                 if not current_asset_path.startswith(EFFECT_SPRITE_PREFIX):
                     raise ValueError('이펙트 경로 오류')
-                current_source_hash, = [current_registry_entry['sha256'] for current_registry_entry in current_registry_entries
-                    if current_registry_entry['path']==current_asset_path]
+                (current_source_hash,) = [
+                    current_registry_entry['sha256']
+                    for current_registry_entry in current_registry_entries
+                    if current_registry_entry['path'] == current_asset_path
+                ]
                 if current_path_field == 'animation':
                     from asset_service.animation_projection import effect_bytes
-                    if hash_ledger_bytes(effect_bytes(current_document_record['animationData'])) != current_source_hash:
+
+                    if (
+                        hash_ledger_bytes(effect_bytes(current_document_record['animationData']))
+                        != current_source_hash
+                    ):
                         raise ValueError('이펙트 애니메이션 해시 불일치')
                     continue
-                if hash_ledger_bytes(resolve_ledger_path(current_repository_root,current_asset_path).read_bytes())!=current_source_hash:
+                if (
+                    hash_ledger_bytes(
+                        resolve_ledger_path(current_repository_root, current_asset_path).read_bytes()
+                    )
+                    != current_source_hash
+                ):
                     raise ValueError('이펙트 원본 해시 불일치 ' + current_asset_id)
                 current_source_hashes[current_asset_path] = current_source_hash
-    if 'asset_registrations' in current_table_records:
+    if TABLE in current_table_records:
         from asset_service.registrations import expand_entries
-        for entry in expand_entries(current_table_records['asset_registrations'], current_table_records):
+
+        for entry in expand_entries(current_table_records[TABLE], current_table_records):
             if is_retired_registration(entry) or entry['path'].endswith(ANIMATION_DOCUMENT_SUFFIX):
                 continue
             current_source_hashes[entry['path']] = entry['sha256']

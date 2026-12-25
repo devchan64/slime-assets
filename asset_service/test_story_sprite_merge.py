@@ -117,6 +117,22 @@ class StorySpriteMergeTests(unittest.TestCase):
         tables['sprite_sheet_versions']['other', 'v1'] = ['other', 'v1', *image]
         self.assertFalse(retired_sprite_images(tables))
 
+    def test_short_png_header_reports_image_path(self):
+        from hashlib import sha256
+        from asset_service.ledger_import import collect_source_hashes
+
+        header = b'\x89PNG\r\n\x1a\n'
+        path = 'assets/billboards/tree-v1.png'
+        key = ('image.scenery.tree-v1', 'v1')
+        row = [*key, path, sha256(header).hexdigest(), 8, 8, '/registered-assets/' + path]
+        tables = {'image_versions': {key: row}, 'sprite_sheet_versions': {}}
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / path).parent.mkdir(parents=True)
+            (root / path).write_bytes(header)
+            with self.assertRaisesRegex(ValueError, '이미지 규격 불일치 ' + path):
+                collect_source_hashes(root, tables)
+
     def test_billboard_history_requires_explicit_identical_source(self):
         from hashlib import sha256
         from struct import pack
