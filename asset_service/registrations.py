@@ -18,7 +18,9 @@ RETIRED_REGISTRATION_STATUS = 'retired'
 IMAGE_WITH_DIMENSIONS = 'dimensions'
 ORIGINAL_IMAGE_REFERENCE = 'original'
 CATALOG = re.compile(r'catalog/[a-z][a-z0-9_-]*\.yaml')
-SECTION = b'registrations:\n'
+REGISTRATION_SECTION_NAME = 'registrations'
+REGISTRATION_KEY_FIELDS = ('managementId', 'version')
+SECTION = (REGISTRATION_SECTION_NAME + ':\n').encode()
 REQUIRED = {'managementId', 'version', 'path', 'sha256', 'source'}
 OPTIONAL = {'frontend_path', 'name', 'width', 'height', 'license'}
 
@@ -282,7 +284,25 @@ def sections(rows):
     owners = defaultdict(list)
     for key, (identifier, version, owner, data) in sorted(rows.items()):
         owners[owner].append(dict(managementId=identifier, version=version, **data))
-    return {name: dump_yaml({'registrations': entries}) for name, entries in owners.items()}
+    return {name: dump_yaml({REGISTRATION_SECTION_NAME: entries}) for name, entries in owners.items()}
+
+
+def read_registration_section(owner_path, appendix):
+    """YAML 별칭은 같은 객체를 공유하므로 원본을 변경하지 않고 키와 본문을 분리한다."""
+    section = load_yaml(appendix)
+    if not isinstance(section, dict) or section.keys() != {REGISTRATION_SECTION_NAME}:
+        raise ValueError('등록 원장 구조 오류 ' + owner_path)
+    entries = section[REGISTRATION_SECTION_NAME]
+    if not isinstance(entries, list):
+        raise ValueError('등록 원장 구조 오류 ' + owner_path)
+    for index, entry in enumerate(entries, start=1):
+        if not isinstance(entry, dict) or any(
+            not isinstance(entry.get(field), str) or not entry[field] for field in REGISTRATION_KEY_FIELDS
+        ):
+            raise ValueError(f'등록 키 형식 오류 {owner_path} 항목 {index}')
+        key = tuple(entry[field] for field in REGISTRATION_KEY_FIELDS)
+        data = {field: value for field, value in entry.items() if field not in REGISTRATION_KEY_FIELDS}
+        yield key, data
 
 
 def read_rows(root, manifest, include_sources=False):
@@ -312,11 +332,7 @@ def read_rows(root, manifest, include_sources=False):
                     sources[table][key] = row
         if not appendix:
             continue
-        section = load_yaml(appendix)
-        if set(section) != {'registrations'} or not isinstance(section['registrations'], list):
-            raise ValueError('등록 원장 구조 오류')
-        for data in section['registrations']:
-            key = data.pop('managementId'), data.pop('version')
+        for key, data in read_registration_section(name, appendix):
             if key in rows:
                 raise ValueError('등록 키 중복')
             rows[key] = [*key, name, data]

@@ -1,0 +1,28 @@
+"""소유 파일의 등록 항목이 잘못되면 등록부를 구성하기 전에 거부한다."""
+from hashlib import sha256
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest import TestCase
+
+from asset_service.registrations import read_rows
+
+
+class RegistrationReaderTests(TestCase):
+    def read_test_appendix(self, raw):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            name = 'entries.yaml'
+            (root / name).write_bytes(raw)
+            descriptor = {'files': {name: sha256(raw).hexdigest()}, 'count': 0, 'sha256': sha256().hexdigest()}
+            manifest = {'actors': {}, 'tables': {'asset_registrations': descriptor}}
+            return read_rows(root, manifest)
+
+    def test_invalid_registration_identity_reports_owner(self):
+        for entry in ('null', '{}', '{managementId: a}', '{managementId: [], version: main}',
+                      '{managementId: a, version: 1}', '{managementId: a, version: ""}'):
+            with self.subTest(entry=entry), self.assertRaisesRegex(ValueError, 'entries.yaml'):
+                self.read_test_appendix(f'registrations:\n  - {entry}\n'.encode())
+
+    def test_yaml_alias_is_reported_as_duplicate(self):
+        with self.assertRaisesRegex(ValueError, '등록 키 중복'):
+            self.read_test_appendix(b'registrations:\n  - &item {managementId: a, version: main}\n  - *item\n')
