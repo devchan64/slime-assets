@@ -1,7 +1,8 @@
 """지형 발광·곤충·안개의 버전별 데이터 계약. 통행·점유 판정과 분리한다."""
 
-import math
 import re
+
+from asset_service.terrain_ambient import is_terrain_color
 
 TERRAIN_EFFECT_MAXIMUM_COUNT = 128
 TERRAIN_EFFECT_REQUIRED_FIELDS = {
@@ -67,22 +68,9 @@ def validate_terrain_effect_fields(current_effect_record, current_seen_identifie
         or current_effect_identifier in current_seen_identifiers
     ):
         raise ValueError('지형 이펙트 ID 형식·중복 오류')
-    current_seen_identifiers.add(current_effect_identifier)
-    if not isinstance(current_effect_record['color'], str) or not re.fullmatch(
-        r'#[0-9a-fA-F]{6}', current_effect_record['color']
-    ):
+    if not is_terrain_color(current_effect_record['color']):
         raise ValueError('지형 이펙트 색상은 #RRGGBB입니다.')
-    for current_field_name, (
-        current_minimum_value,
-        current_maximum_value,
-    ) in TERRAIN_EFFECT_NUMERIC_LIMITS.items():
-        current_field_value = current_effect_record[current_field_name]
-        if (
-            type(current_field_value) not in (int, float)
-            or not math.isfinite(current_field_value)
-            or not current_minimum_value <= current_field_value <= current_maximum_value
-        ):
-            raise ValueError('지형 이펙트 범위 오류: ' + current_field_name)
+    validate_effect_numeric_limits(current_effect_record)
     if current_effect_kind == TERRAIN_FOG_KIND and current_effect_record['radius'] < 2:
         raise ValueError('안개 반경은 2 이상이어야 합니다.')
     if type(current_effect_record['seed']) is not int:
@@ -91,6 +79,15 @@ def validate_terrain_effect_fields(current_effect_record, current_seen_identifie
         type(current_effect_record.get('count')) is not int or not 1 <= current_effect_record['count'] <= 24
     ):
         raise ValueError('나방 수는 1~24 정수입니다.')
+    current_seen_identifiers.add(current_effect_identifier)
+
+
+def validate_effect_numeric_limits(effect):
+    # 유한한 상·하한과 직접 비교하면 큰 정수도 실수 변환 없이 검사하고 NaN과 무한대도 거부한다.
+    for field, (minimum, maximum) in TERRAIN_EFFECT_NUMERIC_LIMITS.items():
+        value = effect[field]
+        if type(value) not in (int, float) or not minimum <= value <= maximum:
+            raise ValueError('지형 이펙트 범위 오류: ' + field)
 
 
 def validate_terrain_effect_position(

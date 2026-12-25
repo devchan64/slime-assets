@@ -1,10 +1,17 @@
-"""맵 지형·식생의 정적 색상 보정 계약."""
+"""맵 지형·식생과 이펙트에 사용하는 RGB 색상 계약."""
+
 import re
+
+TERRAIN_AMBIENT_FIELD = 'ambientTint'
+TERRAIN_RGB_PATTERN = re.compile(r'#[0-9a-fA-F]{6}')
+
+
+def is_terrain_color(value):
+    return isinstance(value, str) and TERRAIN_RGB_PATTERN.fullmatch(value) is not None
 
 
 def validate_terrain_ambient_tint(current_map_record):
-    if 'ambientTint' not in current_map_record:
-        return
-    current_ambient_color=current_map_record['ambientTint']
-    if not isinstance(current_ambient_color,str) or not re.fullmatch(r'#[0-9a-fA-F]{6}',current_ambient_color):
+    if TERRAIN_AMBIENT_FIELD in current_map_record and not is_terrain_color(
+        current_map_record[TERRAIN_AMBIENT_FIELD]
+    ):
         raise ValueError('ambientTint는 #RRGGBB 색상이어야 합니다.')

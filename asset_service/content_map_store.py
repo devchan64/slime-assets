@@ -22,7 +22,7 @@ from asset_service.content_map_documents import (
     FIELD_TILE_METADATA,
 )
 from asset_service.terrain_effects import validate_terrain_effect_records
-from asset_service.terrain_ambient import validate_terrain_ambient_tint
+from asset_service.terrain_ambient import TERRAIN_AMBIENT_FIELD, validate_terrain_ambient_tint
 from asset_service.terrain_bridges import validate_map_bridges
 
 MAP_RECEIPT_MISSING = 'not_found'
@@ -64,7 +64,7 @@ def validate_map_field_changes(
     ):
         current_optional_fields.add('groundOverrides')
     if current_document_path.startswith(TERRAIN_DOCUMENT_PREFIX):
-        current_optional_fields.update({'bridges', 'terrainEffects', 'ambientTint'})
+        current_optional_fields.update({'bridges', 'terrainEffects', TERRAIN_AMBIENT_FIELD})
         validate_map_bridges(current_document_record['data'])
     changed_field_names = set(current_document_record['data']) ^ set(current_before_record['data'])
     if (
