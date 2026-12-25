@@ -249,9 +249,14 @@ class RepositoryLedgerTests(unittest.TestCase):
                     self.assertEqual(previous[path]['version'], old_version)
                     self.assertEqual(previous[path]['managementId'], assets[path]['managementId'])
                     self.assertEqual(assets[path]['version'], 'v1')
-                self.assertEqual(previous[png]['sha256'], sha256((root / png).read_bytes()).hexdigest())
+                # 최적화로 같은 경로의 이미지가 교체되어도 이관 당시의 두 버전은 일치해야 한다.
+                images = {tuple(row[:2]): row for row in actor['image_versions']['rows']}
+                self.assertEqual(assets[png]['sha256'], sha256((root / png).read_bytes()).hexdigest())
                 prior, = (row for row in actor['sprite_sheet_versions']['rows']
                           if row[4] == meta and row[6] == previous[meta]['sha256'])
+                for sheet in (prior, migrated):
+                    image = images[tuple(sheet[2:4])]
+                    self.assertEqual(image[2:4], [png, previous[png]['sha256']])
                 for key, value in prior[5].items():
                     self.assertEqual(migrated[5][key], value)
                 original = json.loads(projections[meta][previous[meta]['sha256']])
