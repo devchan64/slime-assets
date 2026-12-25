@@ -10,7 +10,15 @@ from textwrap import indent
 from psycopg import sql
 from asset_service.registrations import CATALOG, TABLE, split_file, read_rows
 from asset_service.map_ledger import MAP_FILE_PATTERN, MAP_TABLE_NAMES, decode_map_files, encode_map_files
-from asset_service.ledger_yaml import dump_yaml, load_yaml, table_yaml, table_rows
+from asset_service.ledger_yaml import (
+    LEDGER_MANIFEST_NAME,
+    LEDGER_SCHEMA_VERSION,
+    load_manifest_document,
+    dump_yaml,
+    load_yaml,
+    table_yaml,
+    table_rows,
+)
 
 from asset_service.content_asset_contracts import BILLBOARD_PROPERTY_COLUMN_NAMES
 from asset_service.content_map_documents import validate_public_map_path
@@ -60,7 +68,6 @@ PUBLIC_TABLE_LAYOUTS = {
     ),
 }
 PALETTE_LEDGER_TABLE_NAMES = frozenset(('palette_versions', 'map_palette_documents'))
-LEDGER_SCHEMA_VERSION = 3
 ACTOR_TABLE_NAMES = frozenset(
     current_table_name
     for current_table_name in PUBLIC_TABLE_LAYOUTS
@@ -79,7 +86,6 @@ IMMUTABLE_TABLE_NAMES = {
     'sprite_markers',
     'palette_versions',
 }
-LEDGER_MANIFEST_NAME = 'manifest.yaml'
 PRIVATE_FIELD_PATTERN = re.compile(
     r'^(?:password|secret|token|api_?key|access_?token|changed_?by|editor_?email|internal_?prompt|draft|monster_?spawns?|mob_?spawns?|private|unpublished|credentials?|authorization|session_?id|player_?id|user_?id|account_?id|refresh_?token|private_?key|client_?secret|database_?url)$',
     re.I,
@@ -434,24 +440,13 @@ def validate_manifest_tables(current_table_descriptors):
 
 def read_ledger_manifest(current_ledger_root):
     current_manifest_bytes = resolve_ledger_path(current_ledger_root, LEDGER_MANIFEST_NAME).read_bytes()
-    current_manifest_record = load_yaml(current_manifest_bytes)
-    if (
-        not isinstance(current_manifest_record, dict)
-        or set(current_manifest_record) != {'actors', 'tables', 'generation', 'schemaVersion'}
-        or current_manifest_record['schemaVersion'] != LEDGER_SCHEMA_VERSION
-    ):
-        raise ValueError('원장 매니페스트 구조 오류')
+    current_manifest_record = load_manifest_document(current_manifest_bytes)
     current_table_descriptors = current_manifest_record['tables']
-    if isinstance(current_table_descriptors, dict):
-        for current_palette_table in sorted(PALETTE_LEDGER_TABLE_NAMES):
-            current_table_descriptors.setdefault(
-                current_palette_table, build_table_files(current_palette_table, {})[0]
-            )
-    if (
-        not isinstance(current_table_descriptors, dict)
-        or set(current_table_descriptors) != set(PUBLIC_TABLE_LAYOUTS)
-        or not isinstance(current_manifest_record['actors'], dict)
-    ):
+    for current_palette_table in sorted(PALETTE_LEDGER_TABLE_NAMES):
+        current_table_descriptors.setdefault(
+            current_palette_table, build_table_files(current_palette_table, {})[0]
+        )
+    if set(current_table_descriptors) != set(PUBLIC_TABLE_LAYOUTS):
         raise ValueError('공개 테이블 목록 오류')
     if not all(is_ledger_digest(value) for value in current_manifest_record['actors'].values()):
         raise ValueError('캐릭터 원장 해시 형식 오류')

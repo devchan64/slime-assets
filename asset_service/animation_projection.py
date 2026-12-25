@@ -72,17 +72,15 @@ def effect_bytes(data):
 
 def project_ledger(root):
     if __package__:
-        from .ledger_yaml import load_yaml
+        from .ledger_yaml import load_yaml, read_verified_manifest
     else:
         from runpy import run_path
         from pathlib import Path
-        load_yaml = run_path(str(Path(__file__).with_name('ledger_yaml.py')))['load_yaml']
-    manifest = load_yaml((root / 'manifest.yaml').read_bytes())
-    if not isinstance(manifest, dict) or set(manifest) != {'actors', 'generation', 'schemaVersion', 'tables'} or manifest['schemaVersion'] != 3:
-        raise ValueError('매니페스트 형식 오류')
-    payload = {k: v for k, v in manifest.items() if k != 'generation'}
-    if hashlib.sha256(canonical_animation(payload)).hexdigest() != manifest['generation']:
-        raise ValueError('매니페스트 해시 오류')
+        yaml_helpers = run_path(str(Path(__file__).with_name('ledger_yaml.py')))
+        load_yaml = yaml_helpers['load_yaml']
+        read_verified_manifest = yaml_helpers['read_verified_manifest']
+    manifest, _ = read_verified_manifest(root)
+
     def checked(name, digest):
         path = root / name
         if path.resolve() != path or not path.is_relative_to(root) or '..' in path.parts:

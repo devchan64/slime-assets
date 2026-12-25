@@ -29,3 +29,21 @@ class ManifestValidationTests(TestCase):
             (Path(directory) / LEDGER_MANIFEST_NAME).write_text(json.dumps(manifest), encoding='utf-8')
             with self.assertRaisesRegex(ValueError, '원장 테이블 설명 오류'):
                 read_ledger_manifest(directory)
+
+    def test_readers_reject_invalid_manifest_before_loading_tables(self):
+        from asset_service.animation_projection import project_ledger
+        from asset_service.registrations import read_catalog
+
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            ledger = root / 'ledger'
+            ledger.mkdir()
+            for raw in (b'[]', b'{}', b'actors: {}\ntables: {}\nschemaVersion: 3\ngeneration: stale'):
+                (ledger / LEDGER_MANIFEST_NAME).write_bytes(raw)
+                for reader, location in (
+                    (read_catalog, root),
+                    (project_ledger, ledger),
+                    (read_ledger_manifest, ledger),
+                ):
+                    with self.subTest(reader=reader.__name__, raw=raw), self.assertRaises(ValueError):
+                        reader(location)

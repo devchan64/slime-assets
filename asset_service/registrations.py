@@ -6,7 +6,7 @@ from pathlib import Path, PurePosixPath
 import re
 
 from asset_service.asset_edit_contracts import BILLBOARD_VERSION_PREFIX, billboard_image_path
-from asset_service.ledger_yaml import dump_yaml, load_yaml
+from asset_service.ledger_yaml import LEDGER_MANIFEST_NAME, dump_yaml, load_yaml, read_verified_manifest
 
 TABLE = 'asset_registrations'
 IMAGE_VERSION_TABLE = 'image_versions'
@@ -331,13 +331,9 @@ def read_rows(root, manifest, include_sources=False):
 
 def read_catalog(repository, *, include_manifest_hash=False):
     root = Path(repository).resolve() / 'ledger'
-    raw = (root / 'manifest.yaml').read_bytes()
-    manifest = load_yaml(raw)
-    generation = manifest.pop('generation')
-    if manifest['schemaVersion'] != 3 or sha256(canonical(manifest)).hexdigest() != generation:
-        raise ValueError('등록 원장 매니페스트 오류')
+    manifest, raw = read_verified_manifest(root)
     rows, sources = read_rows(root, manifest, True)
-    if raw != (root / 'manifest.yaml').read_bytes():
+    if raw != (root / LEDGER_MANIFEST_NAME).read_bytes():
         raise ValueError('등록 원장 세대 변경')
     catalog = {'schema_version': 1, 'assets': expand_entries(rows, sources)}
     if include_manifest_hash:
