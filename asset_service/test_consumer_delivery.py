@@ -126,6 +126,28 @@ class ConsumerDeliveryTests(TestCase):
             self.assertEqual([gateway_request_call.args[1] for gateway_request_call in gateway_command_request.call_args_list],
                              ['database-status', 'database-sync', 'database-status'])
 
+    def test_failed_sync_requires_positive_confirmation_even_if_receipt_appears(self):
+        worker = self.current_delivery_worker
+        worker.delivery_worker_state.update(lastSuccessAt='previous', generation=710)
+        completed = dict(self.current_asset_status, snapshotGeneration=719, pending=False)
+        self.test_receipt_path.write_text('generation: 719\n')
+        responses = [
+            self.current_asset_status, dict(generation=719, ledgerSynced=False), completed,
+            completed, dict(generation=719, ledgerSynced=True), completed,
+        ]
+        with (
+            patch.object(consumer_delivery, 'request_delivery_command', side_effect=responses) as request,
+            patch.object(worker.delivery_stop_event, 'wait', side_effect=[False, False, True]),
+            self.assertLogs(consumer_delivery.DELIVERY_WORKER_LOG, level='WARNING'),
+        ):
+            worker.run_delivery_loop()
+        self.assertEqual(
+            [call.args[1] for call in request.call_args_list],
+            ['database-status', 'database-sync', 'database-status'] * 2,
+        )
+        self.assertEqual(worker.delivery_worker_state['generation'], 719)
+        self.assertIsNone(worker.delivery_worker_state['lastError'])
+
     def test_later_edit_triggers_delivery_only_when_needed(self):
         self.current_delivery_worker.delivery_worker_state['lastSuccessAt'] = 'previous'
         previous_asset_status = dict(self.current_asset_status, generation=710, pending=False)

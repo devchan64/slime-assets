@@ -107,6 +107,7 @@ class ConsumerDeliveryWorker:
         self.asset_repository_root = asset_repository_root
         self.service_instance_id = str(uuid4())
         self.delivery_stop_event = Event()
+        self.sync_confirmation_pending = False
         self.delivery_worker_thread = Thread(
             target=self.run_delivery_loop, name='asset-consumer-delivery', daemon=True
         )
@@ -163,9 +164,11 @@ class ConsumerDeliveryWorker:
 
     def synchronize_consumer_files(self):
         current_asset_status = self.read_target_status()
-        # 시작할 때에는 세대가 같아도 기존 워크플로우로 원본과 소비자 잠금을 대조한다.
-        if self.delivery_worker_state['lastSuccessAt'] and self.matches_delivery_receipt(
-            current_asset_status
+        # 최초 실행과 미확인 동기화는 이전 성공 기록이나 새 영수증만으로 생략하지 않는다.
+        if (
+            self.delivery_worker_state['lastSuccessAt']
+            and not self.sync_confirmation_pending
+            and self.matches_delivery_receipt(current_asset_status)
         ):
             return current_asset_status['generation']
         if self.delivery_stop_event.is_set():
@@ -173,12 +176,20 @@ class ConsumerDeliveryWorker:
         # 최초 전달이나 미발행 세대는 영수증을 읽지 않고 동기화하므로 쓰기 대상도 확인한다.
         resolve_ledger_path(self.asset_repository_root, DELIVERY_RECEIPT_PATH)
         self.delivery_worker_state = dict(self.delivery_worker_state, state=DELIVERY_SYNCING_STATE)
+        self.sync_confirmation_pending = True
         current_delivery_result = request_delivery_command(
             self.management_gateway_port, DELIVERY_SYNC_COMMAND
         )
         # 종료 중인 API로 추가 요청을 보내지 않는다. 미확인 결과는 다음 시작 때 대조한다.
         if self.delivery_stop_event.is_set():
             return None
+        current_delivery_generation = self.verify_delivery_result(current_delivery_result)
+        self.sync_confirmation_pending = False
+        DELIVERY_WORKER_LOG.info('소비 파일 전달 확인 완료 generation=%s', current_delivery_generation)
+        return current_delivery_generation
+
+    def verify_delivery_result(self, current_delivery_result):
+        """명령 결과와 전달 후 DB 상태, 로컬 영수증이 같은 세대일 때만 확인을 마친다."""
         current_asset_status = self.read_target_status()
         current_delivery_generation = current_asset_status['generation']
         if (
@@ -188,7 +199,6 @@ class ConsumerDeliveryWorker:
             or not self.matches_delivery_receipt(current_asset_status)
         ):
             raise RuntimeError('소비 파일 전달 세대와 DB·로컬 영수증을 다시 확인합니다.')
-        DELIVERY_WORKER_LOG.info('소비 파일 전달 확인 완료 generation=%s', current_delivery_generation)
         return current_delivery_generation
 
     def run_delivery_loop(self):
