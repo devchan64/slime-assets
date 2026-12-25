@@ -83,6 +83,37 @@ class AssetServiceApiTests(unittest.TestCase):
             apply.assert_not_called()
             publish.assert_not_called()
 
+    def test_registration_rechecks_manifest_path_after_commit(self):
+        with (
+            tempfile.TemporaryDirectory() as directory,
+            patch('asset_service.api.TableLedgerWorker'),
+            patch('asset_service.registration_store.apply_registration_request') as apply,
+            patch('asset_service.ledger_publisher.export_committed_tables') as publish,
+            TestClient(
+                create_asset_service(self.open_runtime_connection, Path(directory)),
+                base_url='http://localhost',
+                headers={'Authorization': 'Bearer isolated-test-service-token'},
+            ) as client,
+        ):
+            root = Path(directory)
+            manifest = root / 'ledger/manifest.yaml'
+            manifest.parent.mkdir()
+            manifest.write_bytes(b'original')
+
+            def replace_after_export(*args):
+                original = manifest.rename(root / 'moved.yaml')
+                manifest.symlink_to(original)
+
+            publish.side_effect = replace_after_export
+            response = client.post(
+                '/internal/v1/content/registrations',
+                json=dict(before=[], after=[], manifest='a' * 64),
+            )
+            self.assertEqual(response.status_code, 503, response.text)
+            self.assertIn('커밋 완료', response.json()['detail'])
+            apply.assert_called_once()
+            publish.assert_called_once()
+
     def test_billboard_gradient_round_trip(current_test_case):
         with current_test_case.open_asset_test_client() as current_api_client:
             current_asset_path = '/internal/v1/content/billboards/test-grass'

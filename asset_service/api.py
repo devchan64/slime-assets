@@ -2,7 +2,6 @@
 
 from contextlib import asynccontextmanager, nullcontext
 from pathlib import Path as FileSystemPath
-from asset_service.ledger_yaml import ASSET_MANIFEST_PATH
 from asset_service.asset_edit_contracts import MANAGEMENT_GATEWAY_EDITOR, PENDING_SNAPSHOT_STATE
 from asset_service.consumer_delivery import ConsumerDeliveryWorker
 from asset_service.ledger_worker import TableLedgerWorker, read_table_ledger_status
@@ -467,18 +466,16 @@ def register_asset_edit_routes(current_service_application, current_connection_f
     @current_service_application.post('/internal/v1/content/registrations')
     def edit_registrations(payload: Annotated[dict, Depends(registration_payload)]):
         from asset_service.registration_store import apply_registration_request
-        from asset_service.ledger_publisher import export_committed_tables
-        from asset_service.table_ledger import hash_ledger_bytes
+        from asset_service.ledger_publisher import export_committed_tables, read_published_manifest_hash
 
         if not current_ledger_root:
             raise ValueError('등록 편집 요청 오류')
-        manifest = FileSystemPath(current_ledger_root) / ASSET_MANIFEST_PATH
         with current_connection_factory() as connection:
             apply_registration_request(connection, current_ledger_root, payload)
         # 커밋 이후 실패는 요청 거절이 아니다. 워커가 ledger_changes를 재처리한다.
         try:
             export_committed_tables(current_connection_factory, current_ledger_root)
-            return {'published': hash_ledger_bytes(manifest.read_bytes())}
+            return {'published': read_published_manifest_hash(current_ledger_root)}
         except Exception as error:
             raise HTTPException(status_code=503, detail='등록 커밋 완료, 원장 발행 재시도 중') from error
 

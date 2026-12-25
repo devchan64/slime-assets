@@ -62,13 +62,18 @@ SPRITE_SOURCE_TABLES = frozenset(
 )
 
 
+def read_published_manifest_hash(repository_root) -> str:
+    """발행 중 원장 디렉터리가 교체될 수 있어 읽는 시점에 경로를 검사한다."""
+    manifest = resolve_ledger_path(repository_root, LEDGER_MANIFEST_PATH)
+    return hash_ledger_bytes(manifest.read_bytes())
+
+
 def lock_published_manifest(connection, repository_root, *, conflict_message):
     """호출자 트랜잭션이 끝날 때까지 발행 상태 행을 잠그고 작업 원장과 일치하는 해시를 반환한다."""
     state = connection.execute(LOCK_PUBLISHED_HASH_QUERY).fetchone()
     if not state or not state['published_hash']:
         raise ValueError(conflict_message)
-    manifest = resolve_ledger_path(repository_root, LEDGER_MANIFEST_PATH)
-    digest = hash_ledger_bytes(manifest.read_bytes())
+    digest = read_published_manifest_hash(repository_root)
     if state['published_hash'] != digest:
         raise ValueError(conflict_message)
     return digest
@@ -351,8 +356,7 @@ def export_committed_tables(current_connection_factory, current_repository_root)
             if not current_dirty_tables:
                 # DB 통지가 없어도 완성된 원장 세대가 바뀌면 잠금을 놓고 가져온다.
                 if dev_ledger_enabled() and current_sync_record['published_hash']:
-                    manifest = resolve_ledger_path(current_repository_root, LEDGER_MANIFEST_PATH)
-                    if hash_ledger_bytes(manifest.read_bytes()) != current_sync_record['published_hash']:
+                    if read_published_manifest_hash(current_repository_root) != current_sync_record['published_hash']:
                         raise LedgerPublicationConflict('개발 원장의 새 세대가 확인되었습니다.')
                 return False
             if current_dirty_tables - PUBLIC_TABLE_LAYOUTS.keys():
