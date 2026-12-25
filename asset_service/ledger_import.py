@@ -11,6 +11,7 @@ import subprocess
 from psycopg import sql
 from psycopg.types.json import Jsonb
 
+from asset_service.ledger_results import CompletedLedgerImport, LedgerImportResult, PartialLedgerPublication
 from asset_service.sprite_row_columns import (
     SpriteSheetColumn,
     BINDING_SHEET_COLUMNS,
@@ -706,7 +707,7 @@ def apply_verified_table_changes(current_database_connection, previous_database_
 
 def record_pending_publication(
     current_database_connection, merged_table_records, publication_target_tables, current_changed_tables
-):
+) -> list[str]:
     current_database_connection.execute('DELETE FROM content.ledger_changes')
     current_dirty_tables = sorted(
         current_table_name
@@ -901,17 +902,17 @@ def finish_ledger_import(
     changed_table_names,
     pending_table_names,
     *,
-    check_only_mode,
-):
+    check_only_mode: bool,
+) -> CompletedLedgerImport:
     """검사 전용 실행은 변경이 없는 경우에도 발행 상태 기록까지 되돌린다."""
     if check_only_mode:
         current_database_connection.rollback()
-    return {
-        'commit': current_commit_id,
-        'changes': sorted(changed_table_names),
-        'pending': pending_table_names,
-        'checkOnly': check_only_mode,
-    }
+    return CompletedLedgerImport(
+        commit=current_commit_id,
+        changes=sorted(changed_table_names),
+        pending=pending_table_names,
+        checkOnly=check_only_mode,
+    )
 
 
 def read_import_source(resolved_repository_root, *, allow_worktree_files) -> LedgerImportSource:
@@ -1118,7 +1119,7 @@ def import_committed_ledger(
     story_changes_only=False,
     approved_story_hashes=None,
     dev_shutdown=False,
-) -> dict:
+) -> LedgerImportResult:
     """파일과 DB를 같은 잠금 범위에서 병합한다. 검사 전용이면 변경과 발행 대기 기록까지 롤백한다."""
     if dev_shutdown and (
         not dev_ledger_enabled() or not allow_worktree or check_only_mode or story_changes_only
@@ -1166,10 +1167,10 @@ def import_committed_ledger(
                 current_merge_result.excluded_file_names,
                 current_merge_base.previous_row_hashes,
             )
-            return {
-                'excluded': current_merge_result.excluded_file_names,
-                'pending': applied_import_changes.pending_table_names,
-            }
+            return PartialLedgerPublication(
+                excluded=applied_import_changes.excluded_file_names,
+                pending=applied_import_changes.pending_table_names,
+            )
         return finish_ledger_import(
             current_database_connection,
             current_import_source.commit,

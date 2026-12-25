@@ -1,5 +1,8 @@
 """서비스 시작 시 커밋된 원장과 로컬 자동 출력물을 구분한다."""
 
+from asset_service.ledger_results import (
+    LedgerStartupResult, LocalPublicationState, RecoveringPublicationState, WaitingForPublication,
+)
 from asset_service.registrations import TABLE, EFFECT_ASSET_TABLE
 
 from asset_service.ledger_import import (
@@ -37,7 +40,7 @@ def verify_local_output_sources(repository_root, ledger_root, descriptors):
     verify_sprite_tables(repository_root, sources)
 
 
-def synchronize_table_startup(current_connection_factory, current_repository_root, check_only_mode: bool) -> dict | None:
+def synchronize_table_startup(current_connection_factory, current_repository_root, check_only_mode: bool) -> LedgerStartupResult | None:
     """None일 때만 기존 파일 시드로 넘어간다. 복구 대기와 미커밋 자동 출력은 DB를 덮어쓰지 않는다."""
     current_ledger_root = resolve_ledger_path(current_repository_root, LEDGER_DIRECTORY)
     with current_connection_factory() as current_database_connection:
@@ -50,7 +53,7 @@ def synchronize_table_startup(current_connection_factory, current_repository_roo
     if not current_ledger_root.exists():
         if current_sync_record['published_hash'] or current_git_manifest:
             raise LedgerMergeConflict('원장 디렉터리 삭제를 확인하세요.')
-        return {'pending': True} if current_sync_record['pending'] else None
+        return WaitingForPublication(pending=True) if current_sync_record['pending'] else None
     current_table_descriptors = read_ledger_manifest(current_ledger_root)
     current_file_hashes = ledger_file_hashes(current_table_descriptors)
     verify_ledger_tree(current_ledger_root, current_file_hashes)
@@ -60,7 +63,7 @@ def synchronize_table_startup(current_connection_factory, current_repository_roo
     if current_sync_record['pending'] and matches_publication_transition(
         current_transition_path, current_sync_record['published_hash'], current_manifest_hash
     ):
-        return {'recovering': True}
+        return RecoveringPublicationState(recovering=True)
     if current_sync_record['published_hash'] == current_manifest_hash:
         if (
             not current_git_manifest
@@ -71,7 +74,7 @@ def synchronize_table_startup(current_connection_factory, current_repository_roo
         ):
             if check_only_mode:
                 verify_local_output_sources(current_repository_root, current_ledger_root, current_table_descriptors)
-            return {'localOutput': current_manifest_hash, 'pending': current_sync_record['pending']}
+            return LocalPublicationState(localOutput=current_manifest_hash, pending=current_sync_record['pending'])
     return import_committed_ledger(
         current_connection_factory, current_repository_root, check_only_mode, allow_worktree=True
     )
