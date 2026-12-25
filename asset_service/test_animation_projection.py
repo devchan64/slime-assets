@@ -77,3 +77,13 @@ class AnimationProjectionTests(TestCase):
         ):
             with self.subTest(table=table), self.assertRaises(ValueError):
                 list(effect_animation_versions(table))
+
+    def test_duplicate_actor_sources_rejected_before_rendering(self):
+        from asset_service.animation_projection import actor_animation_versions
+
+        image = ['bird', 'main', 'assets/bird.png', 'a' * 64, 20, 20, '/bird.png']
+        sheet = ['fly', 'main', 'bird', 'main', 'assets/fly.animation.json', {}, 'a' * 64, 'b' * 64, 6, False]
+        for images, sheets in (([image, image], []), ([image], [sheet, sheet]), ([image[:2]], [])):
+            document = dict(image_versions=dict(rows=images), sprite_sheet_versions=dict(rows=sheets))
+            with self.subTest(images=images, sheets=sheets), self.assertRaises(ValueError):
+                list(actor_animation_versions(document, {}))

@@ -17,6 +17,18 @@ ANIMATION_ASSET_PREFIX = 'assets/'
 EFFECT_LEDGER_FILENAME = EFFECT_ASSET_TABLE + '.yaml'
 
 
+REGISTRATION_SOURCE_LAYOUTS = {
+    IMAGE_VERSION_TABLE: (
+        2,
+        'image_id image_version source_path image_sha256 image_width image_height published_path',
+    ),
+    SPRITE_SHEET_TABLE: (
+        2,
+        'animation_id sheet_version image_id image_version metadata_path source_metadata metadata_sha256 source_sha256 fps has_markers',
+    ),
+    EFFECT_ASSET_TABLE: (1, 'asset_id document'),
+}
+
 PUBLIC_SHEET_VERSIONS = ('main', 'v1')
 SHEET_EDIT_SEPARATOR = '.edit-'
 IMAGE_EDIT_SEPARATOR = '-edit-'
@@ -136,17 +148,42 @@ def effect_bytes(data):
     return animation_bytes(ordered(data))
 
 
+def index_source_rows(index: dict, table: str, document: dict, name: str) -> None:
+    """같은 소유 범위의 중복 키는 파일 순서에 따라 결과가 바뀌므로 거부한다."""
+    key_size, columns = REGISTRATION_SOURCE_LAYOUTS[table]
+    if not isinstance(document, dict) or not isinstance(document.get('rows'), list):
+        raise ValueError(f'에셋 참조 행 목록 오류: {name} {table}')
+    width = len(columns.split())
+    for number, row in enumerate(document['rows'], start=1):
+        if (
+            not isinstance(row, list)
+            or len(row) != width
+            or not all(isinstance(value, str) and value for value in row[:key_size])
+        ):
+            raise ValueError(f'에셋 참조 행 오류: {name} {table} {number}행')
+        key = tuple(row[:key_size])
+        if key in index:
+            raise ValueError(f'에셋 참조 중복: {name} {table} {key}')
+        index[key] = row
+
+
 def actor_animation_versions(document, shared_images):
-    """배우별 이미지가 공용 이미지보다 우선한다. 등록 해시가 일치한 시트만 반환한다."""
-    tables = {
-        key: {i: row for i, row in enumerate(table['rows'])}
-        for key, table in document.items()
-        if key != 'registrations'
-    }
-    tables[IMAGE_VERSION_TABLE] = shared_images | {
-        tuple(row[:2]): row for row in document[IMAGE_VERSION_TABLE]['rows']
-    }
-    for sheet in document[SPRITE_SHEET_TABLE]['rows']:
+    """배우별 이미지는 공용 이미지보다 우선하되 같은 범위의 중복은 허용하지 않는다."""
+    if not isinstance(document, dict):
+        raise ValueError('배우 원장 문서 오류')
+    images = {}
+    sheets = {}
+    index_source_rows(images, IMAGE_VERSION_TABLE, document.get(IMAGE_VERSION_TABLE), IMAGE_VERSION_TABLE)
+    index_source_rows(sheets, SPRITE_SHEET_TABLE, document.get(SPRITE_SHEET_TABLE), SPRITE_SHEET_TABLE)
+    if not sheets:
+        return
+    tables = {IMAGE_VERSION_TABLE: shared_images | images}
+    for name in (SPRITE_FRAME_TABLE, SPRITE_CLIP_TABLE, CLIP_FRAME_TABLE, SPRITE_MARKER_TABLE):
+        table = document.get(name)
+        if not isinstance(table, dict) or not isinstance(table.get('rows'), list):
+            raise ValueError(f'배우 원장 행 목록 오류: {name}')
+        tables[name] = dict(enumerate(table['rows']))
+    for sheet in sheets.values():
         path = sheet[4]
         validate_animation_path(path)
         yield path, sheet[6], restore_animation(tables, sheet).decode()
@@ -207,8 +244,7 @@ def project_ledger(root):
 
     shared_images = {}
     for name, digest in manifest['tables'][IMAGE_VERSION_TABLE]['files'].items():
-        for row in checked(name, digest)['rows']:
-            shared_images[tuple(row[:2])] = row
+        index_source_rows(shared_images, IMAGE_VERSION_TABLE, checked(name, digest), name)
     result = {}
     for name, actor_digest in manifest['actors'].items():
         document = checked(name, actor_digest)

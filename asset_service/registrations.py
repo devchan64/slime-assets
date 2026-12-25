@@ -6,6 +6,7 @@ from pathlib import Path, PurePosixPath
 import re
 
 from asset_service.animation_projection import (
+    REGISTRATION_SOURCE_LAYOUTS, index_source_rows,
     IMAGE_VERSION_TABLE, SPRITE_SHEET_TABLE, EFFECT_ASSET_TABLE, EFFECT_LEDGER_FILENAME, ANIMATION_DOCUMENT_SUFFIX, sheet_history_versions,
 )
 from asset_service.asset_edit_contracts import BILLBOARD_VERSION_PREFIX, billboard_image_path
@@ -47,17 +48,6 @@ EFFECT_SPRITE_PREFIX = 'assets/sprites/effects/'
 EFFECT_LEDGER_PATH = EFFECT_LEDGER_FILENAME
 ACTOR_FILE_PREFIX = 'actors/'
 SHARED_SOURCE_FILES = {EFFECT_LEDGER_PATH: EFFECT_ASSET_TABLE, IMAGE_VERSION_TABLE + '.yaml': IMAGE_VERSION_TABLE}
-REGISTRATION_SOURCE_LAYOUTS = {
-    IMAGE_VERSION_TABLE: (
-        2,
-        'image_id image_version source_path image_sha256 image_width image_height published_path',
-    ),
-    SPRITE_SHEET_TABLE: (
-        2,
-        'animation_id sheet_version image_id image_version metadata_path source_metadata metadata_sha256 source_sha256 fps has_markers',
-    ),
-    EFFECT_ASSET_TABLE: (1, 'asset_id document'),
-}
 MAP_ASSET_PREFIX = 'assets/maps/'
 CATEGORY_LEDGER_PATHS = {
     'billboards': 'billboard_assets.yaml',
@@ -408,21 +398,9 @@ def index_registration_sources(name: str, body: bytes, sources: dict) -> None:
         return
     if not isinstance(tables, dict):
         raise ValueError(f'에셋 참조 문서 오류: {name}')
-    for table, (key_size, columns) in REGISTRATION_SOURCE_LAYOUTS.items():
-        if table not in tables:
-            continue
-        document = tables[table]
-        if not isinstance(document, dict) or not isinstance(document.get('rows'), list):
-            raise ValueError(f'에셋 참조 행 목록 오류: {name} {table}')
-        width = len(columns.split())
-        for number, row in enumerate(document['rows'], start=1):
-            if (not isinstance(row, list) or len(row) != width
-                    or not all(isinstance(value, str) and value for value in row[:key_size])):
-                raise ValueError(f'에셋 참조 행 오류: {name} {table} {number}행')
-            key = tuple(row[:key_size])
-            if key in sources[table]:
-                raise ValueError(f'에셋 참조 중복: {name} {table} {key}')
-            sources[table][key] = row
+    for table in REGISTRATION_SOURCE_LAYOUTS:
+        if table in tables:
+            index_source_rows(sources[table], table, tables[table], name)
 
 
 def read_rows(root, manifest, include_sources=False):
