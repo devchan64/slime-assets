@@ -2,6 +2,7 @@
 from hashlib import file_digest, sha256
 
 from asset_service.animation_projection import effect_bytes, restore_animation
+from asset_service.image_dimensions import verify_image_dimensions
 from asset_service.registrations import expand_entries
 from asset_service.table_ledger import IMMUTABLE_TABLE_NAMES, read_public_table, resolve_ledger_path
 
@@ -30,6 +31,7 @@ def verify_registration_sources(root, rows, tables, connection=None):
             if not source.is_file():
                 raise ValueError('등록 원본 누락 ' + path)
             with source.open('rb') as stream:
+                verify_image_dimensions(stream, entry)
                 actual = file_digest(stream, 'sha256').hexdigest()
         if actual != entry['sha256']:
             raise ValueError('등록 원본 SHA-256 불일치 ' + path)
