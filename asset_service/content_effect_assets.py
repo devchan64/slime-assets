@@ -10,6 +10,7 @@ from asset_service.registrations import EFFECT_SPRITE_PREFIX
 from asset_service.asset_edit_contracts import MANAGEMENT_GATEWAY_EDITOR, PENDING_SNAPSHOT_STATE
 
 
+EFFECT_SIZE_FIELDS = ('columns', 'rows', 'frames')
 ALIGNMENT_LINK_FIELDS = ('texture', 'key')
 BILLBOARD_GLOW_RENDERER = 'billboard-glow'
 WAYPOINT_ANIMATION_RENDERER = 'waypoint-animation'
@@ -20,59 +21,58 @@ WAYPOINT_SHEET_DIMENSIONS = (4, 2, 8)
 ALIGNED_SHEET_DIMENSIONS = (4, 2, 8)
 
 
+def validate_effect_document(current_effect_record):
+    """시드와 신규 편집이 공유하는 필드, 원본 경로, 시트 규격을 검사한다."""
+    current_required_fields = {'id', 'name', 'image', 'renderer', 'columns', 'rows', 'frames'}
+    if (
+        not isinstance(current_effect_record, dict)
+        or not current_required_fields <= set(current_effect_record)
+        or set(current_effect_record) - current_required_fields - {'animation', 'animationData', 'alignment'}
+    ):
+        raise ValueError('이펙트 필드 오류')
+    current_asset_identifier = current_effect_record['id']
+    if not isinstance(current_asset_identifier, str) or not current_asset_identifier:
+        raise ValueError('이펙트 ID 중복·형식 오류')
+    for current_path_field in ('image', 'animation'):
+        if current_path_field in current_effect_record:
+            current_path_value = current_effect_record[current_path_field]
+            if (
+                not isinstance(current_path_value, str)
+                or not current_path_value.startswith(EFFECT_SPRITE_PREFIX)
+                or '\\' in current_path_value
+                or '..' in current_path_value.split('/')
+                or str(PurePosixPath(current_path_value)) != current_path_value
+            ):
+                raise ValueError('이펙트 원본 경로 오류')
+    if (
+        any(
+            type(current_effect_record[current_size_field]) is not int
+            or current_effect_record[current_size_field] < 1
+            for current_size_field in EFFECT_SIZE_FIELDS
+        )
+        or current_effect_record['frames'] > current_effect_record['columns'] * current_effect_record['rows']
+    ):
+        raise ValueError('이펙트 프레임 규격 오류')
+    if 'alignment' in current_effect_record:
+        if (
+            current_effect_record['columns'],
+            current_effect_record['rows'],
+            current_effect_record['frames'],
+        ) != ALIGNED_SHEET_DIMENSIONS:
+            raise ValueError('빌보드 발광 정렬은 4×2, 8프레임 시트입니다.')
+        validate_effect_alignment_values(current_effect_record['alignment'], current_effect_record['frames'])
+
+
 def index_effect_records(current_effect_records):
     if not isinstance(current_effect_records, list):
         raise ValueError('이펙트 시드는 목록이어야 합니다.')
     effects = {}
     for current_effect_record in current_effect_records:
-        current_required_fields = {'id', 'name', 'image', 'renderer', 'columns', 'rows', 'frames'}
-        if (
-            not isinstance(current_effect_record, dict)
-            or not current_required_fields <= set(current_effect_record)
-            or set(current_effect_record)
-            - current_required_fields
-            - {'animation', 'animationData', 'alignment'}
-        ):
-            raise ValueError('이펙트 필드 오류')
-        current_asset_identifier = current_effect_record['id']
-        if (
-            not isinstance(current_asset_identifier, str)
-            or not current_asset_identifier
-            or current_asset_identifier in effects
-        ):
+        validate_effect_document(current_effect_record)
+        identifier = current_effect_record['id']
+        if identifier in effects:
             raise ValueError('이펙트 ID 중복·형식 오류')
-        effects[current_asset_identifier] = current_effect_record
-        for current_path_field in ('image', 'animation'):
-            if current_path_field in current_effect_record:
-                current_path_value = current_effect_record[current_path_field]
-                if (
-                    not isinstance(current_path_value, str)
-                    or not current_path_value.startswith(EFFECT_SPRITE_PREFIX)
-                    or '\\' in current_path_value
-                    or '..' in current_path_value.split('/')
-                    or str(PurePosixPath(current_path_value)) != current_path_value
-                ):
-                    raise ValueError('이펙트 원본 경로 오류')
-        if (
-            any(
-                type(current_effect_record[current_size_field]) is not int
-                or current_effect_record[current_size_field] < 1
-                for current_size_field in ('columns', 'rows', 'frames')
-            )
-            or current_effect_record['frames']
-            > current_effect_record['columns'] * current_effect_record['rows']
-        ):
-            raise ValueError('이펙트 프레임 규격 오류')
-        if 'alignment' in current_effect_record:
-            if (
-                current_effect_record['columns'],
-                current_effect_record['rows'],
-                current_effect_record['frames'],
-            ) != ALIGNED_SHEET_DIMENSIONS:
-                raise ValueError('빌보드 발광 정렬은 4×2, 8프레임 시트입니다.')
-            validate_effect_alignment_values(
-                current_effect_record['alignment'], current_effect_record['frames']
-            )
+        effects[identifier] = current_effect_record
     return effects
 
 
@@ -154,13 +154,7 @@ def hash_effect_asset_document(current_effect_document):
 def validate_new_effect_asset(current_effect_record):
     """신규 원장에 기록할 렌더러별 계약을 확인한다."""
 
-    current_required_fields = {'id', 'name', 'image', 'renderer', 'columns', 'rows', 'frames'}
-    if (
-        not isinstance(current_effect_record, dict)
-        or not current_required_fields <= set(current_effect_record)
-        or set(current_effect_record) - current_required_fields - {'animation', 'animationData', 'alignment'}
-    ):
-        raise ValueError('이펙트 등록 필드 오류')
+    validate_effect_document(current_effect_record)
     if not isinstance(current_effect_record['id'], str) or not re.fullmatch(
         r'[a-z][a-z0-9-]{0,95}', current_effect_record['id']
     ):
@@ -173,14 +167,7 @@ def validate_new_effect_asset(current_effect_record):
     current_renderer_name = current_effect_record['renderer']
     if current_renderer_name not in SUPPORTED_EFFECT_RENDERERS:
         raise ValueError('지원하지 않는 이펙트 렌더러입니다.')
-    if (
-        any(
-            type(current_effect_record[current_field_name]) is not int
-            or not 1 <= current_effect_record[current_field_name] <= 256
-            for current_field_name in ('columns', 'rows', 'frames')
-        )
-        or current_effect_record['frames'] > current_effect_record['columns'] * current_effect_record['rows']
-    ):
+    if any(current_effect_record[field] > 256 for field in EFFECT_SIZE_FIELDS):
         raise ValueError('이펙트 프레임 규격 오류')
     if current_renderer_name in ALIGNED_EFFECT_RENDERERS and 'alignment' not in current_effect_record:
         raise ValueError('이 렌더러에는 발광 정렬이 필요합니다.')
@@ -203,14 +190,6 @@ def validate_new_effect_asset(current_effect_record):
         != WAYPOINT_SHEET_DIMENSIONS
     ):
         raise ValueError('웨이포인트는 애니메이션 원본이 있는 4×2 8프레임이어야 합니다.')
-    if 'alignment' in current_effect_record:
-        if (
-            current_effect_record['columns'],
-            current_effect_record['rows'],
-            current_effect_record['frames'],
-        ) != WAYPOINT_SHEET_DIMENSIONS:
-            raise ValueError('발광 정렬은 4×2 8프레임이어야 합니다.')
-        validate_effect_alignment_values(current_effect_record['alignment'], current_effect_record['frames'])
 
 
 def register_content_effect_asset(
@@ -246,9 +225,7 @@ def register_content_effect_asset(
     if current_existing_record is not None:
         raise ValueError('이미 등록된 이펙트입니다. 신규 등록으로 덮어쓸 수 없습니다.')
     if 'alignment' in current_effect_record:
-        current_alignment_values = validate_effect_alignment_values(
-            current_effect_record['alignment'], current_effect_record.get('frames')
-        )
+        current_alignment_values = current_effect_record['alignment']
         for current_existing_row in current_database_connection.execute(
             'SELECT document FROM content.effect_assets'
         ):
@@ -265,7 +242,7 @@ def register_content_effect_asset(
                     for current_field_name in ALIGNMENT_LINK_FIELDS
                 ):
                     raise ValueError('이미 사용 중인 발광 텍스처 또는 연결 키입니다.')
-    seed_effect_asset_records(current_database_connection, [current_effect_record])
+    insert_effect_record(current_database_connection, current_effect_record)
     current_next_generation = current_generation_record['current_generation'] + 1
     current_database_connection.execute(
         'UPDATE content.generations SET current_generation=%s WHERE singleton=true',
@@ -339,7 +316,7 @@ def replace_waypoint_effect_asset(
         'SELECT 1 FROM content.effect_assets WHERE asset_id=%s', (current_next_effect.get('id'),)
     ).fetchone():
         raise ValueError('새 이펙트 ID가 이미 있습니다.')
-    seed_effect_asset_records(current_database_connection, [current_next_effect])
+    insert_effect_record(current_database_connection, current_next_effect)
     current_database_connection.execute(
         'DELETE FROM content.effect_assets WHERE asset_id=%s', (current_asset_identifier,)
     )

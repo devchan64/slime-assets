@@ -36,3 +36,30 @@ class EffectSeedTests(TestCase):
             for change in (dict(alpha=value), dict(target=[0, 0, value, 1]), dict(frames=[[0, 0, 1, value]])):
                 with self.subTest(change=change), self.assertRaises(ValueError):
                     validate_effect_alignment_values(alignment | change, 1)
+
+    def test_new_effect_paths_are_checked_before_database_lock(self):
+        from asset_service.content_effect_assets import (
+            register_content_effect_asset,
+            replace_waypoint_effect_asset,
+        )
+
+        waypoint = dict(
+            self.effect,
+            renderer='waypoint-animation',
+            columns=4,
+            rows=2,
+            frames=8,
+            animation='assets/sprites/effects/spark.json',
+        )
+        for field in ('image', 'animation'):
+            invalid = waypoint | {field: 'assets/sprites/effects/../invalid'}
+            connection = Mock()
+            request = dict(
+                requestId='00000000-0000-0000-0000-000000000001', expectedRevision='a' * 64, effect=invalid
+            )
+            with self.subTest(field=field):
+                with self.assertRaisesRegex(ValueError, '경로'):
+                    register_content_effect_asset(connection, invalid)
+                with self.assertRaisesRegex(ValueError, '경로'):
+                    replace_waypoint_effect_asset(connection, 'old', request)
+                connection.execute.assert_not_called()
