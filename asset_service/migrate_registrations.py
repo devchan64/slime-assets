@@ -19,6 +19,7 @@ from asset_service.table_ledger import build_ledger_manifest, read_ledger_manife
 from asset_service.ledger_publisher import ledger_file_hashes, verify_ledger_tree
 
 
+LEDGER_DIRECTORY = Path(ASSET_MANIFEST_PATH).parent
 LEGACY_REGISTRY_VERSION = 1
 SPRITE_TABLE_PREFIX = 'sprite_'
 BACKGROUND_CATALOG_PATH = 'assets/audio/map-bgm.yaml'
@@ -149,25 +150,27 @@ def verify_active_assets(root, entries, animations):
 def prepare_conversion(root, entries, tables, target):
     from asset_service.animation_projection import project_ledger
 
-    old = root / 'ledger'
+    old = root / LEDGER_DIRECTORY
     descriptors, originals = read_conversion_baseline(old)
     rows = split_entries(entries, tables)
     files = {}
     attach_sections(old, descriptors, files, rows)
     files[LEDGER_MANIFEST_NAME] = build_ledger_manifest(descriptors)
+    staged_ledger = target / LEDGER_DIRECTORY
     for name in ledger_file_hashes(descriptors):
-        output = target / 'ledger' / name
+        output = staged_ledger / name
         output.parent.mkdir(exist_ok=True, parents=True)
         output.write_bytes(files[name] if name in files else (old / name).read_bytes())
-    verify_ledger_tree(target / 'ledger', ledger_file_hashes(read_ledger_manifest(target / 'ledger')))
+    verify_ledger_tree(staged_ledger, ledger_file_hashes(read_ledger_manifest(staged_ledger)))
     if read_catalog(target)['assets'] != entries:
         raise ValueError('등록부 원장 전수 비교 실패')
-    animations = project_ledger(target / 'ledger')
+    animations = project_ledger(staged_ledger)
     verify_active_assets(root, entries, animations)
     return originals, rows
 
 
 def convert(root, path, connect):
+    """원장 교환 후 DB 커밋이 실패하면 원장을 되돌린다. 커밋 후 원본이 바뀌면 두 파일을 보존한다."""
     from asset_service.ledger_import import apply_table_changes
     from asset_service.ledger_publisher import lock_asset_ledger, exchange_ledger_directories
     from asset_service.registration_store import reference_tables
@@ -200,16 +203,18 @@ def convert(root, path, connect):
             'UPDATE content.ledger_sync_state SET published_hash=%s,last_error=NULL WHERE singleton',
             (digest,),
         )
-        verify_ledger_tree(root / 'ledger', originals)
+        verify_ledger_tree(root / LEDGER_DIRECTORY, originals)
         if raw != path.read_bytes():
             raise ValueError('이관 중 등록부 변경')
-        exchange_ledger_directories(target / 'ledger', root / 'ledger')
+        staged_ledger = target / LEDGER_DIRECTORY
+        published_ledger = root / LEDGER_DIRECTORY
+        exchange_ledger_directories(staged_ledger, published_ledger)
         try:
             if read_catalog(root)['assets'] != entries:
                 raise ValueError('발행 후 등록 정보 불일치')
             conn.commit()
         except BaseException:
-            exchange_ledger_directories(target / 'ledger', root / 'ledger')
+            exchange_ledger_directories(staged_ledger, published_ledger)
             raise
         if raw != path.read_bytes():
             raise ValueError('원본 변경으로 삭제 중단')

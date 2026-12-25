@@ -135,3 +135,60 @@ class RegistrationMigrationTests(TestCase):
                 with self.subTest(manifest=manifest), self.assertRaisesRegex(ValueError, '해시 충돌'):
                     migration.read_conversion_baseline(root)
             verify.assert_not_called()
+
+
+class ConversionPublicationTests(TestCase):
+    """임시 디렉터리에서 실제 원장 교환과 등록부 삭제 시점을 확인한다."""
+
+    def setUp(self):
+        from hashlib import sha256
+        from unittest.mock import MagicMock
+
+        self.root = Path(self.enterContext(TemporaryDirectory()))
+        self.registry = self.root / 'registry.yaml'
+        self.registry.write_bytes(b'original')
+        self.manifest = self.root / 'ledger/manifest.yaml'
+        self.manifest.parent.mkdir()
+        self.manifest.write_bytes(b'old')
+        digest = sha256(b'old').hexdigest()
+        self.connect = MagicMock()
+        self.connection = self.connect.return_value.__enter__.return_value
+        self.connection.execute.return_value.fetchone.return_value = {
+            'pending': False,
+            'published_hash': digest,
+        }
+
+        def stage(root, entries, tables, target):
+            (target / 'ledger').mkdir()
+            (target / 'ledger/manifest.yaml').write_bytes(b'new')
+            return {'manifest.yaml': digest}, {}
+
+        self.enterContext(patch.object(migration, 'migrate_entries', return_value=[]))
+        self.enterContext(patch.object(migration, 'prepare_conversion', side_effect=stage))
+        self.enterContext(patch.object(migration, 'read_catalog', return_value={'assets': []}))
+        self.enterContext(
+            patch('asset_service.registration_store.reference_tables', return_value={migration.TABLE: {}})
+        )
+        self.enterContext(patch('asset_service.ledger_import.apply_table_changes'))
+        self.enterContext(patch('asset_service.table_ledger.read_public_table', return_value={}))
+
+    def test_commit_failure_restores_original_ledger(self):
+        self.connection.commit.side_effect = RuntimeError('commit failed')
+        with self.assertRaisesRegex(RuntimeError, 'commit failed'):
+            migration.convert(self.root, self.registry, self.connect)
+        self.assertEqual(self.manifest.read_bytes(), b'old')
+        self.assertEqual(self.registry.read_bytes(), b'original')
+
+    def test_registry_changed_at_commit_is_preserved_with_published_ledger(self):
+        self.connection.commit.side_effect = lambda: self.registry.write_bytes(b'edited')
+        with self.assertRaisesRegex(ValueError, '삭제 중단'):
+            migration.convert(self.root, self.registry, self.connect)
+        self.assertEqual(self.manifest.read_bytes(), b'new')
+        self.assertEqual(self.registry.read_bytes(), b'edited')
+
+    def test_success_removes_unchanged_registry_after_commit(self):
+        self.connection.commit.side_effect = lambda: self.assertTrue(self.registry.exists())
+        migration.convert(self.root, self.registry, self.connect)
+        self.connection.commit.assert_called_once_with()
+        self.assertEqual(self.manifest.read_bytes(), b'new')
+        self.assertFalse(self.registry.exists())
