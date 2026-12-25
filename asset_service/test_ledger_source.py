@@ -4,7 +4,19 @@ import subprocess
 import tempfile
 import unittest
 import yaml
+from asset_service.animation_projection import IMAGE_EDIT_SEPARATOR
 from asset_service.ledger_source import AssetLedgerSource, LedgerUniqueLoader
+
+
+GARAM_ANIMATION_ROOT = 'assets/characters/garam/animations/'
+ORIGINAL_PLAYER_ROOT = 'assets/characters/default/animations/'
+
+
+def original_registration_path(path):
+    """가람으로 경로를 옮기기 전에 기록한 등록 이력은 default 경로를 유지한다."""
+    if path.startswith(GARAM_ANIMATION_ROOT):
+        return ORIGINAL_PLAYER_ROOT + path.removeprefix(GARAM_ANIMATION_ROOT)
+    return path
 
 
 class LedgerSourceBoundaryTests(unittest.TestCase):
@@ -175,12 +187,16 @@ class RepositoryLedgerTests(unittest.TestCase):
         for prefix in sorted(prefixes):
             png, meta = prefix + '.png', prefix + '.animation.json'
             with self.subTest(path=meta):
-                sheet = next(row for row in tables['sprite_sheet_versions'].values()
-                             if row[4] == meta and 'sheetHistoryId' in row[5]
-                             and any(e['path'] == meta and '-edit-' in e['version']
-                                     for e in row[5].get('previousRegistrations', [])))
+                original_meta = original_registration_path(meta)
+                sheet, = (
+                    row for row in tables['sprite_sheet_versions'].values()
+                    if row[4] == meta and 'sheetHistoryId' in row[5]
+                    and any(entry['path'] == original_meta and IMAGE_EDIT_SEPARATOR in entry['version']
+                            for entry in row[5].get('previousRegistrations', []))
+                )
                 source, digest = sheet[5:7]
-                previous = {entry['path']: entry for entry in source['previousRegistrations']}
+                registrations = {entry['path']: entry for entry in source['previousRegistrations']}
+                previous = {path: registrations[original_registration_path(path)] for path in (png, meta)}
                 image = tables['image_versions'][tuple(sheet[2:4])]
                 old_hash = previous[meta]['sha256']
                 old = sheets[meta, old_hash]
