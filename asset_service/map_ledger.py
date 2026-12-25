@@ -19,6 +19,8 @@ MAP_TABLE_NAMES = frozenset(('map_documents', 'map_grid_cells', 'map_object_reco
 ENCOUNTER_DOCUMENT_PATH = 'battlefield_encounters.yaml'
 ENCOUNTER_FILE_PREFIX = 'maps/encounters/'
 MAP_FILE_SUFFIX = '.yaml'
+BLOCKED_REGION_CODE = '.'
+REGION_BATTLEFIELD_COUNT = 2
 ENCOUNTER_FIELD_NAMES = ('maps', 'mapBattlefields', 'mapRegions')
 MAP_IDENTIFIER_PATTERN = re.compile(r'[a-z][a-z0-9_-]*')
 MAP_FILE_PATTERN = re.compile(
@@ -201,50 +203,61 @@ def encounter_blocked_cells(surface, map_id):
     return positions
 
 
+def validate_encounter_grid(map_id, surface, region_data):
+    if not isinstance(surface, dict) or any(
+        type(surface.get(axis)) is not int or surface[axis] <= 0 for axis in ('rows', 'columns')
+    ):
+        raise ValueError('조우 구역 격자 크기 오류 ' + map_id)
+    if (
+        not isinstance(region_data, dict)
+        or set(region_data) != {'rows', 'regions'}
+        or not isinstance(region_data['regions'], dict)
+        or not isinstance(region_data['rows'], list)
+        or len(region_data['rows']) != surface.get('rows')
+        or any(
+            not isinstance(current_region_row, str) or len(current_region_row) != surface.get('columns')
+            for current_region_row in region_data['rows']
+        )
+    ):
+        raise ValueError('조우 구역 격자 형식 오류 ' + map_id)
+    current_region_codes = set(''.join(region_data['rows'])) - {BLOCKED_REGION_CODE}
+    if current_region_codes != region_data['regions'].keys():
+        raise ValueError('조우 구역 코드 불일치 ' + map_id)
+    current_blocked_cells = encounter_blocked_cells(surface, map_id)
+    for current_row_index, current_region_row in enumerate(region_data['rows']):
+        for current_column_index, current_region_code in enumerate(current_region_row):
+            if ((current_column_index, current_row_index) in current_blocked_cells) != (
+                current_region_code == BLOCKED_REGION_CODE
+            ):
+                raise ValueError('조우 구역과 통행 가능 셀 불일치 ' + map_id)
+
+
+def collect_region_battlefields(map_id, regions):
+    current_region_fields = set()
+    for current_region_record in regions.values():
+        if (
+            not isinstance(current_region_record, dict)
+            or set(current_region_record) != {'name', 'battlefields'}
+            or not isinstance(current_region_record['name'], str)
+            or not current_region_record['name']
+            or not isinstance(current_region_record['battlefields'], list)
+            or len(current_region_record['battlefields']) != REGION_BATTLEFIELD_COUNT
+            or not all(
+                isinstance(current_field_id, str)
+                for current_field_id in current_region_record['battlefields']
+            )
+            or len(set(current_region_record['battlefields'])) != len(current_region_record['battlefields'])
+        ):
+            raise ValueError('조우 구역 전투 필드 목록 오류 ' + map_id)
+        current_region_fields.update(current_region_record['battlefields'])
+    return current_region_fields
+
+
 def validate_encounter_regions(current_map_documents, current_encounter_data):
     for current_map_id, current_region_data in current_encounter_data.get('mapRegions', {}).items():
         current_map_surface = current_map_documents[f'{TERRAIN_DOCUMENT_PREFIX}{current_map_id}.yaml']['data']
-        if (
-            not isinstance(current_region_data, dict)
-            or set(current_region_data) != {'rows', 'regions'}
-            or not isinstance(current_region_data['regions'], dict)
-            or not isinstance(current_region_data['rows'], list)
-            or len(current_region_data['rows']) != current_map_surface.get('rows')
-            or any(
-                not isinstance(current_region_row, str)
-                or len(current_region_row) != current_map_surface.get('columns')
-                for current_region_row in current_region_data['rows']
-            )
-        ):
-            raise ValueError('조우 구역 격자 형식 오류 ' + current_map_id)
-        current_region_codes = set(''.join(current_region_data['rows'])) - {'.'}
-        if current_region_codes != current_region_data['regions'].keys():
-            raise ValueError('조우 구역 코드 불일치 ' + current_map_id)
-        current_blocked_cells = encounter_blocked_cells(current_map_surface, current_map_id)
-        for current_row_index, current_region_row in enumerate(current_region_data['rows']):
-            for current_column_index, current_region_code in enumerate(current_region_row):
-                if ((current_column_index, current_row_index) in current_blocked_cells) != (
-                    current_region_code == '.'
-                ):
-                    raise ValueError('조우 구역과 통행 가능 셀 불일치 ' + current_map_id)
-        current_region_fields = set()
-        for current_region_record in current_region_data['regions'].values():
-            if (
-                not isinstance(current_region_record, dict)
-                or set(current_region_record) != {'name', 'battlefields'}
-                or not isinstance(current_region_record['name'], str)
-                or not current_region_record['name']
-                or not isinstance(current_region_record['battlefields'], list)
-                or len(current_region_record['battlefields']) != 2
-                or not all(
-                    isinstance(current_field_id, str)
-                    for current_field_id in current_region_record['battlefields']
-                )
-                or len(set(current_region_record['battlefields']))
-                != len(current_region_record['battlefields'])
-            ):
-                raise ValueError('조우 구역 전투 필드 목록 오류 ' + current_map_id)
-            current_region_fields.update(current_region_record['battlefields'])
+        validate_encounter_grid(current_map_id, current_map_surface, current_region_data)
+        current_region_fields = collect_region_battlefields(current_map_id, current_region_data['regions'])
         if current_region_fields != set(current_encounter_data['mapBattlefields'][current_map_id]):
             raise ValueError('조우 구역과 야외 전투 필드 불일치 ' + current_map_id)
 

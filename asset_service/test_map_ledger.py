@@ -138,3 +138,10 @@ class MapLedgerTests(TestCase):
             with self.subTest(document=document), self.assertRaisesRegex(ValueError, '공용 조우'):
                 shared = dump_yaml({'battlefield_encounters.yaml': document})
                 decode_map_files({**files, 'maps/shared/encounters.yaml': shared})
+
+    def test_encounter_dimensions_require_positive_integers(self):
+        for change in (dict(rows=True), dict(columns=2.0), dict(rows=1.0)):
+            documents = build_map_fixture()
+            documents['terrain/maps/lake.yaml']['data'].update(change)
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, '격자.*lake'):
+                validate_map_references(documents)
