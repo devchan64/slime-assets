@@ -59,9 +59,34 @@ PUBLIC_MAP_DOCUMENT_ROOTS = frozenset(
 )
 
 
-def validate_battlefield_registered_objects(current_document_record, current_registered_properties):
-    """서버가 사용하는 공용 속성으로 편집 배치의 통행 역할과 점유 범위를 확인한다."""
-    current_field_data = current_document_record['data']
+BATTLEFIELD_SCENERY_ROLE = 'scenery'
+EXPLICIT_OBSTACLE_LAYOUT = 'explicit'
+BATTLEFIELD_SPAWN_FIELDS = ('allySpawns', 'enemySpawns')
+BATTLEFIELD_TERRAIN_CODES = frozenset('gdfprtabvlmucesyxkRABCDEFGHIJK')
+BLOCKED_TERRAIN_CODES = frozenset('brtxyk')
+# BattlefieldGroundOverride와 동일한 육지 외형만 발행한다. 빌보드 이름에는 이 제한을 적용하지 않는다.
+BATTLEFIELD_GROUND_TEXTURES = frozenset(
+    {
+        'salt-flat-crust-v2',
+        'salt-flat-mixed-soil-v1',
+        'dry-creek-eroded-sand-v1',
+        'quartz-dust-road-v1',
+        'cinder-ash-trail-v1',
+        'pebble-natural-rounded-v1',
+        'pebble-coarse-0-v1',
+        'pebble-coarse-1-v1',
+        'pebble-coarse-2-v1',
+        'pebble-sand-scattered-v1',
+        'pebble-sand-medium-v1',
+        'grass',
+        'ash',
+        'dirt-road',
+        'silver-marsh-muddy-grass-v1',
+    }
+)
+
+
+def battlefield_grid(current_field_data: dict) -> tuple[int, int, set[tuple[int, int]]]:
     current_column_count, current_row_count = (
         current_field_data.get('columns'),
         current_field_data.get('rows'),
@@ -83,28 +108,22 @@ def validate_battlefield_registered_objects(current_document_record, current_reg
         )
     ):
         raise ValueError('전투필드 지형과 필드 크기 불일치')
-    if current_field_data.get('obstacleLayout') != 'explicit' or current_field_data.get('bridges'):
+    if current_field_data.get('obstacleLayout') != EXPLICIT_OBSTACLE_LAYOUT or current_field_data.get(
+        'bridges'
+    ):
         raise ValueError('전투필드에는 명시적 장애물 배치가 필요하며 교량은 사용할 수 없습니다.')
-    # BattlefieldGroundOverride와 동일한 육지 외형만 발행한다. 빌보드 이름에는 이 제한을 적용하지 않는다.
-    allowed_ground = {
-        'salt-flat-crust-v2',
-        'salt-flat-mixed-soil-v1',
-        'dry-creek-eroded-sand-v1',
-        'quartz-dust-road-v1',
-        'cinder-ash-trail-v1',
-        'pebble-natural-rounded-v1',
-        'pebble-coarse-0-v1',
-        'pebble-coarse-1-v1',
-        'pebble-coarse-2-v1',
-        'pebble-sand-scattered-v1',
-        'pebble-sand-medium-v1',
-        'grass',
-        'ash',
-        'dirt-road',
-        'silver-marsh-muddy-grass-v1',
-    }
-    if any(set(row) - set('gdfprtabvlmucesyxkRABCDEFGHIJK') for row in current_terrain_rows):
+    if any(set(row) - BATTLEFIELD_TERRAIN_CODES for row in current_terrain_rows):
         raise ValueError('전투필드에 물 또는 미등록 지형이 있습니다.')
+    blocked = {
+        (x, y)
+        for y, row in enumerate(current_terrain_rows)
+        for x, code in enumerate(row)
+        if code in BLOCKED_TERRAIN_CODES
+    }
+    return current_column_count, current_row_count, blocked
+
+
+def validate_ground_overrides(current_field_data, current_column_count, current_row_count):
     overrides = current_field_data.get('groundOverrides', [])
     if not isinstance(overrides, list):
         raise ValueError('전투필드 지면 외형은 목록이어야 합니다.')
@@ -114,7 +133,7 @@ def validate_battlefield_registered_objects(current_document_record, current_reg
             not isinstance(item, dict)
             or set(item) != {'position', 'textureKey'}
             or not isinstance(item['textureKey'], str)
-            or item['textureKey'] not in allowed_ground
+            or item['textureKey'] not in BATTLEFIELD_GROUND_TEXTURES
         ):
             raise ValueError('전투필드에 허용되지 않은 지면 외형입니다.')
         position = item['position']
@@ -130,12 +149,11 @@ def validate_battlefield_registered_objects(current_document_record, current_reg
         ):
             raise ValueError('전투필드 지면 외형 좌표 범위 오류 또는 중복')
         positions.add((x, y))
-    blocked = {
-        (x, y) for y, row in enumerate(current_terrain_rows) for x, code in enumerate(row) if code in 'brtxyk'
-    }
-    covered = set()
+
+
+def validate_battlefield_spawns(current_field_data, current_column_count, current_row_count, blocked):
     current_spawn_positions = []
-    for current_spawn_name in ('allySpawns', 'enemySpawns'):
+    for current_spawn_name in BATTLEFIELD_SPAWN_FIELDS:
         current_spawn_records = current_field_data.get(current_spawn_name)
         if (
             not isinstance(current_spawn_records, list)
@@ -167,46 +185,55 @@ def validate_battlefield_registered_objects(current_document_record, current_reg
         raise ValueError('전투필드 스폰 후보는 180도 회전 대칭이어야 합니다.')
     if blocked & (current_ally_positions | current_enemy_positions):
         raise ValueError('전투필드 스폰 후보가 차단 칸과 겹칩니다.')
-    for current_object_record in current_field_data.get('objects', []):
-        current_texture_key = current_object_record.get('textureKey')
-        current_properties = current_registered_properties.get(current_texture_key)
-        if (
-            not current_properties
-            or current_properties['retired']
-            or current_properties['footprint_columns'] is None
-        ):
-            raise ValueError(
-                '전투필드에 활성 등록 빌보드와 공용 속성이 필요합니다: ' + str(current_texture_key)
-            )
-        current_position = current_object_record['position']
-        if (
-            current_position['column'] + current_properties['footprint_columns'] > current_column_count
-            or current_position['row'] + current_properties['footprint_rows'] > current_row_count
-        ):
-            raise ValueError('전투필드 빌보드 점유 범위가 필드를 벗어났습니다: ' + current_texture_key)
-        if (
-            current_object_record.get('role', 'scenery') == 'scenery'
-            and current_properties['blocks_movement']
-        ):
-            raise ValueError(
-                '전투필드 통행 장식은 이동 차단 빌보드를 사용할 수 없습니다: ' + current_texture_key
-            )
-        footprint = {
-            (current_position['column'] + x, current_position['row'] + y)
-            for x in range(current_properties['footprint_columns'])
-            for y in range(current_properties['footprint_rows'])
-        }
-        if current_object_record.get('role', 'scenery') == 'scenery':
-            if footprint & blocked:
-                raise ValueError('통행 장식이 전투필드 차단 칸과 겹칩니다.')
-            continue
-        cells = [tuple(cell) for cell in current_object_record.get('blockedCells', [])]
-        if (
-            not cells
-            or len(set(cells)) != len(cells)
-            or set(cells) & covered
-            or not set(cells) <= blocked & footprint
-        ):
+
+
+def battlefield_obstacle_cells(
+    current_object_record, current_registered_properties, current_column_count, current_row_count, blocked
+):
+    """구조 검사를 마친 배치의 실제 점유 범위를 대조한다. 통행 장식은 차단 칸을 소유하지 않는다."""
+    current_texture_key = current_object_record.get('textureKey')
+    current_properties = current_registered_properties.get(current_texture_key)
+    if (
+        not current_properties
+        or current_properties['retired']
+        or current_properties['footprint_columns'] is None
+    ):
+        raise ValueError('전투필드에 활성 등록 빌보드와 공용 속성이 필요합니다: ' + str(current_texture_key))
+    current_position = current_object_record['position']
+    if (
+        current_position['column'] + current_properties['footprint_columns'] > current_column_count
+        or current_position['row'] + current_properties['footprint_rows'] > current_row_count
+    ):
+        raise ValueError('전투필드 빌보드 점유 범위가 필드를 벗어났습니다: ' + current_texture_key)
+    is_scenery = current_object_record.get('role', BATTLEFIELD_SCENERY_ROLE) == BATTLEFIELD_SCENERY_ROLE
+    if is_scenery and current_properties['blocks_movement']:
+        raise ValueError('전투필드 통행 장식은 이동 차단 빌보드를 사용할 수 없습니다: ' + current_texture_key)
+    footprint = {
+        (current_position['column'] + x, current_position['row'] + y)
+        for x in range(current_properties['footprint_columns'])
+        for y in range(current_properties['footprint_rows'])
+    }
+    if is_scenery:
+        if footprint & blocked:
+            raise ValueError('통행 장식이 전투필드 차단 칸과 겹칩니다.')
+        return set()
+    coordinates = current_object_record.get('blockedCells', [])
+    cells = {tuple(cell) for cell in coordinates}
+    if not cells or len(cells) != len(coordinates) or not cells <= blocked & footprint:
+        raise ValueError('잘못된 차단 좌표 또는 중복된 장애물 표시입니다.')
+    return cells
+
+
+def validate_battlefield_registered_objects(current_document_record, current_registered_properties):
+    """등록된 장애물과 지형의 차단 칸이 중복이나 누락 없이 일치해야 한다."""
+    data = current_document_record['data']
+    columns, rows, blocked = battlefield_grid(data)
+    validate_ground_overrides(data, columns, rows)
+    validate_battlefield_spawns(data, columns, rows, blocked)
+    covered = set()
+    for placement in data.get('objects', []):
+        cells = battlefield_obstacle_cells(placement, current_registered_properties, columns, rows, blocked)
+        if cells & covered:
             raise ValueError('잘못된 차단 좌표 또는 중복된 장애물 표시입니다.')
         covered.update(cells)
     if covered != blocked:
@@ -255,20 +282,23 @@ def validate_battlefield_object_cells(
     current_footprint_sizes,
 ):
     # 지형의 실제 통행 판정은 게임 서버가 담당한다. 여기서는 표시 범위와 좌표 형식을 검증한다.
-    current_object_role = current_object_record.get('role', 'scenery')
+    current_object_role = current_object_record.get('role', BATTLEFIELD_SCENERY_ROLE)
     current_blocked_cells = current_object_record.get('blockedCells', [])
     current_object_position = current_object_record['position']
     current_origin_cell = (current_object_position['column'], current_object_position['row'])
     current_seen_cells = set()
-    if current_object_role not in (BATTLEFIELD_OBSTACLE_ROLE, 'scenery') or not isinstance(
+    if current_object_role not in (BATTLEFIELD_OBSTACLE_ROLE, BATTLEFIELD_SCENERY_ROLE) or not isinstance(
         current_blocked_cells, list
     ):
         raise ValueError(f'{current_object_context} 장애물 역할 또는 차단 목록 오류')
-    if current_object_role == 'scenery':
+    if current_object_role == BATTLEFIELD_SCENERY_ROLE:
         if current_blocked_cells:
             raise ValueError(f'{current_object_context} 장식에 차단 좌표 지정 불가')
         return
-    if current_document_data.get('obstacleLayout') != 'explicit' or 'terrain' not in current_grid_formats:
+    if (
+        current_document_data.get('obstacleLayout') != EXPLICIT_OBSTACLE_LAYOUT
+        or 'terrain' not in current_grid_formats
+    ):
         raise ValueError(f'{current_object_context} 명시적 장애물에는 explicit 설정과 지형이 필요합니다.')
     # DB 저장 시 등록 점유 크기를 적용한다. 구조 검사만 할 때는 스키마의 최대 크기를 사용한다.
     current_footprint_size = (
