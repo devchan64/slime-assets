@@ -171,3 +171,25 @@ class ConsumerDeliveryTests(TestCase):
             finally:
                 temporary_gateway_server.shutdown()
                 temporary_gateway_thread.join()
+
+
+class DeliveryResponseTests(TestCase):
+    def test_invalid_response_closes_connection_without_accepting_partial_json(self):
+        limit = 4 * 1024 * 1024
+        for raw in (b'[]', b'{"generation":1,"generation":2}', b'{}' + b' ' * (limit - 2) + b'x'):
+            with self.subTest(size=len(raw)), patch.object(consumer_delivery, 'HTTPConnection') as client:
+                response = client.return_value.getresponse.return_value
+                response.status = 200
+                response.read.side_effect = lambda length: raw[:length]
+                with self.assertRaises(ValueError):
+                    consumer_delivery.request_delivery_command(8771, 'database-status')
+                client.return_value.close.assert_called_once()
+
+    def test_response_at_size_limit_is_accepted(self):
+        raw = b'{}'.ljust(4 * 1024 * 1024)
+        with patch.object(consumer_delivery, 'HTTPConnection') as client:
+            response = client.return_value.getresponse.return_value
+            response.status = 200
+            response.read.side_effect = lambda length: raw[:length]
+            self.assertEqual(consumer_delivery.request_delivery_command(8771, 'database-status'), {})
+            client.return_value.close.assert_called_once()

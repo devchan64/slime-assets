@@ -8,10 +8,16 @@ import os
 from threading import Event, Thread
 from uuid import uuid4
 
+from asset_service.ledger_json import load_ledger_json
 from asset_service.local_asset_paths import DELIVERY_RECEIPT_PATH
 from asset_service.ledger_yaml import load_yaml
 
 
+DELIVERY_GATEWAY_HOST = '127.0.0.1'
+DELIVERY_DEFAULT_PORT = 8771
+DELIVERY_RESPONSE_LIMIT = 4 * 1024 * 1024
+DELIVERY_STATUS_TIMEOUT = 5
+DELIVERY_SYNC_TIMEOUT = 90
 DELIVERY_STATUS_COMMAND = 'database-status'
 DELIVERY_SYNC_COMMAND = 'database-sync'
 DELIVERY_SERVICE_NAME = 'map-assets'
@@ -26,13 +32,28 @@ DELIVERY_RETRY_SECONDS = 10
 DELIVERY_WORKER_LOG = logging.getLogger('uvicorn.error')
 
 
+def read_delivery_response(response, command: str) -> dict:
+    """제한을 넘어선 응답의 앞부분만 유효한 JSON으로 해석하지 않도록 한 바이트 더 읽는다."""
+    if response.status != 200:
+        raise RuntimeError(f'{command} HTTP {response.status}')
+    raw = response.read(DELIVERY_RESPONSE_LIMIT + 1)
+    if len(raw) > DELIVERY_RESPONSE_LIMIT:
+        raise ValueError('소비 파일 전달 응답 크기 초과')
+    result = load_ledger_json(raw, '소비 파일 전달 응답')
+    if not isinstance(result, dict):
+        raise ValueError('소비 파일 전달 응답은 객체여야 합니다.')
+    return result
+
+
 def request_delivery_command(management_gateway_port, management_command_name):
     # 게이트웨이에는 DB 접속 정보나 에셋 API 인증 토큰을 전달하지 않는다.
-    management_gateway_origin = f'http://127.0.0.1:{management_gateway_port}'
+    management_gateway_origin = f'http://{DELIVERY_GATEWAY_HOST}:{management_gateway_port}'
     management_http_connection = HTTPConnection(
-        '127.0.0.1',
+        DELIVERY_GATEWAY_HOST,
         management_gateway_port,
-        timeout=90 if management_command_name == DELIVERY_SYNC_COMMAND else 5,
+        timeout=DELIVERY_SYNC_TIMEOUT
+        if management_command_name == DELIVERY_SYNC_COMMAND
+        else DELIVERY_STATUS_TIMEOUT,
     )
     try:
         management_http_connection.request(
@@ -47,17 +68,14 @@ def request_delivery_command(management_gateway_port, management_command_name):
             ),
             {'Content-Type': 'application/json', 'Origin': management_gateway_origin},
         )
-        management_http_response = management_http_connection.getresponse()
-        if management_http_response.status != 200:
-            raise RuntimeError(f'{management_command_name} HTTP {management_http_response.status}')
-        return json.loads(management_http_response.read(4 * 1024 * 1024))
+        return read_delivery_response(management_http_connection.getresponse(), management_command_name)
     finally:
         management_http_connection.close()
 
 
 class ConsumerDeliveryWorker:
     def __init__(self, asset_repository_root):
-        self.management_gateway_port = int(os.environ.get(DELIVERY_GATEWAY_PORT_KEY, '8771'))
+        self.management_gateway_port = int(os.environ.get(DELIVERY_GATEWAY_PORT_KEY, DELIVERY_DEFAULT_PORT))
         if not 1 <= self.management_gateway_port <= 65535:
             raise ValueError('ASSET_DELIVERY_GATEWAY_PORT는 1~65535 정수여야 합니다.')
         self.delivery_receipt_path = asset_repository_root / DELIVERY_RECEIPT_PATH
