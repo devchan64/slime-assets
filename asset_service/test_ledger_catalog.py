@@ -76,3 +76,22 @@ class LedgerCatalogTests(TestCase):
             with self.subTest(change=change, data=data), self.assertRaises(ValueError):
                 source.build_ledger_bundle()
         source.read_registration_tables.assert_not_called()
+
+    def test_repeated_read_keeps_first_hash_when_file_changes(self):
+        from pathlib import Path
+        import subprocess
+        from tempfile import TemporaryDirectory
+
+        with TemporaryDirectory() as root:
+            subprocess.run(['git', 'init', '-q', root], check=True)
+            path = Path(root) / 'catalog.yaml'
+            path.write_bytes(b'name: first')
+            subprocess.run(['git', '-C', root, 'add', path.name], check=True)
+            source = AssetLedgerSource(root)
+            source.read_ledger_bytes(path.name)
+            first_hashes = source.current_file_hashes.copy()
+            self.assertEqual(source.read_ledger_bytes(path.name), b'name: first')
+            path.write_bytes(b'name: second')
+            with self.assertRaisesRegex(ValueError, path.name):
+                source.read_ledger_bytes(path.name)
+            self.assertEqual(source.current_file_hashes, first_hashes)

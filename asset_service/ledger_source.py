@@ -62,7 +62,8 @@ class AssetLedgerSource:
         current_ledger_source.current_tracked_paths = set(current_tracked_output.decode().split('\0'))
         current_ledger_source.current_file_hashes = {}
 
-    def read_ledger_bytes(current_ledger_source, current_relative_path):
+    def read_ledger_bytes(current_ledger_source, current_relative_path: str) -> bytes:
+        """한 동기화에서 같은 파일을 다시 읽으면 최초 해시와 비교하고 변경 시 중단한다."""
         current_source_path = current_ledger_source.current_repository_root / current_relative_path
         if (
             current_relative_path not in current_ledger_source.current_tracked_paths
@@ -74,9 +75,10 @@ class AssetLedgerSource:
         ):
             raise ValueError('원장은 Git 추적된 일반 파일이어야 합니다: ' + current_relative_path)
         current_source_bytes = current_source_path.read_bytes()
-        current_ledger_source.current_file_hashes[current_relative_path] = hashlib.sha256(
-            current_source_bytes
-        ).hexdigest()
+        digest = hashlib.sha256(current_source_bytes).hexdigest()
+        first_digest = current_ledger_source.current_file_hashes.setdefault(current_relative_path, digest)
+        if digest != first_digest:
+            raise ValueError(f'동기화 중 원장 파일이 변경되었습니다: {current_relative_path}')
         return current_source_bytes
 
     def read_ledger_document(current_ledger_source, current_relative_path):
