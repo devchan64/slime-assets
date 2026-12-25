@@ -3,7 +3,6 @@
 from decimal import Decimal
 from hashlib import sha256
 import json
-from pathlib import Path
 import re
 from textwrap import indent
 
@@ -23,6 +22,8 @@ from asset_service.ledger_yaml import (
     LEDGER_MANIFEST_NAME,
     LEDGER_SCHEMA_VERSION,
     load_manifest_document,
+    read_verified_ledger_bytes,
+    resolve_ledger_path,
     is_ledger_digest,
     dump_yaml,
     load_yaml,
@@ -271,9 +272,7 @@ def load_map_tables(current_ledger_root, current_table_descriptors):
     current_map_files = {}
     current_file_hashes = current_table_descriptors['map_documents']['files']
     for current_file_name, current_file_hash in current_file_hashes.items():
-        current_file_bytes = resolve_ledger_path(current_ledger_root, current_file_name).read_bytes()
-        if hash_ledger_bytes(current_file_bytes) != current_file_hash:
-            raise ValueError('맵 원장 해시 불일치 ' + current_file_name)
+        current_file_bytes = read_verified_ledger_bytes(current_ledger_root, current_file_name, current_file_hash)
         current_map_files[current_file_name] = split_file(current_file_bytes)[0]
     current_map_tables = decode_map_files(current_map_files)
     current_map_descriptors = describe_map_tables(current_map_tables)
@@ -385,16 +384,6 @@ def build_ledger_manifest(current_table_descriptors):
     return dump_yaml(current_manifest_record)
 
 
-def resolve_ledger_path(current_ledger_root, current_relative_path):
-    current_target_path = Path(current_ledger_root) / current_relative_path
-    if (
-        current_target_path.resolve() != current_target_path.absolute()
-        or not current_target_path.resolve().is_relative_to(Path(current_ledger_root).resolve())
-    ):
-        raise ValueError('원장 경로 이탈 또는 링크 ' + current_relative_path)
-    return current_target_path
-
-
 def validate_manifest_tables(current_table_descriptors):
     # 맵 파일 형식은 다른 테이블의 files를 참조하므로 모든 설명 구조부터 확인한다.
     for descriptor in current_table_descriptors.values():
@@ -460,9 +449,7 @@ def load_actor_tables(current_ledger_root, current_descriptors):
     body_hashes = {}
     current_actor_rows = {current_table_name: {} for current_table_name in ACTOR_TABLE_NAMES}
     for current_file_name, current_file_hash in current_descriptors['image_versions']['files'].items():
-        current_file_bytes = resolve_ledger_path(current_ledger_root, current_file_name).read_bytes()
-        if hash_ledger_bytes(current_file_bytes) != current_file_hash:
-            raise ValueError('캐릭터 원장 파일 해시 불일치 ' + current_file_name)
+        current_file_bytes = read_verified_ledger_bytes(current_ledger_root, current_file_name, current_file_hash)
         body = split_file(current_file_bytes)[0]
         body_hashes[current_file_name] = hash_ledger_bytes(body)
         current_actor_document = load_yaml(body)
@@ -525,9 +512,7 @@ def load_ledger_table(current_ledger_root, current_table_name, current_table_des
     current_key_length = PUBLIC_TABLE_LAYOUTS[current_table_name][0]
     current_table_records = {}
     for current_file_name, expected_file_hash in current_table_descriptor['files'].items():
-        current_file_bytes = resolve_ledger_path(current_ledger_root, current_file_name).read_bytes()
-        if hash_ledger_bytes(current_file_bytes) != expected_file_hash:
-            raise ValueError('원장 파일 해시 불일치 ' + current_file_name)
+        current_file_bytes = read_verified_ledger_bytes(current_ledger_root, current_file_name, expected_file_hash)
         body = split_file(current_file_bytes)[0]
         current_table_descriptor = dict(
             current_table_descriptor, files={current_file_name: hash_ledger_bytes(body)}

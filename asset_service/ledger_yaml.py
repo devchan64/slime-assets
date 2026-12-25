@@ -3,6 +3,7 @@
 from hashlib import sha256
 import json
 import re
+from pathlib import Path
 from textwrap import indent
 import yaml
 
@@ -65,9 +66,28 @@ def load_manifest_document(raw):
     return manifest
 
 
+def resolve_ledger_path(current_ledger_root, current_relative_path):
+    """읽기와 발행에 사용할 경로를 검사한다. 아직 생성하지 않은 파일도 허용한다."""
+    root = Path(current_ledger_root)
+    relative = Path(current_relative_path)
+    target = root / relative
+    resolved = target.resolve()
+    if relative.is_absolute() or resolved != target.absolute() or not resolved.is_relative_to(root.resolve()):
+        raise ValueError(f'원장 경로 이탈 또는 링크 {current_relative_path}')
+    return target
+
+
+def read_verified_ledger_bytes(root, name: str, digest: str) -> bytes:
+    """등록 부록을 분리하기 전에 파일 전체를 매니페스트와 대조한다."""
+    raw = resolve_ledger_path(root, name).read_bytes()
+    if sha256(raw).hexdigest() != digest:
+        raise ValueError(f'원장 파일 해시 불일치 {name}')
+    return raw
+
+
 def read_verified_manifest(ledger_root):
     """파일만 읽는 소비자에게 세대 검증을 마친 문서와 같은 시점의 원본을 반환한다."""
-    raw = (ledger_root / LEDGER_MANIFEST_NAME).read_bytes()
+    raw = resolve_ledger_path(ledger_root, LEDGER_MANIFEST_NAME).read_bytes()
     manifest = load_manifest_document(raw)
     payload = {key: value for key, value in manifest.items() if key != 'generation'}
     encoded = json.dumps(

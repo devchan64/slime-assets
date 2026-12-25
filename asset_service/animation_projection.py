@@ -262,7 +262,12 @@ def effect_animation_versions(effects):
 def project_ledger(root):
     """검증한 원장에서 경로와 SHA-256별 JSON을 복원한다. 하나라도 실패하면 결과를 반환하지 않는다."""
     if __package__:
-        from .ledger_yaml import collect_ledger_file_hashes, load_yaml, read_verified_manifest
+        from .ledger_yaml import (
+            collect_ledger_file_hashes,
+            load_yaml,
+            read_verified_ledger_bytes,
+            read_verified_manifest,
+        )
     else:
         from runpy import run_path
         from pathlib import Path
@@ -270,6 +275,7 @@ def project_ledger(root):
         yaml_helpers = run_path(str(Path(__file__).with_name('ledger_yaml.py')))
         collect_ledger_file_hashes = yaml_helpers['collect_ledger_file_hashes']
         load_yaml = yaml_helpers['load_yaml']
+        read_verified_ledger_bytes = yaml_helpers['read_verified_ledger_bytes']
         read_verified_manifest = yaml_helpers['read_verified_manifest']
     manifest, _ = read_verified_manifest(root)
     tables = manifest['tables']
@@ -281,25 +287,19 @@ def project_ledger(root):
     if EFFECT_LEDGER_FILENAME not in effect_files:
         raise ValueError(f'이펙트 원장 파일 누락: {EFFECT_LEDGER_FILENAME}')
 
-    def checked(name, digest):
-        path = root / name
-        if path.resolve() != path or not path.is_relative_to(root) or '..' in path.parts:
-            raise ValueError('원장 경로 오류')
-        raw = path.read_bytes()
-        if hashlib.sha256(raw).hexdigest() != digest:
-            raise ValueError('원장 손상 ' + name)
-        return load_yaml(raw)
+    def read_document(name, digest):
+        return load_yaml(read_verified_ledger_bytes(root, name, digest))
 
     shared_images = {}
     for name, digest in image_files.items():
-        index_source_rows(shared_images, IMAGE_VERSION_TABLE, checked(name, digest), name)
+        index_source_rows(shared_images, IMAGE_VERSION_TABLE, read_document(name, digest), name)
     result = {}
     for name, actor_digest in manifest['actors'].items():
-        document = checked(name, actor_digest)
+        document = read_document(name, actor_digest)
         for path, digest, text in actor_animation_versions(document, shared_images):
             result.setdefault(path, {})[digest] = text
     name = EFFECT_LEDGER_FILENAME
-    effects = checked(name, effect_files[name])
+    effects = read_document(name, effect_files[name])
     for path, digest, text in effect_animation_versions(effects):
         result.setdefault(path, {})[digest] = text
     return result

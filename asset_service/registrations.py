@@ -11,7 +11,8 @@ from asset_service.animation_projection import (
 )
 from asset_service.asset_edit_contracts import BILLBOARD_VERSION_PREFIX, billboard_image_path
 from asset_service.ledger_yaml import (
-    LEDGER_MANIFEST_NAME, collect_ledger_file_hashes, is_ledger_digest, dump_yaml, load_yaml, read_verified_manifest,
+    LEDGER_DIRECTORY, LEDGER_MANIFEST_NAME, collect_ledger_file_hashes, is_ledger_digest,
+    dump_yaml, load_yaml, read_verified_ledger_bytes, read_verified_manifest, resolve_ledger_path,
 )
 
 IMAGE_REFERENCE = 'image'
@@ -416,12 +417,7 @@ def read_rows(root, manifest, include_sources=False):
     rows = {}
     sources = {name: {} for name in REGISTRATION_SOURCE_LAYOUTS}
     for name, digest in files.items():
-        path = root / name
-        if not path.resolve().is_relative_to(root.resolve()) or path.resolve() != path.absolute():
-            raise ValueError('등록 원장 경로 오류')
-        raw = path.read_bytes()
-        if sha256(raw).hexdigest() != digest:
-            raise ValueError('등록 원장 해시 불일치 ' + name)
+        raw = read_verified_ledger_bytes(root, name, digest)
         body, appendix = split_file(raw)
         if include_sources:
             index_registration_sources(name, body, sources)
@@ -440,10 +436,10 @@ def read_rows(root, manifest, include_sources=False):
 
 
 def read_catalog(repository, *, include_manifest_hash=False):
-    root = Path(repository).resolve() / 'ledger'
+    root = Path(repository).resolve() / LEDGER_DIRECTORY
     manifest, raw = read_verified_manifest(root)
     rows, sources = read_rows(root, manifest, True)
-    if raw != (root / LEDGER_MANIFEST_NAME).read_bytes():
+    if raw != resolve_ledger_path(root, LEDGER_MANIFEST_NAME).read_bytes():
         raise ValueError('등록 원장 세대 변경')
     catalog = {'schema_version': 1, 'assets': expand_entries(rows, sources)}
     if include_manifest_hash:

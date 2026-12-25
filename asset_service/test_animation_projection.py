@@ -165,3 +165,13 @@ class AnimationProjectionTests(TestCase):
                 path.write_bytes(dump_yaml(manifest))
                 with self.subTest(table=table, value=value), self.assertRaises(ValueError):
                     project_ledger(root)
+
+    def test_manifest_link_is_rejected_even_with_matching_content(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.write_effect_ledger(root, 'assets/spark.animation.json')
+            manifest = root / 'manifest.yaml'
+            original = manifest.rename(root / 'other.yaml')
+            manifest.symlink_to(original)
+            with self.assertRaisesRegex(ValueError, 'manifest.yaml'):
+                project_ledger(root)
