@@ -1,37 +1,86 @@
 """맵 문서를 셀·배치 테이블로 분해하고 기존 API 계약으로 복원한다."""
+
 from copy import deepcopy
 import re
 from pathlib import PurePosixPath
 from psycopg.types.json import Jsonb
 
-MAP_GRID_FIELD_NAMES = ('terrainRows','terrain','elevations')
-MAP_SHARED_PROPERTY_FIELDS = frozenset(('anchorX','anchorY','groundFootprintColumns','groundFootprintRows',
-    'displayHeight','billboardBlocksMovement','billboardPlacementAnchor','billboardAnchorMode',
-    'shadowOffsetColumn','shadowOffsetRow','shadowScaleX','shadowScaleY','shadowCoordinateVersion','shadowSizeVersion','shadowGradientStart','shadowLengthRatio','shadowOpacity'))
+BATTLEFIELD_DOCUMENT_PREFIX = 'terrain/battlefields/'
+TERRAIN_DOCUMENT_PREFIX = 'terrain/maps/'
+FIELD_TILE_PREFIX = 'field_tiles/'
+FIELD_TILE_METADATA = frozenset(('field_tiles/index.yaml', 'field_tiles/codes.yaml'))
+MAP_GRID_FIELD_NAMES = ('terrainRows', 'terrain', 'elevations')
+MAP_SHARED_PROPERTY_FIELDS = frozenset(
+    (
+        'anchorX',
+        'anchorY',
+        'groundFootprintColumns',
+        'groundFootprintRows',
+        'displayHeight',
+        'billboardBlocksMovement',
+        'billboardPlacementAnchor',
+        'billboardAnchorMode',
+        'shadowOffsetColumn',
+        'shadowOffsetRow',
+        'shadowScaleX',
+        'shadowScaleY',
+        'shadowCoordinateVersion',
+        'shadowSizeVersion',
+        'shadowGradientStart',
+        'shadowLengthRatio',
+        'shadowOpacity',
+    )
+)
 
 
 PUBLIC_MAP_ROOT_DOCUMENTS = frozenset(('world-map.yaml', 'battlefield_encounters.yaml'))
-PUBLIC_MAP_DOCUMENT_ROOTS = frozenset(('map_names','field_tiles','map_spawns','city_layouts','field_waypoints','terrain'))
+PUBLIC_MAP_DOCUMENT_ROOTS = frozenset(
+    ('map_names', 'field_tiles', 'map_spawns', 'city_layouts', 'field_waypoints', 'terrain')
+)
 
 
 def validate_battlefield_registered_objects(current_document_record, current_registered_properties):
     """서버가 사용하는 공용 속성으로 편집 배치의 통행 역할과 점유 범위를 확인한다."""
     current_field_data = current_document_record['data']
-    current_column_count, current_row_count = current_field_data.get('columns'), current_field_data.get('rows')
-    if type(current_column_count) is not int or type(current_row_count) is not int or current_column_count <= 0 or current_row_count <= 0:
+    current_column_count, current_row_count = (
+        current_field_data.get('columns'),
+        current_field_data.get('rows'),
+    )
+    if (
+        type(current_column_count) is not int
+        or type(current_row_count) is not int
+        or current_column_count <= 0
+        or current_row_count <= 0
+    ):
         raise ValueError('전투필드 크기 오류')
     current_terrain_rows = current_field_data.get('terrain')
-    if (not isinstance(current_terrain_rows, list) or len(current_terrain_rows) != current_row_count
-            or any(not isinstance(current_terrain_row, str) or len(current_terrain_row) != current_column_count
-                   for current_terrain_row in current_terrain_rows)):
+    if (
+        not isinstance(current_terrain_rows, list)
+        or len(current_terrain_rows) != current_row_count
+        or any(
+            not isinstance(current_terrain_row, str) or len(current_terrain_row) != current_column_count
+            for current_terrain_row in current_terrain_rows
+        )
+    ):
         raise ValueError('전투필드 지형과 필드 크기 불일치')
     if current_field_data.get('obstacleLayout') != 'explicit' or current_field_data.get('bridges'):
         raise ValueError('전투필드에는 명시적 장애물 배치가 필요하며 교량은 사용할 수 없습니다.')
     # BattlefieldGroundOverride와 동일한 육지 외형만 발행한다. 빌보드 이름에는 이 제한을 적용하지 않는다.
     allowed_ground = {
-        'salt-flat-crust-v2', 'salt-flat-mixed-soil-v1', 'dry-creek-eroded-sand-v1', 'quartz-dust-road-v1',
-        'cinder-ash-trail-v1', 'pebble-natural-rounded-v1', 'pebble-coarse-0-v1', 'pebble-coarse-1-v1',
-        'pebble-coarse-2-v1', 'pebble-sand-scattered-v1', 'pebble-sand-medium-v1', 'grass', 'ash', 'dirt-road',
+        'salt-flat-crust-v2',
+        'salt-flat-mixed-soil-v1',
+        'dry-creek-eroded-sand-v1',
+        'quartz-dust-road-v1',
+        'cinder-ash-trail-v1',
+        'pebble-natural-rounded-v1',
+        'pebble-coarse-0-v1',
+        'pebble-coarse-1-v1',
+        'pebble-coarse-2-v1',
+        'pebble-sand-scattered-v1',
+        'pebble-sand-medium-v1',
+        'grass',
+        'ash',
+        'dirt-road',
         'silver-marsh-muddy-grass-v1',
     }
     if any(set(row) - set('gdfprtabvlmucesyxkRABCDEFGHIJK') for row in current_terrain_rows):
@@ -41,59 +90,103 @@ def validate_battlefield_registered_objects(current_document_record, current_reg
         raise ValueError('전투필드 지면 외형은 목록이어야 합니다.')
     positions = set()
     for item in overrides:
-        if (not isinstance(item, dict) or set(item) != {'position', 'textureKey'}
-                or not isinstance(item['textureKey'], str) or item['textureKey'] not in allowed_ground):
+        if (
+            not isinstance(item, dict)
+            or set(item) != {'position', 'textureKey'}
+            or not isinstance(item['textureKey'], str)
+            or item['textureKey'] not in allowed_ground
+        ):
             raise ValueError('전투필드에 허용되지 않은 지면 외형입니다.')
         position = item['position']
         if not isinstance(position, dict) or set(position) != {'column', 'row'}:
             raise ValueError('전투필드 지면 외형 좌표 오류')
         x, y = position['column'], position['row']
-        if (type(x) is not int or type(y) is not int or not 0 <= x < current_column_count
-                or not 0 <= y < current_row_count or (x, y) in positions):
+        if (
+            type(x) is not int
+            or type(y) is not int
+            or not 0 <= x < current_column_count
+            or not 0 <= y < current_row_count
+            or (x, y) in positions
+        ):
             raise ValueError('전투필드 지면 외형 좌표 범위 오류 또는 중복')
         positions.add((x, y))
-    blocked = {(x, y) for y, row in enumerate(current_terrain_rows) for x, code in enumerate(row) if code in 'brtxyk'}
+    blocked = {
+        (x, y) for y, row in enumerate(current_terrain_rows) for x, code in enumerate(row) if code in 'brtxyk'
+    }
     covered = set()
     current_spawn_positions = []
     for current_spawn_name in ('allySpawns', 'enemySpawns'):
         current_spawn_records = current_field_data.get(current_spawn_name)
-        if (not isinstance(current_spawn_records, list) or len(current_spawn_records) < 4
-                or any(not isinstance(current_position, list) or len(current_position) != 2
-                       or any(type(current_axis) is not int or current_axis < 0 for current_axis in current_position)
-                       or current_position[0] >= current_column_count or current_position[1] >= current_row_count
-                       for current_position in current_spawn_records)):
+        if (
+            not isinstance(current_spawn_records, list)
+            or len(current_spawn_records) < 4
+            or any(
+                not isinstance(current_position, list)
+                or len(current_position) != 2
+                or any(type(current_axis) is not int or current_axis < 0 for current_axis in current_position)
+                or current_position[0] >= current_column_count
+                or current_position[1] >= current_row_count
+                for current_position in current_spawn_records
+            )
+        ):
             raise ValueError('전투필드 스폰 후보 오류: ' + current_spawn_name)
-        current_spawn_positions.append({tuple(current_position) for current_position in current_spawn_records})
+        current_spawn_positions.append(
+            {tuple(current_position) for current_position in current_spawn_records}
+        )
         if len(current_spawn_positions[-1]) != len(current_spawn_records):
             raise ValueError('전투필드 스폰 후보 중복')
     current_ally_positions, current_enemy_positions = current_spawn_positions
-    if (current_ally_positions & current_enemy_positions or
-            {(current_column_count - 1 - current_column, current_row_count - 1 - current_row)
-             for current_column, current_row in current_ally_positions} != current_enemy_positions):
+    if (
+        current_ally_positions & current_enemy_positions
+        or {
+            (current_column_count - 1 - current_column, current_row_count - 1 - current_row)
+            for current_column, current_row in current_ally_positions
+        }
+        != current_enemy_positions
+    ):
         raise ValueError('전투필드 스폰 후보는 180도 회전 대칭이어야 합니다.')
     if blocked & (current_ally_positions | current_enemy_positions):
         raise ValueError('전투필드 스폰 후보가 차단 칸과 겹칩니다.')
     for current_object_record in current_field_data.get('objects', []):
         current_texture_key = current_object_record.get('textureKey')
         current_properties = current_registered_properties.get(current_texture_key)
-        if not current_properties or current_properties['retired'] or current_properties['footprint_columns'] is None:
-            raise ValueError('전투필드에 활성 등록 빌보드와 공용 속성이 필요합니다: ' + str(current_texture_key))
+        if (
+            not current_properties
+            or current_properties['retired']
+            or current_properties['footprint_columns'] is None
+        ):
+            raise ValueError(
+                '전투필드에 활성 등록 빌보드와 공용 속성이 필요합니다: ' + str(current_texture_key)
+            )
         current_position = current_object_record['position']
-        if (current_position['column'] + current_properties['footprint_columns'] > current_column_count
-                or current_position['row'] + current_properties['footprint_rows'] > current_row_count):
+        if (
+            current_position['column'] + current_properties['footprint_columns'] > current_column_count
+            or current_position['row'] + current_properties['footprint_rows'] > current_row_count
+        ):
             raise ValueError('전투필드 빌보드 점유 범위가 필드를 벗어났습니다: ' + current_texture_key)
-        if current_object_record.get('role', 'scenery') == 'scenery' and current_properties['blocks_movement']:
-            raise ValueError('전투필드 통행 장식은 이동 차단 빌보드를 사용할 수 없습니다: ' + current_texture_key)
-        footprint = {(current_position['column'] + x, current_position['row'] + y)
-                     for x in range(current_properties['footprint_columns'])
-                     for y in range(current_properties['footprint_rows'])}
+        if (
+            current_object_record.get('role', 'scenery') == 'scenery'
+            and current_properties['blocks_movement']
+        ):
+            raise ValueError(
+                '전투필드 통행 장식은 이동 차단 빌보드를 사용할 수 없습니다: ' + current_texture_key
+            )
+        footprint = {
+            (current_position['column'] + x, current_position['row'] + y)
+            for x in range(current_properties['footprint_columns'])
+            for y in range(current_properties['footprint_rows'])
+        }
         if current_object_record.get('role', 'scenery') == 'scenery':
             if footprint & blocked:
                 raise ValueError('통행 장식이 전투필드 차단 칸과 겹칩니다.')
             continue
         cells = [tuple(cell) for cell in current_object_record.get('blockedCells', [])]
-        if (not cells or len(set(cells)) != len(cells) or set(cells) & covered
-                or not set(cells) <= blocked & footprint):
+        if (
+            not cells
+            or len(set(cells)) != len(cells)
+            or set(cells) & covered
+            or not set(cells) <= blocked & footprint
+        ):
             raise ValueError('잘못된 차단 좌표 또는 중복된 장애물 표시입니다.')
         covered.update(cells)
     if covered != blocked:
@@ -104,15 +197,30 @@ def validate_public_map_path(current_document_path):
     if not isinstance(current_document_path, str) or not current_document_path:
         raise ValueError('맵 문서 경로는 문자열이어야 합니다.')
     current_relative_path = PurePosixPath(current_document_path)
-    if (current_relative_path.is_absolute() or '..' in current_relative_path.parts
-            or str(current_relative_path) != current_document_path or '\\' in current_document_path
-            or current_relative_path.suffix != '.yaml'
-            or (current_document_path not in PUBLIC_MAP_ROOT_DOCUMENTS and
-                (len(current_relative_path.parts) < 2 or current_relative_path.parts[0] not in PUBLIC_MAP_DOCUMENT_ROOTS))):
+    if (
+        current_relative_path.is_absolute()
+        or '..' in current_relative_path.parts
+        or str(current_relative_path) != current_document_path
+        or '\\' in current_document_path
+        or current_relative_path.suffix != '.yaml'
+        or (
+            current_document_path not in PUBLIC_MAP_ROOT_DOCUMENTS
+            and (
+                len(current_relative_path.parts) < 2
+                or current_relative_path.parts[0] not in PUBLIC_MAP_DOCUMENT_ROOTS
+            )
+        )
+    ):
         raise ValueError('공개 맵 문서 허용 경로가 아닙니다: ' + current_document_path)
 
 
-def validate_battlefield_object_cells(current_object_record, current_document_data, current_grid_formats, current_object_context, current_footprint_sizes):
+def validate_battlefield_object_cells(
+    current_object_record,
+    current_document_data,
+    current_grid_formats,
+    current_object_context,
+    current_footprint_sizes,
+):
     # 지형의 실제 통행 판정은 게임 서버가 담당한다. 여기서는 표시 범위와 좌표 형식을 검증한다.
     current_object_role = current_object_record.get('role', 'scenery')
     current_blocked_cells = current_object_record.get('blockedCells', [])
@@ -128,134 +236,286 @@ def validate_battlefield_object_cells(current_object_record, current_document_da
     if current_document_data.get('obstacleLayout') != 'explicit' or 'terrain' not in current_grid_formats:
         raise ValueError(f'{current_object_context} 명시적 장애물에는 explicit 설정과 지형이 필요합니다.')
     # DB 저장 시 등록 점유 크기를 적용한다. 구조 검사만 할 때는 스키마의 최대 크기를 사용한다.
-    current_footprint_size = (8, 8) if current_footprint_sizes is None else current_footprint_sizes.get(current_object_record.get('textureKey'))
+    current_footprint_size = (
+        (8, 8)
+        if current_footprint_sizes is None
+        else current_footprint_sizes.get(current_object_record.get('textureKey'))
+    )
     if not current_footprint_size:
         raise ValueError(f'{current_object_context} 장애물 점유 정보 누락')
     for current_blocked_cell in current_blocked_cells:
-        if (not isinstance(current_blocked_cell, list) or len(current_blocked_cell) != 2
-                or any(type(current_axis_value) is not int or current_axis_value < 0 for current_axis_value in current_blocked_cell)
-                or tuple(current_blocked_cell) in current_seen_cells
-                or any(not 0 <= current_axis_value - current_origin_value < current_axis_extent
-                       for current_axis_value, current_origin_value, current_axis_extent in zip(current_blocked_cell, current_origin_cell, current_footprint_size))
-                or any(current_blocked_cell[0] >= current_grid_format['columns'] or current_blocked_cell[1] >= current_grid_format['rows']
-                       for current_grid_format in current_grid_formats.values())):
+        if (
+            not isinstance(current_blocked_cell, list)
+            or len(current_blocked_cell) != 2
+            or any(
+                type(current_axis_value) is not int or current_axis_value < 0
+                for current_axis_value in current_blocked_cell
+            )
+            or tuple(current_blocked_cell) in current_seen_cells
+            or any(
+                not 0 <= current_axis_value - current_origin_value < current_axis_extent
+                for current_axis_value, current_origin_value, current_axis_extent in zip(
+                    current_blocked_cell, current_origin_cell, current_footprint_size
+                )
+            )
+            or any(
+                current_blocked_cell[0] >= current_grid_format['columns']
+                or current_blocked_cell[1] >= current_grid_format['rows']
+                for current_grid_format in current_grid_formats.values()
+            )
+        ):
             raise ValueError(f'{current_object_context} 잘못된 차단 좌표 {current_blocked_cell!r}')
         current_seen_cells.add(tuple(current_blocked_cell))
     if current_origin_cell not in current_seen_cells:
         raise ValueError(f'{current_object_context} 차단 좌표에 배치 위치 누락')
 
 
-def split_map_document_records(current_document_path,current_document_record,current_footprint_sizes=None):
+def split_map_document_records(current_document_path, current_document_record, current_footprint_sizes=None):
     validate_public_map_path(current_document_path)
-    if not isinstance(current_document_record,dict) or set(current_document_record)!={'managementId','data'}:
+    if not isinstance(current_document_record, dict) or set(current_document_record) != {
+        'managementId',
+        'data',
+    }:
         raise ValueError('맵 문서는 managementId·data만 허용합니다.')
-    current_document_data=deepcopy(current_document_record['data'])
-    if not isinstance(current_document_data,dict):
+    current_document_data = deepcopy(current_document_record['data'])
+    if not isinstance(current_document_data, dict):
         raise ValueError('맵 문서 data는 객체여야 합니다.')
-    current_grid_records=[]
-    current_grid_formats={}
-    for current_grid_name in (*MAP_GRID_FIELD_NAMES,'rows'):
-        current_grid_values=current_document_data.get(current_grid_name)
-        if not isinstance(current_grid_values,list):continue
-        if not current_grid_values or not all(isinstance(current_row_values,(str,list)) for current_row_values in current_grid_values):
-            raise ValueError('맵 격자 형식 오류: '+current_document_path+':'+current_grid_name)
-        current_row_format='string' if isinstance(current_grid_values[0],str) else 'list'
-        current_grid_width=len(current_grid_values[0])
-        if not current_grid_width:raise ValueError('빈 맵 격자')
-        for current_row_index,current_row_values in enumerate(current_grid_values):
-            if len(current_row_values)!=current_grid_width or isinstance(current_row_values,str)!=(current_row_format=='string'):
+    current_grid_records = []
+    current_grid_formats = {}
+    for current_grid_name in (*MAP_GRID_FIELD_NAMES, 'rows'):
+        current_grid_values = current_document_data.get(current_grid_name)
+        if not isinstance(current_grid_values, list):
+            continue
+        if not current_grid_values or not all(
+            isinstance(current_row_values, (str, list)) for current_row_values in current_grid_values
+        ):
+            raise ValueError('맵 격자 형식 오류: ' + current_document_path + ':' + current_grid_name)
+        current_row_format = 'string' if isinstance(current_grid_values[0], str) else 'list'
+        current_grid_width = len(current_grid_values[0])
+        if not current_grid_width:
+            raise ValueError('빈 맵 격자')
+        for current_row_index, current_row_values in enumerate(current_grid_values):
+            if len(current_row_values) != current_grid_width or isinstance(current_row_values, str) != (
+                current_row_format == 'string'
+            ):
                 raise ValueError('맵 격자의 행 형식·폭 불일치')
-            for current_column_index,current_cell_value in enumerate(current_row_values):
-                if type(current_cell_value) not in (str,int):raise ValueError('맵 셀은 문자열 또는 정수여야 합니다.')
-                current_grid_records.append((current_grid_name,current_column_index,current_row_index,current_cell_value))
-        current_grid_formats[current_grid_name]={'format':current_row_format,'columns':current_grid_width,'rows':len(current_grid_values)}
+            for current_column_index, current_cell_value in enumerate(current_row_values):
+                if type(current_cell_value) not in (str, int):
+                    raise ValueError('맵 셀은 문자열 또는 정수여야 합니다.')
+                current_grid_records.append(
+                    (current_grid_name, current_column_index, current_row_index, current_cell_value)
+                )
+        current_grid_formats[current_grid_name] = {
+            'format': current_row_format,
+            'columns': current_grid_width,
+            'rows': len(current_grid_values),
+        }
         del current_document_data[current_grid_name]
-    current_object_present='objects' in current_document_data
-    current_object_values=current_document_data.pop('objects',[])
-    if not isinstance(current_object_values,list):raise ValueError('맵 objects는 목록이어야 합니다.')
-    current_object_records=[]
-    current_object_identifiers=set()
-    current_linked_blocked_cells=set()
-    for current_object_index,current_object_record in enumerate(current_object_values):
-        if not isinstance(current_object_record,dict) or MAP_SHARED_PROPERTY_FIELDS & current_object_record.keys():
+    current_object_present = 'objects' in current_document_data
+    current_object_values = current_document_data.pop('objects', [])
+    if not isinstance(current_object_values, list):
+        raise ValueError('맵 objects는 목록이어야 합니다.')
+    current_object_records = []
+    current_object_identifiers = set()
+    current_linked_blocked_cells = set()
+    for current_object_index, current_object_record in enumerate(current_object_values):
+        if (
+            not isinstance(current_object_record, dict)
+            or MAP_SHARED_PROPERTY_FIELDS & current_object_record.keys()
+        ):
             raise ValueError('맵별 공용 속성 재정의 금지')
-        current_allowed_fields={'id','kind','position','textureKey','tileAnchor','frameSize'}
+        current_allowed_fields = {'id', 'kind', 'position', 'textureKey', 'tileAnchor', 'frameSize'}
         current_object_context = f'{current_document_path} objects[{current_object_index}]'
-        if current_document_path.startswith('terrain/battlefields/'):
+        if current_document_path.startswith(BATTLEFIELD_DOCUMENT_PREFIX):
             current_allowed_fields.update(('role', 'blockedCells'))
-        if not {'id','kind','position'} <= current_object_record.keys() or set(current_object_record)-current_allowed_fields:
-            current_invalid_fields = ({'id','kind','position'} - current_object_record.keys()) | (current_object_record.keys() - current_allowed_fields)
-            raise ValueError(f'{current_object_context} 맵 배치 필수 필드 누락 또는 허용되지 않은 필드 {sorted(current_invalid_fields, key=str)}')
-        if current_object_record['kind'] not in ('ward-tower','decoration','billboard'):
+        if (
+            not {'id', 'kind', 'position'} <= current_object_record.keys()
+            or set(current_object_record) - current_allowed_fields
+        ):
+            current_invalid_fields = ({'id', 'kind', 'position'} - current_object_record.keys()) | (
+                current_object_record.keys() - current_allowed_fields
+            )
+            raise ValueError(
+                f'{current_object_context} 맵 배치 필수 필드 누락 또는 허용되지 않은 필드 {sorted(current_invalid_fields, key=str)}'
+            )
+        if current_object_record['kind'] not in ('ward-tower', 'decoration', 'billboard'):
             raise ValueError('맵 배치 kind 오류')
-        if current_object_record.get('tileAnchor','center') not in ('back','center','front'):
+        if current_object_record.get('tileAnchor', 'center') not in ('back', 'center', 'front'):
             raise ValueError('맵 배치 tileAnchor 오류')
-        current_texture_value=current_object_record.get('textureKey')
-        if current_object_record['kind']!='ward-tower' and (not isinstance(current_texture_value,str) or not re.fullmatch(r'[a-z][a-z0-9-]*',current_texture_value)):
+        current_texture_value = current_object_record.get('textureKey')
+        if current_object_record['kind'] != 'ward-tower' and (
+            not isinstance(current_texture_value, str)
+            or not re.fullmatch(r'[a-z][a-z0-9-]*', current_texture_value)
+        ):
             raise ValueError('맵 배치 textureKey 오류')
-        current_object_identifier=current_object_record['id']
-        if not isinstance(current_object_identifier,str) or not re.fullmatch(r'[a-z][a-z0-9-]*',current_object_identifier):
+        current_object_identifier = current_object_record['id']
+        if not isinstance(current_object_identifier, str) or not re.fullmatch(
+            r'[a-z][a-z0-9-]*', current_object_identifier
+        ):
             raise ValueError('맵 배치 ID 오류')
-        if current_object_identifier in current_object_identifiers:raise ValueError('맵 오브젝트 ID 중복')
+        if current_object_identifier in current_object_identifiers:
+            raise ValueError('맵 오브젝트 ID 중복')
         current_object_identifiers.add(current_object_identifier)
-        current_position_record=current_object_record['position']
-        if not isinstance(current_position_record,dict) or set(current_position_record)!={'column','row'} or any(type(current_position_value) is not int or current_position_value<0 for current_position_value in current_position_record.values()):
+        current_position_record = current_object_record['position']
+        if (
+            not isinstance(current_position_record, dict)
+            or set(current_position_record) != {'column', 'row'}
+            or any(
+                type(current_position_value) is not int or current_position_value < 0
+                for current_position_value in current_position_record.values()
+            )
+        ):
             raise ValueError('맵 배치 좌표 오류')
         for current_grid_format in current_grid_formats.values():
-            if current_position_record['column']>=current_grid_format['columns'] or current_position_record['row']>=current_grid_format['rows']:
+            if (
+                current_position_record['column'] >= current_grid_format['columns']
+                or current_position_record['row'] >= current_grid_format['rows']
+            ):
                 raise ValueError('맵 배치 좌표가 격자 범위를 벗어났습니다.')
         if 'role' in current_object_record or 'blockedCells' in current_object_record:
-            validate_battlefield_object_cells(current_object_record, current_document_data, current_grid_formats, current_object_context, current_footprint_sizes)
+            validate_battlefield_object_cells(
+                current_object_record,
+                current_document_data,
+                current_grid_formats,
+                current_object_context,
+                current_footprint_sizes,
+            )
             if current_object_record.get('role') == 'obstacle':
-                current_object_blocked_cells = {tuple(current_cell) for current_cell in current_object_record['blockedCells']}
+                current_object_blocked_cells = {
+                    tuple(current_cell) for current_cell in current_object_record['blockedCells']
+                }
                 if current_linked_blocked_cells & current_object_blocked_cells:
                     raise ValueError(f'{current_object_context} 다른 장애물과 차단 좌표 중복')
                 current_linked_blocked_cells.update(current_object_blocked_cells)
-        current_object_metadata={current_field_name:current_field_value for current_field_name,current_field_value in current_object_record.items() if current_field_name not in ('id','position','textureKey')}
-        current_object_records.append((current_object_identifier,current_object_index,current_object_record.get('textureKey'),
-            current_position_record['column'],current_position_record['row'],current_object_metadata))
-    return current_document_data,current_grid_formats,current_grid_records,current_object_present,current_object_records
+        current_object_metadata = {
+            current_field_name: current_field_value
+            for current_field_name, current_field_value in current_object_record.items()
+            if current_field_name not in ('id', 'position', 'textureKey')
+        }
+        current_object_records.append(
+            (
+                current_object_identifier,
+                current_object_index,
+                current_object_record.get('textureKey'),
+                current_position_record['column'],
+                current_position_record['row'],
+                current_object_metadata,
+            )
+        )
+    return (
+        current_document_data,
+        current_grid_formats,
+        current_grid_records,
+        current_object_present,
+        current_object_records,
+    )
 
 
-def insert_map_document_records(current_database_connection,current_document_path,current_document_record):
+def insert_map_document_records(current_database_connection, current_document_path, current_document_record):
     current_footprint_sizes = {}
-    if current_document_path.startswith('terrain/battlefields/'):
-        current_footprint_sizes = {current_asset_row['asset_id']:(current_asset_row['footprint_columns'],current_asset_row['footprint_rows'])
-            for current_asset_row in current_database_connection.execute('SELECT asset_id,footprint_columns,footprint_rows FROM content.billboard_properties')}
-    current_metadata_record,current_grid_formats,current_grid_records,current_object_present,current_object_records=split_map_document_records(current_document_path,current_document_record,current_footprint_sizes)
+    if current_document_path.startswith(BATTLEFIELD_DOCUMENT_PREFIX):
+        current_footprint_sizes = {
+            current_asset_row['asset_id']: (
+                current_asset_row['footprint_columns'],
+                current_asset_row['footprint_rows'],
+            )
+            for current_asset_row in current_database_connection.execute(
+                'SELECT asset_id,footprint_columns,footprint_rows FROM content.billboard_properties'
+            )
+        }
+    (
+        current_metadata_record,
+        current_grid_formats,
+        current_grid_records,
+        current_object_present,
+        current_object_records,
+    ) = split_map_document_records(current_document_path, current_document_record, current_footprint_sizes)
     for current_object_record in current_object_records:
-        if current_object_record[2] and current_database_connection.execute('SELECT 1 FROM content.billboard_assets WHERE asset_id=%s AND retired',(current_object_record[2],)).fetchone():
-            raise ValueError('폐기된 빌보드는 배치할 수 없습니다: '+current_object_record[2])
-    current_database_connection.execute('INSERT INTO content.map_documents VALUES(%s,%s,1,%s,%s,%s)',
-        (current_document_path,current_document_record['managementId'],Jsonb(current_metadata_record),Jsonb(current_grid_formats),current_object_present))
+        if (
+            current_object_record[2]
+            and current_database_connection.execute(
+                'SELECT 1 FROM content.billboard_assets WHERE asset_id=%s AND retired',
+                (current_object_record[2],),
+            ).fetchone()
+        ):
+            raise ValueError('폐기된 빌보드는 배치할 수 없습니다: ' + current_object_record[2])
+    current_database_connection.execute(
+        'INSERT INTO content.map_documents VALUES(%s,%s,1,%s,%s,%s)',
+        (
+            current_document_path,
+            current_document_record['managementId'],
+            Jsonb(current_metadata_record),
+            Jsonb(current_grid_formats),
+            current_object_present,
+        ),
+    )
     with current_database_connection.cursor() as current_database_cursor:
-        current_database_cursor.executemany('INSERT INTO content.map_grid_cells VALUES(%s,%s,%s,%s,%s)',
-            [(current_document_path,current_grid_name,current_column_index,current_row_index,Jsonb(current_cell_value))
-             for current_grid_name,current_column_index,current_row_index,current_cell_value in current_grid_records])
-        current_database_cursor.executemany('INSERT INTO content.map_object_records VALUES(%s,%s,%s,%s,%s,%s,%s)',
-            [(current_document_path,*current_object_record[:-1],Jsonb(current_object_record[-1])) for current_object_record in current_object_records])
+        current_database_cursor.executemany(
+            'INSERT INTO content.map_grid_cells VALUES(%s,%s,%s,%s,%s)',
+            [
+                (
+                    current_document_path,
+                    current_grid_name,
+                    current_column_index,
+                    current_row_index,
+                    Jsonb(current_cell_value),
+                )
+                for current_grid_name, current_column_index, current_row_index, current_cell_value in current_grid_records
+            ],
+        )
+        current_database_cursor.executemany(
+            'INSERT INTO content.map_object_records VALUES(%s,%s,%s,%s,%s,%s,%s)',
+            [
+                (current_document_path, *current_object_record[:-1], Jsonb(current_object_record[-1]))
+                for current_object_record in current_object_records
+            ],
+        )
 
 
-def read_map_document_records(current_database_connection,current_document_path):
+def read_map_document_records(current_database_connection, current_document_path):
     validate_public_map_path(current_document_path)
-    current_document_record=current_database_connection.execute('SELECT * FROM content.map_documents WHERE document_path=%s',(current_document_path,)).fetchone()
-    if current_document_record is None:raise ValueError('DB 맵 문서가 없습니다: '+current_document_path)
-    current_document_data=deepcopy(current_document_record['document_metadata'])
-    for current_grid_name,current_grid_format in current_document_record['grid_formats'].items():
-        current_grid_rows=[[None]*current_grid_format['columns'] for current_row_index in range(current_grid_format['rows'])]
-        current_cell_records=current_database_connection.execute('SELECT * FROM content.map_grid_cells WHERE document_path=%s AND grid_field=%s ORDER BY tile_row,tile_column',
-            (current_document_path,current_grid_name)).fetchall()
-        if len(current_cell_records)!=current_grid_format['columns']*current_grid_format['rows']:
+    current_document_record = current_database_connection.execute(
+        'SELECT * FROM content.map_documents WHERE document_path=%s', (current_document_path,)
+    ).fetchone()
+    if current_document_record is None:
+        raise ValueError('DB 맵 문서가 없습니다: ' + current_document_path)
+    current_document_data = deepcopy(current_document_record['document_metadata'])
+    for current_grid_name, current_grid_format in current_document_record['grid_formats'].items():
+        current_grid_rows = [
+            [None] * current_grid_format['columns']
+            for current_row_index in range(current_grid_format['rows'])
+        ]
+        current_cell_records = current_database_connection.execute(
+            'SELECT * FROM content.map_grid_cells WHERE document_path=%s AND grid_field=%s ORDER BY tile_row,tile_column',
+            (current_document_path, current_grid_name),
+        ).fetchall()
+        if len(current_cell_records) != current_grid_format['columns'] * current_grid_format['rows']:
             raise ValueError('DB 맵 격자 셀 누락')
         for current_cell_record in current_cell_records:
-            current_grid_rows[current_cell_record['tile_row']][current_cell_record['tile_column']]=current_cell_record['cell_value']
-        current_document_data[current_grid_name]=[''.join(current_row_values) for current_row_values in current_grid_rows] if current_grid_format['format']=='string' else current_grid_rows
+            current_grid_rows[current_cell_record['tile_row']][current_cell_record['tile_column']] = (
+                current_cell_record['cell_value']
+            )
+        current_document_data[current_grid_name] = (
+            [''.join(current_row_values) for current_row_values in current_grid_rows]
+            if current_grid_format['format'] == 'string'
+            else current_grid_rows
+        )
     if current_document_record['object_field_present']:
-        current_object_records=current_database_connection.execute('SELECT * FROM content.map_object_records WHERE document_path=%s ORDER BY object_order',(current_document_path,)).fetchall()
-        current_document_data['objects']=[]
+        current_object_records = current_database_connection.execute(
+            'SELECT * FROM content.map_object_records WHERE document_path=%s ORDER BY object_order',
+            (current_document_path,),
+        ).fetchall()
+        current_document_data['objects'] = []
         for current_object_record in current_object_records:
-            current_object_values={'id':current_object_record['object_id'],
-                'position':{'column':current_object_record['tile_column'],'row':current_object_record['tile_row']},**current_object_record['object_metadata']}
-            if current_object_record['asset_id'] is not None:current_object_values['textureKey']=current_object_record['asset_id']
+            current_object_values = {
+                'id': current_object_record['object_id'],
+                'position': {
+                    'column': current_object_record['tile_column'],
+                    'row': current_object_record['tile_row'],
+                },
+                **current_object_record['object_metadata'],
+            }
+            if current_object_record['asset_id'] is not None:
+                current_object_values['textureKey'] = current_object_record['asset_id']
             current_document_data['objects'].append(current_object_values)
-    return {'managementId':current_document_record['management_id'],'data':current_document_data}
+    return {'managementId': current_document_record['management_id'], 'data': current_document_data}
