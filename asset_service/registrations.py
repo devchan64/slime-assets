@@ -344,9 +344,24 @@ def restore_registration_reference(key: tuple, data: dict, tables: dict) -> None
         data.update(path=effect['animation'], sha256=sha256(effect_bytes(effect['animationData'])).hexdigest())
 
 
+def ordered_registration_rows(rows: dict):
+    """조회와 발행이 같은 등록 키를 쓰도록 정렬 전에 행의 ID·버전을 대조한다."""
+    for key, row in rows.items():
+        if (
+            not isinstance(row, (list, tuple))
+            or len(row) != 4
+            or not all(isinstance(field, str) and field for field in row[:3])
+            or key != tuple(row[:2])
+            or not isinstance(row[3], dict)
+            or any(field in row[3] for field in REGISTRATION_KEY_FIELDS)
+        ):
+            raise ValueError(f'등록 키 또는 행 형식 오류: {key}')
+    return sorted(rows.items())
+
+
 def expand_entries(rows, tables):
     entries = []
-    for key, (management_id, version, owner, attributes) in sorted(rows.items()):
+    for key, (management_id, version, owner, attributes) in ordered_registration_rows(rows):
         data = dict(attributes, managementId=management_id, version=version)
         try:
             restore_registration_reference(key, data, tables)
@@ -366,7 +381,7 @@ def split_file(raw):
 
 def sections(rows):
     owners = defaultdict(list)
-    for key, (identifier, version, owner, data) in sorted(rows.items()):
+    for key, (identifier, version, owner, data) in ordered_registration_rows(rows):
         owners[owner].append(dict(managementId=identifier, version=version, **data))
     return {name: dump_yaml({REGISTRATION_SECTION_NAME: entries}) for name, entries in owners.items()}
 

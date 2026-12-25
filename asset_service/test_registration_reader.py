@@ -67,3 +67,12 @@ class RegistrationReaderTests(TestCase):
             rows = {key: [*key, 'entries.yaml', dict(source={}, **reference)]}
             with self.subTest(reference=reference), self.assertRaisesRegex(ValueError, 'tree'):
                 expand_entries(rows, tables)
+
+    def test_registration_key_must_match_row_before_expansion(self):
+        from asset_service.registrations import expand_entries
+
+        key = ('tree', 'main')
+        data = dict(path='assets/tree.png', sha256='a' * 64, source={})
+        for row in (['other', 'main', 'entries.yaml', data], [*key, 'entries.yaml', None], [*key]):
+            with self.subTest(row=row), self.assertRaises(ValueError):
+                expand_entries({key: row}, {})
