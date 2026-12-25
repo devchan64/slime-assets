@@ -36,3 +36,21 @@ class RegistrationOwnerTests(unittest.TestCase):
                                       'maps/world/world-map.yaml')
         with current_test_case.assertRaisesRegex(ValueError, '맵 관리 ID 불일치'):
             current_test_case.resolve_test_owner(current_map_path, 'map.other')
+
+
+class SharedOwnerTests(unittest.TestCase):
+    def test_conflict_precedes_registration_and_file_changes(self):
+        from copy import deepcopy
+        from asset_service.registrations import attach_sections
+
+        path = 'actors/player.yaml'
+        descriptors = {
+            'sprite_profiles': {'files': {path: 'a' * 64}},
+            'sprite_frames': {'files': {path: 'b' * 64}},
+        }
+        before = deepcopy(descriptors)
+        files = {path: b'body'}
+        with self.assertRaisesRegex(ValueError, 'actors/player.yaml'):
+            attach_sections(None, descriptors, files, {})
+        self.assertEqual(descriptors, before)
+        self.assertEqual(files, {path: b'body'})

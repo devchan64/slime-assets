@@ -387,16 +387,29 @@ if __name__ == '__main__':
                      ensure_ascii=False))
 
 
+def shared_owner_files(descriptors):
+    """등록부를 다시 붙이기 전에 같은 물리 파일을 참조하는 테이블의 해시를 대조한다."""
+    owners = defaultdict(list)
+    for table_name, descriptor in descriptors.items():
+        if table_name == TABLE:
+            continue
+        files = descriptor['files']
+        for name, digest in files.items():
+            references = owners[name]
+            if references and references[0][name] != digest:
+                raise ValueError('공유 원장 해시 충돌 ' + name)
+            references.append(files)
+    return owners
+
+
 def attach_sections(root, descriptors, files, rows):
     from asset_service.table_ledger import encode_table_rows
+
+    owners = shared_owner_files(descriptors)
     descriptor = encode_table_rows(TABLE, rows, include_table_yaml=False)[0]
     descriptor['files'] = {}
     descriptors[TABLE] = descriptor
     pending = sections(rows)
-    owners = defaultdict(list)
-    for table in descriptors.values():
-        for name in table['files']:
-            owners[name].append(table['files'])
     for name, references in owners.items():
         if name in files:
             body = files[name]
