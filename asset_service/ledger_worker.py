@@ -21,6 +21,7 @@ LEDGER_LISTEN_QUERY = 'LISTEN asset_ledger_changed'
 LEDGER_NOTIFICATION_SECONDS = 0.25
 LEDGER_RETRY_SECONDS = 2
 LEDGER_HEALTH_SECONDS = 5
+EXCLUDED_FILES_FIELD = 'excluded'
 
 
 @contextmanager
@@ -72,10 +73,10 @@ class TableLedgerWorker:
             # dev에서는 마지막 시트 접수까지 포함해 종료 시 한 번만 부분 발행한다.
             dev_shutdown = dev_ledger_enabled()
             result = current_worker_instance.synchronize(dev_shutdown=dev_shutdown)
-            if dev_shutdown and isinstance(result, dict) and result.get('excluded'):
+            if dev_shutdown and isinstance(result, dict) and result.get(EXCLUDED_FILES_FIELD):
                 logging.warning(
                     'dev 종료 · 충돌 원장 제외 · %s · 나머지 저장 완료. 제외한 DB 변경은 발행 대기로 유지합니다.',
-                    ', '.join(result['excluded']),
+                    ', '.join(result[EXCLUDED_FILES_FIELD]),
                 )
                 return
             with current_worker_instance.connection_factory() as current_database_connection:
@@ -90,26 +91,33 @@ class TableLedgerWorker:
             return self.publish_pending(dev_shutdown=dev_shutdown)
 
     def publish_pending(self, *, dev_shutdown=False):
+        """충돌 병합 후 한 번만 재발행한다. 종료 시 제외된 파일은 DB 대기로 남긴다."""
         try:
             return export_committed_tables(self.connection_factory, self.repository_root)
         except LedgerPublicationConflict:
-            # 발행 잠금을 놓고 병합한다. dev 외에는 기존 스토리 전용 정책을 유지한다.
-            from asset_service.ledger_import import import_committed_ledger
+            partial_result = self.merge_publication_conflict(dev_shutdown=dev_shutdown)
+            if partial_result is not None:
+                return partial_result
+        return export_committed_tables(self.connection_factory, self.repository_root)
 
-            if dev_shutdown and dev_ledger_enabled():
-                result = import_committed_ledger(
-                    self.connection_factory, self.repository_root, allow_worktree=True, dev_shutdown=True
-                )
-                if result.get('excluded'):
-                    return result
-                return export_committed_tables(self.connection_factory, self.repository_root)
-            import_committed_ledger(
-                self.connection_factory,
-                self.repository_root,
-                allow_worktree=True,
-                story_changes_only=not dev_ledger_enabled(),
+    def merge_publication_conflict(self, *, dev_shutdown):
+        """발행 잠금을 놓은 뒤 병합한다. 개발 환경 외에서는 스토리 변경만 허용한다."""
+        from asset_service.ledger_import import import_committed_ledger
+
+        development = dev_ledger_enabled()
+        if dev_shutdown and development:
+            result = import_committed_ledger(
+                self.connection_factory, self.repository_root, allow_worktree=True, dev_shutdown=True
             )
-            return export_committed_tables(self.connection_factory, self.repository_root)
+            return result if result.get(EXCLUDED_FILES_FIELD) else None
+
+        import_committed_ledger(
+            self.connection_factory,
+            self.repository_root,
+            allow_worktree=True,
+            story_changes_only=not development,
+        )
+        return None
 
     def wait_for_ledger_change(self, listener_connection):
         # 통지가 없어도 주기적으로 원장을 대조하고, 종료 요청은 짧은 간격으로 확인한다.

@@ -113,3 +113,23 @@ class DevLedgerTests(unittest.TestCase):
                     merge.side_effect = LedgerMergeConflict()
                     with self.assertRaises(LedgerMergeConflict):
                         worker.__exit__(None, None, None)
+
+    @patch.dict(os.environ, ASSET_DB_STAGE='dev')
+    def test_shutdown_retries_once_only_when_merge_has_no_exclusions(self):
+        worker = TableLedgerWorker(None, '/test')
+        for excluded in ([], ['asset_types.yaml']):
+            result = {'excluded': excluded}
+            with (
+                self.subTest(excluded=excluded),
+                patch('asset_service.ledger_worker.export_committed_tables',
+                      side_effect=LedgerPublicationConflict()) as publish,
+                patch('asset_service.ledger_import.import_committed_ledger', return_value=result) as merge,
+            ):
+                if excluded:
+                    self.assertIs(worker.publish_pending(dev_shutdown=True), result)
+                    publish.assert_called_once()
+                else:
+                    with self.assertRaises(LedgerPublicationConflict):
+                        worker.publish_pending(dev_shutdown=True)
+                    self.assertEqual(publish.call_count, 2)
+                merge.assert_called_once_with(None, '/test', allow_worktree=True, dev_shutdown=True)
