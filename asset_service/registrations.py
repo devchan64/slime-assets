@@ -23,6 +23,25 @@ REQUIRED = {'managementId', 'version', 'path', 'sha256', 'source'}
 OPTIONAL = {'frontend_path', 'name', 'width', 'height', 'license'}
 
 
+STORY_ASSET_CATEGORY = 'story'
+CHARACTER_ASSET_CATEGORY = 'characters'
+MONSTER_SPRITE_PREFIX = 'assets/sprites/monsters/'
+MONSTER_STANDING_DIRECTORY = 'standing-v1'
+MONSTER_IDLE_SEPARATOR = '-idle-'
+EFFECT_SPRITE_PREFIX = 'assets/sprites/effects/'
+EFFECT_LEDGER_PATH = 'effect_assets.yaml'
+MAP_ASSET_PREFIX = 'assets/maps/'
+CATEGORY_LEDGER_PATHS = {
+    'billboards': 'billboard_assets.yaml',
+    'buildings': 'building_properties.yaml',
+}
+PLAYER_PROFILE_IDENTIFIER = 'garam'
+DEFAULT_PROFILE_ALIAS = 'default'
+PLAYER_LEDGER_PATH = 'actors/player-garam.yaml'
+CATALOG_OWNER_TEMPLATE = 'catalog/{}.yaml'
+ACTOR_OWNER_TEMPLATE = 'actors/{}-{}.yaml'
+
+
 # 파일명이나 장면이 바뀌어도 한 관리번호의 모든 버전을 같은 곳에 둔다.
 STORY_CATALOG_RANGES = ('a-c', 'd-g', 'h-l', 'm', 'n-p', 'q-r', 's', 't-z')
 
@@ -126,14 +145,56 @@ def validate_story_references(entries):
             raise ValueError('스토리 현행 참조 대상 불일치 ' + entry['path'])
 
 
-def split_entries(entries, tables):
+def actor_ledger_paths(sprite_profile_rows):
+    owner_by_profile = {
+        current_profile_row[0]: ACTOR_OWNER_TEMPLATE.format(current_profile_row[1], current_profile_row[0])
+        for current_profile_row in sprite_profile_rows
+    }
+    # 구버전 기본 캐릭터 경로는 플레이어 가람의 프로필이 있을 때만 연결한다.
+    if owner_by_profile.get(PLAYER_PROFILE_IDENTIFIER) == PLAYER_LEDGER_PATH:
+        owner_by_profile[DEFAULT_PROFILE_ALIAS] = PLAYER_LEDGER_PATH
+    return owner_by_profile
+
+
+def registration_owner_path(current_asset_entry, actor_owner_paths, map_management_ids):
     from asset_service.map_ledger import map_owner_path
+
+    current_asset_path = current_asset_entry['path']
+    asset_management_id = current_asset_entry['managementId']
+    asset_path_parts = current_asset_path.split('/')
+    current_asset_category = asset_path_parts[1]
+    default_owner_path = CATALOG_OWNER_TEMPLATE.format(current_asset_category)
+    if current_asset_category == STORY_ASSET_CATEGORY:
+        return story_catalog_owner(asset_management_id)
+    if current_asset_category == CHARACTER_ASSET_CATEGORY:
+        if len(asset_path_parts) < 3:
+            raise ValueError('캐릭터 경로 누락 ' + current_asset_path)
+        return actor_owner_paths.get(asset_path_parts[2], default_owner_path)
+    if current_asset_path.startswith(MONSTER_SPRITE_PREFIX) and len(asset_path_parts) > 4:
+        # 기존 대기 시트는 방향 폴더 아래의 파일명에 몬스터 ID가 있다.
+        if asset_path_parts[3] == MONSTER_STANDING_DIRECTORY:
+            monster_profile_id = asset_path_parts[-1].partition(MONSTER_IDLE_SEPARATOR)[0]
+        else:
+            monster_profile_id = asset_path_parts[4]
+        return actor_owner_paths.get(monster_profile_id, default_owner_path)
+    if current_asset_path.startswith(EFFECT_SPRITE_PREFIX):
+        return EFFECT_LEDGER_PATH
+    if current_asset_path.startswith(MAP_ASSET_PREFIX):
+        map_document_path = current_asset_path.removeprefix(MAP_ASSET_PREFIX)
+        if map_document_path in map_management_ids:
+            if map_management_ids[map_document_path] != asset_management_id:
+                raise ValueError('맵 관리 ID 불일치 ' + current_asset_path)
+            return map_owner_path(map_document_path, map_management_ids)
+    return CATEGORY_LEDGER_PATHS.get(current_asset_category, default_owner_path)
+
+
+def split_entries(entries, tables):
     from asset_service.table_ledger import reject_private_values
-    profiles = {row[0]: 'actors/' + row[1] + '-' + row[0] + '.yaml' for row in tables[SPRITE_PROFILE_TABLE].values()}
-    if profiles.get('garam') == 'actors/player-garam.yaml':
-        profiles['default'] = profiles['garam']
+    actor_owner_paths = actor_ledger_paths(tables[SPRITE_PROFILE_TABLE].values())
     sheets = {(row[4], row[6]): row[:2] for row in tables[SPRITE_SHEET_TABLE].values()}
-    maps = {row[0]: row[1] for row in tables[MAP_DOCUMENT_TABLE].values()}
+    map_management_ids = {
+        current_map_row[0]: current_map_row[1] for current_map_row in tables[MAP_DOCUMENT_TABLE].values()
+    }
     effects = defaultdict(list)
     for effect_id, document in tables[EFFECT_ASSET_TABLE].values():
         if 'animation' in document:
@@ -146,26 +207,7 @@ def split_entries(entries, tables):
         data = entry.copy()
         key = data.pop('managementId'), data.pop('version')
         path = entry['path']
-        parts = path.split('/')
-        category = parts[1]
-        owner = 'catalog/' + category + '.yaml'
-        if category == 'story':
-            owner = story_catalog_owner(key[0])
-        elif category == 'characters' and parts[2] in profiles:
-            owner = profiles[parts[2]]
-        elif path.startswith('assets/sprites/monsters/') and len(parts) > 4:
-            ident = parts[4] if parts[3] != 'standing-v1' else parts[-1].split('-idle-')[0]
-            owner = profiles.get(ident, owner)
-        elif path.startswith('assets/sprites/effects/'):
-            owner = 'effect_assets.yaml'
-        elif category == 'billboards':
-            owner = 'billboard_assets.yaml'
-        elif category == 'buildings':
-            owner = 'building_properties.yaml'
-        elif category == 'maps' and path[12:] in maps:
-            if maps[path[12:]] != key[0]:
-                raise ValueError('맵 관리 ID 불일치 ' + path)
-            owner = map_owner_path(path[12:], maps)
+        current_owner_path = registration_owner_path(entry, actor_owner_paths, map_management_ids)
         image = tables[IMAGE_VERSION_TABLE].get(image_history_key(key, entry['source']))
         if 'billboardImageVersion' in entry['source']:
             if (not image or path != 'assets/billboards/versions/' + entry['sha256'] + '.png'
@@ -188,7 +230,7 @@ def split_entries(entries, tables):
             del data['path'], data['sha256']
         elif path.endswith(ANIMATION_DOCUMENT_SUFFIX) and not is_retired_registration(entry):
             raise ValueError('시트 또는 이펙트 참조 누락 ' + path)
-        rows[key] = [*key, owner, data]
+        rows[key] = [*key, current_owner_path, data]
     return rows
 
 
