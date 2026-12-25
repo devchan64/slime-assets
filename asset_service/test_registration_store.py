@@ -135,3 +135,11 @@ class LocalRegistrationInputTests(unittest.TestCase):
             self.assertEqual(stopped.exception.code, 3)
             self.assertIn('중복', errors.getvalue())
             connect.assert_not_called()
+
+    def test_nonfinite_numbers_rejected_in_nested_source(self):
+        from asset_service.registration_store import parse_registration_request
+
+        for token in ('NaN', 'Infinity', '-Infinity', '1e400', '-1e400'):
+            raw = '{"before":[],"after":[{"source":{"offset":' + token + '}}]}'
+            with self.subTest(token=token), self.assertRaisesRegex(ValueError, '등록 편집 요청'):
+                parse_registration_request(raw, require_manifest=False)
