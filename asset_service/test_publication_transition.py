@@ -66,3 +66,21 @@ class PublicationTransitionTests(TestCase):
             self.assertFalse(matches_publication_transition(marker, 'invalid', after))
             marker.write_text('["' + after + '",null]')
             self.assertFalse(matches_publication_transition(marker, after, None))
+
+    def test_export_rejects_linked_marker_before_opening_database(self):
+        from unittest.mock import Mock
+        from asset_service import ledger_publisher as publisher
+
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            target = root / 'other.json'
+            target.write_bytes(b'[]')
+            with publisher.lock_asset_ledger(root) as lock:
+                marker = lock / PUBLICATION_TRANSITION_FILE
+                marker.symlink_to(target)
+            connect = Mock(side_effect=AssertionError('DB 연결 전 경로 확인 누락'))
+            with self.assertRaisesRegex(ValueError, '링크'):
+                publisher.export_committed_tables(connect, root)
+            connect.assert_not_called()
+            self.assertTrue(marker.is_symlink())
+            self.assertEqual(target.read_bytes(), b'[]')

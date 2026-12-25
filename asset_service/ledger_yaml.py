@@ -7,7 +7,8 @@ import yaml
 
 
 LEDGER_MANIFEST_NAME = 'manifest.yaml'
-ASSET_MANIFEST_PATH = f'ledger/{LEDGER_MANIFEST_NAME}'
+LEDGER_DIRECTORY = 'ledger'
+ASSET_MANIFEST_PATH = f'{LEDGER_DIRECTORY}/{LEDGER_MANIFEST_NAME}'
 LEDGER_SCHEMA_VERSION = 3
 LEDGER_MANIFEST_FIELDS = frozenset(('actors', 'tables', 'generation', 'schemaVersion'))
 

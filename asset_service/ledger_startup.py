@@ -14,9 +14,10 @@ from asset_service.ledger_publisher import (
     verify_ledger_tree,
     matches_publication_transition,
     LEDGER_LOCK_DIRECTORY,
-    PUBLICATION_TRANSITION_FILE,
+    publication_transition_path,
     LEDGER_MANIFEST_PATH,
 )
+from asset_service.ledger_yaml import LEDGER_DIRECTORY
 from asset_service.table_ledger import (
     LEDGER_MANIFEST_NAME,
     hash_ledger_bytes,
@@ -37,7 +38,7 @@ def verify_local_output_sources(repository_root, ledger_root, descriptors):
 
 
 def synchronize_table_startup(current_connection_factory, current_repository_root, check_only_mode):
-    current_ledger_root = resolve_ledger_path(current_repository_root, 'ledger')
+    current_ledger_root = resolve_ledger_path(current_repository_root, LEDGER_DIRECTORY)
     with current_connection_factory() as current_database_connection:
         current_sync_record = current_database_connection.execute(
             'SELECT published_hash,base_commit,EXISTS(SELECT FROM content.ledger_changes) AS pending FROM content.ledger_sync_state'
@@ -53,9 +54,8 @@ def synchronize_table_startup(current_connection_factory, current_repository_roo
     current_file_hashes = ledger_file_hashes(descriptors)
     verify_ledger_tree(current_ledger_root, current_file_hashes)
     current_manifest_hash = current_file_hashes[LEDGER_MANIFEST_NAME]
-    current_transition_path = resolve_ledger_path(
-        current_repository_root, LEDGER_LOCK_DIRECTORY + '/' + PUBLICATION_TRANSITION_FILE
-    )
+    lock_directory = resolve_ledger_path(current_repository_root, LEDGER_LOCK_DIRECTORY)
+    current_transition_path = publication_transition_path(lock_directory)
     if current_sync_record['pending'] and matches_publication_transition(
         current_transition_path, current_sync_record['published_hash'], current_manifest_hash
     ):

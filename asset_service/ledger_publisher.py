@@ -22,7 +22,7 @@ import os
 from pathlib import Path
 import tempfile
 
-from asset_service.ledger_yaml import ASSET_MANIFEST_PATH, collect_ledger_file_hashes
+from asset_service.ledger_yaml import ASSET_MANIFEST_PATH, LEDGER_DIRECTORY, collect_ledger_file_hashes
 from asset_service.table_ledger import (
     MAP_TABLE_NAMES,
     build_map_files,
@@ -42,7 +42,6 @@ from asset_service.table_ledger import (
 
 
 LEDGER_MANIFEST_PATH = ASSET_MANIFEST_PATH
-LEDGER_DIRECTORY = Path(LEDGER_MANIFEST_PATH).parent.as_posix()
 PUBLICATION_TEMP_PREFIX = 'publish-'
 STAGED_TRANSITION_NAME = 'transition'
 RETRY_BASE = 'published'
@@ -147,6 +146,11 @@ def exchange_ledger_directories(current_staging_root, current_ledger_root):
         raise OSError(current_error_number, os.strerror(current_error_number))
 
 
+def publication_transition_path(lock_directory):
+    """시작 검사와 발행 모두 잠금 디렉터리 밖의 기록이나 링크를 거부한다."""
+    return resolve_ledger_path(lock_directory, PUBLICATION_TRANSITION_FILE)
+
+
 def record_publication_transition(staging_directory, lock_directory, before, after, recovery_state):
     """재시도 도중 중단되면 DB는 최초 세대에 남고 파일은 교환 전후 어느 쪽일 수도 있다."""
     if recovery_state is None:
@@ -159,7 +163,7 @@ def record_publication_transition(staging_directory, lock_directory, before, aft
         }
     staged = staging_directory / STAGED_TRANSITION_NAME
     write_ledger_bytes(staged, encode_ledger_value(record))
-    os.replace(staged, lock_directory / PUBLICATION_TRANSITION_FILE)
+    os.replace(staged, publication_transition_path(lock_directory))
     sync_ledger_directory(lock_directory)
 
 
@@ -341,7 +345,7 @@ def export_committed_tables(current_connection_factory, current_repository_root)
     """파일 교체 후 DB 커밋까지 성공해야 전환 기록을 지운다. 실패하면 다음 실행에서 세대를 대조한다."""
     current_repository_root = Path(current_repository_root).resolve(strict=True)
     with lock_asset_ledger(current_repository_root) as current_lock_directory:
-        current_transition_path = current_lock_directory / PUBLICATION_TRANSITION_FILE
+        current_transition_path = publication_transition_path(current_lock_directory)
         with current_connection_factory() as current_database_connection:
             current_database_connection.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ')
             current_sync_record = current_database_connection.execute(

@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 from asset_service.local_asset_paths import PENDING_SPRITE_FILES
 from asset_service.ledger_yaml import (
     ASSET_MANIFEST_PATH,
+    LEDGER_DIRECTORY,
     LEDGER_MANIFEST_NAME,
     collect_ledger_file_hashes,
     load_yaml,
@@ -24,7 +25,6 @@ from asset_service.table_ledger import build_ledger_manifest, read_ledger_manife
 from asset_service.ledger_publisher import ledger_file_hashes, verify_ledger_tree
 
 
-LEDGER_DIRECTORY = Path(ASSET_MANIFEST_PATH).parent
 LEGACY_REGISTRY_VERSION = 1
 SPRITE_TABLE_PREFIX = 'sprite_'
 BACKGROUND_CATALOG_PATH = 'assets/audio/map-bgm.yaml'
