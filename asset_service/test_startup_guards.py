@@ -132,6 +132,26 @@ class StartupGuardTests(unittest.TestCase):
                     stop_asset_server.stop_asset_listener_process(8791, Path.cwd(), 23)
                 current_open_handle.assert_not_called()
 
+    def test_listener_replacement_after_open_cancels_signal(self):
+        with patch.object(stop_asset_server, 'find_asset_listener_process', side_effect=[[23], [24]]), \
+                patch.object(stop_asset_server.os, 'pidfd_open', return_value=42), \
+                patch.object(stop_asset_server.signal, 'pidfd_send_signal') as send, \
+                patch.object(stop_asset_server.os, 'close') as close:
+            with self.assertRaisesRegex(RuntimeError, '변경'):
+                stop_asset_server.stop_asset_listener_process(8791, Path.cwd(), 23)
+            send.assert_not_called()
+            close.assert_called_once_with(42)
+
+    def test_disappearing_unrelated_descriptor_preserves_listener(self):
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as folder:
+            process_root = Path(folder)
+            descriptors = process_root / 'fd'
+            descriptors.mkdir()
+            with patch.object(Path, 'iterdir', return_value=[descriptors / '7', descriptors / '8']), \
+                    patch.object(stop_asset_server.os, 'readlink', side_effect=[FileNotFoundError(), 'socket:[123]']):
+                self.assertTrue(stop_asset_server.process_owns_listener(process_root, {'socket:[123]'}))
+
     def test_restart_waits_for_original_process_exit(self):
         for events in ([(42, stop_asset_server.select.POLLIN)], [], [(42, stop_asset_server.select.POLLNVAL)]):
             with self.subTest(events=events), \

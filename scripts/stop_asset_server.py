@@ -8,14 +8,40 @@ import select
 import sys
 
 
+LOCAL_LISTENER_ADDRESS = '0100007F'
+TCP_LISTEN_STATE = '0A'
+ASSET_SERVER_MODULE = b'uvicorn'
+ASSET_APPLICATION_TARGET = b'asset_service.api:ASSET_INTERNAL_API_APP'
+IDENTIFY_LISTENER_OPTION = '--identify'
+SHUTDOWN_TIMEOUT_MILLISECONDS = 60_000
+
+
+def read_listener_sockets(current_listen_port):
+    listener_address = f'{LOCAL_LISTENER_ADDRESS}:{current_listen_port:04X}'
+    listener_sockets = set()
+    for socket_line in Path('/proc/net/tcp').read_text().splitlines()[1:]:
+        socket_fields = socket_line.split()
+        if socket_fields[1] == listener_address and socket_fields[3] == TCP_LISTEN_STATE:
+            listener_sockets.add(f'socket:[{socket_fields[9]}]')
+    return listener_sockets
+
+
+def process_owns_listener(current_process_path, listener_sockets):
+    for descriptor_path in (current_process_path / 'fd').iterdir():
+        try:
+            descriptor_target = os.readlink(descriptor_path)
+        except FileNotFoundError:
+            # 목록 조회 직후 닫힌 다른 파일 하나 때문에 수신 소켓까지 놓치지 않는다.
+            continue
+        if descriptor_target in listener_sockets:
+            return True
+    return False
+
+
 def find_asset_listener_process(current_listen_port, current_repository_root):
-    # PID 파일은 오래된 PID를 가리킬 수 있으므로 현재 리스닝 소켓과 프로세스를 대조한다.
-    current_socket_inodes = set()
-    for current_socket_line in Path('/proc/net/tcp').read_text().splitlines()[1:]:
-        current_socket_fields = current_socket_line.split()
-        if (current_socket_fields[1] == f'0100007F:{current_listen_port:04X}'
-                and current_socket_fields[3] == '0A'):
-            current_socket_inodes.add(current_socket_fields[9])
+    listener_sockets = read_listener_sockets(current_listen_port)
+    if not listener_sockets:
+        return []
     current_matching_processes = []
     for current_process_path in Path('/proc').iterdir():
         if not current_process_path.name.isdecimal():
@@ -24,14 +50,15 @@ def find_asset_listener_process(current_listen_port, current_repository_root):
             if current_process_path.stat().st_uid != os.getuid():
                 continue
             current_process_arguments = (current_process_path / 'cmdline').read_bytes().split(b'\0')
-            if (b'uvicorn' not in current_process_arguments
-                    or b'asset_service.api:ASSET_INTERNAL_API_APP' not in current_process_arguments
-                    or (current_process_path / 'cwd').resolve() != current_repository_root):
+            if (
+                ASSET_SERVER_MODULE not in current_process_arguments
+                or ASSET_APPLICATION_TARGET not in current_process_arguments
+                or (current_process_path / 'cwd').resolve() != current_repository_root
+            ):
                 continue
-            current_open_sockets = {os.readlink(current_file_path) for current_file_path in (current_process_path / 'fd').iterdir()}
-            if any(f'socket:[{current_socket_inode}]' in current_open_sockets for current_socket_inode in current_socket_inodes):
+            if process_owns_listener(current_process_path, listener_sockets):
                 current_matching_processes.append(int(current_process_path.name))
-        except (OSError, PermissionError):
+        except OSError:
             continue
     return current_matching_processes
 
@@ -39,7 +66,9 @@ def find_asset_listener_process(current_listen_port, current_repository_root):
 def identify_asset_listener_process(current_listen_port, current_repository_root):
     current_matching_processes = find_asset_listener_process(current_listen_port, current_repository_root)
     if len(current_matching_processes) != 1:
-        raise RuntimeError('이 저장소의 에셋 서버 프로세스를 유일하게 확인할 수 없습니다. 서버를 실행한 터미널에서 Ctrl+C로 종료하세요.')
+        raise RuntimeError(
+            '이 저장소의 에셋 서버 프로세스를 유일하게 확인할 수 없습니다. 서버를 실행한 터미널에서 Ctrl+C로 종료하세요.'
+        )
     return current_matching_processes[0]
 
 
@@ -57,9 +86,11 @@ def stop_asset_listener_process(current_listen_port, current_repository_root, ex
         waiter = select.poll()
         waiter.register(current_process_handle, select.POLLIN)
         print('기존 에셋 서버의 원장 동기화와 프로세스 종료를 기다립니다.', flush=True)
-        events = waiter.poll(60_000)
+        events = waiter.poll(SHUTDOWN_TIMEOUT_MILLISECONDS)
         if not any(fd == current_process_handle and flags & select.POLLIN for fd, flags in events):
-            raise RuntimeError('60초 내에 기존 서버 종료를 확인하지 못했습니다. 강제 종료하지 않고 재시작을 중단합니다. 원장 로그를 확인하세요.')
+            raise RuntimeError(
+                '60초 내에 기존 서버 종료를 확인하지 못했습니다. 강제 종료하지 않고 재시작을 중단합니다. 원장 로그를 확인하세요.'
+            )
     finally:
         os.close(current_process_handle)
     print('기존 에셋 서버 프로세스가 종료됐습니다. DB는 계속 실행됩니다.', flush=True)
@@ -69,7 +100,7 @@ if __name__ == '__main__':
     try:
         current_server_port = int(sys.argv[1])
         current_repository_root = Path(sys.argv[2]).resolve()
-        if sys.argv[3:] == ['--identify']:
+        if sys.argv[3:] == [IDENTIFY_LISTENER_OPTION]:
             print(identify_asset_listener_process(current_server_port, current_repository_root))
         elif len(sys.argv) == 4:
             stop_asset_listener_process(current_server_port, current_repository_root, int(sys.argv[3]))
