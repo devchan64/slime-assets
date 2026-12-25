@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 from decimal import Decimal
+from asset_service.asset_edit_contracts import REGISTERED_ASSET_PREFIX
 from asset_service.animation_projection import (
     IMAGE_VERSION_TABLE,
     SPRITE_SHEET_TABLE,
@@ -210,7 +211,7 @@ def stage_sheet_versions(current_table_rows, current_sheet_data, current_registr
             current_image_entry['sha256'],
             current_sheet_size['width'],
             current_sheet_size['height'],
-            '/registered-assets/' + current_image_path,
+            REGISTERED_ASSET_PREFIX + current_image_path,
         ],
     )
     insert_sprite_record(

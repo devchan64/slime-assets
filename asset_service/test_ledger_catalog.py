@@ -33,3 +33,24 @@ class LedgerCatalogTests(TestCase):
         ):
             with self.subTest(rows=rows), self.assertRaises(ValueError):
                 self.read_effects(rows)
+
+    def test_missing_billboard_links_fail_before_image_read(self):
+        source = object.__new__(AssetLedgerSource)
+        source.read_ledger_document = Mock()
+        source.read_ledger_bytes = Mock()
+        index = dict(catalog_files={'trees': 'catalogs/trees.yaml'})
+        asset = dict(
+            texture_key='oak',
+            family='tree',
+            asset_ref=dict(management_id='oak', version='v1'),
+            source_file={},
+            modeling={},
+            map_references=[],
+        )
+        for families in ({}, {'tree': dict(name='나무', review_category='trees')}):
+            source.read_ledger_document.return_value = dict(
+                schema_version=1, category='trees', families=families, billboards=[asset]
+            )
+            with self.subTest(families=families), self.assertRaisesRegex(ValueError, 'oak'):
+                AssetLedgerSource.read_billboard_records(source, index, {}, {'oak': {}})
+        source.read_ledger_bytes.assert_not_called()

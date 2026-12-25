@@ -5,6 +5,7 @@ import json
 import subprocess
 from pathlib import Path
 
+from asset_service.asset_edit_contracts import REGISTERED_ASSET_PREFIX
 from asset_service.ledger_yaml import LEDGER_DIRECTORY, ASSET_MANIFEST_PATH, LedgerLoader, load_yaml
 from asset_service.registrations import EFFECT_SPRITE_PREFIX, EFFECT_LEDGER_PATH
 from asset_service.content_asset_seed import BillboardSeedBundle
@@ -18,6 +19,9 @@ from asset_service.content_map_documents import (
 LedgerUniqueLoader = LedgerLoader
 
 
+BILLBOARD_ROOT = 'assets/billboards/'
+BILLBOARD_PARTITION_TEMPLATE = 'catalogs/{category}.yaml'
+BILLBOARD_IMAGE_FIELDS = ('path', 'sha256', 'width', 'height')
 EFFECT_CATEGORY = 'effects'
 EFFECT_CATALOG_PATH = EFFECT_SPRITE_PREFIX + 'catalog.yaml'
 EFFECT_TABLE_PATH = f'{LEDGER_DIRECTORY}/{EFFECT_LEDGER_PATH}'
@@ -138,68 +142,93 @@ class AssetLedgerSource:
         current_asset_records = []
         current_family_names = set()
         for current_category_name, current_partition_path in current_catalog_index['catalog_files'].items():
-            if current_partition_path != f'catalogs/{current_category_name}.yaml':
+            if current_partition_path != BILLBOARD_PARTITION_TEMPLATE.format(category=current_category_name):
                 raise ValueError('빌보드 카탈로그 경로 오류')
             current_partition_record = current_ledger_source.read_ledger_document(
-                'assets/billboards/' + current_partition_path
+                BILLBOARD_ROOT + current_partition_path
             )
             if (
                 set(current_partition_record) != {'schema_version', 'category', 'families', 'billboards'}
                 or current_partition_record['schema_version'] != 1
                 or current_partition_record['category'] != current_category_name
+                or not isinstance(current_partition_record['families'], dict)
+                or not isinstance(current_partition_record['billboards'], list)
             ):
                 raise ValueError('빌보드 카탈로그 필드·버전 오류')
             for current_family_name, current_family_record in current_partition_record['families'].items():
                 if (
                     current_family_name in current_family_names
-                    or current_family_record['review_category'] != current_category_name
+                    or not isinstance(current_family_record, dict)
+                    or not isinstance(current_family_record.get('name'), str)
+                    or current_family_record.get('review_category') != current_category_name
                 ):
                     raise ValueError('빌보드 계열 중복·타입 오류')
                 current_family_names.add(current_family_name)
-            for current_catalog_asset in current_partition_record['billboards']:
-                current_texture_identifier = current_catalog_asset['texture_key']
-                current_family_record = current_partition_record['families'][current_catalog_asset['family']]
-                current_image_reference = current_catalog_asset['asset_ref']
-                current_source_record = current_catalog_asset['source_file']
-                current_registry_record = current_registry_records[
-                    (current_image_reference['management_id'], current_image_reference['version'])
-                ]
-                if any(
-                    current_source_record[current_field_name] != current_registry_record[current_field_name]
-                    for current_field_name in ('path', 'sha256', 'width', 'height')
-                ):
-                    raise ValueError('카탈로그·등록부 이미지 불일치: ' + current_texture_identifier)
-                current_ledger_source.read_ledger_bytes(current_source_record['path'])
-                if (
-                    current_ledger_source.current_file_hashes[current_source_record['path']]
-                    != current_source_record['sha256']
-                ):
-                    raise ValueError('이미지 SHA-256 불일치: ' + current_texture_identifier)
+            for asset in current_partition_record['billboards']:
                 current_asset_records.append(
-                    {
-                        'assetId': current_texture_identifier,
-                        'assetType': current_category_name,
-                        'name': current_family_record['name'],
-                        'image': {
-                            'imageId': current_image_reference['management_id'],
-                            'version': current_image_reference['version'],
-                            **{
-                                current_field_name: current_source_record[current_field_name]
-                                for current_field_name in ('path', 'sha256', 'width', 'height')
-                            },
-                            'publishedPath': '/registered-assets/' + current_source_record['path'],
-                        },
-                        'properties': current_property_records[current_texture_identifier],
-                        'metadata': {
-                            'family': current_catalog_asset['family'],
-                            'familyDefinition': current_family_record,
-                            'modeling': current_catalog_asset['modeling'],
-                            'mapReferences': current_catalog_asset['map_references'],
-                            'metadataReferences': current_catalog_asset.get('metadata_references', []),
-                        },
-                    }
+                    current_ledger_source.build_billboard_record(
+                        asset,
+                        current_category_name,
+                        current_partition_record['families'],
+                        current_registry_records,
+                        current_property_records,
+                    )
                 )
         return current_asset_records
+
+    def build_billboard_record(
+        self, asset: dict, category: str, families: dict, registry: dict, properties: dict
+    ) -> dict:
+        """계열·공용 속성·등록 이미지가 모두 연결된 항목만 시드로 변환한다."""
+        if not isinstance(asset, dict) or not isinstance(asset.get('texture_key'), str):
+            raise ValueError('빌보드 텍스처 ID 오류')
+        texture = asset['texture_key']
+        family = asset.get('family')
+        if not isinstance(family, str) or family not in families:
+            raise ValueError(f'빌보드 계열 참조 오류: {texture}')
+        if texture not in properties or 'modeling' not in asset or 'map_references' not in asset:
+            raise ValueError(f'빌보드 속성·메타데이터 누락: {texture}')
+        image = self.read_billboard_image(texture, asset, registry)
+        return {
+            'assetId': texture,
+            'assetType': category,
+            'name': families[family]['name'],
+            'image': image,
+            'properties': properties[texture],
+            'metadata': {
+                'family': family,
+                'familyDefinition': families[family],
+                'modeling': asset['modeling'],
+                'mapReferences': asset['map_references'],
+                'metadataReferences': asset.get('metadata_references', []),
+            },
+        }
+
+    def read_billboard_image(self, texture: str, asset: dict, registry: dict) -> dict:
+        """등록부와 카탈로그의 이미지 정보가 같을 때 실제 파일 해시를 확인한다."""
+        reference = asset.get('asset_ref')
+        source = asset.get('source_file')
+        if not isinstance(reference, dict) or not isinstance(source, dict):
+            raise ValueError(f'빌보드 이미지 참조 오류: {texture}')
+        image_id, version = reference.get('management_id'), reference.get('version')
+        if not isinstance(image_id, str) or not isinstance(version, str):
+            raise ValueError(f'빌보드 이미지 ID·버전 오류: {texture}')
+        registered = registry.get((image_id, version))
+        if not registered or any(
+            field not in registered or source.get(field) != registered[field]
+            for field in BILLBOARD_IMAGE_FIELDS
+        ):
+            raise ValueError(f'카탈로그·등록부 이미지 불일치: {texture}')
+        path = source['path']
+        self.read_ledger_bytes(path)
+        if self.current_file_hashes[path] != source['sha256']:
+            raise ValueError(f'이미지 SHA-256 불일치: {texture}')
+        return {
+            'imageId': image_id,
+            'version': version,
+            **{field: source[field] for field in BILLBOARD_IMAGE_FIELDS},
+            'publishedPath': REGISTERED_ASSET_PREFIX + path,
+        }
 
     def read_map_documents(current_ledger_source, current_asset_records):
         current_map_documents = {}
