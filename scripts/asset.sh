@@ -303,45 +303,8 @@ if ! "$current_check_only"; then
     if ! flock -n "$current_start_lock_descriptor"; then
         current_start_lock_acquired=false
     fi
-    if "$ASSET_PYTHON_EXECUTABLE" - "$ASSET_API_LISTEN_PORT" <<'PY'
-import http.client
-import json
-import os
-import socket
-import sys
-
-current_port_text = sys.argv[1]
-if not current_port_text.isascii() or not current_port_text.isdecimal() or not 1 <= int(current_port_text) <= 65535:
-    print('API 포트는 1~65535 정수여야 합니다.', flush=True)
-    sys.exit(2)
-current_listen_port = int(current_port_text)
-with socket.socket() as current_probe_socket:
-    # uvicorn과 같은 조건으로 검사해 종료 직후 TIME_WAIT를 실행 중인 서버로 오인하지 않는다.
-    current_probe_socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-    try:
-        current_probe_socket.bind(('127.0.0.1', current_listen_port))
-    except OSError:
-        pass
-    else:
-        sys.exit(0)
-
-try:
-    current_request_headers = {}
-    if os.environ.get('ASSET_SERVICE_AUTH_MODE', 'token') != 'local-loopback':
-        from database.migrate import read_asset_database_secret
-        current_request_headers['Authorization'] = 'Bearer ' + read_asset_database_secret(os.environ['SLIME_CONTENT_SERVICE_SECRET_FILE'])
-    current_http_connection = http.client.HTTPConnection('127.0.0.1', current_listen_port, timeout=3)
-    current_http_connection.request('GET', '/internal/v1/content/status', headers=current_request_headers)
-    current_http_response = current_http_connection.getresponse()
-    current_status_payload = json.loads(current_http_response.read(65536))
-    if (current_http_response.status == 200 and isinstance(current_status_payload, dict)
-            and isinstance(current_status_payload.get('generation'), int)
-            and isinstance(current_status_payload.get('pending'), bool)):
-        sys.exit(10)
-except (OSError, ValueError, KeyError, TypeError, http.client.HTTPException):
-    pass
-sys.exit(11)
-PY
+    # probe_asset_server의 종료 코드 10은 정상 응답, 11은 점유 중이지만 확인 불가를 뜻한다.
+    if "$ASSET_PYTHON_EXECUTABLE" -m scripts.probe_asset_server "$ASSET_API_LISTEN_PORT"
     then
         current_port_probe_status=0
     else
@@ -396,16 +359,16 @@ if os.environ['ASSET_DB_STAGE'] != 'local':
     raise ValueError('이 실행기는 단일 개발 서버의 local 단계 전용입니다.')
 current_connection_values = read_asset_configuration(os.environ)
 current_secret_variables = ['ASSET_DB_PASSWORD_FILE']
-if os.environ.get('ASSET_SERVICE_AUTH_MODE', 'token') != 'local-loopback':
-    current_secret_variables.append('SLIME_CONTENT_SERVICE_SECRET_FILE')
+from asset_service.local_api_contract import ASSET_AUTH_VARIABLE, ASSET_SECRET_VARIABLE, LOOPBACK_AUTH_MODE, TOKEN_AUTH_MODE
+if os.environ.get(ASSET_AUTH_VARIABLE, TOKEN_AUTH_MODE) != LOOPBACK_AUTH_MODE:
+    current_secret_variables.append(ASSET_SECRET_VARIABLE)
 for current_variable_name in current_secret_variables:
     current_secret_path = os.environ.get(current_variable_name, '')
     if not current_secret_path or not Path(current_secret_path).is_absolute():
         raise ValueError(current_variable_name + '에 비밀 파일 절대 경로가 필요합니다.')
     read_asset_database_secret(current_secret_path)
-current_listen_port = os.environ['ASSET_API_LISTEN_PORT']
-if not current_listen_port.isascii() or not current_listen_port.isdecimal() or not 1 <= int(current_listen_port) <= 65535:
-    raise ValueError('API 포트는 1~65535 정수여야 합니다.')
+from scripts.probe_asset_server import parse_listen_port
+parse_listen_port(os.environ['ASSET_API_LISTEN_PORT'])
 PY
 if "$current_start_database"; then
     if [[ "$ASSET_DB_HOST" != 127.0.0.1 || "$ASSET_DB_PORT" != 25432 ]]; then

@@ -68,14 +68,14 @@ from asset_service.content_asset_retirement import (
     retire_content_asset_record,
 )
 
-ASSET_AUTH_VARIABLE = 'ASSET_SERVICE_AUTH_MODE'
-ASSET_SECRET_VARIABLE = 'SLIME_CONTENT_SERVICE_SECRET_FILE'
+from asset_service.local_api_contract import (
+    ASSET_AUTH_VARIABLE, ASSET_SECRET_VARIABLE, ASSET_STATUS_ROUTE,
+    BEARER_PREFIX, LOOPBACK_AUTH_MODE, TOKEN_AUTH_MODE,
+)
+
 ASSET_HOSTS_VARIABLE = 'ASSET_SERVICE_ALLOWED_HOSTS'
-TOKEN_AUTH_MODE = 'token'
-LOOPBACK_AUTH_MODE = 'local-loopback'
 LOOPBACK_HOSTS = ('127.0.0.1', '::1')
 DEFAULT_ALLOWED_HOSTS = 'localhost,127.0.0.1'
-BEARER_PREFIX = 'Bearer '
 READ_ONLY_TRANSACTION = 'SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY'
 ASSET_REQUEST_MAXIMUM_BYTES = 1024 * 1024
 ASSET_SEED_MAXIMUM_BYTES = 16 * 1024 * 1024
@@ -311,7 +311,7 @@ def create_asset_service(current_connection_factory=None, current_ledger_root=No
 
 
 def register_asset_catalog_routes(current_service_application, current_connection_factory):
-    @current_service_application.get('/internal/v1/content/status')
+    @current_service_application.get(ASSET_STATUS_ROUTE)
     def read_asset_service_status():
         with current_connection_factory() as current_database_connection:
             current_database_connection.execute(READ_ONLY_TRANSACTION)

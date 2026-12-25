@@ -181,3 +181,41 @@ class StartupGuardTests(unittest.TestCase):
             current_test_case.assertFalse(confirm_pending_database_start())
             current_test_case.assertTrue(confirm_pending_database_start())
             current_test_case.assertFalse(confirm_pending_database_start())
+
+
+class AssetListenerProbeTests(unittest.TestCase):
+    def test_invalid_port_never_reaches_socket(self):
+        from scripts.probe_asset_server import parse_listen_port
+
+        for invalid_port_text in ('', '0', '65536', '-1', '１２'):
+            with self.assertRaises(ValueError):
+                parse_listen_port(invalid_port_text)
+        self.assertEqual(parse_listen_port('65535'), 65535)
+
+    @patch('scripts.probe_asset_server.socket.socket')
+    @patch('scripts.probe_asset_server.http.client.HTTPConnection')
+    def test_busy_port_requires_valid_status(self, create_http_connection, create_probe_socket):
+        from scripts.probe_asset_server import probe_asset_listener
+
+        self.assertEqual(probe_asset_listener(8791), 0)
+        create_http_connection.assert_not_called()
+        create_probe_socket.return_value.__enter__.return_value.bind.side_effect = OSError()
+        current_http_connection = create_http_connection.return_value
+        current_http_response = current_http_connection.getresponse.return_value
+        with patch.dict('os.environ', ASSET_SERVICE_AUTH_MODE='local-loopback'):
+            for current_http_status, current_payload_bytes, expected_probe_status in (
+                (200, b'{"generation":1,"pending":false}', 10),
+                (401, b'{"generation":1,"pending":false}', 11),
+                (200, b'{}', 11),
+                (200, b'broken', 11),
+            ):
+                current_http_response.status = current_http_status
+                current_http_response.read.return_value = current_payload_bytes
+                self.assertEqual(probe_asset_listener(8791), expected_probe_status)
+            current_http_connection.request.assert_called_with('GET', '/internal/v1/content/status', headers={})
+            current_http_connection.request.side_effect = TimeoutError()
+            self.assertEqual(probe_asset_listener(8791), 11)
+            self.assertEqual(current_http_connection.close.call_count, 5)
+        with patch.dict('os.environ', {}, clear=True):
+            self.assertEqual(probe_asset_listener(8791), 11)
+            self.assertEqual(create_http_connection.call_count, 5)
