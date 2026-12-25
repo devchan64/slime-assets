@@ -4,6 +4,7 @@ from pathlib import PurePosixPath
 from asset_service.asset_edit_contracts import PENDING_SNAPSHOT_STATE
 from asset_service.content_asset_queries import read_billboard_asset_record, read_content_generation_state
 from asset_service.content_map_documents import BATTLEFIELD_DOCUMENT_PREFIX, BATTLEFIELD_OBSTACLE_ROLE
+from asset_service.map_palettes import BILLBOARD_PALETTE_KIND
 from asset_service.edit_receipts import ContentRevisionConflict, lock_generation_edit, record_asset_edit
 from asset_service.content_snapshots import hash_content_snapshot_payload
 
@@ -21,6 +22,30 @@ def remove_billboard_placements(connection, asset_id: str) -> None:
            WHERE document_path IN (SELECT document_path FROM removed)""",
         (asset_id,),
     )
+
+
+def check_billboard_palette_bindings(current_database_connection, current_asset_identifier):
+    """맵은 연결한 불변 버전의 모든 항목을 검증하므로 미배치 항목도 먼저 교체해야 한다."""
+    current_palette_binding = current_database_connection.execute(
+        """SELECT maps.document_path, palettes.palette_id, palettes.palette_version
+           FROM content.map_palette_documents AS maps
+           CROSS JOIN LATERAL jsonb_each(maps.document->'bindings') AS binding
+           JOIN content.palette_versions AS palettes
+             ON palettes.palette_id = binding.value->>'id'
+            AND palettes.palette_version = (binding.value->>'version')::integer
+           WHERE palettes.document->>'kind' = %s
+             AND EXISTS (
+                SELECT 1 FROM jsonb_each(palettes.document->'entries') AS entry
+                WHERE entry.value->>'textureKey' = %s
+             )
+           ORDER BY maps.document_path, palettes.palette_id, palettes.palette_version LIMIT 1""",
+        (BILLBOARD_PALETTE_KIND, current_asset_identifier),
+    ).fetchone()
+    if current_palette_binding:
+        raise ValueError(
+            f"빌보드를 포함한 팔레트를 먼저 교체하세요. {current_palette_binding['document_path']} "
+            f"({current_palette_binding['palette_id']} v{current_palette_binding['palette_version']})"
+        )
 
 
 def preview_content_asset_retirement(
@@ -45,6 +70,7 @@ def preview_content_asset_retirement(
     ).fetchone()
     if obstacle:
         raise ValueError(f"전투필드 장애물을 먼저 교체하거나 차단 칸을 해제하세요: {obstacle['document_path']}")
+    check_billboard_palette_bindings(current_database_connection, current_asset_identifier)
     return {
         'assetId': current_asset_identifier,
         'expectedRevision': current_expected_revision,

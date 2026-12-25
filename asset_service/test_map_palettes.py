@@ -75,7 +75,7 @@ class MapPaletteApiTests(unittest.TestCase):
             current_usage_records = current_api_client.get(current_palette_path + '?id=land&version=1').json()['usage']
             current_test_case.assertEqual(len(current_usage_records[current_document_path]['base.grass']), 3)
 
-    def test_moved_billboard_preserves_selected_alias(current_test_case):
+    def attach_garden_palette(current_test_case):
         from asset_service.content_map_documents import insert_map_document_records
         from asset_service.content_map_store import save_content_map_documents
         from asset_service.map_palettes import encode_map_palette_document
@@ -102,9 +102,91 @@ class MapPaletteApiTests(unittest.TestCase):
             current_attach_result = save_content_map_documents(current_database_connection, dict(requestId='attach',
                 expectedGeneration=current_generation_number, documents=[dict(path=current_document_path, revision=1,
                     document=current_map_document, paletteDocument=current_edit_document)]))
+        return current_document_path, current_map_document, current_attach_result
+
+    def test_retirement_requires_replacing_bound_palette(self):
+        from asset_service.palette_store import verify_published_palette_documents
+
+        current_document_path, current_map_document, current_attach_result = self.attach_garden_palette()
+        current_edit_request = dict(assetId='test-grass', expectedRevision=1)
+        with self.open_asset_test_client() as current_api_client:
+            current_preview_result = current_api_client.post(
+                '/internal/v1/content/retirement-preview', json=current_edit_request
+            )
+            current_edit_request.update(
+                requestId='retire-plant', expectedGeneration=current_attach_result['generation']
+            )
+            current_retire_result = current_api_client.post(
+                '/internal/v1/content/retirement', json=current_edit_request
+            )
+            for current_failed_result in (current_preview_result, current_retire_result):
+                self.assertEqual(current_failed_result.status_code, 422, current_failed_result.text)
+                self.assertIn(current_document_path, current_failed_result.json()['detail'])
+            current_saved_asset = current_api_client.get('/internal/v1/content/billboards/test-grass').json()
+            self.assertFalse(current_saved_asset['retired'])
+            self.assertEqual(current_saved_asset['revision'], 1)
+            current_saved_map = current_api_client.get(
+                '/internal/v1/content/map-document', params={'path': current_document_path}
+            )
+            self.assertEqual(current_saved_map.json()['data'], current_map_document['data'])
+            current_saved_status = current_api_client.get('/internal/v1/content/status').json()
+            self.assertEqual(current_saved_status['generation'], current_attach_result['generation'])
+        with self.open_runtime_connection() as current_database_connection:
+            verify_published_palette_documents(current_database_connection)
+
+    def test_unbound_palette_history_allows_retirement(self):
+        with self.open_asset_test_client() as current_api_client:
+            current_seed_result = current_api_client.post(
+                '/internal/v1/content/seed/maps',
+                json=dict(
+                    documents={'field_tiles/codes.yaml': dict(managementId='map.codes', data={'g': 'grass'})},
+                    buildingProperties={},
+                ),
+            )
+            current_generation_number = current_seed_result.json()['generation']
+            current_palette_request = dict(
+                expectedGeneration=current_generation_number,
+                palette=dict(
+                    id='plants', version=1, kind='billboard', entries={'wild': {'textureKey': 'test-grass'}}
+                ),
+            )
+            current_registered_palette = current_api_client.post(
+                '/internal/v1/content/map-palettes', json=current_palette_request
+            )
+            self.assertEqual(current_registered_palette.status_code, 200, current_registered_palette.text)
+            current_retire_request = dict(
+                assetId='test-grass',
+                expectedRevision=1,
+                requestId='retire-unbound',
+                expectedGeneration=current_registered_palette.json()['generation'],
+            )
+            current_retire_result = current_api_client.post(
+                '/internal/v1/content/retirement', json=current_retire_request
+            )
+            self.assertEqual(current_retire_result.status_code, 200, current_retire_result.text)
+
+    def test_moved_billboard_preserves_selected_alias(current_test_case):
+        from asset_service.content_map_store import save_content_map_documents
+        from asset_service.palette_store import read_map_palette_catalog
+
+        current_document_path, current_map_document, current_attach_result = (
+            current_test_case.attach_garden_palette()
+        )
+        current_object_record = current_map_document['data']['objects'][0]
+        with current_test_case.open_runtime_connection() as current_database_connection:
             current_object_record['position']['column'] = 1
-            current_move_request = dict(requestId='move', expectedGeneration=current_attach_result['generation'],
-                documents=[dict(path=current_document_path, revision=2, document=current_map_document, preservePalette=True)])
+            current_move_request = dict(
+                requestId='move',
+                expectedGeneration=current_attach_result['generation'],
+                documents=[
+                    dict(
+                        path=current_document_path,
+                        revision=2,
+                        document=current_map_document,
+                        preservePalette=True,
+                    )
+                ],
+            )
             save_content_map_documents(current_database_connection, current_move_request)
             current_usage_records = read_map_palette_catalog(current_database_connection, 'plants', 1)['usage'][current_document_path]
             current_test_case.assertEqual(current_usage_records, {'plants.garden': [dict(
