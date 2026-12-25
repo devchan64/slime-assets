@@ -11,6 +11,7 @@ from asset_service.local_asset_paths import (
     TABLE_EXPORT_LOCK,
 )
 from asset_service.registrations import (
+    SPRITE_BINDING_TABLE,
     TABLE,
     attach_sections,
     IMAGE_VERSION_TABLE,
@@ -49,7 +50,6 @@ RETRY_BASE = 'published'
 RETRY_BEFORE = 'beforeExchange'
 RETRY_AFTER = 'afterExchange'
 LOCK_PUBLISHED_HASH_QUERY = 'SELECT published_hash FROM content.ledger_sync_state WHERE singleton FOR UPDATE'
-SPRITE_BINDING_TABLE = 'sprite_action_bindings'
 SPRITE_SOURCE_TABLES = frozenset(
     (
         IMAGE_VERSION_TABLE,

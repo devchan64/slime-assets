@@ -15,6 +15,10 @@ from asset_service.animation_projection import (
     SPRITE_SHEET_TABLE,
 )
 from asset_service.registrations import (
+    SPRITE_BINDING_TABLE,
+    GARAM_PLAYER_PROFILE,
+    IMAGE_LEDGER_FILENAME,
+    SPRITE_PROFILE_TABLE,
     CATALOG, TABLE, read_rows, sheet_actor_id, split_file,
 )
 from asset_service.map_ledger import (
@@ -71,10 +75,10 @@ PUBLIC_TABLE_LAYOUTS = {
         2,
         'document_path object_id object_order asset_id tile_column tile_row object_metadata',
     ),
-    'sprite_profiles': (1, 'profile_id actor_kind display_name artwork_direction retired height_percent'),
+    SPRITE_PROFILE_TABLE: (1, 'profile_id actor_kind display_name artwork_direction retired height_percent'),
     SPRITE_SHEET_TABLE: REGISTRATION_SOURCE_LAYOUTS[SPRITE_SHEET_TABLE],
     **ANIMATION_DETAIL_LAYOUTS,
-    'sprite_action_bindings': (
+    SPRITE_BINDING_TABLE: (
         3,
         'profile_id context action animation_id sheet_version clip_id playback_fps body_height scale_ratio fixed_frame_index',
     ),
@@ -83,19 +87,16 @@ PALETTE_LEDGER_TABLE_NAMES = frozenset((PALETTE_VERSIONS_TABLE, MAP_PALETTE_DOCU
 ACTOR_TABLE_NAMES = frozenset(
     current_table_name
     for current_table_name in PUBLIC_TABLE_LAYOUTS
-    if current_table_name.startswith('sprite_') or current_table_name == 'image_versions'
+    if current_table_name.startswith('sprite_') or current_table_name == IMAGE_VERSION_TABLE
 )
 COMPANION_ID_PATTERN = re.compile(r'[a-z][a-z0-9_-]{0,63}')
 ACTOR_FILE_PATTERN = re.compile(
     r'actors/(?:(?:player|monster)-[a-z][a-z0-9_-]*|companion-' + COMPANION_ID_PATTERN.pattern + r')\.yaml'
 )
 IMMUTABLE_TABLE_NAMES = {
-    'image_versions',
-    'sprite_sheet_versions',
-    'sprite_frames',
-    'sprite_clips',
-    'sprite_clip_frames',
-    'sprite_markers',
+    IMAGE_VERSION_TABLE,
+    SPRITE_SHEET_TABLE,
+    *ANIMATION_DETAIL_LAYOUTS,
     PALETTE_VERSIONS_TABLE,
 }
 PRIVATE_FIELD_PATTERN = re.compile(
@@ -131,17 +132,17 @@ def reject_private_values(current_data_value):
 
 
 def validate_table_record(current_table_name, current_row_values):
-    if current_table_name == 'sprite_profiles':
+    if current_table_name == SPRITE_PROFILE_TABLE:
         actor_height_percent = current_row_values[5]
         if actor_height_percent is not None and (
             type(actor_height_percent) is not int or not 0 < actor_height_percent <= 2147483647
         ):
             raise ValueError('인물 키 비율은 양의 정수여야 합니다.')
-        if current_row_values[:2] == ['garam', 'player'] and actor_height_percent != 100:
+        if tuple(current_row_values[:2]) == GARAM_PLAYER_PROFILE and actor_height_percent != 100:
             raise ValueError('가람의 기준 키 비율은 100입니다.')
     if current_table_name.startswith('map_'):
         validate_public_map_path(current_row_values[0])
-    if current_table_name == 'sprite_sheet_versions':
+    if current_table_name == SPRITE_SHEET_TABLE:
         current_source_metadata = current_row_values[5]
         if not isinstance(current_source_metadata, dict) or any(
             current_field_name in current_source_metadata
@@ -302,7 +303,7 @@ def build_actor_files(current_table_records, *, owners=None):
     """선택되지 않은 구버전도 원본 경로가 지정하는 배우 원장에 한 번만 기록한다."""
     current_actor_files = {}
     current_owner_files = {}
-    for current_profile_row in current_table_records['sprite_profiles'].values():
+    for current_profile_row in current_table_records[SPRITE_PROFILE_TABLE].values():
         current_actor_id, current_actor_kind = current_profile_row[:2]
         current_file_name = 'actors/' + current_actor_kind + '-' + current_actor_id + '.yaml'
         if not ACTOR_FILE_PATTERN.fullmatch(current_file_name):
@@ -313,7 +314,7 @@ def build_actor_files(current_table_records, *, owners=None):
         }
     current_sheet_files = {}
     current_image_files = {}
-    for current_sheet_key, current_sheet_row in current_table_records['sprite_sheet_versions'].items():
+    for current_sheet_key, current_sheet_row in current_table_records[SPRITE_SHEET_TABLE].items():
         current_actor_id = sheet_actor_id(current_sheet_row[4], current_sheet_row[0])
         if current_actor_id not in current_owner_files:
             raise ValueError('시트 소유자 프로필 누락 ' + current_actor_id)
@@ -328,21 +329,21 @@ def build_actor_files(current_table_records, *, owners=None):
         current_rows = current_table_records[current_table_name]
         current_descriptors[current_table_name] = encode_table_rows(current_table_name, current_rows)[0]
         for current_row_key, current_row_values in current_rows.items():
-            if current_table_name == 'image_versions':
+            if current_table_name == IMAGE_VERSION_TABLE:
                 current_file_name = current_image_files.get(current_row_key)
                 if current_file_name is None:
                     if owners is not None:
-                        owners[current_table_name, current_row_key] = 'image_versions.yaml'
+                        owners[current_table_name, current_row_key] = IMAGE_LEDGER_FILENAME
                     current_shared_images[current_row_key] = current_row_values
                     continue
-            elif current_table_name in ('sprite_profiles', 'sprite_action_bindings'):
+            elif current_table_name in (SPRITE_PROFILE_TABLE, SPRITE_BINDING_TABLE):
                 current_file_name = current_owner_files[current_row_key[0]]
             else:
                 current_file_name = current_sheet_files[current_row_key[:2]]
             if owners is not None:
                 owners[current_table_name, current_row_key] = current_file_name
             current_actor_files[current_file_name][current_table_name][current_row_key] = current_row_values
-    current_image_descriptor, current_files = build_table_files('image_versions', current_shared_images)
+    current_image_descriptor, current_files = build_table_files(IMAGE_VERSION_TABLE, current_shared_images)
     current_actor_hashes = {}
     for current_file_name, current_actor_tables in current_actor_files.items():
         current_file_bytes = ''.join(
@@ -353,7 +354,7 @@ def build_actor_files(current_table_records, *, owners=None):
         current_actor_hashes[current_file_name] = hash_ledger_bytes(current_file_bytes)
     for current_table_name, current_descriptor in current_descriptors.items():
         current_descriptor['files'] = current_actor_hashes.copy()
-    current_descriptors['image_versions']['files'].update(current_image_descriptor['files'])
+    current_descriptors[IMAGE_VERSION_TABLE]['files'].update(current_image_descriptor['files'])
     return current_descriptors, current_files
 
 
@@ -362,7 +363,7 @@ def build_ledger_manifest(current_table_descriptors):
         raise ValueError('공개 테이블 목록 불일치')
     # 서로 다른 DB의 로컬 세대 번호와 무관하게 동일 콘텐츠는 동일한 세대 식별자를 가진다.
     # 배우 파일 안의 여덟 테이블은 하나의 물리 파일 해시를 공유한다.
-    current_actor_hashes = current_table_descriptors['sprite_profiles']['files']
+    current_actor_hashes = current_table_descriptors[SPRITE_PROFILE_TABLE]['files']
     current_manifest_tables = {}
     for current_table_name, current_descriptor in current_table_descriptors.items():
         # 최초 팔레트 발행 전에는 기존 매니페스트 바이트와 세대 해시를 유지한다.
@@ -461,14 +462,14 @@ def read_ledger_manifest(current_ledger_root):
 def load_actor_tables(current_ledger_root, current_descriptors):
     body_hashes = {}
     current_actor_rows = {current_table_name: {} for current_table_name in ACTOR_TABLE_NAMES}
-    for current_file_name, current_file_hash in current_descriptors['image_versions']['files'].items():
+    for current_file_name, current_file_hash in current_descriptors[IMAGE_VERSION_TABLE]['files'].items():
         current_file_bytes = read_verified_ledger_bytes(current_ledger_root, current_file_name, current_file_hash)
         body = split_file(current_file_bytes)[0]
         body_hashes[current_file_name] = hash_ledger_bytes(body)
         current_actor_document = load_yaml(body)
-        if current_file_name == 'image_versions.yaml':
-            current_actor_document = {'image_versions': current_actor_document}
-        expected = {'image_versions'} if current_file_name == 'image_versions.yaml' else ACTOR_TABLE_NAMES
+        if current_file_name == IMAGE_LEDGER_FILENAME:
+            current_actor_document = {IMAGE_VERSION_TABLE: current_actor_document}
+        expected = {IMAGE_VERSION_TABLE} if current_file_name == IMAGE_LEDGER_FILENAME else ACTOR_TABLE_NAMES
         if not isinstance(current_actor_document, dict) or set(current_actor_document) != expected:
             raise ValueError('캐릭터 원장 테이블 목록 오류')
         for current_table_name, current_table_document in current_actor_document.items():

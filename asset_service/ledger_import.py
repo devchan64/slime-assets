@@ -17,6 +17,9 @@ from asset_service.content_map_store import validate_battlefield_documents
 from asset_service.map_ledger import MAP_OBJECT_RECORDS_TABLE, assemble_map_documents
 from asset_service.ledger_yaml import LEDGER_DIRECTORY
 from asset_service.registrations import (
+    SPRITE_BINDING_TABLE,
+    GARAM_PLAYER_PROFILE,
+    CATALOG_OWNER_TEMPLATE,
     SPRITE_METADATA_PREFIXES,
     SPRITE_PROFILE_TABLE,
     RETIRED_REGISTRATION_STATUS,
@@ -53,7 +56,7 @@ from asset_service.table_ledger import (
     resolve_ledger_path,
 )
 
-GARAM_PLAYER_PROFILE = ("garam", "player")
+UI_CATALOG_OWNER_PATH = CATALOG_OWNER_TEMPLATE.format('ui')
 DEV_MANIFEST_KEY = '_dev_manifest'
 LEDGER_CATALOG_PATH = f'{LEDGER_DIRECTORY}/catalog'
 JSON_TABLE_COLUMNS = {
@@ -168,18 +171,18 @@ def resolve_version_source(current_repository_root, current_source_path, current
 
 def retired_sprite_images(tables):
     """이미지와 모든 시트가 폐기되고 동작 연결도 해제된 버전만 원본 검사에서 제외한다."""
-    bindings = {tuple(row[3:5]) for row in tables.get('sprite_action_bindings', {}).values()}
+    bindings = {tuple(row[3:5]) for row in tables.get(SPRITE_BINDING_TABLE, {}).values()}
     retired_images, retired_sheets = set(), set()
-    for key, row in tables.get('asset_registrations', {}).items():
+    for key, row in tables.get(TABLE, {}).items():
         data = row[3]
-        if data['source'].get('lifecycle_status') != 'retired':
+        if data['source'].get('lifecycle_status') != RETIRED_REGISTRATION_STATUS:
             continue
         if 'image' in data:
             retired_images.add(image_history_key(key, data['source']))
         if 'sheet' in data:
             retired_sheets.add(tuple(data['sheet']))
     candidates, required = set(), set()
-    for key, sheet in tables['sprite_sheet_versions'].items():
+    for key, sheet in tables[SPRITE_SHEET_TABLE].items():
         image = tuple(sheet[2:4])
         if key in retired_sheets and key not in bindings:
             candidates.add(image)
@@ -356,16 +359,16 @@ def collect_source_hashes(current_repository_root, current_table_records, *, pen
 def verify_sprite_tables(current_repository_root, current_table_records):
     from asset_service.sprite_ledger import split_sprite_sheet
     current_expected_rows = {current_table_name:{} for current_table_name in PUBLIC_TABLE_LAYOUTS}
-    for current_sheet_record in current_table_records['sprite_sheet_versions'].values():
+    for current_sheet_record in current_table_records[SPRITE_SHEET_TABLE].values():
         from asset_service.animation_projection import restore_animation
         current_sheet_data = json.loads(restore_animation(current_table_records, current_sheet_record))
-        current_image_record = current_table_records['image_versions'][tuple(current_sheet_record[2:4])]
+        current_image_record = current_table_records[IMAGE_VERSION_TABLE][tuple(current_sheet_record[2:4])]
         split_sprite_sheet(current_expected_rows, current_sheet_data, [
             dict(zip(('managementId','version','path','sha256'),current_image_record[:4],strict=True)),
             {'path':current_sheet_record[4],'sha256':current_sheet_record[6]},
             current_sheet_record[5]])
     for current_table_name in IMMUTABLE_TABLE_NAMES & ACTOR_TABLE_NAMES:
-        if current_table_name=='image_versions':
+        if current_table_name == IMAGE_VERSION_TABLE:
             if any(current_table_records[current_table_name].get(current_record_key)!=current_row_values
                    for current_record_key,current_row_values in current_expected_rows[current_table_name].items()):
                 raise ValueError('시트 이미지 규격 오류')
@@ -412,9 +415,9 @@ def dev_merge_base(current_sync_record, current_database_tables, pending_table_n
 
 def use_pending_sprite_hashes(inputs, merged, incoming, database):
     """보관본으로 검증된 이전 PNG와 DB에 등록된 새 PNG를 각각 확인한다."""
-    versions = database['image_versions']
-    pending = {tuple(sheet[2:4]) for key, sheet in database['sprite_sheet_versions'].items()
-               if key not in incoming['sprite_sheet_versions']}
+    versions = database[IMAGE_VERSION_TABLE]
+    pending = {tuple(sheet[2:4]) for key, sheet in database[SPRITE_SHEET_TABLE].items()
+               if key not in incoming[SPRITE_SHEET_TABLE]}
     for key in pending:
         path, digest = versions[key][2:4]
         old = inputs.get(path)
@@ -430,8 +433,8 @@ def recover_ui_base(root, descriptors, incoming, database, published_hash):
     """UI 등록부만 DB 값으로 되돌려 직전 발행본이 재현되는지 확인한다."""
     from copy import deepcopy
     from asset_service.registrations import TABLE, attach_sections
-    rows = {key: row for key, row in incoming[TABLE].items() if row[2] != 'catalog/ui.yaml'}
-    previous_ui = {key: row for key, row in database[TABLE].items() if row[2] == 'catalog/ui.yaml'}
+    rows = {key: row for key, row in incoming[TABLE].items() if row[2] != UI_CATALOG_OWNER_PATH}
+    previous_ui = {key: row for key, row in database[TABLE].items() if row[2] == UI_CATALOG_OWNER_PATH}
     if rows.keys() & previous_ui.keys():
         return None
     rows.update(previous_ui)
@@ -555,7 +558,7 @@ def apply_table_changes(current_database_connection, previous_database_tables, m
                 sql.SQL(',').join(sql.SQL('{0}=EXCLUDED.{0}').format(sql.Identifier(current_column_name))
                                   for current_column_name in current_column_names[current_key_length:]))
         current_rows = merged_table_records[current_table_name].items()
-        if current_table_name == 'asset_registrations':
+        if current_table_name == TABLE:
             # 기존 등록에서 원본 경로를 해제한 뒤 보관 버전에 같은 경로를 등록한다.
             current_rows = sorted(current_rows, key=lambda item: item[0] not in previous_database_tables[current_table_name])
         current_changed_rows = ([Jsonb(current_column_value) if current_column_name in JSON_TABLE_COLUMNS else current_column_value

@@ -33,6 +33,8 @@ from asset_service.table_ledger import (
 
 from dataclasses import dataclass
 from asset_service.registrations import (
+    SPRITE_BINDING_TABLE,
+    PLAYER_PROFILE_KIND,
     ANIMATION_DOCUMENT_SUFFIX,
     CHARACTER_ASSET_PREFIX,
     REGISTERED_MONSTER_PREFIX,
@@ -57,8 +59,6 @@ EDIT_OPTION_PREFIXES = {
     RECONFIRM_COMPANION: CHARACTER_ASSET_PREFIX,
 }
 SPRITE_ASSET_PREFIX = 'assets/sprites/'
-SPRITE_BINDING_TABLE = 'sprite_action_bindings'
-PLAYER_PROFILE_KIND = 'player'
 MONSTER_PROFILE_KIND = 'monster'
 ADOPTED_SHEET_VERSION = 'main'
 BATTLE_ACTION_CONTEXT = 'battle'

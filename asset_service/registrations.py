@@ -23,6 +23,7 @@ ENTRY_FIELD_ORDER = ('managementId', 'version', 'path', 'name', 'width', 'height
 
 
 TABLE = 'asset_registrations'
+SPRITE_BINDING_TABLE = 'sprite_action_bindings'
 SPRITE_PROFILE_TABLE = 'sprite_profiles'
 MAP_DOCUMENT_TABLE = 'map_documents'
 RETIRED_REGISTRATION_STATUS = 'retired'
@@ -48,13 +49,16 @@ MONSTER_IDLE_SEPARATOR = '-idle-'
 EFFECT_SPRITE_PREFIX = 'assets/sprites/effects/'
 EFFECT_LEDGER_PATH = EFFECT_LEDGER_FILENAME
 ACTOR_FILE_PREFIX = 'actors/'
-SHARED_SOURCE_FILES = {EFFECT_LEDGER_PATH: EFFECT_ASSET_TABLE, IMAGE_VERSION_TABLE + '.yaml': IMAGE_VERSION_TABLE}
+IMAGE_LEDGER_FILENAME = IMAGE_VERSION_TABLE + '.yaml'
+SHARED_SOURCE_FILES = {EFFECT_LEDGER_PATH: EFFECT_ASSET_TABLE, IMAGE_LEDGER_FILENAME: IMAGE_VERSION_TABLE}
 MAP_ASSET_PREFIX = 'assets/maps/'
 CATEGORY_LEDGER_PATHS = {
     'billboards': 'billboard_assets.yaml',
     'buildings': 'building_properties.yaml',
 }
 PLAYER_PROFILE_IDENTIFIER = 'garam'
+PLAYER_PROFILE_KIND = 'player'
+GARAM_PLAYER_PROFILE = (PLAYER_PROFILE_IDENTIFIER, PLAYER_PROFILE_KIND)
 DEFAULT_PROFILE_ALIAS = 'default'
 PLAYER_LEDGER_PATH = 'actors/player-garam.yaml'
 CATALOG_OWNER_TEMPLATE = 'catalog/{}.yaml'
