@@ -101,7 +101,8 @@ def restore_ordered_placements(current_document_path: str, current_object_rows: 
     return current_object_list
 
 
-def assemble_map_documents(current_map_tables):
+def assemble_map_documents(current_map_tables: dict) -> dict:
+    """문서별 격자와 배치를 복원한다. 어느 문서에도 속하지 않는 행이 남으면 결과를 버린다."""
     current_map_documents = {}
     current_grid_cells = current_map_tables[MAP_GRID_CELLS_TABLE]
     current_sorted_objects = defaultdict(list)

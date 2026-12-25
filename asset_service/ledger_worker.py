@@ -86,6 +86,7 @@ class TableLedgerWorker:
         print('종료 전 원장 동기화를 완료했습니다.', flush=True)
 
     def synchronize(self, *, dev_shutdown=False):
+        """등록 잠금을 유지하되 시트 접수는 먼저 커밋한다. 발행 실패 시 다음 주기에 DB 변경을 재발행한다."""
         with lock_registration_files(self.repository_root):
             consume_locked_sprite_delivery(self.connection_factory, self.repository_root)
             return self.publish_pending(dev_shutdown=dev_shutdown)

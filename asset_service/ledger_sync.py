@@ -110,7 +110,8 @@ def upsert_ledger_record(
     current_record_values,
     current_primary_columns,
     current_revision_column=None,
-):
+) -> bool:
+    """세대 잠금 안에서 행이 변경된 경우에만 쓰고 지정된 리비전을 올린다."""
     current_filter_clause = sql.SQL(' AND ').join(
         sql.SQL('{}=%s').format(sql.Identifier(current_column_name))
         for current_column_name in current_primary_columns
@@ -402,7 +403,7 @@ def synchronize_buildings_and_effects(current_database_connection, current_seed_
     return current_change_records
 
 
-def synchronize_ledger_bundle(current_database_connection, current_seed_bundle, current_verify_callback):
+def synchronize_ledger_bundle(current_database_connection, current_seed_bundle, current_verify_callback) -> dict:
     """호출자가 트랜잭션을 소유한다. 실패 시 전체 롤백해야 한다."""
     current_desired_documents = current_seed_bundle['maps']['documents']
     validate_map_identifiers(current_desired_documents)
@@ -449,7 +450,8 @@ def synchronize_ledger_bundle(current_database_connection, current_seed_bundle, 
     return current_response_values
 
 
-def run_local_ledger_sync():
+def run_local_ledger_sync() -> None:
+    """상태 조회·테이블 원장 처리 후 필요한 경우에만 기존 시드 동기화 트랜잭션을 연다."""
     import os
 
     current_argument_parser = argparse.ArgumentParser(description='Git 작업 트리 원장 → 로컬 DB 동기화')

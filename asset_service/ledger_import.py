@@ -500,7 +500,8 @@ def optional_ledger_hash(current_table_record) -> str | None:
     return hash_ledger_bytes(encode_ledger_value(current_table_record)) if current_table_record else None
 
 
-def merge_table_records(current_table_name, previous_row_hashes, current_database_rows, incoming_file_rows):
+def merge_table_records(current_table_name, previous_row_hashes, current_database_rows, incoming_file_rows) -> dict:
+    """삭제도 변경으로 본다. 양쪽이 공통 기준에서 다른 값으로 바뀌면 전체 병합을 중단한다."""
     current_merged_rows = {}
     for current_record_key in current_database_rows.keys() | incoming_file_rows.keys():
         current_local_record = current_database_rows.get(current_record_key)
@@ -1040,7 +1041,7 @@ def import_committed_ledger(
     story_changes_only=False,
     approved_story_hashes=None,
     dev_shutdown=False,
-):
+) -> dict:
     """파일과 DB를 같은 잠금 범위에서 병합한다. 검사 전용이면 변경과 발행 대기 기록까지 롤백한다."""
     if dev_shutdown and (
         not dev_ledger_enabled() or not allow_worktree or check_only_mode or story_changes_only

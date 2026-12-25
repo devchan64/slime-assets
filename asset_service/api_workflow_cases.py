@@ -6,7 +6,6 @@ import os
 import sys
 import subprocess
 import threading
-from http.server import ThreadingHTTPServer
 import tempfile
 import unittest
 from pathlib import Path
