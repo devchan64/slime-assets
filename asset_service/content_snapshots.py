@@ -9,6 +9,10 @@ from asset_service.content_asset_queries import BILLBOARD_QUERY_SELECT, build_bi
 from asset_service.content_asset_store import ContentRevisionConflict
 
 CONTENT_SNAPSHOT_LEASE_SECONDS = 120
+RUNNING_SNAPSHOT_STATE = 'running'
+COMPLETED_SNAPSHOT_STATE = 'completed'
+FAILED_SNAPSHOT_STATE = 'failed'
+SNAPSHOT_ERROR_LIMIT = 2000
 PUBLIC_ASSET_METADATA_FIELDS = frozenset(
     ('family', 'familyDefinition', 'modeling', 'mapReferences', 'metadataReferences')
 )
@@ -131,25 +135,33 @@ def begin_content_snapshot_export(current_database_connection, current_replay_re
     }
 
 
+def lock_snapshot_run(connection, run_id):
+    """완료와 실패가 동시에 도착하면 먼저 확정한 결과를 잠금 획득 후 다시 확인한다."""
+    run = connection.execute(
+        'SELECT * FROM content.snapshot_runs WHERE run_id=%s FOR UPDATE', (run_id,)
+    ).fetchone()
+    if run is None:
+        raise ValueError('스냅샷 실행을 찾을 수 없습니다.')
+    return run
+
+
 def complete_content_snapshot_export(
     current_database_connection, current_run_identifier, current_payload_hash, current_manifest_hash
 ):
     current_database_connection.execute('SELECT * FROM content.generations WHERE singleton=true FOR UPDATE')
-    current_run_record = current_database_connection.execute(
-        'SELECT * FROM content.snapshot_runs WHERE run_id=%s FOR UPDATE', (current_run_identifier,)
-    ).fetchone()
-    if current_run_record is None or current_run_record['payload_sha256'] != current_payload_hash:
+    current_run_record = lock_snapshot_run(current_database_connection, current_run_identifier)
+    if current_run_record['payload_sha256'] != current_payload_hash:
         raise ValueError('스냅샷 실행 또는 입력 해시가 일치하지 않습니다.')
-    if current_run_record['state'] == 'completed':
+    if current_run_record['state'] == COMPLETED_SNAPSHOT_STATE:
         if current_run_record['manifest_sha256'] != current_manifest_hash:
             raise ContentRevisionConflict('완료된 스냅샷의 manifest가 변경되었습니다.')
         return {'completed': True, 'generation': current_run_record['content_generation']}
-    if current_run_record['state'] != 'running':
+    if current_run_record['state'] != RUNNING_SNAPSHOT_STATE:
         raise ContentRevisionConflict('종료된 스냅샷은 새 실행으로 복구해야 합니다.')
     current_database_connection.execute(
-        """UPDATE content.snapshot_runs SET state='completed',manifest_sha256=%s,
+        """UPDATE content.snapshot_runs SET state=%s,manifest_sha256=%s,
         finished_at=now(),lease_expires_at=NULL WHERE run_id=%s""",
-        (current_manifest_hash, current_run_identifier),
+        (COMPLETED_SNAPSHOT_STATE, current_manifest_hash, current_run_identifier),
     )
     current_database_connection.execute(
         """UPDATE content.generations
@@ -160,10 +172,16 @@ def complete_content_snapshot_export(
 
 
 def fail_content_snapshot_export(current_database_connection, current_run_identifier, current_error_message):
+    """실패 재전송은 최초 오류를 유지하며 완료된 실행을 실패로 바꾸지 않는다."""
+    run = lock_snapshot_run(current_database_connection, current_run_identifier)
+    if run['state'] == FAILED_SNAPSHOT_STATE:
+        return {'failed': True}
+    if run['state'] != RUNNING_SNAPSHOT_STATE:
+        raise ContentRevisionConflict('실행 중인 스냅샷만 실패로 기록할 수 있습니다.')
     current_database_connection.execute(
-        """UPDATE content.snapshot_runs SET state='failed',error_message=%s,
-        finished_at=now(),lease_expires_at=NULL WHERE run_id=%s AND state='running'""",
-        (current_error_message[:2000], current_run_identifier),
+        """UPDATE content.snapshot_runs SET state=%s,error_message=%s,
+        finished_at=now(),lease_expires_at=NULL WHERE run_id=%s""",
+        (FAILED_SNAPSHOT_STATE, current_error_message[:SNAPSHOT_ERROR_LIMIT], current_run_identifier),
     )
     return {'failed': True}
 

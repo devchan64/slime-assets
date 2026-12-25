@@ -32,6 +32,7 @@ from asset_service.content_asset_queries import (
 )
 from asset_service.content_asset_store import ContentRevisionConflict, save_billboard_property_values
 from asset_service.content_snapshots import (
+    SNAPSHOT_ERROR_LIMIT,
     begin_content_snapshot_export,
     complete_content_snapshot_export,
     fail_content_snapshot_export,
@@ -114,7 +115,7 @@ class AssetCompletionRequest(BaseModel):
 
 class AssetFailureRequest(BaseModel):
     model_config = ConfigDict(strict=True, extra='forbid')
-    message: str = Field(min_length=1, max_length=2000)
+    message: str = Field(min_length=1, max_length=SNAPSHOT_ERROR_LIMIT)
 
 
 class AssetRequestSizeLimit:

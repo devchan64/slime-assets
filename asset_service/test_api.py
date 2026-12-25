@@ -114,6 +114,30 @@ class AssetServiceApiTests(unittest.TestCase):
             current_test_case.assertEqual(current_complete_response.status_code,200,current_complete_response.text)
             current_test_case.assertFalse(current_api_client.get('/internal/v1/content/status').json()['pending'])
 
+    def test_snapshot_terminal_retries_preserve_first_result(self):
+        base = '/internal/v1/content/snapshots'
+        with self.open_asset_test_client() as client:
+            error = {'message': 'first failure'}
+            missing = base + '/00000000-0000-0000-0000-000000000000/fail'
+            self.assertEqual(client.post(missing, json=error).status_code, 422)
+            run = client.post(base + '/export?replay=true').json()
+            path = base + '/' + run['runId']
+            for message in ('first failure', 'later failure'):
+                self.assertEqual(client.post(path + '/fail', json={'message': message}).json(), {'failed': True})
+            status = client.get('/internal/v1/content/status').json()['latestSnapshot']
+            self.assertEqual(status['error'], 'first failure')
+            completion = {'payloadHash': run['payloadHash'], 'manifestHash': 'a' * 64}
+            self.assertEqual(client.post(path + '/complete', json=completion).status_code, 409)
+
+            retry = client.post(base + '/export?replay=true').json()
+            path = base + '/' + retry['runId']
+            completion['payloadHash'] = retry['payloadHash']
+            for _ in range(2):
+                self.assertTrue(client.post(path + '/complete', json=completion).json()['completed'])
+            self.assertEqual(client.post(path + '/fail', json=error).status_code, 409)
+            completion['manifestHash'] = 'b' * 64
+            self.assertEqual(client.post(path + '/complete', json=completion).status_code, 409)
+
     def test_auth_host_origin_and_size_rejected(current_test_case):
         with current_test_case.open_asset_test_client() as current_api_client:
             current_route_path='/internal/v1/content/types'
