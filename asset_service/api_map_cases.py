@@ -9,11 +9,10 @@ import threading
 from asset_service.integration_servers import run_isolated_api, run_management_gateway
 import tempfile
 from pathlib import Path
+from asset_service.api_test_fixtures import requires_empty_catalog
 from fastapi.testclient import TestClient
 from asset_service.integration_cases import MAP_RECEIPT_PROGRAM, read_integration_program
 from unittest.mock import patch
-from database.migrate import apply_asset_migrations
-from database import test_migrations
 from asset_service.api import create_asset_service
 from asset_service.content_map_store import save_content_map_documents
 
@@ -103,11 +102,10 @@ class MapEditingApiCases:
             current_test_case.assertEqual(current_api_client.get('/internal/v1/content/review-bundle',params={'map':'../private'}).status_code,422)
         current_test_case.assertEqual(current_test_case.current_database_connection.execute('SELECT count(*) FROM content.map_documents').fetchone()[0],0)
 
+    @requires_empty_catalog
     def test_complete_seed_rollback_retry_and_effect_edit(current_test_case):
         from uuid import uuid4
         from asset_service.content_effect_assets import hash_effect_asset_document
-        test_migrations.AssetDatabaseMigrationTests.setUp(current_test_case)
-        apply_asset_migrations(current_test_case.current_database_connection)
         current_effect_document = {'id':'test-glow','name':'검증 발광','image':'assets/sprites/effects/test.png',
             'renderer':'billboard','columns':4,'rows':2,'frames':8,
             'alignment':{'texture':'test-grass','key':'test-glow','alpha':0.5,'target':[0,0,1,1],'frames':[[0,0,1,1]]*8}}

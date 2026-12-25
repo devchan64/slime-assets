@@ -9,20 +9,19 @@ import threading
 import tempfile
 import unittest
 from pathlib import Path
+from asset_service.api_test_fixtures import requires_empty_catalog
 from asset_service.integration_cases import MAP_SAVE_PROGRAM, MAP_RECOVERY_PROGRAM, read_integration_program
 from unittest.mock import patch
-from database.migrate import apply_asset_migrations
-from database import test_migrations
+from asset_service.integration_servers import run_isolated_api, run_management_gateway
 from asset_service.api import create_asset_service
 
 
 class WorkflowIntegrationApiCases:
     @unittest.skipUnless(os.environ.get('ASSET_TEST_SEED_FILE'), '명시적으로 전달한 현재 원장 fixture가 필요합니다.')
+    @requires_empty_catalog
     def test_current_ledger_seed_export_roundtrip(current_test_case):
         import json
         from asset_service.api import ASSET_SEED_MAXIMUM_BYTES
-        test_migrations.AssetDatabaseMigrationTests.setUp(current_test_case)
-        apply_asset_migrations(current_test_case.current_database_connection)
         current_seed_bundle=json.loads(Path(os.environ['ASSET_TEST_SEED_FILE']).read_text())
         with current_test_case.open_asset_test_client() as current_api_client:
             current_seed_response=current_api_client.post('/internal/v1/content/seed/bundle',json=current_seed_bundle)
@@ -105,6 +104,7 @@ class WorkflowIntegrationApiCases:
             current_test_case.assertEqual(current_api_client.post('/internal/v1/content/seed/bundle',content=b'x'*(ASSET_SEED_MAXIMUM_BYTES+1)).status_code,413)
 
     @unittest.skipUnless(os.environ.get('ASSET_TEST_WORKFLOW_ROOT'), '관리도구 HTTP 검증 저장소를 명시해야 합니다.')
+    @requires_empty_catalog
     def test_public_map_editor_save_with_automatic_ledger(current_test_case):
         import shutil
         import socket
@@ -114,8 +114,6 @@ class WorkflowIntegrationApiCases:
 
         if not os.environ.get('ASSET_TEST_SEED_FILE') or not os.environ.get('ASSET_TEST_LEDGER_SOURCE_ROOT'):
             current_test_case.skipTest('실제 시드와 공개 에셋 원본이 필요합니다.')
-        test_migrations.AssetDatabaseMigrationTests.setUp(current_test_case)
-        apply_asset_migrations(current_test_case.current_database_connection)
         current_seed_bundle = json.loads(Path(os.environ['ASSET_TEST_SEED_FILE']).read_text())
         with current_test_case.open_asset_test_client() as current_api_client:
             current_invalid_bundle = json.loads(json.dumps(current_seed_bundle))
@@ -187,11 +185,7 @@ class WorkflowIntegrationApiCases:
     def test_building_management_recovers_lost_responses_over_http(current_test_case):
         import base64
         import io
-        import socket
         import sys
-        import threading
-        import time
-        import uvicorn
         import yaml
         from PIL import Image
         from asset_service.content_map_seed import initialize_map_seed_bundle
@@ -203,19 +197,9 @@ class WorkflowIntegrationApiCases:
             current_seed_result=initialize_map_seed_bundle(current_database_connection,{'documents':{
                 'city_layouts/index.yaml':{'managementId':'map.city.index','data':{'includes':{'layouts':{}}}},
                 'field_tiles/index.yaml':{'managementId':'map.field.index','data':{'includes':{'maps':{}}}}},'buildingProperties':{}})
-        current_server_socket=socket.socket()
-        current_server_socket.bind(('127.0.0.1',0))
-        current_service_port=current_server_socket.getsockname()[1]
         with patch.dict(os.environ,{'ASSET_SERVICE_ALLOWED_HOSTS':'localhost,127.0.0.1'}):
             current_http_application=create_asset_service(current_test_case.open_runtime_connection)
-        current_server_value=uvicorn.Server(uvicorn.Config(current_http_application,log_level='error',ws='none'))
-        current_server_thread=threading.Thread(target=current_server_value.run,kwargs={'sockets':[current_server_socket]},daemon=True)
-        current_server_thread.start()
-        try:
-            current_start_deadline=time.monotonic()+10
-            while not current_server_value.started:
-                if not current_server_thread.is_alive() or time.monotonic()>current_start_deadline:raise RuntimeError('격리 HTTP API 시작 실패')
-                time.sleep(0.05)
+        with run_isolated_api(current_http_application) as current_service_origin:
             with tempfile.TemporaryDirectory() as current_directory_name:
                 current_asset_root=Path(current_directory_name)
                 (current_asset_root/'assets/buildings').mkdir(parents=True)
@@ -235,7 +219,7 @@ class WorkflowIntegrationApiCases:
                             current_lost_responses[current_action_name]=False
                             raise OSError('응답 유실 모의')
                     return current_response_record
-                with patch.object(building_editor.RegistrationEdit,'open',return_value=current_registry_path),patch.dict(os.environ,{'SLIME_CONTENT_SERVICE_ORIGIN':'http://127.0.0.1:'+str(current_service_port)}),patch.object(building_editor,'load_registered_tiles',return_value=(current_asset_root,{})),patch.object(building_editor,'execute_content_api_request',side_effect=execute_and_lose_response):
+                with patch.object(building_editor.RegistrationEdit,'open',return_value=current_registry_path),patch.dict(os.environ,{'SLIME_CONTENT_SERVICE_ORIGIN':current_service_origin}),patch.object(building_editor,'load_registered_tiles',return_value=(current_asset_root,{})),patch.object(building_editor,'execute_content_api_request',side_effect=execute_and_lose_response):
                     with current_test_case.assertRaisesRegex(RuntimeError,'DB 등록을 확인하지 못했습니다'):
                         building_editor.execute_building_lifecycle(current_register_payload,'register')
                     current_register_result=building_editor.execute_building_lifecycle(current_register_payload,'register')
@@ -252,11 +236,6 @@ class WorkflowIntegrationApiCases:
                 with current_test_case.open_runtime_connection() as current_database_connection:
                     current_test_case.assertIsNone(current_database_connection.execute("SELECT 1 FROM content.building_properties WHERE asset_id='town-http-test-v1'").fetchone())
                     current_test_case.assertEqual(current_database_connection.execute("SELECT count(*) AS total FROM content.change_receipts WHERE request_id IN ('building-http-register','building-http-retire')").fetchone()['total'],2)
-        finally:
-            current_server_value.should_exit=True
-            current_server_thread.join(timeout=10)
-            current_server_socket.close()
-            current_test_case.assertFalse(current_server_thread.is_alive(),'격리 API 종료 실패')
 
     @unittest.skipUnless(os.environ.get('ASSET_TEST_WORKFLOW_ROOT'), '관리도구 HTTP 검증 저장소를 명시해야 합니다.')
     def test_management_gateway_over_real_http(current_test_case):
@@ -395,14 +374,12 @@ class WorkflowIntegrationApiCases:
             current_test_case.assertFalse(current_server_thread.is_alive(),'격리 기존 API 종료 실패')
 
     @unittest.skipUnless(os.environ.get('ASSET_TEST_WORKFLOW_ROOT'), '관리도구 저장소가 필요합니다.')
+    @requires_empty_catalog
     def test_registration_file_recovery(current_test_case):
         """격리 PostgreSQL과 HTTP에서 등록 거절, 발행 중단 및 재시도를 검증한다."""
         import base64
         import io
-        import yaml
         from PIL import Image
-        from asset_service.registration_store import reference_tables
-        from asset_service.registrations import TABLE, expand_entries, read_catalog
         from asset_service.ledger_publisher import export_committed_tables
 
         current_workflow_root = os.environ['ASSET_TEST_WORKFLOW_ROOT']
@@ -412,8 +389,6 @@ class WorkflowIntegrationApiCases:
         from workflow.domains.map_assets.building_editor import execute_building_lifecycle
         from workflow.maintenance.resize_map_sprite_sources import resize_registered_sources
 
-        test_migrations.AssetDatabaseMigrationTests.setUp(current_test_case)
-        apply_asset_migrations(current_test_case.current_database_connection)
         current_asset_root, original_image_path, current_lock_path, current_content_generation = (
             current_test_case.prepare_registration_files()
         )
@@ -475,6 +450,17 @@ class WorkflowIntegrationApiCases:
         with patch.object(editor, 'submit_registration') as duplicate_registration_request:
             resize_registered_sources(current_asset_root, current_asset_root)
             duplicate_registration_request.assert_not_called()
+        current_test_case.verify_recovered_registration(current_asset_root, original_image_path, current_lock_path)
+
+    def verify_recovered_registration(
+        current_test_case, current_asset_root: Path, original_image_path: Path, current_lock_path: Path
+    ) -> None:
+        """DB와 원장, 원본 이미지 및 소비자 잠금이 같은 결과를 가리켜야 복구가 끝난다."""
+        import yaml
+        from PIL import Image
+        from asset_service.registration_store import reference_tables
+        from asset_service.registrations import TABLE, expand_entries, read_catalog
+
         with current_test_case.open_runtime_connection() as current_database_connection:
             current_reference_tables = reference_tables(current_database_connection)
             current_registration_rows = expand_entries(
@@ -511,9 +497,6 @@ class WorkflowIntegrationApiCases:
         from workflow.domains.hermes_agent.delegation_store import HermesDelegationStore
         from workflow.domains.hermes_agent.service import HermesServiceManager
         from workflow.domains.map_assets import resize
-        from workflow.common.management_gateway import ManagementCommandGateway, execute_management_command
-        from gateway.server import create_gateway_request_handler
-        from http.server import ThreadingHTTPServer
 
         current_image_path = current_asset_root / 'assets/buildings/town-http-test-v1.png'
         registered_image_metadata = {
@@ -525,20 +508,9 @@ class WorkflowIntegrationApiCases:
         current_hermes_manager = HermesServiceManager(
             current_asset_root / 'hermes-jobs', current_asset_root / 'hermes-sessions'
         )
-        current_gateway_service = ManagementCommandGateway(
-            {
-                'hermes-agent': current_hermes_manager.handle_hermes_request,
-                'map-assets': resize.handle_map_resize_request,
-            }
-        )
-        current_gateway_server = ThreadingHTTPServer(
-            ('127.0.0.1', 0), create_gateway_request_handler(current_gateway_service.handle)
-        )
-        current_gateway_server.emit_gateway_trace = lambda *gateway_trace_values: None
-        current_gateway_thread = threading.Thread(target=current_gateway_server.serve_forever, daemon=True)
-        current_gateway_thread.start()
-        current_gateway_origin = 'http://127.0.0.1:' + str(current_gateway_server.server_port)
-        try:
+        with run_management_gateway(
+            current_hermes_manager, map_request_handler=resize.handle_map_resize_request
+        ) as current_gateway_origin:
             with (
                 patch.dict(
                     os.environ,
@@ -564,98 +536,83 @@ class WorkflowIntegrationApiCases:
                     return_value=HermesDelegationStore(current_asset_root / 'receipts'),
                 ),
             ):
-                current_catalog_record = execute_management_command(
-                    'hermes-agent',
-                    'hermes-building-catalog',
-                    {'query': 'town-http-test-v1'},
-                    current_gateway_origin,
-                )
-                current_properties_value = current_catalog_record['items'][0]['display_properties']
-                current_draft_record = {
-                    'texture': 'town-http-test-v1',
-                    'generation': current_catalog_record['generation'],
-                    'expected': current_properties_value,
-                    'properties': {**current_properties_value, 'anchorX': 0.6},
-                }
-                current_review_record = execute_management_command(
-                    'hermes-agent',
-                    'hermes-building-preview',
-                    {'draft': current_draft_record},
-                    current_gateway_origin,
-                )
-                current_save_payload = {
-                    'request_id': 'building_anchor_http',
-                    'draft': current_draft_record,
-                    'review_sha256': current_review_record['review_sha256'],
-                }
-                current_save_record = execute_management_command(
-                    'hermes-agent', 'hermes-building-save', current_save_payload, current_gateway_origin
-                )
-                current_test_case.assertEqual(current_save_record['state'], 'completed')
-                current_test_case.assertTrue(
-                    execute_management_command(
-                        'hermes-agent', 'hermes-building-save', current_save_payload, current_gateway_origin
-                    )['duplicate']
-                )
-                with current_test_case.assertRaisesRegex(ValueError, '세대'):
-                    execute_management_command(
-                        'hermes-agent',
-                        'hermes-building-preview',
-                        {'draft': current_draft_record},
-                        current_gateway_origin,
-                    )
-                current_updated_catalog = execute_management_command(
-                    'hermes-agent',
-                    'hermes-building-catalog',
-                    {'query': 'town-http-test-v1'},
-                    current_gateway_origin,
-                )
-                current_test_case.assertEqual(
-                    current_updated_catalog['items'][0]['display_properties']['anchorX'], 0.6
-                )
-        finally:
-            current_gateway_server.shutdown()
-            current_gateway_thread.join(timeout=5)
-            current_gateway_server.server_close()
-            current_test_case.assertFalse(current_gateway_thread.is_alive(), '격리 게이트웨이 종료 실패')
+                return current_test_case.verify_anchor_commands(current_gateway_origin)
+
+    def verify_anchor_commands(current_test_case, current_gateway_origin: str) -> dict:
+        """저장 재전송은 같은 결과를 내고 이전 세대의 새 검토는 거부돼야 한다."""
+        from workflow.common.management_gateway import execute_management_command
+
+        current_catalog_record = execute_management_command(
+            'hermes-agent',
+            'hermes-building-catalog',
+            {'query': 'town-http-test-v1'},
+            current_gateway_origin,
+        )
+        current_properties_value = current_catalog_record['items'][0]['display_properties']
+        current_draft_record = {
+            'texture': 'town-http-test-v1',
+            'generation': current_catalog_record['generation'],
+            'expected': current_properties_value,
+            'properties': {**current_properties_value, 'anchorX': 0.6},
+        }
+        current_review_record = execute_management_command(
+            'hermes-agent',
+            'hermes-building-preview',
+            {'draft': current_draft_record},
+            current_gateway_origin,
+        )
+        current_save_payload = {
+            'request_id': 'building_anchor_http',
+            'draft': current_draft_record,
+            'review_sha256': current_review_record['review_sha256'],
+        }
+        current_save_record = execute_management_command(
+            'hermes-agent', 'hermes-building-save', current_save_payload, current_gateway_origin
+        )
+        current_test_case.assertEqual(current_save_record['state'], 'completed')
+        current_test_case.assertTrue(
+            execute_management_command(
+                'hermes-agent', 'hermes-building-save', current_save_payload, current_gateway_origin
+            )['duplicate']
+        )
+        with current_test_case.assertRaisesRegex(ValueError, '세대'):
+            execute_management_command(
+                'hermes-agent',
+                'hermes-building-preview',
+                {'draft': current_draft_record},
+                current_gateway_origin,
+            )
+        current_updated_catalog = execute_management_command(
+            'hermes-agent',
+            'hermes-building-catalog',
+            {'query': 'town-http-test-v1'},
+            current_gateway_origin,
+        )
+        current_test_case.assertEqual(
+            current_updated_catalog['items'][0]['display_properties']['anchorX'], 0.6
+        )
         return current_updated_catalog
 
     def start_registration_server(current_test_case, current_asset_root: Path) -> None:
         """격리 API 서버를 테스트 종료 시 소켓보다 먼저 닫는다."""
-        import socket
-        import time
-        import uvicorn
-
-        current_server_socket = current_test_case.current_resource_stack.enter_context(socket.socket())
-        current_server_socket.bind(('127.0.0.1', 0))
         current_test_case.current_resource_stack.enter_context(
             patch.dict(
                 os.environ,
                 SLIME_ASSETS_ROOT=str(current_asset_root),
                 SLIME_CONTENT_STORAGE='database',
                 ASSET_SERVICE_ALLOWED_HOSTS='127.0.0.1',
-                SLIME_CONTENT_SERVICE_ORIGIN='http://127.0.0.1:'
-                + str(current_server_socket.getsockname()[1]),
             )
         )
         current_asset_application = create_asset_service(
             current_test_case.open_runtime_connection, current_asset_root
         )
-        current_asset_server = uvicorn.Server(
-            uvicorn.Config(current_asset_application, log_level='error', ws='none')
+        current_service_origin = current_test_case.current_resource_stack.enter_context(
+            run_isolated_api(current_asset_application)
         )
-        current_server_thread = threading.Thread(
-            target=current_asset_server.run, kwargs={'sockets': [current_server_socket]}, daemon=True
+        current_test_case.current_resource_stack.enter_context(
+            patch.dict(os.environ, SLIME_CONTENT_SERVICE_ORIGIN=current_service_origin)
         )
-        current_server_thread.start()
-        current_test_case.addCleanup(current_server_thread.join, 10)
-        current_test_case.addCleanup(setattr, current_asset_server, 'should_exit', True)
-        server_start_deadline = time.monotonic() + 10
-        while not current_asset_server.started:
-            current_test_case.assertTrue(
-                current_server_thread.is_alive() and time.monotonic() < server_start_deadline
-            )
-            time.sleep(0.05)
+
 
     def prepare_registration_files(current_test_case) -> tuple[Path, Path, Path, int]:
         """등록과 발행을 마친 뒤 재시도 대조용 파일 경로와 기준 세대를 돌려준다."""

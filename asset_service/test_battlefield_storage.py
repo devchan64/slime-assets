@@ -2,6 +2,7 @@
 import unittest
 import os
 from pathlib import Path
+from asset_service.api_test_fixtures import requires_empty_catalog
 from asset_service.integration_cases import BATTLEFIELD_PUBLICATION_PROGRAM, read_integration_program
 from asset_service import test_api
 
@@ -23,6 +24,7 @@ class BattlefieldStorageTests(unittest.TestCase):
         all(os.environ.get(current_variable_name) for current_variable_name in BATTLEFIELD_TEST_VARIABLES),
         '격리 게임 서버·워크플로·에셋 원본·원장 시드가 모두 필요합니다.',
     )
+    @requires_empty_catalog
     def test_battlefield_validation_and_publication_over_http(current_test_case):
         import json
         import shutil
@@ -34,13 +36,9 @@ class BattlefieldStorageTests(unittest.TestCase):
         import time
         from unittest.mock import patch
         import uvicorn
-        from database.migrate import apply_asset_migrations
-        from database.test_migrations import AssetDatabaseMigrationTests
         from asset_service.api import create_asset_service
         from asset_service.ledger_publisher import export_committed_tables
 
-        AssetDatabaseMigrationTests.setUp(current_test_case)
-        apply_asset_migrations(current_test_case.current_database_connection)
         current_seed_bundle = json.loads(Path(os.environ['ASSET_TEST_SEED_FILE']).read_text())
         with current_test_case.open_asset_test_client() as current_api_client:
             current_seed_response = current_api_client.post('/internal/v1/content/seed/bundle', json=current_seed_bundle)

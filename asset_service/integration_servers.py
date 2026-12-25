@@ -14,14 +14,15 @@ LOOPBACK_ORIGIN_PREFIX = 'http://127.0.0.1:'
 
 
 @contextmanager
-def run_management_gateway(current_hermes_manager) -> Iterator[str]:
+def run_management_gateway(current_hermes_manager, *, map_request_handler=None) -> Iterator[str]:
     """워크플로 경로가 설정된 동안에만 게이트웨이를 가져와 임시 주소를 제공한다."""
     from workflow.common.management_gateway import ManagementCommandGateway
     from gateway.server import create_gateway_request_handler
 
-    current_gateway_service = ManagementCommandGateway(
-        {'hermes-agent': current_hermes_manager.handle_hermes_request}
-    )
+    registered_gateway_handlers = {'hermes-agent': current_hermes_manager.handle_hermes_request}
+    if map_request_handler is not None:
+        registered_gateway_handlers['map-assets'] = map_request_handler
+    current_gateway_service = ManagementCommandGateway(registered_gateway_handlers)
     current_request_handler = create_gateway_request_handler(current_gateway_service.handle)
     with ThreadingHTTPServer(LOOPBACK_TEST_ADDRESS, current_request_handler) as current_gateway_server:
         current_gateway_server.emit_gateway_trace = lambda *gateway_trace_values: None

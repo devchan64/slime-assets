@@ -11,6 +11,7 @@ from psycopg.rows import dict_row
 from fastapi.testclient import TestClient
 from database.migrate import apply_asset_migrations, read_asset_database_secret
 from database import test_migrations
+from asset_service.api_test_fixtures import should_seed_billboards
 from asset_service.api import create_asset_service, ASSET_REQUEST_MAXIMUM_BYTES
 from asset_service.content_asset_seed import initialize_billboard_seed_bundle
 from asset_service.connection import validate_asset_runtime_connection
@@ -50,6 +51,8 @@ class AssetServiceApiTests(
             'groundFootprintRows':1,'displayHeight':128.0,'billboardBlocksMovement':False,
             'billboardAnchorMode':'tile-intersection','shadowOffsetColumn':0.0,'shadowOffsetRow':0.0,
             'shadowScaleX':1.0,'shadowScaleY':1.0,'shadowCoordinateVersion':2,'shadowSizeVersion':2}
+        if not should_seed_billboards(current_test_case):
+            return
         with current_test_case.open_runtime_connection() as current_database_connection:
             initialize_billboard_seed_bundle(current_database_connection,{'types':{'vegetation':'자연물'},'assets':[{
                 'assetId':'test-grass','assetType':'vegetation','name':'검증 풀','properties':current_test_case.current_property_values,'metadata':{},
