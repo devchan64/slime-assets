@@ -90,6 +90,48 @@ class TableLedgerTests(unittest.TestCase):
             subprocess.run(['git','-c','core.hooksPath=/dev/null',*current_git_arguments],
                            cwd=current_test_case.repository_root,check=True)
 
+    def test_startup_check_and_failed_import_preserve_database(self):
+        """커밋 원장 검사와 마지막 기준 기록 실패 모두 실제 복원 전에 DB를 그대로 둔다."""
+        from asset_service import ledger_import, ledger_startup
+
+        current_database_connection = self.current_database_connection
+        current_database_connection.execute("INSERT INTO content.asset_types VALUES ('tree','나무')")
+        self.export_pending_changes()
+        self.commit_test_ledger()
+        test_ledger_sync.LedgerStartupSyncTests.setUp(self)
+
+        def read_committed_state():
+            return current_database_connection.execute("""
+                SELECT (SELECT jsonb_agg(t) FROM content.asset_types t),
+                       (SELECT jsonb_agg(s) FROM content.ledger_sync_state s),
+                       (SELECT jsonb_agg(c) FROM content.ledger_changes c),
+                       (SELECT jsonb_agg(g) FROM content.generations g),
+                       (SELECT count(*) FROM content.change_receipts)
+            """).fetchone()
+
+        def synchronize_test_ledger(*, check_only_mode):
+            return ledger_startup.synchronize_table_startup(
+                self.open_runtime_connection, self.repository_root, check_only_mode=check_only_mode
+            )
+
+        initial_database_state = read_committed_state()
+        current_check_result = synchronize_test_ledger(check_only_mode=True)
+        self.assertEqual(current_check_result['changes'], ['asset_types'])
+        self.assertTrue(current_check_result['checkOnly'])
+        self.assertEqual(read_committed_state(), initial_database_state)
+
+        with patch.object(ledger_import, 'record_import_baseline', side_effect=OSError('기준 기록 실패')):
+            with self.assertRaisesRegex(OSError, '기준 기록 실패'):
+                synchronize_test_ledger(check_only_mode=False)
+        self.assertEqual(read_committed_state(), initial_database_state)
+
+        self.assertEqual(synchronize_test_ledger(check_only_mode=False)['changes'], ['asset_types'])
+        restored_database_state = read_committed_state()
+        self.assertEqual(restored_database_state[0], [{'asset_type': 'tree', 'display_name': '나무'}])
+        for check_only_mode in (True, False):
+            self.assertEqual(synchronize_test_ledger(check_only_mode=check_only_mode)['changes'], [])
+            self.assertEqual(read_committed_state(), restored_database_state)
+
     def test_git_restore_merge_and_conflict(current_test_case):
         from asset_service.ledger_import import import_committed_ledger, LedgerMergeConflict
         from asset_service.ledger_publisher import publish_table_files, lock_asset_ledger
