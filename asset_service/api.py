@@ -459,16 +459,13 @@ def register_building_editor_routes(current_service_application, current_connect
 def register_asset_edit_routes(current_service_application, current_connection_factory, current_ledger_root):
     @current_service_application.post('/internal/v1/content/registrations')
     def edit_registrations(payload: dict):
-        from asset_service.registration_store import update_entries
+        from asset_service.registration_store import update_entries, validate_registration_request
         from asset_service.ledger_publisher import export_committed_tables
         from asset_service.table_ledger import hash_ledger_bytes
 
-        if (
-            not current_ledger_root
-            or set(payload) != {'before', 'after', 'manifest'}
-            or not all(isinstance(payload[field], list) for field in ('before', 'after'))
-        ):
+        if not current_ledger_root:
             raise ValueError('등록 편집 요청 오류')
+        validate_registration_request(payload, require_manifest=True)
         manifest = FileSystemPath(current_ledger_root) / ASSET_MANIFEST_PATH
         with current_connection_factory() as connection:
             state = connection.execute(

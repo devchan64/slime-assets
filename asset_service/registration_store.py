@@ -57,15 +57,31 @@ def registration_entry_key(current_asset_entry):
     return current_asset_entry['managementId'], current_asset_entry['version']
 
 
+def validate_registration_lists(previous, updated):
+    # 빈 목록은 삭제 요청이 될 수 있어 다른 빈 자료형과 구분한다.
+    if not isinstance(previous, list) or not isinstance(updated, list):
+        raise ValueError('등록 편집 요청 오류')
+
+
+def validate_registration_request(payload, *, require_manifest):
+    if not isinstance(payload, dict) or not {'before', 'after'} <= payload.keys():
+        raise ValueError('등록 편집 요청 오류')
+    if require_manifest and set(payload) != {'before', 'after', 'manifest'}:
+        raise ValueError('등록 편집 요청 오류')
+    validate_registration_lists(payload['before'], payload['after'])
+
+
 def update_entries(connection, previous, updated, *, root, previous_tables=None):
     """호출자의 트랜잭션 안에서 충돌과 원본을 검사한 뒤 등록 변경을 적용한다. 커밋은 호출자가 맡는다."""
     from asset_service.ledger_import import apply_table_changes
     from asset_service.registration_integrity import verify_registration_sources
 
-    connection.execute(LOCK_LEDGER_STATE_QUERY)
-    current_asset_tables = reference_tables(connection)
+    validate_registration_lists(previous, updated)
     original_asset_entries = validate_entries(previous, allow_legacy_story_paths=True)
     requested_asset_entries = validate_entries(updated)
+
+    connection.execute(LOCK_LEDGER_STATE_QUERY)
+    current_asset_tables = reference_tables(connection)
 
     # 이펙트 해시는 편집 본문에서 파생되므로 충돌 판단에는 편집 전 참조를 사용한다.
     baseline_asset_tables = previous_tables if previous_tables is not None else current_asset_tables
@@ -106,7 +122,12 @@ def save_local_changes():
     load_dotenv(root / '.local/asset-service.env')
     if os.environ.get('ASSET_DB_STAGE','local') != 'local' or os.environ.get('ASSET_DB_HOST') != '127.0.0.1':
         raise ValueError('로컬 등록 DB 연결을 확인하세요.')
-    changes = json.load(sys.stdin)
+    try:
+        changes = json.load(sys.stdin)
+        validate_registration_request(changes, require_manifest=False)
+    except ValueError as error:
+        print(error, file=sys.stderr)
+        raise SystemExit(3) from error
     with open_asset_service_connection() as connection:
         try:
             from asset_service.table_ledger import hash_ledger_bytes

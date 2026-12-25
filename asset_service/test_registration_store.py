@@ -65,3 +65,24 @@ class RegistrationEditTests(unittest.TestCase):
         for current in ([first], [updated]):
             with self.subTest(current=current):
                 self.assertEqual(self.apply_registration_edit(current, [updated, second]), [updated])
+
+    def test_invalid_edit_lists_rejected_before_lock(self):
+        for invalid in ({}, '', None, False):
+            for before, after in ((self.original_asset_entries, invalid), (invalid, [])):
+                with self.subTest(before=before, after=after):
+                    connection = Mock()
+                    with self.assertRaisesRegex(ValueError, '등록 편집 요청'):
+                        update_entries(connection, before, after, root=self.asset_repository_root)
+                    connection.execute.assert_not_called()
+
+    def test_manifest_optional_only_for_local_request(self):
+        from asset_service.registration_store import validate_registration_request
+
+        changes = {'before': [], 'after': []}
+        validate_registration_request(changes, require_manifest=False)
+        with self.assertRaises(ValueError):
+            validate_registration_request(changes, require_manifest=True)
+        validate_registration_request(dict(changes, manifest='a' * 64), require_manifest=True)
+        for invalid in (None, [], {}, dict(changes, after={})):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                validate_registration_request(invalid, require_manifest=False)
