@@ -11,6 +11,9 @@ from psycopg import sql
 from psycopg.types.json import Jsonb
 
 from asset_service.content_asset_seed import ContentImageSeed
+from asset_service.content_map_documents import BATTLEFIELD_DOCUMENT_PREFIX
+from asset_service.content_map_store import validate_battlefield_documents
+from asset_service.map_ledger import assemble_map_documents
 from asset_service.registrations import (
     SPRITE_METADATA_PREFIXES,
     RETIRED_REGISTRATION_STATUS,
@@ -594,11 +597,29 @@ def validate_partial_publication(current_repository_root, incoming_file_tables, 
         verify_active_sources(current_repository_root, entries, output[TABLE], output, selected_keys=changed_keys)
 
 
+def validate_imported_battlefields(current_database_connection, merged_table_records):
+    """맵과 공용 속성이 서로 다른 원본에서 병합될 수 있어 최종 DB 속성으로 배치를 확인한다."""
+    battlefield_table_records = {
+        current_table_name: {
+            current_record_key: current_row_values
+            for current_record_key, current_row_values in merged_table_records[current_table_name].items()
+            if current_record_key[0].startswith(BATTLEFIELD_DOCUMENT_PREFIX)
+        }
+        for current_table_name in MAP_TABLE_NAMES
+    }
+    current_field_documents = assemble_map_documents(battlefield_table_records)
+    for current_field_record in current_field_documents.values():
+        # DB 리비전은 편집 API의 문서 본문에 포함되지 않는다.
+        del current_field_record['revision']
+    validate_battlefield_documents(current_database_connection, current_field_documents)
+
+
 def apply_verified_table_changes(current_database_connection, previous_database_tables, merged_table_records):
     current_changed_tables = apply_table_changes(
         current_database_connection, previous_database_tables, merged_table_records
     )
     current_database_connection.execute('SET CONSTRAINTS ALL IMMEDIATE')
+    validate_imported_battlefields(current_database_connection, merged_table_records)
     if merged_table_records['map_palette_documents']:
         from asset_service.palette_store import verify_published_palette_documents
 
@@ -865,6 +886,7 @@ def import_committed_ledger(
         if allow_worktree:
             verify_inputs(repository, source.commit, source.inputs)
         if sync['base_commit'] == source.commit and database == source.tables:
+            validate_imported_battlefields(connection, database)
             record_unchanged_import(connection, source.tables, source.manifest_hash)
             return finish_import(connection, source.commit, [], [], check_only=check_only_mode)
         changed = apply_verified_table_changes(connection, database, merged)

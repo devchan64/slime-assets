@@ -216,7 +216,7 @@ print('battlefield validation, save and automatic publication passed')'''
             self.assertEqual(saved['data']['objects'], [obstacle])
             self.assertFalse(client.get('/internal/v1/content/billboards/test-grass').json()['retired'])
 
-    def test_property_change_rechecks_scenery(self):
+    def build_scenery_seed(self):
         current_field_path = 'terrain/battlefields/example.yaml'
         current_field_data = dict(
             columns=4,
@@ -235,10 +235,41 @@ print('battlefield validation, save and automatic publication passed')'''
                 )
             ],
         )
-        current_seed_payload = dict(
+        return dict(
             documents={current_field_path: dict(managementId='map.example', data=current_field_data)},
             buildingProperties={},
         )
+
+    def test_import_rejects_conflicting_billboard_merge(self):
+        from copy import deepcopy
+        from asset_service.content_map_seed import initialize_map_seed_bundle
+        from asset_service.ledger_import import apply_verified_table_changes, lock_import_tables
+        from asset_service.table_ledger import PUBLIC_TABLE_LAYOUTS, read_public_table
+
+        with self.open_runtime_connection() as current_database_connection:
+            initialize_map_seed_bundle(current_database_connection, self.build_scenery_seed())
+
+        current_property_table = 'billboard_properties'
+        movement_column_index = (
+            PUBLIC_TABLE_LAYOUTS[current_property_table][1].split().index('blocks_movement')
+        )
+        with self.assertRaisesRegex(ValueError, '통행 장식'):
+            with self.open_runtime_connection() as current_database_connection:
+                _, _, current_database_tables = lock_import_tables(current_database_connection)
+                merged_table_records = deepcopy(current_database_tables)
+                merged_table_records[current_property_table]['test-grass',][movement_column_index] = True
+                apply_verified_table_changes(
+                    current_database_connection, current_database_tables, merged_table_records
+                )
+
+        with self.open_runtime_connection() as current_database_connection:
+            self.assertEqual(
+                read_public_table(current_database_connection, current_property_table),
+                current_database_tables[current_property_table],
+            )
+
+    def test_property_change_rechecks_scenery(self):
+        current_seed_payload = self.build_scenery_seed()
         current_asset_path = '/internal/v1/content/billboards/test-grass'
         with self.open_asset_test_client() as current_api_client:
             current_seed_result = current_api_client.post(
