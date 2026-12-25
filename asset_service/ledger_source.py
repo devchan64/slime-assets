@@ -5,26 +5,13 @@ import json
 import subprocess
 from pathlib import Path
 
-import yaml
+from asset_service.ledger_yaml import LedgerLoader, load_yaml
 from asset_service.content_asset_seed import BillboardSeedBundle
 from asset_service.content_map_documents import split_map_document_records
 
 
-class LedgerUniqueLoader(yaml.SafeLoader):
-    """중복 키를 허용하지 않는 원장 로더."""
-
-
-def construct_ledger_mapping(current_yaml_loader, current_yaml_node):
-    current_result_mapping = {}
-    for current_key_node, current_value_node in current_yaml_node.value:
-        current_key_value = current_yaml_loader.construct_object(current_key_node)
-        if not isinstance(current_key_value, str) or current_key_value in current_result_mapping:
-            raise ValueError('원장 YAML 키는 중복 없는 문자열이어야 합니다.')
-        current_result_mapping[current_key_value] = current_yaml_loader.construct_object(current_value_node)
-    return current_result_mapping
-
-
-LedgerUniqueLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, construct_ledger_mapping)
+# 기존 호출부가 YAML 로더 이름으로 직접 참조하는 공개 별칭이다.
+LedgerUniqueLoader = LedgerLoader
 
 
 class AssetLedgerSource:
@@ -59,9 +46,11 @@ class AssetLedgerSource:
         return current_source_bytes
 
     def read_ledger_document(current_ledger_source, current_relative_path):
-        current_source_record = yaml.load(
-            current_ledger_source.read_ledger_bytes(current_relative_path), Loader=LedgerUniqueLoader
-        )
+        source_bytes = current_ledger_source.read_ledger_bytes(current_relative_path)
+        try:
+            current_source_record = load_yaml(source_bytes)
+        except ValueError as source_error:
+            raise ValueError(f'{current_relative_path} 원장 읽기 실패: {source_error}') from source_error
         if not isinstance(current_source_record, dict):
             raise ValueError('원장 문서는 객체여야 합니다: ' + current_relative_path)
         json.dumps(current_source_record, allow_nan=False)

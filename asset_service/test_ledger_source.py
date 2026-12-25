@@ -13,6 +13,17 @@ class LedgerSourceBoundaryTests(unittest.TestCase):
             with current_test_case.assertRaises(ValueError):
                 yaml.load(current_document_text, Loader=LedgerUniqueLoader)
 
+    def test_invalid_yaml_reports_document_path(self):
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as directory:
+            subprocess.run(['git', 'init', '-q', directory], check=True)
+            source = AssetLedgerSource(directory)
+            for raw in (b'items: [', b'id: one\nid: two', b'1: value'):
+                with self.subTest(raw=raw), patch.object(source, 'read_ledger_bytes', return_value=raw):
+                    with self.assertRaisesRegex(ValueError, 'broken.yaml'):
+                        source.read_ledger_document('broken.yaml')
+
     def test_untracked_missing_and_symlink_rejected(current_test_case):
         with tempfile.TemporaryDirectory() as current_directory_name:
             current_repository_root = Path(current_directory_name)
