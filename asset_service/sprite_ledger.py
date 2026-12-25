@@ -2,7 +2,15 @@
 
 from collections import defaultdict
 from decimal import Decimal
-from asset_service.animation_projection import IMAGE_VERSION_TABLE, SPRITE_SHEET_TABLE, sheet_history_versions
+from asset_service.animation_projection import (
+    IMAGE_VERSION_TABLE,
+    SPRITE_SHEET_TABLE,
+    sheet_history_versions,
+    SPRITE_FRAME_TABLE,
+    SPRITE_CLIP_TABLE,
+    CLIP_FRAME_TABLE,
+    SPRITE_MARKER_TABLE,
+)
 from asset_service.table_ledger import (
     PUBLIC_TABLE_LAYOUTS,
     normalize_table_value,
@@ -53,11 +61,34 @@ def validate_sheet_playback(sheet_data):
     fps = sheet_data.get('fps')
     if fps is not None and (type(fps) is not int or not 1 <= fps <= MAXIMUM_SHEET_FPS):
         raise ValueError('시트 FPS는 1~1000 정수여야 합니다.')
+    # 다음 클립은 뒤에 선언될 수 있으므로 시트 전체에서 참조 대상을 먼저 모은다.
+    if any(not isinstance(frame.get('frameId'), str) for frame in sheet_data['frames']):
+        raise ValueError('시트 프레임 ID 오류')
+    if any(not isinstance(clip.get('clipId'), str) for clip in sheet_data['clips']):
+        raise ValueError('시트 클립 ID 오류')
+    frame_ids = {frame['frameId'] for frame in sheet_data['frames']}
+    clip_lengths = {clip['clipId']: len(clip['frames']) for clip in sheet_data['clips']}
     for clip in sheet_data['clips']:
+        next_clip = clip['nextClipId']
+        if next_clip is not None and (
+            clip['loop'] or not isinstance(next_clip, str) or next_clip not in clip_lengths
+        ):
+            raise ValueError('다음 클립 참조 오류')
         for frame in clip['frames']:
+            if not isinstance(frame.get('frameId'), str) or frame['frameId'] not in frame_ids:
+                raise ValueError('클립 프레임 참조 오류')
             duration = frame.get('durationMs')
             if type(duration) is not int or not 1 <= duration <= MAXIMUM_FRAME_MILLISECONDS:
                 raise ValueError('프레임 재생 시간은 양의 정수 밀리초여야 합니다.')
+    for marker in sheet_data.get('markers', []):
+        index = marker.get('frameIndex')
+        clip_id = marker.get('clipId')
+        if (
+            not isinstance(clip_id, str)
+            or type(index) is not int
+            or not 0 <= index < clip_lengths.get(clip_id, 0)
+        ):
+            raise ValueError('마커의 클립 프레임 참조 오류')
 
 
 def split_sprite_sheet(current_table_rows, current_sheet_data, current_registry_entries):
@@ -142,7 +173,7 @@ def stage_sprite_frames(current_table_rows, current_sheet_data, current_sheet_ke
         validate_sprite_geometry(current_sheet_size, current_frame_rect)
         insert_sprite_record(
             current_table_rows,
-            'sprite_frames',
+            SPRITE_FRAME_TABLE,
             current_sheet_key
             + [
                 current_frame_record['frameId'],
@@ -162,7 +193,7 @@ def stage_clip_sequences(current_table_rows, current_sheet_data, current_sheet_k
         current_clip_key = current_sheet_key + [current_clip_record['clipId']]
         insert_sprite_record(
             current_table_rows,
-            'sprite_clips',
+            SPRITE_CLIP_TABLE,
             current_clip_key
             + [
                 current_clip_index,
@@ -175,14 +206,14 @@ def stage_clip_sequences(current_table_rows, current_sheet_data, current_sheet_k
         for current_frame_index, current_frame_record in enumerate(current_clip_record['frames']):
             insert_sprite_record(
                 current_table_rows,
-                'sprite_clip_frames',
+                CLIP_FRAME_TABLE,
                 current_clip_key
                 + [current_frame_index, current_frame_record['frameId'], current_frame_record['durationMs']],
             )
     for current_marker_index, current_marker_record in enumerate(current_sheet_data.get('markers', [])):
         insert_sprite_record(
             current_table_rows,
-            'sprite_markers',
+            SPRITE_MARKER_TABLE,
             current_sheet_key
             + [
                 current_marker_record['clipId'],

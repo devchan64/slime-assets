@@ -5,6 +5,10 @@ import json
 import re
 from itertools import product
 
+SPRITE_FRAME_TABLE = 'sprite_frames'
+SPRITE_CLIP_TABLE = 'sprite_clips'
+CLIP_FRAME_TABLE = 'sprite_clip_frames'
+SPRITE_MARKER_TABLE = 'sprite_markers'
 IMAGE_VERSION_TABLE = 'image_versions'
 SPRITE_SHEET_TABLE = 'sprite_sheet_versions'
 EFFECT_ASSET_TABLE = 'effect_assets'
@@ -72,13 +76,15 @@ def restore_animation(tables, sheet):
     key = sheet[:2]
     image = tables[IMAGE_VERSION_TABLE][tuple(sheet[2:4])]
     size = dict(width=image[4], height=image[5])
-    frames = rows('sprite_frames', key)
-    clips = rows('sprite_clips', key)
+    frames = rows(SPRITE_FRAME_TABLE, key)
+    clips = rows(SPRITE_CLIP_TABLE, key)
     sequences = {
-        clip[2]: [dict(frameId=row[4], durationMs=row[5]) for row in rows('sprite_clip_frames', clip[:3])]
+        clip[2]: [dict(frameId=row[4], durationMs=row[5]) for row in rows(CLIP_FRAME_TABLE, clip[:3])]
         for clip in clips
     }
-    markers = [dict(clipId=row[2], frameIndex=row[3], type=row[4]) for row in rows('sprite_markers', key, 5)]
+    markers = [
+        dict(clipId=row[2], frameIndex=row[3], type=row[4]) for row in rows(SPRITE_MARKER_TABLE, key, 5)
+    ]
     identity = restore_sheet_identity(sheet)
     # 기존 잠금 해시에는 JSON 속성 순서와 정수 좌표의 소수점 표기까지 반영되어 있다.
     for decimal_x, decimal_y, late_fps, late_frames in product((False, True), repeat=4):

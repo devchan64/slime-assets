@@ -73,3 +73,24 @@ class SpriteLedgerTests(TestCase):
             entries = (image, self.entries[1], {'sheetHistoryId': history})
             with self.subTest(history=history), self.assertRaises(ValueError):
                 split_sprite_sheet(self.tables, dict(self.sheet, historyId=history), entries)
+
+    def test_clip_and_marker_references_must_resolve_before_merge(self):
+        marker = dict(clipId='idle', frameIndex=0, type='hit')
+        for change in (
+            dict(clips=[dict(self.clip, frames=[dict(self.step, frameId='missing')])]),
+            dict(clips=[dict(self.clip, loop=False, nextClipId='missing')]),
+            dict(frames=[dict(self.frame, frameId=[])]),
+            dict(clips=[dict(self.clip, clipId={})]),
+            dict(clips=[dict(self.clip, nextClipId='idle')]),
+            dict(markers=[dict(marker, frameIndex=1)]),
+            dict(markers=[dict(marker, frameIndex=False)]),
+            dict(markers=[dict(marker, clipId='missing')]),
+        ):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                split_sprite_sheet(self.tables, dict(self.sheet, **change), self.entries)
+        self.assertFalse(any(self.tables.values()))
+
+    def test_next_clip_can_appear_later_in_sheet(self):
+        start = dict(self.clip, clipId='start', action='start', loop=False, nextClipId='idle')
+        split_sprite_sheet(self.tables, dict(self.sheet, clips=[start, self.clip]), self.entries)
+        self.assertEqual(len(self.tables['sprite_clips']), 2)
