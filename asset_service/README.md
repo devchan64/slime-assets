@@ -61,7 +61,15 @@ token 모드에서는 모든 경로에 `Authorization: Bearer <서비스 토큰>
 | GET `/review-bundle?map=...` | 동일 DB 세대의 맵·이미지·revision 묶음 |
 | POST `/map-changes` | expectedGeneration·revision·requestId 기반 원자 저장 |
 | POST `/billboard-changes` | 빌보드 속성 일괄 원자 저장 |
-| POST `/billboards/{id}/image` | 불변 이미지 버전 등록·속성 변경 |
+| GET `/map-change-receipt?requestId=...&requestSha256=...` | 맵 변경 접수 여부와 해시 일치 확인 |
+| GET `/map-palettes` | 팔레트 목록과 세대 조회, ID·버전 지정 시 사용 위치 확인 |
+| POST `/map-palettes` | 예상 세대 기준 버전 등록, 동일한 최신 버전은 기존 세대 반환 |
+| GET `/map-palette-document?path=...` | 맵별 팔레트 편집 문서와 리비전 조회 |
+| GET `/building-lifecycle-capabilities` | 건물 등록·폐기 지원 여부 조회 |
+| GET `/buildings/{id}/properties` | 건물 속성 조회 |
+| POST `/buildings/{id}/anchor` | 세대와 기존 속성을 확인하고 앵커·표시 속성 저장 |
+| POST `/buildings/{id}/lifecycle/{action}` | 건물 등록(register) 또는 미사용 건물 폐기(retire) |
+| POST `/registrations` | 등록부 변경 후 발행. 커밋 이후 발행 실패는 503으로 알리고 워커가 재시도 |
 | GET `/images/{sha256}` | 등록 이미지 경로·규격 조회 |
 | POST `/retirement-preview` | revision 기준 폐기 영향 조회 |
 | POST `/retirement` | 세대 재확인 후 비활성화·맵 배치 제거 |
@@ -73,7 +81,7 @@ token 모드에서는 모든 경로에 `Authorization: Bearer <서비스 토큰>
 
 이펙트 등록과 웨이포인트 교체는 DB 세대를 갱신하고 원장 출력을 대기시킨다. `/status`의 `capabilities.reviewedBillboardEffectRegistration`, `waypointEffectWrites`, `effectAlignmentUniqueness`는 각각 검토된 빌보드 발광 등록, 웨이포인트 등록·교체, 정렬 연결의 원자적 중복 차단 지원 여부를 표시한다. 등록 시 ID와 발광 텍스처·연결 키의 중복을 차단하며, 교체는 기존 revision과 요청 ID를 검사한다. 원본 이미지의 등록·해시와 게임 측 참조는 별도로 확인해야 한다.
 
-위 표에 없는 명령은 미지원이며 404를 반환한다. 백업·복구 구현은 보류 상태다. 기존 backend 구현은 전환 전 호환 경로로 남아 있으며 이 서비스가 백엔드 소스를 import하거나 우회 호출하지 않는다. 편집 후 게임 전체의 지형·효과 검증도 아직 이관하지 않았으므로 전체 게임 검증 완료를 의미하는 값을 반환하지 않는다.
+등록되지 않은 경로는 404, 등록된 경로에 허용되지 않은 메서드는 405를 반환한다. 지원 표를 바꿀 때는 `python -m unittest asset_service.test_api_documentation`으로 실제 라우트와 대조한다. 백업·복구 구현은 보류 상태다. 기존 backend 구현은 전환 전 호환 경로로 남아 있으며 이 서비스가 백엔드 소스를 import하거나 우회 호출하지 않는다. 편집 후 게임 전체의 지형·효과 검증도 아직 이관하지 않았으므로 전체 게임 검증 완료를 의미하는 값을 반환하지 않는다.
 
 ## 검증 경계
 
