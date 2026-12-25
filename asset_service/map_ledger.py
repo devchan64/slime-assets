@@ -7,6 +7,7 @@ from copy import deepcopy
 from asset_service.content_map_documents import (
     split_map_document_records,
     restore_map_grid,
+    restore_map_placement,
     BATTLEFIELD_DOCUMENT_PREFIX,
     TERRAIN_DOCUMENT_PREFIX,
     FIELD_TILE_PREFIX,
@@ -100,16 +101,18 @@ def assemble_map_documents(current_map_tables):
                     current_tile_row,
                     current_object_metadata,
                 ) = current_object_row
-                if current_object_order != len(current_object_list):
-                    raise ValueError('배치 순서 오류 ' + current_document_path)
-                current_object_data = dict(
-                    current_object_metadata,
-                    id=current_object_id,
-                    position={'column': current_tile_column, 'row': current_tile_row},
+                current_object_list.append(
+                    restore_map_placement(
+                        current_document_path,
+                        len(current_object_list),
+                        identifier=current_object_id,
+                        order=current_object_order,
+                        texture=current_texture_key,
+                        column=current_tile_column,
+                        row=current_tile_row,
+                        metadata=current_object_metadata,
+                    )
                 )
-                if current_texture_key is not None:
-                    current_object_data['textureKey'] = current_texture_key
-                current_object_list.append(current_object_data)
             current_document_data['objects'] = current_object_list
         current_map_documents[current_document_path] = {
             'revision': current_revision_number,

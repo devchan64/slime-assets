@@ -58,3 +58,35 @@ class MapDocumentRecordTests(TestCase):
         ):
             with self.subTest(descriptor=descriptor, cells=cells), self.assertRaises(ValueError):
                 self.read_grid(descriptor, cells)
+
+    def test_database_cannot_override_placement_columns_with_metadata(self):
+        from unittest.mock import Mock
+        from asset_service.content_map_documents import read_map_document_records
+
+        connection = Mock()
+        result = connection.execute.return_value
+        result.fetchone.return_value = dict(
+            document_metadata={}, management_id='map.sample', grid_formats={}, object_field_present=True
+        )
+        row = dict(
+            object_id='tree',
+            object_order=0,
+            tile_column=1,
+            tile_row=2,
+            asset_id='oak',
+            object_metadata={'kind': 'billboard'},
+        )
+        result.fetchall.return_value = [row]
+        restored = read_map_document_records(connection, self.path)['data']['objects']
+        self.assertEqual(
+            restored, [dict(id='tree', position=dict(column=1, row=2), kind='billboard', textureKey='oak')]
+        )
+        for change in (
+            dict(object_order=1),
+            dict(object_metadata={'id': 'other'}),
+            dict(object_metadata={'position': None}),
+            dict(object_metadata={'textureKey': 'other'}),
+        ):
+            result.fetchall.return_value = [dict(row, **change)]
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, 'sample.yaml'):
+                read_map_document_records(connection, self.path)

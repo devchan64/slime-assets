@@ -12,6 +12,7 @@ FIELD_TILE_METADATA = frozenset(('field_tiles/index.yaml', 'field_tiles/codes.ya
 STRING_GRID_FORMAT = 'string'
 LIST_GRID_FORMAT = 'list'
 MAP_GRID_FIELD_NAMES = ('terrainRows', 'terrain', 'elevations')
+MAP_PLACEMENT_COLUMNS = frozenset(('id', 'position', 'textureKey'))
 MAP_SHARED_PROPERTY_FIELDS = frozenset(
     (
         'anchorX',
@@ -408,7 +409,7 @@ def split_map_document_records(current_document_path, current_document_record, c
         current_object_metadata = {
             current_field_name: current_field_value
             for current_field_name, current_field_value in current_object_record.items()
-            if current_field_name not in ('id', 'position', 'textureKey')
+            if current_field_name not in MAP_PLACEMENT_COLUMNS
         }
         current_object_records.append(
             (
@@ -490,6 +491,20 @@ def insert_map_document_records(current_database_connection, current_document_pa
         )
 
 
+def restore_map_placement(
+    document_path, expected_order, *, identifier, order, texture, column, row, metadata
+):
+    """순서와 전용 열을 검증해 DB와 원장 모두 같은 배치 객체를 복원한다."""
+    if type(order) is not int or order != expected_order:
+        raise ValueError('배치 순서 오류 ' + document_path)
+    if not isinstance(metadata, dict) or MAP_PLACEMENT_COLUMNS.intersection(metadata):
+        raise ValueError('맵 배치 메타데이터 오류 ' + document_path)
+    placement = dict(id=identifier, position=dict(column=column, row=row), **metadata)
+    if texture is not None:
+        placement['textureKey'] = texture
+    return placement
+
+
 def restore_map_grid(document_path, grid_name, grid_format, read_cell):
     """행·열 순으로 각 좌표를 한 번 조회한다. 없는 셀은 조회 함수가 KeyError로 알린다."""
     context = f'{document_path} {grid_name}'
@@ -546,17 +561,17 @@ def read_map_document_records(current_database_connection, current_document_path
             'SELECT * FROM content.map_object_records WHERE document_path=%s ORDER BY object_order',
             (current_document_path,),
         ).fetchall()
-        current_document_data['objects'] = []
-        for current_object_record in current_object_records:
-            current_object_values = {
-                'id': current_object_record['object_id'],
-                'position': {
-                    'column': current_object_record['tile_column'],
-                    'row': current_object_record['tile_row'],
-                },
-                **current_object_record['object_metadata'],
-            }
-            if current_object_record['asset_id'] is not None:
-                current_object_values['textureKey'] = current_object_record['asset_id']
-            current_document_data['objects'].append(current_object_values)
+        current_document_data['objects'] = [
+            restore_map_placement(
+                current_document_path,
+                index,
+                identifier=record['object_id'],
+                order=record['object_order'],
+                texture=record['asset_id'],
+                column=record['tile_column'],
+                row=record['tile_row'],
+                metadata=record['object_metadata'],
+            )
+            for index, record in enumerate(current_object_records)
+        ]
     return {'managementId': current_document_record['management_id'], 'data': current_document_data}
