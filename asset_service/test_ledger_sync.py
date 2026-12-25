@@ -42,6 +42,59 @@ class LedgerStartupSyncTests(unittest.TestCase):
         with current_test_case.open_runtime_connection() as current_database_connection:
             return synchronize_ledger_bundle(current_database_connection, current_seed_bundle or current_test_case.current_seed_bundle, lambda: None)
 
+    def test_startup_rechecks_battlefields_when_only_properties_change(self):
+        current_field_data = dict(
+            columns=4,
+            rows=3,
+            terrain=['gggg'] * 3,
+            obstacleLayout='explicit',
+            allySpawns=[[0, 0], [1, 0], [0, 1], [1, 1]],
+            enemySpawns=[[0, 0], [2, 2], [3, 1], [2, 1]],
+            objects=[
+                dict(
+                    id='grass',
+                    kind='billboard',
+                    role='scenery',
+                    textureKey='test-grass',
+                    position=dict(column=2, row=0),
+                )
+            ],
+        )
+        current_field_path = 'terrain/battlefields/example.yaml'
+        self.current_seed_bundle['maps']['documents'][current_field_path] = dict(
+            managementId='map.example', data=current_field_data
+        )
+        with self.assertRaisesRegex(ValueError, '대칭'):
+            self.execute_startup_sync()
+        current_database_query = self.current_database_connection.execute
+        self.assertEqual(
+            current_database_query('SELECT count(*) FROM content.map_documents').fetchone(), (0,)
+        )
+        self.assertEqual(
+            current_database_query('SELECT count(*) FROM content.billboard_assets').fetchone(), (0,)
+        )
+
+        current_field_data['enemySpawns'][0] = [3, 2]
+        current_initial_result = self.execute_startup_sync()
+        current_asset_properties = self.current_seed_bundle['billboards']['assets'][0]['properties']
+        current_asset_properties['billboardBlocksMovement'] = True
+        with self.assertRaisesRegex(ValueError, '통행 장식'):
+            self.execute_startup_sync()
+        self.assertEqual(
+            current_database_query(
+                'SELECT asset_revision, blocks_movement FROM content.billboard_assets '
+                'JOIN content.billboard_properties USING(asset_id)'
+            ).fetchone(),
+            (1, False),
+        )
+        self.assertEqual(
+            current_database_query('SELECT count(*) FROM content.change_receipts').fetchone(), (1,)
+        )
+        current_asset_properties['billboardBlocksMovement'] = False
+        current_retry_result = self.execute_startup_sync()
+        self.assertEqual(current_retry_result['generation'], current_initial_result['generation'])
+        self.assertEqual(current_retry_result['changes'], [])
+
     def test_map_identifier_swap_is_atomic_and_repeatable(self):
         documents = self.current_seed_bundle['maps']['documents']
         first, second = 'map_names/alpha.yaml', 'map_names/beta.yaml'

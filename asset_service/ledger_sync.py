@@ -20,6 +20,7 @@ from asset_service.content_effect_assets import (
     insert_effect_record,
     read_existing_effects,
 )
+from asset_service.content_map_store import validate_battlefield_documents
 from asset_service.content_map_documents import (
     validate_map_identifiers,
     delete_map_document_records,
@@ -400,8 +401,8 @@ def synchronize_buildings_and_effects(current_database_connection, current_seed_
 
 def synchronize_ledger_bundle(current_database_connection, current_seed_bundle, current_verify_callback):
     """호출자가 트랜잭션을 소유한다. 실패 시 전체 롤백해야 한다."""
-    desired_documents = current_seed_bundle['maps']['documents']
-    validate_map_identifiers(desired_documents)
+    current_desired_documents = current_seed_bundle['maps']['documents']
+    validate_map_identifiers(current_desired_documents)
     current_generation_record = lock_synchronization_generation(current_database_connection)
     current_billboard_bundle = current_seed_bundle['billboards']
     current_change_records = synchronize_billboard_records(
@@ -409,11 +410,15 @@ def synchronize_ledger_bundle(current_database_connection, current_seed_bundle, 
     )
     # 먼저 맵의 배치를 바꿔야 제거된 빌보드가 여전히 사용 중인지 판정할 수 있다.
     current_change_records.extend(
-        synchronize_map_documents(current_database_connection, desired_documents, current_generation_record)
+        synchronize_map_documents(
+            current_database_connection, current_desired_documents, current_generation_record
+        )
     )
     current_change_records.extend(
         retire_unlisted_billboards(current_database_connection, current_billboard_bundle)
     )
+    # 맵이 같아도 빌보드의 점유 범위와 통행 속성은 달라질 수 있다.
+    validate_battlefield_documents(current_database_connection, current_desired_documents)
     current_change_records.extend(
         synchronize_buildings_and_effects(current_database_connection, current_seed_bundle)
     )
