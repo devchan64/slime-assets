@@ -4,6 +4,7 @@ from contextlib import contextmanager, ExitStack
 import fcntl
 import json
 
+from asset_service.local_asset_paths import LEDGER_LOCK_DIRECTORY, REGISTRATION_LOCK_ORDER, SPRITE_DELIVERY_PATH
 from asset_service.ledger_import import apply_table_changes, collect_source_hashes, LedgerMergeConflict
 from asset_service.sprite_ledger import (
     COMPANION_PROFILE_KIND, RIGHT_FACING_DIRECTION, split_sprite_sheet, decimal_sprite_value,
@@ -46,7 +47,6 @@ READY_ACTION_NAME = 'ready'
 ATTACK_ACTION_NAME = 'attack'
 HURT_ACTION_NAME = 'hurt'
 ACTOR_ANIMATION_DIRECTORY = 'animations'
-SPRITE_DELIVERY_PATH = '.local/content-ledger/sprite-ready.json'
 PLAYER_BATTLE_ACTIONS = ('push-kick', 'heavy-slash', 'rising-slash', 'thrust', 'strong-strike')
 PLAYER_ACTION_BY_PATH = {
     f'assets/characters/garam/animations/light-leather/{battle_action_name}/{battle_action_name}-main.animation.json': battle_action_name
@@ -475,10 +475,10 @@ def apply_sprite_delivery(current_database_connection, current_delivery_data):
 @contextmanager
 def lock_registration_files(root):
     """편집기와 같은 순서로 잠그고 DB 접수부터 원장 교체까지 원본을 고정한다."""
-    directory = resolve_ledger_path(root, '.local/content-ledger')
+    directory = resolve_ledger_path(root, LEDGER_LOCK_DIRECTORY)
     directory.mkdir(parents=True, exist_ok=True)
     with ExitStack() as locks:
-        for name in ('sprite-asset-update.lock', 'registration.lock'):
+        for name in REGISTRATION_LOCK_ORDER:
             stream = locks.enter_context(resolve_ledger_path(directory, name).open('a+b'))
             fcntl.flock(stream, fcntl.LOCK_EX)
         yield

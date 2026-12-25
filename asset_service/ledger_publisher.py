@@ -4,6 +4,7 @@ from contextlib import contextmanager
 import ctypes
 from copy import deepcopy
 from database.migrate import ASSET_STAGE_VARIABLE, ASSET_DEVELOPMENT_STAGE
+from asset_service.local_asset_paths import LEDGER_LOCK_DIRECTORY, PUBLICATION_TRANSITION_FILE, TABLE_EXPORT_LOCK
 from asset_service.registrations import (
     TABLE,
     attach_sections,
@@ -35,8 +36,6 @@ from asset_service.table_ledger import (
 )
 
 
-LEDGER_LOCK_DIRECTORY = '.local/content-ledger'
-PUBLICATION_TRANSITION_FILE = 'publish-transition.json'
 LEDGER_MANIFEST_PATH = ASSET_MANIFEST_PATH
 LOCK_PUBLISHED_HASH_QUERY = 'SELECT published_hash FROM content.ledger_sync_state WHERE singleton FOR UPDATE'
 SPRITE_BINDING_TABLE = 'sprite_action_bindings'
@@ -77,7 +76,7 @@ class LedgerPublicationConflict(ValueError):
 def lock_asset_ledger(current_repository_root):
     current_lock_directory = resolve_ledger_path(current_repository_root, LEDGER_LOCK_DIRECTORY)
     current_lock_directory.mkdir(parents=True, exist_ok=True)
-    with resolve_ledger_path(current_lock_directory, 'table-export.lock').open('a+b') as current_lock_file:
+    with resolve_ledger_path(current_lock_directory, TABLE_EXPORT_LOCK).open('a+b') as current_lock_file:
         fcntl.flock(current_lock_file, fcntl.LOCK_EX)
         yield current_lock_directory
 

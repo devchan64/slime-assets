@@ -10,6 +10,7 @@ from uuid import uuid4
 from psycopg import sql
 from psycopg.types.json import Jsonb
 from database.migrate import ASSET_STAGE_VARIABLE, ASSET_LOCAL_STAGE
+from asset_service.local_asset_paths import SPRITE_DELIVERY_PATH
 from asset_service.connection import open_asset_service_connection
 from asset_service.content_asset_contracts import BILLBOARD_PROPERTY_COLUMN_NAMES, BillboardPropertyValues
 from asset_service.content_asset_store import ContentRevisionConflict
@@ -463,9 +464,7 @@ def run_local_ledger_sync():
 
         with open_asset_service_connection() as current_database_connection:
             current_table_result = read_table_ledger_status(current_database_connection)
-        current_table_result['spritePending'] = (
-            current_repository_root / '.local/content-ledger/sprite-ready.json'
-        ).is_file()
+        current_table_result['spritePending'] = (current_repository_root / SPRITE_DELIVERY_PATH).is_file()
     else:
         current_table_result = synchronize_table_startup(
             open_asset_service_connection, current_repository_root, current_argument_values.check

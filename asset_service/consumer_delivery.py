@@ -8,6 +8,7 @@ import os
 from threading import Event, Thread
 from uuid import uuid4
 
+from asset_service.local_asset_paths import DELIVERY_RECEIPT_PATH
 from asset_service.ledger_yaml import load_yaml
 
 
@@ -15,7 +16,6 @@ DELIVERY_STATUS_COMMAND = 'database-status'
 DELIVERY_SYNC_COMMAND = 'database-sync'
 DELIVERY_SERVICE_NAME = 'map-assets'
 DELIVERY_COMMAND_PATH = '/management/command'
-DELIVERY_RECEIPT_PATH = '.local/content-ledger/synced.yaml'
 DELIVERY_STARTING_STATE = 'starting'
 DELIVERY_SYNCING_STATE = 'syncing'
 DELIVERY_WAITING_STATE = 'waiting'

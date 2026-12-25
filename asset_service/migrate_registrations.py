@@ -4,6 +4,7 @@ from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from asset_service.local_asset_paths import PENDING_SPRITE_FILES
 from asset_service.ledger_yaml import ASSET_MANIFEST_PATH, LEDGER_MANIFEST_NAME, load_yaml
 from asset_service.registrations import (
     TABLE,
@@ -20,7 +21,6 @@ from asset_service.ledger_publisher import ledger_file_hashes, verify_ledger_tre
 
 LEGACY_REGISTRY_VERSION = 1
 SPRITE_TABLE_PREFIX = 'sprite_'
-PENDING_SPRITE_FILES = ('sprite-ready.json', 'sprite-update-pending.json')
 BACKGROUND_CATALOG_PATH = 'assets/audio/map-bgm.yaml'
 
 

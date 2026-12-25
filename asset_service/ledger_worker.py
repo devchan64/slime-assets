@@ -6,6 +6,7 @@ import threading
 from contextlib import contextmanager
 from threading import Event, Thread
 
+from asset_service.local_asset_paths import ASSET_ENVIRONMENT_PATH
 from asset_service.sprite_inbox import consume_locked_sprite_delivery, lock_registration_files
 from asset_service.ledger_publisher import (
     export_committed_tables,
@@ -162,7 +163,7 @@ def follow_existing_service():
     current_argument_parser.add_argument('--follow-api', required=True, type=int)
     current_expected_pid = current_argument_parser.parse_args().follow_api
     current_repository_root = Path(__file__).resolve().parents[1]
-    load_dotenv(current_repository_root / '.local/asset-service.env')
+    load_dotenv(current_repository_root / ASSET_ENVIRONMENT_PATH)
     current_process_descriptor = os.pidfd_open(current_expected_pid)
     try:
         if (
