@@ -3,6 +3,8 @@
 from contextlib import contextmanager, ExitStack
 import fcntl
 import json
+from typing import NamedTuple
+from asset_service.image_dimensions import PNG_FILE_EXTENSION
 
 from asset_service.local_asset_paths import (
     LEDGER_LOCK_DIRECTORY,
@@ -117,48 +119,57 @@ def validate_sprite_delivery_record(record):
         raise ValueError('편집 시트 출처는 객체여야 합니다.')
 
 
-def read_sprite_delivery(current_repository_root, current_delivery_path):
+class VerifiedSpriteDelivery(NamedTuple):
+    """효과 편집은 기존 DB 문서를 갱신하므로 시트 행과 출처가 없다."""
+
+    record: dict
+    sheet_rows: dict | None
+    animation: dict
+    source_metadata: dict | None
+
+
+def read_registered_sprite_bytes(root, entry, inline_text=None):
+    raw = (
+        inline_text.encode()
+        if inline_text is not None
+        else resolve_ledger_path(root, entry['path']).read_bytes()
+    )
+    if hash_ledger_bytes(raw) != entry['sha256'] or is_retired_registration(entry):
+        raise ValueError('편집 시트 등록부 불일치')
+    return raw
+
+
+def read_sprite_delivery(current_repository_root, current_delivery_path) -> VerifiedSpriteDelivery:
     current_delivery_record = json.loads(current_delivery_path.read_bytes())
     validate_sprite_delivery_record(current_delivery_record)
     current_metadata_path = current_delivery_record['metadata']
+    image_path = current_metadata_path.removesuffix(ANIMATION_DOCUMENT_SUFFIX) + PNG_FILE_EXTENSION
     registrations = validate_entries(current_delivery_record['registrations'])
-    current_sheet_prefix = current_metadata_path.removesuffix(ANIMATION_DOCUMENT_SUFFIX)
-    current_sheet_paths = [current_sheet_prefix + '.png', current_metadata_path]
-    if {entry['path'] for entry in registrations} != set(current_sheet_paths) or any(
-        entry['path'] not in current_sheet_paths
-        for entry in validate_entries(current_delivery_record['previousRegistrations'])
+    previous = validate_entries(current_delivery_record['previousRegistrations'])
+    entries = {entry['path']: entry for entry in registrations}
+    if entries.keys() != {image_path, current_metadata_path} or any(
+        entry['path'] not in entries for entry in previous
     ):
         raise ValueError('편집 시트 외 등록 변경을 거절합니다.')
-    current_sheet_entries = []
-    current_sheet_bytes = []
-    for current_sheet_path in current_sheet_paths:
-        (current_file_entry,) = [
-            current_asset_record
-            for current_asset_record in registrations
-            if current_asset_record['path'] == current_sheet_path
-        ]
-        current_file_bytes = (
-            current_delivery_record['animationText'].encode()
-            if current_sheet_path == current_metadata_path and 'animationText' in current_delivery_record
-            else resolve_ledger_path(current_repository_root, current_sheet_path).read_bytes()
-        )
-        if hash_ledger_bytes(current_file_bytes) != current_file_entry['sha256'] or is_retired_registration(
-            current_file_entry
-        ):
-            raise ValueError('편집 시트 등록부 불일치')
-        current_sheet_entries.append(current_file_entry)
-        current_sheet_bytes.append(current_file_bytes)
-    if current_sheet_entries[1]['sha256'] != current_delivery_record['after']:
+    image_entry = entries[image_path]
+    metadata_entry = entries[current_metadata_path]
+    read_registered_sprite_bytes(current_repository_root, image_entry)
+    animation_bytes = read_registered_sprite_bytes(
+        current_repository_root, metadata_entry, current_delivery_record.get('animationText')
+    )
+    if metadata_entry['sha256'] != current_delivery_record['after']:
         raise LedgerMergeConflict('편집 완료 후 시트 변경')
-    current_sheet_data = json.loads(current_sheet_bytes[1])
+    current_sheet_data = json.loads(animation_bytes)
+    if not isinstance(current_sheet_data, dict):
+        raise ValueError('편집 애니메이션은 객체여야 합니다.')
     if current_metadata_path.startswith(EFFECT_SPRITE_PREFIX):
         from asset_service.animation_projection import effect_bytes
 
-        if effect_bytes(current_sheet_data) != current_sheet_bytes[1]:
+        if effect_bytes(current_sheet_data) != animation_bytes:
             raise ValueError('이펙트 애니메이션 형식 불일치')
-        return current_delivery_record, None, current_sheet_data, None
+        return VerifiedSpriteDelivery(current_delivery_record, None, current_sheet_data, None)
     current_source_data = current_delivery_record['sourceMetadata']
-    current_sheet_entries.append(current_source_data)
+    current_sheet_entries = (image_entry, metadata_entry, current_source_data)
     current_table_rows = {current_table_name: {} for current_table_name in PUBLIC_TABLE_LAYOUTS}
     split_sprite_sheet(current_table_rows, current_sheet_data, current_sheet_entries)
     from asset_service.table_ledger import build_table_files
@@ -168,7 +179,9 @@ def read_sprite_delivery(current_repository_root, current_delivery_path):
 
     verify_sprite_tables(current_repository_root, current_table_rows)
     collect_source_hashes(current_repository_root, current_table_rows)
-    return current_delivery_record, current_table_rows, current_sheet_data, current_source_data
+    return VerifiedSpriteDelivery(
+        current_delivery_record, current_table_rows, current_sheet_data, current_source_data
+    )
 
 
 def apply_effect_delivery(current_database_connection, current_delivery_record, current_sheet_data):
@@ -531,9 +544,11 @@ def consume_locked_sprite_delivery(current_connection_factory, current_repositor
                 'SELECT singleton FROM content.ledger_sync_state WHERE singleton FOR UPDATE'
             )
             previous_tables = (
-                reference_tables(current_database_connection) if current_delivery_data[1] is None else None
+                reference_tables(current_database_connection)
+                if current_delivery_data.sheet_rows is None
+                else None
             )
-            delivery = current_delivery_data[0]
+            delivery = current_delivery_data.record
             apply_sprite_delivery(current_database_connection, current_delivery_data)
             update_entries(
                 current_database_connection,

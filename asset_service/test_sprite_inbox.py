@@ -67,3 +67,40 @@ class SpriteInboxTests(TestCase):
         saved = sprite_inbox.read_sprite_delivery(self.root, self.marker)
         self.assertEqual(inline[1:], saved[1:])
         self.assertEqual(saved[2], {'frames': []})
+
+    def test_marker_survives_commit_failure_until_successful_retry(self):
+        from contextlib import contextmanager
+        from unittest.mock import patch
+
+        self.marker.write_text(json.dumps(self.delivery))
+        attempts = []
+
+        @contextmanager
+        def connect():
+            yield Mock()
+            self.assertTrue(self.marker.exists())
+            attempts.append('commit')
+            if len(attempts) == 1:
+                raise RuntimeError('commit failed')
+
+        with (
+            patch.object(sprite_inbox, 'apply_sprite_delivery'),
+            patch('asset_service.registration_store.reference_tables', return_value={}),
+            patch('asset_service.registration_store.update_entries') as update,
+        ):
+            with self.assertRaisesRegex(RuntimeError, 'commit failed'):
+                sprite_inbox.consume_locked_sprite_delivery(connect, self.root)
+            self.assertTrue(self.marker.exists())
+            sprite_inbox.consume_locked_sprite_delivery(connect, self.root)
+            self.assertFalse(self.marker.exists())
+            self.assertEqual(update.call_count, 2)
+            self.assertEqual(update.call_args.kwargs['previous_tables'], {})
+
+    def test_non_object_animation_rejected_even_with_matching_hash(self):
+        raw = b'[]\n'
+        digest = sha256(raw).hexdigest()
+        self.delivery.update(animationText=raw.decode(), after=digest)
+        self.delivery['registrations'][1]['sha256'] = digest
+        self.marker.write_text(json.dumps(self.delivery))
+        with self.assertRaisesRegex(ValueError, '객체'):
+            sprite_inbox.read_sprite_delivery(self.root, self.marker)
