@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager, nullcontext
 from pathlib import Path as FileSystemPath
 from asset_service.asset_edit_contracts import MANAGEMENT_GATEWAY_EDITOR, PENDING_SNAPSHOT_STATE
 from asset_service.consumer_delivery import ConsumerDeliveryWorker
+from asset_service.ledger_json import load_ledger_json
 from asset_service.ledger_worker import TableLedgerWorker, read_table_ledger_status
 import hmac
 import os
@@ -152,6 +153,14 @@ class AssetRequestSizeLimit:
         await current_middleware_instance.current_service_application(scope, receive_buffered_request, send)
 
 
+async def validate_asset_json(request: Request) -> None:
+    """인증 후 원문을 검사해 FastAPI의 객체 변환에서 사라진 중복 키도 쓰기 전에 거부한다."""
+    if request.scope['route'].body_field is not None:
+        raw = await request.body()
+        if raw:
+            load_ledger_json(raw, '에셋 요청')
+
+
 def create_asset_service(current_connection_factory=None, current_ledger_root=None):
     enable_consumer_delivery = current_connection_factory is None and current_ledger_root is None
     if enable_consumer_delivery:
@@ -227,7 +236,7 @@ def create_asset_service(current_connection_factory=None, current_ledger_root=No
         redoc_url=None,
         openapi_url=None,
         lifespan=manage_asset_service_lifetime,
-        dependencies=[Depends(authenticate_asset_request)],
+        dependencies=[Depends(authenticate_asset_request), Depends(validate_asset_json)],
     )
     current_allowed_hosts = os.environ.get(ASSET_HOSTS_VARIABLE, 'localhost,127.0.0.1').split(',')
     if any(
@@ -457,11 +466,11 @@ def register_building_editor_routes(current_service_application, current_connect
 
 
 def register_asset_edit_routes(current_service_application, current_connection_factory, current_ledger_root):
-    async def registration_payload(request: Request, payload: dict):
-        # FastAPI의 객체 검증을 유지하고 변환된 dict에서 사라지는 중복 키는 원문으로 검사한다.
-        from asset_service.registration_store import parse_registration_request
+    async def registration_payload(payload: dict):
+        from asset_service.registration_store import validate_registration_request
 
-        return parse_registration_request(await request.body(), require_manifest=True)
+        validate_registration_request(payload, require_manifest=True)
+        return payload
 
     @current_service_application.post('/internal/v1/content/registrations')
     def edit_registrations(payload: Annotated[dict, Depends(registration_payload)]):

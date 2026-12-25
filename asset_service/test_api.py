@@ -61,6 +61,20 @@ class AssetServiceApiTests(unittest.TestCase):
         return TestClient(create_asset_service(current_test_case.open_runtime_connection),base_url='http://localhost',
             headers={'Authorization':'Bearer isolated-test-service-token'})
 
+    def test_ambiguous_edit_json_rejected_before_write(self):
+        with self.open_asset_test_client() as client, patch(
+            'asset_service.api.register_content_effect_asset', return_value={}
+        ) as write:
+            for raw in ('{"id":"one","id":"two"}', '{"alignment":{"alpha":1e400}}', '{"alpha":NaN}'):
+                with self.subTest(raw=raw):
+                    response = client.post('/internal/v1/content/effects', content=raw,
+                                           headers={'Content-Type': 'application/json'})
+                    self.assertEqual(response.status_code, 422, response.text)
+            response = client.post('/internal/v1/content/seed/maps', content='{"a":1,"a":2}',
+                                   headers={'Content-Type': 'application/json'})
+            self.assertIn('중복', response.json()['detail'])
+            write.assert_not_called()
+
     def test_duplicate_registration_fields_are_rejected_before_write(self):
         with (
             tempfile.TemporaryDirectory() as directory,
