@@ -6,7 +6,7 @@ import os
 import sys
 import subprocess
 import threading
-from http.server import ThreadingHTTPServer
+from asset_service.integration_servers import run_isolated_api, run_management_gateway
 import tempfile
 from pathlib import Path
 from fastapi.testclient import TestClient
@@ -236,7 +236,6 @@ class MapEditingApiCases:
         with patch.object(sys, 'path', [current_workflow_root, *sys.path]):
             from workflow.domains.map_assets import database_client
 
-            current_original_content_request = database_client.execute_content_api_request
 
             def read_test_content_response(current_http_method, current_relative_path):
                 current_test_case.assertEqual(current_http_method, 'GET')
@@ -284,91 +283,46 @@ class MapEditingApiCases:
                         current_request_payload['requestId'], current_request_hash
                     )
                 current_test_case.assertEqual(current_mcp_result['state'], 'matched')
-                from workflow.common.management_gateway import ManagementCommandGateway
-                from gateway.server import create_gateway_request_handler
-
-                current_gateway_value = ManagementCommandGateway(
-                    {'hermes-agent': current_hermes_manager.handle_hermes_request}
-                )
-                current_gateway_server = ThreadingHTTPServer(
-                    ('127.0.0.1', 0), create_gateway_request_handler(current_gateway_value.handle)
-                )
-                current_gateway_server.emit_gateway_trace = lambda *gateway_trace_values: None
-                current_gateway_thread = threading.Thread(
-                    target=current_gateway_server.serve_forever, daemon=True
-                )
-                current_gateway_thread.start()
-                try:
-                    import socket
-                    import time
-                    import uvicorn
-
-                    current_asset_socket = socket.socket()
-                    current_asset_socket.bind(('127.0.0.1', 0))
-                    current_asset_port = current_asset_socket.getsockname()[1]
-                    with patch.dict(os.environ, {'ASSET_SERVICE_ALLOWED_HOSTS': 'localhost,127.0.0.1'}):
-                        current_asset_application = create_asset_service(
-                            current_test_case.open_runtime_connection
-                        )
-                    current_asset_server = uvicorn.Server(
-                        uvicorn.Config(current_asset_application, log_level='error', ws='none')
-                    )
-                    current_asset_thread = threading.Thread(
-                        target=current_asset_server.run,
-                        kwargs={'sockets': [current_asset_socket]},
-                        daemon=True,
-                    )
-                    current_asset_thread.start()
-                    current_start_deadline = time.monotonic() + 10
-                    while not current_asset_server.started:
-                        if not current_asset_thread.is_alive() or time.monotonic() > current_start_deadline:
-                            raise RuntimeError('격리 에셋 API 시작 실패')
-                        time.sleep(0.05)
-                    current_mcp_python = Path(current_workflow_root) / '.local/hermes-mcp/bin/python'
-                    current_mcp_program = read_integration_program(MAP_RECEIPT_PROGRAM)
-                    current_asset_origin = 'http://127.0.0.1:' + str(current_asset_port)
-                    current_mcp_environment = dict(
-                        os.environ,
-                        SLIME_MANAGEMENT_GATEWAY_URL='http://127.0.0.1:'
-                        + str(current_gateway_server.server_port),
-                        PYTHONPATH=current_workflow_root,
-                        TEST_MAP_REQUEST_ID=current_request_payload['requestId'],
-                        TEST_MAP_REQUEST_HASH=current_request_hash,
-                    )
-                    with (
-                        patch.dict(os.environ, {'SLIME_CONTENT_SERVICE_ORIGIN': current_asset_origin}),
-                        patch.object(
-                            database_client,
-                            'execute_content_api_request',
-                            side_effect=current_original_content_request,
-                        ),
-                    ):
-                        current_mcp_process = subprocess.run(
-                            [str(current_mcp_python), '-c', current_mcp_program],
-                            cwd=current_workflow_root,
-                            env=current_mcp_environment,
-                            capture_output=True,
-                            text=True,
-                            timeout=30,
-                        )
-                        current_test_case.verify_isolated_receipt(
-                            current_request_payload, current_request_hash
-                        )
-                    current_test_case.assertEqual(
-                        current_mcp_process.returncode, 0, current_mcp_process.stderr[-4000:]
-                    )
-                finally:
-                    if 'current_asset_server' in locals():
-                        current_asset_server.should_exit = True
-                        current_asset_thread.join(timeout=10)
-                        current_asset_socket.close()
-                    current_gateway_server.shutdown()
-                    current_gateway_server.server_close()
-                    current_gateway_thread.join(timeout=5)
-                    if 'current_asset_server' in locals():
-                        current_test_case.assertFalse(
-                            current_asset_thread.is_alive(), '격리 에셋 API 종료 실패'
-                        )
                 # 관리 화면은 요청 해시를 대조한 후 상태별 안내를 표시한다.
                 current_test_case.assertEqual(current_hermes_response['request_sha256'], current_request_hash)
                 current_test_case.assertIn('파일 동기화', current_hermes_response['note'])
+
+            current_test_case.verify_live_receipt(
+                current_hermes_manager, current_workflow_root, current_request_payload, current_request_hash
+            )
+
+    def verify_live_receipt(
+        current_test_case, current_hermes_manager, current_workflow_root: str,
+        current_request_payload: dict, current_request_hash: str,
+    ) -> None:
+        """요청 대역을 해제한 상태에서 실제 HTTP와 관찰자 소켓으로 조회한다."""
+        with patch.dict(os.environ, {'ASSET_SERVICE_ALLOWED_HOSTS': 'localhost,127.0.0.1'}):
+            current_asset_application = create_asset_service(current_test_case.open_runtime_connection)
+        with (
+            run_management_gateway(current_hermes_manager) as current_gateway_origin,
+            run_isolated_api(current_asset_application) as current_asset_origin,
+            patch.dict(os.environ, {'SLIME_CONTENT_SERVICE_ORIGIN': current_asset_origin}),
+        ):
+            current_mcp_python = Path(current_workflow_root) / '.local/hermes-mcp/bin/python'
+            current_mcp_program = read_integration_program(MAP_RECEIPT_PROGRAM)
+            current_mcp_environment = dict(
+                os.environ,
+                SLIME_MANAGEMENT_GATEWAY_URL=current_gateway_origin,
+                PYTHONPATH=current_workflow_root,
+                TEST_MAP_REQUEST_ID=current_request_payload['requestId'],
+                TEST_MAP_REQUEST_HASH=current_request_hash,
+            )
+            current_mcp_process = subprocess.run(
+                [str(current_mcp_python), '-c', current_mcp_program],
+                cwd=current_workflow_root,
+                env=current_mcp_environment,
+                capture_output=True,
+                text=True,
+                timeout=30,
+            )
+            current_test_case.assertEqual(
+                current_mcp_process.returncode, 0, current_mcp_process.stderr[-4000:]
+            )
+            current_test_case.verify_isolated_receipt(
+                current_request_payload, current_request_hash
+            )
