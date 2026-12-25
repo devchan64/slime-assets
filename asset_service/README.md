@@ -21,7 +21,7 @@
 
 - 팔레트를 유지하는 편집은 `content_map_store.prepare_map_changes`에서 문서와 지형 격자를 먼저 검사한 뒤 `palette_store.reconcile_palette_edit`에서 별칭 후보를 조회한다. `map_palettes.restore_palette_references`는 배치별로 이전 별칭을 확인한다. 같은 에셋을 가리키는 후보가 여러 개이고 기존 선택을 확인할 수 없으면 저장을 거절한다.
 - 전투필드는 최초 적재와 편집 모두 `content_map_store.validate_battlefield_documents`를 거친다. 장애물로 쓰이는 빌보드는 폐기 미리보기와 실행 모두 HTTP 422를 반환한다. 먼저 해당 맵에서 장애물을 교체하거나 배치와 차단 칸을 함께 제거한 뒤 최신 리비전으로 다시 요청한다.
-- 원장 가져오기는 `ledger_import.import_committed_ledger`에서 파일 잠금과 DB 트랜잭션을 함께 유지한다. `read_import_source`는 파일과 해시를 읽고 `resolve_import_base`는 DB와 비교할 기준을 선택한다. 검사 전용 실행은 행 변경이 없어도 `finish_import`에서 발행 상태 갱신까지 롤백한다.
+- 원장 가져오기는 `ledger_import.import_committed_ledger`에서 파일 잠금과 DB 트랜잭션을 함께 유지한다. `read_import_source`는 파일과 해시를 읽고 `resolve_import_base`는 DB와 비교할 기준을 선택한다. 검사 전용 실행은 행 변경이 없어도 `finish_ledger_import`에서 발행 상태 갱신까지 롤백한다.
 
 격리 DB에서 위 경계를 확인하려면 `asset_service.test_map_palettes`, `asset_service.test_battlefield_storage`, `asset_service.test_table_ledger`, `asset_service.test_dev_ledger`를 함께 실행한다.
 
