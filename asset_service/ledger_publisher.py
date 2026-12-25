@@ -248,11 +248,25 @@ def build_changed_files(previous_table_descriptors, current_dirty_tables, read_r
     return updated_table_descriptors, updated_file_bytes
 
 
+def unique_transition_fields(pairs):
+    """중복 키를 마지막 값으로 덮으면 잘못된 DB 기준으로 복구할 수 있다."""
+    fields = {}
+    for key, value in pairs:
+        if key in fields:
+            raise ValueError('발행 전환 기록 필드 중복 ' + key)
+        fields[key] = value
+    return fields
+
+
 def matches_publication_transition(current_transition_path, published_manifest_hash, current_manifest_hash):
     # 파일 교체 직후 중단된 경우에만 DB와 파일의 세대 차이를 허용한다. 순서가 반대면 다른 전환이다.
     if not current_transition_path.exists():
         return False
-    record = json.loads(current_transition_path.read_bytes())
+    if published_manifest_hash is not None and not is_ledger_digest(published_manifest_hash):
+        return False
+    if not is_ledger_digest(current_manifest_hash):
+        return False
+    record = json.loads(current_transition_path.read_bytes(), object_pairs_hook=unique_transition_fields)
     if isinstance(record, list):
         return record == [published_manifest_hash, current_manifest_hash]
     if not isinstance(record, dict) or set(record) != {RETRY_BASE, RETRY_BEFORE, RETRY_AFTER}:

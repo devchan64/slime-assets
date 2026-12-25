@@ -46,3 +46,23 @@ class PublicationTransitionTests(TestCase):
                 publisher.publish_table_files(root, lock, {}, descriptors, files)
                 self.assertEqual(files, original)
                 self.assertEqual(publisher.read_ledger_manifest(root / 'ledger'), descriptors)
+
+    def test_ambiguous_transition_never_authorizes_recovery(self):
+        with TemporaryDirectory() as directory:
+            marker = Path(directory) / PUBLICATION_TRANSITION_FILE
+            before, after = 'a' * 64, 'b' * 64
+            marker.write_text(
+                '{"published":null,"published":"' + before + '",'
+                '"beforeExchange":"' + before + '","afterExchange":"' + after + '"}'
+            )
+            with self.assertRaisesRegex(ValueError, '중복'):
+                matches_publication_transition(marker, before, after)
+
+    def test_invalid_baseline_and_missing_destination_are_not_generations(self):
+        with TemporaryDirectory() as directory:
+            marker = Path(directory) / PUBLICATION_TRANSITION_FILE
+            after = 'b' * 64
+            marker.write_text('["invalid","' + after + '"]')
+            self.assertFalse(matches_publication_transition(marker, 'invalid', after))
+            marker.write_text('["' + after + '",null]')
+            self.assertFalse(matches_publication_transition(marker, after, None))
