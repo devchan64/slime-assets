@@ -215,3 +215,57 @@ print('battlefield validation, save and automatic publication passed')'''
             saved = client.get('/internal/v1/content/map-document', params={'path': path}).json()
             self.assertEqual(saved['data']['objects'], [obstacle])
             self.assertFalse(client.get('/internal/v1/content/billboards/test-grass').json()['retired'])
+
+    def test_property_change_rechecks_scenery(self):
+        current_field_path = 'terrain/battlefields/example.yaml'
+        current_field_data = dict(
+            columns=4,
+            rows=3,
+            terrain=['gggg'] * 3,
+            obstacleLayout='explicit',
+            allySpawns=[[0, 0], [1, 0], [0, 1], [1, 1]],
+            enemySpawns=[[3, 2], [2, 2], [3, 1], [2, 1]],
+            objects=[
+                dict(
+                    id='grass',
+                    kind='billboard',
+                    textureKey='test-grass',
+                    role='scenery',
+                    position=dict(column=2, row=0),
+                )
+            ],
+        )
+        current_seed_payload = dict(
+            documents={current_field_path: dict(managementId='map.example', data=current_field_data)},
+            buildingProperties={},
+        )
+        current_asset_path = '/internal/v1/content/billboards/test-grass'
+        with self.open_asset_test_client() as current_api_client:
+            current_seed_result = current_api_client.post(
+                '/internal/v1/content/seed/maps', json=current_seed_payload
+            )
+            self.assertEqual(current_seed_result.status_code, 200, current_seed_result.text)
+            current_original_asset = current_api_client.get(current_asset_path).json()
+            current_edit_request = dict(requestId='resize-grass', expectedRevision=1)
+            for invalid_property_change in (
+                dict(billboardBlocksMovement=True),
+                dict(groundFootprintColumns=3),
+                dict(groundFootprintRows=4),
+            ):
+                current_edit_request['properties'] = self.current_property_values | invalid_property_change
+                current_save_result = current_api_client.patch(current_asset_path, json=current_edit_request)
+                self.assertEqual(current_save_result.status_code, 422, current_save_result.text)
+                self.assertEqual(current_api_client.get(current_asset_path).json(), current_original_asset)
+                current_status_record = current_api_client.get('/internal/v1/content/status').json()
+                self.assertEqual(
+                    current_status_record['generation'], current_seed_result.json()['generation']
+                )
+            current_edit_request['properties'] = self.current_property_values | dict(groundFootprintColumns=2)
+            current_saved_record = current_api_client.patch(
+                current_asset_path, json=current_edit_request
+            ).json()
+            self.assertEqual(current_saved_record['revision'], 2)
+            self.assertEqual(
+                current_api_client.patch(current_asset_path, json=current_edit_request).json(),
+                current_saved_record,
+            )

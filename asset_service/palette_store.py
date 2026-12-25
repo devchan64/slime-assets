@@ -2,7 +2,7 @@
 
 from pathlib import PurePosixPath
 from psycopg.types.json import Jsonb
-from asset_service.content_asset_store import ContentRevisionConflict
+from asset_service.edit_receipts import ContentRevisionConflict
 from asset_service.content_asset_queries import read_content_generation_state
 from asset_service.content_map_documents import (
     TERRAIN_CODE_DOCUMENT,

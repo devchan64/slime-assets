@@ -157,6 +157,22 @@ def validate_battlefield_documents(connection, documents: dict) -> None:
         split_map_document_records(path, document, current_registered_footprints)
 
 
+def validate_billboard_battlefields(current_database_connection, current_asset_identifier):
+    """공용 속성 변경 직후 해당 빌보드를 배치한 전투필드만 같은 트랜잭션에서 재검증한다."""
+    affected_field_rows = current_database_connection.execute(
+        """SELECT DISTINCT document_path FROM content.map_object_records
+           WHERE asset_id=%s AND starts_with(document_path, %s) ORDER BY document_path""",
+        (current_asset_identifier, BATTLEFIELD_DOCUMENT_PREFIX),
+    ).fetchall()
+    affected_field_documents = {
+        current_field_row['document_path']: read_map_document_records(
+            current_database_connection, current_field_row['document_path']
+        )
+        for current_field_row in affected_field_rows
+    }
+    validate_battlefield_documents(current_database_connection, affected_field_documents)
+
+
 def validate_related_map_documents(current_database_connection, current_after_records):
     validate_battlefield_documents(current_database_connection, current_after_records)
     for current_document_path, current_document_record in current_after_records.items():

@@ -3,6 +3,7 @@
 import hashlib
 import json
 from psycopg import sql
+from asset_service.content_map_store import validate_billboard_battlefields
 from asset_service.edit_receipts import (
     ContentRevisionConflict,
     LockedAssetEdit as LockedAssetEdit,
@@ -19,6 +20,9 @@ from asset_service.content_asset_contracts import (
     BillboardSaveRequest,
     decode_billboard_property_record,
 )
+
+
+BATTLEFIELD_PLACEMENT_PROPERTIES = ('groundFootprintColumns', 'groundFootprintRows', 'billboardBlocksMovement')
 
 
 def replace_billboard_image(
@@ -171,6 +175,11 @@ def save_billboard_property_values(
     current_before_values, current_after_values = update_billboard_properties(
         current_database_connection, current_asset_identifier, current_save_request, current_missing_fields
     )
+    if any(
+        current_before_values[current_property_name] != current_after_values[current_property_name]
+        for current_property_name in BATTLEFIELD_PLACEMENT_PROPERTIES
+    ):
+        validate_billboard_battlefields(current_database_connection, current_asset_identifier)
     current_next_revision = current_asset_record['asset_revision'] + 1
     current_database_connection.execute(
         'UPDATE content.billboard_assets SET asset_revision=%s WHERE asset_id=%s',
