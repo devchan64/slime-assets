@@ -62,3 +62,18 @@ class AnimationProjectionTests(TestCase):
             originals = [effect_bytes(data) for data in versions]
             expected = {sha256(raw).hexdigest(): raw.decode() for raw in originals}
             self.assertEqual(project_ledger(root)[path], expected)
+
+    def test_invalid_effect_sources_fail_before_projection(self):
+        from asset_service.animation_projection import effect_animation_versions
+
+        path = 'assets/effect.animation.json'
+        row = ['spark', dict(animation=path, animationData={})]
+        for table in (
+            None,
+            {},
+            dict(rows=[row, row]),
+            dict(rows=[['spark', dict(animation=path)]]),
+            dict(rows=[['spark', dict(animation=path, animationData=[])]]),
+        ):
+            with self.subTest(table=table), self.assertRaises(ValueError):
+                list(effect_animation_versions(table))

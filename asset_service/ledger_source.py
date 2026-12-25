@@ -5,6 +5,7 @@ import json
 import subprocess
 from pathlib import Path
 
+from asset_service.animation_projection import index_effect_documents
 from asset_service.asset_edit_contracts import REGISTERED_ASSET_PREFIX
 from asset_service.ledger_yaml import LEDGER_DIRECTORY, ASSET_MANIFEST_PATH, LedgerLoader, load_yaml
 from asset_service.registrations import EFFECT_SPRITE_PREFIX, EFFECT_LEDGER_PATH, MAP_ASSET_PREFIX
@@ -28,24 +29,6 @@ BILLBOARD_IMAGE_FIELDS = ('path', 'sha256', 'width', 'height')
 EFFECT_CATEGORY = 'effects'
 EFFECT_CATALOG_PATH = EFFECT_SPRITE_PREFIX + 'catalog.yaml'
 EFFECT_TABLE_PATH = f'{LEDGER_DIRECTORY}/{EFFECT_LEDGER_PATH}'
-
-
-def index_effect_documents(table: dict) -> dict[str, dict]:
-    """중복 행을 덮어쓰면 다른 애니메이션을 가져올 수 있어 색인 생성 중에 거부한다."""
-    rows = table.get('rows')
-    if not isinstance(rows, list):
-        raise ValueError('이펙트 원장 행 목록 오류')
-    documents = {}
-    for row in rows:
-        if not isinstance(row, list) or len(row) != 2:
-            raise ValueError('이펙트 원장 행 형식 오류')
-        asset_id, document = row
-        if not isinstance(asset_id, str) or not asset_id or not isinstance(document, dict):
-            raise ValueError('이펙트 원장 ID·문서 오류')
-        if asset_id in documents:
-            raise ValueError(f'이펙트 원장 ID 중복: {asset_id}')
-        documents[asset_id] = document
-    return documents
 
 
 class AssetLedgerSource:

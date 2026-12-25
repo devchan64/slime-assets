@@ -152,13 +152,35 @@ def actor_animation_versions(document, shared_images):
         yield path, sheet[6], restore_animation(tables, sheet).decode()
 
 
+def index_effect_documents(table: dict) -> dict[str, dict]:
+    """중복 행을 덮어쓰면 다른 애니메이션을 가져올 수 있어 색인 생성 중에 거부한다."""
+    rows = table.get('rows') if isinstance(table, dict) else None
+    if not isinstance(rows, list):
+        raise ValueError('이펙트 원장 행 목록 오류')
+    documents = {}
+    for row in rows:
+        if not isinstance(row, list) or len(row) != 2:
+            raise ValueError('이펙트 원장 행 형식 오류')
+        asset_id, document = row
+        if not isinstance(asset_id, str) or not asset_id or not isinstance(document, dict):
+            raise ValueError('이펙트 원장 ID·문서 오류')
+        if asset_id in documents:
+            raise ValueError(f'이펙트 원장 ID 중복: {asset_id}')
+        documents[asset_id] = document
+    return documents
+
+
 def effect_animation_versions(effects):
-    """애니메이션이 있는 효과만 등록 당시의 키 순서로 직렬화한다."""
-    for _, effect in effects['rows']:
-        if 'animation' in effect:
-            validate_animation_path(effect['animation'])
-            raw = effect_bytes(effect['animationData'])
-            yield effect['animation'], hashlib.sha256(raw).hexdigest(), raw.decode()
+    """서로 다른 이펙트가 같은 경로를 쓰면 각 버전의 원본 해시를 유지한다."""
+    for asset_id, effect in index_effect_documents(effects).items():
+        if 'animation' not in effect:
+            continue
+        path = effect['animation']
+        validate_animation_path(path)
+        if not isinstance(effect.get('animationData'), dict):
+            raise ValueError(f'이펙트 애니메이션 데이터 오류: {asset_id}')
+        raw = effect_bytes(effect['animationData'])
+        yield path, hashlib.sha256(raw).hexdigest(), raw.decode()
 
 
 def project_ledger(root):
