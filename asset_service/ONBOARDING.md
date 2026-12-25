@@ -13,15 +13,27 @@
 | 기존 테이블 원장이 사라짐 | 삭제 충돌로 중단 | Git 기준과 로컬 작업을 확인한 뒤 복구한다. 기존 시드로 자동 대체하지 않는다. |
 | 발행 대기와 전환 기록이 일치함 | `recovering` 반환 | 다음 발행에서 전환 기록과 DB 기준을 대조한다. |
 | DB 발행 해시와 일치하는 미커밋 자동 출력 | `localOutput` 반환 | 로컬 출력을 유지한다. 검사 모드에서는 원본까지 확인한다. |
-| 커밋된 테이블 원장 복원·병합 | [import_committed_ledger](ledger_import.py)가 잠금 안에서 공통 기준과 변경 행을 비교하고 결과를 검증 | 동일 행의 서로 다른 변경은 충돌이다. 검사 모드는 변경 유무와 관계없이 기준 기록까지 롤백한다. |
+| 커밋 또는 작업 트리의 테이블 원장 복원·병합 | [import_committed_ledger](ledger_import.py)가 잠금 안에서 공통 기준과 변경 행을 비교하고 결과를 검증 | 동일 행의 서로 다른 변경은 충돌이다. 검사 모드는 변경 유무와 관계없이 기준 기록까지 롤백한다. |
+
+[응답 타입](ledger_results.py)은 기존 JSON 키를 유지한다. `pending` 하나만 보고 처리 경로를 추측하면 안 된다.
+
+- `WaitingForPublication`과 `LocalPublicationState`의 `pending`은 DB 발행 대기 여부다. `recovering` 응답에는 이 필드가 없다.
+- `CompletedLedgerImport`의 `pending`은 발행할 테이블 이름 목록이다. `checkOnly`가 참이면 검사 후 롤백한 결과다.
+- dev 종료 시 `PartialLedgerPublication`의 `excluded`는 충돌로 제외한 파일 목록이고 `pending`은 대기로 유지한 테이블 목록이다. 재시도 전에 제외 파일의 변경을 확인한다.
+- HTTP 상태 조회의 최상위 `pending`은 소비 파일 전달 대기다. 테이블 발행 대기 건수는 `tableLedger.pending_transactions`에서 확인한다.
 
 `dev check`만으로 대기 중인 발행이 완료되지는 않는다. [워커](ledger_worker.py)는 등록 잠금 안에서 시트를 접수한 뒤 [테이블 발행](ledger_publisher.py)을 시도한다. 시트 접수가 먼저 커밋될 수 있으므로 발행이 중단되면 [복원과 충돌 처리](README.md#복원과-충돌-처리)에 따라 대기 상태부터 확인한다.
 
 ## 시작 전 오류를 구분하는 순서
 
-1. [실행기 설정 검사](../scripts/check_asset_settings.py)는 DB 연결 전에 로컬 실행 조건과 비밀 파일, 인증 모드, 전달 포트와 API 포트를 확인한다. 설정을 수정한 뒤 `./scripts/asset.sh dev check`로 다시 확인한다. 이 검사는 서버를 띄우거나 게이트웨이 응답을 확인하지 않는다.
-2. 시작 시 포트가 점유된 경우 상태 조회가 실패해도 빈 포트로 간주하지 않는다. 설정과 서버 로그를 확인한다. 상태 응답만으로 종료 대상을 결정하지 않는다.
-3. 시작 후 전달 상태가 `retry`라면 [소비 파일 전달 워커](README.md#소비-파일-전달-워커)를 확인한다. 공용 속성이나 배치 변경 후 [빌보드 검증](../assets/billboards/README.md#갱신검증)을 진행한다.
+1. [공통 환경 파일 해석기](../scripts/asset_environment.sh)가 셸보다 파일 값을 우선한다. [등록 CLI와 보조 워커](local_environment.py)도 같은 규칙을 따른다. `dev start`와 `--start-db`는 기존 서버 조회 전에 DB 주소가 `127.0.0.1:25432`인지 확인한다. 별도 로컬 포트의 DB가 이미 실행 중이면 `service start`를 사용한다.
+2. [실행기 설정 검사](../scripts/check_asset_settings.py)는 DB 연결 전에 로컬 실행 조건과 비밀 파일, 인증 모드, 전달 포트와 API 포트를 확인한다. 설정을 수정한 뒤 `./scripts/asset.sh dev check`로 다시 확인한다. 이 검사는 서버를 띄우거나 게이트웨이 응답을 확인하지 않는다.
+3. 포트가 점유됐지만 상태 응답을 확인하지 못했다면 실행기는 코드 1로 종료한다. 기존 프로세스 조회와 종료 요청은 하지 않는다. 설정과 서버 로그를 확인한다. 상태 응답만으로 종료 대상을 결정하지 않는다.
+4. 시작 후 전달 상태가 `retry`라면 [소비 파일 전달 워커](README.md#소비-파일-전달-워커)를 확인한다. 공용 속성이나 배치 변경 후 [빌보드 검증](../assets/billboards/README.md#갱신검증)을 진행한다.
+
+## 등록 거절과 발행 실패 구분
+
+[등록 CLI](registration_store.py)는 입력 또는 DB 검증이 거절된 경우에만 종료 코드 3을 반환한다. 커밋 후 파일 발행이 실패했다면 DB에 이미 반영됐을 수 있다. 원본이나 복구 표식을 삭제하지 말고 [복원과 충돌 처리](README.md#복원과-충돌-처리)에 따라 발행 상태와 원장 행을 대조한다.
 
 ## 수정할 코드와 선별 검사
 
@@ -29,6 +41,10 @@
 
 | 작업 | 먼저 읽을 코드 | 검사 이름 | DB |
 |---|---|---|---|
+| Compose 대상과 상태 조회 실패 | [실행기](../scripts/asset.sh) | `test_asset_launcher` | 불필요 |
+| DB 설정 우선순위와 잘못된 파일 | [설정 읽기](local_environment.py) | `test_local_environment` | 불필요 |
+| 등록 거절과 커밋 후 오류 | [등록 저장](registration_store.py) | `test_registration_store` | 불필요 |
+| 임시 서버 기동 실패 | [HTTP 검사 서버](integration_servers.py) | `test_integration_servers` | 불필요 |
 | API 경로 누락과 중복 | [지원 경로](README.md#현재-지원하는-기존-경로) | `test_api_documentation` | 불필요 |
 | 사전 검사와 기동 조건 일치 | [설정 검사](../scripts/check_asset_settings.py) | `test_preflight_settings` | 불필요 |
 | 포트 점유와 인증 실패 구분 | [포트 확인](../scripts/probe_asset_server.py), [서버 식별](../scripts/stop_asset_server.py) | `test_startup_guards` | 불필요 |
@@ -46,6 +62,8 @@
 ## 테스트를 추가할 때
 
 테스트 전용 가상환경에서 `python -m pip install -r asset_service/requirements-test.txt`를 실행한다. API 테스트의 실행 경로와 DB 준비는 [test_api.py](test_api.py)에 있다. 새 사례는 [빌보드](api_billboard_cases.py), [맵·건물](api_map_cases.py), [효과](api_effect_cases.py), [스냅샷·발행](api_delivery_cases.py), [워크플로 연계](api_workflow_cases.py) 중 해당 클래스에 추가한다. 다른 모듈의 TestCase를 최상위 이름으로 가져오면 unittest가 같은 검사를 다시 수집하므로 모듈을 가져와 참조한다.
+
+최초 적재를 직접 검사할 때는 [`@requires_empty_catalog`](api_test_fixtures.py)를 테스트 메서드에 붙인다. 공통 `setUp`의 마이그레이션과 인증 준비는 유지하고 예제 빌보드만 생략한다. 테스트 본문에서 스키마를 다시 초기화하지 않는다. 임시 HTTP 주소는 [서버 컨텍스트 관리자](integration_servers.py)의 `with` 블록 안에서만 사용한다.
 
 격리 DB와 테스트 의존성을 갖춘 Docker 작업에서 저장소 루트 기준으로 `ASSET_TEST_LEDGER_SOURCE_ROOT="$PWD" python -m unittest discover -v`를 실행하면 전체 원장 복제·재발행도 검사한다. [외부 환경이 필요한 검사](README.md#검증-경계)는 해당 경로와 시드가 필요하다. 결과를 인계할 때는 중복 테스트 ID와 건너뛴 이유를 확인한다.
 

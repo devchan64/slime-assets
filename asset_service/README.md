@@ -161,10 +161,15 @@ dev에서 종료할 때 변경 순서를 판단할 수 없는 원장 파일은 �
 
 `scripts/asset.sh service start`의 기본 `local` 환경은 기존 동작을 유지한다. 개발용 자동 감지를 위해 로컬 인증이나 DB 설정을 바꾸지 않는다.
 
-`scripts/asset.sh dev setup`으로 저장소의 [전체 마이그레이션](../database/migrations)을 적용한 뒤 `scripts/asset.sh dev check`로 검사하고 `scripts/asset.sh dev start`로 시작한다. 에셋 DB 전용 환경을 설정한 셸에서는 `python -m asset_service.ledger_sync --status`로 자동 출력 상태를 확인한다. 로컬 환경 파일을 사용하는 예시는 다음과 같다.
+`scripts/asset.sh dev setup`으로 저장소의 [전체 마이그레이션](../database/migrations)을 적용한 뒤 `scripts/asset.sh dev check`로 검사하고 `scripts/asset.sh dev start`로 시작한다. 에셋 DB 전용 환경을 설정한 셸에서는 `python -m asset_service.ledger_sync --status`로 자동 출력 상태를 확인한다. 저장소 루트에서 실행기와 동일한 파일을 쓰려면 아래 Bash 명령을 사용한다. 하위 셸을 닫으면 현재 터미널의 설정은 그대로 유지된다.
 
 ```bash
-.local/venvs/asset-service/bin/python -m dotenv -f .local/asset-service.env run -- .local/venvs/asset-service/bin/python -m asset_service.ledger_sync --status
+(
+    set -eu
+    source scripts/asset_environment.sh
+    load_asset_server_environment "${ASSET_SERVICE_ENV_FILE:-.local/asset-service.env}" "$PWD"
+    "${ASSET_PYTHON_EXECUTABLE:-.local/venvs/asset-service/bin/python}" -m asset_service.ledger_sync --status
+)
 ```
 
 편집 API는 DB 변경과 같은 트랜잭션에서 테이블 이름을 기록한다. 커밋 통지 후 워커가 반복 읽기 트랜잭션에서 대기 변경을 한 번에 읽는다. 밀린 편집은 마지막 일관된 상태로 합친다. 같은 해시와 롤백은 파일을 갱신하지 않는다. 새 파일을 검증하고 Linux의 같은 파일시스템에서 디렉터리를 교환한다. 변경 없는 파일은 기존 inode를 유지한다. 세대별 복사본을 쌓지 않으며 Git 명령으로 자동 커밋·푸시하지 않는다.
