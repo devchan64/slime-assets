@@ -3,6 +3,10 @@ from decimal import Decimal
 from asset_service.table_ledger import PUBLIC_TABLE_LAYOUTS, normalize_table_value, hash_ledger_bytes, encode_ledger_value
 
 
+COMPANION_PROFILE_KIND = 'companion'
+RIGHT_FACING_DIRECTION = 'down_right'
+
+
 def decimal_sprite_value(current_numeric_value):
     if type(current_numeric_value) not in (int, float):
         raise ValueError('스프라이트 좌표 또는 배율은 숫자여야 합니다.')

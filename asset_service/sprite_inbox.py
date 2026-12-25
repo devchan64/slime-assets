@@ -5,7 +5,9 @@ import fcntl
 import json
 
 from asset_service.ledger_import import apply_table_changes, collect_source_hashes, LedgerMergeConflict
-from asset_service.sprite_ledger import split_sprite_sheet, decimal_sprite_value
+from asset_service.sprite_ledger import (
+    COMPANION_PROFILE_KIND, RIGHT_FACING_DIRECTION, split_sprite_sheet, decimal_sprite_value,
+)
 from asset_service.table_ledger import (
     COMPANION_ID_PATTERN,
     PUBLIC_TABLE_LAYOUTS,
@@ -33,8 +35,6 @@ SPRITE_ASSET_PREFIX = 'assets/sprites/'
 SPRITE_BINDING_TABLE = 'sprite_action_bindings'
 PLAYER_PROFILE_KIND = 'player'
 MONSTER_PROFILE_KIND = 'monster'
-COMPANION_PROFILE_KIND = 'companion'
-RIGHT_FACING_DIRECTION = 'down_right'
 LEFT_FACING_DIRECTION = 'down_left'
 ADOPTED_SHEET_VERSION = 'main'
 BATTLE_ACTION_CONTEXT = 'battle'
