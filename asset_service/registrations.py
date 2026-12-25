@@ -58,14 +58,25 @@ EPISODE_ART = re.compile(r'image\.backend\.story\.cs-garam-ep(0[0-7])-art-(?!000
 LEGACY_EPISODE_ART = re.compile(r'image\.backend\.story\.ms-s01-ep(0[0-7])-art-(?!000)[0-9]{3}')
 
 
+STORY_IDENTIFIER_PREFIX = 'image.backend.story.'
+EPISODE_IDENTIFIER_PREFIXES = ('image.backend.story.ms-s', 'image.backend.story.cs-garam-')
+STORY_ILLUSTRATION_ROOT = 'assets/story/illustrations/'
+GARAM_ILLUSTRATION_ROOT = STORY_ILLUSTRATION_ROOT + 'garam/'
+LEGACY_SEASON_PREFIX = STORY_ILLUSTRATION_ROOT + 'season-'
+NUMBERED_ART_PREFIX = 'ms-art-'
+NUMBERED_STORY_ART = re.compile(r'image\.backend\.story\.ms-art-([0-9]{4})')
+EPISODE_ART_VERSION = re.compile(r'main|v[1-9][0-9]*')
+NUMBERED_ART_VERSION = re.compile(r'v[1-9][0-9]*')
+
+
 def story_catalog_owner(story_management_id):
     episode = EPISODE_ART.fullmatch(story_management_id)
     if episode:
         return f'catalog/story-garam-ep{episode[1]}.yaml'
-    if story_management_id.startswith(('image.backend.story.ms-s', 'image.backend.story.cs-garam-')):
+    if story_management_id.startswith(EPISODE_IDENTIFIER_PREFIXES):
         raise ValueError('스토리 에피소드 관리번호 형식 오류 ' + story_management_id)
     # 숫자 삽화 ID는 첫 글자가 모두 같으므로 번호로 기존 구간에 분산한다.
-    story_art_number = re.fullmatch(r'image\.backend\.story\.ms-art-([0-9]{4})', story_management_id)
+    story_art_number = NUMBERED_STORY_ART.fullmatch(story_management_id)
     if story_art_number:
         story_range_position = int(story_art_number[1]) % len(STORY_CATALOG_RANGES)
         return f'catalog/story-{STORY_CATALOG_RANGES[story_range_position]}.yaml'
@@ -83,6 +94,42 @@ def canonical(value):
     return json.dumps(value, sort_keys=True, ensure_ascii=False, allow_nan=False, separators=(',', ':')).encode()
 
 
+def validate_story_illustration(entry, *, allow_legacy_story_paths):
+    """기존 등록을 복원할 때만 구 관리번호와 시즌 경로를 허용한다."""
+    identifier = entry['managementId']
+    version = entry['version']
+    path = entry['path']
+    name = identifier.removeprefix(STORY_IDENTIFIER_PREFIX)
+    if identifier.startswith(EPISODE_IDENTIFIER_PREFIXES) or path.startswith(
+        (LEGACY_SEASON_PREFIX, GARAM_ILLUSTRATION_ROOT)
+    ):
+        episode = EPISODE_ART.fullmatch(identifier)
+        if allow_legacy_story_paths and not episode:
+            episode = LEGACY_EPISODE_ART.fullmatch(identifier)
+        if not episode or not EPISODE_ART_VERSION.fullmatch(version):
+            raise ValueError('스토리 에피소드 관리번호 또는 버전 오류 ' + path)
+        folder = f'ep{episode[1]}-{STORY_EPISODES[int(episode[1])]}'
+        suffix = f'{folder}/{name}-{version}.webp'
+        accepted_paths = {GARAM_ILLUSTRATION_ROOT + suffix}
+        if allow_legacy_story_paths:
+            accepted_paths.add(LEGACY_SEASON_PREFIX + '01/' + suffix)
+        if path not in accepted_paths:
+            raise ValueError('스토리 에피소드 경로 불일치 ' + path)
+        if not allow_legacy_story_paths and 'canonical_path' in entry['source']:
+            target = entry['source']['canonical_path']
+            if not isinstance(target, str) or not target.startswith(GARAM_ILLUSTRATION_ROOT):
+                raise ValueError('스토리 현행 참조 경로 오류 ' + path)
+    elif path.startswith(STORY_ILLUSTRATION_ROOT + NUMBERED_ART_PREFIX) or identifier.startswith(
+        STORY_IDENTIFIER_PREFIX + NUMBERED_ART_PREFIX
+    ):
+        if (
+            not NUMBERED_STORY_ART.fullmatch(identifier)
+            or not NUMBERED_ART_VERSION.fullmatch(version)
+            or path != f'{STORY_ILLUSTRATION_ROOT}{name}-{version}.webp'
+        ):
+            raise ValueError('스토리 삽화 관리번호와 버전 불일치 ' + path)
+
+
 def validate_entries(entries, *, allow_legacy_story_paths=False):
     seen = set()
     paths = set()
@@ -93,30 +140,7 @@ def validate_entries(entries, *, allow_legacy_story_paths=False):
             raise ValueError('에셋 등록 값 오류')
         key = (entry['managementId'], entry['version'])
         path = entry['path']
-        if (key[0].startswith(('image.backend.story.ms-s', 'image.backend.story.cs-garam-'))
-                or path.startswith(('assets/story/illustrations/season-', 'assets/story/illustrations/garam/'))):
-            episode = EPISODE_ART.fullmatch(key[0])
-            if allow_legacy_story_paths and not episode:
-                episode = LEGACY_EPISODE_ART.fullmatch(key[0])
-            if not episode or not re.fullmatch(r'main|v[1-9][0-9]*', key[1]):
-                raise ValueError('스토리 에피소드 관리번호 또는 버전 오류 ' + path)
-            folder = f'ep{episode[1]}-{STORY_EPISODES[int(episode[1])]}'
-            name = key[0].removeprefix('image.backend.story.')
-            suffix = f'{folder}/{name}-{key[1]}.webp'
-            legacy = f'assets/story/illustrations/season-01/{suffix}'
-            if path != f'assets/story/illustrations/garam/{suffix}' and not (
-                    allow_legacy_story_paths and path == legacy):
-                raise ValueError('스토리 에피소드 경로 불일치 ' + path)
-            if not allow_legacy_story_paths and 'canonical_path' in entry['source']:
-                target = entry['source']['canonical_path']
-                if not isinstance(target, str) or not target.startswith('assets/story/illustrations/garam/'):
-                    raise ValueError('스토리 현행 참조 경로 오류 ' + path)
-        elif path.startswith('assets/story/illustrations/ms-art-') or key[0].startswith('image.backend.story.ms-art-'):
-            story_asset_identifier = key[0].removeprefix('image.backend.story.')
-            if (not re.fullmatch(r'image\.backend\.story\.ms-art-[0-9]{4}', key[0])
-                    or not re.fullmatch(r'v[1-9][0-9]*', key[1])
-                    or path != f'assets/story/illustrations/{story_asset_identifier}-{key[1]}.webp'):
-                raise ValueError('스토리 삽화 관리번호와 버전 불일치 ' + path)
+        validate_story_illustration(entry, allow_legacy_story_paths=allow_legacy_story_paths)
         if key in seen or path in paths:
             raise ValueError('에셋 등록 키 또는 경로 중복 ' + path)
         seen.add(key)
