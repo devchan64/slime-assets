@@ -130,3 +130,20 @@ class PaletteInputTests(unittest.TestCase):
                 with self.subTest(document=document), self.assertRaises(ValueError):
                     prepare_map_changes(db, [change])
             reconcile.assert_not_called()
+
+    def test_ambiguous_ground_keeps_original_document(self):
+        from copy import deepcopy
+        from asset_service.map_palettes import restore_palette_references
+
+        slot = dict(position=dict(column=0, row=0), textureKey='grass')
+        document = dict(data=dict(terrain=['g'], groundOverrides=[slot]))
+        previous = dict(document=dict(data={}), bindings={}, terrainLegend={'g': 'land.grass'})
+        choices = {('terrain', 'grass'): ['land.grass'], ('ground', 'grass'): ['land.a', 'land.b']}
+        original = deepcopy(document)
+        with self.assertRaisesRegex(ValueError, '하나로 결정'):
+            restore_palette_references(document, previous, 'battle', {'g': 'grass'}, choices)
+        self.assertEqual(document, original)
+        previous['document']['data']['groundOverrides'] = [dict(position=slot['position'], entryRef='land.b')]
+        restored = restore_palette_references(document, previous, 'battle', {'g': 'grass'}, choices)
+        self.assertEqual(restored['document']['data']['groundOverrides'][0]['entryRef'], 'land.b')
+        self.assertEqual(document, original)

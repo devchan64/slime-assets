@@ -23,7 +23,12 @@ def iterate_map_texture_slots(current_map_data):
     if 'cliffTextureKey' in current_map_data or 'cliffEntryRef' in current_map_data:
         yield current_map_data, 'cliffTextureKey', 'cliffEntryRef', CLIFF_LAYER_NAME
     for current_collection_name, current_layer_name in MAP_TEXTURE_COLLECTIONS.items():
-        for current_placement_record in current_map_data.get(current_collection_name, []):
+        placements = current_map_data.get(current_collection_name, [])
+        if not isinstance(placements, list):
+            raise ValueError(f'팔레트 배치 목록 오류: {current_collection_name}')
+        for current_placement_record in placements:
+            if not isinstance(current_placement_record, dict):
+                raise ValueError(f'팔레트 배치 형식 오류: {current_collection_name}')
             if current_placement_record.get('kind') == 'ward-tower':
                 continue
             yield current_placement_record, 'textureKey', 'entryRef', current_layer_name
@@ -225,3 +230,54 @@ def collect_palette_entry_usage(current_edit_record, current_map_kind):
             current_usage_record
         )
     return current_usage_records
+
+
+def select_palette_reference(choices, layer, asset_key, previous):
+    """기존 별칭이 유효하면 유지하고 새로 연결할 때는 후보가 하나여야 한다."""
+    if not isinstance(asset_key, str):
+        raise ValueError(f'팔레트 재료 키 오류: {layer}')
+    matches = choices.get((layer, asset_key), [])
+    if previous in matches:
+        return previous
+    if len(matches) != 1:
+        raise ValueError(f'연결된 팔레트에서 항목을 하나로 결정할 수 없습니다: {asset_key}')
+    return matches[0]
+
+
+def texture_slot_key(layer, target):
+    """이동할 수 있는 배치는 ID, 고정 외형은 좌표로 이전 선택을 찾는다."""
+    if 'id' in target:
+        if not isinstance(target['id'], str):
+            raise ValueError('팔레트 배치 ID 오류')
+        return layer, target['id']
+    if 'position' not in target:
+        return layer, None, None
+    position = target['position']
+    if not isinstance(position, dict) or any(
+        type(position.get(axis)) is not int for axis in ('column', 'row')
+    ):
+        raise ValueError('팔레트 배치 좌표 오류')
+    return layer, position['column'], position['row']
+
+
+def restore_palette_references(document, previous, kind, terrain_codes, choices):
+    """실행 문서 사본만 바꿔 모호한 참조가 있어도 요청과 기존 문서를 그대로 둔다."""
+    previous_slots = {
+        texture_slot_key(layer, target): target[reference]
+        for target, _, reference, layer in iterate_map_texture_slots(previous['document']['data'])
+    }
+    edited = deepcopy(document)
+    data = edited['data']
+    codes = sorted(set(''.join(data[MAP_GRID_BY_KIND[kind]])))
+    legend = {
+        code: select_palette_reference(
+            choices, TERRAIN_LAYER_NAME, terrain_codes.get(code), previous['terrainLegend'].get(code)
+        )
+        for code in codes
+    }
+    for target, texture, reference, layer in iterate_map_texture_slots(data):
+        slot = texture_slot_key(layer, target)
+        target[reference] = select_palette_reference(
+            choices, layer, target.pop(texture, None), previous_slots.get(slot)
+        )
+    return dict(schemaVersion=2, bindings=previous['bindings'], terrainLegend=legend, document=edited)
