@@ -491,6 +491,20 @@ def delete_map_document_records(connection, path):
     connection.execute('DELETE FROM content.map_documents WHERE document_path=%s', (path,))
 
 
+def reject_retired_placements(connection, placements):
+    """같은 텍스처는 한 번만 조회하고 오류는 문서의 배치 순서대로 보고한다."""
+    keys = list(dict.fromkeys(texture for _, _, texture, *_ in placements if texture))
+    if not keys:
+        return
+    rows = connection.execute(
+        'SELECT asset_id FROM content.billboard_assets WHERE retired AND asset_id=ANY(%s)', (keys,)
+    ).fetchall()
+    retired = {row['asset_id'] for row in rows}
+    for key in keys:
+        if key in retired:
+            raise ValueError('폐기된 빌보드는 배치할 수 없습니다: ' + key)
+
+
 def insert_map_document_records(
     current_database_connection, current_document_path, current_document_record, *, revision=1
 ):
@@ -512,15 +526,7 @@ def insert_map_document_records(
         current_object_present,
         current_object_records,
     ) = split_map_document_records(current_document_path, current_document_record, current_footprint_sizes)
-    for current_object_record in current_object_records:
-        if (
-            current_object_record[2]
-            and current_database_connection.execute(
-                'SELECT 1 FROM content.billboard_assets WHERE asset_id=%s AND retired',
-                (current_object_record[2],),
-            ).fetchone()
-        ):
-            raise ValueError('폐기된 빌보드는 배치할 수 없습니다: ' + current_object_record[2])
+    reject_retired_placements(current_database_connection, current_object_records)
     current_database_connection.execute(
         'INSERT INTO content.map_documents VALUES(%s,%s,%s,%s,%s,%s)',
         (

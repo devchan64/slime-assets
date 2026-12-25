@@ -119,3 +119,27 @@ class MapDocumentRecordTests(TestCase):
         with self.assertRaisesRegex(ValueError, conflict):
             synchronize_ledger_bundle(connection, {'maps': seed}, Mock())
         connection.execute.assert_not_called()
+
+
+class MapPlacementLookupTests(TestCase):
+    def test_retired_assets_are_checked_once_in_placement_order_before_insert(self):
+        from unittest.mock import MagicMock
+        from asset_service.content_map_documents import insert_map_document_records
+
+        connection = MagicMock()
+        connection.execute.return_value.fetchall.return_value = [{'asset_id': 'a'}, {'asset_id': 'z'}]
+        placements = [
+            {
+                'id': f'item-{index}',
+                'kind': 'billboard',
+                'textureKey': key,
+                'position': {'column': index, 'row': 0},
+            }
+            for index, key in enumerate(('active', 'z', 'active', 'a'))
+        ]
+        document = {'managementId': 'map.sample', 'data': {'objects': placements}}
+        with self.assertRaisesRegex(ValueError, '폐기.*z'):
+            insert_map_document_records(connection, 'city_layouts/sample.yaml', document)
+        connection.execute.assert_called_once()
+        self.assertEqual(connection.execute.call_args.args[1], (['active', 'z', 'a'],))
+        connection.cursor.assert_not_called()
