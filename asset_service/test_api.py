@@ -499,6 +499,18 @@ asyncio.run(verify_receipt_result())'''
             current_test_case.assertEqual(current_api_client.post('/internal/v1/content/seed/bundle',json=current_seed_bundle).json(),current_seed_response.json())
             current_test_case.assertEqual(current_api_client.get('/internal/v1/content/effects').json()['effects'][0]['alignment']['alpha'],0.8)
 
+    def test_batch_rejects_each_duplicate_before_saving(self):
+        first = dict(assetId='test-grass', requestId='first', expectedRevision=1,
+                     properties=self.current_property_values)
+        with self.open_asset_test_client() as client, patch('asset_service.api.save_billboard_property_values') as save:
+            cases = ((dict(first, requestId='second'), '에셋 ID'), (dict(first, assetId='other-grass'), '요청 ID'))
+            for second, duplicate in cases:
+                with self.subTest(asset=second['assetId'], request=second['requestId']):
+                    response = client.post('/internal/v1/content/billboard-changes', json={'changes': [first, second]})
+                    self.assertEqual(response.status_code, 422, response.text)
+                    self.assertIn(duplicate, response.json()['detail'])
+            save.assert_not_called()
+
     def test_batch_failure_rolls_back_and_retry_preserves_revision(current_test_case):
         current_change_record={'assetId':'test-grass','requestId':'batch-grass','expectedRevision':1,
             'properties':current_test_case.current_property_values | {'anchorY':0.6}}

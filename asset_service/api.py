@@ -93,6 +93,17 @@ class AssetBillboardBatchRequest(BaseModel):
     model_config = ConfigDict(strict=True, extra='forbid')
     changes: list[AssetBillboardBatchEntry] = Field(min_length=1, max_length=1000)
 
+    def validate_unique_ids(self) -> None:
+        asset_ids = set()
+        request_ids = set()
+        for change in self.changes:
+            if change.assetId in asset_ids:
+                raise ValueError('에셋 ID가 중복되었습니다.')
+            if change.requestId in request_ids:
+                raise ValueError('요청 ID가 중복되었습니다.')
+            asset_ids.add(change.assetId)
+            request_ids.add(change.requestId)
+
 
 class AssetBillboardImageRequest(BillboardSaveRequest):
     image: ContentImageSeed
@@ -612,30 +623,17 @@ def register_effect_editor_routes(current_service_application, current_connectio
 def register_billboard_change_routes(current_service_application, current_connection_factory):
     @current_service_application.post('/internal/v1/content/billboard-changes')
     def save_asset_billboard_batch(current_batch_request: AssetBillboardBatchRequest):
-        current_asset_identifiers = [
-            current_batch_entry.assetId for current_batch_entry in current_batch_request.changes
-        ]
-        current_request_identifiers = [
-            current_batch_entry.requestId for current_batch_entry in current_batch_request.changes
-        ]
-        if len(set(current_asset_identifiers)) != len(current_asset_identifiers) or len(
-            set(current_request_identifiers)
-        ) != len(current_request_identifiers):
-            raise ValueError('에셋 ID 또는 요청 ID가 중복되었습니다.')
-        with current_connection_factory() as current_database_connection:
-            current_saved_records = [
-                save_billboard_property_values(
-                    current_database_connection,
-                    current_batch_entry.assetId,
-                    current_batch_entry,
-                    MANAGEMENT_GATEWAY_EDITOR,
-                )
-                for current_batch_entry in current_batch_request.changes
+        # 한 건이라도 실패하면 앞서 저장한 변경과 영수증을 함께 롤백한다.
+        current_batch_request.validate_unique_ids()
+        with current_connection_factory() as connection:
+            saved = [
+                save_billboard_property_values(connection, change.assetId, change, MANAGEMENT_GATEWAY_EDITOR)
+                for change in current_batch_request.changes
             ]
             return {
                 'saved': True,
-                'count': len(current_saved_records),
-                'changes': current_saved_records,
+                'count': len(saved),
+                'changes': saved,
                 'snapshot': PENDING_SNAPSHOT_STATE,
             }
 
