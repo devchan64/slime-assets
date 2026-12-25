@@ -4,6 +4,13 @@ from contextlib import contextmanager, ExitStack
 import fcntl
 import math
 from typing import NamedTuple
+from asset_service.sprite_row_columns import (
+    SpriteProfileColumn,
+    SpriteBindingColumn,
+    SpriteSheetColumn,
+    BINDING_SHEET_COLUMNS,
+    PROFILE_DIRECTION_AND_RETIREMENT,
+)
 from asset_service.image_dimensions import PNG_FILE_EXTENSION
 
 from asset_service.ledger_json import load_ledger_json
@@ -95,7 +102,7 @@ class SpriteBindingEdit:
     current_sheet_data: dict
     current_source_data: dict
     previous_database_tables: dict
-    current_sheet_key: tuple
+    current_sheet_key: tuple[str, str]
 
     @property
     def current_metadata_path(self):
@@ -253,12 +260,13 @@ def resolve_previous_sheet_key(edit: SpriteBindingEdit) -> tuple:
     matches = [
         (key, row)
         for key, row in edit.previous_database_tables[SPRITE_SHEET_TABLE].items()
-        if row[4] == edit.current_metadata_path and row[6] == record['before']
+        if row[SpriteSheetColumn.METADATA_PATH] == edit.current_metadata_path
+        and row[SpriteSheetColumn.METADATA_SHA256] == record['before']
     ]
     if len(matches) != 1:
         raise LedgerMergeConflict('이전 시트가 없거나 여러 버전이 일치합니다.')
     previous_key, previous_row = matches[0]
-    if previous_row[7] != record[PREVIOUS_SOURCE_HASH]:
+    if previous_row[SpriteSheetColumn.SOURCE_SHA256] != record[PREVIOUS_SOURCE_HASH]:
         raise LedgerMergeConflict('시트 출처 편집 충돌')
     if previous_key[0] != edit.current_sheet_key[0]:
         raise LedgerMergeConflict('편집 대상 애니메이션 변경')
@@ -288,8 +296,8 @@ def prepare_player_binding(sprite_binding_edit, player_battle_action):
     )
     if (
         not current_actor_profile
-        or current_actor_profile[1] != PLAYER_PROFILE_KIND
-        or current_actor_profile[3:5] != [RIGHT_FACING_DIRECTION, False]
+        or current_actor_profile[SpriteProfileColumn.ACTOR_KIND] != PLAYER_PROFILE_KIND
+        or current_actor_profile[PROFILE_DIRECTION_AND_RETIREMENT] != [RIGHT_FACING_DIRECTION, False]
         or sprite_binding_edit.current_source_data.get(REPLACEMENT_BINDING_FIELD) != list(current_binding_key)
         or sprite_binding_edit.current_source_data.get(EXPECTED_BINDING_FIELD, False) is not None
         or current_binding_key in sprite_binding_edit.current_bindings_table
@@ -303,7 +311,7 @@ def prepare_player_binding(sprite_binding_edit, player_battle_action):
         or sprite_binding_edit.current_sheet_data['version'] != ADOPTED_SHEET_VERSION
         or sprite_binding_edit.current_sheet_data['fps'] != 6
         or current_clip_record['action'] != player_battle_action
-        or current_clip_record['direction'] != current_actor_profile[3]
+        or current_clip_record['direction'] != current_actor_profile[SpriteProfileColumn.ARTWORK_DIRECTION]
         or current_clip_record['clipId'] != f'{player_battle_action}.down_right'
         or current_clip_record['loop'] is not False
     ):
@@ -364,9 +372,9 @@ def prepare_companion_profile(
             100,
         ]
         sprite_binding_edit.current_table_rows[SPRITE_PROFILE_TABLE][(current_actor_id,)] = current_profile_row
-    if not current_profile_row or current_profile_row[1] != COMPANION_PROFILE_KIND:
+    if not current_profile_row or current_profile_row[SpriteProfileColumn.ACTOR_KIND] != COMPANION_PROFILE_KIND:
         raise ValueError('등록된 동료 프로필을 확인할 수 없습니다.')
-    if current_profile_row[4] is not False:
+    if current_profile_row[SpriteProfileColumn.RETIRED] is not False:
         raise ValueError('퇴역한 동료의 동작은 변경할 수 없습니다.')
 
 
@@ -402,10 +410,11 @@ def prepare_companion_binding(sprite_binding_edit: SpriteBindingEdit) -> None:
     current_body_height = character_body_height(sprite_binding_edit)
     if previous_binding_row:
         current_binding_row = previous_binding_row.copy()
-        current_binding_row[3:6] = [*sprite_binding_edit.current_sheet_key, current_clip_record['clipId']]
-        current_binding_row[6] = 6
-        current_binding_row[7] = current_body_height
-        current_binding_row[9] = None
+        current_binding_row[BINDING_SHEET_COLUMNS] = sprite_binding_edit.current_sheet_key
+        current_binding_row[SpriteBindingColumn.CLIP_ID] = current_clip_record['clipId']
+        current_binding_row[SpriteBindingColumn.PLAYBACK_FPS] = 6
+        current_binding_row[SpriteBindingColumn.BODY_HEIGHT] = current_body_height
+        current_binding_row[SpriteBindingColumn.FIXED_FRAME_INDEX] = None
     else:
         current_binding_row = [
             *current_binding_key,
@@ -439,7 +448,7 @@ def prepare_monster_binding(sprite_binding_edit):
             None,
         ]
     elif (
-        sprite_binding_edit.previous_database_tables[SPRITE_PROFILE_TABLE][current_profile_key][1]
+        sprite_binding_edit.previous_database_tables[SPRITE_PROFILE_TABLE][current_profile_key][SpriteProfileColumn.ACTOR_KIND]
         != MONSTER_PROFILE_KIND
     ):
         raise LedgerMergeConflict('몬스터 프로필 ID 충돌')
@@ -468,10 +477,10 @@ def prepare_enemy_ready_mirror(edit: SpriteBindingEdit, bindings):
     clip = clips[0]
     if (
         not profile
-        or profile[1] != MONSTER_PROFILE_KIND
-        or profile[3:5] != [RIGHT_FACING_DIRECTION, False]
+        or profile[SpriteProfileColumn.ACTOR_KIND] != MONSTER_PROFILE_KIND
+        or profile[PROFILE_DIRECTION_AND_RETIREMENT] != [RIGHT_FACING_DIRECTION, False]
         or binding_key != (actor_id, BATTLE_ACTION_CONTEXT, READY_ACTION_NAME)
-        or binding[5] != RIGHT_READY_CLIP
+        or binding[SpriteBindingColumn.CLIP_ID] != RIGHT_READY_CLIP
         or edit.current_sheet_key[0] != f'monster.{actor_id}.{READY_ACTION_NAME}'
         or clip['direction'] != LEFT_FACING_DIRECTION
         or edit.current_sheet_data.get('markers')
@@ -482,16 +491,16 @@ def prepare_enemy_ready_mirror(edit: SpriteBindingEdit, bindings):
     ):
         raise LedgerMergeConflict('단독 적 준비 시트 방향 보정 충돌')
     updated_profile = profile.copy()
-    updated_profile[3] = LEFT_FACING_DIRECTION
+    updated_profile[SpriteProfileColumn.ARTWORK_DIRECTION] = LEFT_FACING_DIRECTION
     edit.current_table_rows[SPRITE_PROFILE_TABLE][profile_key] = updated_profile
 
 
-def replace_sheet_bindings(sprite_binding_edit):
+def replace_sheet_bindings(sprite_binding_edit: SpriteBindingEdit) -> None:
     previous_sheet_key = resolve_previous_sheet_key(sprite_binding_edit)
     bindings = [
         (key, row)
         for key, row in sprite_binding_edit.current_bindings_table.items()
-        if tuple(row[3:5]) == previous_sheet_key
+        if tuple(row[BINDING_SHEET_COLUMNS]) == previous_sheet_key
     ]
     mirror = sprite_binding_edit.current_delivery_record.get(FACE_ENEMY_LEFT)
     if mirror:
@@ -505,11 +514,11 @@ def replace_sheet_bindings(sprite_binding_edit):
         body_height = character_body_height(sprite_binding_edit)
     for current_binding_key, previous_binding_row in bindings:
         current_binding_row = previous_binding_row.copy()
-        current_binding_row[3:5] = sprite_binding_edit.current_sheet_key
+        current_binding_row[BINDING_SHEET_COLUMNS] = sprite_binding_edit.current_sheet_key
         if mirror:
-            current_binding_row[5] = LEFT_READY_CLIP
+            current_binding_row[SpriteBindingColumn.CLIP_ID] = LEFT_READY_CLIP
         if body_height is not None:
-            current_binding_row[7] = body_height
+            current_binding_row[SpriteBindingColumn.BODY_HEIGHT] = body_height
         sprite_binding_edit.current_table_rows[SPRITE_BINDING_TABLE][current_binding_key] = (
             current_binding_row
         )

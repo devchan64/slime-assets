@@ -11,6 +11,11 @@ import subprocess
 from psycopg import sql
 from psycopg.types.json import Jsonb
 
+from asset_service.sprite_row_columns import (
+    SpriteSheetColumn,
+    BINDING_SHEET_COLUMNS,
+    SHEET_IMAGE_COLUMNS,
+)
 from asset_service.content_asset_seed import ContentImageSeed
 from asset_service.content_map_documents import BATTLEFIELD_DOCUMENT_PREFIX
 from asset_service.content_map_store import validate_battlefield_documents
@@ -176,7 +181,7 @@ def resolve_version_source(current_repository_root, current_source_path, current
 
 def retired_sprite_images(tables):
     """이미지와 모든 시트가 폐기되고 동작 연결도 해제된 버전만 원본 검사에서 제외한다."""
-    bindings = {tuple(row[3:5]) for row in tables.get(SPRITE_BINDING_TABLE, {}).values()}
+    bindings = {tuple(row[BINDING_SHEET_COLUMNS]) for row in tables.get(SPRITE_BINDING_TABLE, {}).values()}
     retired_images, retired_sheets = set(), set()
     for key, row in tables.get(TABLE, {}).items():
         data = row[3]
@@ -188,7 +193,7 @@ def retired_sprite_images(tables):
             retired_sheets.add(tuple(data['sheet']))
     candidates, required = set(), set()
     for key, sheet in tables[SPRITE_SHEET_TABLE].items():
-        image = tuple(sheet[2:4])
+        image = tuple(sheet[SHEET_IMAGE_COLUMNS])
         if key in retired_sheets and key not in bindings:
             candidates.add(image)
         else:
@@ -324,7 +329,7 @@ def collect_image_hashes(current_repository_root, current_table_records, *, pend
 
 def validate_sprite_metadata_paths(current_table_records):
     for current_sheet_record in current_table_records[SPRITE_SHEET_TABLE].values():
-        current_asset_path = current_sheet_record[4]
+        current_asset_path = current_sheet_record[SpriteSheetColumn.METADATA_PATH]
         if not current_asset_path.startswith(SPRITE_METADATA_PREFIXES):
             raise ValueError('스프라이트 메타데이터 경로 오류')
         if '..' in current_asset_path.split('/') or not current_asset_path.endswith(
@@ -387,11 +392,11 @@ def verify_sprite_tables(current_repository_root, current_table_records):
     for current_sheet_record in current_table_records[SPRITE_SHEET_TABLE].values():
         from asset_service.animation_projection import restore_animation
         current_sheet_data = json.loads(restore_animation(current_table_records, current_sheet_record))
-        current_image_record = current_table_records[IMAGE_VERSION_TABLE][tuple(current_sheet_record[2:4])]
+        current_image_record = current_table_records[IMAGE_VERSION_TABLE][tuple(current_sheet_record[SHEET_IMAGE_COLUMNS])]
         split_sprite_sheet(current_expected_rows, current_sheet_data, [
             dict(zip(('managementId','version','path','sha256'),current_image_record[:4],strict=True)),
-            {'path':current_sheet_record[4],'sha256':current_sheet_record[6]},
-            current_sheet_record[5]])
+            {'path':current_sheet_record[SpriteSheetColumn.METADATA_PATH],'sha256':current_sheet_record[SpriteSheetColumn.METADATA_SHA256]},
+            current_sheet_record[SpriteSheetColumn.SOURCE_METADATA]])
     for current_table_name in IMMUTABLE_TABLE_NAMES & ACTOR_TABLE_NAMES:
         if current_table_name == IMAGE_VERSION_TABLE:
             if any(current_table_records[current_table_name].get(current_record_key)!=current_row_values
@@ -441,7 +446,7 @@ def dev_merge_base(current_sync_record, current_database_tables, pending_table_n
 def use_pending_sprite_hashes(inputs, merged, incoming, database):
     """보관본으로 검증된 이전 PNG와 DB에 등록된 새 PNG를 각각 확인한다."""
     versions = database[IMAGE_VERSION_TABLE]
-    pending = {tuple(sheet[2:4]) for key, sheet in database[SPRITE_SHEET_TABLE].items()
+    pending = {tuple(sheet[SHEET_IMAGE_COLUMNS]) for key, sheet in database[SPRITE_SHEET_TABLE].items()
                if key not in incoming[SPRITE_SHEET_TABLE]}
     for key in pending:
         path, digest = versions[key][2:4]

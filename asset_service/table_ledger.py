@@ -7,6 +7,11 @@ import re
 from textwrap import indent
 
 from psycopg import sql
+from asset_service.sprite_row_columns import (
+    SpriteProfileColumn,
+    SpriteSheetColumn,
+    SHEET_IMAGE_COLUMNS,
+)
 from asset_service.animation_projection import (
     ANIMATION_DETAIL_LAYOUTS,
     EFFECT_ASSET_TABLE,
@@ -136,7 +141,7 @@ def reject_private_values(current_data_value):
 
 def validate_table_record(current_table_name, current_row_values):
     if current_table_name == SPRITE_PROFILE_TABLE:
-        actor_height_percent = current_row_values[5]
+        actor_height_percent = current_row_values[SpriteProfileColumn.HEIGHT_PERCENT]
         if actor_height_percent is not None and (
             type(actor_height_percent) is not int or not 0 < actor_height_percent <= 2147483647
         ):
@@ -146,7 +151,7 @@ def validate_table_record(current_table_name, current_row_values):
     if current_table_name.startswith('map_'):
         validate_public_map_path(current_row_values[0])
     if current_table_name == SPRITE_SHEET_TABLE:
-        current_source_metadata = current_row_values[5]
+        current_source_metadata = current_row_values[SpriteSheetColumn.SOURCE_METADATA]
         if not isinstance(current_source_metadata, dict) or any(
             current_field_name in current_source_metadata
             for current_field_name in (
@@ -161,7 +166,7 @@ def validate_table_record(current_table_name, current_row_values):
             )
         ):
             raise ValueError('시트 출처 이관 또는 중복 필드 확인 필요')
-        if hash_ledger_bytes(encode_ledger_value(current_source_metadata)) != current_row_values[7]:
+        if hash_ledger_bytes(encode_ledger_value(current_source_metadata)) != current_row_values[SpriteSheetColumn.SOURCE_SHA256]:
             raise ValueError('시트 출처 콘텐츠 해시 불일치')
     if (
         current_table_name == BILLBOARD_ASSETS_TABLE
@@ -318,12 +323,14 @@ def build_actor_files(current_table_records, *, owners=None):
     current_sheet_files = {}
     current_image_files = {}
     for current_sheet_key, current_sheet_row in current_table_records[SPRITE_SHEET_TABLE].items():
-        current_actor_id = sheet_actor_id(current_sheet_row[4], current_sheet_row[0])
+        current_actor_id = sheet_actor_id(
+            current_sheet_row[SpriteSheetColumn.METADATA_PATH], current_sheet_row[SpriteSheetColumn.ANIMATION_ID]
+        )
         if current_actor_id not in current_owner_files:
             raise ValueError('시트 소유자 프로필 누락 ' + current_actor_id)
         current_file_name = current_owner_files[current_actor_id]
         current_sheet_files[current_sheet_key] = current_file_name
-        current_image_key = tuple(current_sheet_row[2:4])
+        current_image_key = tuple(current_sheet_row[SHEET_IMAGE_COLUMNS])
         if current_image_files.setdefault(current_image_key, current_file_name) != current_file_name:
             current_image_files[current_image_key] = None
     current_descriptors = {}
