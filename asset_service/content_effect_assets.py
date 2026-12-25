@@ -2,6 +2,7 @@
 
 from psycopg.types.json import Jsonb
 from pathlib import PurePosixPath
+from asset_service.registrations import EFFECT_SPRITE_PREFIX
 from asset_service.asset_edit_contracts import MANAGEMENT_GATEWAY_EDITOR, PENDING_SNAPSHOT_STATE
 
 
@@ -11,12 +12,13 @@ ALIGNED_EFFECT_RENDERERS = ('swarm', BILLBOARD_GLOW_RENDERER, 'fog')
 UNALIGNED_EFFECT_RENDERERS = ('safe-barrier-aura', WAYPOINT_ANIMATION_RENDERER)
 SUPPORTED_EFFECT_RENDERERS = ALIGNED_EFFECT_RENDERERS + UNALIGNED_EFFECT_RENDERERS
 WAYPOINT_SHEET_DIMENSIONS = (4, 2, 8)
+ALIGNED_SHEET_DIMENSIONS = (4, 2, 8)
 
 
-def seed_effect_asset_records(current_database_connection, current_effect_records):
+def index_effect_records(current_effect_records):
     if not isinstance(current_effect_records, list):
         raise ValueError('이펙트 시드는 목록이어야 합니다.')
-    current_seen_identifiers = set()
+    effects = {}
     for current_effect_record in current_effect_records:
         current_required_fields = {'id', 'name', 'image', 'renderer', 'columns', 'rows', 'frames'}
         if (
@@ -31,16 +33,16 @@ def seed_effect_asset_records(current_database_connection, current_effect_record
         if (
             not isinstance(current_asset_identifier, str)
             or not current_asset_identifier
-            or current_asset_identifier in current_seen_identifiers
+            or current_asset_identifier in effects
         ):
             raise ValueError('이펙트 ID 중복·형식 오류')
-        current_seen_identifiers.add(current_asset_identifier)
+        effects[current_asset_identifier] = current_effect_record
         for current_path_field in ('image', 'animation'):
             if current_path_field in current_effect_record:
                 current_path_value = current_effect_record[current_path_field]
                 if (
                     not isinstance(current_path_value, str)
-                    or not current_path_value.startswith('assets/sprites/effects/')
+                    or not current_path_value.startswith(EFFECT_SPRITE_PREFIX)
                     or '\\' in current_path_value
                     or '..' in current_path_value.split('/')
                     or str(PurePosixPath(current_path_value)) != current_path_value
@@ -61,22 +63,39 @@ def seed_effect_asset_records(current_database_connection, current_effect_record
                 current_effect_record['columns'],
                 current_effect_record['rows'],
                 current_effect_record['frames'],
-            ) != (4, 2, 8):
+            ) != ALIGNED_SHEET_DIMENSIONS:
                 raise ValueError('빌보드 발광 정렬은 4×2, 8프레임 시트입니다.')
             validate_effect_alignment_values(
                 current_effect_record['alignment'], current_effect_record['frames']
             )
-        current_previous_record = current_database_connection.execute(
-            'SELECT document FROM content.effect_assets WHERE asset_id=%s', (current_asset_identifier,)
-        ).fetchone()
-        if current_previous_record:
-            if current_previous_record['document'] != current_effect_record:
-                raise ValueError('기존 이펙트 원장과 시드가 다릅니다.')
-        else:
-            current_database_connection.execute(
-                'INSERT INTO content.effect_assets(asset_id,document) VALUES(%s,%s)',
-                (current_asset_identifier, Jsonb(current_effect_record)),
-            )
+    return effects
+
+
+def read_existing_effects(connection, identifiers):
+    if not identifiers:
+        return {}
+    rows = connection.execute(
+        'SELECT asset_id,document FROM content.effect_assets WHERE asset_id=ANY(%s)', (list(identifiers),)
+    ).fetchall()
+    return {row['asset_id']: row['document'] for row in rows}
+
+
+def insert_effect_record(connection, document):
+    connection.execute(
+        'INSERT INTO content.effect_assets(asset_id,document) VALUES(%s,%s)',
+        (document['id'], Jsonb(document)),
+    )
+
+
+def seed_effect_asset_records(current_database_connection, current_effect_records):
+    """전체 입력과 기존 문서가 일치하는지 확인한 뒤 누락된 이펙트만 추가한다."""
+    effects = index_effect_records(current_effect_records)
+    existing = read_existing_effects(current_database_connection, effects.keys())
+    if any(effects[key] != document for key, document in existing.items()):
+        raise ValueError('기존 이펙트 원장과 시드가 다릅니다.')
+    for identifier, document in effects.items():
+        if identifier not in existing:
+            insert_effect_record(current_database_connection, document)
 
 
 def validate_effect_alignment_values(current_alignment_values, current_frame_count):
