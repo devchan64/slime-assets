@@ -864,7 +864,12 @@ assert (root/'ledger/actors/monster-retry-bird.yaml').exists()'''
                     current_register_result=building_editor.execute_building_lifecycle(current_register_payload,'register')
                     current_test_case.assertTrue(current_register_result['saved'])
                     current_image_path=current_asset_root/'assets/buildings/town-http-test-v1.png'
-                    current_registry_records={'assets/buildings/town-http-test-v1.png':{'width':8,'height':8}}
+                    image_metadata = {
+                        'width': 8,
+                        'height': 8,
+                        'sha256': hashlib.sha256(current_image_path.read_bytes()).hexdigest(),
+                    }
+                    current_registry_records = {'assets/buildings/town-http-test-v1.png': image_metadata}
                     current_hermes_manager=HermesServiceManager(current_asset_root/'hermes-jobs',current_asset_root/'hermes-sessions')
                     current_gateway_service=ManagementCommandGateway({'hermes-agent':current_hermes_manager.handle_hermes_request,'map-assets':resize.handle_map_resize_request})
                     current_gateway_server=ThreadingHTTPServer(('127.0.0.1',0),create_gateway_request_handler(current_gateway_service.handle))
@@ -873,7 +878,7 @@ assert (root/'ledger/actors/monster-retry-bird.yaml').exists()'''
                     current_gateway_thread.start()
                     current_gateway_origin='http://127.0.0.1:'+str(current_gateway_server.server_port)
                     try:
-                        with patch.dict(os.environ,{'SLIME_MANAGEMENT_GATEWAY_URL':current_gateway_origin,'SLIME_CONTENT_STORAGE':'database'}),patch.object(resize,'RESIZE_STORAGE_DIRECTORY',current_asset_root/'resize-locks'),patch.object(building_editor,'load_registered_tiles',return_value=(current_asset_root,current_registry_records)),patch.object(building_editor,'resolve_registered_asset',return_value=(current_image_path,{})),patch.object(building_operations,'HermesDelegationStore',return_value=HermesDelegationStore(current_asset_root/'receipts')):
+                        with patch.dict(os.environ,{'SLIME_MANAGEMENT_GATEWAY_URL':current_gateway_origin,'SLIME_CONTENT_STORAGE':'database'}),patch.object(resize,'RESIZE_STORAGE_DIRECTORY',current_asset_root/'resize-locks'),patch.object(building_editor,'load_registered_tiles',return_value=(current_asset_root,current_registry_records)),patch.object(building_editor,'resolve_registered_asset',return_value=(current_image_path, image_metadata)),patch.object(building_operations,'HermesDelegationStore',return_value=HermesDelegationStore(current_asset_root/'receipts')):
                             current_catalog_record=execute_management_command('hermes-agent','hermes-building-catalog',{'query':'town-http-test-v1'},current_gateway_origin)
                             current_properties_value=current_catalog_record['items'][0]['display_properties']
                             current_draft_record={'texture':'town-http-test-v1','generation':current_catalog_record['generation'],'expected':current_properties_value,'properties':{**current_properties_value,'anchorX':0.6}}

@@ -15,7 +15,6 @@ from asset_service.map_palettes import (
     FIELD_MAP_KIND,
     BATTLE_MAP_KIND,
     BILLBOARD_PALETTE_KIND,
-    TERRAIN_LAYER_NAME,
     collect_palette_entry_usage,
     validate_palette_version_record,
 )
