@@ -109,3 +109,37 @@ class AnimationProjectionTests(TestCase):
             document['sprite_frames'] = dict(rows=frames)
             with self.subTest(frames=frames), self.assertRaisesRegex(ValueError, message):
                 list(actor_animation_versions(document, {}))
+
+    def test_legacy_sheet_preserves_decimal_anchors_and_late_fields(self):
+        import json
+        from asset_service.animation_projection import animation_bytes, restore_animation
+
+        frame = dict(frameId='one', rect=dict(x=0, y=0, width=20, height=20), anchor=dict(x=1.0, y=2))
+        clip = dict(
+            clipId='fly',
+            action='fly',
+            direction='left',
+            loop=True,
+            nextClipId=None,
+            frames=[dict(frameId='one', durationMs=150)],
+        )
+        original = dict(
+            animationId='bird',
+            version='main',
+            sheet=dict(width=20, height=20),
+            frames=[frame],
+            fps=6,
+            clips=[clip],
+            markers=[],
+        )
+        key = ['bird', 'main']
+        tables = {
+            'image_versions': {tuple(key): [*key, 'assets/bird.png', 'a' * 64, 20, 20, '/bird.png']},
+            'sprite_frames': {0: [*key, 'one', 0, 0, 0, 20, 20, '1', '2']},
+            'sprite_clips': {0: [*key, 'fly', 0, 'fly', 'left', True, None]},
+            'sprite_clip_frames': {0: [*key, 'fly', 0, 'one', 150]},
+            'sprite_markers': {},
+        }
+        for raw in (animation_bytes(original), json.dumps(original).encode(), canonical_animation(original)):
+            sheet = [*key, *key, 'assets/bird.animation.json', {}, sha256(raw).hexdigest(), 'b' * 64, 6, True]
+            self.assertEqual(restore_animation(tables, sheet), raw)

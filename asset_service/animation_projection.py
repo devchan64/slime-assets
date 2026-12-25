@@ -93,12 +93,40 @@ def canonical_animation(data):
     ).encode()
 
 
-def restore_animation(tables, sheet):
-    def rows(name, key, order=3):
-        return sorted(
-            (row for row in tables[name].values() if row[: len(key)] == key), key=lambda row: row[order]
-        )
+def ordered_sheet_rows(tables, name, key, order=3):
+    return sorted(
+        (row for row in tables[name].values() if row[: len(key)] == key),
+        key=lambda row: row[order],
+    )
 
+
+def restore_frame(row, decimal_x: bool, decimal_y: bool) -> dict:
+    def coordinate(value, decimals):
+        return float(value) if decimals or '.' in value else int(value)
+
+    return dict(
+        frameId=row[2],
+        rect=dict(x=row[4], y=row[5], width=row[6], height=row[7]),
+        anchor=dict(x=coordinate(row[8], decimal_x), y=coordinate(row[9], decimal_y)),
+    )
+
+
+def restore_clip(row, sequence, late_frames: bool) -> dict:
+    clip = dict(clipId=row[2], action=row[4], direction=row[5])
+    playback = dict(loop=row[6], nextClipId=row[7])
+    frames = dict(frames=sequence)
+    return clip | playback | frames if late_frames else clip | frames | playback
+
+
+def animation_encodings(document):
+    """채택본과 과거 발행본의 JSON 서식을 순서대로 시도한다."""
+    yield animation_bytes(document)
+    yield json.dumps(document).encode()
+    yield canonical_animation(document)
+
+
+def restore_animation(tables, sheet):
+    """필드 순서와 좌표 표기까지 등록 해시와 일치하는 원본만 반환한다."""
     key = sheet[:2]
     image_key = tuple(sheet[2:4])
     if not all(isinstance(part, str) and part for part in image_key):
@@ -107,49 +135,31 @@ def restore_animation(tables, sheet):
     if image is None:
         raise ValueError(f'시트 이미지 누락: {sheet[4]} {image_key}')
     size = dict(width=image[4], height=image[5])
-    frames = rows(SPRITE_FRAME_TABLE, key)
-    clips = rows(SPRITE_CLIP_TABLE, key)
+    frames = ordered_sheet_rows(tables, SPRITE_FRAME_TABLE, key)
+    clips = ordered_sheet_rows(tables, SPRITE_CLIP_TABLE, key)
     sequences = {
-        clip[2]: [dict(frameId=row[4], durationMs=row[5]) for row in rows(CLIP_FRAME_TABLE, clip[:3])]
+        clip[2]: [
+            dict(frameId=row[4], durationMs=row[5])
+            for row in ordered_sheet_rows(tables, CLIP_FRAME_TABLE, clip[:3])
+        ]
         for clip in clips
     }
     markers = [
-        dict(clipId=row[2], frameIndex=row[3], type=row[4]) for row in rows(SPRITE_MARKER_TABLE, key, 5)
+        dict(clipId=row[2], frameIndex=row[3], type=row[4])
+        for row in ordered_sheet_rows(tables, SPRITE_MARKER_TABLE, key, 5)
     ]
     identity = restore_sheet_identity(sheet)
-    # 기존 잠금 해시에는 JSON 속성 순서와 정수 좌표의 소수점 표기까지 반영되어 있다.
-    for decimal_x, decimal_y, late_fps, late_frames in product((False, True), repeat=4):
-
-        def coordinate(value, decimals):
-            return float(value) if decimals or '.' in value else int(value)
-
-        result = identity.copy()
-        if sheet[8] is not None and not late_fps:
-            result['fps'] = sheet[8]
-        result['sheet'] = size
-        result['frames'] = [
-            dict(
-                frameId=row[2],
-                rect=dict(x=row[4], y=row[5], width=row[6], height=row[7]),
-                anchor=dict(x=coordinate(row[8], decimal_x), y=coordinate(row[9], decimal_y)),
-            )
-            for row in frames
-        ]
-        if sheet[8] is not None and late_fps:
-            result['fps'] = sheet[8]
-        result['clips'] = []
-        for row in clips:
-            clip = dict(clipId=row[2], action=row[4], direction=row[5])
-            if not late_frames:
-                clip['frames'] = sequences[row[2]]
-            clip.update(loop=row[6], nextClipId=row[7], frames=sequences[row[2]])
-            result['clips'].append(clip)
-        if sheet[9]:
-            result['markers'] = markers
-        raw = animation_bytes(result)
-        for candidate in (raw, json.dumps(result).encode(), canonical_animation(result)):
-            if hashlib.sha256(candidate).hexdigest() == sheet[6]:
-                return candidate
+    fps = {} if sheet[8] is None else dict(fps=sheet[8])
+    for decimal_x, decimal_y in product((False, True), repeat=2):
+        geometry = dict(sheet=size, frames=[restore_frame(row, decimal_x, decimal_y) for row in frames])
+        for late_fps, late_frames in product((False, True), repeat=2):
+            result = identity | geometry | fps if late_fps else identity | fps | geometry
+            result['clips'] = [restore_clip(row, sequences[row[2]], late_frames) for row in clips]
+            if sheet[9]:
+                result['markers'] = markers
+            for candidate in animation_encodings(result):
+                if hashlib.sha256(candidate).hexdigest() == sheet[6]:
+                    return candidate
     raise ValueError('애니메이션 복원 해시 불일치 ' + sheet[4])
 
 
