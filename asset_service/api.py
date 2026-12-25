@@ -1,5 +1,6 @@
 """기존 /internal/v1/content 계약의 개발 에셋 서비스. 미전환 명령은 등록하지 않는다."""
 
+from collections import deque
 from contextlib import asynccontextmanager, nullcontext
 from pathlib import Path as FileSystemPath
 from asset_service.asset_edit_contracts import MANAGEMENT_GATEWAY_EDITOR, PENDING_SNAPSHOT_STATE
@@ -16,6 +17,7 @@ from fastapi import Depends, FastAPI, Header, HTTPException, Path, Query, Reques
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from database.migrate import (
     ASSET_STAGE_VARIABLE,
@@ -119,38 +121,37 @@ class AssetFailureRequest(BaseModel):
 
 
 class AssetRequestSizeLimit:
-    def __init__(current_middleware_instance, app):
-        current_middleware_instance.current_service_application = app
+    """본문 전체가 제한 이내일 때만 원래 순서로 전달한다. 수신 중 연결이 끊기면 편집을 시작하지 않는다."""
 
-    async def __call__(current_middleware_instance, scope, receive, send):
+    def __init__(self, app: ASGIApp):
+        self.current_service_application = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if scope['type'] != 'http':
-            return await current_middleware_instance.current_service_application(scope, receive, send)
-        current_request_limit = (
-            ASSET_SEED_MAXIMUM_BYTES
-            if scope['path'] in ASSET_SEED_REQUEST_ROUTES
-            else ASSET_REQUEST_MAXIMUM_BYTES
-        )
-        current_received_messages = []
-        current_received_length = 0
+            return await self.current_service_application(scope, receive, send)
+
+        is_seed_request = scope['path'] in ASSET_SEED_REQUEST_ROUTES
+        limit = ASSET_SEED_MAXIMUM_BYTES if is_seed_request else ASSET_REQUEST_MAXIMUM_BYTES
+        messages: deque[Message] = deque()
+        received_bytes = 0
         while True:
-            current_request_message = await receive()
-            if current_request_message['type'] == 'http.disconnect':
+            message = await receive()
+            if message['type'] == 'http.disconnect':
                 return
-            current_received_length += len(current_request_message.get('body', b''))
-            if current_received_length > current_request_limit:
-                return await JSONResponse(
-                    status_code=413, content={'detail': '요청 크기가 제한을 초과했습니다.'}
-                )(scope, receive, send)
-            current_received_messages.append(current_request_message)
-            if not current_request_message.get('more_body', False):
+            received_bytes += len(message.get('body', b''))
+            if received_bytes > limit:
+                response = JSONResponse(status_code=413, content={'detail': '요청 크기가 제한을 초과했습니다.'})
+                return await response(scope, receive, send)
+            messages.append(message)
+            if not message.get('more_body', False):
                 break
 
-        async def receive_buffered_request():
-            if current_received_messages:
-                return current_received_messages.pop(0)
+        async def receive_buffered_request() -> Message:
+            if messages:
+                return messages.popleft()
             return await receive()
 
-        await current_middleware_instance.current_service_application(scope, receive_buffered_request, send)
+        await self.current_service_application(scope, receive_buffered_request, send)
 
 
 async def validate_asset_json(request: Request) -> None:
