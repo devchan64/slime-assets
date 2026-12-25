@@ -3,7 +3,14 @@
 from asset_service.content_building_properties import decode_building_property_record
 import re
 from asset_service.content_asset_contracts import decode_billboard_property_record
-from asset_service.content_map_documents import read_map_document_records
+from asset_service.content_map_documents import (
+    CITY_LAYOUT_INDEX,
+    CITY_LAYOUT_PREFIX,
+    FIELD_TILE_INDEX,
+    SHARED_PROPERTY_DOCUMENT,
+    TERRAIN_CODE_DOCUMENT,
+    read_map_document_records,
+)
 
 
 def read_shared_property_document(current_database_connection):
@@ -27,7 +34,7 @@ def read_shared_property_document(current_database_connection):
 
 
 def read_runtime_map_document(current_database_connection, current_document_path):
-    if current_document_path == 'sprite-display-properties.yaml':
+    if current_document_path == SHARED_PROPERTY_DOCUMENT:
         return read_shared_property_document(current_database_connection)
     return read_map_document_records(current_database_connection, current_document_path)
 
@@ -36,17 +43,17 @@ def read_review_document_bundle(current_database_connection, current_map_identif
     if current_map_identifier is not None and not re.fullmatch(r'[a-z][a-z0-9-]*', current_map_identifier):
         raise ValueError('맵 ID 형식 오류')
     current_document_paths = [
-        'field_tiles/index.yaml',
-        'city_layouts/index.yaml',
-        'sprite-display-properties.yaml',
+        FIELD_TILE_INDEX,
+        CITY_LAYOUT_INDEX,
+        SHARED_PROPERTY_DOCUMENT,
     ]
     if current_map_identifier is not None:
         current_document_paths.append('map_names/' + current_map_identifier + '.yaml')
         current_city_index = read_map_document_records(
-            current_database_connection, 'city_layouts/index.yaml'
+            current_database_connection, CITY_LAYOUT_INDEX
         )['data']
         if current_map_identifier in current_city_index['includes']['layouts']:
-            current_document_paths.extend(['city_layouts/' + current_map_identifier + '.yaml'])
+            current_document_paths.extend([CITY_LAYOUT_PREFIX + current_map_identifier + '.yaml'])
         else:
             current_document_paths.extend(
                 [
@@ -59,7 +66,7 @@ def read_review_document_bundle(current_database_connection, current_map_identif
                     )
                 ]
             )
-            current_document_paths.append('field_tiles/codes.yaml')
+            current_document_paths.append(TERRAIN_CODE_DOCUMENT)
     # 출입구·웨이포인트의 연결 대상 이름도 같은 DB 스냅샷에서 읽는다.
     current_document_paths.extend(
         current_name_record['document_path']

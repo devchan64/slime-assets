@@ -12,6 +12,7 @@ from asset_service.content_map_documents import (
     BATTLEFIELD_DOCUMENT_PREFIX,
     TERRAIN_DOCUMENT_PREFIX,
     FIELD_TILE_PREFIX,
+    TERRAIN_CODE_DOCUMENT,
 )
 from asset_service.terrain_bridges import bridge_deck_positions
 from asset_service.ledger_yaml import dump_yaml, load_yaml
@@ -32,7 +33,7 @@ MAP_FILE_PATTERN = re.compile(
 FIXED_MAP_OWNER_PATHS = {
     'world-map.yaml': 'maps/world/world-map.yaml',
     ENCOUNTER_DOCUMENT_PATH: 'maps/shared/encounters.yaml',
-    'field_tiles/codes.yaml': 'maps/shared/terrain-codes.yaml',
+    TERRAIN_CODE_DOCUMENT: 'maps/shared/terrain-codes.yaml',
 }
 CITY_LAYOUT_DIRECTORY = 'city_layouts'
 MAP_NAME_DIRECTORY = 'map_names'

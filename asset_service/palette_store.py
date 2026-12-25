@@ -4,7 +4,10 @@ from pathlib import PurePosixPath
 from psycopg.types.json import Jsonb
 from asset_service.content_asset_store import ContentRevisionConflict
 from asset_service.content_asset_queries import read_content_generation_state
-from asset_service.content_map_documents import read_map_document_records
+from asset_service.content_map_documents import (
+    TERRAIN_CODE_DOCUMENT,
+    read_map_document_records,
+)
 from asset_service.map_palettes import (
     CITY_MAP_KIND,
     FIELD_MAP_KIND,
@@ -24,7 +27,6 @@ GROUND_TEXTURE_ALIASES = {
 # 실행 엔진에서 직접 제공하는 지면 키와 야외 코드표에 없는 지형 명칭이다.
 ENGINE_GROUND_TEXTURES = frozenset(('grass', 'ash', 'dirt-road'))
 ADDITIONAL_TERRAIN_NAMES = frozenset(('rock', 'tree-base', 'thicket'))
-TERRAIN_CODE_DOCUMENT = 'field_tiles/codes.yaml'
 MAP_KIND_BY_DIRECTORY = {
     'city_layouts': CITY_MAP_KIND,
     'field_tiles': FIELD_MAP_KIND,

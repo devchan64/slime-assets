@@ -7,7 +7,10 @@ from pathlib import Path
 
 from asset_service.ledger_yaml import ASSET_MANIFEST_PATH, LedgerLoader, load_yaml
 from asset_service.content_asset_seed import BillboardSeedBundle
-from asset_service.content_map_documents import split_map_document_records
+from asset_service.content_map_documents import (
+    SHARED_PROPERTY_DOCUMENT,
+    split_map_document_records,
+)
 
 
 # 기존 호출부가 YAML 로더 이름으로 직접 참조하는 공개 별칭이다.
@@ -192,7 +195,7 @@ class AssetLedgerSource:
             (current_ledger_source.current_repository_root / 'assets/maps').rglob('*.yaml')
         )
         for current_document_path in sorted(current_map_paths):
-            if current_document_path.name == 'sprite-display-properties.yaml':
+            if current_document_path.name == SHARED_PROPERTY_DOCUMENT:
                 continue
             current_relative_path = current_document_path.relative_to(
                 current_ledger_source.current_repository_root
@@ -247,7 +250,7 @@ class AssetLedgerSource:
         if set(current_catalog_index['catalog_files']) != set(current_category_records):
             raise ValueError('빌보드 타입별 원장 색인 불일치')
         current_property_document = current_ledger_source.read_ledger_document(
-            'assets/maps/sprite-display-properties.yaml'
+            f'assets/maps/{SHARED_PROPERTY_DOCUMENT}'
         )
         if set(current_property_document) != {'managementId', 'data'}:
             raise ValueError('공용 속성 원장 필드 오류')

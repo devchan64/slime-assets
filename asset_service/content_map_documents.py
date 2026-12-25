@@ -8,7 +8,12 @@ from psycopg.types.json import Jsonb
 BATTLEFIELD_DOCUMENT_PREFIX = 'terrain/battlefields/'
 TERRAIN_DOCUMENT_PREFIX = 'terrain/maps/'
 FIELD_TILE_PREFIX = 'field_tiles/'
-FIELD_TILE_METADATA = frozenset(('field_tiles/index.yaml', 'field_tiles/codes.yaml'))
+FIELD_TILE_INDEX = FIELD_TILE_PREFIX + 'index.yaml'
+TERRAIN_CODE_DOCUMENT = FIELD_TILE_PREFIX + 'codes.yaml'
+FIELD_TILE_METADATA = frozenset((FIELD_TILE_INDEX, TERRAIN_CODE_DOCUMENT))
+CITY_LAYOUT_PREFIX = 'city_layouts/'
+CITY_LAYOUT_INDEX = CITY_LAYOUT_PREFIX + 'index.yaml'
+SHARED_PROPERTY_DOCUMENT = 'sprite-display-properties.yaml'
 STRING_GRID_FORMAT = 'string'
 LIST_GRID_FORMAT = 'list'
 MAP_GRID_FIELD_NAMES = ('terrainRows', 'terrain', 'elevations')

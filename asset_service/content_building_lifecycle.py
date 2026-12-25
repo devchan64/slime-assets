@@ -9,13 +9,15 @@ from psycopg.types.json import Jsonb
 from asset_service.asset_edit_contracts import MANAGEMENT_GATEWAY_EDITOR, PENDING_SNAPSHOT_STATE
 from asset_service.content_asset_store import ContentRevisionConflict
 from asset_service.content_building_properties import decode_building_property_record
-from asset_service.content_map_documents import read_map_document_records
+from asset_service.content_map_documents import (
+    CITY_LAYOUT_INDEX,
+    CITY_LAYOUT_PREFIX,
+    read_map_document_records,
+)
 
 
 REGISTER_BUILDING_ACTION = 'register'
 RETIRE_BUILDING_ACTION = 'retire'
-CITY_LAYOUT_INDEX = 'city_layouts/index.yaml'
-CITY_LAYOUT_PREFIX = 'city_layouts/'
 
 
 def validate_building_lifecycle_request(
