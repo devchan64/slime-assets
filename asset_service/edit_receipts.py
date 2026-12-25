@@ -1,6 +1,8 @@
 """편집 트랜잭션의 세대 잠금과 요청별 최초 응답을 관리한다."""
 
 from dataclasses import dataclass
+import hashlib
+import json
 
 from psycopg.types.json import Jsonb
 
@@ -28,6 +30,19 @@ class LockedAssetEdit:
             type(expected) is not int or self.current_generation != expected
         ):
             raise ContentRevisionConflict(message)
+
+
+def hash_building_request(
+    current_asset_identifier: str, current_request_payload: dict, *, current_action_name: str | None = None
+) -> str:
+    """기존 영수증과 비교할 수 있도록 앵커 저장에서는 action 키 자체를 생략한다."""
+    current_receipt_input = {'asset': current_asset_identifier, 'request': current_request_payload}
+    if current_action_name is not None:
+        current_receipt_input['action'] = current_action_name
+    encoded_receipt_input = json.dumps(
+        current_receipt_input, sort_keys=True, separators=(',', ':'), allow_nan=False
+    ).encode()
+    return hashlib.sha256(encoded_receipt_input).hexdigest()
 
 
 def lock_asset_edit(

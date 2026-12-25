@@ -1,11 +1,9 @@
 """건물 공용 속성의 조건부 등록과 사용 중 폐기 차단."""
 
-import hashlib
-import json
 
 from psycopg.types.json import Jsonb
 from asset_service.asset_edit_contracts import MANAGEMENT_GATEWAY_EDITOR, PENDING_SNAPSHOT_STATE
-from asset_service.edit_receipts import lock_generation_edit, record_asset_edit
+from asset_service.edit_receipts import hash_building_request, lock_generation_edit, record_asset_edit
 from asset_service.content_building_properties import (
     BUILDING_ANCHOR_FIELDS,
     is_town_building_id,
@@ -97,27 +95,18 @@ def change_asset_building_lifecycle(
     current_request_identifier, current_property_values = validate_building_lifecycle_request(
         current_asset_identifier, current_request_payload, current_action_name
     )
-    current_request_hash = hashlib.sha256(
-        json.dumps(
-            {
-                'asset': current_asset_identifier,
-                'action': current_action_name,
-                'request': current_request_payload,
-            },
-            sort_keys=True,
-            separators=(',', ':'),
-            allow_nan=False,
-        ).encode()
-    ).hexdigest()
-    edit = lock_generation_edit(
+    current_request_hash = hash_building_request(
+        current_asset_identifier, current_request_payload, current_action_name=current_action_name
+    )
+    locked_asset_edit = lock_generation_edit(
         current_database_connection,
         current_request_identifier,
         current_request_hash,
         current_request_payload['expectedGeneration'],
         stale_message='콘텐츠가 변경되었습니다. 새로고침하세요.',
     )
-    if edit.previous_response is not None:
-        return edit.previous_response
+    if locked_asset_edit.previous_response is not None:
+        return locked_asset_edit.previous_response
     current_building_record = current_database_connection.execute(
         'SELECT * FROM content.building_properties WHERE asset_id=%s FOR UPDATE', (current_asset_identifier,)
     ).fetchone()
@@ -155,12 +144,12 @@ def change_asset_building_lifecycle(
         'saved': True,
         'asset': current_asset_identifier,
         'action': current_action_name,
-        'generation': edit.next_generation,
+        'generation': locked_asset_edit.next_generation,
         'snapshot': PENDING_SNAPSHOT_STATE,
     }
     record_asset_edit(
         current_database_connection,
-        edit,
+        locked_asset_edit,
         editor=MANAGEMENT_GATEWAY_EDITOR,
         before=current_before_values,
         after=current_after_values,

@@ -1,7 +1,5 @@
 """건물 공용 앵커의 동시 편집 보호와 원장 세대 기록."""
 
-import hashlib
-import json
 from psycopg.types.json import Jsonb
 from asset_service.asset_edit_contracts import MANAGEMENT_GATEWAY_EDITOR, PENDING_SNAPSHOT_STATE
 from asset_service.content_building_properties import (
@@ -12,7 +10,7 @@ from asset_service.content_building_properties import (
     validate_building_property_values,
     BUILDING_SHADOW_PROPERTY_FIELDS,
 )
-from asset_service.edit_receipts import ContentRevisionConflict, lock_asset_edit, record_asset_edit
+from asset_service.edit_receipts import hash_building_request, ContentRevisionConflict, lock_asset_edit, record_asset_edit
 
 
 def validate_building_edit_request(current_asset_identifier, current_request_payload) -> str:
@@ -42,43 +40,13 @@ def validate_building_edit_request(current_asset_identifier, current_request_pay
     return current_request_identifier
 
 
-def save_building_anchor_values(
-    current_database_connection, current_asset_identifier, current_request_payload
-):
-    """세대 잠금 후 기존 영수증을 먼저 확인해 재시도 시 중복 저장을 막는다."""
-    current_request_identifier = validate_building_edit_request(
-        current_asset_identifier, current_request_payload
-    )
-    current_request_hash = hashlib.sha256(
-        json.dumps(
-            {'asset': current_asset_identifier, 'request': current_request_payload},
-            sort_keys=True,
-            separators=(',', ':'),
-            allow_nan=False,
-        ).encode()
-    ).hexdigest()
-    edit = lock_asset_edit(
-        current_database_connection,
-        current_request_identifier,
-        current_request_hash,
-        conflict_message='동일 요청 ID의 입력 불일치',
-    )
-    if edit.previous_response is not None:
-        return edit.previous_response
-    edit.require_generation(
-        current_request_payload['expectedGeneration'], '콘텐츠가 변경되었습니다. 새로고침하세요.'
-    )
-    current_property_record = current_database_connection.execute(
-        "SELECT anchor_x,anchor_y,display_adjustments,COALESCE((display_adjustments->>'displayWidthAdjustment')::integer,0) AS display_width_adjustment,COALESCE((display_adjustments->>'displayHeightAdjustment')::integer,0) AS display_height_adjustment FROM content.building_properties WHERE asset_id=%s FOR UPDATE",
-        (current_asset_identifier,),
-    ).fetchone()
-    if current_property_record is None:
-        raise ValueError('등록되지 않은 건물입니다.')
+def verify_expected_properties(current_property_record, expected_property_values: dict) -> dict:
+    """이전 클라이언트가 보내지 않은 크기·그림자 필드는 충돌 판정에서 제외한다."""
     previous_property_values = {
         'anchorX': float(current_property_record['anchor_x']),
         'anchorY': float(current_property_record['anchor_y']),
     }
-    if 'displayWidthAdjustment' in current_request_payload['expected']:
+    if 'displayWidthAdjustment' in expected_property_values:
         previous_property_values.update(
             {
                 'displayWidthAdjustment': current_property_record['display_width_adjustment'],
@@ -89,11 +57,44 @@ def save_building_anchor_values(
         {
             current_field_name: current_property_record.get('display_adjustments', {}).get(current_field_name)
             for current_field_name in BUILDING_SHADOW_PROPERTY_FIELDS
-            if current_field_name in current_request_payload['expected']
+            if current_field_name in expected_property_values
         }
     )
-    if previous_property_values != current_request_payload['expected']:
+    if previous_property_values != expected_property_values:
         raise ContentRevisionConflict('건물 앵커가 변경되었습니다. 새로고침하세요.')
+    return previous_property_values
+
+
+def save_building_anchor_values(
+    current_database_connection, current_asset_identifier, current_request_payload
+):
+    """세대 잠금 후 기존 영수증을 먼저 확인해 재시도 시 중복 저장을 막는다."""
+    current_request_identifier = validate_building_edit_request(
+        current_asset_identifier, current_request_payload
+    )
+    current_request_hash = hash_building_request(
+        current_asset_identifier, current_request_payload
+    )
+    locked_asset_edit = lock_asset_edit(
+        current_database_connection,
+        current_request_identifier,
+        current_request_hash,
+        conflict_message='동일 요청 ID의 입력 불일치',
+    )
+    if locked_asset_edit.previous_response is not None:
+        return locked_asset_edit.previous_response
+    locked_asset_edit.require_generation(
+        current_request_payload['expectedGeneration'], '콘텐츠가 변경되었습니다. 새로고침하세요.'
+    )
+    current_property_record = current_database_connection.execute(
+        "SELECT anchor_x,anchor_y,display_adjustments,COALESCE((display_adjustments->>'displayWidthAdjustment')::integer,0) AS display_width_adjustment,COALESCE((display_adjustments->>'displayHeightAdjustment')::integer,0) AS display_height_adjustment FROM content.building_properties WHERE asset_id=%s FOR UPDATE",
+        (current_asset_identifier,),
+    ).fetchone()
+    if current_property_record is None:
+        raise ValueError('등록되지 않은 건물입니다.')
+    previous_property_values = verify_expected_properties(
+        current_property_record, current_request_payload['expected']
+    )
     updated_property_values = {
         **current_property_record.get('display_adjustments', {}),
         'displayWidthAdjustment': current_property_record['display_width_adjustment'],
@@ -112,13 +113,13 @@ def save_building_anchor_values(
     current_response_record = {
         'saved': True,
         'asset': current_asset_identifier,
-        'generation': edit.next_generation,
+        'generation': locked_asset_edit.next_generation,
         'properties': updated_property_values,
         'snapshot': PENDING_SNAPSHOT_STATE,
     }
     record_asset_edit(
         current_database_connection,
-        edit,
+        locked_asset_edit,
         editor=MANAGEMENT_GATEWAY_EDITOR,
         before={'asset': current_asset_identifier, 'properties': previous_property_values},
         after={'asset': current_asset_identifier, 'properties': updated_property_values},

@@ -127,6 +127,19 @@ def billboard_request_hash(
     return hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 
 
+def lock_active_billboard(current_database_connection, current_asset_identifier, expected_asset_revision):
+    """재전송 영수증이 없을 때만 현재 리비전을 확인하고 트랜잭션 종료까지 행을 잠근다."""
+    current_asset_record = current_database_connection.execute(
+        'SELECT asset_revision,retired,image_id,image_version,metadata FROM content.billboard_assets WHERE asset_id=%s FOR UPDATE',
+        (current_asset_identifier,),
+    ).fetchone()
+    if current_asset_record is None or current_asset_record['retired']:
+        raise ValueError('활성 빌보드가 아닙니다: ' + current_asset_identifier)
+    if current_asset_record['asset_revision'] != expected_asset_revision:
+        raise ContentRevisionConflict('에셋이 변경되었습니다. 최신 값을 조회하세요.')
+    return current_asset_record
+
+
 def save_billboard_property_values(
     current_database_connection,
     current_asset_identifier,
@@ -144,30 +157,25 @@ def save_billboard_property_values(
     current_missing_fields = set(
         BILLBOARD_GRADIENT_FIELDS.difference(current_save_request.properties.model_fields_set)
     )
-    image_values = current_image_record.model_dump() if current_image_record else None
+    current_image_values_for_receipt = current_image_record.model_dump() if current_image_record else None
     current_request_hash = billboard_request_hash(
         current_asset_identifier,
         current_editor_identifier,
         current_save_request,
-        image_values,
+        current_image_values_for_receipt,
         current_missing_fields,
     )
-    edit = lock_asset_edit(
+    locked_asset_edit = lock_asset_edit(
         current_database_connection,
         current_save_request.requestId,
         current_request_hash,
         conflict_message='동일 요청 ID에 다른 입력을 사용할 수 없습니다.',
     )
-    if edit.previous_response is not None:
-        return edit.previous_response
-    current_asset_record = current_database_connection.execute(
-        'SELECT asset_revision,retired,image_id,image_version,metadata FROM content.billboard_assets WHERE asset_id=%s FOR UPDATE',
-        (current_asset_identifier,),
-    ).fetchone()
-    if current_asset_record is None or current_asset_record['retired']:
-        raise ValueError('활성 빌보드가 아닙니다: ' + current_asset_identifier)
-    if current_asset_record['asset_revision'] != current_save_request.expectedRevision:
-        raise ContentRevisionConflict('에셋이 변경되었습니다. 최신 값을 조회하세요.')
+    if locked_asset_edit.previous_response is not None:
+        return locked_asset_edit.previous_response
+    current_asset_record = lock_active_billboard(
+        current_database_connection, current_asset_identifier, current_save_request.expectedRevision
+    )
     if current_image_record is not None:
         replace_billboard_image(
             current_database_connection, current_asset_identifier, current_asset_record, current_image_record
@@ -189,15 +197,15 @@ def save_billboard_property_values(
         'saved': True,
         'asset': current_asset_identifier,
         'revision': current_next_revision,
-        'generation': edit.next_generation,
+        'generation': locked_asset_edit.next_generation,
         'properties': current_after_values,
         'snapshot': PENDING_SNAPSHOT_STATE,
     }
     if current_image_record is not None:
-        current_response_values['image'] = image_values
+        current_response_values['image'] = current_image_values_for_receipt
     record_asset_edit(
         current_database_connection,
-        edit,
+        locked_asset_edit,
         editor=current_editor_identifier,
         before={
             'asset': current_asset_identifier,
@@ -205,7 +213,7 @@ def save_billboard_property_values(
             'imageId': current_asset_record['image_id'],
             'imageVersion': current_asset_record['image_version'],
         },
-        after={'asset': current_asset_identifier, 'properties': current_after_values, 'image': image_values},
+        after={'asset': current_asset_identifier, 'properties': current_after_values, 'image': current_image_values_for_receipt},
         response=current_response_values,
     )
     return current_response_values
