@@ -15,6 +15,7 @@ from asset_service.seed_receipts import (
     read_seed_receipt,
     record_seed_result,
 )
+from asset_service.content_map_store import validate_battlefield_documents
 from asset_service.content_map_documents import (
     validate_map_identifiers,
     insert_map_document_records,
@@ -56,6 +57,7 @@ def initialize_map_seed_bundle(current_database_connection, current_seed_bundle)
         return current_seed_receipt['response_values']
     if current_database_connection.execute('SELECT 1 FROM content.map_documents LIMIT 1').fetchone():
         raise ValueError('기존 맵 DB에 최초 시드를 적용할 수 없습니다.')
+    validate_battlefield_documents(current_database_connection, current_map_documents)
     for current_asset_identifier, current_property_values in current_building_properties.items():
         current_insert_result = current_database_connection.execute(
             """INSERT INTO content.building_properties(asset_id,anchor_x,anchor_y,display_adjustments)

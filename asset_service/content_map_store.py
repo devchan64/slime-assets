@@ -134,19 +134,15 @@ def prepare_map_changes(current_database_connection, current_document_changes):
     return current_before_records, current_after_records, current_revision_records, current_palette_edits
 
 
-def validate_battlefield_footprints(
-    current_database_connection, current_document_path, current_document_record
-):
-    current_registered_rows = current_database_connection.execute("""SELECT b.asset_id,b.retired,
+def validate_battlefield_documents(connection, documents: dict) -> None:
+    """세대 잠금 안에서 같은 등록 정보를 사용해 최초 적재와 편집 문서를 검증한다."""
+    fields = {path: doc for path, doc in documents.items() if path.startswith(BATTLEFIELD_DOCUMENT_PREFIX)}
+    if not fields:
+        return
+    current_registered_rows = connection.execute("""SELECT b.asset_id,b.retired,
         p.footprint_columns,p.footprint_rows,p.blocks_movement FROM content.billboard_assets b
         LEFT JOIN content.billboard_properties p ON p.asset_id=b.asset_id""").fetchall()
-    validate_battlefield_registered_objects(
-        current_document_record,
-        {
-            current_asset_record['asset_id']: current_asset_record
-            for current_asset_record in current_registered_rows
-        },
-    )
+    properties = {row['asset_id']: row for row in current_registered_rows}
     # 구조 검사에서 허용한 최대 크기 대신 등록된 실제 점유 범위로 차단 좌표를 재검증한다.
     current_registered_footprints = {
         current_asset_record['asset_id']: (
@@ -156,15 +152,14 @@ def validate_battlefield_footprints(
         for current_asset_record in current_registered_rows
         if current_asset_record['footprint_columns'] is not None
     }
-    split_map_document_records(current_document_path, current_document_record, current_registered_footprints)
+    for path, document in fields.items():
+        validate_battlefield_registered_objects(document, properties)
+        split_map_document_records(path, document, current_registered_footprints)
 
 
 def validate_related_map_documents(current_database_connection, current_after_records):
+    validate_battlefield_documents(current_database_connection, current_after_records)
     for current_document_path, current_document_record in current_after_records.items():
-        if current_document_path.startswith(BATTLEFIELD_DOCUMENT_PREFIX):
-            validate_battlefield_footprints(
-                current_database_connection, current_document_path, current_document_record
-            )
         if current_document_path.startswith(TERRAIN_DOCUMENT_PREFIX):
             current_map_data = current_document_record['data']
             validate_terrain_ambient_tint(current_map_data)

@@ -178,3 +178,18 @@ print('battlefield validation, save and automatic publication passed')'''
                 response = current_api_client.post('/internal/v1/content/map-changes', json=request)
                 expected = 200 if values is None or values == [override] else 422
                 current_test_case.assertEqual(response.status_code, expected, response.text)
+
+    def test_seed_checks_spawn_symmetry_before_inserting(self):
+        data = dict(columns=4, rows=3, terrain=['gggg'] * 3, obstacleLayout='explicit',
+                    allySpawns=[[0, 0], [1, 0], [0, 1], [1, 1]],
+                    enemySpawns=[[0, 0], [2, 2], [3, 1], [2, 1]], objects=[])
+        path = 'terrain/battlefields/example.yaml'
+        payload = dict(documents={path: dict(managementId='map.example', data=data)}, buildingProperties={})
+        with self.open_asset_test_client() as client:
+            response = client.post('/internal/v1/content/seed/maps', json=payload)
+            self.assertEqual(response.status_code, 422, response.text)
+            self.assertIn('대칭', response.json()['detail'])
+            data['enemySpawns'][0] = [3, 2]
+            saved = client.post('/internal/v1/content/seed/maps', json=payload)
+            self.assertEqual(saved.status_code, 200, saved.text)
+            self.assertEqual(client.post('/internal/v1/content/seed/maps', json=payload).json(), saved.json())
