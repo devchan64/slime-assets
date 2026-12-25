@@ -24,6 +24,7 @@ from asset_service.registrations import (
     SPRITE_METADATA_PREFIXES,
     SPRITE_PROFILE_TABLE,
     RETIRED_REGISTRATION_STATUS,
+    IMAGE_REFERENCE,
     IMAGE_VERSION_TABLE,
     TABLE,
     SPRITE_SHEET_TABLE,
@@ -59,6 +60,7 @@ from asset_service.table_ledger import (
 
 STORY_CATALOG_PREFIX = 'catalog/story'
 LEGACY_EPISODE_OWNER_PATH = STORY_CATALOG_PREFIX + '-m.yaml'
+IMAGE_SEED_FIELDS = ('imageId', 'version', 'path', 'sha256', 'width', 'height', 'publishedPath')
 UI_CATALOG_OWNER_PATH = CATALOG_OWNER_TEMPLATE.format('ui')
 DEV_MANIFEST_KEY = '_dev_manifest'
 LEDGER_CATALOG_PATH = f'{LEDGER_DIRECTORY}/catalog'
@@ -234,64 +236,84 @@ def collect_billboard_aliases(images, registered):
     return billboard_aliases
 
 
+def verify_image_source(
+    current_repository_root: Path, current_version_source: str, current_image_seed: ContentImageSeed,
+    *, pending_publish: bool,
+) -> str:
+    """발행 대기 중에는 이전 버전 원본도 찾는다. 실제로 해시와 규격을 검증한 경로를 반환한다."""
+    if pending_publish:
+        current_version_source = resolve_version_source(
+            current_repository_root, current_version_source, current_image_seed.sha256
+        )
+    elif (
+        hash_ledger_bytes(
+            resolve_ledger_path(current_repository_root, current_version_source).read_bytes()
+        )
+        != current_image_seed.sha256
+    ):
+        raise ValueError('등록 이미지 해시 불일치 ' + current_version_source)
+    current_image_path = resolve_ledger_path(current_repository_root, current_version_source)
+    with current_image_path.open('rb') as current_image_file:
+        current_png_header = current_image_file.read(PNG_DIMENSION_HEADER_SIZE)
+    if (
+        len(current_png_header) != PNG_DIMENSION_HEADER_SIZE
+        or not current_png_header.startswith(PNG_FILE_SIGNATURE)
+        or struct.unpack('>II', current_png_header[16:24])
+        != (current_image_seed.width, current_image_seed.height)
+    ):
+        raise ValueError('이미지 규격 불일치 ' + current_image_seed.path)
+    return current_version_source
+
+
+def resolve_billboard_source(
+    current_image_record, current_image_seed: ContentImageSeed, billboard_source_aliases: dict,
+    *, is_registered_version: bool,
+) -> str:
+    """미등록 v2의 해시와 가로·세로가 모두 같을 때만 채택된 v1 파일을 공유한다."""
+    original_image_row = billboard_source_aliases.get(current_image_seed.path)
+    if (
+        not is_registered_version
+        and current_image_seed.version == LEGACY_BILLBOARD_VERSION
+        and original_image_row
+        and original_image_row[3:6] == current_image_record[3:6]
+    ):
+        return original_image_row[2]
+    return current_image_seed.path
+
+
 def collect_image_hashes(current_repository_root, current_table_records, *, pending_publish):
-    # 같은 관리 ID와 경로의 이전 버전은 메타데이터만 보존한다.
-    images = current_table_records[IMAGE_VERSION_TABLE]
-    registered = {}
-    for key, row in current_table_records.get(TABLE, {}).items():
-        if 'image' in row[3]:
-            source = row[3]['source']
-            image_key = image_history_key(key, source)
-            if image_key in images:
-                registered[image_key] = source
-    active_paths = {(key[0], images[key][2]) for key in registered}
-    billboard_aliases = collect_billboard_aliases(images, registered)
+    """폐기 시트와 동일 경로에 덮인 이전 버전을 제외하고 원본별 불변 해시를 검증한다."""
+    current_image_versions = current_table_records[IMAGE_VERSION_TABLE]
+    registered_image_sources = {}
+    for current_asset_key, current_registration_row in current_table_records.get(TABLE, {}).items():
+        if IMAGE_REFERENCE in current_registration_row[3]:
+            current_source_record = current_registration_row[3]['source']
+            current_image_key = image_history_key(current_asset_key, current_source_record)
+            if current_image_key in current_image_versions:
+                registered_image_sources[current_image_key] = current_source_record
+    active_image_paths = {
+        (current_image_key[0], current_image_versions[current_image_key][2])
+        for current_image_key in registered_image_sources
+    }
+    billboard_source_aliases = collect_billboard_aliases(current_image_versions, registered_image_sources)
     current_source_hashes = {}
-    retired = retired_sprite_images(current_table_records)
-    for key, current_image_record in images.items():
-        if key in retired:
+    retired_image_keys = retired_sprite_images(current_table_records)
+    for current_image_key, current_image_record in current_image_versions.items():
+        if current_image_key in retired_image_keys:
             continue
         current_image_seed = ContentImageSeed.model_validate(
-            dict(
-                zip(
-                    ('imageId', 'version', 'path', 'sha256', 'width', 'height', 'publishedPath'),
-                    current_image_record,
-                    strict=True,
-                )
-            )
+            dict(zip(IMAGE_SEED_FIELDS, current_image_record, strict=True))
         )
-        if key not in registered and (current_image_seed.imageId, current_image_seed.path) in active_paths:
+        is_registered_version = current_image_key in registered_image_sources
+        if not is_registered_version and (current_image_seed.imageId, current_image_seed.path) in active_image_paths:
             continue
-        current_version_source = current_image_seed.path
-        alias = billboard_aliases.get(current_version_source)
-        if (
-            key not in registered
-            and key[1] == LEGACY_BILLBOARD_VERSION
-            and alias
-            and alias[3:6] == current_image_record[3:6]
-        ):
-            current_version_source = alias[2]
-        if pending_publish:
-            current_version_source = resolve_version_source(
-                current_repository_root, current_version_source, current_image_seed.sha256
-            )
-        elif (
-            hash_ledger_bytes(
-                resolve_ledger_path(current_repository_root, current_version_source).read_bytes()
-            )
-            != current_image_seed.sha256
-        ):
-            raise ValueError('등록 이미지 해시 불일치 ' + current_version_source)
-        current_image_path = resolve_ledger_path(current_repository_root, current_version_source)
-        with current_image_path.open('rb') as current_image_file:
-            current_png_header = current_image_file.read(PNG_DIMENSION_HEADER_SIZE)
-        if (
-            len(current_png_header) != PNG_DIMENSION_HEADER_SIZE
-            or not current_png_header.startswith(PNG_FILE_SIGNATURE)
-            or struct.unpack('>II', current_png_header[16:24])
-            != (current_image_seed.width, current_image_seed.height)
-        ):
-            raise ValueError('이미지 규격 불일치 ' + current_image_seed.path)
+        selected_image_path = resolve_billboard_source(
+            current_image_record, current_image_seed, billboard_source_aliases,
+            is_registered_version=is_registered_version,
+        )
+        current_version_source = verify_image_source(
+            current_repository_root, selected_image_path, current_image_seed, pending_publish=pending_publish
+        )
         if (
             current_source_hashes.setdefault(current_version_source, current_image_seed.sha256)
             != current_image_seed.sha256

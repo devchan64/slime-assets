@@ -1,8 +1,13 @@
 """편집용 팔레트와 실행 맵 사이의 변환. 지형 코드표는 소비자가 문맥별로 제공한다."""
 
 from copy import deepcopy
+from functools import partial
 from asset_service.asset_edit_contracts import WARD_TOWER_KIND
 
+TEXTURE_KEY_FIELD = 'textureKey'
+TERRAIN_ID_FIELD = 'terrainId'
+GROUND_LAYER_NAME = 'ground'
+DECAL_LAYER_NAME = 'decal'
 CITY_MAP_KIND = 'city'
 FIELD_MAP_KIND = 'field'
 BATTLE_MAP_KIND = 'battle'
@@ -13,9 +18,9 @@ CLIFF_LAYER_NAME = 'cliff'
 MAP_GRID_BY_KIND = {CITY_MAP_KIND: 'terrainRows', FIELD_MAP_KIND: 'rows', BATTLE_MAP_KIND: 'terrain'}
 MAP_TEXTURE_COLLECTIONS = {
     'objects': BILLBOARD_PALETTE_KIND,
-    'groundOverrides': 'ground',
+    'groundOverrides': GROUND_LAYER_NAME,
     'cliffOverrides': CLIFF_LAYER_NAME,
-    'groundDecals': 'decal',
+    'groundDecals': DECAL_LAYER_NAME,
 }
 
 
@@ -32,7 +37,7 @@ def iterate_map_texture_slots(current_map_data):
                 raise ValueError(f'팔레트 배치 형식 오류: {current_collection_name}')
             if current_placement_record.get('kind') == WARD_TOWER_KIND:
                 continue
-            yield current_placement_record, 'textureKey', 'entryRef', current_layer_name
+            yield current_placement_record, TEXTURE_KEY_FIELD, 'entryRef', current_layer_name
 
 
 def encode_map_palette_document(
@@ -78,6 +83,44 @@ def encode_map_palette_document(
     )
 
 
+def palette_asset_field(current_layer_name: str) -> str:
+    return TERRAIN_ID_FIELD if current_layer_name == TERRAIN_LAYER_NAME else TEXTURE_KEY_FIELD
+
+
+def resolve_palette_entry(
+    current_map_bindings: dict, current_palette_versions: dict, current_reference_value, current_layer_name: str
+) -> str:
+    """별칭에 고정된 버전에서 현재 레이어와 일치하는 항목만 읽는다."""
+    if not isinstance(current_reference_value, str) or current_reference_value.count('.') != 1:
+        raise ValueError('팔레트 항목 참조 오류')
+    current_palette_alias, current_entry_name = current_reference_value.split('.')
+    try:
+        current_binding_record = current_map_bindings[current_palette_alias]
+        current_palette_identifier = current_binding_record['id']
+        current_version_number = current_binding_record['version']
+        if type(current_version_number) is not int or current_version_number < 1:
+            raise ValueError('팔레트 버전 오류')
+        current_palette_record = current_palette_versions[
+            current_palette_identifier, current_version_number
+        ]
+        current_entry_record = current_palette_record['entries'][current_entry_name]
+        if current_layer_name == BILLBOARD_PALETTE_KIND:
+            if current_palette_record['kind'] != BILLBOARD_PALETTE_KIND or set(current_entry_record) != {
+                TEXTURE_KEY_FIELD
+            }:
+                raise ValueError('빌보드 팔레트 항목 오류')
+        elif (
+            current_palette_record['kind'] != TILE_PALETTE_KIND
+            or current_entry_record['layer'] != current_layer_name
+        ):
+            raise ValueError('타일 팔레트 레이어 오류')
+        return current_entry_record[
+            palette_asset_field(current_layer_name)
+        ]
+    except (KeyError, TypeError) as current_lookup_error:
+        raise ValueError('팔레트 참조 누락: ' + current_reference_value) from current_lookup_error
+
+
 def expand_map_palette_document(
     current_edit_record, current_map_kind, current_terrain_codes, current_palette_versions
 ):
@@ -93,40 +136,11 @@ def expand_map_palette_document(
     current_terrain_legend = current_edit_record['terrainLegend']
     current_grid_rows = current_map_data[MAP_GRID_BY_KIND[current_map_kind]]
 
-    def resolve_palette_entry(current_reference_value, current_layer_name):
-        if not isinstance(current_reference_value, str) or current_reference_value.count('.') != 1:
-            raise ValueError('팔레트 항목 참조 오류')
-        current_palette_alias, current_entry_name = current_reference_value.split('.')
-        try:
-            current_binding_record = current_map_bindings[current_palette_alias]
-            current_palette_identifier = current_binding_record['id']
-            current_version_number = current_binding_record['version']
-            if type(current_version_number) is not int or current_version_number < 1:
-                raise ValueError('팔레트 버전 오류')
-            current_palette_record = current_palette_versions[
-                current_palette_identifier, current_version_number
-            ]
-            current_entry_record = current_palette_record['entries'][current_entry_name]
-            if current_layer_name == BILLBOARD_PALETTE_KIND:
-                if current_palette_record['kind'] != BILLBOARD_PALETTE_KIND or set(current_entry_record) != {
-                    'textureKey'
-                }:
-                    raise ValueError('빌보드 팔레트 항목 오류')
-            elif (
-                current_palette_record['kind'] != TILE_PALETTE_KIND
-                or current_entry_record['layer'] != current_layer_name
-            ):
-                raise ValueError('타일 팔레트 레이어 오류')
-            return current_entry_record[
-                'terrainId' if current_layer_name == TERRAIN_LAYER_NAME else 'textureKey'
-            ]
-        except (KeyError, TypeError) as current_lookup_error:
-            raise ValueError('팔레트 참조 누락: ' + current_reference_value) from current_lookup_error
-
+    resolve_bound_entry = partial(resolve_palette_entry, current_map_bindings, current_palette_versions)
     if set(current_terrain_legend) != set(''.join(current_grid_rows)):
         raise ValueError('지형 범례와 격자 불일치')
     for current_grid_code, current_entry_reference in current_terrain_legend.items():
-        if resolve_palette_entry(current_entry_reference, TERRAIN_LAYER_NAME) != current_terrain_codes.get(
+        if resolve_bound_entry(current_entry_reference, TERRAIN_LAYER_NAME) != current_terrain_codes.get(
             current_grid_code
         ):
             raise ValueError('지형 코드 의미 변경: ' + current_grid_code)
@@ -138,7 +152,7 @@ def expand_map_palette_document(
     ) in iterate_map_texture_slots(current_map_data):
         if current_texture_field in current_target_record:
             raise ValueError('외형 직접 지정과 팔레트 참조 혼용 금지')
-        current_target_record[current_texture_field] = resolve_palette_entry(
+        current_target_record[current_texture_field] = resolve_bound_entry(
             current_target_record.pop(current_reference_field, None), current_layer_name
         )
     return current_map_document
@@ -182,12 +196,12 @@ def validate_palette_version_record(current_palette_record, current_registered_l
         )
         if current_palette_kind == TILE_PALETTE_KIND and current_layer_name not in (
             TERRAIN_LAYER_NAME,
-            'ground',
+            GROUND_LAYER_NAME,
             CLIFF_LAYER_NAME,
-            'decal',
+            DECAL_LAYER_NAME,
         ):
             raise ValueError('타일 팔레트 레이어 오류')
-        current_asset_field = 'terrainId' if current_layer_name == TERRAIN_LAYER_NAME else 'textureKey'
+        current_asset_field = palette_asset_field(current_layer_name)
         current_allowed_fields = (
             {current_asset_field}
             if current_layer_name == BILLBOARD_PALETTE_KIND
