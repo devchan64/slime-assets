@@ -1,11 +1,16 @@
 """빌보드 점유·그림자 속성과 분리된 전용 애니메이션 이펙트 원장."""
 
-from psycopg.types.json import Jsonb
+import hashlib
+import json
 from pathlib import PurePosixPath
+import re
+
+from psycopg.types.json import Jsonb
 from asset_service.registrations import EFFECT_SPRITE_PREFIX
 from asset_service.asset_edit_contracts import MANAGEMENT_GATEWAY_EDITOR, PENDING_SNAPSHOT_STATE
 
 
+ALIGNMENT_LINK_FIELDS = ('texture', 'key')
 BILLBOARD_GLOW_RENDERER = 'billboard-glow'
 WAYPOINT_ANIMATION_RENDERER = 'waypoint-animation'
 ALIGNED_EFFECT_RENDERERS = ('swarm', BILLBOARD_GLOW_RENDERER, 'fog')
@@ -98,9 +103,11 @@ def seed_effect_asset_records(current_database_connection, current_effect_record
             insert_effect_record(current_database_connection, document)
 
 
+def is_unit_interval_value(value) -> bool:
+    return type(value) in (int, float) and 0 <= value <= 1
+
+
 def validate_effect_alignment_values(current_alignment_values, current_frame_count):
-    import math
-    import re
 
     if not isinstance(current_alignment_values, dict) or set(current_alignment_values) != {
         'texture',
@@ -110,17 +117,12 @@ def validate_effect_alignment_values(current_alignment_values, current_frame_cou
         'frames',
     }:
         raise ValueError('발광 정렬 필드 오류')
-    for current_field_name in ('texture', 'key'):
+    for current_field_name in ALIGNMENT_LINK_FIELDS:
         if not isinstance(current_alignment_values[current_field_name], str) or not re.fullmatch(
             r'[a-z][a-z0-9-]{0,95}', current_alignment_values[current_field_name]
         ):
             raise ValueError('발광 연결 식별자 오류')
-    current_alpha_value = current_alignment_values['alpha']
-    if (
-        type(current_alpha_value) not in (int, float)
-        or not math.isfinite(current_alpha_value)
-        or not 0 <= current_alpha_value <= 1
-    ):
+    if not is_unit_interval_value(current_alignment_values['alpha']):
         raise ValueError('발광 밝기는 0~1입니다.')
     if (
         not isinstance(current_alignment_values['frames'], list)
@@ -131,12 +133,7 @@ def validate_effect_alignment_values(current_alignment_values, current_frame_cou
         if (
             not isinstance(current_rectangle_values, list)
             or len(current_rectangle_values) != 4
-            or any(
-                type(current_coordinate_value) not in (int, float)
-                or not math.isfinite(current_coordinate_value)
-                or not 0 <= current_coordinate_value <= 1
-                for current_coordinate_value in current_rectangle_values
-            )
+            or not all(is_unit_interval_value(value) for value in current_rectangle_values)
         ):
             raise ValueError('정렬 사각형은 0~1의 좌·상·우·하 좌표입니다.')
         if (
@@ -148,8 +145,6 @@ def validate_effect_alignment_values(current_alignment_values, current_frame_cou
 
 
 def hash_effect_asset_document(current_effect_document):
-    import hashlib
-    import json
 
     return hashlib.sha256(
         json.dumps(current_effect_document, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()
@@ -158,7 +153,6 @@ def hash_effect_asset_document(current_effect_document):
 
 def validate_new_effect_asset(current_effect_record):
     """신규 원장에 기록할 렌더러별 계약을 확인한다."""
-    import re
 
     current_required_fields = {'id', 'name', 'image', 'renderer', 'columns', 'rows', 'frames'}
     if (
@@ -262,13 +256,13 @@ def register_content_effect_asset(
             if current_existing_alignment is not None:
                 if not isinstance(current_existing_alignment, dict) or not all(
                     isinstance(current_existing_alignment.get(current_field_name), str)
-                    for current_field_name in ('texture', 'key')
+                    for current_field_name in ALIGNMENT_LINK_FIELDS
                 ):
                     raise ValueError('기존 발광 연결 정보를 확인할 수 없습니다.')
                 if any(
                     current_existing_alignment[current_field_name]
                     == current_alignment_values[current_field_name]
-                    for current_field_name in ('texture', 'key')
+                    for current_field_name in ALIGNMENT_LINK_FIELDS
                 ):
                     raise ValueError('이미 사용 중인 발광 텍스처 또는 연결 키입니다.')
     seed_effect_asset_records(current_database_connection, [current_effect_record])
@@ -418,7 +412,7 @@ def save_effect_alignment_values(
     )
     if any(
         current_alignment_values[current_field_name] != current_before_values['alignment'][current_field_name]
-        for current_field_name in ('texture', 'key')
+        for current_field_name in ALIGNMENT_LINK_FIELDS
     ):
         raise ValueError('연결 에셋·텍스처 변경은 별도 등록이 필요합니다.')
     current_after_values = {**current_before_values, 'alignment': current_alignment_values}
