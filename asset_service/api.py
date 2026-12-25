@@ -73,6 +73,9 @@ ASSET_SECRET_VARIABLE = 'SLIME_CONTENT_SERVICE_SECRET_FILE'
 ASSET_HOSTS_VARIABLE = 'ASSET_SERVICE_ALLOWED_HOSTS'
 TOKEN_AUTH_MODE = 'token'
 LOOPBACK_AUTH_MODE = 'local-loopback'
+LOOPBACK_HOSTS = ('127.0.0.1', '::1')
+DEFAULT_ALLOWED_HOSTS = 'localhost,127.0.0.1'
+BEARER_PREFIX = 'Bearer '
 READ_ONLY_TRANSACTION = 'SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY'
 ASSET_REQUEST_MAXIMUM_BYTES = 1024 * 1024
 ASSET_SEED_MAXIMUM_BYTES = 16 * 1024 * 1024
@@ -190,33 +193,61 @@ async def validate_asset_json(request: Request) -> None:
             load_ledger_json(raw, '에셋 요청')
 
 
-def create_asset_service(current_connection_factory=None, current_ledger_root=None):
-    enable_consumer_delivery = current_connection_factory is None and current_ledger_root is None
-    if enable_consumer_delivery:
-        current_ledger_root = FileSystemPath(__file__).resolve().parents[1]
-    current_connection_factory = current_connection_factory or open_asset_service_connection
+def configure_asset_authentication(state):
+    """서비스 시작 시 실행 환경과 인증 모드를 확인한 뒤 토큰 모드에서만 비밀 파일을 읽는다."""
+    current_stage_name = os.environ.get(ASSET_STAGE_VARIABLE, LOCAL_ASSET_STAGE)
+    if current_stage_name not in (
+        LOCAL_ASSET_STAGE,
+        DEVELOPMENT_ASSET_STAGE,
+    ):
+        raise ValueError('에셋 편집 서비스는 local/dev에서만 실행할 수 있습니다.')
+    current_auth_mode = os.environ.get(ASSET_AUTH_VARIABLE, TOKEN_AUTH_MODE)
+    if current_auth_mode not in (TOKEN_AUTH_MODE, LOOPBACK_AUTH_MODE):
+        raise ValueError('지원하지 않는 에셋 인증 모드입니다.')
+    if current_auth_mode == LOOPBACK_AUTH_MODE and current_stage_name != LOCAL_ASSET_STAGE:
+        raise ValueError('토큰 없는 실행은 local 개발 환경만 허용합니다.')
+    state.current_auth_mode = current_auth_mode
+    if current_auth_mode == TOKEN_AUTH_MODE:
+        current_secret_path = os.environ.get(ASSET_SECRET_VARIABLE)
+        if not current_secret_path:
+            raise ValueError('SLIME_CONTENT_SERVICE_SECRET_FILE이 필요합니다.')
+        state.current_service_secret = read_asset_database_secret(current_secret_path)
+
+
+def authenticate_asset_request(
+    current_http_request: Request,
+    current_authorization_value: Annotated[str, Header(alias='Authorization')] = '',
+):
+    if current_http_request.app.state.current_auth_mode == LOOPBACK_AUTH_MODE:
+        if current_http_request.client is None or current_http_request.client.host not in LOOPBACK_HOSTS:
+            raise HTTPException(status_code=403, detail='로컬 개발 서버의 루프백 접속만 허용합니다.')
+    else:
+        current_expected_value = BEARER_PREFIX + current_http_request.app.state.current_service_secret
+        if not hmac.compare_digest(current_authorization_value.encode(), current_expected_value.encode()):
+            raise HTTPException(status_code=401, detail='에셋 관리 서비스 인증이 필요합니다.')
+    origin = current_http_request.headers.get('origin')
+    if origin and not matches_asset_origin(origin, current_http_request.headers.get('host')):
+        raise HTTPException(status_code=403, detail='허용되지 않은 Origin입니다.')
+
+
+def read_allowed_asset_hosts() -> list[str]:
+    current_allowed_hosts = os.environ.get(ASSET_HOSTS_VARIABLE, DEFAULT_ALLOWED_HOSTS).split(',')
+    if any(
+        not current_host_value
+        or '*' in current_host_value
+        or current_host_value.strip() != current_host_value
+        for current_host_value in current_allowed_hosts
+    ):
+        raise ValueError('ASSET_SERVICE_ALLOWED_HOSTS에는 명시적인 호스트 이름만 허용합니다.')
+    return current_allowed_hosts
+
+
+def asset_service_lifespan(current_connection_factory, current_ledger_root, *, enable_consumer_delivery):
+    """DB 검증 후 원장 작업자를 먼저 시작하고 종료 시 소비자 전달 작업자를 먼저 정리한다."""
 
     @asynccontextmanager
     async def manage_asset_service_lifetime(current_service_application):
-        current_stage_name = os.environ.get(ASSET_STAGE_VARIABLE, LOCAL_ASSET_STAGE)
-        if current_stage_name not in (
-            LOCAL_ASSET_STAGE,
-            DEVELOPMENT_ASSET_STAGE,
-        ):
-            raise ValueError('에셋 편집 서비스는 local/dev에서만 실행할 수 있습니다.')
-        current_auth_mode = os.environ.get(ASSET_AUTH_VARIABLE, TOKEN_AUTH_MODE)
-        if current_auth_mode not in (TOKEN_AUTH_MODE, LOOPBACK_AUTH_MODE):
-            raise ValueError('지원하지 않는 에셋 인증 모드입니다.')
-        if current_auth_mode == LOOPBACK_AUTH_MODE and current_stage_name != LOCAL_ASSET_STAGE:
-            raise ValueError('토큰 없는 실행은 local 개발 환경만 허용합니다.')
-        current_service_application.state.current_auth_mode = current_auth_mode
-        if current_auth_mode == TOKEN_AUTH_MODE:
-            current_secret_path = os.environ.get(ASSET_SECRET_VARIABLE)
-            if not current_secret_path:
-                raise ValueError('SLIME_CONTENT_SERVICE_SECRET_FILE이 필요합니다.')
-            current_service_application.state.current_service_secret = read_asset_database_secret(
-                current_secret_path
-            )
+        configure_asset_authentication(current_service_application.state)
         with current_connection_factory() as current_database_connection:
             validate_asset_runtime_connection(current_database_connection)
             read_content_generation_state(current_database_connection)
@@ -231,40 +262,26 @@ def create_asset_service(current_connection_factory=None, current_ledger_root=No
                 current_service_application.state.consumer_delivery_worker = current_delivery_worker
                 yield
 
-    def authenticate_asset_request(
-        current_http_request: Request,
-        current_authorization_value: Annotated[str, Header(alias='Authorization')] = '',
-    ):
-        if current_http_request.app.state.current_auth_mode == LOOPBACK_AUTH_MODE:
-            if current_http_request.client is None or current_http_request.client.host not in (
-                '127.0.0.1',
-                '::1',
-            ):
-                raise HTTPException(status_code=403, detail='로컬 개발 서버의 루프백 접속만 허용합니다.')
-        else:
-            current_expected_value = 'Bearer ' + current_http_request.app.state.current_service_secret
-            if not hmac.compare_digest(current_authorization_value.encode(), current_expected_value.encode()):
-                raise HTTPException(status_code=401, detail='에셋 관리 서비스 인증이 필요합니다.')
-        origin = current_http_request.headers.get('origin')
-        if origin and not matches_asset_origin(origin, current_http_request.headers.get('host')):
-            raise HTTPException(status_code=403, detail='허용되지 않은 Origin입니다.')
+    return manage_asset_service_lifetime
+
+
+def create_asset_service(current_connection_factory=None, current_ledger_root=None):
+    enable_consumer_delivery = current_connection_factory is None and current_ledger_root is None
+    if enable_consumer_delivery:
+        current_ledger_root = FileSystemPath(__file__).resolve().parents[1]
+    current_connection_factory = current_connection_factory or open_asset_service_connection
 
     current_service_application = FastAPI(
         title='SLIME asset management',
         docs_url=None,
         redoc_url=None,
         openapi_url=None,
-        lifespan=manage_asset_service_lifetime,
+        lifespan=asset_service_lifespan(
+            current_connection_factory, current_ledger_root, enable_consumer_delivery=enable_consumer_delivery
+        ),
         dependencies=[Depends(authenticate_asset_request), Depends(validate_asset_json)],
     )
-    current_allowed_hosts = os.environ.get(ASSET_HOSTS_VARIABLE, 'localhost,127.0.0.1').split(',')
-    if any(
-        not current_host_value
-        or '*' in current_host_value
-        or current_host_value.strip() != current_host_value
-        for current_host_value in current_allowed_hosts
-    ):
-        raise ValueError('ASSET_SERVICE_ALLOWED_HOSTS에는 명시적인 호스트 이름만 허용합니다.')
+    current_allowed_hosts = read_allowed_asset_hosts()
     current_service_application.add_middleware(AssetRequestSizeLimit)
     current_service_application.add_middleware(TrustedHostMiddleware, allowed_hosts=current_allowed_hosts)
 
