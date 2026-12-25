@@ -36,3 +36,24 @@ class TerrainBridgeTests(TestCase):
         self.assertIs(bridges.find_bridge_surface(cells[1], surface), bridge)
         self.assertTrue(bridges.resolve_bridge_step(cells[0], cells[1], surface))
         self.assertFalse(bridges.resolve_bridge_step(cells[1], dict(column=1, row=2), surface))
+
+    def test_editor_rejects_invalid_bridge_list_or_height_grid(self):
+        from asset_service.content_map_store import validate_map_field_changes
+
+        surface = dict(columns=4, rows=1, bridges=[self.bridge], elevations=[[2, 0, 0, 2]])
+        before = dict(managementId='map', data=surface)
+        for change in (
+            dict(bridges=None),
+            dict(bridges={}),
+            dict(elevations=[[2, 0]]),
+            dict(elevations=[[2, None, 0, 2]]),
+            dict(elevations=[[2, False, 0, 2]]),
+        ):
+            after = dict(before, data={**surface, **change})
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                validate_map_field_changes('terrain/maps/a.yaml', after, before, {'management_id': 'map'})
+
+    def test_height_grid_preserves_string_rows_and_integer_rows(self):
+        record = bridges.TerrainBridgeDefinition.model_validate(self.bridge)
+        for grid in (['2002'], [[2, 0, 0, 2]]):
+            bridges.validate_bridge_geometry([record], grid, 4, 1)

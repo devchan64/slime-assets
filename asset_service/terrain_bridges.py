@@ -90,9 +90,30 @@ def resolve_bridge_step(current_start_cell, current_end_cell, current_map_defini
     return True
 
 
+def validate_map_bridges(surface):
+    bridge_values = surface.get('bridges', [])
+    if not isinstance(bridge_values, list):
+        raise ValueError('교량은 목록이어야 합니다.')
+    if not bridge_values:
+        return
+    bridges = [TerrainBridgeDefinition.model_validate(value) for value in bridge_values]
+    validate_bridge_geometry(bridges, surface.get('elevations'), surface.get('columns'), surface.get('rows'))
+
+
+def validate_bridge_height_grid(height_rows, columns, rows):
+    if (
+        not isinstance(height_rows, list)
+        or len(height_rows) != rows
+        or any(not isinstance(row, (list, str)) or len(row) != columns for row in height_rows)
+    ):
+        raise ValueError('교량 지면 높이 격자와 맵 크기가 다릅니다.')
+
+
 def validate_bridge_geometry(
     current_bridge_records, current_height_rows, current_column_count, current_row_count
 ):
+    if current_bridge_records:
+        validate_bridge_height_grid(current_height_rows, current_column_count, current_row_count)
     current_used_identifiers = set()
     current_used_positions = set()
     for current_bridge_record in current_bridge_records:
@@ -112,7 +133,10 @@ def validate_bridge_geometry(
             if current_position_pair in current_used_positions:
                 raise ValueError('교량 구간이나 진입점이 겹칩니다.')
             current_used_positions.add(current_position_pair)
-            current_ground_height = int(current_height_rows[current_row_index][current_column_index])
+            height_value = current_height_rows[current_row_index][current_column_index]
+            if type(height_value) not in (int, str):
+                raise ValueError('교량 지면 높이는 정수여야 합니다.')
+            current_ground_height = int(height_value)
             if current_cell_index in (0, len(current_bridge_cells) - 1):
                 if abs(current_ground_height - current_bridge_record.elevation) > 1:
                     raise ValueError('교량 진입점과 상판의 높이 차이는 1 이하여야 합니다.')

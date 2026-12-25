@@ -23,7 +23,7 @@ from asset_service.content_map_documents import (
 )
 from asset_service.terrain_effects import validate_terrain_effect_records
 from asset_service.terrain_ambient import validate_terrain_ambient_tint
-from asset_service.terrain_bridges import TerrainBridgeDefinition, validate_bridge_geometry
+from asset_service.terrain_bridges import validate_map_bridges
 
 MAP_RECEIPT_MISSING = 'not_found'
 MAP_RECEIPT_MISMATCH = 'mismatch'
@@ -65,17 +65,7 @@ def validate_map_field_changes(
         current_optional_fields.add('groundOverrides')
     if current_document_path.startswith(TERRAIN_DOCUMENT_PREFIX):
         current_optional_fields.update({'bridges', 'terrainEffects', 'ambientTint'})
-        if 'bridges' in current_document_record['data']:
-            current_bridge_records = [
-                TerrainBridgeDefinition.model_validate(current_bridge_value)
-                for current_bridge_value in current_document_record['data']['bridges']
-            ]
-            validate_bridge_geometry(
-                current_bridge_records,
-                current_document_record['data']['elevations'],
-                current_document_record['data']['columns'],
-                current_document_record['data']['rows'],
-            )
+        validate_map_bridges(current_document_record['data'])
     changed_field_names = set(current_document_record['data']) ^ set(current_before_record['data'])
     if (
         current_document_record['managementId'] != current_old_record['management_id']
