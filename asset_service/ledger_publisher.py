@@ -3,6 +3,7 @@
 from contextlib import contextmanager
 import ctypes
 from copy import deepcopy
+from database.migrate import ASSET_STAGE_VARIABLE, ASSET_DEVELOPMENT_STAGE
 from asset_service.registrations import (
     TABLE,
     attach_sections,
@@ -65,7 +66,7 @@ def lock_published_manifest(connection, repository_root, *, conflict_message):
 
 
 def dev_ledger_enabled():
-    return os.environ.get('ASSET_DB_STAGE') == 'dev'
+    return os.environ.get(ASSET_STAGE_VARIABLE) == ASSET_DEVELOPMENT_STAGE
 
 
 class LedgerPublicationConflict(ValueError):

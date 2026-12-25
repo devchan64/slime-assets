@@ -17,7 +17,12 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from database.migrate import read_asset_database_secret
+from database.migrate import (
+    ASSET_STAGE_VARIABLE,
+    ASSET_LOCAL_STAGE as LOCAL_ASSET_STAGE,
+    ASSET_DEVELOPMENT_STAGE as DEVELOPMENT_ASSET_STAGE,
+    read_asset_database_secret,
+)
 from asset_service.connection import open_asset_service_connection, validate_asset_runtime_connection
 from asset_service.content_asset_contracts import BillboardSaveRequest
 from asset_service.content_asset_queries import (
@@ -60,12 +65,9 @@ from asset_service.content_asset_retirement import (
     retire_content_asset_record,
 )
 
-ASSET_STAGE_VARIABLE = 'ASSET_DB_STAGE'
 ASSET_AUTH_VARIABLE = 'ASSET_SERVICE_AUTH_MODE'
 ASSET_SECRET_VARIABLE = 'SLIME_CONTENT_SERVICE_SECRET_FILE'
 ASSET_HOSTS_VARIABLE = 'ASSET_SERVICE_ALLOWED_HOSTS'
-LOCAL_ASSET_STAGE = 'local'
-DEVELOPMENT_ASSET_STAGE = 'dev'
 TOKEN_AUTH_MODE = 'token'
 LOOPBACK_AUTH_MODE = 'local-loopback'
 READ_ONLY_TRANSACTION = 'SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY'
@@ -158,7 +160,8 @@ def create_asset_service(current_connection_factory=None, current_ledger_root=No
 
     @asynccontextmanager
     async def manage_asset_service_lifetime(current_service_application):
-        if os.environ.get(ASSET_STAGE_VARIABLE, LOCAL_ASSET_STAGE) not in (
+        current_stage_name = os.environ.get(ASSET_STAGE_VARIABLE, LOCAL_ASSET_STAGE)
+        if current_stage_name not in (
             LOCAL_ASSET_STAGE,
             DEVELOPMENT_ASSET_STAGE,
         ):
@@ -166,10 +169,7 @@ def create_asset_service(current_connection_factory=None, current_ledger_root=No
         current_auth_mode = os.environ.get(ASSET_AUTH_VARIABLE, TOKEN_AUTH_MODE)
         if current_auth_mode not in (TOKEN_AUTH_MODE, LOOPBACK_AUTH_MODE):
             raise ValueError('지원하지 않는 에셋 인증 모드입니다.')
-        if (
-            current_auth_mode == LOOPBACK_AUTH_MODE
-            and os.environ.get(ASSET_STAGE_VARIABLE, LOCAL_ASSET_STAGE) != LOCAL_ASSET_STAGE
-        ):
+        if current_auth_mode == LOOPBACK_AUTH_MODE and current_stage_name != LOCAL_ASSET_STAGE:
             raise ValueError('토큰 없는 실행은 local 개발 환경만 허용합니다.')
         current_service_application.state.current_auth_mode = current_auth_mode
         if current_auth_mode == TOKEN_AUTH_MODE:

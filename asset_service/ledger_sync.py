@@ -9,6 +9,7 @@ from uuid import uuid4
 
 from psycopg import sql
 from psycopg.types.json import Jsonb
+from database.migrate import ASSET_STAGE_VARIABLE, ASSET_LOCAL_STAGE
 from asset_service.connection import open_asset_service_connection
 from asset_service.content_asset_contracts import BILLBOARD_PROPERTY_COLUMN_NAMES, BillboardPropertyValues
 from asset_service.content_asset_store import ContentRevisionConflict
@@ -452,7 +453,7 @@ def run_local_ledger_sync():
         '--status', action='store_true', help='자동 출력 대기 상태와 Git 기준을 확인한다.'
     )
     current_argument_values = current_argument_parser.parse_args()
-    if os.environ.get('ASSET_DB_STAGE', 'local') != 'local':
+    if os.environ.get(ASSET_STAGE_VARIABLE, ASSET_LOCAL_STAGE) != ASSET_LOCAL_STAGE:
         raise ValueError('원장 시작 동기화는 local 단계 전용입니다.')
     from asset_service.ledger_startup import synchronize_table_startup
 

@@ -1,4 +1,5 @@
 """등록 정보의 정규화와 편집 충돌 검사를 한 트랜잭션에서 수행한다."""
+from database.migrate import ASSET_STAGE_VARIABLE, ASSET_LOCAL_STAGE, ASSET_LOCAL_HOST, ASSET_HOST_VARIABLE
 from asset_service.registrations import (
     EFFECT_ASSET_TABLE, IMAGE_VERSION_TABLE, MAP_DOCUMENT_TABLE, SPRITE_PROFILE_TABLE, SPRITE_SHEET_TABLE,
     TABLE, expand_entries, split_entries, validate_entries,
@@ -129,7 +130,10 @@ def save_local_changes():
     if Path.cwd() != root:
         raise ValueError('에셋 서비스 작업 경로 오류')
     load_dotenv(root / '.local/asset-service.env')
-    if os.environ.get('ASSET_DB_STAGE','local') != 'local' or os.environ.get('ASSET_DB_HOST') != '127.0.0.1':
+    if (
+        os.environ.get(ASSET_STAGE_VARIABLE, ASSET_LOCAL_STAGE) != ASSET_LOCAL_STAGE
+        or os.environ.get(ASSET_HOST_VARIABLE) != ASSET_LOCAL_HOST
+    ):
         raise ValueError('로컬 등록 DB 연결을 확인하세요.')
     try:
         changes = json.load(sys.stdin)
