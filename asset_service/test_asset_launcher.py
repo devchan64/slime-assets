@@ -22,7 +22,7 @@ class AssetLauncherTests(TestCase):
                 '  scripts.check_asset_settings) exit 0 ;;\n'
                 '  scripts.probe_asset_server) echo PROBED; exit "$PROBE_STATUS" ;;\n'
                 'esac\n'
-                'if [[ "$4" == --identify ]]; then echo 123; exit 0; fi\n'
+                'if [[ "$4" == --identify ]]; then echo IDENTIFIED >&2; echo 123; exit 0; fi\n'
                 'echo UNEXPECTED_CALL; exit 99\n'
             )
             mock_python_path.chmod(0o700)
@@ -47,4 +47,14 @@ class AssetLauncherTests(TestCase):
                 self.assertEqual(current_start_result.returncode, 2, current_start_result)
                 self.assertIn('127.0.0.1:25432', current_start_result.stdout)
                 self.assertNotIn('PROBED', current_start_result.stdout)
+                self.assertNotIn('UNEXPECTED_CALL', current_start_result.stdout)
+
+    def test_unknown_listener_stops_before_process_lookup(self) -> None:
+        for current_probe_status, expected_exit_code in ((11, 1), (10, 0)):
+            with self.subTest(probe=current_probe_status):
+                current_start_result = self.run_isolated_launcher(
+                    'service', 'start', listener_probe_status=current_probe_status
+                )
+                self.assertEqual(current_start_result.returncode, expected_exit_code, current_start_result)
+                self.assertEqual('IDENTIFIED' in current_start_result.stdout, current_probe_status == 10)
                 self.assertNotIn('UNEXPECTED_CALL', current_start_result.stdout)

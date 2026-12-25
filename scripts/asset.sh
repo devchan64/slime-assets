@@ -286,17 +286,14 @@ if ! "$current_check_only"; then
             emit_asset_server_trace error '같은 포트의 에셋 서버가 시작 중입니다. 잠시 후 다시 확인하세요.'
             exit 1
         fi ;;
-        10|11)
-            current_keep_status=0
-            if (( current_port_probe_status == 11 )); then
-                current_keep_status=1
-                emit_asset_server_trace warning "포트 $ASSET_API_LISTEN_PORT 상태 API 확인 실패. 인증 설정과 서버 로그를 확인하세요."
-            else
-                emit_asset_server_trace ready "에셋 서버가 이미 실행 중입니다: http://127.0.0.1:$ASSET_API_LISTEN_PORT"
-            fi
+        11)
+            emit_asset_server_trace error "포트 $ASSET_API_LISTEN_PORT 상태 API 확인 실패. 인증 설정과 서버 로그를 확인하세요."
+            exit 1 ;;
+        10)
+            emit_asset_server_trace ready "에셋 서버가 이미 실행 중입니다: http://127.0.0.1:$ASSET_API_LISTEN_PORT"
             if ! current_listener_pid=$("$ASSET_PYTHON_EXECUTABLE" scripts/stop_asset_server.py "$ASSET_API_LISTEN_PORT" "$ASSET_SCRIPT_ROOT" --identify); then
                 emit_asset_server_trace warning '이 저장소의 서버로 확인되지 않아 종료하지 않습니다.'
-                exit "$current_keep_status"
+                exit 0
             fi
             if [[ -t 0 ]]; then
                 printf '기존 에셋 서버(PID %s)를 종료하고 다시 시작하시겠습니까? [y/N] ' "$current_listener_pid"
@@ -309,11 +306,11 @@ if ! "$current_check_only"; then
                     fi
                     emit_asset_server_trace start '기존 서버 종료 완료. 새 서버의 시작 검사를 진행합니다.'
                 else
-                    exit "$current_keep_status"
+                    exit 0
                 fi
             else
                 emit_asset_server_trace info '대화형 터미널에서 다시 실행하면 기존 서버 재시작을 선택할 수 있습니다.'
-                exit "$current_keep_status"
+                exit 0
             fi
             ;;
         *) emit_asset_server_trace error "포트 $ASSET_API_LISTEN_PORT 사용 중이거나 기존 에셋 서버를 확인할 수 없습니다. 점유 프로세스와 인증 설정을 확인하세요."; exit 1 ;;
