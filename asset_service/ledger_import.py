@@ -11,6 +11,7 @@ from psycopg.types.json import Jsonb
 
 from asset_service.content_asset_seed import ContentImageSeed
 from asset_service.registrations import (
+    SPRITE_METADATA_PREFIXES,
     RETIRED_REGISTRATION_STATUS,
     IMAGE_VERSION_TABLE,
     TABLE,
@@ -177,11 +178,6 @@ def retired_sprite_images(tables):
 ORIGINAL_BILLBOARD_VERSION = 'v1'
 LEGACY_BILLBOARD_VERSION = 'v2'
 BILLBOARD_SOURCE_DIRECTORY = 'assets/billboards/'
-SPRITE_METADATA_PREFIXES = (
-    'assets/characters/',
-    'assets/sprites/monsters/registered/',
-    'assets/sprites/monsters/standing-v1/',
-)
 PNG_FILE_SIGNATURE = b'\x89PNG\r\n\x1a\n'
 PNG_DIMENSION_HEADER_SIZE = 24
 

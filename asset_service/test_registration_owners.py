@@ -54,3 +54,18 @@ class SharedOwnerTests(unittest.TestCase):
             attach_sections(None, descriptors, files, {})
         self.assertEqual(descriptors, before)
         self.assertEqual(files, {path: b'body'})
+
+
+class SheetActorTests(unittest.TestCase):
+    def test_sheet_owner_uses_directory_except_legacy_standing_layout(self):
+        from asset_service.registrations import sheet_actor_id
+
+        for path, animation, expected in (
+            ('assets/characters/garam/animations/idle/sheet.animation.json', 'character.default.idle', 'garam'),
+            ('assets/sprites/monsters/registered/guard/ready/sheet.animation.json', 'monster.guard.ready', 'guard'),
+            ('assets/sprites/monsters/standing-v1/down-left-v1/a.animation.json', 'monster.slime.idle', 'slime'),
+        ):
+            with self.subTest(path=path):
+                self.assertEqual(sheet_actor_id(path, animation), expected)
+        with self.assertRaisesRegex(ValueError, '소유자 경로'):
+            sheet_actor_id('assets/sprites/monsters/registered/sheet.animation.json', 'monster.guard.ready')

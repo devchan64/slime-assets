@@ -8,7 +8,7 @@ import re
 from textwrap import indent
 
 from psycopg import sql
-from asset_service.registrations import CATALOG, TABLE, split_file, read_rows
+from asset_service.registrations import CATALOG, TABLE, split_file, read_rows, sheet_actor_id
 from asset_service.map_ledger import MAP_FILE_PATTERN, MAP_TABLE_NAMES, decode_map_files, encode_map_files
 from asset_service.ledger_yaml import (
     LEDGER_MANIFEST_NAME,
@@ -304,15 +304,9 @@ def build_actor_files(current_table_records, *, owners=None):
     current_sheet_files = {}
     current_image_files = {}
     for current_sheet_key, current_sheet_row in current_table_records['sprite_sheet_versions'].items():
-        current_path_parts = current_sheet_row[4].split('/')
-        if current_path_parts[:2] == ['assets', 'characters']:
-            current_actor_id = current_path_parts[2]
-        elif current_path_parts[:4] == ['assets', 'sprites', 'monsters', 'standing-v1']:
-            current_actor_id = current_sheet_row[0].removeprefix('monster.').removesuffix('.idle')
-        elif current_path_parts[:4] == ['assets', 'sprites', 'monsters', 'registered']:
-            current_actor_id = current_path_parts[4]
-        else:
-            raise ValueError('시트 소유자 경로 오류')
+        current_actor_id = sheet_actor_id(current_sheet_row[4], current_sheet_row[0])
+        if current_actor_id not in current_owner_files:
+            raise ValueError('시트 소유자 프로필 누락 ' + current_actor_id)
         current_file_name = current_owner_files[current_actor_id]
         current_sheet_files[current_sheet_key] = current_file_name
         current_image_key = tuple(current_sheet_row[2:4])

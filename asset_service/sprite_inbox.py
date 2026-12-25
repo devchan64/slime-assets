@@ -33,6 +33,10 @@ from asset_service.table_ledger import (
 from dataclasses import dataclass
 from asset_service.registrations import (
     ANIMATION_DOCUMENT_SUFFIX,
+    CHARACTER_ASSET_PREFIX,
+    REGISTERED_MONSTER_PREFIX,
+    SPRITE_METADATA_PREFIXES,
+    sheet_actor_id,
     SPRITE_PROFILE_TABLE,
     SPRITE_SHEET_TABLE,
     PLAYER_PROFILE_IDENTIFIER,
@@ -45,9 +49,6 @@ from asset_service.registrations import (
 FACE_ENEMY_LEFT = 'faceEnemyLeft'
 RECONFIRM_COMPANION = 'reconfirmCompanion'
 PREVIOUS_SOURCE_HASH = 'beforeSource'
-CHARACTER_ASSET_PREFIX = 'assets/characters/'
-REGISTERED_MONSTER_PREFIX = 'assets/sprites/monsters/registered/'
-STANDING_MONSTER_PREFIX = 'assets/sprites/monsters/standing-v1/'
 EDIT_OPTION_PREFIXES = {
     FACE_ENEMY_LEFT: REGISTERED_MONSTER_PREFIX,
     RECONFIRM_COMPANION: CHARACTER_ASSET_PREFIX,
@@ -108,9 +109,7 @@ def validate_sprite_delivery_record(record):
     path = record['metadata']
     if (
         not isinstance(path, str)
-        or not path.startswith(
-            (CHARACTER_ASSET_PREFIX, REGISTERED_MONSTER_PREFIX, STANDING_MONSTER_PREFIX, EFFECT_SPRITE_PREFIX)
-        )
+        or not path.startswith((*SPRITE_METADATA_PREFIXES, EFFECT_SPRITE_PREFIX))
         or not path.endswith(ANIMATION_DOCUMENT_SUFFIX)
     ):
         raise ValueError('편집 시트 경로 오류')
@@ -396,7 +395,9 @@ def prepare_companion_binding(sprite_binding_edit):
 
 
 def prepare_monster_binding(sprite_binding_edit):
-    current_actor_id = sprite_binding_edit.current_metadata_path.split('/')[4]
+    current_actor_id = sheet_actor_id(
+        sprite_binding_edit.current_metadata_path, sprite_binding_edit.current_sheet_key[0]
+    )
     (current_clip_record,) = sprite_binding_edit.current_sheet_data['clips']
     current_action_name = current_clip_record['action']
     current_actor_context = (

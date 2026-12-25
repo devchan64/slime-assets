@@ -31,6 +31,10 @@ STORY_ASSET_CATEGORY = 'story'
 CHARACTER_ASSET_CATEGORY = 'characters'
 MONSTER_SPRITE_PREFIX = 'assets/sprites/monsters/'
 MONSTER_STANDING_DIRECTORY = 'standing-v1'
+CHARACTER_ASSET_PREFIX = f'assets/{CHARACTER_ASSET_CATEGORY}/'
+REGISTERED_MONSTER_PREFIX = MONSTER_SPRITE_PREFIX + 'registered/'
+STANDING_MONSTER_PREFIX = MONSTER_SPRITE_PREFIX + MONSTER_STANDING_DIRECTORY + '/'
+SPRITE_METADATA_PREFIXES = (CHARACTER_ASSET_PREFIX, REGISTERED_MONSTER_PREFIX, STANDING_MONSTER_PREFIX)
 MONSTER_IDLE_SEPARATOR = '-idle-'
 EFFECT_SPRITE_PREFIX = 'assets/sprites/effects/'
 EFFECT_LEDGER_PATH = 'effect_assets.yaml'
@@ -69,6 +73,18 @@ NUMBERED_ART_PREFIX = 'ms-art-'
 NUMBERED_STORY_ART = re.compile(r'image\.backend\.story\.ms-art-([0-9]{4})')
 EPISODE_ART_VERSION = re.compile(r'main|v[1-9][0-9]*')
 NUMBERED_ART_VERSION = re.compile(r'v[1-9][0-9]*')
+
+
+def sheet_actor_id(metadata_path: str, animation_id: str) -> str:
+    """기존 대기 시트는 방향 폴더에 있으므로 애니메이션 ID에서 소유자를 찾는다."""
+    if metadata_path.startswith(STANDING_MONSTER_PREFIX):
+        return animation_id.removeprefix('monster.').removesuffix('.idle')
+    for prefix in (CHARACTER_ASSET_PREFIX, REGISTERED_MONSTER_PREFIX):
+        if metadata_path.startswith(prefix):
+            actor_id, _, filename = metadata_path.removeprefix(prefix).partition('/')
+            if actor_id and filename:
+                return actor_id
+    raise ValueError('시트 소유자 경로 오류 ' + metadata_path)
 
 
 def story_catalog_owner(story_management_id):
