@@ -86,6 +86,23 @@ class LedgerStartupSyncTests(unittest.TestCase):
         with current_test_case.assertRaisesRegex(ContentRevisionConflict, '미반영'):
             current_test_case.execute_startup_sync()
 
+    def test_effect_sync_preserves_animation_and_rejects_path_change(self):
+        effect = self.current_seed_bundle['effects'][0]
+        effect.update(animation='assets/sprites/effects/test.animation.json', animationData={'fps': 6})
+        self.execute_startup_sync()
+        effect.pop('animationData')
+        effect['name'] = '새 이름'
+        self.assertEqual(self.execute_startup_sync()['changes'], ['effect:test-effect'])
+        self.assertNotIn('animationData', effect)
+        self.assertEqual(self.execute_startup_sync()['changes'], [])
+        effect['animation'] = 'assets/sprites/effects/other.animation.json'
+        with self.assertRaisesRegex(ValueError, '애니메이션'):
+            self.execute_startup_sync()
+        with self.open_runtime_connection() as connection:
+            row = connection.execute('SELECT document FROM content.effect_assets').fetchone()
+            self.assertEqual(row['document']['animationData'], {'fps': 6})
+            self.assertEqual(row['document']['name'], '새 이름')
+
     def test_invalid_effect_rolls_back_prior_updates(current_test_case):
         current_test_case.execute_startup_sync()
         current_modified_bundle = deepcopy(current_test_case.current_seed_bundle)

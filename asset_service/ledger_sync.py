@@ -14,7 +14,12 @@ from asset_service.local_asset_paths import SPRITE_DELIVERY_PATH
 from asset_service.connection import open_asset_service_connection
 from asset_service.content_asset_contracts import BILLBOARD_PROPERTY_COLUMN_NAMES, BillboardPropertyValues
 from asset_service.content_asset_store import ContentRevisionConflict
-from asset_service.content_effect_assets import seed_effect_asset_records, hash_effect_asset_document
+from asset_service.content_effect_assets import (
+    hash_effect_asset_document,
+    index_effect_records,
+    insert_effect_record,
+    read_existing_effects,
+)
 from asset_service.content_map_documents import (
     validate_map_identifiers,
     delete_map_document_records,
@@ -320,6 +325,34 @@ def retire_unlisted_billboards(current_database_connection, current_billboard_bu
     return current_change_records
 
 
+def preserve_effect_animation(document, previous):
+    """원장 동기화는 같은 경로의 DB 애니메이션을 유지하고 경로 교체는 전용 편집에 맡긴다."""
+    if 'animationData' not in previous:
+        return document
+    if not previous.get('animation') or previous['animation'] != document.get('animation'):
+        raise ValueError('이펙트 원장에서 애니메이션을 먼저 갱신하세요.')
+    return dict(document, animationData=previous['animationData'])
+
+
+def synchronize_effect_documents(connection, effects):
+    existing = read_existing_effects(connection, effects.keys())
+    changes = []
+    for identifier, document in effects.items():
+        if identifier in existing:
+            previous = existing[identifier]
+            document = preserve_effect_animation(document, previous)
+            if previous == document:
+                continue
+            connection.execute(
+                'UPDATE content.effect_assets SET document=%s WHERE asset_id=%s',
+                (Jsonb(document), identifier),
+            )
+        else:
+            insert_effect_record(connection, document)
+        changes.append(EFFECT_CHANGE_PREFIX + identifier)
+    return changes
+
+
 def synchronize_buildings_and_effects(current_database_connection, current_seed_bundle):
     current_change_records = []
     current_building_records = current_seed_bundle['maps']['buildingProperties']
@@ -337,33 +370,11 @@ def synchronize_buildings_and_effects(current_database_connection, current_seed_
             ('asset_id',),
         ):
             current_change_records.append(BUILDING_CHANGE_PREFIX + current_asset_identifier)
-    current_effect_records = current_seed_bundle['effects']
-    current_effect_identifiers = [
-        current_effect_record['id'] for current_effect_record in current_effect_records
-    ]
-    if len(set(current_effect_identifiers)) != len(current_effect_identifiers):
-        raise ValueError('이펙트 ID 중복')
-    for current_effect_record in current_effect_records:
-        current_asset_identifier = current_effect_record['id']
-        current_existing_effect = current_database_connection.execute(
-            'SELECT document FROM content.effect_assets WHERE asset_id=%s', (current_asset_identifier,)
-        ).fetchone()
-        if current_existing_effect and 'animationData' in current_existing_effect['document']:
-            if current_existing_effect['document']['animation'] != current_effect_record.get('animation'):
-                raise ValueError('이펙트 원장에서 애니메이션을 먼저 갱신하세요.')
-            current_effect_record = dict(
-                current_effect_record, animationData=current_existing_effect['document']['animationData']
-            )
-        if current_existing_effect and current_existing_effect['document'] != current_effect_record:
-            current_database_connection.execute(
-                'DELETE FROM content.effect_assets WHERE asset_id=%s', (current_asset_identifier,)
-            )
-        seed_effect_asset_records(current_database_connection, [current_effect_record])
-        if not current_existing_effect or current_existing_effect['document'] != current_effect_record:
-            current_change_records.append(EFFECT_CHANGE_PREFIX + current_asset_identifier)
+    effects = index_effect_records(current_seed_bundle['effects'])
+    current_change_records.extend(synchronize_effect_documents(current_database_connection, effects))
     for current_table_name, current_expected_identifiers in (
         ('building_properties', set(current_building_records)),
-        ('effect_assets', set(current_effect_identifiers)),
+        ('effect_assets', effects.keys()),
     ):
         for current_existing_record in current_database_connection.execute(
             sql.SQL('SELECT asset_id FROM content.{}').format(sql.Identifier(current_table_name))
