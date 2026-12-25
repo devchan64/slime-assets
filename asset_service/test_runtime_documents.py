@@ -3,6 +3,7 @@
 import unittest
 from unittest.mock import Mock, patch
 
+from asset_service import content_building_lifecycle as buildings
 from asset_service import content_runtime_documents as runtime
 
 
@@ -46,3 +47,25 @@ class ReviewBundleTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '맵 ID'):
             runtime.read_review_document_bundle(connection, '../private')
         connection.execute.assert_not_called()
+
+    def test_invalid_city_index_stops_review_and_retirement(self):
+        for index in (
+            None,
+            {},
+            {'data': {'includes': []}},
+            *(
+                {'data': {'includes': {'layouts': layouts}}}
+                for layouts in ('town', [None], {'../town': 'town.yaml'})
+            ),
+        ):
+            connection = Mock()
+            with (
+                self.subTest(index=index),
+                patch.object(buildings, 'read_map_document_records', return_value=index),
+                patch.object(runtime, 'read_runtime_map_document', return_value=index),
+            ):
+                with self.assertRaisesRegex(ValueError, '도시 맵 목록'):
+                    runtime.read_review_document_bundle(connection, 'town')
+                with self.assertRaisesRegex(ValueError, '도시 맵 목록'):
+                    buildings.ensure_building_is_unused(connection, 'town-house-v1')
+                connection.execute.assert_not_called()

@@ -15,6 +15,7 @@ from asset_service.content_map_documents import (
     FIELD_WAYPOINT_DIRECTORY,
     SHARED_PROPERTY_DOCUMENT,
     TERRAIN_CODE_DOCUMENT,
+    city_layout_identifiers,
     read_map_document_records,
 )
 
@@ -57,7 +58,7 @@ OUTDOOR_REVIEW_PREFIXES = (
 def selected_review_paths(map_identifier, city_index):
     filename = f'{map_identifier}.yaml'
     paths = [f'{MAP_NAME_DIRECTORY}/{filename}']
-    if map_identifier in city_index['includes']['layouts']:
+    if map_identifier in city_layout_identifiers(city_index):
         return paths + [CITY_LAYOUT_PREFIX + filename]
     return paths + [prefix + filename for prefix in OUTDOOR_REVIEW_PREFIXES] + [TERRAIN_CODE_DOCUMENT]
 
@@ -71,7 +72,7 @@ def read_review_document_bundle(current_database_connection, current_map_identif
     }
     paths = []
     if current_map_identifier is not None:
-        paths = selected_review_paths(current_map_identifier, documents[CITY_LAYOUT_INDEX]['data'])
+        paths = selected_review_paths(current_map_identifier, documents[CITY_LAYOUT_INDEX])
 
     name_records = current_database_connection.execute(
         'SELECT document_path FROM content.map_documents '

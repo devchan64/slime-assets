@@ -12,6 +12,7 @@ from asset_service.content_building_properties import decode_building_property_r
 from asset_service.content_map_documents import (
     CITY_LAYOUT_INDEX,
     CITY_LAYOUT_PREFIX,
+    city_layout_identifiers,
     read_map_document_records,
 )
 
@@ -61,14 +62,8 @@ def validate_building_lifecycle_request(
 
 
 def ensure_building_is_unused(current_database_connection, current_asset_identifier):
-    current_city_index = read_map_document_records(current_database_connection, CITY_LAYOUT_INDEX)['data']
-    current_city_identifiers = current_city_index['includes']['layouts']
-    if not isinstance(current_city_identifiers, (dict, list)) or any(
-        not isinstance(current_map_identifier, str)
-        or not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,95}', current_map_identifier)
-        for current_map_identifier in current_city_identifiers
-    ):
-        raise ValueError('도시 맵 목록 형식 오류')
+    current_city_index = read_map_document_records(current_database_connection, CITY_LAYOUT_INDEX)
+    current_city_identifiers = city_layout_identifiers(current_city_index)
     current_usage_records = [
         current_record['document_path']
         for current_record in current_database_connection.execute(

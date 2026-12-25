@@ -213,6 +213,19 @@ def validate_battlefield_registered_objects(current_document_record, current_reg
         raise ValueError('장애물 표시가 없는 전투필드 차단 칸이 있습니다.')
 
 
+def city_layout_identifiers(index_document) -> tuple[str, ...]:
+    """현행 파일명 사전과 이전 ID 목록을 모두 읽고 색인 손상을 빈 도시 목록과 구분한다."""
+    data = index_document.get('data') if isinstance(index_document, dict) else None
+    includes = data.get('includes') if isinstance(data, dict) else None
+    layouts = includes.get('layouts') if isinstance(includes, dict) else None
+    if not isinstance(layouts, (dict, list)) or any(
+        not isinstance(identifier, str) or not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,95}', identifier)
+        for identifier in layouts
+    ):
+        raise ValueError('도시 맵 목록 형식 오류')
+    return tuple(layouts)
+
+
 def validate_public_map_path(current_document_path):
     if not isinstance(current_document_path, str) or not current_document_path:
         raise ValueError('맵 문서 경로는 문자열이어야 합니다.')
