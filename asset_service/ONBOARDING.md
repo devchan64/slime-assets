@@ -9,6 +9,7 @@
 | 조건 | 처리 | 실패·재시도 기준 |
 |---|---|---|
 | Git과 DB에 원장 이력이 없고 파일 원장과 발행 대기도 없음 | 함수가 `None`을 반환하면 기존 시드 경로인 `synchronize_ledger_bundle` 실행 | 맵 배치 변경 후 빌보드 폐기 가능 여부와 전투필드를 검증한다. 최종 원본 확인에 실패하면 호출자가 전체 트랜잭션을 롤백한다. |
+| Git과 DB에 발행 이력이 없고 원장 디렉터리가 없지만 DB에 발행 대기가 남음 | `pending` 반환 | 기존 시드 적재를 건너뛴다. DB 대기 항목과 발행 로그를 확인한다. |
 | 기존 테이블 원장이 사라짐 | 삭제 충돌로 중단 | Git 기준과 로컬 작업을 확인한 뒤 복구한다. 기존 시드로 자동 대체하지 않는다. |
 | 발행 대기와 전환 기록이 일치함 | `recovering` 반환 | 다음 발행에서 전환 기록과 DB 기준을 대조한다. |
 | DB 발행 해시와 일치하는 미커밋 자동 출력 | `localOutput` 반환 | 로컬 출력을 유지한다. 검사 모드에서는 원본까지 확인한다. |
@@ -16,12 +17,20 @@
 
 `dev check`만으로 대기 중인 발행이 완료되지는 않는다. [워커](ledger_worker.py)는 등록 잠금 안에서 시트를 접수한 뒤 [테이블 발행](ledger_publisher.py)을 시도한다. 시트 접수가 먼저 커밋될 수 있으므로 발행이 중단되면 [복원과 충돌 처리](README.md#복원과-충돌-처리)에 따라 대기 상태부터 확인한다.
 
+## 시작 전 오류를 구분하는 순서
+
+1. [실행기 설정 검사](../scripts/check_asset_settings.py)는 DB 연결 전에 로컬 실행 조건과 비밀 파일, 인증 모드, 전달 포트와 API 포트를 확인한다. 설정을 수정한 뒤 `./scripts/asset.sh dev check`로 다시 확인한다. 이 검사는 서버를 띄우거나 게이트웨이 응답을 확인하지 않는다.
+2. 시작 시 포트가 점유된 경우 상태 조회가 실패해도 빈 포트로 간주하지 않는다. 설정과 서버 로그를 확인한다. 상태 응답만으로 종료 대상을 결정하지 않는다.
+3. 시작 후 전달 상태가 `retry`라면 [소비 파일 전달 워커](README.md#소비-파일-전달-워커)를 확인한다. 공용 속성이나 배치 변경 후 [빌보드 검증](../assets/billboards/README.md#갱신검증)을 진행한다.
+
 ## 수정할 코드와 선별 검사
 
 아래 검사 이름은 저장소 루트에서 `python -m unittest asset_service.<검사 이름> -v`로 실행한다. DB 표시가 있는 검사는 반드시 [격리 통합 검사](../database/README.md#격리-통합-검사) 환경에서 실행한다. 테스트는 스키마와 권한 그룹을 초기화한다.
 
 | 작업 | 먼저 읽을 코드 | 검사 이름 | DB |
 |---|---|---|---|
+| API 경로 누락과 중복 | [지원 경로](README.md#현재-지원하는-기존-경로) | `test_api_documentation` | 불필요 |
+| 사전 검사와 기동 조건 일치 | [설정 검사](../scripts/check_asset_settings.py) | `test_preflight_settings` | 불필요 |
 | 포트 점유와 인증 실패 구분 | [포트 확인](../scripts/probe_asset_server.py), [서버 식별](../scripts/stop_asset_server.py) | `test_startup_guards` | 불필요 |
 | 동료 프로필과 시트 연결 | [접수와 바인딩](sprite_inbox.py) | `test_companion_sprite_delivery` | 불필요 |
 | 등록 경로와 이미지 원본 | [등록부 조합](registrations.py), [무결성](registration_integrity.py) | `test_registration_reader` | 불필요 |

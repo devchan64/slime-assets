@@ -22,11 +22,18 @@
 
 ## 갱신·검증
 
-slime-workflow 루트에서 실행한다.
+두 저장소가 같은 상위 폴더에 있을 때 `slime-workflow` 루트에서 실행한다. 검수만 할 때는 아래 읽기 전용 명령을 사용한다.
 
 ```bash
-PYTHONPATH=. .venv-management/bin/python workflow/maintenance/sync_billboard_catalog.py --write
-PYTHONPATH=. .venv-management/bin/python workflow/maintenance/sync_billboard_catalog.py --check
+.venv/bin/python -m workflow.maintenance.sync_billboard_catalog --asset-root ../slime-assets --check
+```
+
+원본이나 해시가 잘못됐다면 [등록 변경 검증과 장애 복구](../../asset_service/README.md#등록-변경-검증과-장애-복구)에 따라 먼저 원본을 확인한다. 승인된 변경으로 파생 정보만 달라졌다면 다음 순서로 갱신하고 수동 설명이 보존됐는지 diff를 확인한다.
+
+```bash
+.venv/bin/python -m workflow.maintenance.sync_billboard_catalog --asset-root ../slime-assets --write
+.venv/bin/python -m workflow.maintenance.sync_billboard_catalog --asset-root ../slime-assets --check
+git -C ../slime-assets diff -- assets/billboards
 ```
 
 신규 등록·공용 크기 변경·맵 재배치 후 실행한다. 검증은 원본 이미지 존재·SHA-256, 중복 키·ID, 공용 속성 계약, 카탈로그 최신 여부를 검사한다. 미등록 속성은 명시적인 `설정 필요` 상태로 보존한다. 맵의 접지 충돌·이동 가능성과 최종 시각 검수는 별도로 수행한다.
