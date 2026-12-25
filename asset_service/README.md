@@ -153,7 +153,7 @@ dev에서 종료할 때 변경 순서를 판단할 수 없는 원장 파일은 �
 
 `scripts/asset.sh service start`의 기본 `local` 환경은 기존 동작을 유지한다. 개발용 자동 감지를 위해 로컬 인증이나 DB 설정을 바꾸지 않는다.
 
-`scripts/asset.sh dev setup`으로 007까지 마이그레이션한 뒤 `scripts/asset.sh dev check`로 검사하고 `scripts/asset.sh dev start`로 시작한다. 에셋 DB 전용 환경을 설정한 셸에서는 `python -m asset_service.ledger_sync --status`로 자동 출력 상태를 확인한다. 로컬 환경 파일을 사용하는 예시는 다음과 같다.
+`scripts/asset.sh dev setup`으로 저장소의 [전체 마이그레이션](../database/migrations)을 적용한 뒤 `scripts/asset.sh dev check`로 검사하고 `scripts/asset.sh dev start`로 시작한다. 에셋 DB 전용 환경을 설정한 셸에서는 `python -m asset_service.ledger_sync --status`로 자동 출력 상태를 확인한다. 로컬 환경 파일을 사용하는 예시는 다음과 같다.
 
 ```bash
 .local/venvs/asset-service/bin/python -m dotenv -f .local/asset-service.env run -- .local/venvs/asset-service/bin/python -m asset_service.ledger_sync --status
@@ -178,7 +178,7 @@ dev에서 종료할 때 변경 순서를 판단할 수 없는 원장 파일은 �
 
 - DB 없이 확인하려면 저장소 루트에서 `python3 -m asset_service.registrations .`를 실행한다. 출력은 메모리에서 조합하며 Git에 별도 저장하지 않는다.
 - 편집기는 `POST /internal/v1/content/registrations`에 매니페스트 SHA-256인 `manifest`와 변경 행의 `before`, `after` 배열을 보낸다. 스프라이트는 전달 기록의 `previousRegistrations`와 `registrations`로 이미지와 시트 두 행을 함께 처리한다.
-- DB 커밋 후 워커가 내용 해시가 달라진 소유자 파일과 매니페스트만 교체한다. 같은 입력이면 기존 파일을 유지한다. Git에는 변경한 원본·원장·매니페스트를 함께 반영한다. 빈 DB는 마이그레이션 008까지 적용한 후 커밋된 원장으로 복원한다.
+- DB 커밋 후 워커가 내용 해시가 달라진 소유자 파일과 매니페스트만 교체한다. 같은 입력이면 기존 파일을 유지한다. Git에는 변경한 원본·원장·매니페스트를 함께 반영한다. 빈 DB는 현재 저장소의 마이그레이션을 모두 적용한 후 커밋된 원장으로 복원한다.
 - 최초 이관 시 1,593건 중 폐기 171건을 보존했다. 푸른 숲 음원 교체 뒤 누락된 카탈로그 해시를 갱신하고 이전 값은 `source.previous_catalog_sha256`에 남겼다. 타일 두 건은 개인 경로를 제거하고 생성 식별자, 파일명과 원래 경로의 해시를 남겼다.
 
 ### 등록 변경 검증과 장애 복구

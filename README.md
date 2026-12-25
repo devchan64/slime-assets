@@ -76,7 +76,7 @@ python -m asset_service.actor_height guest_example 105 --new-companion '예시 �
 | `ledger/` | 캐릭터별 원장, 공용 테이블, 분류별 카탈로그와 매니페스트 |
 | `assets/maps/` | 도시 배치, 필드 타일, 이동 연결, 지형, 시작점과 이름 |
 | `assets/characters/`, `assets/sprites/` | 캐릭터, 몬스터, 효과와 재생 정보 |
-| `assets/tiles/`, `assets/buildings/`, `assets/billboards/` | 지형·건물 타일, 건물과 [빌보드](assets/billboards/README.md) |
+| `assets/tiles/`, `assets/buildings/`, `assets/billboards/` | 지형 타일, 건물 스프라이트와 [빌보드](assets/billboards/README.md) |
 | `assets/backgrounds/`, `assets/ui/`, `assets/story/` | 배경, 웹 UI, 초상화와 [스토리 삽화](assets/story/illustrations/README.md) |
 | `assets/audio/` | 배포용 음원과 [맵 BGM 목록](assets/audio/map-bgm.yaml) |
 
@@ -125,7 +125,7 @@ curl -fsS http://127.0.0.1:8791/internal/v1/content/status | python3 -c 'import 
 
 ## 타일과 음악
 
-건물 타일은 재질별 폴더에 두고 문·지붕·벽 용도는 파일명으로 구분한다. 마을별 적용은 소비자의 맵 설정에서 선택한다. 맵 배경 이미지는 반복 배치하는 지형 타일과 구분해 `assets/backgrounds/`에서 관리한다.
+건물은 `assets/buildings/`에 완성형 스프라이트로 등록한다. 벽·문·창문·지붕을 조립하는 건물 타일은 사용하지 않는다. 맵 배경 이미지는 반복 배치하는 지형 타일과 구분해 `assets/backgrounds/`에서 관리한다.
 
 신규 승인 음악은 `assets/audio/`에 배포용 320kbps MP3만 보관한다. 원장에 버전·출처·해시를 기록하고 생성 WAV는 워크플로우 생성 이력에 보존한다. `map-bgm.yaml`의 스키마 2는 맵별 `instrumental`·`vocal` 버전을 구분한다. 프론트엔드에서 해시를 검증해 MP3를 번들링하고 재생한다.
 
