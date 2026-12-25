@@ -39,6 +39,15 @@ class EnemyReadyDirectionTests(TestCase):
             patch('asset_service.sprite_inbox.read_public_table', side_effect=lambda db, name: old[name]),
             patch('asset_service.sprite_inbox.apply_table_changes') as apply,
         ):
+            clip = delivery[2]['clips'][0]
+            for target, field, value in (
+                (delivery[2], 'markers', [{'frameIndex': 0}]),
+                (clip, 'nextClipId', 'attack.down_left'),
+            ):
+                with self.subTest(field=field), patch.dict(target, {field: value}):
+                    with self.assertRaises(LedgerMergeConflict):
+                        apply_sprite_delivery(Mock(), delivery)
+                    apply.assert_not_called()
             apply_sprite_delivery(Mock(), delivery)
             tables = apply.call_args.args[2]
             self.assertEqual(tables['sprite_profiles'][('guard',)][3], 'down_left')

@@ -48,6 +48,10 @@ PREVIOUS_SOURCE_HASH = 'beforeSource'
 CHARACTER_ASSET_PREFIX = 'assets/characters/'
 REGISTERED_MONSTER_PREFIX = 'assets/sprites/monsters/registered/'
 STANDING_MONSTER_PREFIX = 'assets/sprites/monsters/standing-v1/'
+EDIT_OPTION_PREFIXES = {
+    FACE_ENEMY_LEFT: REGISTERED_MONSTER_PREFIX,
+    RECONFIRM_COMPANION: CHARACTER_ASSET_PREFIX,
+}
 SPRITE_ASSET_PREFIX = 'assets/sprites/'
 SPRITE_BINDING_TABLE = 'sprite_action_bindings'
 PLAYER_PROFILE_KIND = 'player'
@@ -120,9 +124,11 @@ def validate_sprite_delivery_record(record):
         raise ValueError('편집 시트 등록 목록 오류')
     if 'animationText' in record and not isinstance(record['animationText'], str):
         raise ValueError('편집 시트 애니메이션 본문 오류')
-    for option in (FACE_ENEMY_LEFT, RECONFIRM_COMPANION):
+    for option, prefix in EDIT_OPTION_PREFIXES.items():
         if option in record and not isinstance(record[option], bool):
             raise ValueError('편집 시트 옵션은 불리언이어야 합니다. ' + option)
+        if record.get(option) and (record['before'] is None or not path.startswith(prefix)):
+            raise ValueError('편집 시트 옵션 대상 오류 ' + option)
     if path.startswith(EFFECT_SPRITE_PREFIX):
         return
     if record['before'] is not None and not is_ledger_digest(record.get(PREVIOUS_SOURCE_HASH)):
@@ -444,6 +450,8 @@ def prepare_enemy_ready_mirror(edit: SpriteBindingEdit, bindings):
         or binding[5] != RIGHT_READY_CLIP
         or edit.current_sheet_key[0] != f'monster.{actor_id}.{READY_ACTION_NAME}'
         or clip['direction'] != LEFT_FACING_DIRECTION
+        or edit.current_sheet_data.get('markers')
+        or clip.get('nextClipId')
         or clip['clipId'] != LEFT_READY_CLIP
         or clip['action'] != READY_ACTION_NAME
         or any(key[0] == actor_id and key != binding_key for key in edit.current_bindings_table)

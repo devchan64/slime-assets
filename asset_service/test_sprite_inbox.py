@@ -146,12 +146,35 @@ class SpriteInboxTests(TestCase):
             self.assertEqual(self.marker.read_bytes(), replacement)
 
     def test_edit_requires_source_digest_and_boolean_options(self):
-        record = dict(self.delivery, metadata='assets/characters/test.animation.json',
-                      before='a' * 64, sourceMetadata={})
-        for change in ({}, {'beforeSource': None}, {'beforeSource': 'bad'},
-                       {'beforeSource': 'b' * 64, 'faceEnemyLeft': 'false'},
-                       {'beforeSource': 'b' * 64, 'reconfirmCompanion': 1}):
+        record = dict(
+            self.delivery,
+            metadata='assets/characters/test.animation.json',
+            before='a' * 64,
+            sourceMetadata={},
+        )
+        for change in (
+            {},
+            {'beforeSource': None},
+            {'beforeSource': 'bad'},
+            {'beforeSource': 'b' * 64, 'faceEnemyLeft': 'false'},
+            {'beforeSource': 'b' * 64, 'reconfirmCompanion': 1},
+        ):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 sprite_inbox.validate_sprite_delivery_record(record | change)
         sprite_inbox.validate_sprite_delivery_record(record | {'beforeSource': 'b' * 64})
         sprite_inbox.validate_sprite_delivery_record(record | {'before': None, 'beforeSource': None})
+
+    def test_edit_options_require_existing_sheet_of_matching_kind(self):
+        monster = 'assets/sprites/monsters/registered/guard/ready-v1/sheet.animation.json'
+        companion = 'assets/characters/mire/animations/idle/idle-v1.animation.json'
+        existing = dict(self.delivery, before='a' * 64, beforeSource='b' * 64, sourceMetadata={})
+        for option, path in (('faceEnemyLeft', monster), ('reconfirmCompanion', companion)):
+            valid = dict(existing, metadata=path, **{option: True})
+            sprite_inbox.validate_sprite_delivery_record(valid)
+            for change in (
+                {'before': None},
+                {'metadata': self.delivery['metadata']},
+                {'faceEnemyLeft': True, 'reconfirmCompanion': True},
+            ):
+                with self.subTest(option=option, change=change), self.assertRaises(ValueError):
+                    sprite_inbox.validate_sprite_delivery_record(valid | change)
