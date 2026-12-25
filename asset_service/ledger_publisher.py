@@ -34,6 +34,7 @@ from asset_service.table_ledger import (
     build_table_files,
     encode_ledger_value,
     hash_ledger_bytes,
+    is_ledger_digest,
     read_ledger_manifest,
     read_public_table,
     resolve_ledger_path,
@@ -41,6 +42,10 @@ from asset_service.table_ledger import (
 
 
 LEDGER_MANIFEST_PATH = ASSET_MANIFEST_PATH
+STAGED_TRANSITION_NAME = 'transition'
+RETRY_BASE = 'published'
+RETRY_BEFORE = 'beforeExchange'
+RETRY_AFTER = 'afterExchange'
 LOCK_PUBLISHED_HASH_QUERY = 'SELECT published_hash FROM content.ledger_sync_state WHERE singleton FOR UPDATE'
 SPRITE_BINDING_TABLE = 'sprite_action_bindings'
 SPRITE_SOURCE_TABLES = frozenset(
@@ -140,12 +145,30 @@ def exchange_ledger_directories(current_staging_root, current_ledger_root):
         raise OSError(current_error_number, os.strerror(current_error_number))
 
 
+def record_publication_transition(staging_directory, lock_directory, before, after, recovery_state):
+    """재시도 도중 중단되면 DB는 최초 세대에 남고 파일은 교환 전후 어느 쪽일 수도 있다."""
+    if recovery_state is None:
+        record = [before, after]
+    else:
+        record = {
+            RETRY_BASE: recovery_state['published_hash'],
+            RETRY_BEFORE: before,
+            RETRY_AFTER: after,
+        }
+    staged = staging_directory / STAGED_TRANSITION_NAME
+    write_ledger_bytes(staged, encode_ledger_value(record))
+    os.replace(staged, lock_directory / PUBLICATION_TRANSITION_FILE)
+    sync_ledger_directory(lock_directory)
+
+
 def publish_table_files(
     current_repository_root,
     current_lock_directory,
     previous_table_descriptors,
     updated_table_descriptors,
     updated_file_bytes,
+    *,
+    recovery_state=None,
 ):
     current_ledger_root = resolve_ledger_path(current_repository_root, 'ledger')
     previous_file_hashes = ledger_file_hashes(previous_table_descriptors)
@@ -170,17 +193,13 @@ def publish_table_files(
             if current_child_directory.is_dir():
                 sync_ledger_directory(current_child_directory)
         sync_ledger_directory(current_staging_root)
-        # 교환 후 DB 커밋 전에 종료되면 다음 실행이 이 전환만 복구할 수 있다.
-        current_transition_path = current_lock_directory / PUBLICATION_TRANSITION_FILE
-        current_staged_transition = Path(temporary_directory_name) / 'transition'
-        write_ledger_bytes(
-            current_staged_transition,
-            encode_ledger_value(
-                [previous_file_hashes.get(LEDGER_MANIFEST_NAME), updated_file_hashes[LEDGER_MANIFEST_NAME]]
-            ),
+        record_publication_transition(
+            Path(temporary_directory_name),
+            current_lock_directory,
+            previous_file_hashes.get(LEDGER_MANIFEST_NAME),
+            updated_file_hashes[LEDGER_MANIFEST_NAME],
+            recovery_state,
         )
-        os.replace(current_staged_transition, current_transition_path)
-        sync_ledger_directory(current_lock_directory)
         verify_ledger_tree(current_ledger_root, previous_file_hashes)
         exchange_ledger_directories(current_staging_root, current_ledger_root)
         try:
@@ -221,8 +240,17 @@ def matches_publication_transition(current_transition_path, published_manifest_h
     # 파일 교체 직후 중단된 경우에만 DB와 파일의 세대 차이를 허용한다. 순서가 반대면 다른 전환이다.
     if not current_transition_path.exists():
         return False
-    recorded_hash_pair = json.loads(current_transition_path.read_bytes())
-    return recorded_hash_pair == [published_manifest_hash, current_manifest_hash]
+    record = json.loads(current_transition_path.read_bytes())
+    if isinstance(record, list):
+        return record == [published_manifest_hash, current_manifest_hash]
+    if not isinstance(record, dict) or set(record) != {RETRY_BASE, RETRY_BEFORE, RETRY_AFTER}:
+        return False
+    if not all(is_ledger_digest(record[key]) for key in (RETRY_BEFORE, RETRY_AFTER)):
+        return False
+    return record[RETRY_BASE] == published_manifest_hash and current_manifest_hash in (
+        record[RETRY_BEFORE],
+        record[RETRY_AFTER],
+    )
 
 
 def publication_table_reader(connection):
@@ -316,11 +344,13 @@ def export_committed_tables(current_connection_factory, current_repository_root)
                 read_ledger_manifest(current_ledger_root) if current_ledger_root.exists() else {}
             )
             previous_manifest_hash = ledger_file_hashes(previous_table_descriptors).get(LEDGER_MANIFEST_NAME)
+            recovery_state = None
             if current_sync_record['published_hash'] != previous_manifest_hash:
                 if not matches_publication_transition(
                     current_transition_path, current_sync_record['published_hash'], previous_manifest_hash
                 ):
                     raise LedgerPublicationConflict('Git 원장이 변경되었습니다. DB와 병합한 뒤 출력하세요.')
+                recovery_state = current_sync_record
             read_rows = publication_table_reader(current_database_connection)
             updated_table_descriptors, updated_file_bytes = prepare_publication_files(
                 current_database_connection,
@@ -346,6 +376,7 @@ def export_committed_tables(current_connection_factory, current_repository_root)
                 previous_table_descriptors,
                 updated_table_descriptors,
                 updated_file_bytes,
+                recovery_state=recovery_state,
             )
             current_database_connection.execute(
                 'UPDATE content.ledger_sync_state SET published_hash=%s,last_error=NULL WHERE singleton',

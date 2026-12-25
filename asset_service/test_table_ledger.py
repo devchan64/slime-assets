@@ -505,3 +505,43 @@ edit.write_text(sys.stdin.read())
             )
             self.assertEqual(result, {'localOutput': digest, 'pending': False})
             read_manifest.assert_called_once_with(self.ledger_root)
+
+    def test_repeated_publication_interruptions_keep_database_baseline(self):
+        from asset_service import ledger_publisher, ledger_startup
+
+        connection = self.current_database_connection
+        connection.execute("INSERT INTO content.asset_types VALUES ('tree','나무')")
+        self.export_pending_changes()
+        self.commit_test_ledger()
+        sync = ledger_publisher.sync_ledger_directory
+
+        def interrupt_after_exchange(directory):
+            if directory == self.repository_root:
+                raise OSError('교환 후 중단')
+            sync(directory)
+
+        def assert_recovery():
+            result = ledger_startup.synchronize_table_startup(
+                self.open_runtime_connection, self.repository_root, check_only_mode=False
+            )
+            self.assertEqual(result, {'recovering': True})
+
+        connection.execute("UPDATE content.asset_types SET display_name='수목'")
+        with patch.object(ledger_publisher, 'sync_ledger_directory', side_effect=interrupt_after_exchange):
+            with self.assertRaisesRegex(OSError, '교환 후 중단'):
+                self.export_pending_changes()
+        assert_recovery()
+        connection.execute("UPDATE content.asset_types SET display_name='교목'")
+        with patch.object(ledger_publisher, 'exchange_ledger_directories', side_effect=OSError('교환 전 중단')):
+            with self.assertRaisesRegex(OSError, '교환 전 중단'):
+                self.export_pending_changes()
+        assert_recovery()
+        with patch.object(ledger_publisher, 'sync_ledger_directory', side_effect=interrupt_after_exchange):
+            with self.assertRaisesRegex(OSError, '교환 후 중단'):
+                self.export_pending_changes()
+        assert_recovery()
+        self.assertFalse(self.export_pending_changes())
+        descriptor = read_ledger_manifest(self.ledger_root)['asset_types']
+        rows = load_ledger_table(self.ledger_root, 'asset_types', descriptor)
+        self.assertEqual(rows[('tree',)][1], '교목')
+        self.assertFalse(self.export_pending_changes())
