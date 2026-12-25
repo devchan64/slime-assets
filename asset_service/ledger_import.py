@@ -243,10 +243,10 @@ def collect_billboard_aliases(images, registered):
 
 def verify_image_source(
     current_repository_root: Path, current_version_source: str, current_image_seed: ContentImageSeed,
-    *, pending_publish: bool,
+    *, has_pending_publication: bool,
 ) -> str:
     """발행 대기 중에는 이전 버전 원본도 찾는다. 실제로 해시와 규격을 검증한 경로를 반환한다."""
-    if pending_publish:
+    if has_pending_publication:
         current_version_source = resolve_version_source(
             current_repository_root, current_version_source, current_image_seed.sha256
         )
@@ -317,7 +317,7 @@ def collect_image_hashes(current_repository_root, current_table_records, *, pend
             is_registered_version=is_registered_version,
         )
         current_version_source = verify_image_source(
-            current_repository_root, selected_image_path, current_image_seed, pending_publish=pending_publish
+            current_repository_root, selected_image_path, current_image_seed, has_pending_publication=pending_publish
         )
         if (
             current_source_hashes.setdefault(current_version_source, current_image_seed.sha256)

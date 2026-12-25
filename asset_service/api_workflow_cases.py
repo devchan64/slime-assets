@@ -9,6 +9,7 @@ import threading
 import tempfile
 import unittest
 from pathlib import Path
+from asset_service.integration_cases import MAP_SAVE_PROGRAM, MAP_RECOVERY_PROGRAM, read_integration_program
 from unittest.mock import patch
 from database.migrate import apply_asset_migrations
 from database import test_migrations
@@ -155,19 +156,19 @@ class WorkflowIntegrationApiCases:
                             if not current_thread.is_alive() or time.monotonic() > current_start_deadline:
                                 raise RuntimeError('격리 에셋 서버 시작 실패')
                             time.sleep(0.05)
-                        current_program = (Path(__file__).with_name('integration_cases') / 'save_map_changes.py').read_text(encoding='utf-8')
+                        current_save_program = read_integration_program(MAP_SAVE_PROGRAM)
                         current_environment = dict(os.environ, SLIME_CONTENT_STORAGE='database',
                             SLIME_ASSETS_ROOT=str(current_asset_root), SLIME_MAP_CONSUMER_LOCK=str(current_lock_path),
                             SLIME_CONTENT_SERVICE_ORIGIN='http://127.0.0.1:' + str(current_http_port))
-                        current_result = subprocess.run([current_workflow_python, '-c', current_program], cwd=current_workflow_root,
+                        current_result = subprocess.run([current_workflow_python, '-c', current_save_program], cwd=current_workflow_root,
                             env=current_environment, capture_output=True, text=True, timeout=180)
                         current_test_case.assertEqual(current_result.returncode, 0, current_result.stdout + current_result.stderr)
                         # 다른 테이블이 발행된 뒤 새 프로세스가 이전 요청만 다시 전송한다.
                         with current_test_case.open_runtime_connection() as connection:
                             connection.execute("INSERT INTO content.sprite_profiles VALUES ('retry-bird','monster','새','down_left',false)")
                         export_committed_tables(current_test_case.open_runtime_connection, current_asset_root)
-                        recovery = (Path(__file__).with_name('integration_cases') / 'recover_map_changes.py').read_text(encoding='utf-8')
-                        result = subprocess.run([current_workflow_python, '-c', recovery], cwd=current_workflow_root,
+                        current_recovery_program = read_integration_program(MAP_RECOVERY_PROGRAM)
+                        result = subprocess.run([current_workflow_python, '-c', current_recovery_program], cwd=current_workflow_root,
                             env=current_environment, capture_output=True, text=True, timeout=180)
                         current_test_case.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                         from asset_service.registration_store import reference_tables
@@ -394,7 +395,7 @@ class WorkflowIntegrationApiCases:
             current_test_case.assertFalse(current_server_thread.is_alive(),'격리 기존 API 종료 실패')
 
     @unittest.skipUnless(os.environ.get('ASSET_TEST_WORKFLOW_ROOT'), '관리도구 저장소가 필요합니다.')
-    def test_registration_file_recovery(self):
+    def test_registration_file_recovery(current_test_case):
         """격리 PostgreSQL과 HTTP에서 등록 거절, 발행 중단 및 재시도를 검증한다."""
         import base64
         import io
@@ -403,72 +404,108 @@ class WorkflowIntegrationApiCases:
         from asset_service.registration_store import reference_tables
         from asset_service.registrations import TABLE, expand_entries, read_catalog
         from asset_service.ledger_publisher import export_committed_tables
-        workflow = os.environ['ASSET_TEST_WORKFLOW_ROOT']
-        sys.path.insert(0, workflow)
-        self.addCleanup(sys.path.remove, workflow)
+
+        current_workflow_root = os.environ['ASSET_TEST_WORKFLOW_ROOT']
+        sys.path.insert(0, current_workflow_root)
+        current_test_case.addCleanup(sys.path.remove, current_workflow_root)
         from workflow.common import asset_registrations as editor
         from workflow.domains.map_assets.building_editor import execute_building_lifecycle
         from workflow.maintenance.resize_map_sprite_sources import resize_registered_sources
 
-        test_migrations.AssetDatabaseMigrationTests.setUp(self)
-        apply_asset_migrations(self.current_database_connection)
-        root, image, lock, generation = self.prepare_registration_files()
-        self.start_registration_server(root)
+        test_migrations.AssetDatabaseMigrationTests.setUp(current_test_case)
+        apply_asset_migrations(current_test_case.current_database_connection)
+        current_asset_root, original_image_path, current_lock_path, current_content_generation = (
+            current_test_case.prepare_registration_files()
+        )
+        current_test_case.start_registration_server(current_asset_root)
 
-        marker = root/'.local/content-ledger/registration-pending.json'
-        png = Image.new('RGBA', (8, 8))
-        png.putpixel((1, 1), (10, 20, 30, 255))
-        buffer = io.BytesIO()
-        png.save(buffer, format='PNG')
-        request = dict(texture='town-new-v1', generation=generation, requestId='new-building',
-            imageBase64=base64.b64encode(buffer.getvalue()).decode(), properties=dict(anchorX=0.5, anchorY=1))
-        new_image = image.parent/'town-new-v1.png'
-        send = editor.submit_registration
-        def reject(repo, payload):
-            send(repo, dict(payload, manifest='0'*64))
-        original = image.read_bytes(), lock.read_bytes()
-        with patch.object(editor, 'submit_registration', side_effect=reject):
-            with self.assertRaisesRegex(ValueError, 'DB 등록 거절'):
-                execute_building_lifecycle(request, 'register')
-            self.assertFalse(new_image.exists())
-            with self.assertRaisesRegex(ValueError, 'DB 등록 거절'):
-                resize_registered_sources(root, root)
-            self.assertEqual(original, (image.read_bytes(), lock.read_bytes()))
-            self.assertFalse(marker.exists())
-        with patch('asset_service.ledger_publisher.publish_table_files', side_effect=OSError('건물 발행 중단')):
-            with self.assertRaises(editor.RegistrationPending):
-                execute_building_lifecycle(request, 'register')
-            self.assertEqual(new_image.read_bytes(), buffer.getvalue())
-            self.assertTrue(marker.is_file())
-        export_committed_tables(self.open_runtime_connection, root)
-        with patch.object(editor, 'submit_registration') as duplicate:
-            self.assertTrue(execute_building_lifecycle(request, 'register')['saved'])
-            self.assertFalse(marker.exists())
-            duplicate.assert_not_called()
-        export_committed_tables(self.open_runtime_connection, root)
+        pending_registration_path = current_asset_root / '.local/content-ledger/registration-pending.json'
+        new_building_image = Image.new('RGBA', (8, 8))
+        new_building_image.putpixel((1, 1), (10, 20, 30, 255))
+        new_image_buffer = io.BytesIO()
+        new_building_image.save(new_image_buffer, format='PNG')
+        current_registration_request = dict(
+            texture='town-new-v1',
+            generation=current_content_generation,
+            requestId='new-building',
+            imageBase64=base64.b64encode(new_image_buffer.getvalue()).decode(),
+            properties=dict(anchorX=0.5, anchorY=1),
+        )
+        new_image_path = original_image_path.parent / 'town-new-v1.png'
+        submit_original_registration = editor.submit_registration
+
+        def reject_registration_manifest(current_repository_root, current_request_payload):
+            submit_original_registration(
+                current_repository_root, dict(current_request_payload, manifest='0' * 64)
+            )
+
+        original_file_contents = original_image_path.read_bytes(), current_lock_path.read_bytes()
+        with patch.object(editor, 'submit_registration', side_effect=reject_registration_manifest):
+            with current_test_case.assertRaisesRegex(ValueError, 'DB 등록 거절'):
+                execute_building_lifecycle(current_registration_request, 'register')
+            current_test_case.assertFalse(new_image_path.exists())
+            with current_test_case.assertRaisesRegex(ValueError, 'DB 등록 거절'):
+                resize_registered_sources(current_asset_root, current_asset_root)
+            current_test_case.assertEqual(
+                original_file_contents, (original_image_path.read_bytes(), current_lock_path.read_bytes())
+            )
+            current_test_case.assertFalse(pending_registration_path.exists())
+        with patch(
+            'asset_service.ledger_publisher.publish_table_files', side_effect=OSError('건물 발행 중단')
+        ):
+            with current_test_case.assertRaises(editor.RegistrationPending):
+                execute_building_lifecycle(current_registration_request, 'register')
+            current_test_case.assertEqual(new_image_path.read_bytes(), new_image_buffer.getvalue())
+            current_test_case.assertTrue(pending_registration_path.is_file())
+        export_committed_tables(current_test_case.open_runtime_connection, current_asset_root)
+        with patch.object(editor, 'submit_registration') as duplicate_registration_request:
+            current_test_case.assertTrue(
+                execute_building_lifecycle(current_registration_request, 'register')['saved']
+            )
+            current_test_case.assertFalse(pending_registration_path.exists())
+            duplicate_registration_request.assert_not_called()
+        export_committed_tables(current_test_case.open_runtime_connection, current_asset_root)
         with patch('asset_service.ledger_publisher.publish_table_files', side_effect=OSError('발행 중단')):
-            with self.assertRaises(editor.RegistrationPending):
-                resize_registered_sources(root, root)
-            self.assertTrue(marker.is_file())
-        export_committed_tables(self.open_runtime_connection, root)
-        self.assertTrue(editor.recover_registration(root))
-        self.assertFalse(marker.exists())
-        with patch.object(editor, 'submit_registration') as duplicate:
-            resize_registered_sources(root, root)
-            duplicate.assert_not_called()
-        with self.open_runtime_connection() as conn:
-            tables = reference_tables(conn)
-            rows = expand_entries(tables[TABLE], tables)
-            self.assertEqual(rows, read_catalog(root)['assets'])
-            self.assertEqual(conn.execute('SELECT count(*) AS n FROM content.ledger_changes').fetchone()['n'], 0)
-        self.assertEqual(len(rows), 2)
-        for entry in rows:
-            self.assertEqual(entry['sha256'], hashlib.sha256((root/entry['path']).read_bytes()).hexdigest())
-        self.assertEqual(yaml.safe_load(lock.read_bytes())['files'][0]['sha256'], hashlib.sha256(image.read_bytes()).hexdigest())
-        with Image.open(image) as resized:
-            self.assertEqual(resized.size, (512, 256))
+            with current_test_case.assertRaises(editor.RegistrationPending):
+                resize_registered_sources(current_asset_root, current_asset_root)
+            current_test_case.assertTrue(pending_registration_path.is_file())
+        export_committed_tables(current_test_case.open_runtime_connection, current_asset_root)
+        current_test_case.assertTrue(editor.recover_registration(current_asset_root))
+        current_test_case.assertFalse(pending_registration_path.exists())
+        with patch.object(editor, 'submit_registration') as duplicate_registration_request:
+            resize_registered_sources(current_asset_root, current_asset_root)
+            duplicate_registration_request.assert_not_called()
+        with current_test_case.open_runtime_connection() as current_database_connection:
+            current_reference_tables = reference_tables(current_database_connection)
+            current_registration_rows = expand_entries(
+                current_reference_tables[TABLE], current_reference_tables
+            )
+            current_test_case.assertEqual(
+                current_registration_rows, read_catalog(current_asset_root)['assets']
+            )
+            current_test_case.assertEqual(
+                current_database_connection.execute(
+                    'SELECT count(*) AS n FROM content.ledger_changes'
+                ).fetchone()['n'],
+                0,
+            )
+        current_test_case.assertEqual(len(current_registration_rows), 2)
+        for current_registration_entry in current_registration_rows:
+            current_test_case.assertEqual(
+                current_registration_entry['sha256'],
+                hashlib.sha256(
+                    (current_asset_root / current_registration_entry['path']).read_bytes()
+                ).hexdigest(),
+            )
+        current_test_case.assertEqual(
+            yaml.safe_load(current_lock_path.read_bytes())['files'][0]['sha256'],
+            hashlib.sha256(original_image_path.read_bytes()).hexdigest(),
+        )
+        with Image.open(original_image_path) as resized_building_image:
+            current_test_case.assertEqual(resized_building_image.size, (512, 256))
 
-    def verify_building_anchor_retry(current_test_case, current_asset_root):
+    def verify_building_anchor_retry(current_test_case, current_asset_root: Path) -> dict:
+        """중복 저장과 오래된 세대 거절을 확인하고 폐기 요청에 쓸 최신 목록을 반환한다."""
         from workflow.domains.map_assets import building_editor
         from workflow.domains.hermes_agent import building_operations
         from workflow.domains.hermes_agent.delegation_store import HermesDelegationStore
@@ -479,12 +516,12 @@ class WorkflowIntegrationApiCases:
         from http.server import ThreadingHTTPServer
 
         current_image_path = current_asset_root / 'assets/buildings/town-http-test-v1.png'
-        image_metadata = {
+        registered_image_metadata = {
             'width': 8,
             'height': 8,
             'sha256': hashlib.sha256(current_image_path.read_bytes()).hexdigest(),
         }
-        current_registry_records = {'assets/buildings/town-http-test-v1.png': image_metadata}
+        current_registry_records = {'assets/buildings/town-http-test-v1.png': registered_image_metadata}
         current_hermes_manager = HermesServiceManager(
             current_asset_root / 'hermes-jobs', current_asset_root / 'hermes-sessions'
         )
@@ -497,7 +534,7 @@ class WorkflowIntegrationApiCases:
         current_gateway_server = ThreadingHTTPServer(
             ('127.0.0.1', 0), create_gateway_request_handler(current_gateway_service.handle)
         )
-        current_gateway_server.emit_gateway_trace = lambda *current_values: None
+        current_gateway_server.emit_gateway_trace = lambda *gateway_trace_values: None
         current_gateway_thread = threading.Thread(target=current_gateway_server.serve_forever, daemon=True)
         current_gateway_thread.start()
         current_gateway_origin = 'http://127.0.0.1:' + str(current_gateway_server.server_port)
@@ -519,7 +556,7 @@ class WorkflowIntegrationApiCases:
                 patch.object(
                     building_editor,
                     'resolve_registered_asset',
-                    return_value=(current_image_path, image_metadata),
+                    return_value=(current_image_path, registered_image_metadata),
                 ),
                 patch.object(
                     building_operations,
@@ -583,68 +620,92 @@ class WorkflowIntegrationApiCases:
             current_test_case.assertFalse(current_gateway_thread.is_alive(), '격리 게이트웨이 종료 실패')
         return current_updated_catalog
 
-    def start_registration_server(self, root):
-        """메모리의 임시 서버를 테스트 종료 시 소켓보다 먼저 닫는다."""
+    def start_registration_server(current_test_case, current_asset_root: Path) -> None:
+        """격리 API 서버를 테스트 종료 시 소켓보다 먼저 닫는다."""
         import socket
         import time
         import uvicorn
 
-        listener = self.current_resource_stack.enter_context(socket.socket())
-        listener.bind(('127.0.0.1', 0))
-        self.current_resource_stack.enter_context(
+        current_server_socket = current_test_case.current_resource_stack.enter_context(socket.socket())
+        current_server_socket.bind(('127.0.0.1', 0))
+        current_test_case.current_resource_stack.enter_context(
             patch.dict(
                 os.environ,
-                SLIME_ASSETS_ROOT=str(root),
+                SLIME_ASSETS_ROOT=str(current_asset_root),
                 SLIME_CONTENT_STORAGE='database',
                 ASSET_SERVICE_ALLOWED_HOSTS='127.0.0.1',
-                SLIME_CONTENT_SERVICE_ORIGIN='http://127.0.0.1:' + str(listener.getsockname()[1]),
+                SLIME_CONTENT_SERVICE_ORIGIN='http://127.0.0.1:'
+                + str(current_server_socket.getsockname()[1]),
             )
         )
-        app = create_asset_service(self.open_runtime_connection, root)
-        server = uvicorn.Server(uvicorn.Config(app, log_level='error', ws='none'))
-        thread = threading.Thread(target=server.run, kwargs={'sockets': [listener]}, daemon=True)
-        thread.start()
-        self.addCleanup(thread.join, 10)
-        self.addCleanup(setattr, server, 'should_exit', True)
-        deadline = time.monotonic() + 10
-        while not server.started:
-            self.assertTrue(thread.is_alive() and time.monotonic() < deadline)
+        current_asset_application = create_asset_service(
+            current_test_case.open_runtime_connection, current_asset_root
+        )
+        current_asset_server = uvicorn.Server(
+            uvicorn.Config(current_asset_application, log_level='error', ws='none')
+        )
+        current_server_thread = threading.Thread(
+            target=current_asset_server.run, kwargs={'sockets': [current_server_socket]}, daemon=True
+        )
+        current_server_thread.start()
+        current_test_case.addCleanup(current_server_thread.join, 10)
+        current_test_case.addCleanup(setattr, current_asset_server, 'should_exit', True)
+        server_start_deadline = time.monotonic() + 10
+        while not current_asset_server.started:
+            current_test_case.assertTrue(
+                current_server_thread.is_alive() and time.monotonic() < server_start_deadline
+            )
             time.sleep(0.05)
 
-    def prepare_registration_files(
-        self,
-    ):
+    def prepare_registration_files(current_test_case) -> tuple[Path, Path, Path, int]:
+        """등록과 발행을 마친 뒤 재시도 대조용 파일 경로와 기준 세대를 돌려준다."""
         import yaml
         from PIL import Image
         from asset_service.registration_store import update_entries
         from asset_service.ledger_publisher import export_committed_tables
 
-        root = Path(self.current_resource_stack.enter_context(tempfile.TemporaryDirectory()))
-        image = root / 'assets/buildings/town-large-v1.png'
-        image.parent.mkdir(parents=True)
-        Image.new('RGBA', (800, 400)).save(image)
-        catalog = root / 'assets/billboards/catalog.yaml'
-        catalog.parent.mkdir()
-        catalog.write_text('families: {}\nbillboards: []\n')
-        source = image.relative_to(root).as_posix()
-        digest = hashlib.sha256(image.read_bytes()).hexdigest()
-        row = dict(
-            managementId='large', version='v1', path=source, width=800, height=400, sha256=digest, source={}
+        current_asset_root = Path(
+            current_test_case.current_resource_stack.enter_context(tempfile.TemporaryDirectory())
         )
-        lock = root / 'sprite-assets.lock.yaml'
-        lock.write_text(
+        original_image_path = current_asset_root / 'assets/buildings/town-large-v1.png'
+        original_image_path.parent.mkdir(parents=True)
+        Image.new('RGBA', (800, 400)).save(original_image_path)
+        billboard_catalog_path = current_asset_root / 'assets/billboards/catalog.yaml'
+        billboard_catalog_path.parent.mkdir()
+        billboard_catalog_path.write_text('families: {}\nbillboards: []\n')
+        relative_image_path = original_image_path.relative_to(current_asset_root).as_posix()
+        original_image_digest = hashlib.sha256(original_image_path.read_bytes()).hexdigest()
+        original_registration_row = dict(
+            managementId='large',
+            version='v1',
+            path=relative_image_path,
+            width=800,
+            height=400,
+            sha256=original_image_digest,
+            source={},
+        )
+        current_lock_path = current_asset_root / 'sprite-assets.lock.yaml'
+        current_lock_path.write_text(
             yaml.safe_dump(
                 dict(
                     schema_version=1,
                     repository='slime-assets',
-                    files=[dict(path=source, source_path=source, sha256=digest)],
+                    files=[
+                        dict(
+                            path=relative_image_path,
+                            source_path=relative_image_path,
+                            sha256=original_image_digest,
+                        )
+                    ],
                 )
             )
         )
-        with self.open_runtime_connection() as conn:
-            update_entries(conn, [], [row], root=root)
-            generation = conn.execute('SELECT current_generation FROM content.generations').fetchone()[
-                'current_generation'
-            ]
-        export_committed_tables(self.open_runtime_connection, root)
-        return root, image, lock, generation
+        with current_test_case.open_runtime_connection() as current_database_connection:
+            update_entries(
+                current_database_connection, [], [original_registration_row], root=current_asset_root
+            )
+            current_content_generation = current_database_connection.execute(
+                'SELECT current_generation FROM content.generations'
+            ).fetchone()['current_generation']
+        export_committed_tables(current_test_case.open_runtime_connection, current_asset_root)
+        return current_asset_root, original_image_path, current_lock_path, current_content_generation

@@ -9,6 +9,8 @@ import threading
 from http.server import ThreadingHTTPServer
 import tempfile
 from pathlib import Path
+from fastapi.testclient import TestClient
+from asset_service.integration_cases import MAP_RECEIPT_PROGRAM, read_integration_program
 from unittest.mock import patch
 from database.migrate import apply_asset_migrations
 from database import test_migrations
@@ -146,7 +148,8 @@ class MapEditingApiCases:
         current_test_case.assertEqual(float(current_tower_value),0.7)
         current_test_case.assertEqual(current_test_case.current_database_connection.execute('SELECT count(*) FROM content.map_documents').fetchone()[0],0)
 
-    def verify_isolated_receipt(current_test_case, current_request_payload, current_request_hash):
+    def verify_isolated_receipt(current_test_case, current_request_payload: dict, current_request_hash: str) -> None:
+        """설치된 bwrap으로 관찰자 소켓만 노출한 환경에서도 영수증을 조회한다."""
         import socket
         import shutil
 
@@ -224,11 +227,12 @@ class MapEditingApiCases:
 
     def verify_workflow_receipt(
         current_test_case,
-        current_workflow_root,
-        current_api_client,
-        current_request_payload,
-        current_request_hash,
-    ):
+        current_workflow_root: str,
+        current_api_client: TestClient,
+        current_request_payload: dict,
+        current_request_hash: str,
+    ) -> None:
+        """클라이언트 대조 뒤 실제 게이트웨이와 MCP로 같은 요청의 영수증을 확인한다."""
         with patch.object(sys, 'path', [current_workflow_root, *sys.path]):
             from workflow.domains.map_assets import database_client
 
@@ -289,7 +293,7 @@ class MapEditingApiCases:
                 current_gateway_server = ThreadingHTTPServer(
                     ('127.0.0.1', 0), create_gateway_request_handler(current_gateway_value.handle)
                 )
-                current_gateway_server.emit_gateway_trace = lambda *current_values: None
+                current_gateway_server.emit_gateway_trace = lambda *gateway_trace_values: None
                 current_gateway_thread = threading.Thread(
                     target=current_gateway_server.serve_forever, daemon=True
                 )
@@ -321,9 +325,7 @@ class MapEditingApiCases:
                             raise RuntimeError('격리 에셋 API 시작 실패')
                         time.sleep(0.05)
                     current_mcp_python = Path(current_workflow_root) / '.local/hermes-mcp/bin/python'
-                    current_mcp_program = (
-                        Path(__file__).with_name('integration_cases') / 'check_map_receipt.py'
-                    ).read_text(encoding='utf-8')
+                    current_mcp_program = read_integration_program(MAP_RECEIPT_PROGRAM)
                     current_asset_origin = 'http://127.0.0.1:' + str(current_asset_port)
                     current_mcp_environment = dict(
                         os.environ,

@@ -2,6 +2,7 @@
 import unittest
 import os
 from pathlib import Path
+from asset_service.integration_cases import BATTLEFIELD_PUBLICATION_PROGRAM, read_integration_program
 from asset_service import test_api
 
 
@@ -88,11 +89,11 @@ class BattlefieldStorageTests(unittest.TestCase):
                             if any(not current_thread.is_alive() for current_thread in current_threads) or time.monotonic() > current_deadline:
                                 raise RuntimeError('격리 HTTP 서버 시작 실패')
                             time.sleep(0.05)
-                        current_program = (Path(__file__).with_name('integration_cases') / 'publish_battlefield_changes.py').read_text(encoding='utf-8')
+                        current_save_program = read_integration_program(BATTLEFIELD_PUBLICATION_PROGRAM)
                         current_environment = dict(os.environ, SLIME_CONTENT_STORAGE='database', SLIME_ASSETS_ROOT=str(current_asset_root),
                             SLIME_MAP_CONSUMER_LOCK=str(current_lock_path), SLIME_CONTENT_SERVICE_ORIGIN='http://127.0.0.1:' + str(current_asset_port),
                             SLIME_GAME_CONTENT_ORIGIN='http://127.0.0.1:' + str(current_game_port), SLIME_GAME_CONTENT_SECRET_FILE=str(current_secret_path))
-                        current_result = subprocess.run([current_workflow_python, '-c', current_program], cwd=current_workflow_root,
+                        current_result = subprocess.run([current_workflow_python, '-c', current_save_program], cwd=current_workflow_root,
                             env=current_environment, capture_output=True, text=True, timeout=240)
                         current_test_case.assertEqual(current_result.returncode, 0, current_result.stdout + current_result.stderr)
                     finally:
