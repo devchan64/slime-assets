@@ -2,6 +2,7 @@
 
 from contextlib import contextmanager, ExitStack
 import fcntl
+import math
 from typing import NamedTuple
 from asset_service.image_dimensions import PNG_FILE_EXTENSION
 
@@ -46,6 +47,8 @@ from asset_service.registrations import (
 )
 
 
+MONSTER_BODY_HEIGHT_RATIO = 0.75
+REFERENCE_BODY_HEIGHT = 'referenceBodyHeight'
 FACE_ENEMY_LEFT = 'faceEnemyLeft'
 RECONFIRM_COMPANION = 'reconfirmCompanion'
 PREVIOUS_SOURCE_HASH = 'beforeSource'
@@ -258,6 +261,22 @@ def resolve_previous_sheet_key(edit: SpriteBindingEdit) -> tuple:
     return previous_key
 
 
+def character_body_height(edit: SpriteBindingEdit):
+    height = edit.current_source_data.get(REFERENCE_BODY_HEIGHT)
+    if (
+        type(height) not in (int, float)
+        or height <= 0
+        or (isinstance(height, float) and not math.isfinite(height))
+    ):
+        raise ValueError('캐릭터 신체 기준 높이는 유한한 양수여야 합니다.')
+    return decimal_sprite_value(height)
+
+
+def monster_body_height(edit: SpriteBindingEdit):
+    frame_height = edit.current_sheet_data['frames'][0]['rect']['height']
+    return decimal_sprite_value(frame_height * MONSTER_BODY_HEIGHT_RATIO)
+
+
 def prepare_player_binding(sprite_binding_edit, player_battle_action):
     current_binding_key = (PLAYER_PROFILE_IDENTIFIER, BATTLE_ACTION_CONTEXT, player_battle_action)
     current_actor_profile = sprite_binding_edit.previous_database_tables[SPRITE_PROFILE_TABLE].get(
@@ -274,7 +293,7 @@ def prepare_player_binding(sprite_binding_edit, player_battle_action):
     ):
         raise LedgerMergeConflict(f'가람 {player_battle_action} 연결 충돌')
     (current_clip_record,) = sprite_binding_edit.current_sheet_data['clips']
-    reference_body_height = sprite_binding_edit.current_source_data.get('referenceBodyHeight')
+    reference_body_height = character_body_height(sprite_binding_edit)
     if (
         sprite_binding_edit.current_sheet_key[0] != f'character.default.light-leather.{player_battle_action}'
         or sprite_binding_edit.current_sheet_data['version'] != ADOPTED_SHEET_VERSION
@@ -283,8 +302,6 @@ def prepare_player_binding(sprite_binding_edit, player_battle_action):
         or current_clip_record['direction'] != current_actor_profile[3]
         or current_clip_record['clipId'] != f'{player_battle_action}.down_right'
         or current_clip_record['loop'] is not False
-        or type(reference_body_height) not in (int, float)
-        or not reference_body_height > 0
     ):
         raise ValueError(f'{player_battle_action} 시트의 동작 또는 신체 기준 오류')
     sprite_binding_edit.current_table_rows[SPRITE_BINDING_TABLE][current_binding_key] = [
@@ -292,7 +309,7 @@ def prepare_player_binding(sprite_binding_edit, player_battle_action):
         *sprite_binding_edit.current_sheet_key,
         current_clip_record['clipId'],
         6,
-        decimal_sprite_value(reference_body_height),
+        reference_body_height,
         '1',
         None,
     ]
@@ -365,21 +382,12 @@ def prepare_companion_binding(sprite_binding_edit):
         raise ValueError('검토한 동료 바인딩 정보(expectedBinding)가 필요합니다.')
     if sprite_binding_edit.current_source_data['expectedBinding'] != previous_binding_row:
         raise LedgerMergeConflict('검토한 동료 동작 바인딩이 변경됐습니다.')
-    current_body_height = sprite_binding_edit.current_source_data.get('referenceBodyHeight')
-    import math
-
-    if (
-        not isinstance(current_body_height, (int, float))
-        or isinstance(current_body_height, bool)
-        or not math.isfinite(current_body_height)
-        or current_body_height <= 0
-    ):
-        raise ValueError('동료 신체 기준 높이가 필요합니다.')
+    current_body_height = character_body_height(sprite_binding_edit)
     if previous_binding_row:
         current_binding_row = previous_binding_row.copy()
         current_binding_row[3:6] = [*sprite_binding_edit.current_sheet_key, current_clip_record['clipId']]
         current_binding_row[6] = 6
-        current_binding_row[7] = decimal_sprite_value(current_body_height)
+        current_binding_row[7] = current_body_height
         current_binding_row[9] = None
     else:
         current_binding_row = [
@@ -387,7 +395,7 @@ def prepare_companion_binding(sprite_binding_edit):
             *sprite_binding_edit.current_sheet_key,
             current_clip_record['clipId'],
             6,
-            decimal_sprite_value(current_body_height),
+            current_body_height,
             '1',
             None,
         ]
@@ -425,9 +433,7 @@ def prepare_monster_binding(sprite_binding_edit):
             *sprite_binding_edit.current_sheet_key,
             current_clip_record['clipId'],
             6 if current_actor_context == FIELD_ACTION_CONTEXT else None,
-            decimal_sprite_value(
-                sprite_binding_edit.current_sheet_data['frames'][0]['rect']['height'] * 0.75
-            ),
+            monster_body_height(sprite_binding_edit),
             '1',
             None,
         ]
@@ -473,16 +479,20 @@ def replace_sheet_bindings(sprite_binding_edit):
     mirror = sprite_binding_edit.current_delivery_record.get(FACE_ENEMY_LEFT)
     if mirror:
         prepare_enemy_ready_mirror(sprite_binding_edit, bindings)
+    if not bindings:
+        return
+    body_height = None
+    if sprite_binding_edit.current_metadata_path.startswith(SPRITE_ASSET_PREFIX):
+        body_height = monster_body_height(sprite_binding_edit)
+    elif sprite_binding_edit.current_source_data.get(REFERENCE_BODY_HEIGHT) is not None:
+        body_height = character_body_height(sprite_binding_edit)
     for current_binding_key, previous_binding_row in bindings:
         current_binding_row = previous_binding_row.copy()
         current_binding_row[3:5] = sprite_binding_edit.current_sheet_key
         if mirror:
             current_binding_row[5] = LEFT_READY_CLIP
-        current_body_height = sprite_binding_edit.current_source_data.get('referenceBodyHeight')
-        if sprite_binding_edit.current_metadata_path.startswith(SPRITE_ASSET_PREFIX):
-            current_body_height = sprite_binding_edit.current_sheet_data['frames'][0]['rect']['height'] * 0.75
-        if current_body_height:
-            current_binding_row[7] = decimal_sprite_value(current_body_height)
+        if body_height is not None:
+            current_binding_row[7] = body_height
         sprite_binding_edit.current_table_rows[SPRITE_BINDING_TABLE][current_binding_key] = (
             current_binding_row
         )

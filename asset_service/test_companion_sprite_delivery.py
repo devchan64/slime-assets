@@ -37,6 +37,28 @@ class CompanionSpriteDeliveryTests(unittest.TestCase):
                     apply_sprite_delivery(Mock(), self.delivery)
             apply.assert_not_called()
 
+    def test_replacement_preserves_unspecified_height_and_rejects_invalid_values(self):
+        message, _, _, source = self.delivery
+        message.update(before='old', beforeSource='source')
+        animation = 'character.mire.field'
+        self.old['sprite_sheet_versions'][animation, 'v1'] = [
+            animation, 'v1', 'image', 'v1', message['metadata'], {}, 'old', 'source'
+        ]
+        self.new['sprite_sheet_versions'] = {(animation, 'v2'): ['new']}
+        with (
+            patch('asset_service.sprite_inbox.read_public_table', side_effect=lambda db, name: self.old[name]),
+            patch('asset_service.sprite_inbox.apply_table_changes') as apply,
+        ):
+            for value in (0, -1, False, float('inf')):
+                source['referenceBodyHeight'] = value
+                with self.subTest(value=value), self.assertRaises(ValueError):
+                    apply_sprite_delivery(Mock(), self.delivery)
+            apply.assert_not_called()
+            source.pop('referenceBodyHeight')
+            apply_sprite_delivery(Mock(), self.delivery)
+            bindings = apply.call_args.args[2]['sprite_action_bindings']
+            self.assertEqual(bindings['mire', 'story', 'idle'][7], '674')
+
     def test_reconfirm_v1_checks_both_source_and_active_binding(self):
         key = ('mire', 'story', 'idle')
         animation = 'character.mire.idle'
