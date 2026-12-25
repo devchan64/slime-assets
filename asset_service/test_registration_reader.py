@@ -26,3 +26,13 @@ class RegistrationReaderTests(TestCase):
     def test_yaml_alias_is_reported_as_duplicate(self):
         with self.assertRaisesRegex(ValueError, '등록 키 중복'):
             self.read_test_appendix(b'registrations:\n  - &item {managementId: a, version: main}\n  - *item\n')
+
+    def test_actor_hash_cannot_be_overwritten_by_table(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            name = 'entries.yaml'
+            (root / name).write_bytes(b'{}')
+            descriptor = {'files': {name: sha256(b'{}').hexdigest()}, 'count': 0, 'sha256': sha256().hexdigest()}
+            manifest = {'actors': {name: '0' * 64}, 'tables': {'asset_registrations': descriptor}}
+            with self.assertRaisesRegex(ValueError, '해시 충돌 entries.yaml'):
+                read_rows(root, manifest)

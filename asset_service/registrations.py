@@ -9,7 +9,9 @@ from asset_service.animation_projection import (
     IMAGE_VERSION_TABLE, SPRITE_SHEET_TABLE, EFFECT_ASSET_TABLE, ANIMATION_DOCUMENT_SUFFIX, sheet_history_versions,
 )
 from asset_service.asset_edit_contracts import BILLBOARD_VERSION_PREFIX, billboard_image_path
-from asset_service.ledger_yaml import LEDGER_MANIFEST_NAME, dump_yaml, load_yaml, read_verified_manifest
+from asset_service.ledger_yaml import (
+    LEDGER_MANIFEST_NAME, collect_ledger_file_hashes, dump_yaml, load_yaml, read_verified_manifest,
+)
 
 TABLE = 'asset_registrations'
 SPRITE_PROFILE_TABLE = 'sprite_profiles'
@@ -329,9 +331,7 @@ def read_registration_section(owner_path, appendix):
 
 def read_rows(root, manifest, include_sources=False):
     descriptor = manifest['tables'][TABLE]
-    files = dict(manifest['actors'])
-    for table in manifest['tables'].values():
-        files.update(table['files'])
+    files = collect_ledger_file_hashes(manifest['tables'], manifest['actors'])
     rows = {}
     sources = {name: {} for name in (IMAGE_VERSION_TABLE, SPRITE_SHEET_TABLE, EFFECT_ASSET_TABLE)}
     for name, digest in files.items():

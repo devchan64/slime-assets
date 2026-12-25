@@ -76,6 +76,25 @@ def read_verified_manifest(ledger_root):
     return manifest, raw
 
 
+def collect_ledger_file_hashes(descriptors, actors):
+    """공유 파일은 모든 소유자가 같은 해시를 선언해야 한다. 병합 전에 원본 선언끼리 대조한다."""
+    originals = {}
+    file_groups = [actors]
+    for descriptor in descriptors.values():
+        if not isinstance(descriptor, dict):
+            raise ValueError('원장 테이블 형식 오류')
+        file_groups.append(descriptor.get('files'))
+    for files in file_groups:
+        if not isinstance(files, dict):
+            raise ValueError('원장 파일 목록 형식 오류')
+        for path, digest in files.items():
+            if not isinstance(digest, str):
+                raise ValueError('원장 해시 형식 오류 ' + path)
+            if path == LEDGER_MANIFEST_NAME or originals.setdefault(path, digest) != digest:
+                raise ValueError('원장 해시 충돌 ' + path)
+    return originals
+
+
 def table_yaml(columns, rows):
     # 대형 격자도 한 번에 수천 행만 YAML 노드로 만든다.
     parts = ['columns:\n', indent(dump_yaml(columns).decode(), '  '), 'rows:\n' if rows else 'rows: []\n']

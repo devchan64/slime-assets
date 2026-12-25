@@ -18,7 +18,7 @@ import os
 from pathlib import Path
 import tempfile
 
-from asset_service.ledger_yaml import ASSET_MANIFEST_PATH
+from asset_service.ledger_yaml import ASSET_MANIFEST_PATH, collect_ledger_file_hashes
 from asset_service.table_ledger import (
     MAP_TABLE_NAMES,
     build_map_files,
@@ -98,11 +98,7 @@ def write_ledger_bytes(current_target_path, current_file_bytes):
 
 
 def ledger_file_hashes(current_table_descriptors):
-    current_file_hashes = {
-        current_file_name: current_file_hash
-        for current_table_descriptor in current_table_descriptors.values()
-        for current_file_name, current_file_hash in current_table_descriptor['files'].items()
-    }
+    current_file_hashes = collect_ledger_file_hashes(current_table_descriptors, actors={})
     if current_table_descriptors:
         current_file_hashes[LEDGER_MANIFEST_NAME] = hash_ledger_bytes(
             build_ledger_manifest(current_table_descriptors)
