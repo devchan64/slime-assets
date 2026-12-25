@@ -5,14 +5,19 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
-from asset_service.animation_projection import canonical_animation, project_ledger
+from asset_service.animation_projection import canonical_animation, effect_bytes, project_ledger
 from asset_service.ledger_yaml import dump_yaml
 
 
 class AnimationProjectionTests(TestCase):
-    def write_effect_ledger(self, root, animation_path):
-        effect = dict(animation=animation_path, animationData={'frames': []})
-        raw = dump_yaml({'rows': [['effect', effect]]})
+    def write_effect_ledger(self, root, animation_path, versions=None):
+        if versions is None:
+            versions = [{'frames': []}]
+        rows = [
+            [f'effect-{index}', dict(animation=animation_path, animationData=data)]
+            for index, data in enumerate(versions)
+        ]
+        raw = dump_yaml({'rows': rows})
         (root / 'effect_assets.yaml').write_bytes(raw)
         manifest = {
             'actors': {},
@@ -47,3 +52,13 @@ class AnimationProjectionTests(TestCase):
             path = 'assets/sprites/effects/a.animation.json'
             self.write_effect_ledger(root, path)
             self.assertEqual(list(project_ledger(root)), [path])
+
+    def test_same_path_keeps_each_effect_digest(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = 'assets/sprites/effects/a.animation.json'
+            versions = [{'frames': [], 'fps': fps} for fps in (6, 12)]
+            self.write_effect_ledger(root, path, versions)
+            originals = [effect_bytes(data) for data in versions]
+            expected = {sha256(raw).hexdigest(): raw.decode() for raw in originals}
+            self.assertEqual(project_ledger(root)[path], expected)

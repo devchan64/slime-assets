@@ -182,7 +182,7 @@ def project_ledger(root):
         if 'animation' in effect:
             validate_animation_path(effect['animation'])
             raw = effect_bytes(effect['animationData'])
-            result[effect['animation']] = {hashlib.sha256(raw).hexdigest(): raw.decode()}
+            result.setdefault(effect['animation'], {})[hashlib.sha256(raw).hexdigest()] = raw.decode()
     return result
 
 
