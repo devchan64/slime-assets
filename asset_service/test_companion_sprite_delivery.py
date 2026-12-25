@@ -95,6 +95,22 @@ class CompanionSpriteDeliveryTests(unittest.TestCase):
         self.assertEqual(tables['sprite_profiles'][('mire',)], ['mire', 'companion', '미레', 'down_right', False, 100])
         self.assertEqual(tables['sprite_action_bindings'][('mire', 'story', 'idle')][6], 6)
 
+    def test_first_idle_preserves_left_facing_artwork(self):
+        self.old['sprite_action_bindings'].clear()
+        self.old['sprite_profiles'].clear()
+        self.delivery[3].update(newProfileName='투항 경비', expectedBinding=None)
+        clip = self.delivery[2]['clips'][0]
+        with patch('asset_service.sprite_inbox.read_public_table', side_effect=lambda db, name: self.old[name]), patch('asset_service.sprite_inbox.apply_table_changes') as apply:
+            clip.update(direction='up_left', clipId='idle.up_left')
+            with self.assertRaises(ValueError):
+                apply_sprite_delivery(Mock(), self.delivery)
+            apply.assert_not_called()
+            clip.update(direction='down_left', clipId='idle.down_left')
+            apply_sprite_delivery(Mock(), self.delivery)
+        tables = apply.call_args.args[2]
+        self.assertEqual(tables['sprite_profiles'][('mire',)][3], 'down_left')
+        self.assertEqual(tables['sprite_action_bindings'][('mire', 'story', 'idle')][5], 'idle.down_left')
+
     def test_first_idle_keeps_profile_height(self):
         self.old['sprite_action_bindings'].clear()
         self.old['sprite_profiles'][('mire',)][5] = 99

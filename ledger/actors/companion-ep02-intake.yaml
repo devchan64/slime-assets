@@ -1,0 +1,591 @@
+image_versions:
+  columns:
+    - image_id
+    - image_version
+    - source_path
+    - image_sha256
+    - image_width
+    - image_height
+    - published_path
+  rows:
+    - - sprite.image.characters.ep02-intake.idle.main
+      - main-edit-2026-12-26_08-46-31-68f33532
+      - assets/characters/ep02-intake/animations/idle/idle-main.png
+      - 3a5f65d0985631fb0644171251f9cd8cec98a07d340fcba559ed88d4a9817c1c
+      - 1536
+      - 512
+      - /registered-assets/assets/characters/ep02-intake/animations/idle/idle-main.png
+    - - sprite.image.characters.ep02-intake.walk.main
+      - main-edit-2026-12-26_08-46-35-93d24193
+      - assets/characters/ep02-intake/animations/walk/walk-main.png
+      - 5635284394ecf913e4a2236f1f5ca2154e890cce5ad174958aa3aedc5c279ab2
+      - 1280
+      - 512
+      - /registered-assets/assets/characters/ep02-intake/animations/walk/walk-main.png
+sprite_action_bindings:
+  columns:
+    - profile_id
+    - context
+    - action
+    - animation_id
+    - sheet_version
+    - clip_id
+    - playback_fps
+    - body_height
+    - scale_ratio
+    - fixed_frame_index
+  rows:
+    - - ep02-intake
+      - story
+      - idle
+      - character.ep02-intake.idle
+      - main.edit-2026-12-26_08-46-31-68f33532
+      - idle.down_right
+      - 6
+      - '252'
+      - '1'
+      - null
+    - - ep02-intake
+      - story
+      - walk
+      - character.ep02-intake.walk
+      - main.edit-2026-12-26_08-46-35-93d24193
+      - walk.down_right
+      - 6
+      - '252'
+      - '1'
+      - null
+sprite_clip_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - frame_id
+    - duration_ms
+  rows:
+    - - character.ep02-intake.idle
+      - main.edit-2026-12-26_08-46-31-68f33532
+      - idle.down_right
+      - 0
+      - idle.0
+      - 167
+    - - character.ep02-intake.idle
+      - main.edit-2026-12-26_08-46-31-68f33532
+      - idle.down_right
+      - 1
+      - idle.1
+      - 166
+    - - character.ep02-intake.idle
+      - main.edit-2026-12-26_08-46-31-68f33532
+      - idle.down_right
+      - 2
+      - idle.2
+      - 167
+    - - character.ep02-intake.idle
+      - main.edit-2026-12-26_08-46-31-68f33532
+      - idle.down_right
+      - 3
+      - idle.3
+      - 167
+    - - character.ep02-intake.idle
+      - main.edit-2026-12-26_08-46-31-68f33532
+      - idle.down_right
+      - 4
+      - idle.4
+      - 166
+    - - character.ep02-intake.idle
+      - main.edit-2026-12-26_08-46-31-68f33532
+      - idle.down_right
+      - 5
+      - idle.5
+      - 167
+    - - character.ep02-intake.idle
+      - main.edit-2026-12-26_08-46-31-68f33532
+      - idle.down_right
+      - 6
+      - idle.6
+      - 167
+    - - character.ep02-intake.idle
+      - main.edit-2026-12-26_08-46-31-68f33532
+      - idle.down_right
+      - 7
+      - idle.7
+      - 166
+    - - character.ep02-intake.idle
+      - main.edit-2026-12-26_08-46-31-68f33532
+      - idle.down_right
+      - 8
+      - idle.8
+      - 167
+    - - character.ep02-intake.idle
+      - main.edit-2026-12-26_08-46-31-68f33532
+      - idle.down_right
+      - 9
+      - idle.9
+      - 167
+    - - character.ep02-intake.idle
+      - main.edit-2026-12-26_08-46-31-68f33532
+      - idle.down_right
+      - 10
+      - idle.10
+      - 166
+    - - character.ep02-intake.idle
+      - main.edit-2026-12-26_08-46-31-68f33532
+      - idle.down_right
+      - 11
+      - idle.11
+      - 167
+    - - character.ep02-intake.walk
+      - main.edit-2026-12-26_08-46-35-93d24193
+      - walk.down_right
+      - 0
+      - walk.0
+      - 167
+    - - character.ep02-intake.walk
+      - main.edit-2026-12-26_08-46-35-93d24193
+      - walk.down_right
+      - 1
+      - walk.1
+      - 166
+    - - character.ep02-intake.walk
+      - main.edit-2026-12-26_08-46-35-93d24193
+      - walk.down_right
+      - 2
+      - walk.2
+      - 167
+    - - character.ep02-intake.walk
+      - main.edit-2026-12-26_08-46-35-93d24193
+      - walk.down_right
+      - 3
+      - walk.3
+      - 167
+    - - character.ep02-intake.walk
+      - main.edit-2026-12-26_08-46-35-93d24193
+      - walk.down_right
+      - 4
+      - walk.4
+      - 166
+    - - character.ep02-intake.walk
+      - main.edit-2026-12-26_08-46-35-93d24193
+      - walk.down_right
+      - 5
+      - walk.5
+      - 167
+    - - character.ep02-intake.walk
+      - main.edit-2026-12-26_08-46-35-93d24193
+      - walk.down_right
+      - 6
+      - walk.6
+      - 167
+    - - character.ep02-intake.walk
+      - main.edit-2026-12-26_08-46-35-93d24193
+      - walk.down_right
+      - 7
+      - walk.7
+      - 166
+    - - character.ep02-intake.walk
+      - main.edit-2026-12-26_08-46-35-93d24193
+      - walk.down_right
+      - 8
+      - walk.8
+      - 167
+    - - character.ep02-intake.walk
+      - main.edit-2026-12-26_08-46-35-93d24193
+      - walk.down_right
+      - 9
+      - walk.9
+      - 167
+sprite_clips:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - clip_order
+    - action
+    - direction
+    - loop
+    - next_clip_id
+  rows:
+    - - character.ep02-intake.idle
+      - main.edit-2026-12-26_08-46-31-68f33532
+      - idle.down_right
+      - 0
+      - idle
+      - down_right
+      - true
+      - null
+    - - character.ep02-intake.walk
+      - main.edit-2026-12-26_08-46-35-93d24193
+      - walk.down_right
+      - 0
+      - walk
+      - down_right
+      - true
+      - null
+sprite_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - frame_id
+    - frame_order
+    - rect_x
+    - rect_y
+    - width
+    - height
+    - anchor_x
+    - anchor_y
+  rows:
+    - - character.ep02-intake.idle
+      - main.edit-2026-12-26_08-46-31-68f33532
+      - idle.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '133'
+      - '254'
+    - - character.ep02-intake.idle
+      - main.edit-2026-12-26_08-46-31-68f33532
+      - idle.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '133'
+      - '254'
+    - - character.ep02-intake.idle
+      - main.edit-2026-12-26_08-46-31-68f33532
+      - idle.10
+      - 10
+      - 1024
+      - 256
+      - 256
+      - 256
+      - '133'
+      - '254'
+    - - character.ep02-intake.idle
+      - main.edit-2026-12-26_08-46-31-68f33532
+      - idle.11
+      - 11
+      - 1280
+      - 256
+      - 256
+      - 256
+      - '133'
+      - '254'
+    - - character.ep02-intake.idle
+      - main.edit-2026-12-26_08-46-31-68f33532
+      - idle.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '133'
+      - '254'
+    - - character.ep02-intake.idle
+      - main.edit-2026-12-26_08-46-31-68f33532
+      - idle.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '133'
+      - '254'
+    - - character.ep02-intake.idle
+      - main.edit-2026-12-26_08-46-31-68f33532
+      - idle.4
+      - 4
+      - 1024
+      - 0
+      - 256
+      - 256
+      - '133'
+      - '254'
+    - - character.ep02-intake.idle
+      - main.edit-2026-12-26_08-46-31-68f33532
+      - idle.5
+      - 5
+      - 1280
+      - 0
+      - 256
+      - 256
+      - '133'
+      - '254'
+    - - character.ep02-intake.idle
+      - main.edit-2026-12-26_08-46-31-68f33532
+      - idle.6
+      - 6
+      - 0
+      - 256
+      - 256
+      - 256
+      - '133'
+      - '254'
+    - - character.ep02-intake.idle
+      - main.edit-2026-12-26_08-46-31-68f33532
+      - idle.7
+      - 7
+      - 256
+      - 256
+      - 256
+      - 256
+      - '133'
+      - '254'
+    - - character.ep02-intake.idle
+      - main.edit-2026-12-26_08-46-31-68f33532
+      - idle.8
+      - 8
+      - 512
+      - 256
+      - 256
+      - 256
+      - '133'
+      - '254'
+    - - character.ep02-intake.idle
+      - main.edit-2026-12-26_08-46-31-68f33532
+      - idle.9
+      - 9
+      - 768
+      - 256
+      - 256
+      - 256
+      - '133'
+      - '254'
+    - - character.ep02-intake.walk
+      - main.edit-2026-12-26_08-46-35-93d24193
+      - walk.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.ep02-intake.walk
+      - main.edit-2026-12-26_08-46-35-93d24193
+      - walk.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.ep02-intake.walk
+      - main.edit-2026-12-26_08-46-35-93d24193
+      - walk.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.ep02-intake.walk
+      - main.edit-2026-12-26_08-46-35-93d24193
+      - walk.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.ep02-intake.walk
+      - main.edit-2026-12-26_08-46-35-93d24193
+      - walk.4
+      - 4
+      - 1024
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.ep02-intake.walk
+      - main.edit-2026-12-26_08-46-35-93d24193
+      - walk.5
+      - 5
+      - 0
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.ep02-intake.walk
+      - main.edit-2026-12-26_08-46-35-93d24193
+      - walk.6
+      - 6
+      - 256
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.ep02-intake.walk
+      - main.edit-2026-12-26_08-46-35-93d24193
+      - walk.7
+      - 7
+      - 512
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.ep02-intake.walk
+      - main.edit-2026-12-26_08-46-35-93d24193
+      - walk.8
+      - 8
+      - 768
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.ep02-intake.walk
+      - main.edit-2026-12-26_08-46-35-93d24193
+      - walk.9
+      - 9
+      - 1024
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+sprite_markers:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - marker_type
+    - marker_order
+  rows: []
+sprite_profiles:
+  columns:
+    - profile_id
+    - actor_kind
+    - display_name
+    - artwork_direction
+    - retired
+    - height_percent
+  rows:
+    - - ep02-intake
+      - companion
+      - 인수 담당
+      - down_right
+      - false
+      - 100
+sprite_sheet_versions:
+  columns:
+    - animation_id
+    - sheet_version
+    - image_id
+    - image_version
+    - metadata_path
+    - source_metadata
+    - metadata_sha256
+    - source_sha256
+    - fps
+    - has_markers
+  rows:
+    - - character.ep02-intake.idle
+      - main.edit-2026-12-26_08-46-31-68f33532
+      - sprite.image.characters.ep02-intake.idle.main
+      - main-edit-2026-12-26_08-46-31-68f33532
+      - assets/characters/ep02-intake/animations/idle/idle-main.animation.json
+      - expectedBinding: null
+        newProfileName: 인수 담당
+        referenceBodyHeight: 252
+        replaceBinding:
+        - ep02-intake
+        - story
+        - idle
+        sheetHistoryId: 2026-12-26_08-46-31-68f33532
+        source: minimax-h3-i2v-2026-12-25_20-11-27-a3a28d4a-6fps-r1
+        sourceIndices:
+        - 4
+        - 8
+        - 12
+        - 16
+        - 20
+        - 24
+        - 28
+        - 32
+        - 36
+        - 40
+        - 44
+        - 48
+      - 62ea3d4cbc73b6e364ce58bc441a82fa7c8a360d3788acdaa4fd64f2c08bb2b7
+      - 30b31f5b551f703eefbce693c20ff61df69a8ce68af8fbfcd7c8f3bf861ec391
+      - 6
+      - true
+    - - character.ep02-intake.walk
+      - main.edit-2026-12-26_08-46-35-93d24193
+      - sprite.image.characters.ep02-intake.walk.main
+      - main-edit-2026-12-26_08-46-35-93d24193
+      - assets/characters/ep02-intake/animations/walk/walk-main.animation.json
+      - expectedBinding: null
+        referenceBodyHeight: 252
+        replaceBinding:
+        - ep02-intake
+        - story
+        - walk
+        sheetHistoryId: 2026-12-26_08-46-35-93d24193
+        source: minimax-h3-i2v-2026-12-25_20-11-27-bc32b35f-6fps-r1
+        sourceIndices:
+        - 62
+        - 66
+        - 70
+        - 74
+        - 78
+        - 82
+        - 86
+        - 90
+        - 94
+        - 98
+      - 066ba40ec01adacf0536c7978522a7abfe9b1622a57f504488636ae064dbbc0a
+      - 4bd31e9e88d437b95b0b0488974ff23de960a38b93adea50e9023e43e3540005
+      - 6
+      - true
+registrations:
+- managementId: sprite.animation.characters.ep02-intake.idle.main
+  sheet:
+  - character.ep02-intake.idle
+  - main.edit-2026-12-26_08-46-31-68f33532
+  source:
+    operation: minimax-h3-i2v-2026-12-25_20-11-27-a3a28d4a-6fps-r1
+    path: .tmp/test/ep02-actors/20261225-183959/intake-idle-r1.png
+    repository: slime-workflow
+    sheetHistoryId: 2026-12-26_08-46-31-68f33532
+  version: main
+- managementId: sprite.animation.characters.ep02-intake.walk.main
+  sheet:
+  - character.ep02-intake.walk
+  - main.edit-2026-12-26_08-46-35-93d24193
+  source:
+    operation: minimax-h3-i2v-2026-12-25_20-11-27-bc32b35f-6fps-r1
+    path: .tmp/test/ep02-actors/20261225-183959/intake-walk-r1.png
+    repository: slime-workflow
+    sheetHistoryId: 2026-12-26_08-46-35-93d24193
+  version: main
+- image: original
+  managementId: sprite.image.characters.ep02-intake.idle.main
+  source:
+    operation: minimax-h3-i2v-2026-12-25_20-11-27-a3a28d4a-6fps-r1
+    path: .tmp/test/ep02-actors/20261225-183959/intake-idle-r1.png
+    repository: slime-workflow
+    sheetHistoryId: 2026-12-26_08-46-31-68f33532
+  version: main
+- image: original
+  managementId: sprite.image.characters.ep02-intake.walk.main
+  source:
+    operation: minimax-h3-i2v-2026-12-25_20-11-27-bc32b35f-6fps-r1
+    path: .tmp/test/ep02-actors/20261225-183959/intake-walk-r1.png
+    repository: slime-workflow
+    sheetHistoryId: 2026-12-26_08-46-35-93d24193
+  version: main

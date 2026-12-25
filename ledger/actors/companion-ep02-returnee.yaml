@@ -1,0 +1,608 @@
+image_versions:
+  columns:
+    - image_id
+    - image_version
+    - source_path
+    - image_sha256
+    - image_width
+    - image_height
+    - published_path
+  rows:
+    - - sprite.image.characters.ep02-returnee.idle.main
+      - main-edit-2026-12-26_08-46-39-ba671ad0
+      - assets/characters/ep02-returnee/animations/idle/idle-main.png
+      - 4e3bf110c8817f3d0cc0072892612a699da5cc258622400610f84683ad06103d
+      - 1536
+      - 512
+      - /registered-assets/assets/characters/ep02-returnee/animations/idle/idle-main.png
+    - - sprite.image.characters.ep02-returnee.walk.main
+      - main-edit-2026-12-26_08-46-43-975589b9
+      - assets/characters/ep02-returnee/animations/walk/walk-main.png
+      - 173c3c89aa1523e6b81889403f30abeba85f26472e8b0e1cc948a4ed8338e8be
+      - 1536
+      - 512
+      - /registered-assets/assets/characters/ep02-returnee/animations/walk/walk-main.png
+sprite_action_bindings:
+  columns:
+    - profile_id
+    - context
+    - action
+    - animation_id
+    - sheet_version
+    - clip_id
+    - playback_fps
+    - body_height
+    - scale_ratio
+    - fixed_frame_index
+  rows:
+    - - ep02-returnee
+      - story
+      - idle
+      - character.ep02-returnee.idle
+      - main.edit-2026-12-26_08-46-39-ba671ad0
+      - idle.down_right
+      - 6
+      - '252'
+      - '1'
+      - null
+    - - ep02-returnee
+      - story
+      - walk
+      - character.ep02-returnee.walk
+      - main.edit-2026-12-26_08-46-43-975589b9
+      - walk.down_right
+      - 6
+      - '252'
+      - '1'
+      - null
+sprite_clip_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - frame_id
+    - duration_ms
+  rows:
+    - - character.ep02-returnee.idle
+      - main.edit-2026-12-26_08-46-39-ba671ad0
+      - idle.down_right
+      - 0
+      - idle.0
+      - 167
+    - - character.ep02-returnee.idle
+      - main.edit-2026-12-26_08-46-39-ba671ad0
+      - idle.down_right
+      - 1
+      - idle.1
+      - 166
+    - - character.ep02-returnee.idle
+      - main.edit-2026-12-26_08-46-39-ba671ad0
+      - idle.down_right
+      - 2
+      - idle.2
+      - 167
+    - - character.ep02-returnee.idle
+      - main.edit-2026-12-26_08-46-39-ba671ad0
+      - idle.down_right
+      - 3
+      - idle.3
+      - 167
+    - - character.ep02-returnee.idle
+      - main.edit-2026-12-26_08-46-39-ba671ad0
+      - idle.down_right
+      - 4
+      - idle.4
+      - 166
+    - - character.ep02-returnee.idle
+      - main.edit-2026-12-26_08-46-39-ba671ad0
+      - idle.down_right
+      - 5
+      - idle.5
+      - 167
+    - - character.ep02-returnee.idle
+      - main.edit-2026-12-26_08-46-39-ba671ad0
+      - idle.down_right
+      - 6
+      - idle.6
+      - 167
+    - - character.ep02-returnee.idle
+      - main.edit-2026-12-26_08-46-39-ba671ad0
+      - idle.down_right
+      - 7
+      - idle.7
+      - 166
+    - - character.ep02-returnee.idle
+      - main.edit-2026-12-26_08-46-39-ba671ad0
+      - idle.down_right
+      - 8
+      - idle.8
+      - 167
+    - - character.ep02-returnee.idle
+      - main.edit-2026-12-26_08-46-39-ba671ad0
+      - idle.down_right
+      - 9
+      - idle.9
+      - 167
+    - - character.ep02-returnee.idle
+      - main.edit-2026-12-26_08-46-39-ba671ad0
+      - idle.down_right
+      - 10
+      - idle.10
+      - 166
+    - - character.ep02-returnee.idle
+      - main.edit-2026-12-26_08-46-39-ba671ad0
+      - idle.down_right
+      - 11
+      - idle.11
+      - 167
+    - - character.ep02-returnee.walk
+      - main.edit-2026-12-26_08-46-43-975589b9
+      - walk.down_right
+      - 0
+      - walk.0
+      - 167
+    - - character.ep02-returnee.walk
+      - main.edit-2026-12-26_08-46-43-975589b9
+      - walk.down_right
+      - 1
+      - walk.1
+      - 166
+    - - character.ep02-returnee.walk
+      - main.edit-2026-12-26_08-46-43-975589b9
+      - walk.down_right
+      - 2
+      - walk.2
+      - 167
+    - - character.ep02-returnee.walk
+      - main.edit-2026-12-26_08-46-43-975589b9
+      - walk.down_right
+      - 3
+      - walk.3
+      - 167
+    - - character.ep02-returnee.walk
+      - main.edit-2026-12-26_08-46-43-975589b9
+      - walk.down_right
+      - 4
+      - walk.4
+      - 166
+    - - character.ep02-returnee.walk
+      - main.edit-2026-12-26_08-46-43-975589b9
+      - walk.down_right
+      - 5
+      - walk.5
+      - 167
+    - - character.ep02-returnee.walk
+      - main.edit-2026-12-26_08-46-43-975589b9
+      - walk.down_right
+      - 6
+      - walk.6
+      - 167
+    - - character.ep02-returnee.walk
+      - main.edit-2026-12-26_08-46-43-975589b9
+      - walk.down_right
+      - 7
+      - walk.7
+      - 166
+    - - character.ep02-returnee.walk
+      - main.edit-2026-12-26_08-46-43-975589b9
+      - walk.down_right
+      - 8
+      - walk.8
+      - 167
+    - - character.ep02-returnee.walk
+      - main.edit-2026-12-26_08-46-43-975589b9
+      - walk.down_right
+      - 9
+      - walk.9
+      - 167
+    - - character.ep02-returnee.walk
+      - main.edit-2026-12-26_08-46-43-975589b9
+      - walk.down_right
+      - 10
+      - walk.10
+      - 166
+sprite_clips:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - clip_order
+    - action
+    - direction
+    - loop
+    - next_clip_id
+  rows:
+    - - character.ep02-returnee.idle
+      - main.edit-2026-12-26_08-46-39-ba671ad0
+      - idle.down_right
+      - 0
+      - idle
+      - down_right
+      - true
+      - null
+    - - character.ep02-returnee.walk
+      - main.edit-2026-12-26_08-46-43-975589b9
+      - walk.down_right
+      - 0
+      - walk
+      - down_right
+      - true
+      - null
+sprite_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - frame_id
+    - frame_order
+    - rect_x
+    - rect_y
+    - width
+    - height
+    - anchor_x
+    - anchor_y
+  rows:
+    - - character.ep02-returnee.idle
+      - main.edit-2026-12-26_08-46-39-ba671ad0
+      - idle.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - character.ep02-returnee.idle
+      - main.edit-2026-12-26_08-46-39-ba671ad0
+      - idle.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - character.ep02-returnee.idle
+      - main.edit-2026-12-26_08-46-39-ba671ad0
+      - idle.10
+      - 10
+      - 1024
+      - 256
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - character.ep02-returnee.idle
+      - main.edit-2026-12-26_08-46-39-ba671ad0
+      - idle.11
+      - 11
+      - 1280
+      - 256
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - character.ep02-returnee.idle
+      - main.edit-2026-12-26_08-46-39-ba671ad0
+      - idle.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - character.ep02-returnee.idle
+      - main.edit-2026-12-26_08-46-39-ba671ad0
+      - idle.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - character.ep02-returnee.idle
+      - main.edit-2026-12-26_08-46-39-ba671ad0
+      - idle.4
+      - 4
+      - 1024
+      - 0
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - character.ep02-returnee.idle
+      - main.edit-2026-12-26_08-46-39-ba671ad0
+      - idle.5
+      - 5
+      - 1280
+      - 0
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - character.ep02-returnee.idle
+      - main.edit-2026-12-26_08-46-39-ba671ad0
+      - idle.6
+      - 6
+      - 0
+      - 256
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - character.ep02-returnee.idle
+      - main.edit-2026-12-26_08-46-39-ba671ad0
+      - idle.7
+      - 7
+      - 256
+      - 256
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - character.ep02-returnee.idle
+      - main.edit-2026-12-26_08-46-39-ba671ad0
+      - idle.8
+      - 8
+      - 512
+      - 256
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - character.ep02-returnee.idle
+      - main.edit-2026-12-26_08-46-39-ba671ad0
+      - idle.9
+      - 9
+      - 768
+      - 256
+      - 256
+      - 256
+      - '127'
+      - '254'
+    - - character.ep02-returnee.walk
+      - main.edit-2026-12-26_08-46-43-975589b9
+      - walk.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.ep02-returnee.walk
+      - main.edit-2026-12-26_08-46-43-975589b9
+      - walk.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.ep02-returnee.walk
+      - main.edit-2026-12-26_08-46-43-975589b9
+      - walk.10
+      - 10
+      - 1024
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.ep02-returnee.walk
+      - main.edit-2026-12-26_08-46-43-975589b9
+      - walk.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.ep02-returnee.walk
+      - main.edit-2026-12-26_08-46-43-975589b9
+      - walk.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.ep02-returnee.walk
+      - main.edit-2026-12-26_08-46-43-975589b9
+      - walk.4
+      - 4
+      - 1024
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.ep02-returnee.walk
+      - main.edit-2026-12-26_08-46-43-975589b9
+      - walk.5
+      - 5
+      - 1280
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.ep02-returnee.walk
+      - main.edit-2026-12-26_08-46-43-975589b9
+      - walk.6
+      - 6
+      - 0
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.ep02-returnee.walk
+      - main.edit-2026-12-26_08-46-43-975589b9
+      - walk.7
+      - 7
+      - 256
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.ep02-returnee.walk
+      - main.edit-2026-12-26_08-46-43-975589b9
+      - walk.8
+      - 8
+      - 512
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.ep02-returnee.walk
+      - main.edit-2026-12-26_08-46-43-975589b9
+      - walk.9
+      - 9
+      - 768
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+sprite_markers:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - marker_type
+    - marker_order
+  rows: []
+sprite_profiles:
+  columns:
+    - profile_id
+    - actor_kind
+    - display_name
+    - artwork_direction
+    - retired
+    - height_percent
+  rows:
+    - - ep02-returnee
+      - companion
+      - 귀환 여성
+      - down_right
+      - false
+      - 100
+sprite_sheet_versions:
+  columns:
+    - animation_id
+    - sheet_version
+    - image_id
+    - image_version
+    - metadata_path
+    - source_metadata
+    - metadata_sha256
+    - source_sha256
+    - fps
+    - has_markers
+  rows:
+    - - character.ep02-returnee.idle
+      - main.edit-2026-12-26_08-46-39-ba671ad0
+      - sprite.image.characters.ep02-returnee.idle.main
+      - main-edit-2026-12-26_08-46-39-ba671ad0
+      - assets/characters/ep02-returnee/animations/idle/idle-main.animation.json
+      - expectedBinding: null
+        newProfileName: 귀환 여성
+        referenceBodyHeight: 252
+        replaceBinding:
+        - ep02-returnee
+        - story
+        - idle
+        sheetHistoryId: 2026-12-26_08-46-39-ba671ad0
+        source: minimax-h3-i2v-2026-12-25_20-11-26-b647c05e-6fps-r1
+        sourceIndices:
+        - 4
+        - 8
+        - 12
+        - 16
+        - 20
+        - 24
+        - 28
+        - 32
+        - 36
+        - 40
+        - 44
+        - 48
+      - 1bd1986b37b4dd57bc1b488bf86f6ce4339d60d12cd392954f4191c39c07702a
+      - bf67cc53e13636d9fc15454e7b9a50eb9a04d32ea2b101e3734d3601346e49ac
+      - 6
+      - true
+    - - character.ep02-returnee.walk
+      - main.edit-2026-12-26_08-46-43-975589b9
+      - sprite.image.characters.ep02-returnee.walk.main
+      - main-edit-2026-12-26_08-46-43-975589b9
+      - assets/characters/ep02-returnee/animations/walk/walk-main.animation.json
+      - expectedBinding: null
+        referenceBodyHeight: 252
+        replaceBinding:
+        - ep02-returnee
+        - story
+        - walk
+        sheetHistoryId: 2026-12-26_08-46-43-975589b9
+        source: minimax-h3-i2v-2026-12-25_20-11-26-6bf3365a-6fps-r1
+        sourceIndices:
+        - 42
+        - 46
+        - 50
+        - 53
+        - 57
+        - 61
+        - 65
+        - 69
+        - 73
+        - 76
+        - 80
+      - 78fa7c367bc7bb7d04e0247eccf54c6e9f02fd435f502e680687105f1544b1f4
+      - e36b360eb5860a72fbdda9a32b9d666d99829a9476d698712e7fcfceb7ee77f0
+      - 6
+      - true
+registrations:
+- managementId: sprite.animation.characters.ep02-returnee.idle.main
+  sheet:
+  - character.ep02-returnee.idle
+  - main.edit-2026-12-26_08-46-39-ba671ad0
+  source:
+    operation: minimax-h3-i2v-2026-12-25_20-11-26-b647c05e-6fps-r1
+    path: .tmp/test/ep02-actors/20261225-183959/returnee-idle-r1.png
+    repository: slime-workflow
+    sheetHistoryId: 2026-12-26_08-46-39-ba671ad0
+  version: main
+- managementId: sprite.animation.characters.ep02-returnee.walk.main
+  sheet:
+  - character.ep02-returnee.walk
+  - main.edit-2026-12-26_08-46-43-975589b9
+  source:
+    operation: minimax-h3-i2v-2026-12-25_20-11-26-6bf3365a-6fps-r1
+    path: .tmp/test/ep02-actors/20261225-183959/returnee-walk-r1.png
+    repository: slime-workflow
+    sheetHistoryId: 2026-12-26_08-46-43-975589b9
+  version: main
+- image: original
+  managementId: sprite.image.characters.ep02-returnee.idle.main
+  source:
+    operation: minimax-h3-i2v-2026-12-25_20-11-26-b647c05e-6fps-r1
+    path: .tmp/test/ep02-actors/20261225-183959/returnee-idle-r1.png
+    repository: slime-workflow
+    sheetHistoryId: 2026-12-26_08-46-39-ba671ad0
+  version: main
+- image: original
+  managementId: sprite.image.characters.ep02-returnee.walk.main
+  source:
+    operation: minimax-h3-i2v-2026-12-25_20-11-26-6bf3365a-6fps-r1
+    path: .tmp/test/ep02-actors/20261225-183959/returnee-walk-r1.png
+    repository: slime-workflow
+    sheetHistoryId: 2026-12-26_08-46-43-975589b9
+  version: main

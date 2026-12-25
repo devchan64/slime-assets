@@ -363,11 +363,16 @@ def prepare_companion_profile(
             or companion_display_name.strip() != companion_display_name
         ):
             raise ValueError('최초 동료 대기 프로필 오류')
+        # 첫 대기 원화가 왼쪽을 향하는 경우에도 등록본을 반전하지 않는다.
+        (idle_clip,) = sprite_binding_edit.current_sheet_data['clips']
+        artwork_direction = idle_clip.get('direction', RIGHT_FACING_DIRECTION)
+        if artwork_direction not in (LEFT_FACING_DIRECTION, RIGHT_FACING_DIRECTION):
+            raise ValueError('동료 최초 대기 시트는 앞 사선이어야 합니다.')
         current_profile_row = [
             current_actor_id,
             COMPANION_PROFILE_KIND,
             companion_display_name,
-            RIGHT_FACING_DIRECTION,
+            artwork_direction,
             False,
             100,
         ]
