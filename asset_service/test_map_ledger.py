@@ -129,3 +129,12 @@ class MapLedgerTests(TestCase):
         current_map_tables['map_grid_cells'].popitem()
         with self.assertRaisesRegex(ValueError, '셀 누락'):
             encode_map_files(current_map_tables)
+
+    def test_malformed_shared_encounter_document_is_rejected_before_merge(self):
+        from asset_service.ledger_yaml import dump_yaml
+
+        files = encode_map_files(split_map_tables(build_map_fixture()))
+        for document in (None, [], {'data': None}, {'data': []}):
+            with self.subTest(document=document), self.assertRaisesRegex(ValueError, '공용 조우'):
+                shared = dump_yaml({'battlefield_encounters.yaml': document})
+                decode_map_files({**files, 'maps/shared/encounters.yaml': shared})

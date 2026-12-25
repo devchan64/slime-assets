@@ -17,6 +17,8 @@ from asset_service.ledger_yaml import dump_yaml, load_yaml
 
 MAP_TABLE_NAMES = frozenset(('map_documents', 'map_grid_cells', 'map_object_records'))
 ENCOUNTER_DOCUMENT_PATH = 'battlefield_encounters.yaml'
+ENCOUNTER_FILE_PREFIX = 'maps/encounters/'
+MAP_FILE_SUFFIX = '.yaml'
 ENCOUNTER_FIELD_NAMES = ('maps', 'mapBattlefields', 'mapRegions')
 MAP_IDENTIFIER_PATTERN = re.compile(r'[a-z][a-z0-9_-]*')
 MAP_FILE_PATTERN = re.compile(
@@ -341,13 +343,28 @@ def encode_map_files(current_map_tables):
                 for current_map_id in list(current_field_values):
                     if not MAP_IDENTIFIER_PATTERN.fullmatch(current_map_id):
                         raise ValueError('조우 맵 ID 오류')
-                    current_owner_files[f'maps/encounters/{current_map_id}.yaml'][current_field_name] = (
-                        current_field_values.pop(current_map_id)
-                    )
+                    current_owner_files[f'{ENCOUNTER_FILE_PREFIX}{current_map_id}{MAP_FILE_SUFFIX}'][
+                        current_field_name
+                    ] = current_field_values.pop(current_map_id)
     return {
         current_file_name: dump_yaml(current_file_data)
         for current_file_name, current_file_data in current_owner_files.items()
     }
+
+
+def merge_encounter_files(documents, encounters):
+    """맵별 조우 항목은 공용 문서에 선언된 필드에만 추가하며 기존 값을 덮어쓰지 않는다."""
+    if not encounters:
+        return
+    shared = documents.get(ENCOUNTER_DOCUMENT_PATH)
+    if not isinstance(shared, dict) or not isinstance(shared.get('data'), dict):
+        raise ValueError('공용 조우 문서 형식 오류')
+    for map_id, record in encounters.items():
+        for field, value in record.items():
+            entries = shared['data'].get(field)
+            if not isinstance(entries, dict) or map_id in entries:
+                raise ValueError('공용 조우 문서 누락 또는 중복')
+            entries[map_id] = value
 
 
 def decode_map_files(current_file_contents):
@@ -359,22 +376,16 @@ def decode_map_files(current_file_contents):
         current_file_data = load_yaml(current_file_bytes)
         if not isinstance(current_file_data, dict) or not current_file_data:
             raise ValueError('맵 원장 구조 오류')
-        if current_file_name.startswith('maps/encounters/'):
+        if current_file_name.startswith(ENCOUNTER_FILE_PREFIX):
             if set(current_file_data) - set(ENCOUNTER_FIELD_NAMES):
                 raise ValueError('조우 원장 필드 오류')
-            current_encounter_records[current_file_name.split('/')[-1][:-5]] = current_file_data
+            map_id = current_file_name.removeprefix(ENCOUNTER_FILE_PREFIX).removesuffix(MAP_FILE_SUFFIX)
+            current_encounter_records[map_id] = current_file_data
         else:
             if current_map_documents.keys() & current_file_data.keys():
                 raise ValueError('맵 문서 경로 중복')
             current_map_documents.update(current_file_data)
-    for current_map_id, current_encounter_record in current_encounter_records.items():
-        for current_field_name, current_field_value in current_encounter_record.items():
-            current_field_values = (
-                current_map_documents.get(ENCOUNTER_DOCUMENT_PATH, {}).get('data', {}).get(current_field_name)
-            )
-            if not isinstance(current_field_values, dict) or current_map_id in current_field_values:
-                raise ValueError('공용 조우 문서 누락 또는 중복')
-            current_field_values[current_map_id] = current_field_value
+    merge_encounter_files(current_map_documents, current_encounter_records)
     current_map_tables = split_map_tables(current_map_documents)
     if encode_map_files(current_map_tables) != current_file_contents:
         raise ValueError('맵 원장 소유자 또는 직렬화 불일치')
