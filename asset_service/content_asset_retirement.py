@@ -1,6 +1,7 @@
 """빌보드 폐기와 맵 배치 제거를 같은 DB 트랜잭션으로 처리한다."""
 from pathlib import PurePosixPath
 from psycopg.types.json import Jsonb
+from asset_service.asset_edit_contracts import PENDING_SNAPSHOT_STATE
 from asset_service.content_asset_queries import read_billboard_asset_record,read_content_generation_state
 from asset_service.content_asset_store import ContentRevisionConflict
 from asset_service.content_snapshots import hash_content_snapshot_payload
@@ -39,6 +40,6 @@ def retire_content_asset_record(current_database_connection,current_request_payl
         current_database_connection.execute('UPDATE content.billboard_assets SET retired=true,asset_revision=asset_revision+1 WHERE asset_id=%s',(current_request_payload['assetId'],))
         current_next_generation=current_generation_record['current_generation']+1
         current_database_connection.execute('UPDATE content.generations SET current_generation=%s WHERE singleton=true',(current_next_generation,))
-        current_response_record={**current_plan_record,'texture':current_request_payload['assetId'],'retired':True,'generation':current_next_generation,'snapshot':'pending'}
+        current_response_record={**current_plan_record,'texture':current_request_payload['assetId'],'retired':True,'generation':current_next_generation,'snapshot':PENDING_SNAPSHOT_STATE}
         current_database_connection.execute('INSERT INTO content.change_receipts (request_id,request_sha256,content_generation,changed_by,before_values,after_values,response_values) VALUES(%s,%s,%s,%s,%s,%s,%s)',(current_request_payload['requestId'],current_request_hash,current_next_generation,'management-retirement',Jsonb(current_plan_record),Jsonb(current_response_record),Jsonb(current_response_record)))
         return current_response_record

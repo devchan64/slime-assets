@@ -2,6 +2,7 @@
 
 from contextlib import asynccontextmanager, nullcontext
 from pathlib import Path as FileSystemPath
+from asset_service.asset_edit_contracts import MANAGEMENT_GATEWAY_EDITOR, PENDING_SNAPSHOT_STATE
 from asset_service.consumer_delivery import ConsumerDeliveryWorker
 from asset_service.ledger_worker import TableLedgerWorker, read_table_ledger_status
 import hmac
@@ -326,7 +327,7 @@ def register_asset_catalog_routes(current_service_application, current_connectio
                 current_database_connection,
                 current_asset_identifier,
                 current_save_request.model_dump(exclude_unset=True),
-                'management-gateway',
+                MANAGEMENT_GATEWAY_EDITOR,
             )
 
 
@@ -618,7 +619,7 @@ def register_billboard_change_routes(current_service_application, current_connec
                     current_database_connection,
                     current_batch_entry.assetId,
                     current_batch_entry.model_dump(exclude={'assetId'}, exclude_unset=True),
-                    'management-gateway',
+                    MANAGEMENT_GATEWAY_EDITOR,
                 )
                 for current_batch_entry in current_batch_request.changes
             ]
@@ -626,7 +627,7 @@ def register_billboard_change_routes(current_service_application, current_connec
                 'saved': True,
                 'count': len(current_saved_records),
                 'changes': current_saved_records,
-                'snapshot': 'pending',
+                'snapshot': PENDING_SNAPSHOT_STATE,
             }
 
     @current_service_application.post('/internal/v1/content/billboards/{current_asset_identifier}/image')
@@ -638,7 +639,7 @@ def register_billboard_change_routes(current_service_application, current_connec
                 current_database_connection,
                 current_asset_identifier,
                 current_image_request.model_dump(exclude={'image'}, exclude_unset=True),
-                'management-gateway',
+                MANAGEMENT_GATEWAY_EDITOR,
                 current_image_request.image.model_dump(),
             )
 

@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 from psycopg.types.json import Jsonb
+from asset_service.asset_edit_contracts import MANAGEMENT_GATEWAY_EDITOR, PENDING_SNAPSHOT_STATE
 from asset_service.palette_store import reconcile_palette_edit, validate_palette_map_change
 from asset_service.content_asset_store import ContentRevisionConflict
 from asset_service.content_map_documents import (
@@ -27,7 +28,6 @@ from asset_service.terrain_bridges import TerrainBridgeDefinition, validate_brid
 MAP_RECEIPT_MISSING = 'not_found'
 MAP_RECEIPT_MISMATCH = 'mismatch'
 MAP_RECEIPT_MATCHED = 'matched'
-MAP_CHANGE_AUTHOR = 'management-gateway'
 
 
 def is_field_tile_document(current_document_path):
@@ -277,7 +277,7 @@ def save_content_map_documents(current_database_connection, current_request_payl
         'saved': True,
         'generation': current_next_generation,
         'revisions': current_revision_records,
-        'snapshot': 'pending',
+        'snapshot': PENDING_SNAPSHOT_STATE,
     }
     current_database_connection.execute(
         'UPDATE content.generations SET current_generation=%s WHERE singleton=true',
@@ -291,7 +291,7 @@ def save_content_map_documents(current_database_connection, current_request_payl
             current_request_identifier,
             current_request_hash,
             current_next_generation,
-            MAP_CHANGE_AUTHOR,
+            MANAGEMENT_GATEWAY_EDITOR,
             Jsonb(current_before_records),
             Jsonb(current_after_records),
             Jsonb(current_response_record),

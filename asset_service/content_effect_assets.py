@@ -1,6 +1,7 @@
 """빌보드 점유·그림자 속성과 분리된 전용 애니메이션 이펙트 원장."""
 from psycopg.types.json import Jsonb
 from pathlib import PurePosixPath
+from asset_service.asset_edit_contracts import MANAGEMENT_GATEWAY_EDITOR, PENDING_SNAPSHOT_STATE
 
 
 def seed_effect_asset_records(current_database_connection,current_effect_records):
@@ -120,7 +121,7 @@ def register_content_effect_asset(current_database_connection, current_effect_re
     seed_effect_asset_records(current_database_connection, [current_effect_record])
     current_next_generation = current_generation_record['current_generation'] + 1
     current_database_connection.execute('UPDATE content.generations SET current_generation=%s WHERE singleton=true', (current_next_generation,))
-    return {'created': True, 'id': current_effect_record['id'], 'generation': current_next_generation, 'snapshot': 'pending'}
+    return {'created': True, 'id': current_effect_record['id'], 'generation': current_next_generation, 'snapshot': PENDING_SNAPSHOT_STATE}
 
 
 def replace_waypoint_effect_asset(current_database_connection, current_asset_identifier, current_request_payload):
@@ -155,8 +156,8 @@ def replace_waypoint_effect_asset(current_database_connection, current_asset_ide
     current_database_connection.execute('DELETE FROM content.effect_assets WHERE asset_id=%s', (current_asset_identifier,))
     current_next_generation = current_generation_record['current_generation'] + 1
     current_database_connection.execute('UPDATE content.generations SET current_generation=%s WHERE singleton=true', (current_next_generation,))
-    current_result_values = {'saved': True, 'id': current_next_effect['id'], 'replaced': current_asset_identifier, 'generation': current_next_generation, 'snapshot': 'pending'}
-    current_database_connection.execute('INSERT INTO content.change_receipts(request_id,request_sha256,content_generation,changed_by,before_values,after_values,response_values) VALUES(%s,%s,%s,%s,%s,%s,%s)', (current_request_identifier, current_request_hash, current_next_generation, 'management-gateway', Jsonb(current_before_values), Jsonb(current_next_effect), Jsonb(current_result_values)))
+    current_result_values = {'saved': True, 'id': current_next_effect['id'], 'replaced': current_asset_identifier, 'generation': current_next_generation, 'snapshot': PENDING_SNAPSHOT_STATE}
+    current_database_connection.execute('INSERT INTO content.change_receipts(request_id,request_sha256,content_generation,changed_by,before_values,after_values,response_values) VALUES(%s,%s,%s,%s,%s,%s,%s)', (current_request_identifier, current_request_hash, current_next_generation, MANAGEMENT_GATEWAY_EDITOR, Jsonb(current_before_values), Jsonb(current_next_effect), Jsonb(current_result_values)))
     return current_result_values
 
 
@@ -185,8 +186,8 @@ def save_effect_alignment_values(current_database_connection,current_asset_ident
         raise ValueError('연결 에셋·텍스처 변경은 별도 등록이 필요합니다.')
     current_after_values={**current_before_values,'alignment':current_alignment_values}
     current_next_generation=current_generation_record['current_generation']+1
-    current_response_values={'saved':True,'revision':hash_effect_asset_document(current_after_values),'generation':current_next_generation,'snapshot':'pending'}
+    current_response_values={'saved':True,'revision':hash_effect_asset_document(current_after_values),'generation':current_next_generation,'snapshot':PENDING_SNAPSHOT_STATE}
     current_database_connection.execute('UPDATE content.effect_assets SET document=%s WHERE asset_id=%s',(Jsonb(current_after_values),current_asset_identifier))
     current_database_connection.execute('UPDATE content.generations SET current_generation=%s WHERE singleton=true',(current_next_generation,))
-    current_database_connection.execute('INSERT INTO content.change_receipts(request_id,request_sha256,content_generation,changed_by,before_values,after_values,response_values) VALUES(%s,%s,%s,%s,%s,%s,%s)',(current_request_identifier,current_request_hash,current_next_generation,'management-gateway',Jsonb(current_before_values),Jsonb(current_after_values),Jsonb(current_response_values)))
+    current_database_connection.execute('INSERT INTO content.change_receipts(request_id,request_sha256,content_generation,changed_by,before_values,after_values,response_values) VALUES(%s,%s,%s,%s,%s,%s,%s)',(current_request_identifier,current_request_hash,current_next_generation,MANAGEMENT_GATEWAY_EDITOR,Jsonb(current_before_values),Jsonb(current_after_values),Jsonb(current_response_values)))
     return current_response_values

@@ -5,6 +5,7 @@ import json
 from pathlib import Path, PurePosixPath
 import re
 
+from asset_service.asset_edit_contracts import BILLBOARD_VERSION_PREFIX, billboard_image_path
 from asset_service.ledger_yaml import dump_yaml, load_yaml
 
 TABLE = 'asset_registrations'
@@ -210,8 +211,8 @@ def split_entries(entries, tables):
         current_owner_path = registration_owner_path(entry, actor_owner_paths, map_management_ids)
         image = tables[IMAGE_VERSION_TABLE].get(image_history_key(key, entry['source']))
         if 'billboardImageVersion' in entry['source']:
-            if (not image or path != 'assets/billboards/versions/' + entry['sha256'] + '.png'
-                    or entry['source']['billboardImageVersion'] != 'source-sha256-' + entry['sha256']):
+            if (not image or path != billboard_image_path(entry['sha256'])
+                    or entry['source']['billboardImageVersion'] != BILLBOARD_VERSION_PREFIX + entry['sha256']):
                 raise ValueError('빌보드 이미지 이력 불일치 ' + path)
         if image:
             if image[2:4] != [path, entry['sha256']] or ('width' in entry and image[4:6] != [entry['width'], entry['height']]):
