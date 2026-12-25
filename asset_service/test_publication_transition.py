@@ -24,3 +24,25 @@ class PublicationTransitionTests(TestCase):
             self.assertFalse(matches_publication_transition(marker, None, unrelated))
             self.assertFalse(matches_publication_transition(marker, unrelated, after))
             self.assertFalse(matches_publication_transition(marker, None, None))
+
+    def test_failed_staging_preserves_input_and_allows_retry(self):
+        from unittest.mock import patch
+        from asset_service import ledger_publisher as publisher
+
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            descriptors, files = publisher.build_changed_files(
+                {}, set(publisher.PUBLIC_TABLE_LAYOUTS), lambda name: {}
+            )
+            publisher.attach_sections(root, descriptors, files, {})
+            original = files.copy()
+            with publisher.lock_asset_ledger(root) as lock:
+                with patch.object(publisher, 'write_ledger_bytes', side_effect=OSError('기록 중단')):
+                    with self.assertRaisesRegex(OSError, '기록 중단'):
+                        publisher.publish_table_files(root, lock, {}, descriptors, files)
+                self.assertEqual(files.keys(), original.keys())
+                self.assertFalse((root / 'ledger').exists())
+                self.assertFalse((lock / PUBLICATION_TRANSITION_FILE).exists())
+                publisher.publish_table_files(root, lock, {}, descriptors, files)
+                self.assertEqual(files, original)
+                self.assertEqual(publisher.read_ledger_manifest(root / 'ledger'), descriptors)

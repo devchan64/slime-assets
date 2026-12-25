@@ -42,6 +42,8 @@ from asset_service.table_ledger import (
 
 
 LEDGER_MANIFEST_PATH = ASSET_MANIFEST_PATH
+LEDGER_DIRECTORY = Path(LEDGER_MANIFEST_PATH).parent.as_posix()
+PUBLICATION_TEMP_PREFIX = 'publish-'
 STAGED_TRANSITION_NAME = 'transition'
 RETRY_BASE = 'published'
 RETRY_BEFORE = 'beforeExchange'
@@ -161,6 +163,22 @@ def record_publication_transition(staging_directory, lock_directory, before, aft
     sync_ledger_directory(lock_directory)
 
 
+def stage_publication_files(ledger_root, staging_root, previous_hashes, updated_hashes, files):
+    """변경 없는 파일은 하드 링크로 재사용하고 전체 검증 뒤 하위 디렉터리부터 동기화한다."""
+    for name, digest in updated_hashes.items():
+        output = staging_root / name
+        if previous_hashes.get(name) == digest:
+            output.parent.mkdir(parents=True, exist_ok=True)
+            os.link(ledger_root / name, output)
+        else:
+            write_ledger_bytes(output, files[name])
+    verify_ledger_tree(staging_root, updated_hashes)
+    for child in sorted(staging_root.rglob('*'), reverse=True):
+        if child.is_dir():
+            sync_ledger_directory(child)
+    sync_ledger_directory(staging_root)
+
+
 def publish_table_files(
     current_repository_root,
     current_lock_directory,
@@ -170,29 +188,23 @@ def publish_table_files(
     *,
     recovery_state=None,
 ):
-    current_ledger_root = resolve_ledger_path(current_repository_root, 'ledger')
+    current_ledger_root = resolve_ledger_path(current_repository_root, LEDGER_DIRECTORY)
     previous_file_hashes = ledger_file_hashes(previous_table_descriptors)
     updated_file_hashes = ledger_file_hashes(updated_table_descriptors)
     verify_ledger_tree(current_ledger_root, previous_file_hashes)
     if updated_file_hashes == previous_file_hashes:
         return
-    updated_file_bytes[LEDGER_MANIFEST_NAME] = build_ledger_manifest(updated_table_descriptors)
+    staged_files = {
+        **updated_file_bytes,
+        LEDGER_MANIFEST_NAME: build_ledger_manifest(updated_table_descriptors),
+    }
     with tempfile.TemporaryDirectory(
-        dir=current_lock_directory, prefix='publish-'
+        dir=current_lock_directory, prefix=PUBLICATION_TEMP_PREFIX
     ) as temporary_directory_name:
-        current_staging_root = Path(temporary_directory_name) / 'ledger'
-        for current_file_name, current_file_hash in updated_file_hashes.items():
-            current_output_path = current_staging_root / current_file_name
-            if previous_file_hashes.get(current_file_name) == current_file_hash:
-                current_output_path.parent.mkdir(parents=True, exist_ok=True)
-                os.link(current_ledger_root / current_file_name, current_output_path)
-            else:
-                write_ledger_bytes(current_output_path, updated_file_bytes[current_file_name])
-        verify_ledger_tree(current_staging_root, updated_file_hashes)
-        for current_child_directory in sorted(current_staging_root.rglob('*'), reverse=True):
-            if current_child_directory.is_dir():
-                sync_ledger_directory(current_child_directory)
-        sync_ledger_directory(current_staging_root)
+        current_staging_root = Path(temporary_directory_name) / LEDGER_DIRECTORY
+        stage_publication_files(
+            current_ledger_root, current_staging_root, previous_file_hashes, updated_file_hashes, staged_files
+        )
         record_publication_transition(
             Path(temporary_directory_name),
             current_lock_directory,
@@ -339,7 +351,7 @@ def export_committed_tables(current_connection_factory, current_repository_root)
                 return False
             if current_dirty_tables - PUBLIC_TABLE_LAYOUTS.keys():
                 raise ValueError('공개 목록에 없는 테이블입니다.')
-            current_ledger_root = resolve_ledger_path(current_repository_root, 'ledger')
+            current_ledger_root = resolve_ledger_path(current_repository_root, LEDGER_DIRECTORY)
             previous_table_descriptors = (
                 read_ledger_manifest(current_ledger_root) if current_ledger_root.exists() else {}
             )
