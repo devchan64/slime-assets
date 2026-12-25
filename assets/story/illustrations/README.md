@@ -16,11 +16,11 @@
 
 가람편 삽화는 `assets/story/illustrations/garam/` 아래에만 등록한다. 이전 경로는 과거 등록을 읽을 때만 허용한다. 폐기된 삽화의 `source.canonical_path`는 해시와 규격이 같은 현행 등록을 가리킨다. 대상이 삭제되고 대체 등록이 없으면 당시 경로를 `source.previous_canonical_path`에 보존하고 현행 참조는 제거한다.
 
-신규 삽화는 작업 폴더에 `<삽화ID>-r1.webp`부터 보관하고 채택하면 `<삽화ID>-main.webp`에 반영한다. 기존 삽화는 재채택해도 `cs-garam-ep00-art-020-v1.webp`로 관리한다. 테스트 회차를 삽화 ID나 팔레트에 넣지 않는다. 기존 불변 등록과 충돌하면 원본을 보존하고 등록 전 충돌을 보고한다.
+신규 삽화는 작업 폴더에 `<삽화ID>-r1.webp`부터 보관하고 채택하면 `<삽화ID>-main.webp`에 반영한다. 기존 삽화를 수정 저장하거나 재채택하면 같은 삽화 ID의 `-main.webp`를 사용한다. 이전 `v1` 원본과 불변 등록은 보존하고 대본·팔레트의 현행 참조를 함께 갱신한다. 이미 별도 채택본이 있으면 덮어쓰기 전에 이력을 대조한다. 테스트 회차를 삽화 ID나 팔레트에 넣지 않는다. 기존 불변 등록과 충돌하면 원본을 보존하고 등록 전 충돌을 보고한다.
 
 | 용도 | 경로 예시 | 적용 기준 |
 |---|---|---|
-| 신규 장면·장소 삽화 | `assets/story/illustrations/garam/ep00-prologue/cs-garam-ep00-art-020-v1.webp` | 대본의 삽화 ID와 파일명을 일치시킨다. |
+| 신규 장면·장소 삽화 | `assets/story/illustrations/garam/ep00-prologue/cs-garam-ep00-art-017-main.webp` | 대본의 삽화 ID와 파일명을 일치시킨다. |
 | 여러 장면에서 쓰는 단서 | `assets/story/illustrations/garam/ep00-prologue/cs-garam-ep00-art-013-v1.webp` | 같은 그림을 사용하는 장면들이 하나의 식별자를 공유한다. |
 | 화자 초상화 | `assets/story/portraits/mire-face-v1.webp` | 얼굴 원화와 표시 규격은 저장소의 [초상화 지침](../../../AGENTS.md#스토리-대화-초상화)을 따른다. |
 
