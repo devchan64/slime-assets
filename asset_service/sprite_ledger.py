@@ -1,6 +1,8 @@
 """시트 좌표와 출처 정보를 캐릭터 원장의 불변 버전으로 분해한다."""
 
+from collections import defaultdict
 from decimal import Decimal
+from asset_service.animation_projection import IMAGE_VERSION_TABLE, SPRITE_SHEET_TABLE
 from asset_service.table_ledger import (
     PUBLIC_TABLE_LAYOUTS,
     normalize_table_value,
@@ -59,7 +61,28 @@ def validate_sheet_playback(sheet_data):
 
 
 def split_sprite_sheet(current_table_rows, current_sheet_data, current_registry_entries):
+    """시트 하나를 검증하고 병합한다. 분해 오류나 기존 키 충돌 시 호출자의 행을 그대로 둔다."""
     validate_sheet_playback(current_sheet_data)
+    pending_rows = defaultdict(dict)
+    sheet_key = stage_sheet_versions(pending_rows, current_sheet_data, current_registry_entries)
+    stage_sprite_frames(pending_rows, current_sheet_data, sheet_key)
+    stage_clip_sequences(pending_rows, current_sheet_data, sheet_key)
+    merge_sprite_rows(current_table_rows, pending_rows)
+
+
+def merge_sprite_rows(current_table_rows, pending_rows):
+    # 같은 키와 내용은 이미 반영한 시트다. 마지막 테이블까지 대조한 뒤 누락 행만 추가한다.
+    for table_name, rows in pending_rows.items():
+        existing_rows = current_table_rows[table_name]
+        for key, row in rows.items():
+            if key in existing_rows and existing_rows[key] != row:
+                raise ValueError(f'스프라이트 등록 키 중복 {table_name} {key}')
+    for table_name, rows in pending_rows.items():
+        for key, row in rows.items():
+            current_table_rows[table_name].setdefault(key, row)
+
+
+def stage_sheet_versions(current_table_rows, current_sheet_data, current_registry_entries):
     current_image_entry, current_metadata_entry, current_source_entry = current_registry_entries
     current_sheet_key = [current_sheet_data['animationId'], current_sheet_data['version']]
     current_image_key = [current_image_entry['managementId'], current_image_entry['version']]
@@ -88,7 +111,7 @@ def split_sprite_sheet(current_table_rows, current_sheet_data, current_registry_
     current_sheet_size = current_sheet_data['sheet']
     insert_sprite_record(
         current_table_rows,
-        'image_versions',
+        IMAGE_VERSION_TABLE,
         current_image_key
         + [
             current_image_path,
@@ -100,7 +123,7 @@ def split_sprite_sheet(current_table_rows, current_sheet_data, current_registry_
     )
     insert_sprite_record(
         current_table_rows,
-        'sprite_sheet_versions',
+        SPRITE_SHEET_TABLE,
         current_sheet_key
         + current_image_key
         + [
@@ -112,6 +135,11 @@ def split_sprite_sheet(current_table_rows, current_sheet_data, current_registry_
             'markers' in current_sheet_data,
         ],
     )
+    return current_sheet_key
+
+
+def stage_sprite_frames(current_table_rows, current_sheet_data, current_sheet_key):
+    current_sheet_size = current_sheet_data['sheet']
     for current_frame_index, current_frame_record in enumerate(current_sheet_data['frames']):
         current_frame_rect = current_frame_record['rect']
         validate_sprite_geometry(current_sheet_size, current_frame_rect)
@@ -130,6 +158,9 @@ def split_sprite_sheet(current_table_rows, current_sheet_data, current_registry_
                 decimal_sprite_value(current_frame_record['anchor']['y']),
             ],
         )
+
+
+def stage_clip_sequences(current_table_rows, current_sheet_data, current_sheet_key):
     for current_clip_index, current_clip_record in enumerate(current_sheet_data['clips']):
         current_clip_key = current_sheet_key + [current_clip_record['clipId']]
         insert_sprite_record(

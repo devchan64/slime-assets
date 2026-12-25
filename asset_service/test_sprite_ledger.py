@@ -47,3 +47,22 @@ class SpriteLedgerTests(TestCase):
         for fps in (0, 1001, True):
             with self.subTest(fps=fps), self.assertRaisesRegex(ValueError, 'FPS'):
                 split_sprite_sheet(self.tables, dict(self.sheet, fps=fps), self.entries)
+
+    def test_invalid_second_frame_leaves_no_rows_and_can_retry(self):
+        broken = dict(self.frame, frameId='b', rect=dict(self.rect, x=-1))
+        with self.assertRaises(ValueError):
+            split_sprite_sheet(self.tables, dict(self.sheet, frames=[self.frame, broken]), self.entries)
+        self.assertFalse(any(self.tables.values()))
+        split_sprite_sheet(self.tables, self.sheet, self.entries)
+        split_sprite_sheet(self.tables, self.sheet, self.entries)
+        self.assertEqual(len(self.tables['sprite_frames']), 1)
+
+    def test_conflict_in_last_table_preserves_prior_rows(self):
+        from copy import deepcopy
+
+        key = ('actor.idle', 'main', 'idle', 0)
+        self.tables['sprite_clip_frames'][key] = [*key, 'a', 200]
+        previous = deepcopy(self.tables)
+        with self.assertRaisesRegex(ValueError, '등록 키 중복'):
+            split_sprite_sheet(self.tables, self.sheet, self.entries)
+        self.assertEqual(self.tables, previous)
