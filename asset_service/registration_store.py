@@ -1,5 +1,6 @@
 """등록 정보의 정규화와 편집 충돌 검사를 한 트랜잭션에서 수행한다."""
 from database.migrate import ASSET_STAGE_VARIABLE, ASSET_LOCAL_STAGE, ASSET_LOCAL_HOST, ASSET_HOST_VARIABLE
+from asset_service.ledger_json import load_ledger_json
 from asset_service.local_asset_paths import ASSET_ENVIRONMENT_PATH
 from asset_service.registrations import (
     EFFECT_ASSET_TABLE, IMAGE_VERSION_TABLE, MAP_DOCUMENT_TABLE, SPRITE_PROFILE_TABLE, SPRITE_SHEET_TABLE,
@@ -121,8 +122,14 @@ def apply_registration_request(connection, root, changes):
     update_entries(connection, changes['before'], changes['after'], root=root)
 
 
+def parse_registration_request(raw: str | bytes, *, require_manifest: bool) -> dict:
+    """등록 정보가 덮어써지기 전에 원문에서 중복 키와 요청 구조를 검사한다."""
+    changes = load_ledger_json(raw, '등록 편집 요청')
+    validate_registration_request(changes, require_manifest=require_manifest)
+    return changes
+
+
 def save_local_changes():
-    import json
     import os
     from pathlib import Path
     import sys
@@ -140,8 +147,7 @@ def save_local_changes():
     ):
         raise ValueError('로컬 등록 DB 연결을 확인하세요.')
     try:
-        changes = json.load(sys.stdin)
-        validate_registration_request(changes, require_manifest=False)
+        changes = parse_registration_request(sys.stdin.read(), require_manifest=False)
     except ValueError as error:
         print(error, file=sys.stderr)
         raise SystemExit(3) from error

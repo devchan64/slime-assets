@@ -3,7 +3,7 @@
 import json
 
 
-def load_ledger_json(raw: bytes, document_name: str):
+def load_ledger_json(raw: str | bytes, document_name: str):
     """중첩 객체에서도 앞선 필드를 조용히 덮어쓰지 않도록 중복 키를 거부한다."""
     def unique_fields(pairs):
         fields = {}

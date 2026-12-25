@@ -108,3 +108,30 @@ class RegistrationEditTests(unittest.TestCase):
                 connection.execute.return_value.fetchone.return_value = {'published_hash': digest}
                 apply_registration_request(connection, root, changes)
                 write.assert_called_once_with(connection, [], [], root=root)
+
+
+class LocalRegistrationInputTests(unittest.TestCase):
+    def test_duplicate_input_stops_before_database_connection(self):
+        from io import StringIO
+        from asset_service import registration_store as store
+
+        root = Path(store.__file__).resolve().parents[1]
+        environment = {store.ASSET_STAGE_VARIABLE: store.ASSET_LOCAL_STAGE,
+                       store.ASSET_HOST_VARIABLE: store.ASSET_LOCAL_HOST}
+        for raw in ('{"before":[],"after":[{}],"after":[]}',
+                    '{"before":[],"after":[{"source":{"id":1,"id":2}}]}'):
+            with (
+                self.subTest(raw=raw),
+                patch.object(Path, 'cwd', return_value=root),
+                patch('dotenv.load_dotenv'),
+                patch.dict('os.environ', environment),
+                patch('sys.stdin', StringIO(raw)),
+                patch('sys.stderr', new_callable=StringIO) as errors,
+                patch('asset_service.connection.open_asset_service_connection',
+                      side_effect=AssertionError('DB 연결 전 검사 누락')) as connect,
+                self.assertRaises(SystemExit) as stopped,
+            ):
+                store.save_local_changes()
+            self.assertEqual(stopped.exception.code, 3)
+            self.assertIn('중복', errors.getvalue())
+            connect.assert_not_called()
