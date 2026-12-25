@@ -80,6 +80,19 @@ def read_conversion_baseline(old):
     return descriptors, originals
 
 
+def verify_active_assets(root, entries, animations):
+    """복원된 경로는 등록 해시로 버전을 찾는다. 불일치 시 디스크 파일로 대체하지 않는다."""
+    for entry in entries:
+        path = entry['path']
+        if is_retired_registration(entry):
+            continue
+        if path in animations:
+            if entry['sha256'] not in animations[path]:
+                raise ValueError('애니메이션 해시 불일치 ' + path)
+        elif sha256((root / path).read_bytes()).hexdigest() != entry['sha256']:
+            raise ValueError('활성 에셋 해시 불일치 ' + path)
+
+
 def prepare_conversion(root, entries, tables, target):
     from asset_service.animation_projection import project_ledger
 
@@ -97,15 +110,7 @@ def prepare_conversion(root, entries, tables, target):
     if read_catalog(target)['assets'] != entries:
         raise ValueError('등록부 원장 전수 비교 실패')
     animations = project_ledger(target / 'ledger')
-    for entry in entries:
-        path = entry['path']
-        if is_retired_registration(entry):
-            continue
-        if path in animations:
-            if entry['sha256'] not in animations[path]:
-                raise ValueError('애니메이션 해시 불일치 ' + path)
-        elif sha256((root / path).read_bytes()).hexdigest() != entry['sha256']:
-            raise ValueError('활성 에셋 해시 불일치 ' + path)
+    verify_active_assets(root, entries, animations)
     return originals, rows
 
 

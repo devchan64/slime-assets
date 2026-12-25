@@ -52,3 +52,23 @@ class RegistrationMigrationTests(TestCase):
             self.assertEqual(tables['image_versions']['files'], actors)
             self.assertEqual(hashes, {**actors, 'manifest.yaml': sha256(original).hexdigest()})
             self.assertEqual(manifest.read_bytes(), original)
+
+    def test_active_files_and_projected_versions_use_distinct_hash_sources(self):
+        from hashlib import sha256
+
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = 'sheet.animation.json'
+            (root / path).write_bytes(b'current')
+            current = sha256(b'current').hexdigest()
+            historical = sha256(b'old').hexdigest()
+            active = {'path': path, 'sha256': current, 'source': {}}
+            retired = {'path': 'absent', 'source': {'lifecycle_status': 'retired'}}
+            migration.verify_active_assets(root, [active, retired], {})
+            versions = {path: {historical: 'old', current: 'current'}}
+            old = dict(active, sha256=historical)
+            migration.verify_active_assets(root, [old], versions)
+            with self.assertRaisesRegex(ValueError, '애니메이션 해시'):
+                migration.verify_active_assets(root, [active], {path: {historical: 'old'}})
+            with self.assertRaisesRegex(ValueError, '활성 에셋 해시'):
+                migration.verify_active_assets(root, [old], {})
