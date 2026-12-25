@@ -21,6 +21,7 @@ from asset_service.sprite_ledger import (
     decimal_sprite_value,
 )
 from asset_service.table_ledger import (
+    ACTOR_TABLE_NAMES,
     COMPANION_ID_PATTERN,
     PUBLIC_TABLE_LAYOUTS,
     hash_ledger_bytes,
@@ -34,7 +35,6 @@ from asset_service.registrations import (
     ANIMATION_DOCUMENT_SUFFIX,
     SPRITE_PROFILE_TABLE,
     SPRITE_SHEET_TABLE,
-    IMAGE_VERSION_TABLE,
     PLAYER_PROFILE_IDENTIFIER,
     EFFECT_SPRITE_PREFIX,
     is_retired_registration,
@@ -59,6 +59,8 @@ STORY_ACTION_CONTEXT = 'story'
 IDLE_ACTION_NAME = 'idle'
 WALK_ACTION_NAME = 'walk'
 READY_ACTION_NAME = 'ready'
+RIGHT_READY_CLIP = f'{READY_ACTION_NAME}.{RIGHT_FACING_DIRECTION}'
+LEFT_READY_CLIP = f'{READY_ACTION_NAME}.{LEFT_FACING_DIRECTION}'
 ATTACK_ACTION_NAME = 'attack'
 HURT_ACTION_NAME = 'hurt'
 ACTOR_ANIMATION_DIRECTORY = 'animations'
@@ -230,18 +232,25 @@ def validate_companion_reconfirmation(sprite_binding_edit):
         or not sprite_binding_edit.current_delivery_record['before']
     ):
         raise ValueError('동료 재확정 경로 또는 버전 오류')
-    matching_sheet_rows = [
-        row
-        for row in sprite_binding_edit.previous_database_tables[SPRITE_SHEET_TABLE].values()
-        if row[4] == sprite_binding_edit.current_metadata_path
-        and row[6] == sprite_binding_edit.current_delivery_record['before']
+    resolve_previous_sheet_key(sprite_binding_edit)
+
+
+def resolve_previous_sheet_key(edit: SpriteBindingEdit) -> tuple:
+    """검수한 경로와 해시가 한 버전을 가리키고 출처와 애니메이션 ID가 유지될 때만 연결한다."""
+    record = edit.current_delivery_record
+    matches = [
+        (key, row)
+        for key, row in edit.previous_database_tables[SPRITE_SHEET_TABLE].items()
+        if row[4] == edit.current_metadata_path and row[6] == record['before']
     ]
-    if (
-        len(matching_sheet_rows) != 1
-        or matching_sheet_rows[0][0] != sprite_binding_edit.current_sheet_key[0]
-        or matching_sheet_rows[0][7] != sprite_binding_edit.current_delivery_record[PREVIOUS_SOURCE_HASH]
-    ):
-        raise LedgerMergeConflict('동료 재확정 이전 시트 또는 출처 불일치')
+    if len(matches) != 1:
+        raise LedgerMergeConflict('이전 시트가 없거나 여러 버전이 일치합니다.')
+    previous_key, previous_row = matches[0]
+    if previous_row[7] != record[PREVIOUS_SOURCE_HASH]:
+        raise LedgerMergeConflict('시트 출처 편집 충돌')
+    if previous_key[0] != edit.current_sheet_key[0]:
+        raise LedgerMergeConflict('편집 대상 애니메이션 변경')
+    return previous_key
 
 
 def prepare_player_binding(sprite_binding_edit, player_battle_action):
@@ -418,21 +427,7 @@ def prepare_monster_binding(sprite_binding_edit):
 
 
 def replace_sheet_bindings(sprite_binding_edit):
-    (previous_sheet_key,) = [
-        current_record_key
-        for current_record_key, current_sheet_record in sprite_binding_edit.previous_database_tables[
-            SPRITE_SHEET_TABLE
-        ].items()
-        if current_sheet_record[4] == sprite_binding_edit.current_metadata_path
-        and current_sheet_record[6] == sprite_binding_edit.current_delivery_record['before']
-    ]
-    if (
-        sprite_binding_edit.previous_database_tables[SPRITE_SHEET_TABLE][previous_sheet_key][7]
-        != sprite_binding_edit.current_delivery_record[PREVIOUS_SOURCE_HASH]
-    ):
-        raise LedgerMergeConflict('시트 출처 편집 충돌')
-    if previous_sheet_key[0] != sprite_binding_edit.current_sheet_key[0]:
-        raise LedgerMergeConflict('편집 대상 애니메이션 변경')
+    previous_sheet_key = resolve_previous_sheet_key(sprite_binding_edit)
     for current_binding_key, previous_binding_row in sprite_binding_edit.current_bindings_table.items():
         if tuple(previous_binding_row[3:5]) != previous_sheet_key:
             continue
@@ -448,10 +443,10 @@ def replace_sheet_bindings(sprite_binding_edit):
                 current_actor_profile[1] != MONSTER_PROFILE_KIND
                 or current_actor_profile[3:5] != [RIGHT_FACING_DIRECTION, False]
                 or current_binding_key != (current_actor_id, BATTLE_ACTION_CONTEXT, READY_ACTION_NAME)
-                or previous_binding_row[5] != 'ready.down_right'
+                or previous_binding_row[5] != RIGHT_READY_CLIP
                 or sprite_binding_edit.current_sheet_key[0] != f'monster.{current_actor_id}.ready'
                 or current_clip_record['direction'] != LEFT_FACING_DIRECTION
-                or current_clip_record['clipId'] != 'ready.down_left'
+                or current_clip_record['clipId'] != LEFT_READY_CLIP
                 or current_clip_record['action'] != READY_ACTION_NAME
                 or any(
                     k[0] == current_actor_id and k != current_binding_key
@@ -482,7 +477,7 @@ def apply_sprite_delivery(current_database_connection, current_delivery_data):
         return apply_effect_delivery(current_database_connection, current_delivery_record, current_sheet_data)
     previous_database_tables = {
         current_table_name: read_public_table(current_database_connection, current_table_name)
-        if current_table_name.startswith('sprite_') or current_table_name == IMAGE_VERSION_TABLE
+        if current_table_name in ACTOR_TABLE_NAMES
         else {}
         for current_table_name in PUBLIC_TABLE_LAYOUTS
     }

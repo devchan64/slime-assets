@@ -20,6 +20,23 @@ class CompanionSpriteDeliveryTests(unittest.TestCase):
                           'expectedBinding': self.old['sprite_action_bindings'][('mire', 'story', 'idle')].copy(),
                           'referenceBodyHeight': 600})
 
+    def test_missing_or_ambiguous_previous_sheet_stops_binding_changes(self):
+        message = self.delivery[0]
+        message.update(before='old', beforeSource='source')
+        animation = 'character.mire.idle'
+        with (
+            patch('asset_service.sprite_inbox.read_public_table', side_effect=lambda db, name: self.old[name]),
+            patch('asset_service.sprite_inbox.apply_table_changes') as apply,
+        ):
+            for versions in ((), ('old-a', 'old-b')):
+                self.old['sprite_sheet_versions'] = {
+                    (animation, version): [animation, version, 'image', 'v1', message['metadata'], {}, 'old', 'source']
+                    for version in versions
+                }
+                with self.subTest(versions=versions), self.assertRaises(LedgerMergeConflict):
+                    apply_sprite_delivery(Mock(), self.delivery)
+            apply.assert_not_called()
+
     def test_reconfirm_v1_checks_both_source_and_active_binding(self):
         key = ('mire', 'story', 'idle')
         animation = 'character.mire.idle'
