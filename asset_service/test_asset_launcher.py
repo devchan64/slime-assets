@@ -1,0 +1,50 @@
+"""실제 서비스와 Docker를 호출하지 않고 실행기의 재시작 경계를 검증한다."""
+
+import os
+from pathlib import Path
+import shutil
+import subprocess
+from tempfile import TemporaryDirectory
+from unittest import TestCase
+
+
+class AssetLauncherTests(TestCase):
+    def run_isolated_launcher(self, *command_line_arguments: str, database_host_name: str = 'localhost',
+                              listener_probe_status: int = 10) -> subprocess.CompletedProcess[str]:
+        with TemporaryDirectory() as temporary_root_name:
+            temporary_asset_root = Path(temporary_root_name)
+            source_script_directory = Path(__file__).resolve().parents[1] / 'scripts'
+            shutil.copytree(source_script_directory, temporary_asset_root / 'scripts')
+            mock_python_path = temporary_asset_root / 'mock-python'
+            mock_python_path.write_text(
+                '#!/bin/bash\n'
+                'case "$2" in\n'
+                '  scripts.check_asset_settings) exit 0 ;;\n'
+                '  scripts.probe_asset_server) echo PROBED; exit "$PROBE_STATUS" ;;\n'
+                'esac\n'
+                'if [[ "$4" == --identify ]]; then echo 123; exit 0; fi\n'
+                'echo UNEXPECTED_CALL; exit 99\n'
+            )
+            mock_python_path.chmod(0o700)
+            # 잘못된 순서로 Compose에 도달해도 실제 DB에 접근하지 않는다.
+            (temporary_asset_root / 'docker').symlink_to(mock_python_path)
+            current_environment_path = temporary_asset_root / 'fixture.env'
+            current_environment_path.write_text(
+                f'ASSET_DB_HOST={database_host_name}\nASSET_DB_USER=fixture\n'
+                'ASSET_DB_PASSWORD_FILE=secret\nASSET_PYTHON_EXECUTABLE=mock-python\n'
+            )
+            return subprocess.run(
+                ['bash', 'scripts/asset.sh', *command_line_arguments], cwd=temporary_asset_root,
+                env=dict(PATH=f'{temporary_asset_root}:{os.defpath}', ASSET_SERVICE_ENV_FILE=str(current_environment_path),
+                         PROBE_STATUS=str(listener_probe_status)),
+                stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=15,
+            )
+
+    def test_compose_target_checked_before_listener_probe(self) -> None:
+        for current_start_command in (('dev', 'start'), ('service', 'start', '--start-db'), ('dev', 'check', '--start-db')):
+            with self.subTest(command=current_start_command):
+                current_start_result = self.run_isolated_launcher(*current_start_command)
+                self.assertEqual(current_start_result.returncode, 2, current_start_result)
+                self.assertIn('127.0.0.1:25432', current_start_result.stdout)
+                self.assertNotIn('PROBED', current_start_result.stdout)
+                self.assertNotIn('UNEXPECTED_CALL', current_start_result.stdout)

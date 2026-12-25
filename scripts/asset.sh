@@ -285,6 +285,13 @@ if (( ${#current_missing_settings[@]} )); then
     printf '%s\n'         '준비된 런타임 LOGIN 계정과 비밀 파일을 다음 환경변수로 지정하세요.'         '  export ASSET_DB_USER="<런타임 계정>"'         '  export ASSET_DB_PASSWORD_FILE="<DB 비밀번호 파일 절대경로>"'         '계정·비밀 파일이 아직 없다면 database/README.md의 초기 준비가 먼저 필요합니다.'         '이 스크립트는 DB 계정·비밀 파일을 자동 생성하지 않습니다.'
     exit 2
 fi
+# Compose 전용 연결 조건은 기존 서버 조회나 종료보다 먼저 확인한다.
+if "$current_start_database"; then
+    if [[ "$ASSET_DB_HOST" != 127.0.0.1 || "$ASSET_DB_PORT" != 25432 ]]; then
+        emit_asset_server_trace error 'dev start와 --start-db는 127.0.0.1:25432 Compose 연결만 지원합니다.'
+        exit 2
+    fi
+fi
 (
     while sleep 5; do
         # tee 로그에 줄바꿈 없이 남은 확인 질문을 진행 로그로 밀어내지 않는다.
@@ -352,10 +359,6 @@ if ! "$current_check_only"; then
     esac
 fi
 if "$current_start_database"; then
-    if [[ "$ASSET_DB_HOST" != 127.0.0.1 || "$ASSET_DB_PORT" != 25432 ]]; then
-        emit_asset_server_trace error 'dev start와 --start-db는 127.0.0.1:25432 Compose 연결만 지원합니다.'
-        exit 2
-    fi
     emit_asset_server_trace database '에셋 DB 시작·준비 대기 (최대 60초)'
     docker compose -f docker-compose.database.yml up -d --wait --wait-timeout 60 asset-db
 fi
