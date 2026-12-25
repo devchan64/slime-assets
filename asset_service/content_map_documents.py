@@ -12,6 +12,14 @@ FIELD_TILE_METADATA = frozenset(('field_tiles/index.yaml', 'field_tiles/codes.ya
 STRING_GRID_FORMAT = 'string'
 LIST_GRID_FORMAT = 'list'
 MAP_GRID_FIELD_NAMES = ('terrainRows', 'terrain', 'elevations')
+WARD_TOWER_KIND = 'ward-tower'
+MAP_PLACEMENT_KINDS = (WARD_TOWER_KIND, 'decoration', 'billboard')
+MAP_ANCHOR_VALUES = ('back', 'center', 'front')
+MAP_PLACEMENT_PATTERN = re.compile(r'[a-z][a-z0-9-]*')
+MAP_REQUIRED_PLACEMENT_FIELDS = frozenset(('id', 'kind', 'position'))
+MAP_PLACEMENT_FIELDS = MAP_REQUIRED_PLACEMENT_FIELDS | {'textureKey', 'tileAnchor', 'frameSize'}
+BATTLEFIELD_PLACEMENT_FIELDS = MAP_PLACEMENT_FIELDS | {'role', 'blockedCells'}
+BATTLEFIELD_OBSTACLE_ROLE = 'obstacle'
 MAP_PLACEMENT_COLUMNS = frozenset(('id', 'position', 'textureKey'))
 MAP_SHARED_PROPERTY_FIELDS = frozenset(
     (
@@ -230,7 +238,9 @@ def validate_battlefield_object_cells(
     current_object_position = current_object_record['position']
     current_origin_cell = (current_object_position['column'], current_object_position['row'])
     current_seen_cells = set()
-    if current_object_role not in ('obstacle', 'scenery') or not isinstance(current_blocked_cells, list):
+    if current_object_role not in (BATTLEFIELD_OBSTACLE_ROLE, 'scenery') or not isinstance(
+        current_blocked_cells, list
+    ):
         raise ValueError(f'{current_object_context} 장애물 역할 또는 차단 목록 오류')
     if current_object_role == 'scenery':
         if current_blocked_cells:
@@ -316,19 +326,51 @@ def extract_map_grids(current_document_path, current_document_data):
     return current_grid_formats, current_grid_records
 
 
-def split_map_document_records(current_document_path, current_document_record, current_footprint_sizes=None):
-    validate_public_map_path(current_document_path)
-    if not isinstance(current_document_record, dict) or set(current_document_record) != {
-        'managementId',
-        'data',
-    }:
-        raise ValueError('맵 문서는 managementId·data만 허용합니다.')
-    validate_map_identifier(current_document_record['managementId'], current_document_path)
-    current_document_data = deepcopy(current_document_record['data'])
-    if not isinstance(current_document_data, dict):
-        raise ValueError('맵 문서 data는 객체여야 합니다.')
-    current_grid_formats, current_grid_records = extract_map_grids(
-        current_document_path, current_document_data
+def validate_placement_fields(record, allowed_fields, context):
+    if not isinstance(record, dict) or MAP_SHARED_PROPERTY_FIELDS.intersection(record):
+        raise ValueError('맵별 공용 속성 재정의 금지')
+    invalid = (MAP_REQUIRED_PLACEMENT_FIELDS - record.keys()) | (record.keys() - allowed_fields)
+    if invalid:
+        raise ValueError(
+            f'{context} 맵 배치 필수 필드 누락 또는 허용되지 않은 필드 {sorted(invalid, key=str)}'
+        )
+    if record['kind'] not in MAP_PLACEMENT_KINDS:
+        raise ValueError('맵 배치 kind 오류')
+    if 'tileAnchor' in record and record['tileAnchor'] not in MAP_ANCHOR_VALUES:
+        raise ValueError('맵 배치 tileAnchor 오류')
+    if record['kind'] != WARD_TOWER_KIND or 'textureKey' in record:
+        texture = record.get('textureKey')
+        if not isinstance(texture, str) or not MAP_PLACEMENT_PATTERN.fullmatch(texture):
+            raise ValueError('맵 배치 textureKey 오류')
+    if not isinstance(record['id'], str) or not MAP_PLACEMENT_PATTERN.fullmatch(record['id']):
+        raise ValueError('맵 배치 ID 오류')
+
+
+def validate_placement_position(current_position_record, current_grid_formats):
+    if (
+        not isinstance(current_position_record, dict)
+        or set(current_position_record) != {'column', 'row'}
+        or any(
+            type(current_position_value) is not int or current_position_value < 0
+            for current_position_value in current_position_record.values()
+        )
+    ):
+        raise ValueError('맵 배치 좌표 오류')
+    for current_grid_format in current_grid_formats.values():
+        if (
+            current_position_record['column'] >= current_grid_format['columns']
+            or current_position_record['row'] >= current_grid_format['rows']
+        ):
+            raise ValueError('맵 배치 좌표가 격자 범위를 벗어났습니다.')
+
+
+def extract_map_placements(
+    current_document_path, current_document_data, current_grid_formats, current_footprint_sizes
+):
+    allowed_fields = (
+        BATTLEFIELD_PLACEMENT_FIELDS
+        if current_document_path.startswith(BATTLEFIELD_DOCUMENT_PREFIX)
+        else MAP_PLACEMENT_FIELDS
     )
     current_object_present = 'objects' in current_document_data
     current_object_values = current_document_data.pop('objects', [])
@@ -338,59 +380,14 @@ def split_map_document_records(current_document_path, current_document_record, c
     current_object_identifiers = set()
     current_linked_blocked_cells = set()
     for current_object_index, current_object_record in enumerate(current_object_values):
-        if (
-            not isinstance(current_object_record, dict)
-            or MAP_SHARED_PROPERTY_FIELDS & current_object_record.keys()
-        ):
-            raise ValueError('맵별 공용 속성 재정의 금지')
-        current_allowed_fields = {'id', 'kind', 'position', 'textureKey', 'tileAnchor', 'frameSize'}
         current_object_context = f'{current_document_path} objects[{current_object_index}]'
-        if current_document_path.startswith(BATTLEFIELD_DOCUMENT_PREFIX):
-            current_allowed_fields.update(('role', 'blockedCells'))
-        if (
-            not {'id', 'kind', 'position'} <= current_object_record.keys()
-            or set(current_object_record) - current_allowed_fields
-        ):
-            current_invalid_fields = ({'id', 'kind', 'position'} - current_object_record.keys()) | (
-                current_object_record.keys() - current_allowed_fields
-            )
-            raise ValueError(
-                f'{current_object_context} 맵 배치 필수 필드 누락 또는 허용되지 않은 필드 {sorted(current_invalid_fields, key=str)}'
-            )
-        if current_object_record['kind'] not in ('ward-tower', 'decoration', 'billboard'):
-            raise ValueError('맵 배치 kind 오류')
-        if current_object_record.get('tileAnchor', 'center') not in ('back', 'center', 'front'):
-            raise ValueError('맵 배치 tileAnchor 오류')
-        current_texture_value = current_object_record.get('textureKey')
-        if current_object_record['kind'] != 'ward-tower' and (
-            not isinstance(current_texture_value, str)
-            or not re.fullmatch(r'[a-z][a-z0-9-]*', current_texture_value)
-        ):
-            raise ValueError('맵 배치 textureKey 오류')
+        validate_placement_fields(current_object_record, allowed_fields, current_object_context)
         current_object_identifier = current_object_record['id']
-        if not isinstance(current_object_identifier, str) or not re.fullmatch(
-            r'[a-z][a-z0-9-]*', current_object_identifier
-        ):
-            raise ValueError('맵 배치 ID 오류')
         if current_object_identifier in current_object_identifiers:
             raise ValueError('맵 오브젝트 ID 중복')
         current_object_identifiers.add(current_object_identifier)
         current_position_record = current_object_record['position']
-        if (
-            not isinstance(current_position_record, dict)
-            or set(current_position_record) != {'column', 'row'}
-            or any(
-                type(current_position_value) is not int or current_position_value < 0
-                for current_position_value in current_position_record.values()
-            )
-        ):
-            raise ValueError('맵 배치 좌표 오류')
-        for current_grid_format in current_grid_formats.values():
-            if (
-                current_position_record['column'] >= current_grid_format['columns']
-                or current_position_record['row'] >= current_grid_format['rows']
-            ):
-                raise ValueError('맵 배치 좌표가 격자 범위를 벗어났습니다.')
+        validate_placement_position(current_position_record, current_grid_formats)
         if 'role' in current_object_record or 'blockedCells' in current_object_record:
             validate_battlefield_object_cells(
                 current_object_record,
@@ -399,7 +396,7 @@ def split_map_document_records(current_document_path, current_document_record, c
                 current_object_context,
                 current_footprint_sizes,
             )
-            if current_object_record.get('role') == 'obstacle':
+            if current_object_record.get('role') == BATTLEFIELD_OBSTACLE_ROLE:
                 current_object_blocked_cells = {
                     tuple(current_cell) for current_cell in current_object_record['blockedCells']
                 }
@@ -421,6 +418,26 @@ def split_map_document_records(current_document_path, current_document_record, c
                 current_object_metadata,
             )
         )
+    return current_object_present, current_object_records
+
+
+def split_map_document_records(current_document_path, current_document_record, current_footprint_sizes=None):
+    validate_public_map_path(current_document_path)
+    if not isinstance(current_document_record, dict) or set(current_document_record) != {
+        'managementId',
+        'data',
+    }:
+        raise ValueError('맵 문서는 managementId·data만 허용합니다.')
+    validate_map_identifier(current_document_record['managementId'], current_document_path)
+    current_document_data = deepcopy(current_document_record['data'])
+    if not isinstance(current_document_data, dict):
+        raise ValueError('맵 문서 data는 객체여야 합니다.')
+    current_grid_formats, current_grid_records = extract_map_grids(
+        current_document_path, current_document_data
+    )
+    current_object_present, current_object_records = extract_map_placements(
+        current_document_path, current_document_data, current_grid_formats, current_footprint_sizes
+    )
     return (
         current_document_data,
         current_grid_formats,

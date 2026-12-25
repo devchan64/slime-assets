@@ -90,3 +90,14 @@ class MapDocumentRecordTests(TestCase):
             result.fetchall.return_value = [dict(row, **change)]
             with self.subTest(change=change), self.assertRaisesRegex(ValueError, 'sample.yaml'):
                 read_map_document_records(connection, self.path)
+
+    def test_ward_tower_texture_can_be_omitted_but_must_be_valid_when_present(self):
+        tower = dict(id='tower', kind='ward-tower', position=dict(column=0, row=0))
+        self.document['data']['objects'] = [tower]
+        self.assertIsNone(split_map_document_records(self.path, self.document)[4][0][2])
+        for value in (False, None, '', '../bad'):
+            tower['textureKey'] = value
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, 'textureKey'):
+                split_map_document_records(self.path, self.document)
+        tower['textureKey'] = 'ward-tower-v1'
+        self.assertEqual(split_map_document_records(self.path, self.document)[4][0][2], 'ward-tower-v1')
