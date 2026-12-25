@@ -1,4 +1,5 @@
 """서비스 수명에 맞춰 커밋 통지와 재시작 시 남은 작업을 처리한다."""
+
 import logging
 import signal
 import threading
@@ -6,8 +7,17 @@ from contextlib import contextmanager
 from threading import Event, Thread
 
 from asset_service.sprite_inbox import consume_locked_sprite_delivery, lock_registration_files
-from asset_service.ledger_publisher import export_committed_tables, LedgerPublicationConflict, dev_ledger_enabled
+from asset_service.ledger_publisher import (
+    export_committed_tables,
+    LedgerPublicationConflict,
+    dev_ledger_enabled,
+)
 
+from database.migrate import ASSET_LOCAL_STAGE, ASSET_STAGE_VARIABLE
+
+LEDGER_THREAD_NAME = 'asset-table-ledger'
+LEDGER_LISTEN_QUERY = 'LISTEN asset_ledger_changed'
+LEDGER_NOTIFICATION_SECONDS = 0.25
 LEDGER_RETRY_SECONDS = 2
 LEDGER_HEALTH_SECONDS = 5
 
@@ -19,9 +29,11 @@ def protect_ledger_synchronization(exit_after_interrupt=False):
         yield
         return
     current_interrupt_observed = [False]
+
     def notify_deferred_interrupt(current_signal_number, current_stack_frame):
         current_interrupt_observed[0] = True
         print('원장 동기화 중입니다. 완료 후 종료합니다.', flush=True)
+
     previous_signal_handler = signal.signal(signal.SIGINT, notify_deferred_interrupt)
     try:
         yield
@@ -32,9 +44,9 @@ def protect_ledger_synchronization(exit_after_interrupt=False):
 
 
 def read_table_ledger_status(current_database_connection):
-    current_status_record = current_database_connection.execute('''SELECT published_hash,base_commit,last_error,
+    current_status_record = current_database_connection.execute("""SELECT published_hash,base_commit,last_error,
         (SELECT count(DISTINCT transaction_id) FROM content.ledger_changes) AS pending_transactions
-        FROM content.ledger_sync_state WHERE singleton''').fetchone()
+        FROM content.ledger_sync_state WHERE singleton""").fetchone()
     return dict(current_status_record)
 
 
@@ -43,8 +55,9 @@ class TableLedgerWorker:
         current_worker_instance.connection_factory = current_connection_factory
         current_worker_instance.repository_root = current_repository_root
         current_worker_instance.stop_requested = Event()
-        current_worker_instance.worker_thread = Thread(target=current_worker_instance.process_ledger_changes,
-                                                       name='asset-table-ledger', daemon=True)
+        current_worker_instance.worker_thread = Thread(
+            target=current_worker_instance.process_ledger_changes, name=LEDGER_THREAD_NAME, daemon=True
+        )
 
     def __enter__(current_worker_instance):
         current_worker_instance.worker_thread.start()
@@ -59,8 +72,10 @@ class TableLedgerWorker:
             dev_shutdown = dev_ledger_enabled()
             result = current_worker_instance.synchronize(dev_shutdown=dev_shutdown)
             if dev_shutdown and isinstance(result, dict) and result.get('excluded'):
-                logging.warning('dev 종료 · 충돌 원장 제외 · %s · 나머지 저장 완료. 제외한 DB 변경은 발행 대기로 유지합니다.',
-                                ', '.join(result['excluded']))
+                logging.warning(
+                    'dev 종료 · 충돌 원장 제외 · %s · 나머지 저장 완료. 제외한 DB 변경은 발행 대기로 유지합니다.',
+                    ', '.join(result['excluded']),
+                )
                 return
             with current_worker_instance.connection_factory() as current_database_connection:
                 current_ledger_status = read_table_ledger_status(current_database_connection)
@@ -79,37 +94,57 @@ class TableLedgerWorker:
         except LedgerPublicationConflict:
             # 발행 잠금을 놓고 병합한다. dev 외에는 기존 스토리 전용 정책을 유지한다.
             from asset_service.ledger_import import import_committed_ledger
+
             if dev_shutdown and dev_ledger_enabled():
-                result = import_committed_ledger(self.connection_factory, self.repository_root,
-                                                 allow_worktree=True, dev_shutdown=True)
+                result = import_committed_ledger(
+                    self.connection_factory, self.repository_root, allow_worktree=True, dev_shutdown=True
+                )
                 if result.get('excluded'):
                     return result
                 return export_committed_tables(self.connection_factory, self.repository_root)
-            import_committed_ledger(self.connection_factory, self.repository_root,
-                                    allow_worktree=True, story_changes_only=not dev_ledger_enabled())
+            import_committed_ledger(
+                self.connection_factory,
+                self.repository_root,
+                allow_worktree=True,
+                story_changes_only=not dev_ledger_enabled(),
+            )
             return export_committed_tables(self.connection_factory, self.repository_root)
+
+    def wait_for_ledger_change(self, listener_connection):
+        # 통지가 없어도 주기적으로 원장을 대조하고, 종료 요청은 짧은 간격으로 확인한다.
+        poll_count = int(LEDGER_HEALTH_SECONDS / LEDGER_NOTIFICATION_SECONDS)
+        for _ in range(poll_count):
+            if self.stop_requested.is_set():
+                return
+            if list(listener_connection.notifies(timeout=LEDGER_NOTIFICATION_SECONDS, stop_after=1)):
+                return
+
+    def listen_for_ledger_changes(self):
+        with self.connection_factory() as listener_connection:
+            listener_connection.autocommit = True
+            listener_connection.execute(LEDGER_LISTEN_QUERY)
+            while not self.stop_requested.is_set():
+                self.synchronize()
+                self.wait_for_ledger_change(listener_connection)
+
+    def record_ledger_failure(self, export_error):
+        # 실패한 수신 연결을 재사용하지 않는다. 상태 기록 실패도 재시도를 막지 않는다.
+        try:
+            with self.connection_factory() as reporting_connection:
+                reporting_connection.execute(
+                    'UPDATE content.ledger_sync_state SET last_error=%s WHERE singleton',
+                    (type(export_error).__name__,),
+                )
+        except Exception:
+            logging.exception('에셋 테이블 출력 상태 기록 실패')
 
     def process_ledger_changes(current_worker_instance):
         while not current_worker_instance.stop_requested.is_set():
             try:
-                with current_worker_instance.connection_factory() as current_listener_connection:
-                    current_listener_connection.autocommit = True
-                    current_listener_connection.execute('LISTEN asset_ledger_changed')
-                    while not current_worker_instance.stop_requested.is_set():
-                        current_worker_instance.synchronize()
-                        for current_wait_index in range(LEDGER_HEALTH_SECONDS * 4):
-                            if current_worker_instance.stop_requested.is_set():
-                                return
-                            if list(current_listener_connection.notifies(timeout=0.25, stop_after=1)):
-                                break
+                current_worker_instance.listen_for_ledger_changes()
             except Exception as current_export_error:
                 logging.exception('에셋 테이블 자동 출력 실패')
-                try:
-                    with current_worker_instance.connection_factory() as current_database_connection:
-                        current_database_connection.execute('UPDATE content.ledger_sync_state SET last_error=%s WHERE singleton',
-                            (type(current_export_error).__name__,))
-                except Exception:
-                    logging.exception('에셋 테이블 출력 상태 기록 실패')
+                current_worker_instance.record_ledger_failure(current_export_error)
                 current_worker_instance.stop_requested.wait(LEDGER_RETRY_SECONDS)
 
 
@@ -127,19 +162,24 @@ def follow_existing_service():
     current_argument_parser.add_argument('--follow-api', required=True, type=int)
     current_expected_pid = current_argument_parser.parse_args().follow_api
     current_repository_root = Path(__file__).resolve().parents[1]
-    load_dotenv(current_repository_root/'.local/asset-service.env')
+    load_dotenv(current_repository_root / '.local/asset-service.env')
     current_process_descriptor = os.pidfd_open(current_expected_pid)
     try:
-        if os.environ.get('ASSET_DB_STAGE','local')!='local' or identify_asset_listener_process(
-                int(os.environ['ASSET_API_LISTEN_PORT']),current_repository_root)!=current_expected_pid:
+        if (
+            os.environ.get(ASSET_STAGE_VARIABLE, ASSET_LOCAL_STAGE) != ASSET_LOCAL_STAGE
+            or identify_asset_listener_process(
+                int(os.environ['ASSET_API_LISTEN_PORT']), current_repository_root
+            )
+            != current_expected_pid
+        ):
             raise RuntimeError('기존 로컬 API 실행 상태가 변경되었습니다.')
         with open_asset_service_connection() as current_database_connection:
             validate_asset_runtime_connection(current_database_connection)
-        with TableLedgerWorker(open_asset_service_connection,current_repository_root):
-            select.select([current_process_descriptor],[],[])
+        with TableLedgerWorker(open_asset_service_connection, current_repository_root):
+            select.select([current_process_descriptor], [], [])
     finally:
         os.close(current_process_descriptor)
 
 
-if __name__=='__main__':
+if __name__ == '__main__':
     follow_existing_service()

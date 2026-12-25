@@ -55,6 +55,32 @@ class LedgerShutdownTests(unittest.TestCase):
             worker.process_ledger_changes()
         self.assertEqual(events, ['consume', 'export'])
 
+    def test_listener_failure_releases_connection_before_recording_retry(self):
+        events = []
+        listener = Mock()
+        reporter = Mock()
+
+        @contextmanager
+        def open_connection():
+            if not events:
+                events.append('listen')
+                try:
+                    yield listener
+                finally:
+                    events.append('closed')
+            else:
+                events.append('report')
+                yield reporter
+
+        worker = TableLedgerWorker(open_connection, self.root)
+        with patch.object(worker, 'synchronize', side_effect=ValueError('bad input')), \
+                patch.object(worker.stop_requested, 'wait', side_effect=lambda delay: worker.stop_requested.set()), \
+                self.assertLogs(level='ERROR'):
+            worker.process_ledger_changes()
+        self.assertEqual(events, ['listen', 'closed', 'report'])
+        self.assertEqual(reporter.execute.call_args.args[1], ('ValueError',))
+        listener.notifies.assert_not_called()
+
     def test_shutdown_drains_sprite_and_database_changes(self):
         events = []
         @contextmanager
