@@ -107,6 +107,21 @@ def update_billboard_properties(
     return current_before_values, current_after_values
 
 
+BILLBOARD_GRADIENT_FIELDS = frozenset(('shadowGradientStart', 'shadowLengthRatio', 'shadowOpacity'))
+BILLBOARD_REQUEST_FIELDS = frozenset(BillboardSaveRequest.model_fields)
+
+
+def billboard_request_hash(
+    asset_id: str, editor: str, request: BillboardSaveRequest, image: dict | None, missing_gradients: set[str]
+) -> str:
+    """경로별 추가 필드는 별도로 기록하고, 생략한 그라데이션과 명시한 기본값을 구분한다."""
+    values = request.model_dump(
+        include=set(BILLBOARD_REQUEST_FIELDS), exclude={'properties': missing_gradients}
+    )
+    payload = {'asset': asset_id, 'editor': editor, 'request': values, 'image': image}
+    return hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+
+
 def save_billboard_property_values(
     current_database_connection,
     current_asset_identifier,
@@ -121,20 +136,17 @@ def save_billboard_property_values(
     current_image_record = (
         ContentImageSeed.model_validate(current_image_values) if current_image_values is not None else None
     )
-    current_gradient_fields = {'shadowGradientStart', 'shadowLengthRatio', 'shadowOpacity'}
-    current_missing_fields = current_gradient_fields - current_save_request.properties.model_fields_set
-    current_request_hash = hashlib.sha256(
-        json.dumps(
-            {
-                'asset': current_asset_identifier,
-                'editor': current_editor_identifier,
-                'request': current_save_request.model_dump(exclude={'properties': current_missing_fields}),
-                'image': current_image_record.model_dump() if current_image_record else None,
-            },
-            sort_keys=True,
-            separators=(',', ':'),
-        ).encode()
-    ).hexdigest()
+    current_missing_fields = set(
+        BILLBOARD_GRADIENT_FIELDS.difference(current_save_request.properties.model_fields_set)
+    )
+    image_values = current_image_record.model_dump() if current_image_record else None
+    current_request_hash = billboard_request_hash(
+        current_asset_identifier,
+        current_editor_identifier,
+        current_save_request,
+        image_values,
+        current_missing_fields,
+    )
     # 모든 변경의 세대/멱등 판정을 같은 잠금으로 직렬화한다.
     current_generation_record = current_database_connection.execute(
         'SELECT current_generation FROM content.generations WHERE singleton=true FOR UPDATE'
@@ -183,7 +195,7 @@ def save_billboard_property_values(
         'snapshot': PENDING_SNAPSHOT_STATE,
     }
     if current_image_record is not None:
-        current_response_values['image'] = current_image_record.model_dump()
+        current_response_values['image'] = image_values
     current_database_connection.execute(
         """INSERT INTO content.change_receipts
         (request_id,request_sha256,content_generation,changed_by,before_values,after_values,response_values)
@@ -205,7 +217,7 @@ def save_billboard_property_values(
                 {
                     'asset': current_asset_identifier,
                     'properties': current_after_values,
-                    'image': current_image_record.model_dump() if current_image_record else None,
+                    'image': image_values,
                 }
             ),
             Jsonb(current_response_values),

@@ -128,6 +128,23 @@ class AssetServiceApiTests(unittest.TestCase):
             apply.assert_called_once()
             publish.assert_called_once()
 
+    def test_billboard_retry_across_single_and_batch_routes(self):
+        request = dict(requestId='shared-edit', expectedRevision=1, properties=self.current_property_values)
+        path = '/internal/v1/content/billboards/test-grass'
+        with self.open_asset_test_client() as client:
+            saved = client.patch(path, json=request)
+            self.assertEqual(saved.status_code, 200, saved.text)
+            retry = client.post('/internal/v1/content/billboard-changes',
+                                json={'changes': [dict(request, assetId='test-grass')]})
+            self.assertEqual(retry.json()['changes'], [saved.json()])
+            explicit = dict(request, properties=dict(self.current_property_values, shadowOpacity=0.4))
+            self.assertEqual(client.patch(path, json=explicit).status_code, 409)
+        receipt = self.current_database_connection.execute(
+            'SELECT request_sha256 FROM content.change_receipts WHERE request_id=%s', ('shared-edit',)
+        ).fetchone()
+        # 기존 클라이언트가 그라데이션을 생략한 단건 요청의 저장 해시다.
+        self.assertEqual(receipt[0], 'd19da52e8929549cd0ca41543d01ab78b2795f0685cadf6d57c176419c6f737a')
+
     def test_billboard_gradient_round_trip(current_test_case):
         with current_test_case.open_asset_test_client() as current_api_client:
             current_asset_path = '/internal/v1/content/billboards/test-grass'

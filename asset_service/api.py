@@ -343,7 +343,7 @@ def register_asset_catalog_routes(current_service_application, current_connectio
             return save_billboard_property_values(
                 current_database_connection,
                 current_asset_identifier,
-                current_save_request.model_dump(exclude_unset=True),
+                current_save_request,
                 MANAGEMENT_GATEWAY_EDITOR,
             )
 
@@ -627,7 +627,7 @@ def register_billboard_change_routes(current_service_application, current_connec
                 save_billboard_property_values(
                     current_database_connection,
                     current_batch_entry.assetId,
-                    current_batch_entry.model_dump(exclude={'assetId'}, exclude_unset=True),
+                    current_batch_entry,
                     MANAGEMENT_GATEWAY_EDITOR,
                 )
                 for current_batch_entry in current_batch_request.changes
@@ -647,9 +647,9 @@ def register_billboard_change_routes(current_service_application, current_connec
             return save_billboard_property_values(
                 current_database_connection,
                 current_asset_identifier,
-                current_image_request.model_dump(exclude={'image'}, exclude_unset=True),
+                current_image_request,
                 MANAGEMENT_GATEWAY_EDITOR,
-                current_image_request.image.model_dump(),
+                current_image_request.image,
             )
 
     @current_service_application.get('/internal/v1/content/images/{current_image_digest}')
