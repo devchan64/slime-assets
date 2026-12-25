@@ -71,6 +71,36 @@ def map_owner_path(current_document_path, current_document_paths):
     raise ValueError('맵 원장 소유자 없음 ' + current_document_path)
 
 
+def restore_ordered_placements(current_document_path: str, current_object_rows: list) -> list:
+    """저장 순서로 정렬한 뒤 복원 위치와 기록된 순번의 일치 여부를 검사한다."""
+    current_object_list = []
+    for current_object_row in sorted(
+        current_object_rows, key=lambda current_object_row: current_object_row[2]
+    ):
+        (
+            _,
+            current_object_id,
+            current_object_order,
+            current_texture_key,
+            current_tile_column,
+            current_tile_row,
+            current_object_metadata,
+        ) = current_object_row
+        current_object_list.append(
+            restore_map_placement(
+                current_document_path,
+                len(current_object_list),
+                identifier=current_object_id,
+                order=current_object_order,
+                texture=current_texture_key,
+                column=current_tile_column,
+                row=current_tile_row,
+                metadata=current_object_metadata,
+            )
+        )
+    return current_object_list
+
+
 def assemble_map_documents(current_map_tables):
     current_map_documents = {}
     current_grid_cells = current_map_tables[MAP_GRID_CELLS_TABLE]
@@ -99,32 +129,9 @@ def assemble_map_documents(current_map_tables):
             )
             current_cell_count += current_grid_format['rows'] * current_grid_format['columns']
         if current_objects_present:
-            current_object_list = []
-            for current_object_row in sorted(
-                current_sorted_objects.pop(current_document_path, []), key=lambda row: row[2]
-            ):
-                (
-                    _,
-                    current_object_id,
-                    current_object_order,
-                    current_texture_key,
-                    current_tile_column,
-                    current_tile_row,
-                    current_object_metadata,
-                ) = current_object_row
-                current_object_list.append(
-                    restore_map_placement(
-                        current_document_path,
-                        len(current_object_list),
-                        identifier=current_object_id,
-                        order=current_object_order,
-                        texture=current_texture_key,
-                        column=current_tile_column,
-                        row=current_tile_row,
-                        metadata=current_object_metadata,
-                    )
-                )
-            current_document_data['objects'] = current_object_list
+            current_document_data['objects'] = restore_ordered_placements(
+                current_document_path, current_sorted_objects.pop(current_document_path, [])
+            )
         current_map_documents[current_document_path] = {
             'revision': current_revision_number,
             'managementId': current_management_id,

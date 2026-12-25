@@ -23,7 +23,8 @@ from asset_service.content_map_documents import (
 )
 
 
-def initialize_map_seed_bundle(current_database_connection, current_seed_bundle):
+def validate_map_seed_bundle(current_seed_bundle: dict) -> dict:
+    """DB 잠금 전에 모든 문서를 분해해 검증하고 저장할 건물 보정값을 반환한다."""
     if not isinstance(current_seed_bundle, dict) or set(current_seed_bundle) != {
         'documents',
         'buildingProperties',
@@ -40,16 +41,24 @@ def initialize_map_seed_bundle(current_database_connection, current_seed_bundle)
     validate_map_identifiers(current_map_documents)
     for current_document_path, current_document_record in current_map_documents.items():
         split_map_document_records(current_document_path, current_document_record)
-    building_adjustments = {
-        asset_id: validate_building_property_values(properties)
-        for asset_id, properties in current_building_properties.items()
+    validated_building_adjustments = {
+        current_asset_identifier: validate_building_property_values(current_property_values)
+        for current_asset_identifier, current_property_values in current_building_properties.items()
     }
+    return validated_building_adjustments
+
+
+def initialize_map_seed_bundle(current_database_connection, current_seed_bundle):
+    """같은 시드의 재시도는 기존 응답을 반환한다. 적재와 영수증은 호출자 트랜잭션에 속한다."""
+    validated_building_adjustments = validate_map_seed_bundle(current_seed_bundle)
+    current_map_documents = current_seed_bundle['documents']
+    current_building_properties = current_seed_bundle['buildingProperties']
     current_bundle_hash = hashlib.sha256(
         json.dumps(
             current_seed_bundle, ensure_ascii=False, sort_keys=True, separators=(',', ':'), allow_nan=False
         ).encode()
     ).hexdigest()
-    current_generation = lock_seed_generation(current_database_connection)
+    current_seed_generation = lock_seed_generation(current_database_connection)
     current_seed_receipt = read_seed_receipt(current_database_connection, MAP_SEED_ID)
     if current_seed_receipt is not None:
         if current_seed_receipt['request_sha256'] != current_bundle_hash:
@@ -70,7 +79,7 @@ def initialize_map_seed_bundle(current_database_connection, current_seed_bundle)
                 current_asset_identifier,
                 current_property_values['anchorX'],
                 current_property_values['anchorY'],
-                Jsonb(building_adjustments[current_asset_identifier]),
+                Jsonb(validated_building_adjustments[current_asset_identifier]),
                 WARD_TOWER_ID,
                 MIGRATION_TOWER_ANCHOR_X,
                 MIGRATION_TOWER_ANCHOR_Y,
@@ -83,7 +92,7 @@ def initialize_map_seed_bundle(current_database_connection, current_seed_bundle)
             current_database_connection, current_document_path, current_document_record
         )
     current_response_values = {
-        'generation': current_generation + 1,
+        'generation': current_seed_generation + 1,
         'count': len(current_map_documents),
         'sha256': current_bundle_hash,
     }

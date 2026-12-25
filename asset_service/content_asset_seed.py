@@ -90,26 +90,8 @@ class BillboardSeedBundle(BaseModel):
         return self
 
 
-def initialize_billboard_seed_bundle(current_database_connection, current_bundle_values):
-    """기존 운영 데이터를 덮어쓰지 않고 최초 묶음을 원자적으로 적재한다."""
-    current_seed_bundle = BillboardSeedBundle.model_validate(current_bundle_values)
-    current_bundle_hash = hashlib.sha256(
-        json.dumps(
-            current_seed_bundle.model_dump(), ensure_ascii=False, sort_keys=True, separators=(',', ':')
-        ).encode()
-    ).hexdigest()
-    current_generation = lock_seed_generation(current_database_connection)
-    current_seed_receipt = read_seed_receipt(current_database_connection, BILLBOARD_SEED_ID)
-    if current_seed_receipt is not None:
-        if current_seed_receipt['request_sha256'] != current_bundle_hash:
-            raise ValueError('최초 시드가 이미 적재되었습니다. 변경 import 계획이 필요합니다.')
-        return current_seed_receipt['response_values']
-    if current_database_connection.execute('SELECT 1 FROM content.billboard_assets LIMIT 1').fetchone():
-        raise ValueError('기존 에셋 DB에는 최초 시드를 적용할 수 없습니다.')
-    for current_type_identifier, current_type_label in current_seed_bundle.types.items():
-        current_database_connection.execute(
-            'INSERT INTO content.asset_types VALUES(%s,%s)', (current_type_identifier, current_type_label)
-        )
+def insert_billboard_seed_rows(current_database_connection, current_seed_bundle: BillboardSeedBundle) -> None:
+    """세대 잠금과 유형 등록 후 호출한다. 여러 빌보드가 공유하는 이미지 버전은 한 번만 쓴다."""
     current_registered_images = set()
     current_property_columns = ['asset_id', *BILLBOARD_PROPERTY_COLUMN_NAMES.values()]
     current_property_statement = sql.SQL('INSERT INTO content.billboard_properties ({}) VALUES ({})').format(
@@ -157,6 +139,29 @@ def initialize_billboard_seed_bundle(current_database_connection, current_bundle
                 ),
             ),
         )
+
+
+def initialize_billboard_seed_bundle(current_database_connection, current_bundle_values):
+    """기존 운영 데이터를 덮어쓰지 않고 최초 묶음을 원자적으로 적재한다."""
+    current_seed_bundle = BillboardSeedBundle.model_validate(current_bundle_values)
+    current_bundle_hash = hashlib.sha256(
+        json.dumps(
+            current_seed_bundle.model_dump(), ensure_ascii=False, sort_keys=True, separators=(',', ':')
+        ).encode()
+    ).hexdigest()
+    current_generation = lock_seed_generation(current_database_connection)
+    current_seed_receipt = read_seed_receipt(current_database_connection, BILLBOARD_SEED_ID)
+    if current_seed_receipt is not None:
+        if current_seed_receipt['request_sha256'] != current_bundle_hash:
+            raise ValueError('최초 시드가 이미 적재되었습니다. 변경 import 계획이 필요합니다.')
+        return current_seed_receipt['response_values']
+    if current_database_connection.execute('SELECT 1 FROM content.billboard_assets LIMIT 1').fetchone():
+        raise ValueError('기존 에셋 DB에는 최초 시드를 적용할 수 없습니다.')
+    for current_type_identifier, current_type_label in current_seed_bundle.types.items():
+        current_database_connection.execute(
+            'INSERT INTO content.asset_types VALUES(%s,%s)', (current_type_identifier, current_type_label)
+        )
+    insert_billboard_seed_rows(current_database_connection, current_seed_bundle)
     current_response_values = {
         'generation': current_generation + 1,
         'count': len(current_seed_bundle.assets),
