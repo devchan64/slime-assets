@@ -33,3 +33,48 @@ class AssetConnectionTests(TestCase):
                 connection.open_asset_service_connection()
             secret.assert_not_called()
             connect.assert_not_called()
+
+
+class RuntimePermissionTests(TestCase):
+    def setUp(self):
+        self.role = dict(
+            database_name='slime_assets_dev',
+            rolsuper=False,
+            rolcreatedb=False,
+            rolcreaterole=False,
+            rolreplication=False,
+            rolbypassrls=False,
+        )
+        self.permissions = dict(can_write=True, can_create=False)
+
+    def validate_connection_rows(self, *rows):
+        from unittest.mock import Mock
+
+        database = Mock()
+        database.execute.return_value.fetchone.side_effect = rows
+        connection.validate_asset_runtime_connection(database)
+
+    def test_editor_requires_known_role_and_permissions(self):
+        self.validate_connection_rows(self.role, None, self.permissions)
+        for role in (
+            None,
+            {},
+            dict(self.role, rolsuper=None),
+            dict(self.role, rolcreatedb=True),
+            dict(self.role, database_name='slime_assets_prod'),
+        ):
+            with self.subTest(role=role), self.assertRaises(ValueError):
+                self.validate_connection_rows(role, None, self.permissions)
+        for permissions in (
+            None,
+            {},
+            dict(can_write=True, can_create=None),
+            dict(can_write=False, can_create=False),
+            dict(can_write=True, can_create=True),
+        ):
+            with self.subTest(permissions=permissions), self.assertRaises(ValueError):
+                self.validate_connection_rows(self.role, None, permissions)
+
+    def test_game_schema_stops_validation_before_permissions(self):
+        with self.assertRaisesRegex(ValueError, '스키마'):
+            self.validate_connection_rows(self.role, {'nspname': 'game'})
