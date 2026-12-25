@@ -98,6 +98,12 @@ def read_verified_manifest(ledger_root):
     return manifest, raw
 
 
+def verify_manifest_unchanged(root, original: bytes) -> None:
+    """여러 파일을 읽는 도중 매니페스트가 교체되면 결과를 폐기하고 처음부터 다시 읽는다."""
+    if resolve_ledger_path(root, LEDGER_MANIFEST_NAME).read_bytes() != original:
+        raise ValueError('원장 읽기 중 세대 변경')
+
+
 def is_ledger_digest(value):
     return isinstance(value, str) and re.fullmatch('[0-9a-f]{64}', value) is not None
 

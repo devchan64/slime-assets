@@ -11,8 +11,8 @@ from asset_service.animation_projection import (
 )
 from asset_service.asset_edit_contracts import BILLBOARD_VERSION_PREFIX, billboard_image_path
 from asset_service.ledger_yaml import (
-    LEDGER_DIRECTORY, LEDGER_MANIFEST_NAME, collect_ledger_file_hashes, is_ledger_digest,
-    dump_yaml, load_yaml, read_verified_ledger_bytes, read_verified_manifest, resolve_ledger_path,
+    LEDGER_DIRECTORY, collect_ledger_file_hashes, is_ledger_digest,
+    dump_yaml, load_yaml, read_verified_ledger_bytes, read_verified_manifest, verify_manifest_unchanged,
 )
 
 IMAGE_REFERENCE = 'image'
@@ -439,8 +439,7 @@ def read_catalog(repository, *, include_manifest_hash=False):
     root = Path(repository).resolve() / LEDGER_DIRECTORY
     manifest, raw = read_verified_manifest(root)
     rows, sources = read_rows(root, manifest, True)
-    if raw != resolve_ledger_path(root, LEDGER_MANIFEST_NAME).read_bytes():
-        raise ValueError('등록 원장 세대 변경')
+    verify_manifest_unchanged(root, raw)
     catalog = {'schema_version': 1, 'assets': expand_entries(rows, sources)}
     if include_manifest_hash:
         # 조회에 사용한 매니페스트와 같은 세대의 불변 이미지 경로를 전달한다.

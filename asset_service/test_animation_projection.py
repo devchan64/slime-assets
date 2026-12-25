@@ -175,3 +175,21 @@ class AnimationProjectionTests(TestCase):
             manifest.symlink_to(original)
             with self.assertRaisesRegex(ValueError, 'manifest.yaml'):
                 project_ledger(root)
+
+    def test_changed_manifest_discards_projection(self):
+        from unittest.mock import patch
+        from asset_service import animation_projection
+
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.write_effect_ledger(root, 'assets/spark.animation.json')
+            original = animation_projection.effect_animation_versions
+
+            def change_generation(effects):
+                yield from original(effects)
+                self.write_effect_ledger(root, 'assets/next.animation.json')
+
+            with patch.object(animation_projection, 'effect_animation_versions', change_generation):
+                with self.assertRaisesRegex(ValueError, '세대 변경'):
+                    project_ledger(root)
+            self.assertEqual(list(project_ledger(root)), ['assets/next.animation.json'])

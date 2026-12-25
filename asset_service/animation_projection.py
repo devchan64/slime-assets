@@ -267,6 +267,7 @@ def project_ledger(root):
             load_yaml,
             read_verified_ledger_bytes,
             read_verified_manifest,
+            verify_manifest_unchanged,
         )
     else:
         from runpy import run_path
@@ -277,18 +278,27 @@ def project_ledger(root):
         load_yaml = yaml_helpers['load_yaml']
         read_verified_ledger_bytes = yaml_helpers['read_verified_ledger_bytes']
         read_verified_manifest = yaml_helpers['read_verified_manifest']
-    manifest, _ = read_verified_manifest(root)
+        verify_manifest_unchanged = yaml_helpers['verify_manifest_unchanged']
+    manifest, original = read_verified_manifest(root)
+    collect_ledger_file_hashes(manifest['tables'], manifest['actors'])
+
+    def read_document(name, digest):
+        return load_yaml(read_verified_ledger_bytes(root, name, digest))
+
+    result = project_animation_documents(manifest, read_document)
+    verify_manifest_unchanged(root, original)
+    return result
+
+
+def project_animation_documents(manifest: dict, read_document) -> dict:
+    """공용 이미지부터 읽고 배우와 이펙트의 같은 경로에 여러 버전을 보존한다."""
     tables = manifest['tables']
-    collect_ledger_file_hashes(tables, manifest['actors'])
     if IMAGE_VERSION_TABLE not in tables or EFFECT_ASSET_TABLE not in tables:
         raise ValueError('애니메이션 복원에 필요한 이미지·이펙트 테이블 누락')
     image_files = tables[IMAGE_VERSION_TABLE]['files']
     effect_files = tables[EFFECT_ASSET_TABLE]['files']
     if EFFECT_LEDGER_FILENAME not in effect_files:
         raise ValueError(f'이펙트 원장 파일 누락: {EFFECT_LEDGER_FILENAME}')
-
-    def read_document(name, digest):
-        return load_yaml(read_verified_ledger_bytes(root, name, digest))
 
     shared_images = {}
     for name, digest in image_files.items():
