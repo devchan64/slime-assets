@@ -63,3 +63,12 @@ class EffectSeedTests(TestCase):
                 with self.assertRaisesRegex(ValueError, '경로'):
                     replace_waypoint_effect_asset(connection, 'old', request)
                 connection.execute.assert_not_called()
+
+    def test_invalid_alignment_request_precedes_generation_lock(self):
+        from asset_service.content_effect_assets import save_effect_alignment_values
+
+        connection = Mock()
+        for payload in (None, [], {}, dict(expectedRevision='old', requestId='invalid', alignment={})):
+            with self.subTest(payload=payload), self.assertRaises(ValueError):
+                save_effect_alignment_values(connection, 'glow', payload)
+        connection.execute.assert_not_called()

@@ -1,11 +1,14 @@
 """빌보드 점유·그림자 속성과 분리된 전용 애니메이션 이펙트 원장."""
 
+from dataclasses import dataclass
+from uuid import UUID
 import hashlib
 import json
 from pathlib import PurePosixPath
 import re
 
 from psycopg.types.json import Jsonb
+from asset_service.content_asset_store import ContentRevisionConflict
 from asset_service.registrations import EFFECT_SPRITE_PREFIX
 from asset_service.asset_edit_contracts import MANAGEMENT_GATEWAY_EDITOR, PENDING_SNAPSHOT_STATE
 
@@ -207,8 +210,6 @@ def register_content_effect_asset(
         'SELECT current_generation FROM content.generations WHERE singleton=true FOR UPDATE'
     ).fetchone()
     if current_expected_billboard_revision is not None:
-        from asset_service.content_asset_store import ContentRevisionConflict
-
         current_billboard_record = current_database_connection.execute(
             'SELECT asset_revision,retired FROM content.billboard_assets WHERE asset_id=%s FOR UPDATE',
             (current_effect_record['alignment']['texture'],),
@@ -256,51 +257,90 @@ def register_content_effect_asset(
     }
 
 
+WAYPOINT_EDIT_FIELDS = frozenset(('expectedRevision', 'requestId', 'effect'))
+ALIGNMENT_EDIT_FIELDS = frozenset(('expectedRevision', 'requestId', 'alignment'))
+
+
+@dataclass(frozen=True)
+class EffectEdit:
+    request_id: str
+    request_hash: str
+    next_generation: int
+    previous_response: dict | None
+
+
+def parse_effect_request_id(payload: dict) -> str:
+    if not isinstance(payload['requestId'], str) or not isinstance(payload['expectedRevision'], str):
+        raise ValueError('요청 ID와 revision은 문자열이어야 합니다.')
+    return str(UUID(payload['requestId']))
+
+
+def lock_effect_edit(connection, asset_id: str, payload: dict, request_id: str) -> EffectEdit:
+    """교체 후 기존 ID가 사라져도 재시도할 수 있도록 대상 조회 전에 세대를 잠그고 영수증을 확인한다."""
+    request_hash = hash_effect_asset_document({'asset': asset_id, **payload})
+    generation = connection.execute(
+        'SELECT current_generation FROM content.generations WHERE singleton=true FOR UPDATE'
+    ).fetchone()
+    if generation is None:
+        raise ValueError('콘텐츠 세대가 초기화되지 않았습니다.')
+    receipt = connection.execute(
+        'SELECT request_sha256,response_values FROM content.change_receipts WHERE request_id=%s',
+        (request_id,),
+    ).fetchone()
+    if receipt and receipt['request_sha256'] != request_hash:
+        raise ContentRevisionConflict('요청 ID의 입력이 변경되었습니다.')
+    return EffectEdit(
+        request_id,
+        request_hash,
+        generation['current_generation'] + 1,
+        receipt['response_values'] if receipt else None,
+    )
+
+
+def record_effect_edit(connection, edit: EffectEdit, before: dict, after: dict, result: dict) -> dict:
+    """호출자의 이펙트 변경과 같은 트랜잭션에서 세대와 재시도 응답을 기록한다."""
+    response = {
+        'saved': True,
+        **result,
+        'generation': edit.next_generation,
+        'snapshot': PENDING_SNAPSHOT_STATE,
+    }
+    connection.execute(
+        'UPDATE content.generations SET current_generation=%s WHERE singleton=true',
+        (edit.next_generation,),
+    )
+    connection.execute(
+        'INSERT INTO content.change_receipts(request_id,request_sha256,content_generation,'
+        'changed_by,before_values,after_values,response_values) VALUES(%s,%s,%s,%s,%s,%s,%s)',
+        (
+            edit.request_id,
+            edit.request_hash,
+            edit.next_generation,
+            MANAGEMENT_GATEWAY_EDITOR,
+            Jsonb(before),
+            Jsonb(after),
+            Jsonb(response),
+        ),
+    )
+    return response
+
+
 def replace_waypoint_effect_asset(
     current_database_connection, current_asset_identifier, current_request_payload
 ):
     """리비전과 요청 영수증을 확인하여 웨이포인트 원장을 교체한다."""
-    from uuid import UUID
-    from asset_service.content_asset_store import ContentRevisionConflict
-
-    if not isinstance(current_request_payload, dict) or set(current_request_payload) != {
-        'expectedRevision',
-        'requestId',
-        'effect',
-    }:
+    if not isinstance(current_request_payload, dict) or set(current_request_payload) != WAYPOINT_EDIT_FIELDS:
         raise ValueError('기존 리비전·요청 ID·새 이펙트가 필요합니다.')
-    if not isinstance(current_request_payload['requestId'], str) or not isinstance(
-        current_request_payload['expectedRevision'], str
-    ):
-        raise ValueError('요청 ID와 revision은 문자열이어야 합니다.')
-    current_request_identifier = str(UUID(current_request_payload['requestId']))
+    request_id = parse_effect_request_id(current_request_payload)
     current_next_effect = current_request_payload['effect']
     validate_new_effect_asset(current_next_effect)
-    if (
-        not isinstance(current_next_effect, dict)
-        or current_next_effect.get('renderer') != WAYPOINT_ANIMATION_RENDERER
-        or (
-            current_next_effect.get('columns'),
-            current_next_effect.get('rows'),
-            current_next_effect.get('frames'),
-        )
-        != WAYPOINT_SHEET_DIMENSIONS
-    ):
+    if current_next_effect['renderer'] != WAYPOINT_ANIMATION_RENDERER:
         raise ValueError('웨이포인트는 4×2 8프레임이어야 합니다.')
-    current_request_hash = hash_effect_asset_document(
-        {'asset': current_asset_identifier, **current_request_payload}
+    edit = lock_effect_edit(
+        current_database_connection, current_asset_identifier, current_request_payload, request_id
     )
-    current_generation_record = current_database_connection.execute(
-        'SELECT current_generation FROM content.generations WHERE singleton=true FOR UPDATE'
-    ).fetchone()
-    current_receipt_record = current_database_connection.execute(
-        'SELECT request_sha256,response_values FROM content.change_receipts WHERE request_id=%s',
-        (current_request_identifier,),
-    ).fetchone()
-    if current_receipt_record:
-        if current_receipt_record['request_sha256'] != current_request_hash:
-            raise ContentRevisionConflict('요청 ID의 입력이 변경되었습니다.')
-        return current_receipt_record['response_values']
+    if edit.previous_response is not None:
+        return edit.previous_response
     current_before_record = current_database_connection.execute(
         'SELECT document FROM content.effect_assets WHERE asset_id=%s FOR UPDATE', (current_asset_identifier,)
     ).fetchone()
@@ -320,60 +360,27 @@ def replace_waypoint_effect_asset(
     current_database_connection.execute(
         'DELETE FROM content.effect_assets WHERE asset_id=%s', (current_asset_identifier,)
     )
-    current_next_generation = current_generation_record['current_generation'] + 1
-    current_database_connection.execute(
-        'UPDATE content.generations SET current_generation=%s WHERE singleton=true',
-        (current_next_generation,),
+    return record_effect_edit(
+        current_database_connection,
+        edit,
+        current_before_values,
+        current_next_effect,
+        {'id': current_next_effect['id'], 'replaced': current_asset_identifier},
     )
-    current_result_values = {
-        'saved': True,
-        'id': current_next_effect['id'],
-        'replaced': current_asset_identifier,
-        'generation': current_next_generation,
-        'snapshot': PENDING_SNAPSHOT_STATE,
-    }
-    current_database_connection.execute(
-        'INSERT INTO content.change_receipts(request_id,request_sha256,content_generation,changed_by,before_values,after_values,response_values) VALUES(%s,%s,%s,%s,%s,%s,%s)',
-        (
-            current_request_identifier,
-            current_request_hash,
-            current_next_generation,
-            MANAGEMENT_GATEWAY_EDITOR,
-            Jsonb(current_before_values),
-            Jsonb(current_next_effect),
-            Jsonb(current_result_values),
-        ),
-    )
-    return current_result_values
 
 
 def save_effect_alignment_values(
     current_database_connection, current_asset_identifier, current_request_payload
 ):
-    from asset_service.content_asset_store import ContentRevisionConflict
-    from uuid import UUID
-
-    if set(current_request_payload) != {'expectedRevision', 'requestId', 'alignment'}:
+    """기존 연결을 유지하며 검수 좌표를 저장하고 동일 요청에는 최초 결과를 반환한다."""
+    if not isinstance(current_request_payload, dict) or set(current_request_payload) != ALIGNMENT_EDIT_FIELDS:
         raise ValueError('expectedRevision·requestId·alignment가 필요합니다.')
-    if not isinstance(current_request_payload['requestId'], str) or not isinstance(
-        current_request_payload['expectedRevision'], str
-    ):
-        raise ValueError('요청 ID와 revision은 문자열이어야 합니다.')
-    current_request_identifier = str(UUID(current_request_payload['requestId']))
-    current_generation_record = current_database_connection.execute(
-        'SELECT current_generation FROM content.generations WHERE singleton=true FOR UPDATE'
-    ).fetchone()
-    current_request_hash = hash_effect_asset_document(
-        {'asset': current_asset_identifier, **current_request_payload}
+    request_id = parse_effect_request_id(current_request_payload)
+    edit = lock_effect_edit(
+        current_database_connection, current_asset_identifier, current_request_payload, request_id
     )
-    current_receipt_record = current_database_connection.execute(
-        'SELECT request_sha256,response_values FROM content.change_receipts WHERE request_id=%s',
-        (current_request_identifier,),
-    ).fetchone()
-    if current_receipt_record:
-        if current_receipt_record['request_sha256'] != current_request_hash:
-            raise ContentRevisionConflict('요청 ID의 입력이 변경되었습니다.')
-        return current_receipt_record['response_values']
+    if edit.previous_response is not None:
+        return edit.previous_response
     current_asset_record = current_database_connection.execute(
         'SELECT document FROM content.effect_assets WHERE asset_id=%s FOR UPDATE', (current_asset_identifier,)
     ).fetchone()
@@ -393,31 +400,11 @@ def save_effect_alignment_values(
     ):
         raise ValueError('연결 에셋·텍스처 변경은 별도 등록이 필요합니다.')
     current_after_values = {**current_before_values, 'alignment': current_alignment_values}
-    current_next_generation = current_generation_record['current_generation'] + 1
-    current_response_values = {
-        'saved': True,
-        'revision': hash_effect_asset_document(current_after_values),
-        'generation': current_next_generation,
-        'snapshot': PENDING_SNAPSHOT_STATE,
-    }
+    revision = hash_effect_asset_document(current_after_values)
     current_database_connection.execute(
         'UPDATE content.effect_assets SET document=%s WHERE asset_id=%s',
         (Jsonb(current_after_values), current_asset_identifier),
     )
-    current_database_connection.execute(
-        'UPDATE content.generations SET current_generation=%s WHERE singleton=true',
-        (current_next_generation,),
+    return record_effect_edit(
+        current_database_connection, edit, current_before_values, current_after_values, {'revision': revision}
     )
-    current_database_connection.execute(
-        'INSERT INTO content.change_receipts(request_id,request_sha256,content_generation,changed_by,before_values,after_values,response_values) VALUES(%s,%s,%s,%s,%s,%s,%s)',
-        (
-            current_request_identifier,
-            current_request_hash,
-            current_next_generation,
-            MANAGEMENT_GATEWAY_EDITOR,
-            Jsonb(current_before_values),
-            Jsonb(current_after_values),
-            Jsonb(current_response_values),
-        ),
-    )
-    return current_response_values
