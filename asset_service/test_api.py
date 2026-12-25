@@ -114,6 +114,27 @@ class AssetServiceApiTests(unittest.TestCase):
             current_test_case.assertEqual(current_complete_response.status_code,200,current_complete_response.text)
             current_test_case.assertFalse(current_api_client.get('/internal/v1/content/status').json()['pending'])
 
+    def test_expired_snapshot_cannot_advance_generation(self):
+        base = '/internal/v1/content/snapshots'
+        with self.open_asset_test_client() as client:
+            run = client.post(base + '/export?replay=true').json()
+            self.assertEqual(client.post(base + '/export?replay=true').status_code, 409)
+            with self.open_runtime_connection() as connection:
+                connection.execute(
+                    "UPDATE content.snapshot_runs SET lease_expires_at=now()-interval '1 second' WHERE run_id=%s",
+                    (run['runId'],),
+                )
+            status = client.get('/internal/v1/content/status').json()
+            self.assertTrue(status['latestSnapshot']['leaseExpired'])
+            completion = {'payloadHash': run['payloadHash'], 'manifestHash': 'a' * 64}
+            path = base + '/' + run['runId'] + '/complete'
+            self.assertEqual(client.post(path, json=completion).status_code, 409)
+            after = client.get('/internal/v1/content/status').json()
+            self.assertEqual(after['snapshotGeneration'], status['snapshotGeneration'])
+            retry = client.post(base + '/export?replay=true').json()
+            self.assertNotEqual(retry['runId'], run['runId'])
+            self.assertEqual(client.post(path, json=completion).status_code, 409)
+
     def test_snapshot_terminal_retries_preserve_first_result(self):
         base = '/internal/v1/content/snapshots'
         with self.open_asset_test_client() as client:

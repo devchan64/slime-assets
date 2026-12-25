@@ -85,6 +85,8 @@ token 모드에서는 모든 경로에 `Authorization: Bearer <서비스 토큰>
 
 기존 백엔드 콘텐츠 API 호환성 검사는 격리 DB와 `ASSET_TEST_WORKFLOW_ROOT`, `ASSET_TEST_LEGACY_BACKEND_ROOT`를 지정하고 `asset_service.test_api.AssetServiceApiTests.test_legacy_backend_waypoint_management_over_real_http`를 실행한다. 기존 API를 임시 루프백 서버로 시작하고 웨이포인트 신규 등록·교체·동일 요청 재확인, 안개 등록·동시 중복 차단, 빌보드 발광 등록과 동시 리비전 변경·비활성 대상 거부를 검증한다. 운영 DB나 서버를 사용하지 않는다.
 
+실행 기한은 출력 데이터를 준비한 시점부터 120초다. 기한이 지난 실행의 완료 요청은 409로 거절하며 다음 출력 요청에서 기존 실행을 실패로 정리한다.
+
 스냅샷 실패 재전송은 최초 오류와 종료 시각을 유지한다. 없는 실행 ID는 422, 이미 완료된 실행의 실패 요청과 실패한 실행의 완료 요청은 409로 거절한다. 완료 재전송은 입력 해시와 매니페스트 해시가 모두 같을 때만 성공한다.
 
 `POST /internal/v1/content/snapshots/export?replay=true`는 이미 출력 완료한 현재 세대도 새 실행 ID로 전달한다. 세대 자체는 증가시키지 않으며 실행 중 lease와 공개 경로 검증은 동일하게 적용한다. 개발 원장 동기화의 로컬 영수증 유실을 복구하는 계약이며 과거 DB 백업 복원이 아니다.

@@ -9,6 +9,7 @@ from asset_service.content_asset_queries import BILLBOARD_QUERY_SELECT, build_bi
 from asset_service.content_asset_store import ContentRevisionConflict
 
 CONTENT_SNAPSHOT_LEASE_SECONDS = 120
+SNAPSHOT_LEASE_OWNER = 'management-snapshot-worker'
 RUNNING_SNAPSHOT_STATE = 'running'
 COMPLETED_SNAPSHOT_STATE = 'completed'
 FAILED_SNAPSHOT_STATE = 'failed'
@@ -90,6 +91,20 @@ def read_content_snapshot_payload(current_database_connection, current_generatio
     return current_snapshot_payload
 
 
+def expire_previous_snapshot_runs(connection):
+    """세대 행 잠금 안에서 만료된 실행을 정리하고 유효한 실행이 있으면 새 출력을 막는다."""
+    connection.execute(
+        """UPDATE content.snapshot_runs SET state=%s,
+        error_message='실행 lease 만료; 다음 스냅샷으로 복구',finished_at=clock_timestamp()
+        WHERE state=%s AND (lease_expires_at IS NULL OR lease_expires_at<=clock_timestamp())""",
+        (FAILED_SNAPSHOT_STATE, RUNNING_SNAPSHOT_STATE),
+    )
+    if connection.execute(
+        'SELECT 1 FROM content.snapshot_runs WHERE state=%s', (RUNNING_SNAPSHOT_STATE,)
+    ).fetchone():
+        raise ContentRevisionConflict('파일 스냅샷이 이미 실행 중입니다.')
+
+
 def begin_content_snapshot_export(current_database_connection, current_replay_requested=False):
     """호출자는 repeatable-read 트랜잭션을 사용한다."""
     current_generation_record = current_database_connection.execute(
@@ -97,13 +112,7 @@ def begin_content_snapshot_export(current_database_connection, current_replay_re
     ).fetchone()
     if current_generation_record is None:
         raise ValueError('콘텐츠 DB 초기화가 필요합니다.')
-    current_database_connection.execute("""UPDATE content.snapshot_runs SET state='failed',
-        error_message='실행 lease 만료; 다음 스냅샷으로 복구',finished_at=now()
-        WHERE state='running' AND lease_expires_at<=now()""")
-    if current_database_connection.execute(
-        "SELECT 1 FROM content.snapshot_runs WHERE state='running' AND lease_expires_at>now()"
-    ).fetchone():
-        raise ContentRevisionConflict('파일 스냅샷이 이미 실행 중입니다.')
+    expire_previous_snapshot_runs(current_database_connection)
     if (
         not current_replay_requested
         and current_generation_record['current_generation']
@@ -118,11 +127,12 @@ def begin_content_snapshot_export(current_database_connection, current_replay_re
     current_database_connection.execute(
         """INSERT INTO content.snapshot_runs
         (run_id,content_generation,state,lease_owner,lease_expires_at,payload_sha256)
-        VALUES(%s,%s,'running',%s,now()+(%s * interval '1 second'),%s)""",
+        VALUES(%s,%s,%s,%s,clock_timestamp()+(%s * interval '1 second'),%s)""",
         (
             current_run_identifier,
             current_snapshot_payload['generation'],
-            'management-snapshot-worker',
+            RUNNING_SNAPSHOT_STATE,
+            SNAPSHOT_LEASE_OWNER,
             CONTENT_SNAPSHOT_LEASE_SECONDS,
             current_payload_hash,
         ),
@@ -158,11 +168,14 @@ def complete_content_snapshot_export(
         return {'completed': True, 'generation': current_run_record['content_generation']}
     if current_run_record['state'] != RUNNING_SNAPSHOT_STATE:
         raise ContentRevisionConflict('종료된 스냅샷은 새 실행으로 복구해야 합니다.')
-    current_database_connection.execute(
+    completed = current_database_connection.execute(
         """UPDATE content.snapshot_runs SET state=%s,manifest_sha256=%s,
-        finished_at=now(),lease_expires_at=NULL WHERE run_id=%s""",
+        finished_at=clock_timestamp(),lease_expires_at=NULL
+        WHERE run_id=%s AND lease_expires_at>clock_timestamp() RETURNING run_id""",
         (COMPLETED_SNAPSHOT_STATE, current_manifest_hash, current_run_identifier),
-    )
+    ).fetchone()
+    if completed is None:
+        raise ContentRevisionConflict('스냅샷 실행 기한이 만료되었습니다. 새 실행으로 복구하세요.')
     current_database_connection.execute(
         """UPDATE content.generations
         SET snapshot_generation=greatest(snapshot_generation,%s) WHERE singleton=true""",
@@ -191,11 +204,14 @@ def read_content_snapshot_health(current_database_connection):
     from asset_service.content_asset_queries import read_content_generation_state
 
     current_generation_state = read_content_generation_state(current_database_connection)
-    current_latest_run = current_database_connection.execute("""
+    current_latest_run = current_database_connection.execute(
+        """
         SELECT run_id,content_generation,state,error_message,started_at,finished_at,
-            lease_expires_at,(state='running' AND lease_expires_at<=now()) AS lease_expired
+            lease_expires_at,(state=%s AND (lease_expires_at IS NULL OR lease_expires_at<=clock_timestamp())) AS lease_expired
         FROM content.snapshot_runs ORDER BY started_at DESC,run_id DESC LIMIT 1
-    """).fetchone()
+    """,
+        (RUNNING_SNAPSHOT_STATE,),
+    ).fetchone()
     current_run_status = None
     if current_latest_run is not None:
         current_run_status = {
