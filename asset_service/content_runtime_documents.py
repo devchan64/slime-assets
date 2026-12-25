@@ -1,12 +1,18 @@
 """파일 경로 계약을 DB의 정규화된 맵·공용 속성 조회에 연결한다."""
 
-from asset_service.content_building_properties import decode_building_property_record
 import re
+
+from asset_service.content_building_properties import decode_building_property_record
 from asset_service.content_asset_contracts import decode_billboard_property_record
 from asset_service.content_map_documents import (
     CITY_LAYOUT_INDEX,
     CITY_LAYOUT_PREFIX,
     FIELD_TILE_INDEX,
+    FIELD_TILE_PREFIX,
+    TERRAIN_DOCUMENT_PREFIX,
+    MAP_NAME_DIRECTORY,
+    MAP_SPAWN_DIRECTORY,
+    FIELD_WAYPOINT_DIRECTORY,
     SHARED_PROPERTY_DOCUMENT,
     TERRAIN_CODE_DOCUMENT,
     read_map_document_records,
@@ -39,45 +45,44 @@ def read_runtime_map_document(current_database_connection, current_document_path
     return read_map_document_records(current_database_connection, current_document_path)
 
 
+REVIEW_BASE_PATHS = (FIELD_TILE_INDEX, CITY_LAYOUT_INDEX, SHARED_PROPERTY_DOCUMENT)
+OUTDOOR_REVIEW_PREFIXES = (
+    FIELD_TILE_PREFIX,
+    TERRAIN_DOCUMENT_PREFIX,
+    MAP_SPAWN_DIRECTORY + '/',
+    FIELD_WAYPOINT_DIRECTORY + '/',
+)
+
+
+def selected_review_paths(map_identifier, city_index):
+    filename = f'{map_identifier}.yaml'
+    paths = [f'{MAP_NAME_DIRECTORY}/{filename}']
+    if map_identifier in city_index['includes']['layouts']:
+        return paths + [CITY_LAYOUT_PREFIX + filename]
+    return paths + [prefix + filename for prefix in OUTDOOR_REVIEW_PREFIXES] + [TERRAIN_CODE_DOCUMENT]
+
+
 def read_review_document_bundle(current_database_connection, current_map_identifier):
+    """같은 스냅샷에서 선택 맵과 연결 대상 이름을 경로별로 한 번씩 읽는다."""
     if current_map_identifier is not None and not re.fullmatch(r'[a-z][a-z0-9-]*', current_map_identifier):
         raise ValueError('맵 ID 형식 오류')
-    current_document_paths = [
-        FIELD_TILE_INDEX,
-        CITY_LAYOUT_INDEX,
-        SHARED_PROPERTY_DOCUMENT,
-    ]
-    if current_map_identifier is not None:
-        current_document_paths.append('map_names/' + current_map_identifier + '.yaml')
-        current_city_index = read_map_document_records(
-            current_database_connection, CITY_LAYOUT_INDEX
-        )['data']
-        if current_map_identifier in current_city_index['includes']['layouts']:
-            current_document_paths.extend([CITY_LAYOUT_PREFIX + current_map_identifier + '.yaml'])
-        else:
-            current_document_paths.extend(
-                [
-                    current_directory_name + '/' + current_map_identifier + '.yaml'
-                    for current_directory_name in (
-                        'field_tiles',
-                        'terrain/maps',
-                        'map_spawns',
-                        'field_waypoints',
-                    )
-                ]
-            )
-            current_document_paths.append(TERRAIN_CODE_DOCUMENT)
-    # 출입구·웨이포인트의 연결 대상 이름도 같은 DB 스냅샷에서 읽는다.
-    current_document_paths.extend(
-        current_name_record['document_path']
-        for current_name_record in current_database_connection.execute(
-            "SELECT document_path FROM content.map_documents WHERE document_path LIKE 'map_names/%' ORDER BY document_path"
-        ).fetchall()
-    )
-    return {
-        current_document_path: read_runtime_map_document(current_database_connection, current_document_path)
-        for current_document_path in current_document_paths
+    documents = {
+        path: read_runtime_map_document(current_database_connection, path) for path in REVIEW_BASE_PATHS
     }
+    paths = []
+    if current_map_identifier is not None:
+        paths = selected_review_paths(current_map_identifier, documents[CITY_LAYOUT_INDEX]['data'])
+
+    name_records = current_database_connection.execute(
+        'SELECT document_path FROM content.map_documents '
+        'WHERE starts_with(document_path, %s) ORDER BY document_path',
+        (MAP_NAME_DIRECTORY + '/',),
+    ).fetchall()
+    paths.extend(record['document_path'] for record in name_records)
+    for path in paths:
+        if path not in documents:
+            documents[path] = read_runtime_map_document(current_database_connection, path)
+    return documents
 
 
 def read_billboard_image_manifest(current_database_connection, current_texture_keys):

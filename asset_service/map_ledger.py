@@ -5,6 +5,10 @@ from collections import defaultdict
 from copy import deepcopy
 
 from asset_service.content_map_documents import (
+    CITY_LAYOUT_DIRECTORY,
+    MAP_NAME_DIRECTORY,
+    MAP_SPAWN_DIRECTORY,
+    FIELD_WAYPOINT_DIRECTORY,
     split_map_document_records,
     validate_map_identifiers,
     restore_map_grid,
@@ -35,15 +39,13 @@ FIXED_MAP_OWNER_PATHS = {
     ENCOUNTER_DOCUMENT_PATH: 'maps/shared/encounters.yaml',
     TERRAIN_CODE_DOCUMENT: 'maps/shared/terrain-codes.yaml',
 }
-CITY_LAYOUT_DIRECTORY = 'city_layouts'
-MAP_NAME_DIRECTORY = 'map_names'
 TERRAIN_INDEX_DIRECTORY = 'terrain'
 MAP_INDEX_FILENAME = 'index.yaml'
 OUTDOOR_MAP_DIRECTORIES = (
     FIELD_TILE_PREFIX.rstrip('/'),
     MAP_NAME_DIRECTORY,
-    'map_spawns',
-    'field_waypoints',
+    MAP_SPAWN_DIRECTORY,
+    FIELD_WAYPOINT_DIRECTORY,
     TERRAIN_DOCUMENT_PREFIX.rstrip('/'),
 )
 
