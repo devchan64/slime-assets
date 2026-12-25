@@ -1035,6 +1035,53 @@ def prepare_verified_merge(
     return current_merge_result
 
 
+class AppliedImportChanges(NamedTuple):
+    changed_table_names: set[str]
+    pending_table_names: list[str]
+    excluded_file_names: list[str]
+
+
+def apply_import_changes(
+    current_database_connection,
+    resolved_repository_root: Path,
+    locked_import_tables: LockedImportTables,
+    current_import_source: LedgerImportSource,
+    current_merge_result: LedgerMergeResult,
+    *,
+    allow_worktree_files: bool,
+) -> AppliedImportChanges:
+    """호출자가 잠금과 트랜잭션을 유지한다. DB 변경 후 원본이 달라졌다면 기준 기록 전에 중단한다."""
+    current_database_tables = locked_import_tables.current_database_tables
+    if (
+        locked_import_tables.current_sync_record['base_commit'] == current_import_source.commit
+        and current_database_tables == current_import_source.tables
+    ):
+        validate_imported_battlefields(current_database_connection, current_database_tables)
+        record_unchanged_import(
+            current_database_connection, current_import_source.tables, current_import_source.manifest_hash
+        )
+        return AppliedImportChanges(set(), [], [])
+
+    changed_table_names = apply_verified_table_changes(
+        current_database_connection, current_database_tables, current_merge_result.merged_database_tables
+    )
+    verify_import_inputs = verify_worktree_files if allow_worktree_files else verify_committed_files
+    verify_import_inputs(resolved_repository_root, current_import_source.commit, current_import_source.inputs)
+    verify_ledger_tree(current_import_source.ledger, current_import_source.manifest)
+    publication_target_tables = (
+        current_merge_result.publication_file_tables
+        if current_merge_result.excluded_file_names
+        else current_import_source.tables
+    )
+    pending_table_names = record_pending_publication(
+        current_database_connection, current_merge_result.merged_database_tables,
+        publication_target_tables, changed_table_names,
+    )
+    if not current_merge_result.excluded_file_names:
+        record_import_baseline(current_database_connection, current_import_source)
+    return AppliedImportChanges(changed_table_names, pending_table_names, current_merge_result.excluded_file_names)
+
+
 def import_committed_ledger(
     current_connection_factory,
     current_repository_root,
@@ -1069,44 +1116,16 @@ def import_committed_ledger(
             approved_story_hashes=approved_story_hashes,
             is_dev_shutdown=dev_shutdown,
         )
-        verify_import_inputs = verify_worktree_files if allow_worktree else verify_committed_files
         current_merge_result = prepare_verified_merge(
             resolved_repository_root,
             current_import_source, current_database_tables, current_merge_base,
             allow_worktree_files=allow_worktree, is_dev_shutdown=dev_shutdown,
         )
-        merged_database_tables = current_merge_result.merged_database_tables
-        publication_file_tables = current_merge_result.publication_file_tables
-        excluded_file_names = current_merge_result.excluded_file_names
-        if (
-            locked_import_tables.current_sync_record['base_commit'] == current_import_source.commit
-            and current_database_tables == current_import_source.tables
-        ):
-            validate_imported_battlefields(current_database_connection, current_database_tables)
-            record_unchanged_import(
-                current_database_connection, current_import_source.tables, current_import_source.manifest_hash
-            )
-            return finish_ledger_import(
-                current_database_connection,
-                current_import_source.commit,
-                [],
-                [],
-                check_only_mode=check_only_mode,
-            )
-        changed_table_names = apply_verified_table_changes(
-            current_database_connection, current_database_tables, merged_database_tables
+        applied_import_changes = apply_import_changes(
+            current_database_connection, resolved_repository_root, locked_import_tables,
+            current_import_source, current_merge_result, allow_worktree_files=allow_worktree,
         )
-        verify_import_inputs(
-            resolved_repository_root, current_import_source.commit, current_import_source.inputs
-        )
-        verify_ledger_tree(current_import_source.ledger, current_import_source.manifest)
-        pending_table_names = record_pending_publication(
-            current_database_connection,
-            merged_database_tables,
-            publication_file_tables if excluded_file_names else current_import_source.tables,
-            changed_table_names,
-        )
-        if excluded_file_names:
+        if applied_import_changes.excluded_file_names:
             from asset_service.dev_ledger_shutdown import publish_partial
 
             publish_partial(
@@ -1115,17 +1134,19 @@ def import_committed_ledger(
                 ledger_lock_directory,
                 current_import_source.descriptors,
                 current_import_source.tables,
-                merged_database_tables,
-                publication_file_tables,
-                excluded_file_names,
+                current_merge_result.merged_database_tables,
+                current_merge_result.publication_file_tables,
+                current_merge_result.excluded_file_names,
                 current_merge_base.previous_row_hashes,
             )
-            return {'excluded': excluded_file_names, 'pending': pending_table_names}
-        record_import_baseline(current_database_connection, current_import_source)
+            return {
+                'excluded': current_merge_result.excluded_file_names,
+                'pending': applied_import_changes.pending_table_names,
+            }
         return finish_ledger_import(
             current_database_connection,
             current_import_source.commit,
-            changed_table_names,
-            pending_table_names,
+            applied_import_changes.changed_table_names,
+            applied_import_changes.pending_table_names,
             check_only_mode=check_only_mode,
         )
