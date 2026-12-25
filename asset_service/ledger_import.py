@@ -9,7 +9,7 @@ from psycopg import sql
 from psycopg.types.json import Jsonb
 
 from asset_service.content_asset_seed import ContentImageSeed
-from asset_service.registrations import image_history_key
+from asset_service.registrations import ANIMATION_DOCUMENT_SUFFIX, EFFECT_SPRITE_PREFIX, image_history_key, is_retired_registration
 from asset_service.ledger_publisher import ledger_file_hashes, lock_asset_ledger, verify_ledger_tree, dev_ledger_enabled
 from asset_service.table_ledger import (
     MAP_TABLE_NAMES, load_map_tables, ACTOR_TABLE_NAMES, load_actor_tables, IMMUTABLE_TABLE_NAMES, LEDGER_MANIFEST_NAME, PUBLIC_TABLE_LAYOUTS,
@@ -160,10 +160,10 @@ def collect_source_hashes(current_repository_root, current_table_records, *, pen
         if current_source_hashes.setdefault(current_version_source, current_image_seed.sha256) != current_image_seed.sha256:
             raise ValueError('이미지 불변 버전 경로 충돌')
     for current_sheet_record in current_table_records['sprite_sheet_versions'].values():
-        current_asset_path,current_asset_hash = current_sheet_record[4],current_sheet_record[6]
+        current_asset_path = current_sheet_record[4]
         if not current_asset_path.startswith(('assets/characters/', 'assets/sprites/monsters/registered/', 'assets/sprites/monsters/standing-v1/')):
             raise ValueError('스프라이트 메타데이터 경로 오류')
-        if '..' in current_asset_path.split('/') or not current_asset_path.endswith('.animation.json'):
+        if '..' in current_asset_path.split('/') or not current_asset_path.endswith(ANIMATION_DOCUMENT_SUFFIX):
             raise ValueError('애니메이션 논리 경로 오류')
     if current_table_records.get('effect_assets'):
         from asset_service.registrations import TABLE, expand_entries
@@ -173,7 +173,7 @@ def collect_source_hashes(current_repository_root, current_table_records, *, pen
                 if current_path_field not in current_document_record:
                     continue
                 current_asset_path = current_document_record[current_path_field]
-                if not current_asset_path.startswith('assets/sprites/effects/'):
+                if not current_asset_path.startswith(EFFECT_SPRITE_PREFIX):
                     raise ValueError('이펙트 경로 오류')
                 current_source_hash, = [current_registry_entry['sha256'] for current_registry_entry in current_registry_entries
                     if current_registry_entry['path']==current_asset_path]
@@ -188,7 +188,7 @@ def collect_source_hashes(current_repository_root, current_table_records, *, pen
     if 'asset_registrations' in current_table_records:
         from asset_service.registrations import expand_entries
         for entry in expand_entries(current_table_records['asset_registrations'], current_table_records):
-            if entry['source'].get('lifecycle_status') == 'retired' or entry['path'].endswith('.animation.json'):
+            if is_retired_registration(entry) or entry['path'].endswith(ANIMATION_DOCUMENT_SUFFIX):
                 continue
             current_source_hashes[entry['path']] = entry['sha256']
     return current_source_hashes
@@ -386,146 +386,319 @@ def apply_table_changes(current_database_connection, previous_database_tables, m
     return current_changed_tables
 
 
-def import_committed_ledger(current_connection_factory, current_repository_root, check_only_mode=False, allow_worktree=False, *, story_changes_only=False, approved_story_hashes=None, dev_shutdown=False):
-    if dev_shutdown and (not dev_ledger_enabled() or not allow_worktree or check_only_mode or story_changes_only):
+def read_incoming_tables(current_ledger_root, incoming_table_descriptors):
+    incoming_file_tables = {
+        current_table_name: load_ledger_table(
+            current_ledger_root, current_table_name, current_table_descriptor
+        )
+        for current_table_name, current_table_descriptor in incoming_table_descriptors.items()
+        if current_table_name not in ACTOR_TABLE_NAMES | MAP_TABLE_NAMES
+    }
+    incoming_file_tables.update(load_map_tables(current_ledger_root, incoming_table_descriptors))
+    incoming_file_tables.update(load_actor_tables(current_ledger_root, incoming_table_descriptors))
+    from asset_service.registrations import TABLE, expand_entries, split_entries
+
+    entries = expand_entries(incoming_file_tables[TABLE], incoming_file_tables)
+    expected_entries = split_entries(entries, incoming_file_tables)
+    for key, row in incoming_file_tables[TABLE].items():
+        if expected_entries.get(key) != row:
+            raise LedgerMergeConflict(
+                f'등록 정보 소유자 또는 참조 오류 {key} ({row[2]}). 원장과 발행기 버전을 확인하세요.'
+            )
+    if len(expected_entries) != len(incoming_file_tables[TABLE]):
+        raise LedgerMergeConflict('등록 정보 참조 수 불일치')
+    return incoming_file_tables
+
+
+def lock_import_tables(current_database_connection):
+    current_database_connection.execute('SET TRANSACTION ISOLATION LEVEL SERIALIZABLE')
+    current_generation_record = current_database_connection.execute(
+        'SELECT * FROM content.generations WHERE singleton FOR UPDATE'
+    ).fetchone()
+    current_sync_record = current_database_connection.execute(
+        'SELECT * FROM content.ledger_sync_state WHERE singleton FOR UPDATE'
+    ).fetchone()
+    current_database_connection.execute(
+        sql.SQL('LOCK TABLE {} IN SHARE ROW EXCLUSIVE MODE').format(
+            sql.SQL(',').join(
+                sql.Identifier('content', current_table_name)
+                for current_table_name in PUBLIC_TABLE_LAYOUTS
+                if current_table_name not in IMMUTABLE_TABLE_NAMES
+            )
+        )
+    )
+    previous_database_tables = {
+        current_table_name: read_public_table(current_database_connection, current_table_name)
+        for current_table_name in PUBLIC_TABLE_LAYOUTS
+    }
+    return current_generation_record, current_sync_record, previous_database_tables
+
+
+def validate_partial_publication(current_repository_root, incoming_file_tables, output):
+    from asset_service.registrations import TABLE, expand_entries, split_entries
+    from asset_service.registration_integrity import verify_registration_sources
+
+    if split_entries(expand_entries(output[TABLE], output), output) != output[TABLE]:
+        raise LedgerMergeConflict('부분 발행의 등록 참조가 일치하지 않습니다.')
+    verify_sprite_tables(current_repository_root, output)
+    if output[TABLE] != incoming_file_tables[TABLE]:
+        verify_registration_sources(
+            current_repository_root,
+            {key: row for key, row in output[TABLE].items() if incoming_file_tables[TABLE].get(key) != row},
+            output,
+        )
+
+
+def apply_verified_table_changes(current_database_connection, previous_database_tables, merged_table_records):
+    current_changed_tables = apply_table_changes(
+        current_database_connection, previous_database_tables, merged_table_records
+    )
+    current_database_connection.execute('SET CONSTRAINTS ALL IMMEDIATE')
+    if merged_table_records['map_palette_documents']:
+        from asset_service.palette_store import verify_published_palette_documents
+
+        verify_published_palette_documents(current_database_connection)
+    for current_table_name in current_changed_tables:
+        if (
+            read_public_table(current_database_connection, current_table_name)
+            != merged_table_records[current_table_name]
+        ):
+            raise ValueError('DB 재조회 결과 불일치 ' + current_table_name)
+    return current_changed_tables
+
+
+def record_pending_publication(
+    current_database_connection, merged_table_records, publication_target_tables, current_changed_tables
+):
+    current_database_connection.execute('DELETE FROM content.ledger_changes')
+    current_dirty_tables = sorted(
+        current_table_name
+        for current_table_name in PUBLIC_TABLE_LAYOUTS
+        if merged_table_records[current_table_name] != publication_target_tables[current_table_name]
+    )
+    if current_dirty_tables:
+        current_database_connection.execute(
+            'INSERT INTO content.ledger_changes(table_name) SELECT unnest(%s::text[])',
+            (current_dirty_tables,),
+        )
+        current_database_connection.execute('NOTIFY asset_ledger_changed')
+    if current_changed_tables:
+        current_database_connection.execute(
+            'UPDATE content.generations SET current_generation=current_generation+1 WHERE singleton'
+        )
+    return current_dirty_tables
+
+
+def import_committed_ledger(
+    current_connection_factory,
+    current_repository_root,
+    check_only_mode=False,
+    allow_worktree=False,
+    *,
+    story_changes_only=False,
+    approved_story_hashes=None,
+    dev_shutdown=False,
+):
+    """파일과 DB를 같은 잠금 범위에서 병합한다. 검사 전용이면 변경과 발행 대기 기록까지 롤백한다."""
+    if dev_shutdown and (
+        not dev_ledger_enabled() or not allow_worktree or check_only_mode or story_changes_only
+    ):
         raise ValueError('부분 발행은 dev 종료 시에만 가능합니다.')
     excluded = []
     pending_names = set()
     current_repository_root = Path(current_repository_root).resolve(strict=True)
-    with lock_asset_ledger(current_repository_root) as lock_dir, current_connection_factory() as current_database_connection:
+    with (
+        lock_asset_ledger(current_repository_root) as lock_dir,
+        current_connection_factory() as current_database_connection,
+    ):
         current_ledger_root = resolve_ledger_path(current_repository_root, 'ledger')
         incoming_table_descriptors = read_ledger_manifest(current_ledger_root)
         current_manifest_hashes = ledger_file_hashes(incoming_table_descriptors)
         verify_ledger_tree(current_ledger_root, current_manifest_hashes)
         current_commit_id = read_git_commit(current_repository_root)
-        incoming_file_tables = {current_table_name: load_ledger_table(current_ledger_root, current_table_name, current_table_descriptor)
-            for current_table_name, current_table_descriptor in incoming_table_descriptors.items() if current_table_name not in ACTOR_TABLE_NAMES | MAP_TABLE_NAMES}
-        incoming_file_tables.update(load_map_tables(current_ledger_root, incoming_table_descriptors))
-        incoming_file_tables.update(load_actor_tables(current_ledger_root,incoming_table_descriptors))
-        from asset_service.registrations import TABLE, expand_entries, split_entries
-        entries = expand_entries(incoming_file_tables[TABLE], incoming_file_tables)
-        expected_entries = split_entries(entries, incoming_file_tables)
-        for key, row in incoming_file_tables[TABLE].items():
-            if expected_entries.get(key) != row:
-                raise LedgerMergeConflict(f'등록 정보 소유자 또는 참조 오류 {key} ({row[2]}). 원장과 발행기 버전을 확인하세요.')
-        if len(expected_entries) != len(incoming_file_tables[TABLE]):
-            raise LedgerMergeConflict('등록 정보 참조 수 불일치')
-        current_input_hashes = {'ledger/'+current_file_name: current_file_hash for current_file_name,current_file_hash in current_manifest_hashes.items()}
-        current_input_hashes.update(collect_source_hashes(current_repository_root, incoming_file_tables, pending_publish=allow_worktree))
+        incoming_file_tables = read_incoming_tables(current_ledger_root, incoming_table_descriptors)
+        current_input_hashes = {
+            'ledger/' + current_file_name: current_file_hash
+            for current_file_name, current_file_hash in current_manifest_hashes.items()
+        }
+        current_input_hashes.update(
+            collect_source_hashes(
+                current_repository_root, incoming_file_tables, pending_publish=allow_worktree
+            )
+        )
         current_verify_inputs = verify_worktree_files if allow_worktree else verify_committed_files
         if not allow_worktree:
             current_verify_inputs(current_repository_root, current_commit_id, current_input_hashes)
-        verify_sprite_tables(current_repository_root,incoming_file_tables)
-        current_database_connection.execute('SET TRANSACTION ISOLATION LEVEL SERIALIZABLE')
-        current_generation_record = current_database_connection.execute(
-            'SELECT * FROM content.generations WHERE singleton FOR UPDATE').fetchone()
-        current_sync_record = current_database_connection.execute(
-            'SELECT * FROM content.ledger_sync_state WHERE singleton FOR UPDATE').fetchone()
-        current_database_connection.execute(sql.SQL('LOCK TABLE {} IN SHARE ROW EXCLUSIVE MODE').format(
-            sql.SQL(',').join(sql.Identifier('content',current_table_name) for current_table_name in PUBLIC_TABLE_LAYOUTS if current_table_name not in IMMUTABLE_TABLE_NAMES)))
-        previous_database_tables = {current_table_name: read_public_table(current_database_connection, current_table_name)
-                                    for current_table_name in PUBLIC_TABLE_LAYOUTS}
+        verify_sprite_tables(current_repository_root, incoming_file_tables)
+        current_generation_record, current_sync_record, previous_database_tables = lock_import_tables(
+            current_database_connection
+        )
         previous_row_hashes = current_sync_record['base_hashes']
         unresolved = previous_row_hashes.get('_dev_excluded')
         if unresolved and not (dev_ledger_enabled() and allow_worktree and not story_changes_only):
             raise LedgerMergeConflict('dev 종료 시 제외한 원장을 먼저 해결하세요.')
         if not current_sync_record['base_commit']:
             from asset_service.ledger_sync import is_initial_migration_state
+
             if is_initial_migration_state(current_database_connection, current_generation_record):
-                previous_row_hashes = {'building_properties': calculate_record_hashes(previous_database_tables['building_properties'])}
-            elif current_sync_record['published_hash']==current_manifest_hashes[LEDGER_MANIFEST_NAME]:
-                previous_row_hashes = {current_table_name:calculate_record_hashes(current_table_rows)
-                    for current_table_name,current_table_rows in incoming_file_tables.items()}
+                previous_row_hashes = {
+                    'building_properties': calculate_record_hashes(
+                        previous_database_tables['building_properties']
+                    )
+                }
+            elif current_sync_record['published_hash'] == current_manifest_hashes[LEDGER_MANIFEST_NAME]:
+                previous_row_hashes = {
+                    current_table_name: calculate_record_hashes(current_table_rows)
+                    for current_table_name, current_table_rows in incoming_file_tables.items()
+                }
             elif previous_database_tables != incoming_file_tables:
-                raise LedgerMergeConflict('공통 기준이 없는 기존 DB입니다. 로컬 원장을 먼저 보존하고 기준을 확인하세요.')
+                raise LedgerMergeConflict(
+                    '공통 기준이 없는 기존 DB입니다. 로컬 원장을 먼저 보존하고 기준을 확인하세요.'
+                )
         if approved_story_hashes is not None and (
-                not story_changes_only or approved_story_hashes != (
-                    current_sync_record['published_hash'], current_manifest_hashes[LEDGER_MANIFEST_NAME])):
+            not story_changes_only
+            or approved_story_hashes
+            != (current_sync_record['published_hash'], current_manifest_hashes[LEDGER_MANIFEST_NAME])
+        ):
             raise LedgerMergeConflict('승인한 스토리 원장과 현재 발행 세대가 다릅니다.')
         if story_changes_only and (not allow_worktree or not current_sync_record['published_hash']):
             raise LedgerMergeConflict('스토리 병합 기준이 없습니다.')
         if allow_worktree and current_sync_record['published_hash']:
             # 발행 후 Git 기준 행 해시가 이전 세대에 머물러 있을 수 있다.
-            if not unresolved and current_sync_record['published_hash'] == current_manifest_hashes[LEDGER_MANIFEST_NAME]:
-                previous_row_hashes = {name: calculate_record_hashes(rows) for name, rows in incoming_file_tables.items()}
+            if (
+                not unresolved
+                and current_sync_record['published_hash'] == current_manifest_hashes[LEDGER_MANIFEST_NAME]
+            ):
+                previous_row_hashes = {
+                    name: calculate_record_hashes(rows) for name, rows in incoming_file_tables.items()
+                }
             elif dev_ledger_enabled() and not story_changes_only:
-                pending_names = {row['table_name'] for row in current_database_connection.execute(
-                    'SELECT DISTINCT table_name FROM content.ledger_changes')}
+                pending_names = {
+                    row['table_name']
+                    for row in current_database_connection.execute(
+                        'SELECT DISTINCT table_name FROM content.ledger_changes'
+                    )
+                }
                 try:
-                    previous_row_hashes = dev_merge_base(current_sync_record, previous_database_tables, pending_names or unresolved)
+                    previous_row_hashes = dev_merge_base(
+                        current_sync_record, previous_database_tables, pending_names or unresolved
+                    )
                 except LedgerMergeConflict:
                     if not dev_shutdown:
                         raise
                     previous_row_hashes = None
             else:
-                recovered = recover_story_base(current_ledger_root, incoming_table_descriptors,
-                    incoming_file_tables, previous_database_tables, current_sync_record['published_hash'],
-                    committed=approved_story_hashes is not None or not read_git_output(current_repository_root, 'diff', '--name-only', current_commit_id, '--', 'ledger/catalog'))
+                recovered = recover_story_base(
+                    current_ledger_root,
+                    incoming_table_descriptors,
+                    incoming_file_tables,
+                    previous_database_tables,
+                    current_sync_record['published_hash'],
+                    committed=approved_story_hashes is not None
+                    or not read_git_output(
+                        current_repository_root,
+                        'diff',
+                        '--name-only',
+                        current_commit_id,
+                        '--',
+                        'ledger/catalog',
+                    ),
+                )
                 if recovered is None and not story_changes_only:
-                    recovered = recover_ui_base(current_ledger_root, incoming_table_descriptors,
-                        incoming_file_tables, previous_database_tables, current_sync_record['published_hash'])
+                    recovered = recover_ui_base(
+                        current_ledger_root,
+                        incoming_table_descriptors,
+                        incoming_file_tables,
+                        previous_database_tables,
+                        current_sync_record['published_hash'],
+                    )
                 if recovered is None and story_changes_only:
                     raise LedgerMergeConflict('스토리 외 원장 변경이 있습니다. 작업 원장과 DB를 검토하세요.')
                 if recovered is not None:
                     previous_row_hashes = recovered
         if dev_shutdown:
             from asset_service.dev_ledger_shutdown import partition_changes, publish_partial
+
             merged_table_records, output, excluded = partition_changes(
-                previous_database_tables, incoming_file_tables, previous_row_hashes, pending_names)
+                previous_database_tables, incoming_file_tables, previous_row_hashes, pending_names
+            )
         else:
-            merged_table_records = {current_table_name: merge_table_records(current_table_name,
-                previous_row_hashes.get(current_table_name, {}), previous_database_tables[current_table_name], incoming_file_tables[current_table_name])
-                for current_table_name in PUBLIC_TABLE_LAYOUTS}
+            merged_table_records = {
+                current_table_name: merge_table_records(
+                    current_table_name,
+                    previous_row_hashes.get(current_table_name, {}),
+                    previous_database_tables[current_table_name],
+                    incoming_file_tables[current_table_name],
+                )
+                for current_table_name in PUBLIC_TABLE_LAYOUTS
+            }
         if excluded:
-            from asset_service.registration_integrity import verify_registration_sources
-            if split_entries(expand_entries(output[TABLE], output), output) != output[TABLE]:
-                raise LedgerMergeConflict('부분 발행의 등록 참조가 일치하지 않습니다.')
-            verify_sprite_tables(current_repository_root, output)
-            if output[TABLE] != incoming_file_tables[TABLE]:
-                verify_registration_sources(current_repository_root, {
-                    key: row for key, row in output[TABLE].items() if incoming_file_tables[TABLE].get(key) != row
-                }, output)
-        if merged_table_records!=incoming_file_tables:
-            merged_hashes = collect_source_hashes(current_repository_root,merged_table_records)
+            validate_partial_publication(current_repository_root, incoming_file_tables, output)
+        if merged_table_records != incoming_file_tables:
+            merged_hashes = collect_source_hashes(current_repository_root, merged_table_records)
             if allow_worktree:
-                use_pending_sprite_hashes(current_input_hashes, merged_hashes, incoming_file_tables, previous_database_tables)
-            verify_sprite_tables(current_repository_root,merged_table_records)
+                use_pending_sprite_hashes(
+                    current_input_hashes, merged_hashes, incoming_file_tables, previous_database_tables
+                )
+            verify_sprite_tables(current_repository_root, merged_table_records)
         if allow_worktree:
             current_verify_inputs(current_repository_root, current_commit_id, current_input_hashes)
-        if current_sync_record['base_commit']==current_commit_id and previous_database_tables==incoming_file_tables:
+        if (
+            current_sync_record['base_commit'] == current_commit_id
+            and previous_database_tables == incoming_file_tables
+        ):
             current_database_connection.execute('DELETE FROM content.ledger_changes')
-            current_database_connection.execute('UPDATE content.ledger_sync_state SET published_hash=%s,last_error=NULL WHERE singleton',
-                (current_manifest_hashes[LEDGER_MANIFEST_NAME],))
+            current_database_connection.execute(
+                'UPDATE content.ledger_sync_state SET published_hash=%s,last_error=NULL WHERE singleton',
+                (current_manifest_hashes[LEDGER_MANIFEST_NAME],),
+            )
             if dev_ledger_enabled():
-                store_dev_base(current_database_connection, incoming_file_tables, current_manifest_hashes[LEDGER_MANIFEST_NAME])
+                store_dev_base(
+                    current_database_connection,
+                    incoming_file_tables,
+                    current_manifest_hashes[LEDGER_MANIFEST_NAME],
+                )
             if check_only_mode:
                 current_database_connection.rollback()
-            return {'commit':current_commit_id,'changes':[],'pending':[],'checkOnly':check_only_mode}
-        current_changed_tables = apply_table_changes(current_database_connection, previous_database_tables, merged_table_records)
-        current_database_connection.execute('SET CONSTRAINTS ALL IMMEDIATE')
-        if merged_table_records['map_palette_documents']:
-            from asset_service.palette_store import verify_published_palette_documents
-            verify_published_palette_documents(current_database_connection)
-        for current_table_name in current_changed_tables:
-            if read_public_table(current_database_connection, current_table_name) != merged_table_records[current_table_name]:
-                raise ValueError('DB 재조회 결과 불일치 ' + current_table_name)
+            return {'commit': current_commit_id, 'changes': [], 'pending': [], 'checkOnly': check_only_mode}
+        current_changed_tables = apply_verified_table_changes(
+            current_database_connection, previous_database_tables, merged_table_records
+        )
         current_verify_inputs(current_repository_root, current_commit_id, current_input_hashes)
-        verify_ledger_tree(current_ledger_root,current_manifest_hashes)
-        current_database_connection.execute('DELETE FROM content.ledger_changes')
-        current_dirty_tables = sorted(current_table_name for current_table_name in PUBLIC_TABLE_LAYOUTS
-                                      if merged_table_records[current_table_name] != (output if excluded else incoming_file_tables)[current_table_name])
-        if current_dirty_tables:
-            current_database_connection.execute('INSERT INTO content.ledger_changes(table_name) SELECT unnest(%s::text[])', (current_dirty_tables,))
-            current_database_connection.execute("NOTIFY asset_ledger_changed")
-        if current_changed_tables:
-            current_database_connection.execute('UPDATE content.generations SET current_generation=current_generation+1 WHERE singleton')
+        verify_ledger_tree(current_ledger_root, current_manifest_hashes)
+        current_dirty_tables = record_pending_publication(
+            current_database_connection,
+            merged_table_records,
+            output if excluded else incoming_file_tables,
+            current_changed_tables,
+        )
         if excluded:
-            publish_partial(current_database_connection, current_repository_root, lock_dir, incoming_table_descriptors,
-                            incoming_file_tables, merged_table_records, output, excluded, previous_row_hashes)
+            publish_partial(
+                current_database_connection,
+                current_repository_root,
+                lock_dir,
+                incoming_table_descriptors,
+                incoming_file_tables,
+                merged_table_records,
+                output,
+                excluded,
+                previous_row_hashes,
+            )
             return {'excluded': excluded, 'pending': current_dirty_tables}
-        current_database_connection.execute('''UPDATE content.ledger_sync_state SET base_commit=%s, base_hashes=%s,
-            published_hash=%s,last_error=NULL WHERE singleton''', (current_commit_id, Jsonb(snapshot_hashes(
-                incoming_file_tables, current_manifest_hashes[LEDGER_MANIFEST_NAME])), current_manifest_hashes[LEDGER_MANIFEST_NAME]))
+        current_database_connection.execute(
+            """UPDATE content.ledger_sync_state SET base_commit=%s, base_hashes=%s,
+            published_hash=%s,last_error=NULL WHERE singleton""",
+            (
+                current_commit_id,
+                Jsonb(snapshot_hashes(incoming_file_tables, current_manifest_hashes[LEDGER_MANIFEST_NAME])),
+                current_manifest_hashes[LEDGER_MANIFEST_NAME],
+            ),
+        )
         if check_only_mode:
             current_database_connection.rollback()
-        return {'commit':current_commit_id, 'changes':sorted(current_changed_tables), 'pending':current_dirty_tables, 'checkOnly':check_only_mode}
+        return {
+            'commit': current_commit_id,
+            'changes': sorted(current_changed_tables),
+            'pending': current_dirty_tables,
+            'checkOnly': check_only_mode,
+        }
