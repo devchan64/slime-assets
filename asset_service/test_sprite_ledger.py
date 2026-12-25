@@ -94,3 +94,19 @@ class SpriteLedgerTests(TestCase):
         start = dict(self.clip, clipId='start', action='start', loop=False, nextClipId='idle')
         split_sprite_sheet(self.tables, dict(self.sheet, clips=[start, self.clip]), self.entries)
         self.assertEqual(len(self.tables['sprite_clips']), 2)
+
+    def test_malformed_sheet_reports_validation_error_without_rows(self):
+        for sheet in (
+            None,
+            {},
+            dict(self.sheet, frames=[None]),
+            dict(self.sheet, clips=None),
+            dict(self.sheet, sheet={'width': 0, 'height': 4}, frames=[]),
+            dict(self.sheet, frames=[dict(self.frame, rect=None)]),
+            dict(self.sheet, frames=[dict(self.frame, anchor={})]),
+            dict(self.sheet, clips=[dict(self.clip, frames=[None])]),
+            dict(self.sheet, markers=[None]),
+        ):
+            with self.subTest(sheet=sheet), self.assertRaises(ValueError):
+                split_sprite_sheet(self.tables, sheet, self.entries)
+        self.assertFalse(any(self.tables.values()))

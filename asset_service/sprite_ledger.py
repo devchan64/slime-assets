@@ -57,6 +57,44 @@ def validate_sprite_geometry(sheet_size, frame_rect):
             raise ValueError('스프라이트 프레임이 시트 범위를 벗어났습니다.')
 
 
+def validate_sheet_records(records, required_fields, label):
+    if not isinstance(records, list):
+        raise ValueError(f'{label} 목록 오류')
+    for index, record in enumerate(records):
+        if not isinstance(record, dict) or not required_fields <= record.keys():
+            raise ValueError(f'{label} 필수 필드 오류 (인덱스 {index})')
+
+
+def validate_sheet_structure(sheet_data):
+    if (
+        not isinstance(sheet_data, dict)
+        or not {'animationId', 'version', 'sheet', 'frames', 'clips'} <= sheet_data.keys()
+    ):
+        raise ValueError('시트 필수 필드 오류')
+    if any(not isinstance(sheet_data[field], str) for field in ('animationId', 'version')):
+        raise ValueError('시트 ID 또는 버전 오류')
+    size = sheet_data['sheet']
+    if not isinstance(size, dict) or any(
+        type(size.get(axis)) is not int or size[axis] <= 0 for axis in ('width', 'height')
+    ):
+        raise ValueError('시트 크기 오류')
+    validate_sheet_records(sheet_data['frames'], {'frameId', 'rect', 'anchor'}, '시트 프레임')
+    for frame in sheet_data['frames']:
+        anchor = frame['anchor']
+        if (
+            not isinstance(frame['rect'], dict)
+            or not isinstance(anchor, dict)
+            or not {'x', 'y'} <= anchor.keys()
+        ):
+            raise ValueError('시트 프레임 영역 또는 앵커 오류')
+    validate_sheet_records(
+        sheet_data['clips'], {'clipId', 'action', 'direction', 'loop', 'nextClipId', 'frames'}, '클립'
+    )
+    for clip in sheet_data['clips']:
+        validate_sheet_records(clip['frames'], {'frameId', 'durationMs'}, '클립 프레임')
+    validate_sheet_records(sheet_data.get('markers', []), {'clipId', 'frameIndex', 'type'}, '마커')
+
+
 def validate_sheet_playback(sheet_data):
     fps = sheet_data.get('fps')
     if fps is not None and (type(fps) is not int or not 1 <= fps <= MAXIMUM_SHEET_FPS):
@@ -93,6 +131,7 @@ def validate_sheet_playback(sheet_data):
 
 def split_sprite_sheet(current_table_rows, current_sheet_data, current_registry_entries):
     """시트 하나를 검증하고 병합한다. 분해 오류나 기존 키 충돌 시 호출자의 행을 그대로 둔다."""
+    validate_sheet_structure(current_sheet_data)
     validate_sheet_playback(current_sheet_data)
     pending_rows = defaultdict(dict)
     sheet_key = stage_sheet_versions(pending_rows, current_sheet_data, current_registry_entries)
