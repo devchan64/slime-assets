@@ -143,3 +143,12 @@ class LocalRegistrationInputTests(unittest.TestCase):
             raw = '{"before":[],"after":[{"source":{"offset":' + token + '}}]}'
             with self.subTest(token=token), self.assertRaisesRegex(ValueError, '등록 편집 요청'):
                 parse_registration_request(raw, require_manifest=False)
+
+    def test_local_manifest_typo_cannot_bypass_generation_check(self):
+        from asset_service.registration_store import validate_registration_request
+
+        changes = dict(before=[], after=[])
+        for extra in (dict(manfiest='a' * 64), dict(manifest=None), dict(manifest='bad'),
+                      dict(manifest='a' * 64, unknown=True)):
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                validate_registration_request(changes | extra, require_manifest=False)

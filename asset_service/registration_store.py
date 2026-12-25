@@ -1,6 +1,7 @@
 """등록 정보의 정규화와 편집 충돌 검사를 한 트랜잭션에서 수행한다."""
 from database.migrate import ASSET_STAGE_VARIABLE, ASSET_LOCAL_STAGE, ASSET_LOCAL_HOST, ASSET_HOST_VARIABLE
 from asset_service.ledger_json import load_ledger_json
+from asset_service.ledger_yaml import is_ledger_digest
 from asset_service.local_asset_paths import ASSET_ENVIRONMENT_PATH
 from asset_service.registrations import (
     EFFECT_ASSET_TABLE, IMAGE_VERSION_TABLE, MAP_DOCUMENT_TABLE, SPRITE_PROFILE_TABLE, SPRITE_SHEET_TABLE,
@@ -9,6 +10,8 @@ from asset_service.registrations import (
 from asset_service.table_ledger import PUBLIC_TABLE_LAYOUTS, read_public_table
 
 
+LOCAL_EDIT_FIELDS = frozenset(('before', 'after'))
+VERSIONED_EDIT_FIELDS = LOCAL_EDIT_FIELDS | {'manifest'}
 REGISTRATION_REFERENCE_TABLES = (TABLE, IMAGE_VERSION_TABLE, SPRITE_SHEET_TABLE, SPRITE_PROFILE_TABLE, EFFECT_ASSET_TABLE)
 LOCK_LEDGER_STATE_QUERY = 'SELECT singleton FROM content.ledger_sync_state WHERE singleton FOR UPDATE'
 READ_MAP_IDENTIFIERS_QUERY = 'SELECT document_path, management_id FROM content.map_documents'
@@ -68,10 +71,14 @@ def validate_registration_lists(previous, updated):
         raise ValueError('등록 편집 요청 오류')
 
 
-def validate_registration_request(payload, *, require_manifest):
-    if not isinstance(payload, dict) or not {'before', 'after'} <= payload.keys():
+def validate_registration_request(payload, *, require_manifest: bool) -> None:
+    """로컬 요청만 세대 생략을 허용한다. 오타가 있는 요청은 생략으로 처리하지 않는다."""
+    if not isinstance(payload, dict):
         raise ValueError('등록 편집 요청 오류')
-    if require_manifest and set(payload) != {'before', 'after', 'manifest'}:
+    if payload.keys() == VERSIONED_EDIT_FIELDS:
+        if not is_ledger_digest(payload['manifest']):
+            raise ValueError('등록 원장 세대 변경 또는 해시 형식 오류')
+    elif require_manifest or payload.keys() != LOCAL_EDIT_FIELDS:
         raise ValueError('등록 편집 요청 오류')
     validate_registration_lists(payload['before'], payload['after'])
 
@@ -114,6 +121,7 @@ def update_entries(connection, previous, updated, *, root, previous_tables=None)
 def apply_registration_request(connection, root, changes):
     from asset_service.ledger_publisher import lock_published_manifest
 
+    validate_registration_request(changes, require_manifest=False)
     conflict_message = '등록 원장 세대 변경'
     digest = lock_published_manifest(connection, root, conflict_message=conflict_message)
     if changes.get('manifest', digest) != digest:
