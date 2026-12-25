@@ -2,10 +2,10 @@
 
 from contextlib import contextmanager, ExitStack
 import fcntl
-import json
 from typing import NamedTuple
 from asset_service.image_dimensions import PNG_FILE_EXTENSION
 
+from asset_service.ledger_json import load_ledger_json
 from asset_service.local_asset_paths import (
     LEDGER_LOCK_DIRECTORY,
     REGISTRATION_LOCK_ORDER,
@@ -140,7 +140,7 @@ def read_registered_sprite_bytes(root, entry, inline_text=None):
 
 
 def read_sprite_delivery(current_repository_root, current_delivery_path) -> VerifiedSpriteDelivery:
-    current_delivery_record = json.loads(current_delivery_path.read_bytes())
+    current_delivery_record = load_ledger_json(current_delivery_path.read_bytes(), '편집 시트 접수')
     validate_sprite_delivery_record(current_delivery_record)
     current_metadata_path = current_delivery_record['metadata']
     image_path = current_metadata_path.removesuffix(ANIMATION_DOCUMENT_SUFFIX) + PNG_FILE_EXTENSION
@@ -159,7 +159,7 @@ def read_sprite_delivery(current_repository_root, current_delivery_path) -> Veri
     )
     if metadata_entry['sha256'] != current_delivery_record['after']:
         raise LedgerMergeConflict('편집 완료 후 시트 변경')
-    current_sheet_data = json.loads(animation_bytes)
+    current_sheet_data = load_ledger_json(animation_bytes, '편집 애니메이션')
     if not isinstance(current_sheet_data, dict):
         raise ValueError('편집 애니메이션은 객체여야 합니다.')
     if current_metadata_path.startswith(EFFECT_SPRITE_PREFIX):

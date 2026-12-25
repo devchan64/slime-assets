@@ -104,3 +104,22 @@ class SpriteInboxTests(TestCase):
         self.marker.write_text(json.dumps(self.delivery))
         with self.assertRaisesRegex(ValueError, '객체'):
             sprite_inbox.read_sprite_delivery(self.root, self.marker)
+
+    def test_duplicate_fields_stop_delivery_before_database_access(self):
+        raw = json.dumps(self.delivery)
+        animation = '{"frames":[],"frames":[]}'
+        digest = sha256(animation.encode()).hexdigest()
+        self.delivery.update(animationText=animation, after=digest)
+        self.delivery['registrations'][1]['sha256'] = digest
+        for payload in (
+            '{"before":"invalid",' + raw[1:],
+            raw.replace('"source": {}', '"source": {"id":1,"id":2}'),
+            json.dumps(self.delivery),
+        ):
+            with self.subTest(payload=payload):
+                self.marker.write_text(payload)
+                connect = Mock()
+                with self.assertRaisesRegex(ValueError, '중복'):
+                    sprite_inbox.consume_locked_sprite_delivery(connect, self.root)
+                connect.assert_not_called()
+                self.assertEqual(self.marker.read_text(), payload)
