@@ -205,17 +205,28 @@ class AssetListenerProbeTests(unittest.TestCase):
         with patch.dict('os.environ', ASSET_SERVICE_AUTH_MODE='local-loopback'):
             for current_http_status, current_payload_bytes, expected_probe_status in (
                 (200, b'{"generation":1,"pending":false}', 10),
+                (200, b'{"generation":true,"pending":false}', 11),
+                (200, b'{"generation":false,"pending":true}', 11),
+                (200, b'{"generation":-1,"pending":false}', 11),
+                (200, b'{"generation":"1","pending":true}', 11),
+                (200, b'{"generation":1.0,"pending":false}', 11),
+                (200, b'{"generation":0,"pending":0}', 11),
+                (200, b'{"generation":0,"pending":true}', 10),
                 (401, b'{"generation":1,"pending":false}', 11),
                 (200, b'{}', 11),
                 (200, b'broken', 11),
             ):
+                current_http_connection.close.reset_mock()
                 current_http_response.status = current_http_status
                 current_http_response.read.return_value = current_payload_bytes
                 self.assertEqual(probe_asset_listener(8791), expected_probe_status)
+                current_http_connection.close.assert_called_once()
+            current_http_connection.close.reset_mock()
             current_http_connection.request.assert_called_with('GET', '/internal/v1/content/status', headers={})
             current_http_connection.request.side_effect = TimeoutError()
             self.assertEqual(probe_asset_listener(8791), 11)
-            self.assertEqual(current_http_connection.close.call_count, 5)
+            current_http_connection.close.assert_called_once()
+            create_http_connection.reset_mock()
         with patch.dict('os.environ', {}, clear=True):
             self.assertEqual(probe_asset_listener(8791), 11)
-            self.assertEqual(create_http_connection.call_count, 5)
+            create_http_connection.assert_not_called()

@@ -11,6 +11,7 @@ from uuid import uuid4
 from asset_service.ledger_json import load_ledger_json
 from asset_service.local_asset_paths import DELIVERY_RECEIPT_PATH
 from asset_service.ledger_yaml import load_yaml
+from asset_service.local_api_contract import is_nonnegative_integer
 from asset_service.table_ledger import resolve_ledger_path
 
 
@@ -72,10 +73,6 @@ def request_delivery_command(management_gateway_port, management_command_name):
         return read_delivery_response(management_http_connection.getresponse(), management_command_name)
     finally:
         management_http_connection.close()
-
-
-def is_nonnegative_integer(value):
-    return type(value) is int and value >= 0
 
 
 def validate_delivery_target(status, instance_id):

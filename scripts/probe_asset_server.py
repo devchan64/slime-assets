@@ -14,6 +14,7 @@ from asset_service.local_api_contract import (
     BEARER_PREFIX,
     LOOPBACK_AUTH_MODE,
     TOKEN_AUTH_MODE,
+    is_nonnegative_integer,
 )
 
 LOCAL_API_ADDRESS = '127.0.0.1'
@@ -61,7 +62,7 @@ def probe_asset_listener(current_listen_port: int) -> int:
             if (
                 current_http_response.status == 200
                 and isinstance(current_status_payload, dict)
-                and isinstance(current_status_payload.get('generation'), int)
+                and is_nonnegative_integer(current_status_payload.get('generation'))
                 and isinstance(current_status_payload.get('pending'), bool)
             ):
                 return ASSET_STATUS_CONFIRMED
