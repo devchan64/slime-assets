@@ -426,39 +426,49 @@ def prepare_monster_binding(sprite_binding_edit):
         ]
 
 
+def prepare_enemy_ready_mirror(edit: SpriteBindingEdit, bindings):
+    """편집 중 연결이 바뀌면 프로필과 클립을 모두 그대로 둔다."""
+    clips = edit.current_sheet_data['clips']
+    if len(bindings) != 1 or len(clips) != 1:
+        raise LedgerMergeConflict('단독 적 준비 시트 방향 보정 충돌')
+    binding_key, binding = bindings[0]
+    actor_id = binding_key[0]
+    profile_key = (actor_id,)
+    profile = edit.previous_database_tables[SPRITE_PROFILE_TABLE].get(profile_key)
+    clip = clips[0]
+    if (
+        not profile
+        or profile[1] != MONSTER_PROFILE_KIND
+        or profile[3:5] != [RIGHT_FACING_DIRECTION, False]
+        or binding_key != (actor_id, BATTLE_ACTION_CONTEXT, READY_ACTION_NAME)
+        or binding[5] != RIGHT_READY_CLIP
+        or edit.current_sheet_key[0] != f'monster.{actor_id}.{READY_ACTION_NAME}'
+        or clip['direction'] != LEFT_FACING_DIRECTION
+        or clip['clipId'] != LEFT_READY_CLIP
+        or clip['action'] != READY_ACTION_NAME
+        or any(key[0] == actor_id and key != binding_key for key in edit.current_bindings_table)
+    ):
+        raise LedgerMergeConflict('단독 적 준비 시트 방향 보정 충돌')
+    updated_profile = profile.copy()
+    updated_profile[3] = LEFT_FACING_DIRECTION
+    edit.current_table_rows[SPRITE_PROFILE_TABLE][profile_key] = updated_profile
+
+
 def replace_sheet_bindings(sprite_binding_edit):
     previous_sheet_key = resolve_previous_sheet_key(sprite_binding_edit)
-    for current_binding_key, previous_binding_row in sprite_binding_edit.current_bindings_table.items():
-        if tuple(previous_binding_row[3:5]) != previous_sheet_key:
-            continue
+    bindings = [
+        (key, row)
+        for key, row in sprite_binding_edit.current_bindings_table.items()
+        if tuple(row[3:5]) == previous_sheet_key
+    ]
+    mirror = sprite_binding_edit.current_delivery_record.get(FACE_ENEMY_LEFT)
+    if mirror:
+        prepare_enemy_ready_mirror(sprite_binding_edit, bindings)
+    for current_binding_key, previous_binding_row in bindings:
         current_binding_row = previous_binding_row.copy()
         current_binding_row[3:5] = sprite_binding_edit.current_sheet_key
-        if sprite_binding_edit.current_delivery_record.get(FACE_ENEMY_LEFT):
-            current_actor_id = current_binding_key[0]
-            current_actor_profile = sprite_binding_edit.previous_database_tables[SPRITE_PROFILE_TABLE][
-                (current_actor_id,)
-            ].copy()
-            (current_clip_record,) = sprite_binding_edit.current_sheet_data['clips']
-            if (
-                current_actor_profile[1] != MONSTER_PROFILE_KIND
-                or current_actor_profile[3:5] != [RIGHT_FACING_DIRECTION, False]
-                or current_binding_key != (current_actor_id, BATTLE_ACTION_CONTEXT, READY_ACTION_NAME)
-                or previous_binding_row[5] != RIGHT_READY_CLIP
-                or sprite_binding_edit.current_sheet_key[0] != f'monster.{current_actor_id}.ready'
-                or current_clip_record['direction'] != LEFT_FACING_DIRECTION
-                or current_clip_record['clipId'] != LEFT_READY_CLIP
-                or current_clip_record['action'] != READY_ACTION_NAME
-                or any(
-                    k[0] == current_actor_id and k != current_binding_key
-                    for k in sprite_binding_edit.current_bindings_table
-                )
-            ):
-                raise LedgerMergeConflict('단독 적 준비 시트 방향 보정 충돌')
-            current_actor_profile[3] = current_clip_record['direction']
-            sprite_binding_edit.current_table_rows[SPRITE_PROFILE_TABLE][(current_actor_id,)] = (
-                current_actor_profile
-            )
-            current_binding_row[5] = current_clip_record['clipId']
+        if mirror:
+            current_binding_row[5] = LEFT_READY_CLIP
         current_body_height = sprite_binding_edit.current_source_data.get('referenceBodyHeight')
         if sprite_binding_edit.current_metadata_path.startswith(SPRITE_ASSET_PREFIX):
             current_body_height = sprite_binding_edit.current_sheet_data['frames'][0]['rect']['height'] * 0.75
