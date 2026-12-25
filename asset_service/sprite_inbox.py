@@ -72,7 +72,7 @@ LEFT_READY_CLIP = f'{READY_ACTION_NAME}.{LEFT_FACING_DIRECTION}'
 ATTACK_ACTION_NAME = 'attack'
 HURT_ACTION_NAME = 'hurt'
 ACTOR_ANIMATION_DIRECTORY = 'animations'
-PLAYER_BATTLE_ACTIONS = ('push-kick', 'heavy-slash', 'rising-slash', 'thrust', 'strong-strike')
+PLAYER_BATTLE_ACTIONS = ('push-kick', 'heavy-slash', 'rising-slash', 'thrust', 'strong-strike', HURT_ACTION_NAME)
 PLAYER_ACTION_BY_PATH = {
     f'assets/characters/garam/animations/light-leather/{battle_action_name}/{battle_action_name}-main.animation.json': battle_action_name
     for battle_action_name in PLAYER_BATTLE_ACTIONS

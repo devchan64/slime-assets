@@ -113,6 +113,13 @@ image_versions:
       - 1528
       - 714
       - /registered-assets/assets/characters/garam/animations/light-leather/heavy-slash/heavy-slash-main.png
+    - - image.character.default.light-leather.hurt-main
+      - main-edit-2026-12-25_20-01-18-b585e203
+      - assets/characters/garam/animations/light-leather/hurt/hurt-main.png
+      - 17d9a66d92878de4ff2326614e177cb0dfd34dedf87e9976e2cf312d108ee55f
+      - 1024
+      - 512
+      - /registered-assets/assets/characters/garam/animations/light-leather/hurt/hurt-main.png
     - - image.character.default.light-leather.push-kick-main
       - main-edit-2026-12-23_09-08-19-5148fe4f
       - assets/characters/garam/animations/light-leather/push-kick/push-kick-main.png
@@ -494,6 +501,16 @@ sprite_action_bindings:
       - heavy-slash.down_right
       - 6
       - '207'
+      - '1'
+      - null
+    - - garam
+      - battle
+      - hurt
+      - character.default.light-leather.hurt
+      - main.edit-2026-12-25_20-01-18-b585e203
+      - hurt.down_right
+      - 6
+      - '230'
       - '1'
       - null
     - - garam
@@ -1049,6 +1066,54 @@ sprite_clip_frames:
       - 7
       - heavy-slash.7
       - 166
+    - - character.default.light-leather.hurt
+      - main.edit-2026-12-25_20-01-18-b585e203
+      - hurt.down_right
+      - 0
+      - hurt.0
+      - 170
+    - - character.default.light-leather.hurt
+      - main.edit-2026-12-25_20-01-18-b585e203
+      - hurt.down_right
+      - 1
+      - hurt.1
+      - 160
+    - - character.default.light-leather.hurt
+      - main.edit-2026-12-25_20-01-18-b585e203
+      - hurt.down_right
+      - 2
+      - hurt.2
+      - 170
+    - - character.default.light-leather.hurt
+      - main.edit-2026-12-25_20-01-18-b585e203
+      - hurt.down_right
+      - 3
+      - hurt.3
+      - 170
+    - - character.default.light-leather.hurt
+      - main.edit-2026-12-25_20-01-18-b585e203
+      - hurt.down_right
+      - 4
+      - hurt.4
+      - 160
+    - - character.default.light-leather.hurt
+      - main.edit-2026-12-25_20-01-18-b585e203
+      - hurt.down_right
+      - 5
+      - hurt.5
+      - 170
+    - - character.default.light-leather.hurt
+      - main.edit-2026-12-25_20-01-18-b585e203
+      - hurt.down_right
+      - 6
+      - hurt.6
+      - 170
+    - - character.default.light-leather.hurt
+      - main.edit-2026-12-25_20-01-18-b585e203
+      - hurt.down_right
+      - 7
+      - hurt.7
+      - 160
     - - character.default.light-leather.longsword-ready
       - v1
       - ready.down_right
@@ -5468,6 +5533,14 @@ sprite_clips:
       - down_right
       - false
       - null
+    - - character.default.light-leather.hurt
+      - main.edit-2026-12-25_20-01-18-b585e203
+      - hurt.down_right
+      - 0
+      - hurt
+      - down_right
+      - false
+      - null
     - - character.default.light-leather.longsword-ready
       - v1
       - ready.down_right
@@ -6789,6 +6862,86 @@ sprite_frames:
       - 357
       - '133'
       - '351'
+    - - character.default.light-leather.hurt
+      - main.edit-2026-12-25_20-01-18-b585e203
+      - hurt.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '77'
+      - '254'
+    - - character.default.light-leather.hurt
+      - main.edit-2026-12-25_20-01-18-b585e203
+      - hurt.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '77'
+      - '254'
+    - - character.default.light-leather.hurt
+      - main.edit-2026-12-25_20-01-18-b585e203
+      - hurt.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '77'
+      - '254'
+    - - character.default.light-leather.hurt
+      - main.edit-2026-12-25_20-01-18-b585e203
+      - hurt.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '77'
+      - '254'
+    - - character.default.light-leather.hurt
+      - main.edit-2026-12-25_20-01-18-b585e203
+      - hurt.4
+      - 4
+      - 0
+      - 256
+      - 256
+      - 256
+      - '77'
+      - '254'
+    - - character.default.light-leather.hurt
+      - main.edit-2026-12-25_20-01-18-b585e203
+      - hurt.5
+      - 5
+      - 256
+      - 256
+      - 256
+      - 256
+      - '77'
+      - '254'
+    - - character.default.light-leather.hurt
+      - main.edit-2026-12-25_20-01-18-b585e203
+      - hurt.6
+      - 6
+      - 512
+      - 256
+      - 256
+      - 256
+      - '77'
+      - '254'
+    - - character.default.light-leather.hurt
+      - main.edit-2026-12-25_20-01-18-b585e203
+      - hurt.7
+      - 7
+      - 768
+      - 256
+      - 256
+      - 256
+      - '77'
+      - '254'
     - - character.default.light-leather.longsword-ready
       - v1
       - down_right.0
@@ -14026,6 +14179,12 @@ sprite_markers:
       - 5
       - hit
       - 0
+    - - character.default.light-leather.hurt
+      - main.edit-2026-12-25_20-01-18-b585e203
+      - hurt.down_right
+      - 2
+      - hurtStart
+      - 0
     - - character.default.light-leather.longsword-slash
       - v1.edit-2026-12-22_16-18-48-2853ea94
       - slash.down_right
@@ -14510,6 +14669,36 @@ sprite_sheet_versions:
         version: main
       - 7dd0464043eee82ef68234cab9f7fa0e332c75fcaf338e5c06d789790577822d
       - d52c927d3448109c2d1cee22cbb035034410f93a87a8391b3038915de927edc7
+      - 6
+      - true
+    - - character.default.light-leather.hurt
+      - main.edit-2026-12-25_20-01-18-b585e203
+      - image.character.default.light-leather.hurt-main
+      - main-edit-2026-12-25_20-01-18-b585e203
+      - assets/characters/garam/animations/light-leather/hurt/hurt-main.animation.json
+      - background: transparent
+        bodyReference:
+          frameId: hurt.0
+          headY: 24
+        columns: 4
+        description: 가람 라이트아머 롱소드 피격 main · r2 8프레임
+        expectedBinding: null
+        frame_order: row-major
+        gameBodyHeight: 80
+        loop: false
+        playback_fps: 6
+        referenceBodyHeight: 230
+        replaceBinding:
+        - garam
+        - battle
+        - hurt
+        rows: 2
+        schema_version: 1
+        sheetHistoryId: 2026-12-25_20-01-18-b585e203
+        source: minimax-h3-ref2va-2026-12-24_10-22-11-88e10d03-6fps-r2-256px
+        version: main
+      - 937a211a453fc799e4b4dac804f293a4e485f90bdf2449fd0697889b321d2343
+      - 6f19133513ed65484aafef522c3a88585d89b7ee043dadf338498c07af10462e
       - 6
       - true
     - - character.default.light-leather.longsword-ready
@@ -17040,6 +17229,14 @@ registrations:
     sheetHistoryId: 2026-12-24_20-56-28-c8d0bea0
   version: main
 - image: original
+  managementId: image.character.default.light-leather.hurt-main
+  source:
+    operation: minimax-h3-ref2va-2026-12-24_10-22-11-88e10d03-6fps-r2-256px
+    path: .tmp/test/garam-light-leather-hurt-r2/garam-light-hurt-r2.png
+    repository: slime-workflow
+    sheetHistoryId: 2026-12-25_20-01-18-b585e203
+  version: main
+- image: original
   managementId: image.character.default.light-leather.push-kick-main
   source:
     operation: minimax-h3-ref2va-2026-12-22_21-58-57-0a4b212c-6fps-r5-384px
@@ -17108,6 +17305,16 @@ registrations:
     path: baseline/player/garam/sprite-sheets/garam-longsword-heavy-slash-right-28frames-main.png
     repository: slime-workflow
     sheetHistoryId: 2026-12-24_20-56-28-c8d0bea0
+  version: main
+- managementId: sprite.animation.characters.default.light-leather.hurt-main
+  sheet:
+  - character.default.light-leather.hurt
+  - main.edit-2026-12-25_20-01-18-b585e203
+  source:
+    operation: minimax-h3-ref2va-2026-12-24_10-22-11-88e10d03-6fps-r2-256px
+    path: .tmp/test/garam-light-leather-hurt-r2/garam-light-hurt-r2.png
+    repository: slime-workflow
+    sheetHistoryId: 2026-12-25_20-01-18-b585e203
   version: main
 - managementId: sprite.animation.characters.default.light-leather.longsword-ready.v1
   sheet:

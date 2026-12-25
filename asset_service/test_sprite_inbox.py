@@ -11,6 +11,10 @@ from asset_service import sprite_inbox
 
 
 class SpriteInboxTests(TestCase):
+    def test_garam_hurt_sheet_uses_player_binding(self):
+        path = "assets/characters/garam/animations/light-leather/hurt/hurt-main.animation.json"
+        self.assertEqual(sprite_inbox.PLAYER_ACTION_BY_PATH[path], "hurt")
+
     def setUp(self):
         directory = TemporaryDirectory()
         self.addCleanup(directory.cleanup)
