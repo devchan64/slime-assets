@@ -289,7 +289,9 @@ def extract_map_grids(current_document_path, current_document_data):
             isinstance(current_row_values, (str, list)) for current_row_values in current_grid_values
         ):
             raise ValueError('맵 격자 형식 오류: ' + current_document_path + ':' + current_grid_name)
-        current_row_format = STRING_GRID_FORMAT if isinstance(current_grid_values[0], str) else LIST_GRID_FORMAT
+        current_row_format = (
+            STRING_GRID_FORMAT if isinstance(current_grid_values[0], str) else LIST_GRID_FORMAT
+        )
         current_grid_width = len(current_grid_values[0])
         if not current_grid_width:
             raise ValueError('빈 맵 격자')
@@ -324,7 +326,9 @@ def split_map_document_records(current_document_path, current_document_record, c
     current_document_data = deepcopy(current_document_record['data'])
     if not isinstance(current_document_data, dict):
         raise ValueError('맵 문서 data는 객체여야 합니다.')
-    current_grid_formats, current_grid_records = extract_map_grids(current_document_path, current_document_data)
+    current_grid_formats, current_grid_records = extract_map_grids(
+        current_document_path, current_document_data
+    )
     current_object_present = 'objects' in current_document_data
     current_object_values = current_document_data.pop('objects', [])
     if not isinstance(current_object_values, list):
@@ -486,6 +490,35 @@ def insert_map_document_records(current_database_connection, current_document_pa
         )
 
 
+def restore_map_grid(document_path, grid_name, grid_format, read_cell):
+    """행·열 순으로 각 좌표를 한 번 조회한다. 없는 셀은 조회 함수가 KeyError로 알린다."""
+    context = f'{document_path} {grid_name}'
+    if not isinstance(grid_format, dict):
+        raise ValueError('맵 격자 형식 오류 ' + context)
+    rows = grid_format.get('rows')
+    columns = grid_format.get('columns')
+    encoding = grid_format.get('format')
+    if encoding not in (STRING_GRID_FORMAT, LIST_GRID_FORMAT) or any(
+        type(size) is not int or size <= 0 for size in (rows, columns)
+    ):
+        raise ValueError('맵 격자 형식 오류 ' + context)
+    restored_rows = []
+    for row in range(rows):
+        values = []
+        for column in range(columns):
+            try:
+                value = read_cell(row, column)
+            except KeyError as error:
+                raise ValueError(f'맵 격자 셀 누락 {context} ({column}, {row})') from error
+            if type(value) not in (str, int) or (
+                encoding == STRING_GRID_FORMAT and (not isinstance(value, str) or len(value) != 1)
+            ):
+                raise ValueError(f'맵 격자 셀 형식 오류 {context} ({column}, {row})')
+            values.append(value)
+        restored_rows.append(''.join(values) if encoding == STRING_GRID_FORMAT else values)
+    return restored_rows
+
+
 def read_map_document_records(current_database_connection, current_document_path):
     validate_public_map_path(current_document_path)
     current_document_record = current_database_connection.execute(
@@ -495,25 +528,19 @@ def read_map_document_records(current_database_connection, current_document_path
         raise ValueError('DB 맵 문서가 없습니다: ' + current_document_path)
     current_document_data = deepcopy(current_document_record['document_metadata'])
     for current_grid_name, current_grid_format in current_document_record['grid_formats'].items():
-        current_grid_rows = [
-            [None] * current_grid_format['columns']
-            for current_row_index in range(current_grid_format['rows'])
-        ]
         current_cell_records = current_database_connection.execute(
             'SELECT * FROM content.map_grid_cells WHERE document_path=%s AND grid_field=%s ORDER BY tile_row,tile_column',
             (current_document_path, current_grid_name),
         ).fetchall()
-        if len(current_cell_records) != current_grid_format['columns'] * current_grid_format['rows']:
-            raise ValueError('DB 맵 격자 셀 누락')
-        for current_cell_record in current_cell_records:
-            current_grid_rows[current_cell_record['tile_row']][current_cell_record['tile_column']] = (
-                current_cell_record['cell_value']
-            )
-        current_document_data[current_grid_name] = (
-            [''.join(current_row_values) for current_row_values in current_grid_rows]
-            if current_grid_format['format'] == 'string'
-            else current_grid_rows
+        cells = {(cell['tile_row'], cell['tile_column']): cell['cell_value'] for cell in current_cell_records}
+        current_document_data[current_grid_name] = restore_map_grid(
+            current_document_path,
+            current_grid_name,
+            current_grid_format,
+            lambda row, column: cells[row, column],
         )
+        if len(current_cell_records) != current_grid_format['columns'] * current_grid_format['rows']:
+            raise ValueError('DB 맵 격자 셀 수 불일치')
     if current_document_record['object_field_present']:
         current_object_records = current_database_connection.execute(
             'SELECT * FROM content.map_object_records WHERE document_path=%s ORDER BY object_order',

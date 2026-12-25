@@ -6,6 +6,7 @@ from copy import deepcopy
 
 from asset_service.content_map_documents import (
     split_map_document_records,
+    restore_map_grid,
     BATTLEFIELD_DOCUMENT_PREFIX,
     TERRAIN_DOCUMENT_PREFIX,
     FIELD_TILE_PREFIX,
@@ -76,26 +77,15 @@ def assemble_map_documents(current_map_tables):
         ) = current_document_row
         current_document_data = deepcopy(current_document_metadata)
         for current_grid_name, current_grid_format in current_grid_formats.items():
-            current_grid_rows = []
-            for current_row_index in range(current_grid_format['rows']):
-                current_row_cells = []
-                for current_column_index in range(current_grid_format['columns']):
-                    current_cell_key = (
-                        current_document_path,
-                        current_grid_name,
-                        current_row_index,
-                        current_column_index,
-                    )
-                    if current_cell_key not in current_grid_cells:
-                        raise ValueError(f'맵 격자 셀 누락 {current_cell_key}')
-                    current_row_cells.append(current_grid_cells[current_cell_key][-1])
-                current_cell_count += len(current_row_cells)
-                current_grid_rows.append(
-                    ''.join(current_row_cells)
-                    if current_grid_format['format'] == 'string'
-                    else current_row_cells
-                )
-            current_document_data[current_grid_name] = current_grid_rows
+            current_document_data[current_grid_name] = restore_map_grid(
+                current_document_path,
+                current_grid_name,
+                current_grid_format,
+                lambda row, column: current_grid_cells[current_document_path, current_grid_name, row, column][
+                    -1
+                ],
+            )
+            current_cell_count += current_grid_format['rows'] * current_grid_format['columns']
         if current_objects_present:
             current_object_list = []
             for current_object_row in sorted(

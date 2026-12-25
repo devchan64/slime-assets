@@ -1,4 +1,5 @@
 """맵 원장과 편집 DB의 문서 분해·복원 경계를 검사한다."""
+
 from copy import deepcopy
 from unittest import TestCase
 
@@ -25,3 +26,35 @@ class MapDocumentRecordTests(TestCase):
         self.assertEqual(cells[2], ('rows', 0, 1, 'c'))
         self.assertTrue(present)
         self.assertEqual(objects, [])
+
+    def read_grid(self, grid_format, cells):
+        from unittest.mock import Mock
+        from asset_service.content_map_documents import read_map_document_records
+
+        connection = Mock()
+        result = connection.execute.return_value
+        result.fetchone.return_value = dict(
+            document_metadata={},
+            management_id='map.sample',
+            grid_formats={'rows': grid_format},
+            object_field_present=False,
+        )
+        result.fetchall.return_value = [
+            dict(tile_row=row, tile_column=column, cell_value=value) for row, column, value in cells
+        ]
+        return read_map_document_records(connection, self.path)['data']['rows']
+
+    def test_grid_rejects_invalid_coordinates_and_formats(self):
+        grid = dict(format='string', columns=2, rows=1)
+        valid = [(0, 0, 'a'), (0, 1, 'b')]
+        self.assertEqual(self.read_grid(grid, valid), ['ab'])
+        for descriptor, cells in (
+            (dict(grid, format='unknown'), valid),
+            (dict(grid, rows=True), valid),
+            (grid, [(0, 0, 'a'), (0, 2, 'b')]),
+            (grid, [(0, 0, 'a'), (0, 0, 'b')]),
+            (grid, [(0, 0, 'aa'), (0, 1, 'b')]),
+            (grid, [(0, 0, 1), (0, 1, 'b')]),
+        ):
+            with self.subTest(descriptor=descriptor, cells=cells), self.assertRaises(ValueError):
+                self.read_grid(descriptor, cells)
