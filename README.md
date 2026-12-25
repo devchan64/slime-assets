@@ -10,6 +10,8 @@
 
 공개 플레이는 이 폴더를 프론트엔드 옆에 두면 된다. 편집 담당자는 [개발 DB와 API](#개발-db와-api) 절차로 최초 설치와 검사를 진행한다. 워크스페이스 `slime.sh`의 asset-db는 PostgreSQL(25432), assets는 API(8791)와 전달 워커다. TUI에서 시작했다면 assets를 먼저 종료하고 발행 로그를 확인한 뒤 asset-db를 종료한다.
 
+소스 수정은 [에셋 서비스 소스 읽기](asset_service/ONBOARDING.md)에서 시작한다. 원장 선택 기준과 작업별 선별 검사, 격리 DB가 필요한 경로를 정리했다.
+
 ## 원장 확인
 
 Python 3과 LibYAML을 지원하는 PyYAML로 저장소 루트에서 실행한다.

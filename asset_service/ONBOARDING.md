@@ -1,0 +1,44 @@
+# 에셋 서비스 소스 읽기
+
+처음 실행할 때는 [개발 DB와 API](../README.md#개발-db와-api)를 따른다. 코드를 변경하기 전에는 아래에서 **수정하려는 동작**을 고르고 호출부와 실패 시 남는 상태를 함께 확인한다. 원본을 편집할 때는 [DB 상태별 편집 절차](README.md#에이전트의-에셋-편집)가 먼저다.
+
+## 어떤 원장을 읽는가
+
+[실행기](../scripts/asset.sh)는 DB 권한을 확인한 뒤 [run_local_ledger_sync](ledger_sync.py)를 호출한다. 상태 조회는 동기화하지 않는다. 시작과 사전 검사는 [synchronize_table_startup](ledger_startup.py)의 결과로 갈린다.
+
+| 조건 | 처리 | 실패·재시도 기준 |
+|---|---|---|
+| Git과 DB에 원장 이력이 없고 파일 원장과 발행 대기도 없음 | 함수가 `None`을 반환하면 기존 시드 경로인 `synchronize_ledger_bundle` 실행 | 맵 배치 변경 후 빌보드 폐기 가능 여부와 전투필드를 검증한다. 최종 원본 확인에 실패하면 호출자가 전체 트랜잭션을 롤백한다. |
+| 기존 테이블 원장이 사라짐 | 삭제 충돌로 중단 | Git 기준과 로컬 작업을 확인한 뒤 복구한다. 기존 시드로 자동 대체하지 않는다. |
+| 발행 대기와 전환 기록이 일치함 | `recovering` 반환 | 다음 발행에서 전환 기록과 DB 기준을 대조한다. |
+| DB 발행 해시와 일치하는 미커밋 자동 출력 | `localOutput` 반환 | 로컬 출력을 유지한다. 검사 모드에서는 원본까지 확인한다. |
+| 커밋된 테이블 원장 복원·병합 | [import_committed_ledger](ledger_import.py)가 잠금 안에서 공통 기준과 변경 행을 비교하고 결과를 검증 | 동일 행의 서로 다른 변경은 충돌이다. 검사 모드는 변경 유무와 관계없이 기준 기록까지 롤백한다. |
+
+`dev check`만으로 대기 중인 발행이 완료되지는 않는다. [워커](ledger_worker.py)는 등록 잠금 안에서 시트를 접수한 뒤 [테이블 발행](ledger_publisher.py)을 시도한다. 시트 접수가 먼저 커밋될 수 있으므로 발행이 중단되면 [복원과 충돌 처리](README.md#복원과-충돌-처리)에 따라 대기 상태부터 확인한다.
+
+## 수정할 코드와 선별 검사
+
+아래 검사 이름은 저장소 루트에서 `python -m unittest asset_service.<검사 이름> -v`로 실행한다. DB 표시가 있는 검사는 반드시 [격리 통합 검사](../database/README.md#격리-통합-검사) 환경에서 실행한다. 테스트는 스키마와 권한 그룹을 초기화한다.
+
+| 작업 | 먼저 읽을 코드 | 검사 이름 | DB |
+|---|---|---|---|
+| 포트 점유와 인증 실패 구분 | [포트 확인](../scripts/probe_asset_server.py), [서버 식별](../scripts/stop_asset_server.py) | `test_startup_guards` | 불필요 |
+| 동료 프로필과 시트 연결 | [접수와 바인딩](sprite_inbox.py) | `test_companion_sprite_delivery` | 불필요 |
+| 등록 경로와 이미지 원본 | [등록부 조합](registrations.py), [무결성](registration_integrity.py) | `test_registration_reader` | 불필요 |
+| 맵 배치와 격자 복원 | [맵 원장](map_ledger.py), [문서 분해](content_map_documents.py) | `test_map_ledger` | 불필요 |
+| 세대 잠금과 요청 재전송 | [편집 영수증](edit_receipts.py), [빌보드](content_asset_store.py), [건물](building_editor_store.py) | `test_edit_receipts` | 불필요 |
+| 초기 적재와 편집 HTTP 계약 | [API](api.py), [맵 시드](content_map_seed.py), [빌보드 시드](content_asset_seed.py) | `test_api.AssetServiceApiTests` | 필요 |
+| 테이블 원장 검사와 복원 실패 | [시작 분기](ledger_startup.py), [병합](ledger_import.py) | `test_table_ledger.TableLedgerTests.test_startup_check_and_failed_import_preserve_database` | 필요 |
+| 기존 파일 시드 호환성 | [시드 동기화](ledger_sync.py) | `test_ledger_sync.LedgerStartupSyncTests` | 필요 |
+
+## 테스트를 추가할 때
+
+테스트 전용 가상환경에서 `python -m pip install -r asset_service/requirements-test.txt`를 실행한다. API 테스트의 실행 경로와 DB 준비는 [test_api.py](test_api.py)에 있다. 새 사례는 [빌보드](api_billboard_cases.py), [맵·건물](api_map_cases.py), [효과](api_effect_cases.py), [스냅샷·발행](api_delivery_cases.py), [워크플로 연계](api_workflow_cases.py) 중 해당 클래스에 추가한다. 다른 모듈의 TestCase를 최상위 이름으로 가져오면 unittest가 같은 검사를 다시 수집하므로 모듈을 가져와 참조한다.
+
+격리 DB와 테스트 의존성을 갖춘 Docker 작업에서 저장소 루트 기준으로 `ASSET_TEST_LEDGER_SOURCE_ROOT="$PWD" python -m unittest discover -v`를 실행하면 전체 원장 복제·재발행도 검사한다. [외부 환경이 필요한 검사](README.md#검증-경계)는 해당 경로와 시드가 필요하다. 결과를 인계할 때는 중복 테스트 ID와 건너뛴 이유를 확인한다.
+
+### 선택 검사에 필요한 입력
+
+- `ASSET_TEST_WORKFLOW_ROOT`는 워크플로 저장소다. 별도 Python 경로는 `ASSET_TEST_WORKFLOW_PYTHON`으로 지정한다. 영수증 조회 연계는 워크플로의 MCP 환경을 사용하며, `bwrap`이 설치된 경우 네임스페이스 생성 권한이 필요하다.
+- `ASSET_TEST_SEED_FILE`은 시드 묶음 JSON의 절대 경로다. `ASSET_TEST_LEDGER_SOURCE_ROOT`는 복제할 에셋 저장소의 절대 경로다. 실제 맵 편집과 출력까지 확인하려면 두 값과 워크플로 경로를 함께 지정한다.
+- 전투필드 HTTP 검사는 위 세 경로와 `ASSET_TEST_GAME_SERVER_ROOT`가 필요하다. 기존 백엔드 웨이포인트 HTTP 검사는 워크플로 경로와 `ASSET_TEST_LEGACY_BACKEND_ROOT`가 필요하다. 두 서버 검사는 각각 지정된 저장소의 `app.content_internal_api`를 가져올 수 있어야 한다.
