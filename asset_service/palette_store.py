@@ -8,6 +8,7 @@ from asset_service.content_map_documents import (
     TERRAIN_CODE_DOCUMENT,
     read_map_document_records,
 )
+from asset_service.registrations import is_retired_registration
 from asset_service.map_palettes import (
     CITY_MAP_KIND,
     MAP_GRID_BY_KIND,
@@ -57,7 +58,7 @@ def read_palette_registration_layers(current_database_connection):
                WHERE owner_file='catalog/tiles.yaml' AND management_id LIKE 'image.%'"""
     ):
         current_asset_document = current_asset_row['document']
-        if current_asset_document['source'].get('lifecycle_status') == 'retired':
+        if is_retired_registration(current_asset_document):
             continue
         current_texture_path = PurePosixPath(current_asset_document['path'])
         current_texture_name = current_texture_path.stem

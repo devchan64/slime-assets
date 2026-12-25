@@ -48,6 +48,9 @@ from asset_service.content_map_documents import validate_public_map_path
 from asset_service.content_snapshots import PUBLIC_ASSET_METADATA_FIELDS
 
 LEGACY_MAP_DOCUMENTS_FILE = f'{MAP_DOCUMENTS_TABLE}.yaml'
+BILLBOARD_ASSETS_TABLE = 'billboard_assets'
+BILLBOARD_PROPERTIES_TABLE = 'billboard_properties'
+ASSET_TYPES_TABLE = 'asset_types'
 BUILDING_PROPERTIES_TABLE = 'building_properties'
 PALETTE_VERSIONS_TABLE = 'palette_versions'
 MAP_PALETTE_DOCUMENTS_TABLE = 'map_palette_documents'
@@ -55,13 +58,13 @@ MAP_PALETTE_DOCUMENTS_TABLE = 'map_palette_documents'
 # 앞쪽 열이 기본키이고 테이블 순서는 부모 → 자식이다. 새 DB 열은 검토 전까지 공개하지 않는다.
 PUBLIC_TABLE_LAYOUTS = {
     TABLE: (2, 'management_id version owner_file document'),
-    'asset_types': (1, 'asset_type display_name'),
+    ASSET_TYPES_TABLE: (1, 'asset_type display_name'),
     IMAGE_VERSION_TABLE: REGISTRATION_SOURCE_LAYOUTS[IMAGE_VERSION_TABLE],
-    'billboard_assets': (
+    BILLBOARD_ASSETS_TABLE: (
         1,
         'asset_id asset_type display_name image_id image_version asset_revision retired metadata',
     ),
-    'billboard_properties': (1, 'asset_id ' + ' '.join(BILLBOARD_PROPERTY_COLUMN_NAMES.values())),
+    BILLBOARD_PROPERTIES_TABLE: (1, 'asset_id ' + ' '.join(BILLBOARD_PROPERTY_COLUMN_NAMES.values())),
     BUILDING_PROPERTIES_TABLE: (1, 'asset_id anchor_x anchor_y display_adjustments'),
     EFFECT_ASSET_TABLE: REGISTRATION_SOURCE_LAYOUTS[EFFECT_ASSET_TABLE],
     MAP_DOCUMENTS_TABLE: (
@@ -161,11 +164,11 @@ def validate_table_record(current_table_name, current_row_values):
         if hash_ledger_bytes(encode_ledger_value(current_source_metadata)) != current_row_values[7]:
             raise ValueError('시트 출처 콘텐츠 해시 불일치')
     if (
-        current_table_name == 'billboard_assets'
+        current_table_name == BILLBOARD_ASSETS_TABLE
         and set(current_row_values[-1]) - PUBLIC_ASSET_METADATA_FIELDS
     ):
         raise ValueError('빌보드 공개 메타데이터 필드 오류')
-    if current_table_name == 'effect_assets':
+    if current_table_name == EFFECT_ASSET_TABLE:
         if set(current_row_values[1]) - {
             'id',
             'name',

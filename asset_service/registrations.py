@@ -9,7 +9,7 @@ from asset_service.animation_projection import (
     REGISTRATION_SOURCE_LAYOUTS, index_source_rows,
     IMAGE_VERSION_TABLE, SPRITE_SHEET_TABLE, EFFECT_ASSET_TABLE, EFFECT_LEDGER_FILENAME, ANIMATION_DOCUMENT_SUFFIX, sheet_history_versions,
 )
-from asset_service.asset_edit_contracts import BILLBOARD_VERSION_PREFIX, billboard_image_path
+from asset_service.asset_edit_contracts import BILLBOARD_VERSION_PREFIX, MAP_DOCUMENTS_TABLE, billboard_image_path
 from asset_service.ledger_yaml import (
     LEDGER_DIRECTORY, collect_ledger_file_hashes, is_ledger_digest,
     dump_yaml, load_yaml, read_verified_ledger_bytes, read_verified_manifest, verify_manifest_unchanged,
@@ -25,7 +25,7 @@ ENTRY_FIELD_ORDER = ('managementId', 'version', 'path', 'name', 'width', 'height
 TABLE = 'asset_registrations'
 SPRITE_BINDING_TABLE = 'sprite_action_bindings'
 SPRITE_PROFILE_TABLE = 'sprite_profiles'
-MAP_DOCUMENT_TABLE = 'map_documents'
+MAP_DOCUMENT_TABLE = MAP_DOCUMENTS_TABLE
 RETIRED_REGISTRATION_STATUS = 'retired'
 IMAGE_WITH_DIMENSIONS = 'dimensions'
 ORIGINAL_IMAGE_REFERENCE = 'original'

@@ -4,6 +4,7 @@ import re
 from collections import defaultdict
 from copy import deepcopy
 
+from asset_service.asset_edit_contracts import MAP_DOCUMENTS_TABLE
 from asset_service.content_map_documents import (
     CITY_LAYOUT_DIRECTORY,
     MAP_NAME_DIRECTORY,
@@ -21,7 +22,6 @@ from asset_service.content_map_documents import (
 from asset_service.terrain_bridges import bridge_deck_positions
 from asset_service.ledger_yaml import dump_yaml, load_yaml
 
-MAP_DOCUMENTS_TABLE = 'map_documents'
 MAP_GRID_CELLS_TABLE = 'map_grid_cells'
 MAP_OBJECT_RECORDS_TABLE = 'map_object_records'
 MAP_TABLE_NAMES = frozenset((MAP_DOCUMENTS_TABLE, MAP_GRID_CELLS_TABLE, MAP_OBJECT_RECORDS_TABLE))
@@ -43,6 +43,7 @@ FIXED_MAP_OWNER_PATHS = {
     TERRAIN_CODE_DOCUMENT: 'maps/shared/terrain-codes.yaml',
 }
 TERRAIN_INDEX_DIRECTORY = 'terrain'
+TERRAIN_INDEX_DOCUMENT = TERRAIN_INDEX_DIRECTORY + '/index.yaml'
 MAP_INDEX_FILENAME = 'index.yaml'
 OUTDOOR_MAP_DIRECTORIES = (
     FIELD_TILE_PREFIX.rstrip('/'),
@@ -322,7 +323,7 @@ def validate_map_references(current_map_documents):
     ):
         raise ValueError('조우 문서 형식 오류')
     current_terrain_index = (
-        current_map_documents.get('terrain/index.yaml', {}).get('data', {}).get('includes', {})
+        current_map_documents.get(TERRAIN_INDEX_DOCUMENT, {}).get('data', {}).get('includes', {})
     )
     current_outdoor_ids = set(current_encounter_data['maps'])
     if (

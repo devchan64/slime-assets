@@ -1,6 +1,7 @@
 """편집용 팔레트와 실행 맵 사이의 변환. 지형 코드표는 소비자가 문맥별로 제공한다."""
 
 from copy import deepcopy
+from asset_service.asset_edit_contracts import WARD_TOWER_KIND
 
 CITY_MAP_KIND = 'city'
 FIELD_MAP_KIND = 'field'
@@ -29,7 +30,7 @@ def iterate_map_texture_slots(current_map_data):
         for current_placement_record in placements:
             if not isinstance(current_placement_record, dict):
                 raise ValueError(f'팔레트 배치 형식 오류: {current_collection_name}')
-            if current_placement_record.get('kind') == 'ward-tower':
+            if current_placement_record.get('kind') == WARD_TOWER_KIND:
                 continue
             yield current_placement_record, 'textureKey', 'entryRef', current_layer_name
 

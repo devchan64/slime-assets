@@ -4,6 +4,7 @@ from copy import deepcopy
 import re
 from pathlib import PurePosixPath
 from psycopg.types.json import Jsonb
+from asset_service.asset_edit_contracts import WARD_TOWER_KIND
 
 BATTLEFIELD_DOCUMENT_PREFIX = 'terrain/battlefields/'
 TERRAIN_DOCUMENT_PREFIX = 'terrain/maps/'
@@ -21,7 +22,6 @@ SHARED_PROPERTY_DOCUMENT = 'sprite-display-properties.yaml'
 STRING_GRID_FORMAT = 'string'
 LIST_GRID_FORMAT = 'list'
 MAP_GRID_FIELD_NAMES = ('terrainRows', 'terrain', 'elevations')
-WARD_TOWER_KIND = 'ward-tower'
 MAP_PLACEMENT_KINDS = (WARD_TOWER_KIND, 'decoration', 'billboard')
 MAP_ANCHOR_VALUES = ('back', 'center', 'front')
 MAP_PLACEMENT_PATTERN = re.compile(r'[a-z][a-z0-9-]*')

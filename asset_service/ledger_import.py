@@ -17,6 +17,7 @@ from asset_service.content_map_store import validate_battlefield_documents
 from asset_service.map_ledger import MAP_OBJECT_RECORDS_TABLE, assemble_map_documents
 from asset_service.ledger_yaml import LEDGER_DIRECTORY
 from asset_service.registrations import (
+    EFFECT_ASSET_TABLE,
     SPRITE_BINDING_TABLE,
     GARAM_PLAYER_PROFILE,
     CATALOG_OWNER_TEMPLATE,
@@ -56,6 +57,8 @@ from asset_service.table_ledger import (
     resolve_ledger_path,
 )
 
+STORY_CATALOG_PREFIX = 'catalog/story'
+LEGACY_EPISODE_OWNER_PATH = STORY_CATALOG_PREFIX + '-m.yaml'
 UI_CATALOG_OWNER_PATH = CATALOG_OWNER_TEMPLATE.format('ui')
 DEV_MANIFEST_KEY = '_dev_manifest'
 LEDGER_CATALOG_PATH = f'{LEDGER_DIRECTORY}/catalog'
@@ -313,11 +316,11 @@ def collect_source_hashes(current_repository_root, current_table_records, *, pen
         current_repository_root, current_table_records, pending_publish=pending_publish
     )
     validate_sprite_metadata_paths(current_table_records)
-    if current_table_records.get('effect_assets'):
+    if current_table_records.get(EFFECT_ASSET_TABLE):
         from asset_service.registrations import expand_entries
 
         current_registry_entries = expand_entries(current_table_records[TABLE], current_table_records)
-        for current_asset_id, current_document_record in current_table_records['effect_assets'].values():
+        for current_asset_id, current_document_record in current_table_records[EFFECT_ASSET_TABLE].values():
             for current_path_field in ('image', 'animation'):
                 if current_path_field not in current_document_record:
                     continue
@@ -454,15 +457,15 @@ def recover_story_base(root, descriptors, incoming, database, published_hash, *,
     from asset_service.registrations import TABLE, attach_sections, EPISODE_ART, story_catalog_owner
     current = incoming[TABLE]
     previous = database[TABLE]
-    old_story = {key: row for key, row in previous.items() if row[2].startswith('catalog/story')}
-    new_story = {key: row for key, row in current.items() if row[2].startswith('catalog/story')}
+    old_story = {key: row for key, row in previous.items() if row[2].startswith(STORY_CATALOG_PREFIX)}
+    new_story = {key: row for key, row in current.items() if row[2].startswith(STORY_CATALOG_PREFIX)}
     if not published_hash or old_story == new_story:
         return None
     # 이전 워커가 에피소드 삽화를 story-m으로 분류했을 수 있다.
     # 소유자만 보정한 발행본의 해시를 확인하되 병합 기준은 실제 DB 행을 쓴다.
     canonical_story = {
         key: [*row[:2], story_catalog_owner(key[0]), row[3]]
-        if row[2] == 'catalog/story-m.yaml' and EPISODE_ART.fullmatch(key[0]) else row
+        if row[2] == LEGACY_EPISODE_OWNER_PATH and EPISODE_ART.fullmatch(key[0]) else row
         for key, row in old_story.items()
     }
     if not committed and any(new_story.get(key) != row for key, row in canonical_story.items()):

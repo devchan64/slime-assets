@@ -30,6 +30,13 @@ from asset_service.content_map_documents import (
 )
 from asset_service.content_snapshots import expire_previous_snapshot_runs
 from asset_service.ledger_source import AssetLedgerSource
+from asset_service.map_ledger import MAP_DOCUMENTS_TABLE, MAP_GRID_CELLS_TABLE, MAP_OBJECT_RECORDS_TABLE
+from asset_service.registrations import (
+    TABLE as ASSET_REGISTRATIONS_TABLE, IMAGE_VERSION_TABLE, SPRITE_PROFILE_TABLE, EFFECT_ASSET_TABLE,
+)
+from asset_service.table_ledger import (
+    ASSET_TYPES_TABLE, BILLBOARD_ASSETS_TABLE, BILLBOARD_PROPERTIES_TABLE, BUILDING_PROPERTIES_TABLE,
+)
 from asset_service.content_building_properties import (
     MIGRATION_TOWER_ANCHOR_X,
     MIGRATION_TOWER_ANCHOR_Y,
@@ -38,6 +45,8 @@ from asset_service.content_building_properties import (
 )
 
 
+CHANGE_RECEIPTS_TABLE = 'change_receipts'
+SNAPSHOT_RUNS_TABLE = 'snapshot_runs'
 LEDGER_RECEIPT_PREFIX = 'ledger-startup-'
 LEDGER_STARTUP_EDITOR = 'local-ledger-startup'
 TYPE_CHANGE_PREFIX = 'type:'
@@ -84,18 +93,18 @@ def is_initial_migration_state(current_database_connection, current_generation_r
     ]:
         return False
     for current_table_name in (
-        'asset_registrations',
-        'asset_types',
-        'image_versions',
-        'billboard_assets',
-        'billboard_properties',
-        'map_documents',
-        'map_grid_cells',
-        'map_object_records',
-        'effect_assets',
-        'sprite_profiles',
-        'change_receipts',
-        'snapshot_runs',
+        ASSET_REGISTRATIONS_TABLE,
+        ASSET_TYPES_TABLE,
+        IMAGE_VERSION_TABLE,
+        BILLBOARD_ASSETS_TABLE,
+        BILLBOARD_PROPERTIES_TABLE,
+        MAP_DOCUMENTS_TABLE,
+        MAP_GRID_CELLS_TABLE,
+        MAP_OBJECT_RECORDS_TABLE,
+        EFFECT_ASSET_TABLE,
+        SPRITE_PROFILE_TABLE,
+        CHANGE_RECEIPTS_TABLE,
+        SNAPSHOT_RUNS_TABLE,
     ):
         if current_database_connection.execute(
             sql.SQL('SELECT 1 FROM content.{} LIMIT 1').format(sql.Identifier(current_table_name))
@@ -179,7 +188,9 @@ def lock_synchronization_generation(current_database_connection):
         conflict_message='원장 출력 작업이 남아 있습니다. 완료 또는 실패 복구 후 다시 실행하세요.',
     )
     if not current_database_connection.execute(
-        "SELECT 1 FROM information_schema.columns WHERE table_schema='content' AND table_name='building_properties' AND column_name='display_adjustments'"
+        """SELECT 1 FROM information_schema.columns
+           WHERE table_schema='content' AND table_name=%s AND column_name='display_adjustments'""",
+        (BUILDING_PROPERTIES_TABLE,),
     ).fetchone():
         raise ValueError(
             '003_building_display_adjustments 마이그레이션이 필요합니다. scripts/asset.sh dev setup 실행 후 다시 시작하세요.'
@@ -226,7 +237,7 @@ def synchronize_billboard_records(current_database_connection, current_billboard
     for current_type_identifier, current_type_label in current_billboard_bundle['types'].items():
         if upsert_ledger_record(
             current_database_connection,
-            'asset_types',
+            ASSET_TYPES_TABLE,
             {'asset_type': current_type_identifier, 'display_name': current_type_label},
             ('asset_type',),
         ):
@@ -237,7 +248,7 @@ def synchronize_billboard_records(current_database_connection, current_billboard
         current_asset_identifier = current_asset_record['assetId']
         current_asset_changed = upsert_ledger_record(
             current_database_connection,
-            'billboard_assets',
+            BILLBOARD_ASSETS_TABLE,
             {
                 'asset_id': current_asset_identifier,
                 'asset_type': current_asset_record['assetType'],
@@ -255,7 +266,7 @@ def synchronize_billboard_records(current_database_connection, current_billboard
         ).model_dump()
         current_properties_changed = upsert_ledger_record(
             current_database_connection,
-            'billboard_properties',
+            BILLBOARD_PROPERTIES_TABLE,
             {
                 'asset_id': current_asset_identifier,
                 **{
@@ -370,7 +381,7 @@ def synchronize_buildings_and_effects(current_database_connection, current_seed_
         current_display_adjustments = validate_building_property_values(current_property_values)
         if upsert_ledger_record(
             current_database_connection,
-            'building_properties',
+            BUILDING_PROPERTIES_TABLE,
             {
                 'asset_id': current_asset_identifier,
                 'anchor_x': current_property_values['anchorX'],
@@ -383,8 +394,8 @@ def synchronize_buildings_and_effects(current_database_connection, current_seed_
     effects = index_effect_records(current_seed_bundle['effects'])
     current_change_records.extend(synchronize_effect_documents(current_database_connection, effects))
     for current_table_name, current_expected_identifiers in (
-        ('building_properties', set(current_building_records)),
-        ('effect_assets', effects.keys()),
+        (BUILDING_PROPERTIES_TABLE, set(current_building_records)),
+        (EFFECT_ASSET_TABLE, effects.keys()),
     ):
         for current_existing_record in current_database_connection.execute(
             sql.SQL('SELECT asset_id FROM content.{}').format(sql.Identifier(current_table_name))
