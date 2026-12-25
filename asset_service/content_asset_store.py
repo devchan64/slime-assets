@@ -1,5 +1,6 @@
 """DB 커밋과 세대 갱신을 공유하는 빌보드 저장소."""
 
+from dataclasses import dataclass
 import hashlib
 import json
 from psycopg import sql
@@ -18,6 +19,60 @@ from asset_service.content_asset_contracts import (
 
 class ContentRevisionConflict(ValueError):
     """다시 조회한 뒤 적용해야 하는 동시 편집 충돌."""
+
+
+@dataclass(frozen=True)
+class LockedAssetEdit:
+    request_id: str
+    request_hash: str
+    next_generation: int
+    previous_response: dict | None
+
+
+def lock_asset_edit(
+    connection, request_id: str, request_hash: str, *, conflict_message: str
+) -> LockedAssetEdit:
+    """세대 잠금 후 영수증을 먼저 확인한다. 이미 교체된 대상도 최초 응답으로 재시도할 수 있다."""
+    generation = connection.execute(
+        'SELECT current_generation FROM content.generations WHERE singleton=true FOR UPDATE'
+    ).fetchone()
+    if generation is None:
+        raise ValueError('콘텐츠 DB 초기화가 필요합니다.')
+    receipt = connection.execute(
+        'SELECT request_sha256,response_values FROM content.change_receipts WHERE request_id=%s',
+        (request_id,),
+    ).fetchone()
+    if receipt and receipt['request_sha256'] != request_hash:
+        raise ContentRevisionConflict(conflict_message)
+    return LockedAssetEdit(
+        request_id,
+        request_hash,
+        generation['current_generation'] + 1,
+        receipt['response_values'] if receipt else None,
+    )
+
+
+def record_asset_edit(
+    connection, edit: LockedAssetEdit, *, editor: str, before: dict, after: dict, response: dict
+) -> None:
+    """호출자의 변경과 같은 트랜잭션에서 세대와 최초 응답을 기록한다."""
+    connection.execute(
+        'UPDATE content.generations SET current_generation=%s WHERE singleton=true',
+        (edit.next_generation,),
+    )
+    connection.execute(
+        'INSERT INTO content.change_receipts(request_id,request_sha256,content_generation,'
+        'changed_by,before_values,after_values,response_values) VALUES(%s,%s,%s,%s,%s,%s,%s)',
+        (
+            edit.request_id,
+            edit.request_hash,
+            edit.next_generation,
+            editor,
+            Jsonb(before),
+            Jsonb(after),
+            Jsonb(response),
+        ),
+    )
 
 
 def replace_billboard_image(
@@ -147,20 +202,14 @@ def save_billboard_property_values(
         image_values,
         current_missing_fields,
     )
-    # 모든 변경의 세대/멱등 판정을 같은 잠금으로 직렬화한다.
-    current_generation_record = current_database_connection.execute(
-        'SELECT current_generation FROM content.generations WHERE singleton=true FOR UPDATE'
-    ).fetchone()
-    if current_generation_record is None:
-        raise ValueError('콘텐츠 DB 초기화가 필요합니다.')
-    current_saved_receipt = current_database_connection.execute(
-        'SELECT request_sha256,response_values FROM content.change_receipts WHERE request_id=%s',
-        (current_save_request.requestId,),
-    ).fetchone()
-    if current_saved_receipt is not None:
-        if current_saved_receipt['request_sha256'] != current_request_hash:
-            raise ContentRevisionConflict('동일 요청 ID에 다른 입력을 사용할 수 없습니다.')
-        return current_saved_receipt['response_values']
+    edit = lock_asset_edit(
+        current_database_connection,
+        current_save_request.requestId,
+        current_request_hash,
+        conflict_message='동일 요청 ID에 다른 입력을 사용할 수 없습니다.',
+    )
+    if edit.previous_response is not None:
+        return edit.previous_response
     current_asset_record = current_database_connection.execute(
         'SELECT asset_revision,retired,image_id,image_version,metadata FROM content.billboard_assets WHERE asset_id=%s FOR UPDATE',
         (current_asset_identifier,),
@@ -177,50 +226,31 @@ def save_billboard_property_values(
         current_database_connection, current_asset_identifier, current_save_request, current_missing_fields
     )
     current_next_revision = current_asset_record['asset_revision'] + 1
-    current_next_generation = current_generation_record['current_generation'] + 1
     current_database_connection.execute(
         'UPDATE content.billboard_assets SET asset_revision=%s WHERE asset_id=%s',
         (current_next_revision, current_asset_identifier),
-    )
-    current_database_connection.execute(
-        'UPDATE content.generations SET current_generation=%s WHERE singleton=true',
-        (current_next_generation,),
     )
     current_response_values = {
         'saved': True,
         'asset': current_asset_identifier,
         'revision': current_next_revision,
-        'generation': current_next_generation,
+        'generation': edit.next_generation,
         'properties': current_after_values,
         'snapshot': PENDING_SNAPSHOT_STATE,
     }
     if current_image_record is not None:
         current_response_values['image'] = image_values
-    current_database_connection.execute(
-        """INSERT INTO content.change_receipts
-        (request_id,request_sha256,content_generation,changed_by,before_values,after_values,response_values)
-        VALUES(%s,%s,%s,%s,%s,%s,%s)""",
-        (
-            current_save_request.requestId,
-            current_request_hash,
-            current_next_generation,
-            current_editor_identifier,
-            Jsonb(
-                {
-                    'asset': current_asset_identifier,
-                    'properties': current_before_values,
-                    'imageId': current_asset_record['image_id'],
-                    'imageVersion': current_asset_record['image_version'],
-                }
-            ),
-            Jsonb(
-                {
-                    'asset': current_asset_identifier,
-                    'properties': current_after_values,
-                    'image': image_values,
-                }
-            ),
-            Jsonb(current_response_values),
-        ),
+    record_asset_edit(
+        current_database_connection,
+        edit,
+        editor=current_editor_identifier,
+        before={
+            'asset': current_asset_identifier,
+            'properties': current_before_values,
+            'imageId': current_asset_record['image_id'],
+            'imageVersion': current_asset_record['image_version'],
+        },
+        after={'asset': current_asset_identifier, 'properties': current_after_values, 'image': image_values},
+        response=current_response_values,
     )
     return current_response_values

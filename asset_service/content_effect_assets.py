@@ -1,6 +1,5 @@
 """빌보드 점유·그림자 속성과 분리된 전용 애니메이션 이펙트 원장."""
 
-from dataclasses import dataclass
 from uuid import UUID
 import hashlib
 import json
@@ -8,7 +7,12 @@ from pathlib import PurePosixPath
 import re
 
 from psycopg.types.json import Jsonb
-from asset_service.content_asset_store import ContentRevisionConflict
+from asset_service.content_asset_store import (
+    ContentRevisionConflict,
+    LockedAssetEdit,
+    lock_asset_edit,
+    record_asset_edit,
+)
 from asset_service.registrations import EFFECT_SPRITE_PREFIX
 from asset_service.asset_edit_contracts import MANAGEMENT_GATEWAY_EDITOR, PENDING_SNAPSHOT_STATE
 
@@ -261,43 +265,21 @@ WAYPOINT_EDIT_FIELDS = frozenset(('expectedRevision', 'requestId', 'effect'))
 ALIGNMENT_EDIT_FIELDS = frozenset(('expectedRevision', 'requestId', 'alignment'))
 
 
-@dataclass(frozen=True)
-class EffectEdit:
-    request_id: str
-    request_hash: str
-    next_generation: int
-    previous_response: dict | None
-
-
 def parse_effect_request_id(payload: dict) -> str:
     if not isinstance(payload['requestId'], str) or not isinstance(payload['expectedRevision'], str):
         raise ValueError('요청 ID와 revision은 문자열이어야 합니다.')
     return str(UUID(payload['requestId']))
 
 
-def lock_effect_edit(connection, asset_id: str, payload: dict, request_id: str) -> EffectEdit:
+def lock_effect_edit(connection, asset_id: str, payload: dict, request_id: str) -> LockedAssetEdit:
     """교체 후 기존 ID가 사라져도 재시도할 수 있도록 대상 조회 전에 세대를 잠그고 영수증을 확인한다."""
     request_hash = hash_effect_asset_document({'asset': asset_id, **payload})
-    generation = connection.execute(
-        'SELECT current_generation FROM content.generations WHERE singleton=true FOR UPDATE'
-    ).fetchone()
-    if generation is None:
-        raise ValueError('콘텐츠 세대가 초기화되지 않았습니다.')
-    receipt = connection.execute(
-        'SELECT request_sha256,response_values FROM content.change_receipts WHERE request_id=%s',
-        (request_id,),
-    ).fetchone()
-    if receipt and receipt['request_sha256'] != request_hash:
-        raise ContentRevisionConflict('요청 ID의 입력이 변경되었습니다.')
-    return EffectEdit(
-        request_id,
-        request_hash,
-        generation['current_generation'] + 1,
-        receipt['response_values'] if receipt else None,
+    return lock_asset_edit(
+        connection, request_id, request_hash, conflict_message='요청 ID의 입력이 변경되었습니다.'
     )
 
 
-def record_effect_edit(connection, edit: EffectEdit, before: dict, after: dict, result: dict) -> dict:
+def record_effect_edit(connection, edit: LockedAssetEdit, before: dict, after: dict, result: dict) -> dict:
     """호출자의 이펙트 변경과 같은 트랜잭션에서 세대와 재시도 응답을 기록한다."""
     response = {
         'saved': True,
@@ -305,22 +287,8 @@ def record_effect_edit(connection, edit: EffectEdit, before: dict, after: dict, 
         'generation': edit.next_generation,
         'snapshot': PENDING_SNAPSHOT_STATE,
     }
-    connection.execute(
-        'UPDATE content.generations SET current_generation=%s WHERE singleton=true',
-        (edit.next_generation,),
-    )
-    connection.execute(
-        'INSERT INTO content.change_receipts(request_id,request_sha256,content_generation,'
-        'changed_by,before_values,after_values,response_values) VALUES(%s,%s,%s,%s,%s,%s,%s)',
-        (
-            edit.request_id,
-            edit.request_hash,
-            edit.next_generation,
-            MANAGEMENT_GATEWAY_EDITOR,
-            Jsonb(before),
-            Jsonb(after),
-            Jsonb(response),
-        ),
+    record_asset_edit(
+        connection, edit, editor=MANAGEMENT_GATEWAY_EDITOR, before=before, after=after, response=response
     )
     return response
 
