@@ -118,3 +118,20 @@ class RegistrationMigrationTests(TestCase):
             (root / track['path']).write_bytes(b'changed')
             with self.assertRaisesRegex(ValueError, '배경음 트랙'):
                 migration.migrate_entries(root, raw)
+
+    def test_conflicting_legacy_hashes_fail_before_tree_verification(self):
+        path = 'actors/player.yaml'
+        images = {'image_versions': {'files': {path: 'a' * 64}}}
+        conflicting = {path: 'b' * 64}
+        cases = [
+            {'tables': images, 'actors': conflicting},
+            {'tables': {**images, 'other': {'files': conflicting}}, 'actors': {}},
+            {'tables': {'other': {'files': {'manifest.yaml': 'a' * 64}}}, 'actors': {}},
+        ]
+        with TemporaryDirectory() as directory, patch.object(migration, 'verify_ledger_tree') as verify:
+            root = Path(directory)
+            for manifest in cases:
+                (root / 'manifest.yaml').write_bytes(dump_yaml(manifest))
+                with self.subTest(manifest=manifest), self.assertRaisesRegex(ValueError, '해시 충돌'):
+                    migration.read_conversion_baseline(root)
+            verify.assert_not_called()

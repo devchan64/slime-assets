@@ -93,6 +93,25 @@ def migrate_entries(root, raw):
     return sorted(entries, key=lambda entry: (entry['managementId'], entry['version']))
 
 
+def collect_legacy_hashes(descriptors, actors):
+    """공유 파일은 모든 소유자가 같은 해시를 선언해야 한다. 병합 전에 원본 선언끼리 대조한다."""
+    originals = {}
+    file_groups = [actors]
+    for descriptor in descriptors.values():
+        if not isinstance(descriptor, dict):
+            raise ValueError('이관 원장 테이블 형식 오류')
+        file_groups.append(descriptor.get('files'))
+    for files in file_groups:
+        if not isinstance(files, dict):
+            raise ValueError('이관 원장 파일 목록 형식 오류')
+        for path, digest in files.items():
+            if not isinstance(digest, str):
+                raise ValueError('이관 원장 해시 형식 오류 ' + path)
+            if path == LEDGER_MANIFEST_NAME or originals.setdefault(path, digest) != digest:
+                raise ValueError('이관 원장 해시 충돌 ' + path)
+    return originals
+
+
 def read_conversion_baseline(old):
     """구 스키마를 읽은 시점의 바이트로 기준을 고정해 이후 파일 교체를 감지한다."""
     manifest_bytes = (old / LEDGER_MANIFEST_NAME).read_bytes()
@@ -102,10 +121,13 @@ def read_conversion_baseline(old):
     descriptors = manifest['tables']
     if TABLE in descriptors:
         raise ValueError('이미 이관한 원장입니다.')
+    actors = manifest.get('actors', {})
+    originals = collect_legacy_hashes(descriptors, actors)
     for name in descriptors:
         if name.startswith(SPRITE_TABLE_PREFIX) or name == IMAGE_VERSION_TABLE:
-            descriptors[name]['files'].update(manifest['actors'])
-    originals = {path: digest for item in descriptors.values() for path, digest in item['files'].items()}
+            if 'actors' not in manifest:
+                raise ValueError('이관 원장 배우 목록 누락')
+            descriptors[name]['files'].update(actors)
     originals[LEDGER_MANIFEST_NAME] = sha256(manifest_bytes).hexdigest()
     verify_ledger_tree(old, originals)
     return descriptors, originals
