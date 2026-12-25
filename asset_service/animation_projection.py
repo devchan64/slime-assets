@@ -136,7 +136,33 @@ def effect_bytes(data):
     return animation_bytes(ordered(data))
 
 
+def actor_animation_versions(document, shared_images):
+    """배우별 이미지가 공용 이미지보다 우선한다. 등록 해시가 일치한 시트만 반환한다."""
+    tables = {
+        key: {i: row for i, row in enumerate(table['rows'])}
+        for key, table in document.items()
+        if key != 'registrations'
+    }
+    tables[IMAGE_VERSION_TABLE] = shared_images | {
+        tuple(row[:2]): row for row in document[IMAGE_VERSION_TABLE]['rows']
+    }
+    for sheet in document[SPRITE_SHEET_TABLE]['rows']:
+        path = sheet[4]
+        validate_animation_path(path)
+        yield path, sheet[6], restore_animation(tables, sheet).decode()
+
+
+def effect_animation_versions(effects):
+    """애니메이션이 있는 효과만 등록 당시의 키 순서로 직렬화한다."""
+    for _, effect in effects['rows']:
+        if 'animation' in effect:
+            validate_animation_path(effect['animation'])
+            raw = effect_bytes(effect['animationData'])
+            yield effect['animation'], hashlib.sha256(raw).hexdigest(), raw.decode()
+
+
 def project_ledger(root):
+    """검증한 원장에서 경로와 SHA-256별 JSON을 복원한다. 하나라도 실패하면 결과를 반환하지 않는다."""
     if __package__:
         from .ledger_yaml import load_yaml, read_verified_manifest
     else:
@@ -162,27 +188,14 @@ def project_ledger(root):
         for row in checked(name, digest)['rows']:
             shared_images[tuple(row[:2])] = row
     result = {}
-    for name, digest in manifest['actors'].items():
-        document = checked(name, digest)
-        tables = {
-            key: {i: row for i, row in enumerate(table['rows'])}
-            for key, table in document.items()
-            if key != 'registrations'
-        }
-        tables[IMAGE_VERSION_TABLE] = shared_images | {
-            tuple(row[:2]): row for row in document[IMAGE_VERSION_TABLE]['rows']
-        }
-        for sheet in document[SPRITE_SHEET_TABLE]['rows']:
-            path = sheet[4]
-            validate_animation_path(path)
-            result.setdefault(path, {})[sheet[6]] = restore_animation(tables, sheet).decode()
+    for name, actor_digest in manifest['actors'].items():
+        document = checked(name, actor_digest)
+        for path, digest, text in actor_animation_versions(document, shared_images):
+            result.setdefault(path, {})[digest] = text
     name = EFFECT_LEDGER_FILENAME
     effects = checked(name, manifest['tables'][EFFECT_ASSET_TABLE]['files'][name])
-    for _, effect in effects['rows']:
-        if 'animation' in effect:
-            validate_animation_path(effect['animation'])
-            raw = effect_bytes(effect['animationData'])
-            result.setdefault(effect['animation'], {})[hashlib.sha256(raw).hexdigest()] = raw.decode()
+    for path, digest, text in effect_animation_versions(effects):
+        result.setdefault(path, {})[digest] = text
     return result
 
 
