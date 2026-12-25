@@ -1,10 +1,14 @@
 """DB 커밋과 세대 갱신을 공유하는 빌보드 저장소."""
 
-from dataclasses import dataclass
 import hashlib
 import json
 from psycopg import sql
-from psycopg.types.json import Jsonb
+from asset_service.edit_receipts import (
+    ContentRevisionConflict,
+    LockedAssetEdit as LockedAssetEdit,
+    lock_asset_edit,
+    record_asset_edit,
+)
 from asset_service.asset_edit_contracts import (
     BILLBOARD_VERSION_PREFIX,
     billboard_image_path,
@@ -15,64 +19,6 @@ from asset_service.content_asset_contracts import (
     BillboardSaveRequest,
     decode_billboard_property_record,
 )
-
-
-class ContentRevisionConflict(ValueError):
-    """다시 조회한 뒤 적용해야 하는 동시 편집 충돌."""
-
-
-@dataclass(frozen=True)
-class LockedAssetEdit:
-    request_id: str
-    request_hash: str
-    next_generation: int
-    previous_response: dict | None
-
-
-def lock_asset_edit(
-    connection, request_id: str, request_hash: str, *, conflict_message: str
-) -> LockedAssetEdit:
-    """세대 잠금 후 영수증을 먼저 확인한다. 이미 교체된 대상도 최초 응답으로 재시도할 수 있다."""
-    generation = connection.execute(
-        'SELECT current_generation FROM content.generations WHERE singleton=true FOR UPDATE'
-    ).fetchone()
-    if generation is None:
-        raise ValueError('콘텐츠 DB 초기화가 필요합니다.')
-    receipt = connection.execute(
-        'SELECT request_sha256,response_values FROM content.change_receipts WHERE request_id=%s',
-        (request_id,),
-    ).fetchone()
-    if receipt and receipt['request_sha256'] != request_hash:
-        raise ContentRevisionConflict(conflict_message)
-    return LockedAssetEdit(
-        request_id,
-        request_hash,
-        generation['current_generation'] + 1,
-        receipt['response_values'] if receipt else None,
-    )
-
-
-def record_asset_edit(
-    connection, edit: LockedAssetEdit, *, editor: str, before: dict, after: dict, response: dict
-) -> None:
-    """호출자의 변경과 같은 트랜잭션에서 세대와 최초 응답을 기록한다."""
-    connection.execute(
-        'UPDATE content.generations SET current_generation=%s WHERE singleton=true',
-        (edit.next_generation,),
-    )
-    connection.execute(
-        'INSERT INTO content.change_receipts(request_id,request_sha256,content_generation,'
-        'changed_by,before_values,after_values,response_values) VALUES(%s,%s,%s,%s,%s,%s,%s)',
-        (
-            edit.request_id,
-            edit.request_hash,
-            edit.next_generation,
-            editor,
-            Jsonb(before),
-            Jsonb(after),
-            Jsonb(response),
-        ),
-    )
 
 
 def replace_billboard_image(

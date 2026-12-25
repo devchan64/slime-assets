@@ -7,7 +7,7 @@ from pathlib import PurePosixPath
 import re
 
 from psycopg.types.json import Jsonb
-from asset_service.content_asset_store import (
+from asset_service.edit_receipts import (
     ContentRevisionConflict,
     LockedAssetEdit,
     lock_asset_edit,

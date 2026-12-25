@@ -1,0 +1,76 @@
+"""편집 트랜잭션의 세대 잠금과 요청별 최초 응답을 관리한다."""
+
+from dataclasses import dataclass
+
+from psycopg.types.json import Jsonb
+
+
+class ContentRevisionConflict(ValueError):
+    """다시 조회한 뒤 적용해야 하는 동시 편집 충돌."""
+
+
+@dataclass(frozen=True)
+class LockedAssetEdit:
+    request_id: str
+    request_hash: str
+    current_generation: int
+    previous_response: dict | None
+
+    @property
+    def next_generation(self) -> int:
+        return self.current_generation + 1
+
+    def require_generation(self, expected: int, message: str) -> None:
+        """최초 요청만 세대를 대조한다. 재전송은 이미 저장된 응답을 사용한다."""
+        if self.previous_response is None and (
+            type(expected) is not int or self.current_generation != expected
+        ):
+            raise ContentRevisionConflict(message)
+
+
+def lock_asset_edit(
+    connection, request_id: str, request_hash: str, *, conflict_message: str
+) -> LockedAssetEdit:
+    """세대 잠금 후 영수증을 먼저 확인한다. 이미 교체된 대상도 최초 응답으로 재시도할 수 있다."""
+    generation = connection.execute(
+        'SELECT current_generation FROM content.generations WHERE singleton=true FOR UPDATE'
+    ).fetchone()
+    if generation is None:
+        raise ValueError('콘텐츠 DB 초기화가 필요합니다.')
+    receipt = connection.execute(
+        'SELECT request_sha256,response_values FROM content.change_receipts WHERE request_id=%s',
+        (request_id,),
+    ).fetchone()
+    if receipt and receipt['request_sha256'] != request_hash:
+        raise ContentRevisionConflict(conflict_message)
+    return LockedAssetEdit(
+        request_id,
+        request_hash,
+        generation['current_generation'],
+        receipt['response_values'] if receipt else None,
+    )
+
+
+def record_asset_edit(
+    connection, edit: LockedAssetEdit, *, editor: str, before: dict, after: dict, response: dict
+) -> None:
+    """호출자의 변경과 같은 트랜잭션에서 세대와 최초 응답을 기록한다."""
+    if edit.previous_response is not None or response['generation'] != edit.next_generation:
+        raise ValueError('최초 편집의 다음 세대만 기록할 수 있습니다.')
+    connection.execute(
+        'UPDATE content.generations SET current_generation=%s WHERE singleton=true',
+        (edit.next_generation,),
+    )
+    connection.execute(
+        'INSERT INTO content.change_receipts(request_id,request_sha256,content_generation,'
+        'changed_by,before_values,after_values,response_values) VALUES(%s,%s,%s,%s,%s,%s,%s)',
+        (
+            edit.request_id,
+            edit.request_hash,
+            edit.next_generation,
+            editor,
+            Jsonb(before),
+            Jsonb(after),
+            Jsonb(response),
+        ),
+    )

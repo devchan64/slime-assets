@@ -12,7 +12,7 @@ from asset_service.content_building_properties import (
     validate_building_property_values,
     BUILDING_SHADOW_PROPERTY_FIELDS,
 )
-from asset_service.content_asset_store import ContentRevisionConflict
+from asset_service.edit_receipts import ContentRevisionConflict, lock_asset_edit, record_asset_edit
 
 
 def validate_building_edit_request(current_asset_identifier, current_request_payload) -> str:
@@ -57,21 +57,17 @@ def save_building_anchor_values(
             allow_nan=False,
         ).encode()
     ).hexdigest()
-    current_generation_record = current_database_connection.execute(
-        'SELECT current_generation FROM content.generations WHERE singleton=true FOR UPDATE'
-    ).fetchone()
-    if current_generation_record is None:
-        raise ValueError('콘텐츠 DB 초기화가 필요합니다.')
-    current_receipt_record = current_database_connection.execute(
-        'SELECT request_sha256,response_values FROM content.change_receipts WHERE request_id=%s',
-        (current_request_identifier,),
-    ).fetchone()
-    if current_receipt_record:
-        if current_receipt_record['request_sha256'] != current_request_hash:
-            raise ContentRevisionConflict('동일 요청 ID의 입력 불일치')
-        return current_receipt_record['response_values']
-    if current_generation_record['current_generation'] != current_request_payload['expectedGeneration']:
-        raise ContentRevisionConflict('콘텐츠가 변경되었습니다. 새로고침하세요.')
+    edit = lock_asset_edit(
+        current_database_connection,
+        current_request_identifier,
+        current_request_hash,
+        conflict_message='동일 요청 ID의 입력 불일치',
+    )
+    if edit.previous_response is not None:
+        return edit.previous_response
+    edit.require_generation(
+        current_request_payload['expectedGeneration'], '콘텐츠가 변경되었습니다. 새로고침하세요.'
+    )
     current_property_record = current_database_connection.execute(
         "SELECT anchor_x,anchor_y,display_adjustments,COALESCE((display_adjustments->>'displayWidthAdjustment')::integer,0) AS display_width_adjustment,COALESCE((display_adjustments->>'displayHeightAdjustment')::integer,0) AS display_height_adjustment FROM content.building_properties WHERE asset_id=%s FOR UPDATE",
         (current_asset_identifier,),
@@ -104,7 +100,6 @@ def save_building_anchor_values(
         'displayHeightAdjustment': current_property_record['display_height_adjustment'],
         **current_request_payload['properties'],
     }
-    next_generation_number = current_generation_record['current_generation'] + 1
     current_database_connection.execute(
         'UPDATE content.building_properties SET anchor_x=%s,anchor_y=%s,display_adjustments=%s WHERE asset_id=%s',
         (
@@ -114,26 +109,19 @@ def save_building_anchor_values(
             current_asset_identifier,
         ),
     )
-    current_database_connection.execute(
-        'UPDATE content.generations SET current_generation=%s WHERE singleton=true', (next_generation_number,)
-    )
     current_response_record = {
         'saved': True,
         'asset': current_asset_identifier,
-        'generation': next_generation_number,
+        'generation': edit.next_generation,
         'properties': updated_property_values,
         'snapshot': PENDING_SNAPSHOT_STATE,
     }
-    current_database_connection.execute(
-        'INSERT INTO content.change_receipts (request_id,request_sha256,content_generation,changed_by,before_values,after_values,response_values) VALUES(%s,%s,%s,%s,%s,%s,%s)',
-        (
-            current_request_identifier,
-            current_request_hash,
-            next_generation_number,
-            MANAGEMENT_GATEWAY_EDITOR,
-            Jsonb({'asset': current_asset_identifier, 'properties': previous_property_values}),
-            Jsonb({'asset': current_asset_identifier, 'properties': updated_property_values}),
-            Jsonb(current_response_record),
-        ),
+    record_asset_edit(
+        current_database_connection,
+        edit,
+        editor=MANAGEMENT_GATEWAY_EDITOR,
+        before={'asset': current_asset_identifier, 'properties': previous_property_values},
+        after={'asset': current_asset_identifier, 'properties': updated_property_values},
+        response=current_response_record,
     )
     return current_response_record
