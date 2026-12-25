@@ -50,6 +50,21 @@ class ConsumerDeliveryTests(TestCase):
                 with self.assertRaises(RuntimeError):
                     self.current_delivery_worker.synchronize_consumer_files()
 
+    def test_invalid_receipt_requires_verified_replacement(self):
+        worker = self.current_delivery_worker
+        worker.delivery_worker_state['lastSuccessAt'] = 'previous'
+        status = dict(self.current_asset_status, generation=1, snapshotGeneration=1, pending=False)
+        for receipt in ('', '[]', '{}', 'generation: [', 'generation: true', 'generation: 1.0'):
+            with self.subTest(receipt=receipt):
+                self.test_receipt_path.write_text(receipt)
+                with patch.object(consumer_delivery, 'request_delivery_command', side_effect=[
+                    status, dict(generation=1, ledgerSynced=True), status,
+                ]) as request:
+                    with self.assertRaisesRegex(RuntimeError, '영수증'):
+                        worker.synchronize_consumer_files()
+                    self.assertEqual([call.args[1] for call in request.call_args_list],
+                                     ['database-status', 'database-sync', 'database-status'])
+
     def test_stale_snapshot_requires_delivery_despite_current_receipt(self):
         self.current_delivery_worker.delivery_worker_state['lastSuccessAt'] = 'previous'
         self.test_receipt_path.write_text('generation: 719\n')

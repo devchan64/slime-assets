@@ -95,16 +95,23 @@ class ConsumerDeliveryWorker:
         return current_asset_status
 
     def read_receipt_generation(self):
+        """손상된 영수증은 전달 완료 증거가 될 수 없다. 접근 권한 오류는 호출자에게 전달한다."""
         try:
-            return yaml.safe_load(self.delivery_receipt_path.read_bytes())['generation']
-        except FileNotFoundError:
+            receipt_document = yaml.safe_load(self.delivery_receipt_path.read_bytes())
+        except (FileNotFoundError, yaml.YAMLError):
             return None
+        if not isinstance(receipt_document, dict):
+            return None
+        receipt_generation = receipt_document.get('generation')
+        return receipt_generation if type(receipt_generation) is int else None
 
     def matches_delivery_receipt(self, current_asset_status):
         """현재 DB와 발행 세대가 모두 영수증과 일치해야 전달을 생략할 수 있다."""
         current_generation_number = current_asset_status['generation']
         return (
-            not current_asset_status['pending']
+            type(current_generation_number) is int
+            and type(current_asset_status['snapshotGeneration']) is int
+            and not current_asset_status['pending']
             and current_generation_number == current_asset_status['snapshotGeneration']
             and current_generation_number == self.read_receipt_generation()
         )
@@ -126,6 +133,7 @@ class ConsumerDeliveryWorker:
         current_delivery_generation = current_asset_status['generation']
         if (
             current_delivery_result.get('ledgerSynced') is not True
+            or type(current_delivery_result.get('generation')) is not int
             or current_delivery_generation != current_delivery_result.get('generation')
             or not self.matches_delivery_receipt(current_asset_status)
         ):
