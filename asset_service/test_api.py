@@ -61,6 +61,28 @@ class AssetServiceApiTests(unittest.TestCase):
         return TestClient(create_asset_service(current_test_case.open_runtime_connection),base_url='http://localhost',
             headers={'Authorization':'Bearer isolated-test-service-token'})
 
+    def test_duplicate_registration_fields_are_rejected_before_write(self):
+        with (
+            tempfile.TemporaryDirectory() as directory,
+            patch('asset_service.api.TableLedgerWorker'),
+            patch('asset_service.registration_store.apply_registration_request') as apply,
+            patch('asset_service.ledger_publisher.export_committed_tables') as publish,
+            TestClient(
+                create_asset_service(self.open_runtime_connection, Path(directory)),
+                base_url='http://localhost',
+                headers={'Authorization': 'Bearer isolated-test-service-token'},
+            ) as client,
+        ):
+            for fields in ('"after":[],"after":[]', '"after":[{"source":{"id":1,"id":2}}]'):
+                raw = '{"before":[],"manifest":"' + 'a' * 64 + '",' + fields + '}'
+                response = client.post(
+                    '/internal/v1/content/registrations', content=raw, headers={'Content-Type': 'application/json'}
+                )
+                self.assertEqual(response.status_code, 422, response.text)
+                self.assertIn('중복', response.json()['detail'])
+            apply.assert_not_called()
+            publish.assert_not_called()
+
     def test_billboard_gradient_round_trip(current_test_case):
         with current_test_case.open_asset_test_client() as current_api_client:
             current_asset_path = '/internal/v1/content/billboards/test-grass'

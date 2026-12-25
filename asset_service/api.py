@@ -457,15 +457,20 @@ def register_building_editor_routes(current_service_application, current_connect
 
 
 def register_asset_edit_routes(current_service_application, current_connection_factory, current_ledger_root):
+    async def registration_payload(request: Request, payload: dict):
+        # FastAPI의 객체 검증을 유지하고 변환된 dict에서 사라지는 중복 키는 원문으로 검사한다.
+        from asset_service.registration_store import parse_registration_request
+
+        return parse_registration_request(await request.body(), require_manifest=True)
+
     @current_service_application.post('/internal/v1/content/registrations')
-    def edit_registrations(payload: dict):
-        from asset_service.registration_store import apply_registration_request, validate_registration_request
+    def edit_registrations(payload: Annotated[dict, Depends(registration_payload)]):
+        from asset_service.registration_store import apply_registration_request
         from asset_service.ledger_publisher import export_committed_tables
         from asset_service.table_ledger import hash_ledger_bytes
 
         if not current_ledger_root:
             raise ValueError('등록 편집 요청 오류')
-        validate_registration_request(payload, require_manifest=True)
         manifest = FileSystemPath(current_ledger_root) / ASSET_MANIFEST_PATH
         with current_connection_factory() as connection:
             apply_registration_request(connection, current_ledger_root, payload)
