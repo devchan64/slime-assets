@@ -24,3 +24,15 @@ class RegistrationSourceTests(TestCase):
             self.assertIs(integrity.registration_source_tables(Mock(), files, references), references)
             self.assertIs(integrity.registration_source_tables(None, files, references), references)
             read.assert_not_called()
+
+    def test_invalid_and_retired_sheets_skip_detail_queries(self):
+        key = ('bird', 'main')
+        data = dict(sheet=list(key), source={'lifecycle_status': 'retired'})
+        rows = {key: [*key, 'owner', data]}
+        read = Mock()
+        with self.assertRaises(ValueError):
+            integrity.verify_registration_sources(None, rows, {}, read_rows=read)
+        read.assert_not_called()
+        sheet = [*key, *key, 'assets/bird.animation.json', {}, 'a' * 64, 'b' * 64, 6, False]
+        integrity.verify_registration_sources(None, rows, {'sprite_sheet_versions': {key: sheet}}, read_rows=read)
+        read.assert_not_called()
