@@ -14,6 +14,7 @@ from asset_service.ledger_yaml import (
     LEDGER_MANIFEST_NAME,
     LEDGER_SCHEMA_VERSION,
     load_manifest_document,
+    is_ledger_digest,
     dump_yaml,
     load_yaml,
     table_yaml,
@@ -395,10 +396,6 @@ def resolve_ledger_path(current_ledger_root, current_relative_path):
     ):
         raise ValueError('원장 경로 이탈 또는 링크 ' + current_relative_path)
     return current_target_path
-
-
-def is_ledger_digest(value):
-    return isinstance(value, str) and re.fullmatch('[0-9a-f]{64}', value) is not None
 
 
 def validate_manifest_tables(current_table_descriptors):

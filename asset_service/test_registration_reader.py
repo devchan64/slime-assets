@@ -36,3 +36,11 @@ class RegistrationReaderTests(TestCase):
             manifest = {'actors': {name: '0' * 64}, 'tables': {'asset_registrations': descriptor}}
             with self.assertRaisesRegex(ValueError, '해시 충돌 entries.yaml'):
                 read_rows(root, manifest)
+
+    def test_invalid_descriptor_precedes_file_reads(self):
+        valid = dict(files={}, count=0, sha256=sha256().hexdigest())
+        with TemporaryDirectory() as directory:
+            for descriptor in (None, {}, dict(valid, count=False), dict(valid, files={'missing.yaml': 'bad'})):
+                tables = {} if descriptor is None else {'asset_registrations': descriptor}
+                with self.subTest(descriptor=descriptor), self.assertRaises(ValueError):
+                    read_rows(Path(directory), dict(tables=tables, actors={}))

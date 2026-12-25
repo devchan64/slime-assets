@@ -10,7 +10,7 @@ from asset_service.animation_projection import (
 )
 from asset_service.asset_edit_contracts import BILLBOARD_VERSION_PREFIX, billboard_image_path
 from asset_service.ledger_yaml import (
-    LEDGER_MANIFEST_NAME, collect_ledger_file_hashes, dump_yaml, load_yaml, read_verified_manifest,
+    LEDGER_MANIFEST_NAME, collect_ledger_file_hashes, is_ledger_digest, dump_yaml, load_yaml, read_verified_manifest,
 )
 
 TABLE = 'asset_registrations'
@@ -346,7 +346,14 @@ def read_registration_section(owner_path, appendix):
 
 
 def read_rows(root, manifest, include_sources=False):
-    descriptor = manifest['tables'][TABLE]
+    descriptor = manifest['tables'].get(TABLE)
+    if (
+        not isinstance(descriptor, dict)
+        or type(descriptor.get('count')) is not int
+        or descriptor['count'] < 0
+        or not is_ledger_digest(descriptor.get('sha256'))
+    ):
+        raise ValueError('등록 원장 행 수 또는 해시 형식 오류')
     files = collect_ledger_file_hashes(manifest['tables'], manifest['actors'])
     rows = {}
     sources = {name: {} for name in (IMAGE_VERSION_TABLE, SPRITE_SHEET_TABLE, EFFECT_ASSET_TABLE)}

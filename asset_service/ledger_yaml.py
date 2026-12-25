@@ -2,6 +2,7 @@
 
 from hashlib import sha256
 import json
+import re
 from textwrap import indent
 import yaml
 
@@ -77,6 +78,10 @@ def read_verified_manifest(ledger_root):
     return manifest, raw
 
 
+def is_ledger_digest(value):
+    return isinstance(value, str) and re.fullmatch('[0-9a-f]{64}', value) is not None
+
+
 def collect_ledger_file_hashes(descriptors, actors):
     """공유 파일은 모든 소유자가 같은 해시를 선언해야 한다. 병합 전에 원본 선언끼리 대조한다."""
     originals = {}
@@ -89,7 +94,7 @@ def collect_ledger_file_hashes(descriptors, actors):
         if not isinstance(files, dict):
             raise ValueError('원장 파일 목록 형식 오류')
         for path, digest in files.items():
-            if not isinstance(digest, str):
+            if not is_ledger_digest(digest):
                 raise ValueError('원장 해시 형식 오류 ' + path)
             if path == LEDGER_MANIFEST_NAME or originals.setdefault(path, digest) != digest:
                 raise ValueError('원장 해시 충돌 ' + path)
