@@ -549,20 +549,24 @@ asyncio.run(verify_receipt_result())'''
 
     def test_retirement_removes_placements_but_preserves_image(current_test_case):
         current_map_document={'managementId':'map.city.test','data':{'rows':['aa'], 'objects':[
-            {'id':'grass-one','kind':'billboard','position':{'column':0,'row':0},'textureKey':'test-grass'}]}}
+            {'id':'grass-one','kind':'billboard','position':{'column':0,'row':0},'textureKey':'test-grass'},
+            {'id':'grass-two','kind':'billboard','position':{'column':1,'row':0},'textureKey':'test-grass'}]}}
         with current_test_case.open_asset_test_client() as current_api_client:
             current_seed_response=current_api_client.post('/internal/v1/content/seed/maps',json={
                 'documents':{'city_layouts/test.yaml':current_map_document},'buildingProperties':{}})
             current_test_case.assertEqual(current_seed_response.status_code,200,current_seed_response.text)
             current_preview_response=current_api_client.post('/internal/v1/content/retirement-preview',json={'assetId':'test-grass','expectedRevision':1})
             current_test_case.assertEqual(current_preview_response.status_code,200,current_preview_response.text)
-            current_test_case.assertEqual(current_preview_response.json()['maps'][0]['removed'],1)
+            current_test_case.assertEqual(current_preview_response.json()['maps'][0]['removed'],2)
             current_retirement_payload={'assetId':'test-grass','expectedRevision':1,
                 'expectedGeneration':current_preview_response.json()['expectedGeneration'],'requestId':'retire-grass'}
             current_test_case.assertEqual(current_api_client.post('/internal/v1/content/retirement',json=current_retirement_payload | {'expectedGeneration':0}).status_code,409)
             current_saved_response=current_api_client.post('/internal/v1/content/retirement',json=current_retirement_payload)
             current_test_case.assertEqual(current_saved_response.status_code,200,current_saved_response.text)
             current_test_case.assertEqual(current_api_client.post('/internal/v1/content/retirement',json=current_retirement_payload).json(),current_saved_response.json())
+            changed_request = dict(current_retirement_payload, expectedRevision=2)
+            conflict = current_api_client.post('/internal/v1/content/retirement', json=changed_request)
+            current_test_case.assertEqual(conflict.status_code, 409)
             current_test_case.assertEqual(current_api_client.get('/internal/v1/content/map-document',params={'path':'city_layouts/test.yaml'}).json()['data']['objects'],[])
             current_test_case.assertTrue(current_api_client.get('/internal/v1/content/billboards/test-grass').json()['retired'])
             current_test_case.assertEqual(current_api_client.get('/internal/v1/content/images/'+'a'*64).status_code,200)
