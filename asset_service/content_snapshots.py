@@ -94,7 +94,7 @@ def read_content_snapshot_payload(current_database_connection, current_generatio
     return current_snapshot_payload
 
 
-def expire_previous_snapshot_runs(connection):
+def expire_previous_snapshot_runs(connection, *, conflict_message='파일 스냅샷이 이미 실행 중입니다.'):
     """세대 행 잠금 안에서 만료된 실행을 정리하고 유효한 실행이 있으면 새 출력을 막는다."""
     connection.execute(
         """UPDATE content.snapshot_runs SET state=%s,
@@ -105,7 +105,7 @@ def expire_previous_snapshot_runs(connection):
     if connection.execute(
         'SELECT 1 FROM content.snapshot_runs WHERE state=%s', (RUNNING_SNAPSHOT_STATE,)
     ).fetchone():
-        raise ContentRevisionConflict('파일 스냅샷이 이미 실행 중입니다.')
+        raise ContentRevisionConflict(conflict_message)
 
 
 def reserve_snapshot_generation(connection, replay):

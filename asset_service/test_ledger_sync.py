@@ -125,6 +125,27 @@ class LedgerStartupSyncTests(unittest.TestCase):
         with current_test_case.assertRaisesRegex(ContentRevisionConflict, '출력 작업'):
             current_test_case.execute_startup_sync()
 
+    def test_expired_export_recovery_follows_startup_transaction(self):
+        from asset_service.content_snapshots import begin_content_snapshot_export
+
+        baseline = self.execute_startup_sync()
+        with self.open_runtime_connection() as connection:
+            run = begin_content_snapshot_export(connection, True)
+            connection.execute(
+                "UPDATE content.snapshot_runs SET lease_expires_at=now()-interval '1 second' WHERE run_id=%s",
+                (run['runId'],),
+            )
+        query = 'SELECT state FROM content.snapshot_runs WHERE run_id=%s'
+        with self.open_runtime_connection() as connection:
+            synchronize_ledger_bundle(connection, self.current_seed_bundle, lambda: None)
+            connection.rollback()
+            self.assertEqual(connection.execute(query, (run['runId'],)).fetchone()['state'], 'running')
+        result = self.execute_startup_sync()
+        self.assertEqual(result['generation'], baseline['generation'])
+        self.assertEqual(result['changes'], [])
+        with self.open_runtime_connection() as connection:
+            self.assertEqual(connection.execute(query, (run['runId'],)).fetchone()['state'], 'failed')
+
     def test_building_adjustment_query_export_and_seed(current_test_case):
         from asset_service.content_runtime_documents import read_shared_property_document
         from asset_service.content_snapshots import begin_content_snapshot_export

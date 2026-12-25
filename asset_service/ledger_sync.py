@@ -20,6 +20,7 @@ from asset_service.content_map_documents import (
     insert_map_document_records,
     read_map_document_records,
 )
+from asset_service.content_snapshots import expire_previous_snapshot_runs
 from asset_service.ledger_source import AssetLedgerSource
 from asset_service.content_building_properties import validate_building_property_values
 
@@ -159,12 +160,10 @@ def lock_synchronization_generation(current_database_connection):
     ).fetchone()
     if current_generation_record is None:
         raise ValueError('콘텐츠 스키마 초기화가 필요합니다.')
-    if current_database_connection.execute(
-        "SELECT 1 FROM content.snapshot_runs WHERE state='running'"
-    ).fetchone():
-        raise ContentRevisionConflict(
-            '원장 출력 작업이 남아 있습니다. 완료 또는 실패 복구 후 다시 실행하세요.'
-        )
+    expire_previous_snapshot_runs(
+        current_database_connection,
+        conflict_message='원장 출력 작업이 남아 있습니다. 완료 또는 실패 복구 후 다시 실행하세요.',
+    )
     if not current_database_connection.execute(
         "SELECT 1 FROM information_schema.columns WHERE table_schema='content' AND table_name='building_properties' AND column_name='display_adjustments'"
     ).fetchone():
