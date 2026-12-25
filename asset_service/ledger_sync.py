@@ -13,7 +13,7 @@ from database.migrate import ASSET_STAGE_VARIABLE, ASSET_LOCAL_STAGE
 from asset_service.local_asset_paths import SPRITE_DELIVERY_PATH
 from asset_service.connection import open_asset_service_connection
 from asset_service.content_asset_contracts import BILLBOARD_PROPERTY_COLUMN_NAMES, BillboardPropertyValues
-from asset_service.content_asset_store import ContentRevisionConflict
+from asset_service.edit_receipts import ContentRevisionConflict, insert_change_receipt
 from asset_service.content_effect_assets import (
     hash_effect_asset_document,
     index_effect_records,
@@ -429,19 +429,14 @@ def synchronize_ledger_bundle(current_database_connection, current_seed_bundle, 
             'UPDATE content.generations SET current_generation=%s,snapshot_generation=%s WHERE singleton=true',
             (current_next_generation, current_next_generation),
         )
-        current_database_connection.execute(
-            """INSERT INTO content.change_receipts
-            (request_id,request_sha256,content_generation,changed_by,before_values,after_values,response_values)
-            VALUES(%s,%s,%s,%s,%s,%s,%s)""",
-            (
-                LEDGER_RECEIPT_PREFIX + str(uuid4()),
-                current_response_values['sha256'],
-                current_next_generation,
-                LEDGER_STARTUP_EDITOR,
-                Jsonb({'generation': current_generation_record['current_generation']}),
-                Jsonb(current_response_values),
-                Jsonb(current_response_values),
-            ),
+        insert_change_receipt(
+            current_database_connection,
+            request_id=LEDGER_RECEIPT_PREFIX + str(uuid4()),
+            request_hash=current_response_values['sha256'],
+            editor=LEDGER_STARTUP_EDITOR,
+            before={'generation': current_generation_record['current_generation']},
+            after=current_response_values,
+            response=current_response_values,
         )
     return current_response_values
 

@@ -1,6 +1,6 @@
 """최초 적재의 세대 잠금과 재시도 영수증을 호출자의 트랜잭션 안에서 관리한다."""
 
-from psycopg.types.json import Jsonb
+from asset_service.edit_receipts import insert_change_receipt
 
 BILLBOARD_SEED_ID = 'billboard-initial-seed'
 MAP_SEED_ID = 'map-initial-seed'
@@ -32,9 +32,12 @@ def record_seed_result(connection, seed_id: str, bundle_hash: str, response: dic
         'UPDATE content.generations SET current_generation=%s WHERE singleton=true',
         (generation,),
     )
-    connection.execute(
-        """INSERT INTO content.change_receipts
-        (request_id,request_sha256,content_generation,changed_by,before_values,after_values,response_values)
-        VALUES(%s,%s,%s,%s,%s,%s,%s)""",
-        (seed_id, bundle_hash, generation, INITIAL_SEED_EDITOR, Jsonb({}), Jsonb(response), Jsonb(response)),
+    insert_change_receipt(
+        connection,
+        request_id=seed_id,
+        request_hash=bundle_hash,
+        editor=INITIAL_SEED_EDITOR,
+        before={},
+        after=response,
+        response=response,
     )

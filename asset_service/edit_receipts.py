@@ -91,13 +91,28 @@ def record_asset_edit(
         'UPDATE content.generations SET current_generation=%s WHERE singleton=true',
         (edit.next_generation,),
     )
+    insert_change_receipt(
+        connection,
+        request_id=edit.request_id,
+        request_hash=edit.request_hash,
+        editor=editor,
+        before=before,
+        after=after,
+        response=response,
+    )
+
+
+def insert_change_receipt(
+    connection, *, request_id: str, request_hash: str, editor: str, before: dict, after: dict, response: dict
+) -> None:
+    """호출자가 같은 트랜잭션에서 갱신한 세대를 응답과 함께 기록한다."""
     connection.execute(
         'INSERT INTO content.change_receipts(request_id,request_sha256,content_generation,'
         'changed_by,before_values,after_values,response_values) VALUES(%s,%s,%s,%s,%s,%s,%s)',
         (
-            edit.request_id,
-            edit.request_hash,
-            edit.next_generation,
+            request_id,
+            request_hash,
+            response['generation'],
             editor,
             Jsonb(before),
             Jsonb(after),
