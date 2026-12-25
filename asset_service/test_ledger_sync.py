@@ -187,6 +187,50 @@ class LedgerStartupSyncTests(unittest.TestCase):
         current_test_case.assertEqual(current_test_case.current_database_connection.execute('SELECT count(*) FROM content.billboard_assets').fetchone()[0], 0)
         current_test_case.assertEqual(current_test_case.current_database_connection.execute('SELECT current_generation FROM content.generations').fetchone()[0], current_initial_generation)
 
+    def test_final_verification_failure_rolls_back_combined_changes_before_retry(self):
+        initial = self.execute_startup_sync()
+        before = self.read_committed_sync_state()
+        candidate = deepcopy(self.current_seed_bundle)
+        candidate['billboards']['assets'][0]['properties']['anchorY'] = 0.5
+        candidate['maps']['documents']['city_layouts/index.yaml']['data']['cities'] = ['new-city']
+        candidate['maps']['buildingProperties']['test-building']['anchorX'] = 0.6
+        candidate['effects'][0]['name'] = '수정 효과'
+
+        def reject_changed_source():
+            raise ValueError('최종 원장 검증 실패')
+
+        with self.assertRaisesRegex(ValueError, '최종 원장 검증 실패'):
+            with self.open_runtime_connection() as connection:
+                synchronize_ledger_bundle(connection, candidate, reject_changed_source)
+        self.assertEqual(self.read_committed_sync_state(), before)
+
+        retried = self.execute_startup_sync(candidate)
+        self.assertEqual(retried['generation'], initial['generation'] + 1)
+        self.assertCountEqual(retried['changes'], [
+            'billboard:test-grass', 'map:city_layouts/index.yaml',
+            'building:test-building', 'effect:test-effect',
+        ])
+        committed = self.read_committed_sync_state()
+        self.assertEqual(committed['receipt_count'], before['receipt_count'] + 1)
+        repeated = self.execute_startup_sync(candidate)
+        self.assertEqual(repeated['changes'], [])
+        self.assertEqual(repeated['generation'], retried['generation'])
+        self.assertEqual(self.read_committed_sync_state(), committed)
+
+    def read_committed_sync_state(self):
+        """별도 연결에서 단일 행으로 구성한 각 검증 대상과 접수 건수를 읽는다."""
+        with self.current_database_connection.cursor(row_factory=dict_row) as cursor:
+            cursor.execute("""
+                SELECT (SELECT to_jsonb(g) FROM content.generations g) AS generation,
+                       (SELECT to_jsonb(a) FROM content.billboard_assets a) AS billboard,
+                       (SELECT to_jsonb(p) FROM content.billboard_properties p) AS properties,
+                       (SELECT to_jsonb(m) FROM content.map_documents m) AS map_document,
+                       (SELECT to_jsonb(b) FROM content.building_properties b) AS building,
+                       (SELECT to_jsonb(e) FROM content.effect_assets e) AS effect,
+                       (SELECT count(*) FROM content.change_receipts) AS receipt_count
+            """)
+            return cursor.fetchone()
+
     def test_removal_retires_and_readdition_advances_revision(current_test_case):
         current_test_case.execute_startup_sync()
         current_modified_bundle = deepcopy(current_test_case.current_seed_bundle)
