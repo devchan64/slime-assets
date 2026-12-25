@@ -13,10 +13,13 @@ LOCK_LEDGER_STATE_QUERY = 'SELECT singleton FROM content.ledger_sync_state WHERE
 READ_MAP_IDENTIFIERS_QUERY = 'SELECT document_path, management_id FROM content.map_documents'
 
 
-def reference_tables(connection):
+def reference_tables(connection, *, read_rows=None):
+    """발행 시 같은 스냅샷을 재사용하고 맵은 소유자 판정에 필요한 두 열만 조회한다."""
     current_asset_tables = {current_table_name: {} for current_table_name in PUBLIC_TABLE_LAYOUTS}
     for current_table_name in REGISTRATION_REFERENCE_TABLES:
-        current_asset_tables[current_table_name] = read_public_table(connection, current_table_name)
+        current_asset_tables[current_table_name] = (
+            read_public_table(connection, current_table_name) if read_rows is None else read_rows(current_table_name)
+        )
     current_asset_tables[MAP_DOCUMENT_TABLE] = {
         (current_map_row['document_path'],): [current_map_row['document_path'], current_map_row['management_id']]
         for current_map_row in connection.execute(READ_MAP_IDENTIFIERS_QUERY)

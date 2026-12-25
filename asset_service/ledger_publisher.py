@@ -4,7 +4,11 @@ from contextlib import contextmanager
 import ctypes
 from copy import deepcopy
 from database.migrate import ASSET_STAGE_VARIABLE, ASSET_DEVELOPMENT_STAGE
-from asset_service.local_asset_paths import LEDGER_LOCK_DIRECTORY, PUBLICATION_TRANSITION_FILE, TABLE_EXPORT_LOCK
+from asset_service.local_asset_paths import (
+    LEDGER_LOCK_DIRECTORY,
+    PUBLICATION_TRANSITION_FILE,
+    TABLE_EXPORT_LOCK,
+)
 from asset_service.registrations import (
     TABLE,
     attach_sections,
@@ -221,26 +225,42 @@ def matches_publication_transition(current_transition_path, published_manifest_h
     return recorded_hash_pair == [published_manifest_hash, current_manifest_hash]
 
 
+def publication_table_reader(connection):
+    """한 발행 트랜잭션에서만 읽기 전용 행을 공유한다. 다음 발행은 새 스냅샷을 사용한다."""
+    tables = {}
+
+    def read_rows(name):
+        if name not in tables:
+            tables[name] = read_public_table(connection, name)
+        return tables[name]
+
+    return read_rows
+
+
 def prepare_publication_files(
     current_database_connection,
     current_repository_root,
     current_ledger_root,
     previous_table_descriptors,
     current_dirty_tables,
+    *,
+    read_rows=None,
 ):
+    if read_rows is None:
+        read_rows = publication_table_reader(current_database_connection)
     if not previous_table_descriptors:
         current_dirty_tables = set(PUBLIC_TABLE_LAYOUTS)
     updated_table_descriptors, updated_file_bytes = build_changed_files(
         previous_table_descriptors,
         current_dirty_tables,
-        lambda name: read_public_table(current_database_connection, name),
+        read_rows,
     )
-    registrations = read_public_table(current_database_connection, TABLE)
+    registrations = read_rows(TABLE)
     if TABLE in current_dirty_tables and registrations:
         from asset_service.registration_store import reference_tables
         from asset_service.registrations import expand_entries, split_entries
 
-        references = reference_tables(current_database_connection)
+        references = reference_tables(current_database_connection, read_rows=read_rows)
         if split_entries(expand_entries(registrations, references), references) != registrations:
             raise ValueError('등록 정보 소유자 또는 참조 불일치')
         from asset_service.registration_integrity import verify_registration_sources
@@ -254,7 +274,7 @@ def prepare_publication_files(
         from asset_service.table_ledger import IMMUTABLE_TABLE_NAMES
 
         current_source_tables = {
-            current_table_name: read_public_table(current_database_connection, current_table_name)
+            current_table_name: read_rows(current_table_name)
             for current_table_name in IMMUTABLE_TABLE_NAMES
             | {EFFECT_ASSET_TABLE, SPRITE_BINDING_TABLE, TABLE}
         }
@@ -301,12 +321,14 @@ def export_committed_tables(current_connection_factory, current_repository_root)
                     current_transition_path, current_sync_record['published_hash'], previous_manifest_hash
                 ):
                     raise LedgerPublicationConflict('Git 원장이 변경되었습니다. DB와 병합한 뒤 출력하세요.')
+            read_rows = publication_table_reader(current_database_connection)
             updated_table_descriptors, updated_file_bytes = prepare_publication_files(
                 current_database_connection,
                 current_repository_root,
                 current_ledger_root,
                 previous_table_descriptors,
                 current_dirty_tables,
+                read_rows=read_rows,
             )
             updated_manifest_hash = hash_ledger_bytes(build_ledger_manifest(updated_table_descriptors))
             if dev_ledger_enabled():
@@ -315,10 +337,7 @@ def export_committed_tables(current_connection_factory, current_repository_root)
 
                 store_dev_base(
                     current_database_connection,
-                    {
-                        name: read_public_table(current_database_connection, name)
-                        for name in PUBLIC_TABLE_LAYOUTS
-                    },
+                    {name: read_rows(name) for name in PUBLIC_TABLE_LAYOUTS},
                     updated_manifest_hash,
                 )
             publish_table_files(

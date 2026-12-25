@@ -475,3 +475,16 @@ edit.write_text(sys.stdin.read())
             current_test_case.assertEqual(read_map_palette_catalog(current_database_connection)['palettes'], [])
             current_test_case.assertIsNone(current_database_connection.execute(
                 'SELECT 1 FROM content.map_documents WHERE document_path=%s', (current_document_path,)).fetchone())
+
+    def test_publication_reuses_rows_only_within_one_snapshot(self):
+        from asset_service.table_ledger import read_public_table
+
+        with patch('asset_service.ledger_publisher.read_public_table', wraps=read_public_table) as read_rows:
+            for name in ('tree', 'stone'):
+                with self.open_runtime_connection() as connection:
+                    connection.execute('INSERT INTO content.asset_types VALUES (%s, %s)', (name, name))
+                self.assertTrue(self.export_pending_changes())
+                tables = [call.args[1] for call in read_rows.call_args_list]
+                self.assertIn('asset_types', tables)
+                self.assertEqual(len(tables), len(set(tables)), tables)
+                read_rows.reset_mock()
