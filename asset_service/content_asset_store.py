@@ -1,8 +1,10 @@
 """DB 커밋과 세대 갱신을 공유하는 빌보드 저장소."""
 
+from dataclasses import dataclass
 import hashlib
 import json
 from psycopg import sql
+from asset_service.content_asset_seed import ContentImageSeed
 from asset_service.content_map_store import validate_billboard_battlefields
 from asset_service.edit_receipts import (
     ContentRevisionConflict,
@@ -140,17 +142,20 @@ def lock_active_billboard(current_database_connection, current_asset_identifier,
     return current_asset_record
 
 
-def save_billboard_property_values(
-    current_database_connection,
-    current_asset_identifier,
-    current_request_values,
-    current_editor_identifier,
-    current_image_values=None,
-):
-    """호출자의 트랜잭션 안에서 저장하며 파일 스냅샷은 기다리지 않는다."""
-    current_save_request = BillboardSaveRequest.model_validate(current_request_values)
-    from asset_service.content_asset_seed import ContentImageSeed
+@dataclass(frozen=True, kw_only=True)
+class PreparedBillboardEdit:
+    validated_save_request: BillboardSaveRequest
+    validated_image_record: ContentImageSeed | None
+    image_receipt_values: dict | None
+    omitted_gradient_fields: set[str]
+    original_request_hash: str
 
+
+def prepare_billboard_edit(
+    current_asset_identifier, current_request_values, current_editor_identifier, current_image_values
+) -> PreparedBillboardEdit:
+    """같은 검증 결과를 요청 해시와 실제 저장에 쓰고, 생략된 속성은 DB 값으로 유지한다."""
+    current_save_request = BillboardSaveRequest.model_validate(current_request_values)
     current_image_record = (
         ContentImageSeed.model_validate(current_image_values) if current_image_values is not None else None
     )
@@ -165,10 +170,31 @@ def save_billboard_property_values(
         current_image_values_for_receipt,
         current_missing_fields,
     )
+    return PreparedBillboardEdit(
+        validated_save_request=current_save_request,
+        validated_image_record=current_image_record,
+        image_receipt_values=current_image_values_for_receipt,
+        omitted_gradient_fields=current_missing_fields,
+        original_request_hash=current_request_hash,
+    )
+
+
+def save_billboard_property_values(
+    current_database_connection,
+    current_asset_identifier,
+    current_request_values,
+    current_editor_identifier,
+    current_image_values=None,
+):
+    """호출자의 트랜잭션 안에서 저장하며 파일 스냅샷은 기다리지 않는다."""
+    prepared_billboard_edit = prepare_billboard_edit(
+        current_asset_identifier, current_request_values, current_editor_identifier, current_image_values
+    )
+    current_save_request = prepared_billboard_edit.validated_save_request
     locked_asset_edit = lock_asset_edit(
         current_database_connection,
         current_save_request.requestId,
-        current_request_hash,
+        prepared_billboard_edit.original_request_hash,
         conflict_message='동일 요청 ID에 다른 입력을 사용할 수 없습니다.',
     )
     if locked_asset_edit.previous_response is not None:
@@ -176,12 +202,14 @@ def save_billboard_property_values(
     current_asset_record = lock_active_billboard(
         current_database_connection, current_asset_identifier, current_save_request.expectedRevision
     )
-    if current_image_record is not None:
+    if prepared_billboard_edit.validated_image_record is not None:
         replace_billboard_image(
-            current_database_connection, current_asset_identifier, current_asset_record, current_image_record
+            current_database_connection, current_asset_identifier, current_asset_record,
+            prepared_billboard_edit.validated_image_record,
         )
     current_before_values, current_after_values = update_billboard_properties(
-        current_database_connection, current_asset_identifier, current_save_request, current_missing_fields
+        current_database_connection, current_asset_identifier, current_save_request,
+        prepared_billboard_edit.omitted_gradient_fields,
     )
     if any(
         current_before_values[current_property_name] != current_after_values[current_property_name]
@@ -201,8 +229,8 @@ def save_billboard_property_values(
         'properties': current_after_values,
         'snapshot': PENDING_SNAPSHOT_STATE,
     }
-    if current_image_record is not None:
-        current_response_values['image'] = current_image_values_for_receipt
+    if prepared_billboard_edit.validated_image_record is not None:
+        current_response_values['image'] = prepared_billboard_edit.image_receipt_values
     record_asset_edit(
         current_database_connection,
         locked_asset_edit,
@@ -213,7 +241,11 @@ def save_billboard_property_values(
             'imageId': current_asset_record['image_id'],
             'imageVersion': current_asset_record['image_version'],
         },
-        after={'asset': current_asset_identifier, 'properties': current_after_values, 'image': current_image_values_for_receipt},
+        after={
+            'asset': current_asset_identifier,
+            'properties': current_after_values,
+            'image': prepared_billboard_edit.image_receipt_values,
+        },
         response=current_response_values,
     )
     return current_response_values

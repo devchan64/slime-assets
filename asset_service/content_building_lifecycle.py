@@ -88,6 +88,43 @@ def ensure_building_is_unused(current_database_connection, current_asset_identif
         raise ValueError('사용 중인 건물은 삭제할 수 없습니다: ' + ', '.join(current_usage_records))
 
 
+def register_locked_building(
+    current_database_connection, current_asset_identifier, current_building_record, current_property_values
+) -> dict:
+    """세대 잠금 안에서 건물과 빌보드의 ID 충돌을 확인하고 등록 후 영수증 값을 반환한다."""
+    if current_building_record is not None:
+        raise ValueError('이미 등록된 건물입니다.')
+    if current_database_connection.execute(
+        'SELECT 1 FROM content.billboard_assets WHERE asset_id=%s', (current_asset_identifier,)
+    ).fetchone():
+        raise ValueError('이미 빌보드에 사용 중인 ID입니다.')
+    current_database_connection.execute(
+        'INSERT INTO content.building_properties (asset_id,anchor_x,anchor_y,display_adjustments) VALUES (%s,%s,%s,%s)',
+        (
+            current_asset_identifier,
+            current_property_values['anchorX'],
+            current_property_values['anchorY'],
+            Jsonb({}),
+        ),
+    )
+    return {'asset': current_asset_identifier, 'properties': current_property_values}
+
+
+def retire_locked_building(current_database_connection, current_asset_identifier, current_building_record) -> dict:
+    """사용 중인 건물은 유지한다. 폐기한 경우 영수증에 남길 이전 속성을 반환한다."""
+    if current_building_record is None:
+        raise ValueError('등록되지 않은 건물입니다.')
+    ensure_building_is_unused(current_database_connection, current_asset_identifier)
+    current_before_values = {
+        'asset': current_asset_identifier,
+        'properties': decode_building_property_record(current_building_record),
+    }
+    current_database_connection.execute(
+        'DELETE FROM content.building_properties WHERE asset_id=%s', (current_asset_identifier,)
+    )
+    return current_before_values
+
+
 def change_asset_building_lifecycle(
     current_database_connection, current_asset_identifier, current_request_payload, current_action_name
 ):
@@ -111,35 +148,15 @@ def change_asset_building_lifecycle(
         'SELECT * FROM content.building_properties WHERE asset_id=%s FOR UPDATE', (current_asset_identifier,)
     ).fetchone()
     if current_action_name == REGISTER_BUILDING_ACTION:
-        if current_building_record is not None:
-            raise ValueError('이미 등록된 건물입니다.')
-        if current_database_connection.execute(
-            'SELECT 1 FROM content.billboard_assets WHERE asset_id=%s', (current_asset_identifier,)
-        ).fetchone():
-            raise ValueError('이미 빌보드에 사용 중인 ID입니다.')
-        current_database_connection.execute(
-            'INSERT INTO content.building_properties (asset_id,anchor_x,anchor_y,display_adjustments) VALUES (%s,%s,%s,%s)',
-            (
-                current_asset_identifier,
-                current_property_values['anchorX'],
-                current_property_values['anchorY'],
-                Jsonb({}),
-            ),
-        )
         current_before_values = {}
-        current_after_values = {'asset': current_asset_identifier, 'properties': current_property_values}
-    else:
-        if current_building_record is None:
-            raise ValueError('등록되지 않은 건물입니다.')
-        ensure_building_is_unused(current_database_connection, current_asset_identifier)
-        current_before_values = {
-            'asset': current_asset_identifier,
-            'properties': decode_building_property_record(current_building_record),
-        }
-        current_after_values = {}
-        current_database_connection.execute(
-            'DELETE FROM content.building_properties WHERE asset_id=%s', (current_asset_identifier,)
+        current_after_values = register_locked_building(
+            current_database_connection, current_asset_identifier, current_building_record, current_property_values
         )
+    else:
+        current_before_values = retire_locked_building(
+            current_database_connection, current_asset_identifier, current_building_record
+        )
+        current_after_values = {}
     current_result_record = {
         'saved': True,
         'asset': current_asset_identifier,

@@ -65,6 +65,31 @@ def verify_expected_properties(current_property_record, expected_property_values
     return previous_property_values
 
 
+def prepare_locked_anchor_change(
+    current_database_connection, current_asset_identifier: str, current_request_payload: dict
+) -> tuple[dict, dict]:
+    """검토한 필드는 현재 값과 대조하고, 편집 대상에서 빠진 표시 속성은 잠근 행에서 유지한다."""
+    current_property_record = current_database_connection.execute(
+        """SELECT anchor_x,anchor_y,display_adjustments,
+                  COALESCE((display_adjustments->>'displayWidthAdjustment')::integer,0) AS display_width_adjustment,
+                  COALESCE((display_adjustments->>'displayHeightAdjustment')::integer,0) AS display_height_adjustment
+           FROM content.building_properties WHERE asset_id=%s FOR UPDATE""",
+        (current_asset_identifier,),
+    ).fetchone()
+    if current_property_record is None:
+        raise ValueError('등록되지 않은 건물입니다.')
+    previous_property_values = verify_expected_properties(
+        current_property_record, current_request_payload['expected']
+    )
+    updated_property_values = {
+        **current_property_record.get('display_adjustments', {}),
+        'displayWidthAdjustment': current_property_record['display_width_adjustment'],
+        'displayHeightAdjustment': current_property_record['display_height_adjustment'],
+        **current_request_payload['properties'],
+    }
+    return previous_property_values, updated_property_values
+
+
 def save_building_anchor_values(
     current_database_connection, current_asset_identifier, current_request_payload
 ):
@@ -86,21 +111,9 @@ def save_building_anchor_values(
     locked_asset_edit.require_generation(
         current_request_payload['expectedGeneration'], '콘텐츠가 변경되었습니다. 새로고침하세요.'
     )
-    current_property_record = current_database_connection.execute(
-        "SELECT anchor_x,anchor_y,display_adjustments,COALESCE((display_adjustments->>'displayWidthAdjustment')::integer,0) AS display_width_adjustment,COALESCE((display_adjustments->>'displayHeightAdjustment')::integer,0) AS display_height_adjustment FROM content.building_properties WHERE asset_id=%s FOR UPDATE",
-        (current_asset_identifier,),
-    ).fetchone()
-    if current_property_record is None:
-        raise ValueError('등록되지 않은 건물입니다.')
-    previous_property_values = verify_expected_properties(
-        current_property_record, current_request_payload['expected']
+    previous_property_values, updated_property_values = prepare_locked_anchor_change(
+        current_database_connection, current_asset_identifier, current_request_payload
     )
-    updated_property_values = {
-        **current_property_record.get('display_adjustments', {}),
-        'displayWidthAdjustment': current_property_record['display_width_adjustment'],
-        'displayHeightAdjustment': current_property_record['display_height_adjustment'],
-        **current_request_payload['properties'],
-    }
     current_database_connection.execute(
         'UPDATE content.building_properties SET anchor_x=%s,anchor_y=%s,display_adjustments=%s WHERE asset_id=%s',
         (
