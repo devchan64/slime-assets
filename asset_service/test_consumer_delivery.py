@@ -70,6 +70,20 @@ class ConsumerDeliveryTests(TestCase):
                 with self.assertRaises(RuntimeError):
                     self.current_delivery_worker.synchronize_consumer_files()
 
+    def test_linked_receipt_cannot_confirm_or_trigger_delivery(self):
+        worker = self.current_delivery_worker
+        other = self.test_asset_root / 'other.yaml'
+        self.test_receipt_path.rename(other)
+        self.test_receipt_path.symlink_to(other)
+        status = dict(self.current_asset_status, generation=710, pending=False)
+        for previous in (None, 'previous'):
+            worker.delivery_worker_state['lastSuccessAt'] = previous
+            with patch.object(consumer_delivery, 'request_delivery_command', return_value=status) as request:
+                with self.assertRaisesRegex(ValueError, '링크'):
+                    worker.synchronize_consumer_files()
+                request.assert_called_once()
+        self.assertEqual(other.read_text(), 'generation: 710\n')
+
     def test_invalid_receipt_requires_verified_replacement(self):
         worker = self.current_delivery_worker
         worker.delivery_worker_state['lastSuccessAt'] = 'previous'

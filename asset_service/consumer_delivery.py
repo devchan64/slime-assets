@@ -11,6 +11,7 @@ from uuid import uuid4
 from asset_service.ledger_json import load_ledger_json
 from asset_service.local_asset_paths import DELIVERY_RECEIPT_PATH
 from asset_service.ledger_yaml import load_yaml
+from asset_service.table_ledger import resolve_ledger_path
 
 
 DELIVERY_GATEWAY_HOST = '127.0.0.1'
@@ -103,7 +104,7 @@ class ConsumerDeliveryWorker:
         self.management_gateway_port = int(os.environ.get(DELIVERY_GATEWAY_PORT_KEY, DELIVERY_DEFAULT_PORT))
         if not 1 <= self.management_gateway_port <= 65535:
             raise ValueError('ASSET_DELIVERY_GATEWAY_PORT는 1~65535 정수여야 합니다.')
-        self.delivery_receipt_path = asset_repository_root / DELIVERY_RECEIPT_PATH
+        self.asset_repository_root = asset_repository_root
         self.service_instance_id = str(uuid4())
         self.delivery_stop_event = Event()
         self.delivery_worker_thread = Thread(
@@ -133,10 +134,15 @@ class ConsumerDeliveryWorker:
         validate_delivery_target(current_asset_status, self.service_instance_id)
         return current_asset_status
 
+    @property
+    def delivery_receipt_path(self):
+        return resolve_ledger_path(self.asset_repository_root, DELIVERY_RECEIPT_PATH)
+
     def read_receipt_generation(self):
         """손상된 영수증은 전달 완료 증거가 될 수 없다. 접근 권한 오류는 호출자에게 전달한다."""
+        receipt_path = self.delivery_receipt_path
         try:
-            receipt_document = load_yaml(self.delivery_receipt_path.read_bytes())
+            receipt_document = load_yaml(receipt_path.read_bytes())
         except (FileNotFoundError, ValueError):
             return None
         if not isinstance(receipt_document, dict):
@@ -164,6 +170,8 @@ class ConsumerDeliveryWorker:
             return current_asset_status['generation']
         if self.delivery_stop_event.is_set():
             return None
+        # 최초 전달이나 미발행 세대는 영수증을 읽지 않고 동기화하므로 쓰기 대상도 확인한다.
+        resolve_ledger_path(self.asset_repository_root, DELIVERY_RECEIPT_PATH)
         self.delivery_worker_state = dict(self.delivery_worker_state, state=DELIVERY_SYNCING_STATE)
         current_delivery_result = request_delivery_command(
             self.management_gateway_port, DELIVERY_SYNC_COMMAND
