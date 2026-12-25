@@ -193,3 +193,25 @@ print('battlefield validation, save and automatic publication passed')'''
             saved = client.post('/internal/v1/content/seed/maps', json=payload)
             self.assertEqual(saved.status_code, 200, saved.text)
             self.assertEqual(client.post('/internal/v1/content/seed/maps', json=payload).json(), saved.json())
+
+    def test_retirement_preserves_battlefield_obstacle(self):
+        obstacle = dict(id='rock', kind='billboard', textureKey='test-grass', role='obstacle',
+                        blockedCells=[[2, 0]], position=dict(column=2, row=0))
+        data = dict(columns=4, rows=3, terrain=['ggbg', 'gggg', 'gggg'], obstacleLayout='explicit',
+                    allySpawns=[[0, 0], [1, 0], [0, 1], [1, 1]],
+                    enemySpawns=[[3, 2], [2, 2], [3, 1], [2, 1]], objects=[obstacle])
+        path = 'terrain/battlefields/example.yaml'
+        payload = dict(documents={path: dict(managementId='map.example', data=data)}, buildingProperties={})
+        with self.open_asset_test_client() as client:
+            seed = client.post('/internal/v1/content/seed/maps', json=payload)
+            self.assertEqual(seed.status_code, 200, seed.text)
+            request = dict(assetId='test-grass', expectedRevision=1)
+            preview = client.post('/internal/v1/content/retirement-preview', json=request)
+            request.update(requestId='keep-rock', expectedGeneration=seed.json()['generation'])
+            result = client.post('/internal/v1/content/retirement', json=request)
+            self.assertEqual(result.status_code, 422, result.text)
+            self.assertEqual(preview.status_code, 422, preview.text)
+            self.assertIn('장애물', result.json()['detail'])
+            saved = client.get('/internal/v1/content/map-document', params={'path': path}).json()
+            self.assertEqual(saved['data']['objects'], [obstacle])
+            self.assertFalse(client.get('/internal/v1/content/billboards/test-grass').json()['retired'])

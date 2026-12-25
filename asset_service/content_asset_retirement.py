@@ -3,6 +3,7 @@
 from pathlib import PurePosixPath
 from asset_service.asset_edit_contracts import PENDING_SNAPSHOT_STATE
 from asset_service.content_asset_queries import read_billboard_asset_record, read_content_generation_state
+from asset_service.content_map_documents import BATTLEFIELD_DOCUMENT_PREFIX, BATTLEFIELD_OBSTACLE_ROLE
 from asset_service.edit_receipts import ContentRevisionConflict, lock_generation_edit, record_asset_edit
 from asset_service.content_snapshots import hash_content_snapshot_payload
 
@@ -35,6 +36,15 @@ def preview_content_asset_retirement(
         raise ContentRevisionConflict('선택 이후 에셋이 변경되었습니다. 다시 선택하세요.')
     if current_asset_record['metadata'].get('metadataReferences'):
         raise ValueError('프레임 메타데이터가 있는 에셋은 별도 폐기 검수가 필요합니다.')
+    # 지형에 남는 차단 칸은 다른 장애물로 교체하거나 맵 편집에서 먼저 해제해야 한다.
+    obstacle = current_database_connection.execute(
+        """SELECT document_path FROM content.map_object_records
+           WHERE asset_id=%s AND starts_with(document_path, %s) AND object_metadata->>'role'=%s
+           ORDER BY document_path LIMIT 1""",
+        (current_asset_identifier, BATTLEFIELD_DOCUMENT_PREFIX, BATTLEFIELD_OBSTACLE_ROLE),
+    ).fetchone()
+    if obstacle:
+        raise ValueError(f"전투필드 장애물을 먼저 교체하거나 차단 칸을 해제하세요: {obstacle['document_path']}")
     return {
         'assetId': current_asset_identifier,
         'expectedRevision': current_expected_revision,
