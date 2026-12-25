@@ -42,6 +42,7 @@ from asset_service.table_ledger import (
 
 
 LEDGER_MANIFEST_PATH = ASSET_MANIFEST_PATH
+DEV_EXCLUDED_KEY = '_dev_excluded'
 PUBLICATION_TEMP_PREFIX = 'publish-'
 STAGED_TRANSITION_NAME = 'transition'
 RETRY_BASE = 'published'
@@ -342,8 +343,9 @@ def export_committed_tables(current_connection_factory, current_repository_root)
         with current_connection_factory() as current_database_connection:
             current_database_connection.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ')
             current_sync_record = current_database_connection.execute(
-                """SELECT published_hash, base_hashes ? '_dev_excluded' AS excluded
-                   FROM content.ledger_sync_state WHERE singleton FOR UPDATE"""
+                """SELECT published_hash, base_hashes ? %s AS excluded
+                   FROM content.ledger_sync_state WHERE singleton FOR UPDATE""",
+                (DEV_EXCLUDED_KEY,),
             ).fetchone()
             if current_sync_record.get('excluded'):
                 raise LedgerPublicationConflict('종료 시 제외한 원장에 미해결 변경이 있습니다.')

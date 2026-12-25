@@ -6,9 +6,9 @@ from asset_service.ledger_import import (
     LedgerMergeConflict, calculate_record_hashes, merge_table_records, snapshot_hashes,
 )
 from asset_service.ledger_publisher import (
-    build_changed_files, dev_ledger_enabled, ledger_file_hashes, publish_table_files,
+    DEV_EXCLUDED_KEY, build_changed_files, dev_ledger_enabled, ledger_file_hashes, publish_table_files,
 )
-from asset_service.map_ledger import map_owner_path
+from asset_service.map_ledger import MAP_DOCUMENTS_TABLE, map_owner_path
 from asset_service.registrations import TABLE, attach_sections
 from asset_service.table_ledger import (
     ACTOR_TABLE_NAMES, MAP_TABLE_NAMES, build_actor_files, encode_ledger_value,
@@ -19,10 +19,10 @@ def owner_index(tables):
     owners = {}
     if ACTOR_TABLE_NAMES <= tables.keys():
         build_actor_files(tables, owners=owners)
-    paths = {key[0] for key in tables.get('map_documents', {})}
+    map_document_paths = {map_document_key[0] for map_document_key in tables.get(MAP_DOCUMENTS_TABLE, {})}
     for name in MAP_TABLE_NAMES & tables.keys():
         for key in tables[name]:
-            owners[name, key] = map_owner_path(key[0], paths)
+            owners[name, key] = map_owner_path(key[0], map_document_paths)
     for key, row in tables.get(TABLE, {}).items():
         owners[TABLE, key] = row[2]
     return owners
@@ -82,7 +82,7 @@ def publish_partial(connection, root, lock_dir, descriptors, files, merged, outp
     if any(previous.get(path) != hashes.get(path) for path in excluded):
         raise LedgerMergeConflict('제외한 원장 파일의 변경을 거절합니다.')
     snapshot = snapshot_hashes(output, hashes[LEDGER_MANIFEST_NAME])
-    snapshot['_dev_excluded'] = excluded
+    snapshot[DEV_EXCLUDED_KEY] = excluded
     for name in output:
         for key in merged[name].keys() | output[name].keys():
             if merged[name].get(key) == output[name].get(key):

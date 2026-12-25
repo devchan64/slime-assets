@@ -21,7 +21,10 @@ from asset_service.content_map_documents import (
 from asset_service.terrain_bridges import bridge_deck_positions
 from asset_service.ledger_yaml import dump_yaml, load_yaml
 
-MAP_TABLE_NAMES = frozenset(('map_documents', 'map_grid_cells', 'map_object_records'))
+MAP_DOCUMENTS_TABLE = 'map_documents'
+MAP_GRID_CELLS_TABLE = 'map_grid_cells'
+MAP_OBJECT_RECORDS_TABLE = 'map_object_records'
+MAP_TABLE_NAMES = frozenset((MAP_DOCUMENTS_TABLE, MAP_GRID_CELLS_TABLE, MAP_OBJECT_RECORDS_TABLE))
 ENCOUNTER_DOCUMENT_PATH = 'battlefield_encounters.yaml'
 ENCOUNTER_FILE_PREFIX = 'maps/encounters/'
 MAP_FILE_SUFFIX = '.yaml'
@@ -70,12 +73,12 @@ def map_owner_path(current_document_path, current_document_paths):
 
 def assemble_map_documents(current_map_tables):
     current_map_documents = {}
-    current_grid_cells = current_map_tables['map_grid_cells']
+    current_grid_cells = current_map_tables[MAP_GRID_CELLS_TABLE]
     current_sorted_objects = defaultdict(list)
-    for current_object_row in current_map_tables['map_object_records'].values():
+    for current_object_row in current_map_tables[MAP_OBJECT_RECORDS_TABLE].values():
         current_sorted_objects[current_object_row[0]].append(current_object_row)
     current_cell_count = 0
-    for current_document_row in current_map_tables['map_documents'].values():
+    for current_document_row in current_map_tables[MAP_DOCUMENTS_TABLE].values():
         (
             current_document_path,
             current_management_id,
@@ -156,7 +159,7 @@ def split_map_tables(current_map_documents):
             current_document_path,
             {'managementId': current_management_id, 'data': current_document_record['data']},
         )
-        current_map_tables['map_documents'][(current_document_path,)] = [
+        current_map_tables[MAP_DOCUMENTS_TABLE][(current_document_path,)] = [
             current_document_path,
             current_management_id,
             current_revision_number,
@@ -171,9 +174,9 @@ def split_map_tables(current_map_documents):
                 current_tile_row,
                 current_tile_column,
             )
-            current_map_tables['map_grid_cells'][current_cell_key] = [*current_cell_key, current_cell_value]
+            current_map_tables[MAP_GRID_CELLS_TABLE][current_cell_key] = [*current_cell_key, current_cell_value]
         for current_object_row in current_object_rows:
-            current_map_tables['map_object_records'][current_document_path, current_object_row[0]] = [
+            current_map_tables[MAP_OBJECT_RECORDS_TABLE][current_document_path, current_object_row[0]] = [
                 current_document_path,
                 *current_object_row,
             ]

@@ -17,7 +17,15 @@ from asset_service.animation_projection import (
 from asset_service.registrations import (
     CATALOG, TABLE, read_rows, sheet_actor_id, split_file,
 )
-from asset_service.map_ledger import MAP_FILE_PATTERN, MAP_TABLE_NAMES, decode_map_files, encode_map_files
+from asset_service.map_ledger import (
+    MAP_DOCUMENTS_TABLE,
+    MAP_FILE_PATTERN,
+    MAP_GRID_CELLS_TABLE,
+    MAP_OBJECT_RECORDS_TABLE,
+    MAP_TABLE_NAMES,
+    decode_map_files,
+    encode_map_files,
+)
 from asset_service.ledger_yaml import (
     LEDGER_MANIFEST_NAME,
     LEDGER_SCHEMA_VERSION,
@@ -35,6 +43,11 @@ from asset_service.content_asset_contracts import BILLBOARD_PROPERTY_COLUMN_NAME
 from asset_service.content_map_documents import validate_public_map_path
 from asset_service.content_snapshots import PUBLIC_ASSET_METADATA_FIELDS
 
+LEGACY_MAP_DOCUMENTS_FILE = f'{MAP_DOCUMENTS_TABLE}.yaml'
+BUILDING_PROPERTIES_TABLE = 'building_properties'
+PALETTE_VERSIONS_TABLE = 'palette_versions'
+MAP_PALETTE_DOCUMENTS_TABLE = 'map_palette_documents'
+
 # 앞쪽 열이 기본키이고 테이블 순서는 부모 → 자식이다. 새 DB 열은 검토 전까지 공개하지 않는다.
 PUBLIC_TABLE_LAYOUTS = {
     TABLE: (2, 'management_id version owner_file document'),
@@ -45,16 +58,16 @@ PUBLIC_TABLE_LAYOUTS = {
         'asset_id asset_type display_name image_id image_version asset_revision retired metadata',
     ),
     'billboard_properties': (1, 'asset_id ' + ' '.join(BILLBOARD_PROPERTY_COLUMN_NAMES.values())),
-    'building_properties': (1, 'asset_id anchor_x anchor_y display_adjustments'),
+    BUILDING_PROPERTIES_TABLE: (1, 'asset_id anchor_x anchor_y display_adjustments'),
     EFFECT_ASSET_TABLE: REGISTRATION_SOURCE_LAYOUTS[EFFECT_ASSET_TABLE],
-    'map_documents': (
+    MAP_DOCUMENTS_TABLE: (
         1,
         'document_path management_id document_revision document_metadata grid_formats object_field_present',
     ),
-    'palette_versions': (2, 'palette_id palette_version document'),
-    'map_palette_documents': (1, 'document_path document'),
-    'map_grid_cells': (4, 'document_path grid_field tile_row tile_column cell_value'),
-    'map_object_records': (
+    PALETTE_VERSIONS_TABLE: (2, 'palette_id palette_version document'),
+    MAP_PALETTE_DOCUMENTS_TABLE: (1, 'document_path document'),
+    MAP_GRID_CELLS_TABLE: (4, 'document_path grid_field tile_row tile_column cell_value'),
+    MAP_OBJECT_RECORDS_TABLE: (
         2,
         'document_path object_id object_order asset_id tile_column tile_row object_metadata',
     ),
@@ -66,7 +79,7 @@ PUBLIC_TABLE_LAYOUTS = {
         'profile_id context action animation_id sheet_version clip_id playback_fps body_height scale_ratio fixed_frame_index',
     ),
 }
-PALETTE_LEDGER_TABLE_NAMES = frozenset(('palette_versions', 'map_palette_documents'))
+PALETTE_LEDGER_TABLE_NAMES = frozenset((PALETTE_VERSIONS_TABLE, MAP_PALETTE_DOCUMENTS_TABLE))
 ACTOR_TABLE_NAMES = frozenset(
     current_table_name
     for current_table_name in PUBLIC_TABLE_LAYOUTS
@@ -83,7 +96,7 @@ IMMUTABLE_TABLE_NAMES = {
     'sprite_clips',
     'sprite_clip_frames',
     'sprite_markers',
-    'palette_versions',
+    PALETTE_VERSIONS_TABLE,
 }
 PRIVATE_FIELD_PATTERN = re.compile(
     r'^(?:password|secret|token|api_?key|access_?token|changed_?by|editor_?email|internal_?prompt|draft|monster_?spawns?|mob_?spawns?|private|unpublished|credentials?|authorization|session_?id|player_?id|user_?id|account_?id|refresh_?token|private_?key|client_?secret|database_?url)$',
@@ -250,7 +263,7 @@ def build_map_files(current_map_tables):
     current_map_descriptors = describe_map_tables(current_map_tables)
     current_map_files = encode_map_files(current_map_tables)
     # 세 테이블이 물리 파일을 공유하므로 문서 항목에만 파일 해시를 기록한다.
-    current_map_descriptors['map_documents']['files'] = {
+    current_map_descriptors[MAP_DOCUMENTS_TABLE]['files'] = {
         current_file_name: hash_ledger_bytes(current_file_bytes)
         for current_file_name, current_file_bytes in current_map_files.items()
     }
@@ -258,7 +271,7 @@ def build_map_files(current_map_tables):
 
 
 def uses_map_files(current_table_descriptors):
-    return 'map_documents.yaml' not in current_table_descriptors['map_documents']['files']
+    return LEGACY_MAP_DOCUMENTS_FILE not in current_table_descriptors[MAP_DOCUMENTS_TABLE]['files']
 
 
 def load_map_tables(current_ledger_root, current_table_descriptors):
@@ -270,13 +283,13 @@ def load_map_tables(current_ledger_root, current_table_descriptors):
             for current_table_name in MAP_TABLE_NAMES
         }
     current_map_files = {}
-    current_file_hashes = current_table_descriptors['map_documents']['files']
+    current_file_hashes = current_table_descriptors[MAP_DOCUMENTS_TABLE]['files']
     for current_file_name, current_file_hash in current_file_hashes.items():
         current_file_bytes = read_verified_ledger_bytes(current_ledger_root, current_file_name, current_file_hash)
         current_map_files[current_file_name] = split_file(current_file_bytes)[0]
     current_map_tables = decode_map_files(current_map_files)
     current_map_descriptors = describe_map_tables(current_map_tables)
-    current_map_descriptors['map_documents']['files'] = current_file_hashes
+    current_map_descriptors[MAP_DOCUMENTS_TABLE]['files'] = current_file_hashes
     if any(
         current_map_descriptors[current_table_name] != current_table_descriptors[current_table_name]
         for current_table_name in MAP_TABLE_NAMES
@@ -405,7 +418,7 @@ def validate_manifest_tables(current_table_descriptors):
             expected_files = {
                 current_file_name
                 for current_file_name in descriptor['files']
-                if name == 'map_documents' and MAP_FILE_PATTERN.fullmatch(current_file_name)
+                if name == MAP_DOCUMENTS_TABLE and MAP_FILE_PATTERN.fullmatch(current_file_name)
             }
         if (
             set(descriptor['files']) != expected_files
@@ -436,7 +449,7 @@ def read_ledger_manifest(current_ledger_root):
         for current_file_name in current_table_descriptor['files']:
             if current_table_name == TABLE and CATALOG.fullmatch(current_file_name):
                 continue
-            if current_table_name == 'map_documents' and MAP_FILE_PATTERN.fullmatch(current_file_name):
+            if current_table_name == MAP_DOCUMENTS_TABLE and MAP_FILE_PATTERN.fullmatch(current_file_name):
                 continue
             if current_table_name in ACTOR_TABLE_NAMES and ACTOR_FILE_PATTERN.fullmatch(current_file_name):
                 continue
