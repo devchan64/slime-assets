@@ -143,3 +143,25 @@ class AnimationProjectionTests(TestCase):
         for raw in (animation_bytes(original), json.dumps(original).encode(), canonical_animation(original)):
             sheet = [*key, *key, 'assets/bird.animation.json', {}, sha256(raw).hexdigest(), 'b' * 64, 6, True]
             self.assertEqual(restore_animation(tables, sheet), raw)
+
+    def test_invalid_manifest_rejected_before_projection_files(self):
+        from asset_service.ledger_yaml import load_yaml
+
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.write_effect_ledger(root, 'assets/spark.animation.json')
+            path = root / 'manifest.yaml'
+            original = path.read_bytes()
+            for table, value in (
+                ('image_versions', None),
+                ('image_versions', {'files': {'missing.yaml': 'bad'}}),
+                ('effect_assets', {'files': {}}),
+                ('other', {'files': {'effect_assets.yaml': '0' * 64}}),
+            ):
+                manifest = load_yaml(original)
+                manifest.pop('generation')
+                manifest['tables'][table] = value
+                manifest['generation'] = sha256(canonical_animation(manifest)).hexdigest()
+                path.write_bytes(dump_yaml(manifest))
+                with self.subTest(table=table, value=value), self.assertRaises(ValueError):
+                    project_ledger(root)
