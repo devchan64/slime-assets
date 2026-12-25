@@ -21,6 +21,9 @@ from asset_service.table_ledger import (
 
 COMPANION_PROFILE_KIND = 'companion'
 RIGHT_FACING_DIRECTION = 'down_right'
+LEFT_FACING_DIRECTION = 'down_left'
+SPRITE_CLIP_DIRECTIONS = (RIGHT_FACING_DIRECTION, LEFT_FACING_DIRECTION, 'up_left', 'up_right')
+SPRITE_MARKER_TYPES = ('hit', 'hurtStart')
 FRAME_AXIS_FIELDS = (('x', 'width'), ('y', 'height'))
 MAXIMUM_SHEET_FPS = 1000
 MAXIMUM_FRAME_MILLISECONDS = 2147483647
@@ -95,17 +98,37 @@ def validate_sheet_structure(sheet_data):
     validate_sheet_records(sheet_data.get('markers', []), {'clipId', 'frameIndex', 'type'}, '마커')
 
 
+def index_sheet_clips(clips):
+    # 다음 클립은 뒤에 선언될 수 있으므로 전체 길이를 먼저 수집한다.
+    lengths = {}
+    action_directions = set()
+    for clip in clips:
+        clip_id = clip['clipId']
+        action = clip['action']
+        direction = clip['direction']
+        if not isinstance(clip_id, str) or clip_id in lengths:
+            raise ValueError('시트 클립 ID 오류')
+        if (
+            not isinstance(action, str)
+            or direction not in SPRITE_CLIP_DIRECTIONS
+            or type(clip['loop']) is not bool
+        ):
+            raise ValueError('클립 동작·방향·반복 설정 오류')
+        if (action, direction) in action_directions:
+            raise ValueError('클립 동작·방향 중복')
+        action_directions.add((action, direction))
+        lengths[clip_id] = len(clip['frames'])
+    return lengths
+
+
 def validate_sheet_playback(sheet_data):
     fps = sheet_data.get('fps')
     if fps is not None and (type(fps) is not int or not 1 <= fps <= MAXIMUM_SHEET_FPS):
         raise ValueError('시트 FPS는 1~1000 정수여야 합니다.')
-    # 다음 클립은 뒤에 선언될 수 있으므로 시트 전체에서 참조 대상을 먼저 모은다.
-    if any(not isinstance(frame.get('frameId'), str) for frame in sheet_data['frames']):
+    if any(not isinstance(frame['frameId'], str) for frame in sheet_data['frames']):
         raise ValueError('시트 프레임 ID 오류')
-    if any(not isinstance(clip.get('clipId'), str) for clip in sheet_data['clips']):
-        raise ValueError('시트 클립 ID 오류')
     frame_ids = {frame['frameId'] for frame in sheet_data['frames']}
-    clip_lengths = {clip['clipId']: len(clip['frames']) for clip in sheet_data['clips']}
+    clip_lengths = index_sheet_clips(sheet_data['clips'])
     for clip in sheet_data['clips']:
         next_clip = clip['nextClipId']
         if next_clip is not None and (
@@ -119,7 +142,9 @@ def validate_sheet_playback(sheet_data):
             if type(duration) is not int or not 1 <= duration <= MAXIMUM_FRAME_MILLISECONDS:
                 raise ValueError('프레임 재생 시간은 양의 정수 밀리초여야 합니다.')
     for marker in sheet_data.get('markers', []):
-        index = marker.get('frameIndex')
+        if marker['type'] not in SPRITE_MARKER_TYPES:
+            raise ValueError('지원하지 않는 마커 종류')
+        index = marker['frameIndex']
         clip_id = marker.get('clipId')
         if (
             not isinstance(clip_id, str)

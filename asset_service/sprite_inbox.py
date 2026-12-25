@@ -8,7 +8,7 @@ from asset_service.local_asset_paths import LEDGER_LOCK_DIRECTORY, REGISTRATION_
 from asset_service.animation_projection import SHEET_EDIT_PREFIXES
 from asset_service.ledger_import import apply_table_changes, collect_source_hashes, LedgerMergeConflict
 from asset_service.sprite_ledger import (
-    COMPANION_PROFILE_KIND, RIGHT_FACING_DIRECTION, split_sprite_sheet, decimal_sprite_value,
+    COMPANION_PROFILE_KIND, LEFT_FACING_DIRECTION, RIGHT_FACING_DIRECTION, split_sprite_sheet, decimal_sprite_value,
 )
 from asset_service.table_ledger import (
     COMPANION_ID_PATTERN,
@@ -37,7 +37,6 @@ SPRITE_ASSET_PREFIX = 'assets/sprites/'
 SPRITE_BINDING_TABLE = 'sprite_action_bindings'
 PLAYER_PROFILE_KIND = 'player'
 MONSTER_PROFILE_KIND = 'monster'
-LEFT_FACING_DIRECTION = 'down_left'
 ADOPTED_SHEET_VERSION = 'main'
 BATTLE_ACTION_CONTEXT = 'battle'
 FIELD_ACTION_CONTEXT = 'field'

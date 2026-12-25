@@ -110,3 +110,23 @@ class SpriteLedgerTests(TestCase):
             with self.subTest(sheet=sheet), self.assertRaises(ValueError):
                 split_sprite_sheet(self.tables, sheet, self.entries)
         self.assertFalse(any(self.tables.values()))
+
+    def test_clip_and_marker_constraints_match_database(self):
+        for change in (
+            dict(clips=[dict(self.clip, loop=1)]),
+            dict(clips=[dict(self.clip, direction='side')]),
+            dict(clips=[dict(self.clip, action=None)]),
+            dict(clips=[self.clip, dict(self.clip, clipId='another')]),
+            dict(markers=[dict(clipId='idle', frameIndex=0, type='unknown')]),
+        ):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                split_sprite_sheet(self.tables, dict(self.sheet, **change), self.entries)
+        self.assertFalse(any(self.tables.values()))
+
+    def test_same_action_in_another_direction_is_allowed(self):
+        other = dict(self.clip, clipId='other', direction='down_left')
+        markers = [dict(clipId='other', frameIndex=0, type=kind) for kind in ('hit', 'hurtStart')]
+        split_sprite_sheet(
+            self.tables, dict(self.sheet, clips=[self.clip, other], markers=markers), self.entries
+        )
+        self.assertEqual(len(self.tables['sprite_markers']), 2)
