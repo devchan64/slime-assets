@@ -81,9 +81,11 @@ def update_entries(connection, previous, updated, *, root, previous_tables=None)
         raise ValueError('등록 정보 역변환 불일치')
 
     requested_registration_keys = set(map(registration_entry_key, requested_asset_entries))
+    # 요청에서 그대로 둔 항목은 다른 편집에서 삭제됐을 수 있다. 병합 후 남은 항목만 원본과 대조한다.
     requested_registration_rows = {
         current_registration_key: merged_registration_rows[current_registration_key]
         for current_registration_key in requested_registration_keys
+        if current_registration_key in merged_registration_rows
     }
     verify_registration_sources(root, requested_registration_rows, current_asset_tables, connection)
     apply_table_changes(connection, current_asset_tables, {**current_asset_tables, TABLE: merged_registration_rows})

@@ -58,3 +58,10 @@ class RegistrationEditTests(unittest.TestCase):
             with current_test_case.assertRaisesRegex(ValueError, '다른 편집'):
                 current_test_case.apply_registration_edit([conflicting_asset_entry, second_asset_entry],
                                                           [updated_asset_entry])
+
+    def test_unchanged_entry_deleted_elsewhere_stays_deleted(self):
+        first, second, _ = self.original_asset_entries
+        updated = dict(first, name='수정')
+        for current in ([first], [updated]):
+            with self.subTest(current=current):
+                self.assertEqual(self.apply_registration_edit(current, [updated, second]), [updated])
