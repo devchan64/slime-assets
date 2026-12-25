@@ -13,10 +13,19 @@ import psycopg
 ASSET_MIGRATION_ROOT = Path(__file__).parent / 'migrations'
 ASSET_DATABASE_LOCK = 734619205
 ASSET_LOCAL_STAGE = 'local'
-ASSET_STAGE_VARIABLE = 'ASSET_DB_STAGE'
+ASSET_DEVELOPMENT_STAGE = 'dev'
+ASSET_PRODUCTION_STAGE = 'prod'
+ASSET_SETTING_PREFIX = 'ASSET_DB_'
+ASSET_STAGE_VARIABLE = ASSET_SETTING_PREFIX + 'STAGE'
+ASSET_HOST_VARIABLE = ASSET_SETTING_PREFIX + 'HOST'
+ASSET_LOCAL_HOST = '127.0.0.1'
 ASSET_CONNECTION_SETTINGS = ('HOST', 'PORT', 'NAME', 'USER', 'PASSWORD_FILE')
-ASSET_LOOPBACK_HOSTS = ('127.0.0.1', '::1', 'localhost')
-ASSET_DATABASE_STAGES = (ASSET_LOCAL_STAGE, 'dev', 'prod')
+ASSET_LOOPBACK_HOSTS = (ASSET_LOCAL_HOST, '::1', 'localhost')
+ASSET_EDITOR_STAGES = (ASSET_LOCAL_STAGE, ASSET_DEVELOPMENT_STAGE)
+ASSET_DATABASE_STAGES = (*ASSET_EDITOR_STAGES, ASSET_PRODUCTION_STAGE)
+ASSET_DATABASE_NAMES = {stage: 'slime_assets_' + stage for stage in ASSET_DATABASE_STAGES}
+LOCAL_DATABASE_SSL_MODE = 'disable'
+REMOTE_DATABASE_SSL_MODE = 'verify-full'
 ASSET_CONNECTION_TIMEOUT = 5
 ASSET_SECRET_MAXIMUM_BYTES = 4096
 
@@ -35,11 +44,16 @@ def read_asset_configuration(current_environment_values):
         raise ValueError('ASSET_DB_STAGE는 local/dev/prod만 허용합니다.')
     current_connection_values = {}
     for current_setting_name in ASSET_CONNECTION_SETTINGS:
-        current_setting_value = current_environment_values.get('ASSET_DB_' + current_setting_name, '')
-        if not current_setting_value or current_setting_value != current_setting_value.strip():
-            raise ValueError('에셋 DB 설정 누락 또는 공백 오류: ASSET_DB_' + current_setting_name)
+        variable_name = ASSET_SETTING_PREFIX + current_setting_name
+        current_setting_value = current_environment_values.get(variable_name, '')
+        if (
+            not isinstance(current_setting_value, str)
+            or not current_setting_value
+            or current_setting_value != current_setting_value.strip()
+        ):
+            raise ValueError('에셋 DB 설정 누락 또는 공백 오류: ' + variable_name)
         current_connection_values[current_setting_name] = current_setting_value
-    if current_connection_values['NAME'] != 'slime_assets_' + current_stage_name:
+    if current_connection_values['NAME'] != ASSET_DATABASE_NAMES[current_stage_name]:
         raise ValueError('DB 이름은 slime_assets_<stage>여야 합니다. 기존 게임 DB는 사용할 수 없습니다.')
     current_port_value = current_connection_values['PORT']
     if (
@@ -54,7 +68,7 @@ def read_asset_configuration(current_environment_values):
     ):
         raise ValueError('local 에셋 DB는 루프백 호스트만 허용합니다.')
     current_connection_values['SSLMODE'] = (
-        'disable' if current_stage_name == ASSET_LOCAL_STAGE else 'verify-full'
+        LOCAL_DATABASE_SSL_MODE if current_stage_name == ASSET_LOCAL_STAGE else REMOTE_DATABASE_SSL_MODE
     )
     return current_connection_values
 
@@ -110,9 +124,7 @@ def apply_asset_migrations(current_database_connection, current_migration_root=A
         current_database_connection.execute("SET LOCAL statement_timeout = '5s'")
         current_database_connection.execute('SELECT pg_advisory_xact_lock(%s)', (ASSET_DATABASE_LOCK,))
         current_database_name = current_database_connection.execute('SELECT current_database()').fetchone()[0]
-        if current_database_name not in tuple(
-            'slime_assets_' + current_stage_name for current_stage_name in ASSET_DATABASE_STAGES
-        ):
+        if current_database_name not in ASSET_DATABASE_NAMES.values():
             raise ValueError('에셋 전용 DB 이름이 아닙니다.')
         current_foreign_schemas = current_database_connection.execute(
             "SELECT nspname FROM pg_namespace WHERE nspname IN ('game','identity')"

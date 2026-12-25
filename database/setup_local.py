@@ -11,6 +11,8 @@ import psycopg
 from psycopg import sql
 from database.migrate import (
     ASSET_STAGE_VARIABLE,
+    ASSET_DATABASE_NAMES,
+    ASSET_LOCAL_HOST,
     ASSET_LOCAL_STAGE,
     ASSET_CONNECTION_TIMEOUT,
     apply_asset_migrations,
@@ -20,9 +22,9 @@ from database.migrate import (
 from asset_service.connection import open_asset_service_connection, validate_asset_runtime_connection
 from asset_service.content_asset_queries import read_content_generation_state
 
-LOCAL_DATABASE_HOST = '127.0.0.1'
+LOCAL_DATABASE_HOST = ASSET_LOCAL_HOST
 LOCAL_DATABASE_PORT = 25432
-LOCAL_DATABASE_NAME = 'slime_assets_local'
+LOCAL_DATABASE_NAME = ASSET_DATABASE_NAMES[ASSET_LOCAL_STAGE]
 LOCAL_DATABASE_OWNER = 'asset_database_owner'
 RESERVED_DATABASE_ROLES = (LOCAL_DATABASE_OWNER, 'asset_content_writer', 'asset_content_reader')
 ASSET_REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
