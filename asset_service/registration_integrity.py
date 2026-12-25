@@ -3,35 +3,59 @@ from hashlib import file_digest, sha256
 
 from asset_service.animation_projection import effect_bytes, restore_animation
 from asset_service.image_dimensions import verify_image_dimensions
-from asset_service.registrations import expand_entries
+from asset_service.registrations import (
+    ANIMATION_DOCUMENT_SUFFIX, EFFECT_ASSET_TABLE, IMAGE_VERSION_TABLE, SPRITE_SHEET_TABLE,
+    expand_entries, is_retired_registration,
+)
 from asset_service.table_ledger import IMMUTABLE_TABLE_NAMES, read_public_table, resolve_ledger_path
+
+SHEET_RECONSTRUCTION_TABLES = IMMUTABLE_TABLE_NAMES - {SPRITE_SHEET_TABLE, IMAGE_VERSION_TABLE}
+
+
+def registration_source_tables(registration_database_connection, registration_table_rows, current_asset_tables):
+    """편집 요청에 시트가 있을 때만 같은 트랜잭션에서 복원에 필요한 나머지 표를 읽는다."""
+    if registration_database_connection is None or not any(
+        'sheet' in current_registration_row[3] for current_registration_row in registration_table_rows.values()
+    ):
+        return current_asset_tables
+    source_asset_tables = current_asset_tables.copy()
+    for current_table_name in SHEET_RECONSTRUCTION_TABLES:
+        source_asset_tables[current_table_name] = read_public_table(registration_database_connection, current_table_name)
+    return source_asset_tables
+
+
+def registration_source_digest(asset_repository_root, registered_asset_entry, registration_source_data, source_asset_tables):
+    """시트와 이펙트의 논리 JSON은 파일이 없어도 원장 데이터로 복원할 수 있다."""
+    if 'sheet' in registration_source_data:
+        sprite_sheet_key = tuple(registration_source_data['sheet'])
+        sprite_sheet_record = source_asset_tables[SPRITE_SHEET_TABLE][sprite_sheet_key]
+        return sha256(restore_animation(source_asset_tables, sprite_sheet_record)).hexdigest()
+    if 'effect' in registration_source_data:
+        effect_asset_key = (registration_source_data['effect'],)
+        effect_asset_record = source_asset_tables[EFFECT_ASSET_TABLE][effect_asset_key][1]
+        return sha256(effect_bytes(effect_asset_record['animationData'])).hexdigest()
+
+    registered_asset_path = registered_asset_entry['path']
+    if registered_asset_path.endswith(ANIMATION_DOCUMENT_SUFFIX):
+        raise ValueError('논리 애니메이션 참조 누락 ' + registered_asset_path)
+    source_file_path = resolve_ledger_path(asset_repository_root, registered_asset_path)
+    if not source_file_path.is_file():
+        raise ValueError('등록 원본 누락 ' + registered_asset_path)
+    with source_file_path.open('rb') as source_file_stream:
+        verify_image_dimensions(source_file_stream, registered_asset_entry)
+        return file_digest(source_file_stream, sha256).hexdigest()
 
 
 def verify_registration_sources(root, rows, tables, connection=None):
-    """편집 트랜잭션에서는 변경 행만, 발행 시에는 등록 테이블 전체를 검사한다."""
-    if connection is not None and any('sheet' in row[3] for row in rows.values()):
-        tables = dict(tables)
-        for name in IMMUTABLE_TABLE_NAMES - {'sprite_sheet_versions', 'image_versions'}:
-            tables[name] = read_public_table(connection, name)
-    for entry in expand_entries(rows, tables):
-        if entry['source'].get('lifecycle_status') == 'retired':
+    """편집 트랜잭션에서는 요청 행만, 발행 시에는 등록 테이블 전체를 검사한다."""
+    source_asset_tables = registration_source_tables(connection, rows, tables)
+    for registered_asset_entry in expand_entries(rows, source_asset_tables):
+        if is_retired_registration(registered_asset_entry):
             continue
-        path = entry['path']
-        data = rows[entry['managementId'], entry['version']][3]
-        if 'sheet' in data:
-            sheet = tables['sprite_sheet_versions'][tuple(data['sheet'])]
-            actual = sha256(restore_animation(tables, sheet)).hexdigest()
-        elif 'effect' in data:
-            effect = tables['effect_assets'][(data['effect'],)][1]
-            actual = sha256(effect_bytes(effect['animationData'])).hexdigest()
-        elif path.endswith('.animation.json'):
-            raise ValueError('논리 애니메이션 참조 누락 ' + path)
-        else:
-            source = resolve_ledger_path(root, path)
-            if not source.is_file():
-                raise ValueError('등록 원본 누락 ' + path)
-            with source.open('rb') as stream:
-                verify_image_dimensions(stream, entry)
-                actual = file_digest(stream, 'sha256').hexdigest()
-        if actual != entry['sha256']:
-            raise ValueError('등록 원본 SHA-256 불일치 ' + path)
+        current_registration_key = registered_asset_entry['managementId'], registered_asset_entry['version']
+        registration_source_data = rows[current_registration_key][3]
+        actual_source_digest = registration_source_digest(
+            root, registered_asset_entry, registration_source_data, source_asset_tables,
+        )
+        if actual_source_digest != registered_asset_entry['sha256']:
+            raise ValueError('등록 원본 SHA-256 불일치 ' + registered_asset_entry['path'])

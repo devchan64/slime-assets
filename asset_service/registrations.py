@@ -8,6 +8,15 @@ import re
 from asset_service.ledger_yaml import dump_yaml, load_yaml
 
 TABLE = 'asset_registrations'
+IMAGE_VERSION_TABLE = 'image_versions'
+SPRITE_SHEET_TABLE = 'sprite_sheet_versions'
+SPRITE_PROFILE_TABLE = 'sprite_profiles'
+EFFECT_ASSET_TABLE = 'effect_assets'
+MAP_DOCUMENT_TABLE = 'map_documents'
+RETIRED_REGISTRATION_STATUS = 'retired'
+IMAGE_WITH_DIMENSIONS = 'dimensions'
+ORIGINAL_IMAGE_REFERENCE = 'original'
+ANIMATION_DOCUMENT_SUFFIX = '.animation.json'
 CATALOG = re.compile(r'catalog/[a-z][a-z0-9_-]*\.yaml')
 SECTION = b'registrations:\n'
 REQUIRED = {'managementId', 'version', 'path', 'sha256', 'source'}
@@ -99,11 +108,15 @@ def validate_entries(entries, *, allow_legacy_story_paths=False):
     return entries
 
 
+def is_retired_registration(current_asset_entry):
+    return current_asset_entry['source'].get('lifecycle_status') == RETIRED_REGISTRATION_STATUS
+
+
 def validate_story_references(entries):
     """부분 편집 요청을 병합한 전체 등록에서 현행 참조의 대상과 원본을 대조한다."""
     active = {entry['path']: entry for entry in entries
               if EPISODE_ART.fullmatch(entry['managementId'])
-              and entry['source'].get('lifecycle_status') != 'retired'}
+              and not is_retired_registration(entry)}
     for entry in entries:
         if not EPISODE_ART.fullmatch(entry['managementId']) or 'canonical_path' not in entry['source']:
             continue
@@ -116,13 +129,13 @@ def validate_story_references(entries):
 def split_entries(entries, tables):
     from asset_service.map_ledger import map_owner_path
     from asset_service.table_ledger import reject_private_values
-    profiles = {row[0]: 'actors/' + row[1] + '-' + row[0] + '.yaml' for row in tables['sprite_profiles'].values()}
+    profiles = {row[0]: 'actors/' + row[1] + '-' + row[0] + '.yaml' for row in tables[SPRITE_PROFILE_TABLE].values()}
     if profiles.get('garam') == 'actors/player-garam.yaml':
         profiles['default'] = profiles['garam']
-    sheets = {(row[4], row[6]): row[:2] for row in tables['sprite_sheet_versions'].values()}
-    maps = {row[0]: row[1] for row in tables['map_documents'].values()}
+    sheets = {(row[4], row[6]): row[:2] for row in tables[SPRITE_SHEET_TABLE].values()}
+    maps = {row[0]: row[1] for row in tables[MAP_DOCUMENT_TABLE].values()}
     effects = defaultdict(list)
-    for effect_id, document in tables['effect_assets'].values():
+    for effect_id, document in tables[EFFECT_ASSET_TABLE].values():
         if 'animation' in document:
             effects[document['animation']].append(effect_id)
     rows = {}
@@ -153,7 +166,7 @@ def split_entries(entries, tables):
             if maps[path[12:]] != key[0]:
                 raise ValueError('맵 관리 ID 불일치 ' + path)
             owner = map_owner_path(path[12:], maps)
-        image = tables['image_versions'].get(image_history_key(key, entry['source']))
+        image = tables[IMAGE_VERSION_TABLE].get(image_history_key(key, entry['source']))
         if 'billboardImageVersion' in entry['source']:
             if (not image or path != 'assets/billboards/versions/' + entry['sha256'] + '.png'
                     or entry['source']['billboardImageVersion'] != 'source-sha256-' + entry['sha256']):
@@ -161,7 +174,7 @@ def split_entries(entries, tables):
         if image:
             if image[2:4] != [path, entry['sha256']] or ('width' in entry and image[4:6] != [entry['width'], entry['height']]):
                 raise ValueError('불변 이미지 등록 충돌 ' + path)
-            data['image'] = 'dimensions' if 'width' in data else 'original'
+            data['image'] = IMAGE_WITH_DIMENSIONS if 'width' in data else ORIGINAL_IMAGE_REFERENCE
             for field in ('path','sha256','width','height'):
                 data.pop(field, None)
         elif (path, entry['sha256']) in sheets:
@@ -173,7 +186,7 @@ def split_entries(entries, tables):
             previous = existing[3].get('effect') if existing else None
             data['effect'] = previous if previous in effects[path] else min(effects[path])
             del data['path'], data['sha256']
-        elif path.endswith('.animation.json') and entry['source'].get('lifecycle_status') != 'retired':
+        elif path.endswith(ANIMATION_DOCUMENT_SUFFIX) and not is_retired_registration(entry):
             raise ValueError('시트 또는 이펙트 참조 누락 ' + path)
         rows[key] = [*key, owner, data]
     return rows
@@ -201,15 +214,15 @@ def expand_entries(rows, tables):
     for key, (management_id, version, owner, attributes) in sorted(rows.items()):
         data = dict(attributes, managementId=management_id, version=version)
         if 'image' in data:
-            image = tables['image_versions'][image_history_key(key, data['source'])]
+            image = tables[IMAGE_VERSION_TABLE][image_history_key(key, data['source'])]
             data.update(path=image[2], sha256=image[3])
-            if data.pop('image') == 'dimensions':
+            if data.pop('image') == IMAGE_WITH_DIMENSIONS:
                 data.update(width=image[4], height=image[5])
         elif 'sheet' in data:
-            sheet = tables['sprite_sheet_versions'][tuple(data.pop('sheet'))]
+            sheet = tables[SPRITE_SHEET_TABLE][tuple(data.pop('sheet'))]
             data.update(path=sheet[4], sha256=sheet[6])
         elif 'effect' in data:
-            effect = tables['effect_assets'][(data.pop('effect'),)][1]
+            effect = tables[EFFECT_ASSET_TABLE][(data.pop('effect'),)][1]
             data.update(path=effect['animation'], sha256=sha256(effect_bytes(effect['animationData'])).hexdigest())
         order = ('managementId', 'version', 'path', 'name', 'width', 'height', 'sha256', 'source')
         entries.append({field:data[field] for field in (*order, *sorted(data.keys() - set(order))) if field in data})
@@ -236,7 +249,7 @@ def read_rows(root, manifest, include_sources=False):
     for table in manifest['tables'].values():
         files.update(table['files'])
     rows = {}
-    sources = {name: {} for name in ('image_versions', 'sprite_sheet_versions', 'effect_assets')}
+    sources = {name: {} for name in (IMAGE_VERSION_TABLE, SPRITE_SHEET_TABLE, EFFECT_ASSET_TABLE)}
     for name, digest in files.items():
         path = root / name
         if not path.resolve().is_relative_to(root.resolve()) or path.resolve() != path.absolute():
@@ -251,7 +264,7 @@ def read_rows(root, manifest, include_sources=False):
                 doc = {path.stem:doc}
             for table in sources.keys() & doc.keys():
                 for row in doc[table]['rows']:
-                    key = tuple(row[:1 if table == 'effect_assets' else 2])
+                    key = tuple(row[:1 if table == EFFECT_ASSET_TABLE else 2])
                     if key in sources[table]:
                         raise ValueError('에셋 참조 중복')
                     sources[table][key] = row
@@ -287,7 +300,7 @@ def read_catalog(repository, *, include_manifest_hash=False):
     if include_manifest_hash:
         # 조회에 사용한 매니페스트와 같은 세대의 불변 이미지 경로를 전달한다.
         return {'manifestHash': sha256(raw).hexdigest(), 'catalog': catalog,
-                'immutableImages': sorted({row[2] for row in sources['image_versions'].values()})}
+                'immutableImages': sorted({row[2] for row in sources[IMAGE_VERSION_TABLE].values()})}
     return catalog
 
 

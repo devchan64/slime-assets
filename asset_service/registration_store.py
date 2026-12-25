@@ -1,10 +1,12 @@
 """등록 정보의 정규화와 편집 충돌 검사를 한 트랜잭션에서 수행한다."""
-from asset_service.registrations import TABLE, expand_entries, split_entries, validate_entries
+from asset_service.registrations import (
+    EFFECT_ASSET_TABLE, IMAGE_VERSION_TABLE, MAP_DOCUMENT_TABLE, SPRITE_PROFILE_TABLE, SPRITE_SHEET_TABLE,
+    TABLE, expand_entries, split_entries, validate_entries,
+)
 from asset_service.table_ledger import PUBLIC_TABLE_LAYOUTS, read_public_table
 
 
-REGISTRATION_REFERENCE_TABLES = (TABLE, 'image_versions', 'sprite_sheet_versions', 'sprite_profiles', 'effect_assets')
-MAP_DOCUMENT_TABLE_NAME = 'map_documents'
+REGISTRATION_REFERENCE_TABLES = (TABLE, IMAGE_VERSION_TABLE, SPRITE_SHEET_TABLE, SPRITE_PROFILE_TABLE, EFFECT_ASSET_TABLE)
 LOCK_LEDGER_STATE_QUERY = 'SELECT singleton FROM content.ledger_sync_state WHERE singleton FOR UPDATE'
 READ_MAP_IDENTIFIERS_QUERY = 'SELECT document_path, management_id FROM content.map_documents'
 
@@ -13,7 +15,7 @@ def reference_tables(connection):
     current_asset_tables = {current_table_name: {} for current_table_name in PUBLIC_TABLE_LAYOUTS}
     for current_table_name in REGISTRATION_REFERENCE_TABLES:
         current_asset_tables[current_table_name] = read_public_table(connection, current_table_name)
-    current_asset_tables[MAP_DOCUMENT_TABLE_NAME] = {
+    current_asset_tables[MAP_DOCUMENT_TABLE] = {
         (current_map_row['document_path'],): [current_map_row['document_path'], current_map_row['management_id']]
         for current_map_row in connection.execute(READ_MAP_IDENTIFIERS_QUERY)
     }
