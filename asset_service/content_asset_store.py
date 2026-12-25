@@ -179,26 +179,19 @@ def prepare_billboard_edit(
     )
 
 
-def save_billboard_property_values(
-    current_database_connection,
-    current_asset_identifier,
-    current_request_values,
-    current_editor_identifier,
-    current_image_values=None,
-):
-    """호출자의 트랜잭션 안에서 저장하며 파일 스냅샷은 기다리지 않는다."""
-    prepared_billboard_edit = prepare_billboard_edit(
-        current_asset_identifier, current_request_values, current_editor_identifier, current_image_values
-    )
+@dataclass(frozen=True, kw_only=True)
+class AppliedBillboardEdit:
+    previous_asset_record: dict
+    previous_property_values: dict
+    saved_property_values: dict
+    saved_asset_revision: int
+
+
+def apply_locked_billboard_edit(
+    current_database_connection, current_asset_identifier: str, prepared_billboard_edit: PreparedBillboardEdit
+) -> AppliedBillboardEdit:
+    """세대 잠금 안에서 이미지와 속성을 함께 바꾼다. 배치 검증 실패 시 호출자가 모두 롤백한다."""
     current_save_request = prepared_billboard_edit.validated_save_request
-    locked_asset_edit = lock_asset_edit(
-        current_database_connection,
-        current_save_request.requestId,
-        prepared_billboard_edit.original_request_hash,
-        conflict_message='동일 요청 ID에 다른 입력을 사용할 수 없습니다.',
-    )
-    if locked_asset_edit.previous_response is not None:
-        return locked_asset_edit.previous_response
     current_asset_record = lock_active_billboard(
         current_database_connection, current_asset_identifier, current_save_request.expectedRevision
     )
@@ -221,12 +214,43 @@ def save_billboard_property_values(
         'UPDATE content.billboard_assets SET asset_revision=%s WHERE asset_id=%s',
         (current_next_revision, current_asset_identifier),
     )
+    return AppliedBillboardEdit(
+        previous_asset_record=current_asset_record,
+        previous_property_values=current_before_values,
+        saved_property_values=current_after_values,
+        saved_asset_revision=current_next_revision,
+    )
+
+
+def save_billboard_property_values(
+    current_database_connection,
+    current_asset_identifier,
+    current_request_values,
+    current_editor_identifier,
+    current_image_values=None,
+) -> dict:
+    """같은 요청은 기존 응답을 반환한다. 최초 변경과 영수증은 호출자의 트랜잭션에서 함께 커밋한다."""
+    prepared_billboard_edit = prepare_billboard_edit(
+        current_asset_identifier, current_request_values, current_editor_identifier, current_image_values
+    )
+    current_save_request = prepared_billboard_edit.validated_save_request
+    locked_asset_edit = lock_asset_edit(
+        current_database_connection,
+        current_save_request.requestId,
+        prepared_billboard_edit.original_request_hash,
+        conflict_message='동일 요청 ID에 다른 입력을 사용할 수 없습니다.',
+    )
+    if locked_asset_edit.previous_response is not None:
+        return locked_asset_edit.previous_response
+    applied_billboard_edit = apply_locked_billboard_edit(
+        current_database_connection, current_asset_identifier, prepared_billboard_edit
+    )
     current_response_values = {
         'saved': True,
         'asset': current_asset_identifier,
-        'revision': current_next_revision,
+        'revision': applied_billboard_edit.saved_asset_revision,
         'generation': locked_asset_edit.next_generation,
-        'properties': current_after_values,
+        'properties': applied_billboard_edit.saved_property_values,
         'snapshot': PENDING_SNAPSHOT_STATE,
     }
     if prepared_billboard_edit.validated_image_record is not None:
@@ -237,13 +261,13 @@ def save_billboard_property_values(
         editor=current_editor_identifier,
         before={
             'asset': current_asset_identifier,
-            'properties': current_before_values,
-            'imageId': current_asset_record['image_id'],
-            'imageVersion': current_asset_record['image_version'],
+            'properties': applied_billboard_edit.previous_property_values,
+            'imageId': applied_billboard_edit.previous_asset_record['image_id'],
+            'imageVersion': applied_billboard_edit.previous_asset_record['image_version'],
         },
         after={
             'asset': current_asset_identifier,
-            'properties': current_after_values,
+            'properties': applied_billboard_edit.saved_property_values,
             'image': prepared_billboard_edit.image_receipt_values,
         },
         response=current_response_values,

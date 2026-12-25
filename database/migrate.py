@@ -117,52 +117,66 @@ def load_asset_migrations(current_migration_root):
     return current_migration_records
 
 
-def apply_asset_migrations(current_database_connection, current_migration_root=ASSET_MIGRATION_ROOT):
+def prepare_migration_history(current_database_connection) -> dict[str, str]:
+    """마이그레이션 잠금 안에서 전용 DB인지 확인한다. 이력 없는 기존 스키마는 인수하지 않는다."""
+    current_database_name = current_database_connection.execute('SELECT current_database()').fetchone()[0]
+    if current_database_name not in ASSET_DATABASE_NAMES.values():
+        raise ValueError('에셋 전용 DB 이름이 아닙니다.')
+    current_foreign_schemas = current_database_connection.execute(
+        "SELECT nspname FROM pg_namespace WHERE nspname IN ('game','identity')"
+    ).fetchall()
+    if current_foreign_schemas:
+        raise ValueError('게임·Identity 스키마가 있는 DB에는 적용할 수 없습니다.')
+    current_tracking_exists = current_database_connection.execute(
+        "SELECT to_regclass('asset_admin.schema_migrations')"
+    ).fetchone()[0]
+    if (
+        not current_tracking_exists
+        and current_database_connection.execute("SELECT to_regnamespace('content')").fetchone()[0]
+    ):
+        raise ValueError('관리 이력이 없는 기존 content 스키마는 자동 인수하지 않습니다.')
+    current_database_connection.execute('CREATE SCHEMA IF NOT EXISTS asset_admin')
+    current_database_connection.execute('REVOKE ALL ON SCHEMA asset_admin FROM PUBLIC')
+    current_database_connection.execute("""CREATE TABLE IF NOT EXISTS asset_admin.schema_migrations (
+        migration_name text PRIMARY KEY, migration_sha256 text NOT NULL,
+        applied_at timestamptz NOT NULL DEFAULT now())""")
+    current_applied_records = dict(
+        current_database_connection.execute(
+            'SELECT migration_name,migration_sha256 FROM asset_admin.schema_migrations'
+        ).fetchall()
+    )
+    return current_applied_records
+
+
+def verify_migration_history(
+    current_applied_records: dict[str, str], current_migration_records: list[tuple[str, str, str]]
+) -> None:
+    """적용 이력은 배포 SQL의 처음부터 누락 없이 이어져야 하며 각 해시가 일치해야 한다."""
+    current_expected_records = {
+        current_record_values[0]: current_record_values[1]
+        for current_record_values in current_migration_records
+    }
+    if any(
+        current_expected_records.get(current_record_name) != current_record_hash
+        for current_record_name, current_record_hash in current_applied_records.items()
+    ):
+        raise ValueError('적용된 마이그레이션의 해시 불일치 또는 알 수 없는 버전입니다.')
+    if sorted(current_applied_records) != [
+        current_record_values[0]
+        for current_record_values in current_migration_records[: len(current_applied_records)]
+    ]:
+        raise ValueError('적용된 마이그레이션 이력에 중간 누락이 있습니다.')
+
+
+def apply_asset_migrations(current_database_connection, current_migration_root=ASSET_MIGRATION_ROOT) -> None:
+    """검증과 신규 SQL, 이력 쓰기를 하나의 트랜잭션에서 수행한다. 실패 시 전체를 되돌린다."""
     current_migration_records = load_asset_migrations(current_migration_root)
     with current_database_connection.transaction():
         current_database_connection.execute("SET LOCAL lock_timeout = '5s'")
         current_database_connection.execute("SET LOCAL statement_timeout = '5s'")
         current_database_connection.execute('SELECT pg_advisory_xact_lock(%s)', (ASSET_DATABASE_LOCK,))
-        current_database_name = current_database_connection.execute('SELECT current_database()').fetchone()[0]
-        if current_database_name not in ASSET_DATABASE_NAMES.values():
-            raise ValueError('에셋 전용 DB 이름이 아닙니다.')
-        current_foreign_schemas = current_database_connection.execute(
-            "SELECT nspname FROM pg_namespace WHERE nspname IN ('game','identity')"
-        ).fetchall()
-        if current_foreign_schemas:
-            raise ValueError('게임·Identity 스키마가 있는 DB에는 적용할 수 없습니다.')
-        current_tracking_exists = current_database_connection.execute(
-            "SELECT to_regclass('asset_admin.schema_migrations')"
-        ).fetchone()[0]
-        if (
-            not current_tracking_exists
-            and current_database_connection.execute("SELECT to_regnamespace('content')").fetchone()[0]
-        ):
-            raise ValueError('관리 이력이 없는 기존 content 스키마는 자동 인수하지 않습니다.')
-        current_database_connection.execute('CREATE SCHEMA IF NOT EXISTS asset_admin')
-        current_database_connection.execute('REVOKE ALL ON SCHEMA asset_admin FROM PUBLIC')
-        current_database_connection.execute("""CREATE TABLE IF NOT EXISTS asset_admin.schema_migrations (
-            migration_name text PRIMARY KEY, migration_sha256 text NOT NULL,
-            applied_at timestamptz NOT NULL DEFAULT now())""")
-        current_applied_records = dict(
-            current_database_connection.execute(
-                'SELECT migration_name,migration_sha256 FROM asset_admin.schema_migrations'
-            ).fetchall()
-        )
-        current_expected_records = {
-            current_record_values[0]: current_record_values[1]
-            for current_record_values in current_migration_records
-        }
-        if any(
-            current_expected_records.get(current_record_name) != current_record_hash
-            for current_record_name, current_record_hash in current_applied_records.items()
-        ):
-            raise ValueError('적용된 마이그레이션의 해시 불일치 또는 알 수 없는 버전입니다.')
-        if sorted(current_applied_records) != [
-            current_record_values[0]
-            for current_record_values in current_migration_records[: len(current_applied_records)]
-        ]:
-            raise ValueError('적용된 마이그레이션 이력에 중간 누락이 있습니다.')
+        current_applied_records = prepare_migration_history(current_database_connection)
+        verify_migration_history(current_applied_records, current_migration_records)
         for (
             current_migration_name,
             current_migration_hash,

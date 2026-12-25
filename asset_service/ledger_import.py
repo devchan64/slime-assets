@@ -1110,6 +1110,30 @@ def apply_import_changes(
     return AppliedImportChanges(changed_table_names, pending_table_names, current_merge_result.excluded_file_names)
 
 
+def publish_unconflicted_files(
+    current_database_connection,
+    resolved_repository_root: Path,
+    ledger_lock_directory: Path,
+    current_import_source: LedgerImportSource,
+    current_merge_result: LedgerMergeResult,
+    current_merge_base: LedgerMergeBase,
+) -> None:
+    """dev 종료 잠금을 유지한다. 제외된 파일의 기준 해시는 다음 병합에 필요하므로 보존한다."""
+    from asset_service.dev_ledger_shutdown import publish_partial
+
+    publish_partial(
+        connection=current_database_connection,
+        root=resolved_repository_root,
+        lock_dir=ledger_lock_directory,
+        descriptors=current_import_source.descriptors,
+        files=current_import_source.tables,
+        merged=current_merge_result.merged_database_tables,
+        output=current_merge_result.publication_file_tables,
+        excluded=current_merge_result.excluded_file_names,
+        base=current_merge_base.previous_row_hashes,
+    )
+
+
 def import_committed_ledger(
     current_connection_factory,
     current_repository_root,
@@ -1154,18 +1178,9 @@ def import_committed_ledger(
             current_import_source, current_merge_result, allow_worktree_files=allow_worktree,
         )
         if applied_import_changes.excluded_file_names:
-            from asset_service.dev_ledger_shutdown import publish_partial
-
-            publish_partial(
-                current_database_connection,
-                resolved_repository_root,
-                ledger_lock_directory,
-                current_import_source.descriptors,
-                current_import_source.tables,
-                current_merge_result.merged_database_tables,
-                current_merge_result.publication_file_tables,
-                current_merge_result.excluded_file_names,
-                current_merge_base.previous_row_hashes,
+            publish_unconflicted_files(
+                current_database_connection, resolved_repository_root, ledger_lock_directory,
+                current_import_source, current_merge_result, current_merge_base,
             )
             return PartialLedgerPublication(
                 excluded=applied_import_changes.excluded_file_names,
