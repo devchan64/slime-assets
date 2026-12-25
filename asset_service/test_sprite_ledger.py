@@ -1,0 +1,49 @@
+"""시트 분해 단계에서 DB 제약과 실패 시 호출자의 행 상태를 확인한다."""
+
+from unittest import TestCase
+
+from asset_service.sprite_ledger import split_sprite_sheet
+from asset_service.table_ledger import PUBLIC_TABLE_LAYOUTS
+
+
+class SpriteLedgerTests(TestCase):
+    def setUp(self):
+        self.tables = {name: {} for name in PUBLIC_TABLE_LAYOUTS}
+        self.entries = (
+            dict(managementId='image', version='main', path='assets/a.png', sha256='a' * 64),
+            dict(path='assets/a.animation.json', sha256='b' * 64),
+            {},
+        )
+        self.rect = dict(x=0, y=0, width=4, height=4)
+        self.frame = dict(frameId='a', rect=self.rect, anchor=dict(x=2, y=3))
+        self.step = dict(frameId='a', durationMs=167)
+        self.clip = dict(
+            clipId='idle',
+            action='idle',
+            direction='down_right',
+            loop=True,
+            nextClipId=None,
+            frames=[self.step],
+        )
+        self.sheet = dict(
+            animationId='actor.idle',
+            version='main',
+            sheet=dict(width=4, height=4),
+            frames=[self.frame],
+            clips=[self.clip],
+        )
+
+    def test_invalid_frame_geometry(self):
+        for change in (dict(x=-1), dict(width=0), dict(height=-1), dict(y=False), dict(width=3.5), dict(x=1)):
+            frame = dict(self.frame, rect={**self.rect, **change})
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, '프레임'):
+                split_sprite_sheet(self.tables, dict(self.sheet, frames=[frame]), self.entries)
+
+    def test_invalid_playback_time(self):
+        for value in (0, -1, True, 2.5):
+            clip = dict(self.clip, frames=[dict(self.step, durationMs=value)])
+            with self.subTest(duration=value), self.assertRaisesRegex(ValueError, '재생 시간'):
+                split_sprite_sheet(self.tables, dict(self.sheet, clips=[clip]), self.entries)
+        for fps in (0, 1001, True):
+            with self.subTest(fps=fps), self.assertRaisesRegex(ValueError, 'FPS'):
+                split_sprite_sheet(self.tables, dict(self.sheet, fps=fps), self.entries)
