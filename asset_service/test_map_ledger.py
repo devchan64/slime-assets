@@ -3,7 +3,7 @@ from copy import deepcopy
 from unittest import TestCase
 
 from asset_service.map_ledger import (
-    assemble_map_documents, decode_map_files, encode_map_files, split_map_tables,
+    validate_map_references, assemble_map_documents, decode_map_files, encode_map_files, split_map_tables,
 )
 
 
@@ -31,6 +31,14 @@ def build_map_fixture():
 
 
 class MapLedgerTests(TestCase):
+    def test_reject_non_text_index_keys(self):
+        for group, identifier in (('maps', 1), (2, 'lake')):
+            with self.subTest(group=group, identifier=identifier):
+                documents = build_map_fixture()
+                documents['terrain/index.yaml']['data']['includes'] = {group: {identifier: 'maps/lake.yaml'}}
+                with self.assertRaisesRegex(ValueError, '인덱스'):
+                    validate_map_references(documents)
+
     def test_map_owner_round_trip(self):
         current_map_documents = build_map_fixture()
         current_map_tables = split_map_tables(current_map_documents)
