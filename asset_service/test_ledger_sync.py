@@ -200,6 +200,83 @@ class LedgerStartupSyncTests(unittest.TestCase):
         current_test_case.execute_startup_sync()
         current_test_case.assertEqual(current_test_case.current_database_connection.execute('SELECT asset_revision FROM content.billboard_assets').fetchone()[0], 3)
 
+    def test_startup_retirement_preserves_unused_bound_palette_entry(self):
+        from psycopg.types.json import Jsonb
+        from asset_service.map_palettes import encode_map_palette_document
+        from asset_service.palette_store import verify_published_palette_documents
+
+        current_map_path = 'city_layouts/garden.yaml'
+        current_map_document = dict(
+            managementId='map.garden', data=dict(terrainRows=['g'], rows=1, columns=1)
+        )
+        current_map_documents = self.current_seed_bundle['maps']['documents']
+        current_map_documents[current_map_path] = current_map_document
+        current_map_documents['field_tiles/codes.yaml'] = dict(managementId='map.codes', data={'g': 'grass'})
+        current_initial_result = self.execute_startup_sync()
+        current_tile_binding = dict(id='land', version=1)
+        current_plant_binding = dict(id='plants', version=1)
+        current_edit_document = encode_map_palette_document(
+            current_map_document,
+            'city',
+            {'g': 'grass'},
+            {('terrain', 'grass'): ('land', current_tile_binding, 'grass')},
+        )
+        current_edit_document['bindings']['plants'] = current_plant_binding
+        with self.open_runtime_connection() as current_database_connection:
+            for current_palette_version in (
+                dict(
+                    **current_tile_binding,
+                    kind='tile',
+                    entries=dict(grass=dict(layer='terrain', terrainId='grass')),
+                ),
+                dict(
+                    **current_plant_binding,
+                    kind='billboard',
+                    entries=dict(grass=dict(textureKey='test-grass')),
+                ),
+            ):
+                current_database_connection.execute(
+                    'INSERT INTO content.palette_versions VALUES (%s, 1, %s)',
+                    (current_palette_version['id'], Jsonb(current_palette_version)),
+                )
+            current_database_connection.execute(
+                'INSERT INTO content.map_palette_documents VALUES (%s, %s)',
+                (current_map_path, Jsonb(current_edit_document)),
+            )
+            verify_published_palette_documents(current_database_connection)
+
+        self.current_seed_bundle['billboards']['assets'] = []
+        current_map_documents['city_layouts/index.yaml']['data']['cities'] = ['garden']
+        with self.assertRaisesRegex(ValueError, current_map_path):
+            self.execute_startup_sync()
+        with self.open_runtime_connection() as current_database_connection:
+            from asset_service.content_map_documents import read_map_document_records
+
+            current_asset_record = current_database_connection.execute(
+                'SELECT retired,asset_revision FROM content.billboard_assets'
+            ).fetchone()
+            self.assertEqual(current_asset_record, dict(retired=False, asset_revision=1))
+            current_saved_index = read_map_document_records(
+                current_database_connection, 'city_layouts/index.yaml'
+            )
+            self.assertEqual(current_saved_index['data']['cities'], [])
+            self.assertEqual(
+                current_database_connection.execute(
+                    'SELECT count(*) AS total FROM content.change_receipts'
+                ).fetchone()['total'],
+                1,
+            )
+            verify_published_palette_documents(current_database_connection)
+            del current_edit_document['bindings']['plants']
+            current_database_connection.execute(
+                'UPDATE content.map_palette_documents SET document=%s WHERE document_path=%s',
+                (Jsonb(current_edit_document), current_map_path),
+            )
+        current_retry_result = self.execute_startup_sync()
+        self.assertIn('retire:test-grass', current_retry_result['changes'])
+        self.assertEqual(current_retry_result['generation'], current_initial_result['generation'] + 1)
+        self.assertEqual(self.execute_startup_sync()['changes'], [])
+
     def test_referenced_removal_and_running_export_rejected(current_test_case):
         current_test_case.current_seed_bundle['maps']['documents']['city_layouts/index.yaml']['data']['objects'] = [
             {'id': 'placed-grass', 'kind': 'billboard', 'textureKey': 'test-grass', 'position': {'column': 0, 'row': 0}}]

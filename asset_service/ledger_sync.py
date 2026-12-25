@@ -13,6 +13,7 @@ from database.migrate import ASSET_STAGE_VARIABLE, ASSET_LOCAL_STAGE
 from asset_service.local_asset_paths import SPRITE_DELIVERY_PATH
 from asset_service.connection import open_asset_service_connection
 from asset_service.content_asset_contracts import BILLBOARD_PROPERTY_COLUMN_NAMES, BillboardPropertyValues
+from asset_service.content_asset_retirement import check_billboard_palette_bindings
 from asset_service.edit_receipts import ContentRevisionConflict, insert_change_receipt
 from asset_service.content_effect_assets import (
     hash_effect_asset_document,
@@ -323,6 +324,8 @@ def retire_unlisted_billboards(current_database_connection, current_billboard_bu
                 raise ContentRevisionConflict(
                     '원장에서 제거한 빌보드가 맵에서 사용 중입니다: ' + current_asset_identifier
                 )
+            # 실제 배치가 없어도 연결된 팔레트 버전은 모든 빌보드 항목을 검증한다.
+            check_billboard_palette_bindings(current_database_connection, current_asset_identifier)
             current_database_connection.execute(
                 'UPDATE content.billboard_assets SET retired=true,asset_revision=asset_revision+1 WHERE asset_id=%s',
                 (current_asset_identifier,),
