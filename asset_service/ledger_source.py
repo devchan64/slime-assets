@@ -7,7 +7,7 @@ from pathlib import Path
 
 from asset_service.asset_edit_contracts import REGISTERED_ASSET_PREFIX
 from asset_service.ledger_yaml import LEDGER_DIRECTORY, ASSET_MANIFEST_PATH, LedgerLoader, load_yaml
-from asset_service.registrations import EFFECT_SPRITE_PREFIX, EFFECT_LEDGER_PATH
+from asset_service.registrations import EFFECT_SPRITE_PREFIX, EFFECT_LEDGER_PATH, MAP_ASSET_PREFIX
 from asset_service.content_asset_seed import BillboardSeedBundle
 from asset_service.content_map_documents import (
     SHARED_PROPERTY_DOCUMENT,
@@ -20,6 +20,9 @@ LedgerUniqueLoader = LedgerLoader
 
 
 BILLBOARD_ROOT = 'assets/billboards/'
+BILLBOARD_INDEX_PATH = BILLBOARD_ROOT + 'catalog.yaml'
+SHARED_PROPERTIES_PATH = MAP_ASSET_PREFIX + SHARED_PROPERTY_DOCUMENT
+MAP_FILE_GLOB = '*.yaml'
 BILLBOARD_PARTITION_TEMPLATE = 'catalogs/{category}.yaml'
 BILLBOARD_IMAGE_FIELDS = ('path', 'sha256', 'width', 'height')
 EFFECT_CATEGORY = 'effects'
@@ -100,12 +103,12 @@ class AssetLedgerSource:
 
         current_ledger_source.read_ledger_bytes(ASSET_MANIFEST_PATH)
         current_registry_document = read_catalog(current_ledger_source.current_repository_root)
-        current_ledger_root = current_ledger_source.current_repository_root / 'ledger'
+        current_ledger_root = current_ledger_source.current_repository_root / LEDGER_DIRECTORY
         current_ledger_descriptors = read_ledger_manifest(current_ledger_root)
         for current_ledger_file in {
             name for descriptor in current_ledger_descriptors.values() for name in descriptor['files']
         }:
-            current_ledger_source.read_ledger_bytes('ledger/' + current_ledger_file)
+            current_ledger_source.read_ledger_bytes(f'{LEDGER_DIRECTORY}/{current_ledger_file}')
         current_actor_tables = load_actor_tables(current_ledger_root, current_ledger_descriptors)
         if (
             set(current_registry_document) != {'schema_version', 'assets'}
@@ -113,24 +116,10 @@ class AssetLedgerSource:
             or not isinstance(current_registry_document['assets'], list)
         ):
             raise ValueError('에셋 등록부 필드·버전·자료형 오류')
-        current_registry_records = {}
-        for current_registry_record in current_registry_document['assets']:
-            current_required_fields = {'managementId', 'version', 'path', 'sha256', 'source'}
-            if (
-                not isinstance(current_registry_record, dict)
-                or not current_required_fields <= current_registry_record.keys()
-                or set(current_registry_record)
-                - current_required_fields
-                - {'frontend_path', 'name', 'width', 'height', 'license'}
-            ):
-                raise ValueError('에셋 등록 항목 필수 필드 누락 또는 알 수 없는 필드')
-            current_registry_key = (
-                current_registry_record['managementId'],
-                current_registry_record['version'],
-            )
-            if current_registry_key in current_registry_records:
-                raise ValueError('등록부 이미지 ID·버전 중복')
-            current_registry_records[current_registry_key] = current_registry_record
+        # read_catalog가 등록 필드와 ID·버전 중복을 검사한 뒤 반환한다.
+        current_registry_records = {
+            (entry['managementId'], entry['version']): entry for entry in current_registry_document['assets']
+        }
         current_sprite_tables = {
             name: list(current_actor_tables[name].values()) for name in sorted(ACTOR_TABLE_NAMES)
         }
@@ -242,10 +231,11 @@ class AssetLedgerSource:
         current_map_paths = {
             current_ledger_source.current_repository_root / current_relative_path
             for current_relative_path in current_ledger_source.current_tracked_paths
-            if current_relative_path.startswith('assets/maps/') and current_relative_path.endswith('.yaml')
+            if current_relative_path.startswith(MAP_ASSET_PREFIX)
+            and Path(current_relative_path).match(MAP_FILE_GLOB)
         }
         current_map_paths.update(
-            (current_ledger_source.current_repository_root / 'assets/maps').rglob('*.yaml')
+            (current_ledger_source.current_repository_root / MAP_ASSET_PREFIX).rglob(MAP_FILE_GLOB)
         )
         for current_document_path in sorted(current_map_paths):
             if current_document_path.name == SHARED_PROPERTY_DOCUMENT:
@@ -254,7 +244,7 @@ class AssetLedgerSource:
                 current_ledger_source.current_repository_root
             ).as_posix()
             current_document_record = current_ledger_source.read_ledger_document(current_relative_path)
-            current_document_name = current_relative_path.removeprefix('assets/maps/')
+            current_document_name = current_relative_path.removeprefix(MAP_ASSET_PREFIX)
             split_map_document_records(
                 current_document_name, current_document_record, current_footprint_sizes
             )
@@ -290,8 +280,8 @@ class AssetLedgerSource:
             effect['animationData'] = source['animationData']
         return effects
 
-    def build_ledger_bundle(current_ledger_source):
-        current_catalog_index = current_ledger_source.read_ledger_document('assets/billboards/catalog.yaml')
+    def read_billboard_index(current_ledger_source) -> dict:
+        current_catalog_index = current_ledger_source.read_ledger_document(BILLBOARD_INDEX_PATH)
         if set(current_catalog_index) != {
             'schema_version',
             'description',
@@ -307,12 +297,22 @@ class AssetLedgerSource:
         if current_catalog_index.get('schema_version') != 2:
             raise ValueError('빌보드 원장 schema_version=2가 필요합니다.')
         current_category_records = current_catalog_index['review_categories']
-        if set(current_catalog_index['catalog_files']) != set(current_category_records):
+        files = current_catalog_index['catalog_files']
+        if (
+            not isinstance(files, dict)
+            or not isinstance(current_category_records, dict)
+            or files.keys() != current_category_records.keys()
+        ):
             raise ValueError('빌보드 타입별 원장 색인 불일치')
-        current_property_document = current_ledger_source.read_ledger_document(
-            f'assets/maps/{SHARED_PROPERTY_DOCUMENT}'
-        )
-        if set(current_property_document) != {'managementId', 'data'}:
+        return current_catalog_index
+
+    def build_ledger_bundle(current_ledger_source):
+        current_catalog_index = current_ledger_source.read_billboard_index()
+        current_category_records = current_catalog_index['review_categories']
+        current_property_document = current_ledger_source.read_ledger_document(SHARED_PROPERTIES_PATH)
+        if set(current_property_document) != {'managementId', 'data'} or not isinstance(
+            current_property_document['data'], dict
+        ):
             raise ValueError('공용 속성 원장 필드 오류')
         current_property_records = current_property_document['data']
         current_registry_records, current_registrations, current_sprite_tables = (

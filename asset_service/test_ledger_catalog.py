@@ -54,3 +54,25 @@ class LedgerCatalogTests(TestCase):
             with self.subTest(families=families), self.assertRaisesRegex(ValueError, 'oak'):
                 AssetLedgerSource.read_billboard_records(source, index, {}, {'oak': {}})
         source.read_ledger_bytes.assert_not_called()
+
+    def test_invalid_catalog_maps_precede_registration_read(self):
+        source = object.__new__(AssetLedgerSource)
+        source.read_registration_tables = Mock()
+        index = dict(
+            schema_version=2,
+            description='',
+            scope='',
+            reference_contract={},
+            placement_guidance={},
+            review_categories={},
+            review_category_guidance={},
+            modeling_contract={},
+            catalog_files={},
+        )
+        for change, data in ((dict(catalog_files=[]), {}), (dict(review_categories=None), {}), ({}, [])):
+            source.read_ledger_document = Mock(
+                side_effect=[index | change, dict(managementId='map', data=data)]
+            )
+            with self.subTest(change=change, data=data), self.assertRaises(ValueError):
+                source.build_ledger_bundle()
+        source.read_registration_tables.assert_not_called()
