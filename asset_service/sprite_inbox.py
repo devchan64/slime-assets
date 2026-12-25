@@ -140,7 +140,11 @@ def read_registered_sprite_bytes(root, entry, inline_text=None):
 
 
 def read_sprite_delivery(current_repository_root, current_delivery_path) -> VerifiedSpriteDelivery:
-    current_delivery_record = load_ledger_json(current_delivery_path.read_bytes(), '편집 시트 접수')
+    return parse_sprite_delivery(current_repository_root, current_delivery_path.read_bytes())
+
+
+def parse_sprite_delivery(current_repository_root, raw: bytes) -> VerifiedSpriteDelivery:
+    current_delivery_record = load_ledger_json(raw, '편집 시트 접수')
     validate_sprite_delivery_record(current_delivery_record)
     current_metadata_path = current_delivery_record['metadata']
     image_path = current_metadata_path.removesuffix(ANIMATION_DOCUMENT_SUFFIX) + PNG_FILE_EXTENSION
@@ -531,30 +535,34 @@ def consume_sprite_delivery(current_connection_factory, current_repository_root)
         consume_locked_sprite_delivery(current_connection_factory, current_repository_root)
 
 
-def consume_locked_sprite_delivery(current_connection_factory, current_repository_root):
-    current_delivery_path = resolve_ledger_path(current_repository_root, SPRITE_DELIVERY_PATH)
-    if current_delivery_path.is_file():
-        current_delivery_data = read_sprite_delivery(current_repository_root, current_delivery_path)
-        with current_connection_factory() as current_database_connection:
-            from asset_service.registration_store import update_entries, reference_tables
+def apply_delivery_and_registrations(connection, root, delivery: VerifiedSpriteDelivery):
+    """시트와 등록부를 호출자의 한 트랜잭션에서 갱신한다. 효과는 변경 전 참조를 먼저 확보한다."""
+    from asset_service.registration_store import update_entries, reference_tables
 
-            current_database_connection.execute('SET TRANSACTION ISOLATION LEVEL SERIALIZABLE')
-            current_database_connection.execute('SELECT singleton FROM content.generations FOR UPDATE')
-            current_database_connection.execute(
-                'SELECT singleton FROM content.ledger_sync_state WHERE singleton FOR UPDATE'
-            )
-            previous_tables = (
-                reference_tables(current_database_connection)
-                if current_delivery_data.sheet_rows is None
-                else None
-            )
-            delivery = current_delivery_data.record
-            apply_sprite_delivery(current_database_connection, current_delivery_data)
-            update_entries(
-                current_database_connection,
-                delivery['previousRegistrations'],
-                delivery['registrations'],
-                root=current_repository_root,
-                previous_tables=previous_tables,
-            )
-        current_delivery_path.unlink()
+    connection.execute('SELECT singleton FROM content.generations FOR UPDATE')
+    connection.execute('SELECT singleton FROM content.ledger_sync_state WHERE singleton FOR UPDATE')
+    previous_tables = reference_tables(connection) if delivery.sheet_rows is None else None
+    apply_sprite_delivery(connection, delivery)
+    update_entries(
+        connection,
+        delivery.record['previousRegistrations'],
+        delivery.record['registrations'],
+        root=root,
+        previous_tables=previous_tables,
+    )
+
+
+def consume_locked_sprite_delivery(current_connection_factory, current_repository_root):
+    """편집기 잠금을 유지한 상태에서 커밋한 요청만 지우고 교체된 요청은 다음 접수에 남긴다."""
+    marker = resolve_ledger_path(current_repository_root, SPRITE_DELIVERY_PATH)
+    if not marker.is_file():
+        return
+    raw = marker.read_bytes()
+    delivery = parse_sprite_delivery(current_repository_root, raw)
+    with current_connection_factory() as connection:
+        connection.execute('SET TRANSACTION ISOLATION LEVEL SERIALIZABLE')
+        apply_delivery_and_registrations(connection, current_repository_root, delivery)
+
+    marker = resolve_ledger_path(current_repository_root, SPRITE_DELIVERY_PATH)
+    if marker.is_file() and marker.read_bytes() == raw:
+        marker.unlink()

@@ -123,3 +123,24 @@ class SpriteInboxTests(TestCase):
                     sprite_inbox.consume_locked_sprite_delivery(connect, self.root)
                 connect.assert_not_called()
                 self.assertEqual(self.marker.read_text(), payload)
+
+    def test_replaced_marker_survives_previous_delivery_commit(self):
+        from contextlib import contextmanager
+        from unittest.mock import patch
+
+        self.marker.write_text(json.dumps(self.delivery))
+        replacement = json.dumps({**self.delivery, 'before': 'a' * 64}).encode()
+
+        @contextmanager
+        def connect():
+            yield Mock()
+            self.marker.write_bytes(replacement)
+
+        with (
+            patch.object(sprite_inbox, 'apply_sprite_delivery'),
+            patch('asset_service.registration_store.reference_tables', return_value={}),
+            patch('asset_service.registration_store.update_entries') as update,
+        ):
+            sprite_inbox.consume_locked_sprite_delivery(connect, self.root)
+            update.assert_called_once()
+            self.assertEqual(self.marker.read_bytes(), replacement)
