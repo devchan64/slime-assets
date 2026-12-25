@@ -42,6 +42,9 @@ from asset_service.registrations import (
 )
 
 
+FACE_ENEMY_LEFT = 'faceEnemyLeft'
+RECONFIRM_COMPANION = 'reconfirmCompanion'
+PREVIOUS_SOURCE_HASH = 'beforeSource'
 CHARACTER_ASSET_PREFIX = 'assets/characters/'
 REGISTERED_MONSTER_PREFIX = 'assets/sprites/monsters/registered/'
 STANDING_MONSTER_PREFIX = 'assets/sprites/monsters/standing-v1/'
@@ -90,7 +93,7 @@ class SpriteBindingEdit:
 
     @property
     def reconfirm_companion_sheet(self):
-        return self.current_delivery_record.get('reconfirmCompanion') is True
+        return self.current_delivery_record.get(RECONFIRM_COMPANION) is True
 
 
 def validate_sprite_delivery_record(record):
@@ -115,7 +118,14 @@ def validate_sprite_delivery_record(record):
         raise ValueError('편집 시트 등록 목록 오류')
     if 'animationText' in record and not isinstance(record['animationText'], str):
         raise ValueError('편집 시트 애니메이션 본문 오류')
-    if not path.startswith(EFFECT_SPRITE_PREFIX) and not isinstance(record.get('sourceMetadata'), dict):
+    for option in (FACE_ENEMY_LEFT, RECONFIRM_COMPANION):
+        if option in record and not isinstance(record[option], bool):
+            raise ValueError('편집 시트 옵션은 불리언이어야 합니다. ' + option)
+    if path.startswith(EFFECT_SPRITE_PREFIX):
+        return
+    if record['before'] is not None and not is_ledger_digest(record.get(PREVIOUS_SOURCE_HASH)):
+        raise ValueError('편집 시트 변경 전 출처 해시 오류')
+    if not isinstance(record.get('sourceMetadata'), dict):
         raise ValueError('편집 시트 출처는 객체여야 합니다.')
 
 
@@ -229,7 +239,7 @@ def validate_companion_reconfirmation(sprite_binding_edit):
     if (
         len(matching_sheet_rows) != 1
         or matching_sheet_rows[0][0] != sprite_binding_edit.current_sheet_key[0]
-        or matching_sheet_rows[0][7] != sprite_binding_edit.current_delivery_record['beforeSource']
+        or matching_sheet_rows[0][7] != sprite_binding_edit.current_delivery_record[PREVIOUS_SOURCE_HASH]
     ):
         raise LedgerMergeConflict('동료 재확정 이전 시트 또는 출처 불일치')
 
@@ -418,7 +428,7 @@ def replace_sheet_bindings(sprite_binding_edit):
     ]
     if (
         sprite_binding_edit.previous_database_tables[SPRITE_SHEET_TABLE][previous_sheet_key][7]
-        != sprite_binding_edit.current_delivery_record['beforeSource']
+        != sprite_binding_edit.current_delivery_record[PREVIOUS_SOURCE_HASH]
     ):
         raise LedgerMergeConflict('시트 출처 편집 충돌')
     if previous_sheet_key[0] != sprite_binding_edit.current_sheet_key[0]:
@@ -428,7 +438,7 @@ def replace_sheet_bindings(sprite_binding_edit):
             continue
         current_binding_row = previous_binding_row.copy()
         current_binding_row[3:5] = sprite_binding_edit.current_sheet_key
-        if sprite_binding_edit.current_delivery_record.get('faceEnemyLeft'):
+        if sprite_binding_edit.current_delivery_record.get(FACE_ENEMY_LEFT):
             current_actor_id = current_binding_key[0]
             current_actor_profile = sprite_binding_edit.previous_database_tables[SPRITE_PROFILE_TABLE][
                 (current_actor_id,)

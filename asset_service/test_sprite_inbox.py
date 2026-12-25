@@ -144,3 +144,14 @@ class SpriteInboxTests(TestCase):
             sprite_inbox.consume_locked_sprite_delivery(connect, self.root)
             update.assert_called_once()
             self.assertEqual(self.marker.read_bytes(), replacement)
+
+    def test_edit_requires_source_digest_and_boolean_options(self):
+        record = dict(self.delivery, metadata='assets/characters/test.animation.json',
+                      before='a' * 64, sourceMetadata={})
+        for change in ({}, {'beforeSource': None}, {'beforeSource': 'bad'},
+                       {'beforeSource': 'b' * 64, 'faceEnemyLeft': 'false'},
+                       {'beforeSource': 'b' * 64, 'reconfirmCompanion': 1}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                sprite_inbox.validate_sprite_delivery_record(record | change)
+        sprite_inbox.validate_sprite_delivery_record(record | {'beforeSource': 'b' * 64})
+        sprite_inbox.validate_sprite_delivery_record(record | {'before': None, 'beforeSource': None})
