@@ -29,6 +29,20 @@ REGISTRATION_SOURCE_LAYOUTS = {
     EFFECT_ASSET_TABLE: (1, 'asset_id document'),
 }
 
+ANIMATION_DETAIL_LAYOUTS = {
+    SPRITE_FRAME_TABLE: (
+        3,
+        'animation_id sheet_version frame_id frame_order rect_x rect_y width height anchor_x anchor_y',
+    ),
+    SPRITE_CLIP_TABLE: (
+        3,
+        'animation_id sheet_version clip_id clip_order action direction loop next_clip_id',
+    ),
+    CLIP_FRAME_TABLE: (4, 'animation_id sheet_version clip_id frame_index frame_id duration_ms'),
+    SPRITE_MARKER_TABLE: (5, 'animation_id sheet_version clip_id frame_index marker_type marker_order'),
+}
+SOURCE_LAYOUTS = REGISTRATION_SOURCE_LAYOUTS | ANIMATION_DETAIL_LAYOUTS
+
 PUBLIC_SHEET_VERSIONS = ('main', 'v1')
 SHEET_EDIT_SEPARATOR = '.edit-'
 IMAGE_EDIT_SEPARATOR = '-edit-'
@@ -86,7 +100,12 @@ def restore_animation(tables, sheet):
         )
 
     key = sheet[:2]
-    image = tables[IMAGE_VERSION_TABLE][tuple(sheet[2:4])]
+    image_key = tuple(sheet[2:4])
+    if not all(isinstance(part, str) and part for part in image_key):
+        raise ValueError(f'시트 이미지 키 오류: {sheet[4]}')
+    image = tables[IMAGE_VERSION_TABLE].get(image_key)
+    if image is None:
+        raise ValueError(f'시트 이미지 누락: {sheet[4]} {image_key}')
     size = dict(width=image[4], height=image[5])
     frames = rows(SPRITE_FRAME_TABLE, key)
     clips = rows(SPRITE_CLIP_TABLE, key)
@@ -148,22 +167,34 @@ def effect_bytes(data):
     return animation_bytes(ordered(data))
 
 
+def valid_source_key(table: str, key: tuple) -> bool:
+    """클립 프레임과 마커의 네 번째 키는 문자열 ID가 아닌 프레임 번호다."""
+    for position, value in enumerate(key):
+        if table in (CLIP_FRAME_TABLE, SPRITE_MARKER_TABLE) and position == 3:
+            if type(value) is not int or value < 0:
+                return False
+        elif not isinstance(value, str) or not value:
+            return False
+    return True
+
+
 def index_source_rows(index: dict, table: str, document: dict, name: str) -> None:
     """같은 소유 범위의 중복 키는 파일 순서에 따라 결과가 바뀌므로 거부한다."""
-    key_size, columns = REGISTRATION_SOURCE_LAYOUTS[table]
+    location = table if name == table else f'{name} {table}'
+    key_size, columns = SOURCE_LAYOUTS[table]
     if not isinstance(document, dict) or not isinstance(document.get('rows'), list):
-        raise ValueError(f'에셋 참조 행 목록 오류: {name} {table}')
+        raise ValueError(f'에셋 참조 행 목록 오류: {location}')
     width = len(columns.split())
     for number, row in enumerate(document['rows'], start=1):
         if (
             not isinstance(row, list)
             or len(row) != width
-            or not all(isinstance(value, str) and value for value in row[:key_size])
+            or not valid_source_key(table, tuple(row[:key_size]))
         ):
-            raise ValueError(f'에셋 참조 행 오류: {name} {table} {number}행')
+            raise ValueError(f'에셋 참조 행 오류: {location} {number}행')
         key = tuple(row[:key_size])
         if key in index:
-            raise ValueError(f'에셋 참조 중복: {name} {table} {key}')
+            raise ValueError(f'에셋 참조 중복: {location} {key}')
         index[key] = row
 
 
@@ -178,11 +209,9 @@ def actor_animation_versions(document, shared_images):
     if not sheets:
         return
     tables = {IMAGE_VERSION_TABLE: shared_images | images}
-    for name in (SPRITE_FRAME_TABLE, SPRITE_CLIP_TABLE, CLIP_FRAME_TABLE, SPRITE_MARKER_TABLE):
-        table = document.get(name)
-        if not isinstance(table, dict) or not isinstance(table.get('rows'), list):
-            raise ValueError(f'배우 원장 행 목록 오류: {name}')
-        tables[name] = dict(enumerate(table['rows']))
+    for name in ANIMATION_DETAIL_LAYOUTS:
+        tables[name] = {}
+        index_source_rows(tables[name], name, document.get(name), name)
     for sheet in sheets.values():
         path = sheet[4]
         validate_animation_path(path)

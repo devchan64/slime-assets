@@ -8,9 +8,15 @@ import re
 from textwrap import indent
 
 from psycopg import sql
-from asset_service.animation_projection import EFFECT_ASSET_TABLE, IMAGE_VERSION_TABLE, SPRITE_SHEET_TABLE
+from asset_service.animation_projection import (
+    ANIMATION_DETAIL_LAYOUTS,
+    EFFECT_ASSET_TABLE,
+    IMAGE_VERSION_TABLE,
+    REGISTRATION_SOURCE_LAYOUTS,
+    SPRITE_SHEET_TABLE,
+)
 from asset_service.registrations import (
-    CATALOG, REGISTRATION_SOURCE_LAYOUTS, TABLE, read_rows, sheet_actor_id, split_file,
+    CATALOG, TABLE, read_rows, sheet_actor_id, split_file,
 )
 from asset_service.map_ledger import MAP_FILE_PATTERN, MAP_TABLE_NAMES, decode_map_files, encode_map_files
 from asset_service.ledger_yaml import (
@@ -53,13 +59,7 @@ PUBLIC_TABLE_LAYOUTS = {
     ),
     'sprite_profiles': (1, 'profile_id actor_kind display_name artwork_direction retired height_percent'),
     SPRITE_SHEET_TABLE: REGISTRATION_SOURCE_LAYOUTS[SPRITE_SHEET_TABLE],
-    'sprite_frames': (
-        3,
-        'animation_id sheet_version frame_id frame_order rect_x rect_y width height anchor_x anchor_y',
-    ),
-    'sprite_clips': (3, 'animation_id sheet_version clip_id clip_order action direction loop next_clip_id'),
-    'sprite_clip_frames': (4, 'animation_id sheet_version clip_id frame_index frame_id duration_ms'),
-    'sprite_markers': (5, 'animation_id sheet_version clip_id frame_index marker_type marker_order'),
+    **ANIMATION_DETAIL_LAYOUTS,
     'sprite_action_bindings': (
         3,
         'profile_id context action animation_id sheet_version clip_id playback_fps body_height scale_ratio fixed_frame_index',

@@ -87,3 +87,25 @@ class AnimationProjectionTests(TestCase):
             document = dict(image_versions=dict(rows=images), sprite_sheet_versions=dict(rows=sheets))
             with self.subTest(images=images, sheets=sheets), self.assertRaises(ValueError):
                 list(actor_animation_versions(document, {}))
+
+    def test_invalid_frame_or_missing_image_reports_source(self):
+        from asset_service.animation_projection import actor_animation_versions
+
+        path = 'assets/fly.animation.json'
+        sheet = ['fly', 'main', 'bird', 'main', path, {}, 'a' * 64, 'b' * 64, 6, False]
+        document = dict(
+            image_versions=dict(rows=[]),
+            sprite_sheet_versions=dict(rows=[sheet]),
+            sprite_clips=dict(rows=[]),
+            sprite_markers=dict(rows=[]),
+            sprite_clip_frames=dict(rows=[]),
+        )
+        frame = ['fly', 'main', 'one', 0, 0, 0, 20, 20, '0', '0']
+        for frames, message in (
+            ([frame[:4]], 'sprite_frames'),
+            ([frame, frame], 'sprite_frames'),
+            ([], path),
+        ):
+            document['sprite_frames'] = dict(rows=frames)
+            with self.subTest(frames=frames), self.assertRaisesRegex(ValueError, message):
+                list(actor_animation_versions(document, {}))
