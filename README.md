@@ -36,6 +36,18 @@ python3 -m venv .local/venvs/catalog
 - 지형 타일의 기존 관리 ID와 맵의 텍스처 키에는 이전 번호가 남을 수 있다. 파일 이름은 등록 경로와 소비자 잠금의 `source_path`를 따른다.
 - 여행 허가증의 과거 `image.ui.bag.traveler-permit` v1과 v2는 모두 보존한다. 채택된 그림은 `image.ui.bag.traveler-permit-v1` v1에 등록했다.
 
+### 등록 경로 밖의 보존 자료
+
+등록 목록에 없는 파일을 정리하기 전에 불변 이미지 원장과 이전 커밋을 확인한다. `python -m unittest asset_service.test_preserved_sources`는 아래 원본의 보존 상태를 검사한다. 기준 해시는 현재 파일로 다시 만들지 않는다.
+
+| 자료 | 보존 근거 |
+|---|---|
+| Grove·Iseulon·Meadow의 이전 음원 6개와 Grainstead·Saltford의 이전 썸네일 2개 | `855a043d`에서 이관했다. `4b4e6329`의 경로에서 읽은 원본과 바이트가 같다. 이전 경로는 현재 경로에서 `history/`를 뺀 값이다. |
+| 과수원 어린 나무, 가람 대기, 슬라임 대기 이미지 3개 | `image_versions`의 경로와 SHA-256으로 확인한다. 같은 바이트를 쓰는 다른 경로가 있어도 이력 참조를 보존한다. |
+| [이펙트 이력](assets/sprites/effects/history/phase5.json) | `fa91f6af`에서 분리한 3행이다. `215ed152`의 `ledger/effect_assets.yaml`에서 같은 ID의 행과 대조한다. |
+
+빌보드 색인과 분류별 카탈로그, 문서, 라이선스, 빈 디렉터리를 유지하는 `.gitkeep`은 등록 원본과 별도로 관리한다.
+
 ## 필드와 전투 인물 키
 
 필드, 전투판, 확대 전투 액션, 관전 화면과 관리도구 미리보기는 같은 인물별 비율을 사용한다. 각 화면에서 가람의 기준 신장에 비율을 한 번 적용한다. 공격자와 피격자 모두 같은 기준으로 계산한다.
