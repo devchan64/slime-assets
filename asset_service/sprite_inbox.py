@@ -4,16 +4,25 @@ from contextlib import contextmanager, ExitStack
 import fcntl
 import json
 
-from asset_service.local_asset_paths import LEDGER_LOCK_DIRECTORY, REGISTRATION_LOCK_ORDER, SPRITE_DELIVERY_PATH
+from asset_service.local_asset_paths import (
+    LEDGER_LOCK_DIRECTORY,
+    REGISTRATION_LOCK_ORDER,
+    SPRITE_DELIVERY_PATH,
+)
 from asset_service.animation_projection import SHEET_EDIT_PREFIXES
 from asset_service.ledger_import import apply_table_changes, collect_source_hashes, LedgerMergeConflict
 from asset_service.sprite_ledger import (
-    COMPANION_PROFILE_KIND, LEFT_FACING_DIRECTION, RIGHT_FACING_DIRECTION, split_sprite_sheet, decimal_sprite_value,
+    COMPANION_PROFILE_KIND,
+    LEFT_FACING_DIRECTION,
+    RIGHT_FACING_DIRECTION,
+    split_sprite_sheet,
+    decimal_sprite_value,
 )
 from asset_service.table_ledger import (
     COMPANION_ID_PATTERN,
     PUBLIC_TABLE_LAYOUTS,
     hash_ledger_bytes,
+    is_ledger_digest,
     read_public_table,
     resolve_ledger_path,
 )
@@ -27,6 +36,7 @@ from asset_service.registrations import (
     PLAYER_PROFILE_IDENTIFIER,
     EFFECT_SPRITE_PREFIX,
     is_retired_registration,
+    validate_entries,
 )
 
 
@@ -81,19 +91,40 @@ class SpriteBindingEdit:
         return self.current_delivery_record.get('reconfirmCompanion') is True
 
 
+def validate_sprite_delivery_record(record):
+    if not isinstance(record, dict) or not {'before', 'after', 'metadata'} <= record.keys():
+        raise ValueError('편집 시트 접수 필드 오류')
+    path = record['metadata']
+    if (
+        not isinstance(path, str)
+        or not path.startswith(
+            (CHARACTER_ASSET_PREFIX, REGISTERED_MONSTER_PREFIX, STANDING_MONSTER_PREFIX, EFFECT_SPRITE_PREFIX)
+        )
+        or not path.endswith(ANIMATION_DOCUMENT_SUFFIX)
+    ):
+        raise ValueError('편집 시트 경로 오류')
+    if not is_ledger_digest(record['after']) or (
+        record['before'] is not None and not is_ledger_digest(record['before'])
+    ):
+        raise ValueError('편집 시트 변경 전후 해시 오류')
+    if not isinstance(record.get('registrations'), list) or not isinstance(
+        record.get('previousRegistrations'), list
+    ):
+        raise ValueError('편집 시트 등록 목록 오류')
+    if 'animationText' in record and not isinstance(record['animationText'], str):
+        raise ValueError('편집 시트 애니메이션 본문 오류')
+    if not path.startswith(EFFECT_SPRITE_PREFIX) and not isinstance(record.get('sourceMetadata'), dict):
+        raise ValueError('편집 시트 출처는 객체여야 합니다.')
+
+
 def read_sprite_delivery(current_repository_root, current_delivery_path):
     current_delivery_record = json.loads(current_delivery_path.read_bytes())
+    validate_sprite_delivery_record(current_delivery_record)
     current_metadata_path = current_delivery_record['metadata']
-    if not current_metadata_path.startswith(
-        (CHARACTER_ASSET_PREFIX, REGISTERED_MONSTER_PREFIX, STANDING_MONSTER_PREFIX, EFFECT_SPRITE_PREFIX)
-    ) or not current_metadata_path.endswith(ANIMATION_DOCUMENT_SUFFIX):
-        raise ValueError('편집 시트 경로 오류')
-    from asset_service.registrations import validate_entries
-
-    current_registry_document = {'assets': validate_entries(current_delivery_record['registrations'])}
+    registrations = validate_entries(current_delivery_record['registrations'])
     current_sheet_prefix = current_metadata_path.removesuffix(ANIMATION_DOCUMENT_SUFFIX)
     current_sheet_paths = [current_sheet_prefix + '.png', current_metadata_path]
-    if {entry['path'] for entry in current_registry_document['assets']} != set(current_sheet_paths) or any(
+    if {entry['path'] for entry in registrations} != set(current_sheet_paths) or any(
         entry['path'] not in current_sheet_paths
         for entry in validate_entries(current_delivery_record['previousRegistrations'])
     ):
@@ -103,7 +134,7 @@ def read_sprite_delivery(current_repository_root, current_delivery_path):
     for current_sheet_path in current_sheet_paths:
         (current_file_entry,) = [
             current_asset_record
-            for current_asset_record in current_registry_document['assets']
+            for current_asset_record in registrations
             if current_asset_record['path'] == current_sheet_path
         ]
         current_file_bytes = (
@@ -127,8 +158,6 @@ def read_sprite_delivery(current_repository_root, current_delivery_path):
             raise ValueError('이펙트 애니메이션 형식 불일치')
         return current_delivery_record, None, current_sheet_data, None
     current_source_data = current_delivery_record['sourceMetadata']
-    if not isinstance(current_source_data, dict):
-        raise ValueError('편집 시트 출처는 객체여야 합니다.')
     current_sheet_entries.append(current_source_data)
     current_table_rows = {current_table_name: {} for current_table_name in PUBLIC_TABLE_LAYOUTS}
     split_sprite_sheet(current_table_rows, current_sheet_data, current_sheet_entries)
