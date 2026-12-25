@@ -2,13 +2,16 @@
 
 import hashlib
 import json
-import math
 import re
 
 from psycopg.types.json import Jsonb
 from asset_service.asset_edit_contracts import MANAGEMENT_GATEWAY_EDITOR, PENDING_SNAPSHOT_STATE
 from asset_service.content_asset_store import ContentRevisionConflict
-from asset_service.content_building_properties import decode_building_property_record
+from asset_service.content_building_properties import (
+    BUILDING_ANCHOR_FIELDS,
+    decode_building_property_record,
+    has_valid_building_anchors,
+)
 from asset_service.content_map_documents import (
     CITY_LAYOUT_INDEX,
     CITY_LAYOUT_PREFIX,
@@ -49,13 +52,8 @@ def validate_building_lifecycle_request(
     current_property_values = current_request_payload.get('properties')
     if current_action_name == REGISTER_BUILDING_ACTION and (
         not isinstance(current_property_values, dict)
-        or set(current_property_values) != {'anchorX', 'anchorY'}
-        or any(
-            type(current_value) not in (int, float)
-            or not math.isfinite(current_value)
-            or not 0 <= current_value <= 16
-            for current_value in current_property_values.values()
-        )
+        or set(current_property_values) != BUILDING_ANCHOR_FIELDS
+        or not has_valid_building_anchors(current_property_values)
     ):
         raise ValueError('건물 앵커는 0~16 범위여야 합니다.')
     return current_request_identifier, current_property_values

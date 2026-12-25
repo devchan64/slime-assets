@@ -1,6 +1,8 @@
 """건물 앵커와 선택적 표시 크기 보정의 원장 계약."""
 
-import math
+from sys import float_info
+
+BUILDING_ANCHOR_FIELDS = frozenset(('anchorX', 'anchorY'))
 
 BUILDING_SHADOW_DEFAULT_VALUES = {
     'shadowShape': 'circle',
@@ -17,16 +19,28 @@ BUILDING_SHADOW_PROPERTY_FIELDS = frozenset(BUILDING_SHADOW_DEFAULT_VALUES) | fr
 BUILDING_DISPLAY_ADJUSTMENT_FIELDS = frozenset(('displayWidthAdjustment', 'displayHeightAdjustment'))
 
 
+def is_finite_building_number(value: object) -> bool:
+    """큰 JSON 정수는 float 변환 과정에서 예외가 나므로 원래 값으로 비교한다."""
+    return type(value) in (int, float) and -float_info.max <= value <= float_info.max
+
+
+def has_valid_building_anchors(properties: dict) -> bool:
+    return all(
+        is_finite_building_number(properties.get(field)) and 0 <= properties[field] <= 16
+        for field in BUILDING_ANCHOR_FIELDS
+    )
+
+
 def validate_building_property_values(current_property_values):
     if (
         not isinstance(current_property_values, dict)
-        or not {'anchorX', 'anchorY'} <= current_property_values.keys()
+        or not BUILDING_ANCHOR_FIELDS <= current_property_values.keys()
         or set(current_property_values)
-        - {'anchorX', 'anchorY'}
+        - BUILDING_ANCHOR_FIELDS
         - BUILDING_DISPLAY_ADJUSTMENT_FIELDS
         - BUILDING_SHADOW_PROPERTY_FIELDS
         or any(
-            type(current_numeric_value) not in (int, float) or not math.isfinite(current_numeric_value)
+            not is_finite_building_number(current_numeric_value)
             for current_field_name, current_numeric_value in current_property_values.items()
             if current_field_name != 'shadowShape'
         )

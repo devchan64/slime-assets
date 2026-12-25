@@ -2,11 +2,11 @@
 
 import hashlib
 import json
-import math
 import re
 from psycopg.types.json import Jsonb
 from asset_service.asset_edit_contracts import MANAGEMENT_GATEWAY_EDITOR, PENDING_SNAPSHOT_STATE
 from asset_service.content_building_properties import (
+    has_valid_building_anchors,
     validate_building_property_values,
     BUILDING_SHADOW_PROPERTY_FIELDS,
 )
@@ -42,12 +42,7 @@ def save_building_anchor_values(
                 {'anchorX', 'anchorY'},
                 {'anchorX', 'anchorY', 'displayWidthAdjustment', 'displayHeightAdjustment'},
             )
-            or any(
-                type(current_property_values[k]) not in (int, float)
-                or not math.isfinite(current_property_values[k])
-                or not 0 <= current_property_values[k] <= 16
-                for k in ('anchorX', 'anchorY')
-            )
+            or not has_valid_building_anchors(current_property_values)
             or any(
                 type(current_property_values[k]) is not int or not -2048 <= current_property_values[k] <= 2048
                 for k in ('displayWidthAdjustment', 'displayHeightAdjustment')
