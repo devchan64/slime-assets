@@ -2,6 +2,7 @@
 
 from contextlib import asynccontextmanager, nullcontext
 from pathlib import Path as FileSystemPath
+from asset_service.ledger_yaml import ASSET_MANIFEST_PATH
 from asset_service.asset_edit_contracts import MANAGEMENT_GATEWAY_EDITOR, PENDING_SNAPSHOT_STATE
 from asset_service.consumer_delivery import ConsumerDeliveryWorker
 from asset_service.ledger_worker import TableLedgerWorker, read_table_ledger_status
@@ -68,7 +69,6 @@ DEVELOPMENT_ASSET_STAGE = 'dev'
 TOKEN_AUTH_MODE = 'token'
 LOOPBACK_AUTH_MODE = 'local-loopback'
 READ_ONLY_TRANSACTION = 'SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY'
-ASSET_MANIFEST_PATH = 'ledger/manifest.yaml'
 ASSET_REQUEST_MAXIMUM_BYTES = 1024 * 1024
 ASSET_SEED_MAXIMUM_BYTES = 16 * 1024 * 1024
 ASSET_SEED_REQUEST_ROUTES = frozenset(

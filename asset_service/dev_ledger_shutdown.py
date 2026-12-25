@@ -1,6 +1,7 @@
 """dev 종료 시 변경 순서를 확정하지 못한 물리 파일은 양쪽에 각각 보존한다."""
 from psycopg.types.json import Jsonb
 
+from asset_service.ledger_yaml import LEDGER_MANIFEST_NAME
 from asset_service.ledger_import import (
     LedgerMergeConflict, calculate_record_hashes, merge_table_records, snapshot_hashes,
 )
@@ -80,7 +81,7 @@ def publish_partial(connection, root, lock_dir, descriptors, files, merged, outp
     hashes = ledger_file_hashes(updated)
     if any(previous.get(path) != hashes.get(path) for path in excluded):
         raise LedgerMergeConflict('제외한 원장 파일의 변경을 거절합니다.')
-    snapshot = snapshot_hashes(output, hashes['manifest.yaml'])
+    snapshot = snapshot_hashes(output, hashes[LEDGER_MANIFEST_NAME])
     snapshot['_dev_excluded'] = excluded
     for name in output:
         for key in merged[name].keys() | output[name].keys():
@@ -95,5 +96,5 @@ def publish_partial(connection, root, lock_dir, descriptors, files, merged, outp
                 snapshot[name][token] = base[name][token]
     connection.execute("""UPDATE content.ledger_sync_state SET base_hashes=%s,
         published_hash=%s,last_error='DevLedgerConflict' WHERE singleton""",
-        (Jsonb(snapshot), hashes['manifest.yaml']))
+        (Jsonb(snapshot), hashes[LEDGER_MANIFEST_NAME]))
     publish_table_files(root, lock_dir, descriptors, updated, data)

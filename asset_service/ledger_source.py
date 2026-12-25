@@ -5,7 +5,7 @@ import json
 import subprocess
 from pathlib import Path
 
-from asset_service.ledger_yaml import LedgerLoader, load_yaml
+from asset_service.ledger_yaml import ASSET_MANIFEST_PATH, LedgerLoader, load_yaml
 from asset_service.content_asset_seed import BillboardSeedBundle
 from asset_service.content_map_documents import split_map_document_records
 
@@ -67,7 +67,7 @@ class AssetLedgerSource:
         from asset_service.registrations import read_catalog
         from asset_service.table_ledger import ACTOR_TABLE_NAMES, load_actor_tables, read_ledger_manifest
 
-        current_ledger_source.read_ledger_bytes('ledger/manifest.yaml')
+        current_ledger_source.read_ledger_bytes(ASSET_MANIFEST_PATH)
         current_registry_document = read_catalog(current_ledger_source.current_repository_root)
         current_ledger_root = current_ledger_source.current_repository_root / 'ledger'
         current_ledger_descriptors = read_ledger_manifest(current_ledger_root)
