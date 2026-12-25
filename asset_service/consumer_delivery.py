@@ -8,7 +8,7 @@ import os
 from threading import Event, Thread
 from uuid import uuid4
 
-import yaml
+from asset_service.ledger_yaml import load_yaml
 
 
 DELIVERY_STATUS_COMMAND = 'database-status'
@@ -97,8 +97,8 @@ class ConsumerDeliveryWorker:
     def read_receipt_generation(self):
         """손상된 영수증은 전달 완료 증거가 될 수 없다. 접근 권한 오류는 호출자에게 전달한다."""
         try:
-            receipt_document = yaml.safe_load(self.delivery_receipt_path.read_bytes())
-        except (FileNotFoundError, yaml.YAMLError):
+            receipt_document = load_yaml(self.delivery_receipt_path.read_bytes())
+        except (FileNotFoundError, ValueError):
             return None
         if not isinstance(receipt_document, dict):
             return None
@@ -129,6 +129,9 @@ class ConsumerDeliveryWorker:
         current_delivery_result = request_delivery_command(
             self.management_gateway_port, DELIVERY_SYNC_COMMAND
         )
+        # 종료 중인 API로 추가 요청을 보내지 않는다. 미확인 결과는 다음 시작 때 대조한다.
+        if self.delivery_stop_event.is_set():
+            return None
         current_asset_status = self.read_target_status()
         current_delivery_generation = current_asset_status['generation']
         if (

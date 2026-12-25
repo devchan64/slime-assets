@@ -54,7 +54,7 @@ class ConsumerDeliveryTests(TestCase):
         worker = self.current_delivery_worker
         worker.delivery_worker_state['lastSuccessAt'] = 'previous'
         status = dict(self.current_asset_status, generation=1, snapshotGeneration=1, pending=False)
-        for receipt in ('', '[]', '{}', 'generation: [', 'generation: true', 'generation: 1.0'):
+        for receipt in ('', '[]', '{}', 'generation: [', 'generation: true', 'generation: 1.0', 'generation: 2\ngeneration: 1'):
             with self.subTest(receipt=receipt):
                 self.test_receipt_path.write_text(receipt)
                 with patch.object(consumer_delivery, 'request_delivery_command', side_effect=[
@@ -64,6 +64,21 @@ class ConsumerDeliveryTests(TestCase):
                         worker.synchronize_consumer_files()
                     self.assertEqual([call.args[1] for call in request.call_args_list],
                                      ['database-status', 'database-sync', 'database-status'])
+
+    def test_shutdown_during_delivery_skips_followup_gateway_request(self):
+        worker = self.current_delivery_worker
+
+        def finish_delivery_during_shutdown(port, command):
+            if command == 'database-status':
+                return self.current_asset_status
+            worker.delivery_stop_event.set()
+            return dict(generation=719, ledgerSynced=True)
+
+        with patch.object(consumer_delivery, 'request_delivery_command',
+                          side_effect=finish_delivery_during_shutdown) as request:
+            self.assertIsNone(worker.synchronize_consumer_files())
+            self.assertEqual([call.args[1] for call in request.call_args_list],
+                             ['database-status', 'database-sync'])
 
     def test_stale_snapshot_requires_delivery_despite_current_receipt(self):
         self.current_delivery_worker.delivery_worker_state['lastSuccessAt'] = 'previous'
