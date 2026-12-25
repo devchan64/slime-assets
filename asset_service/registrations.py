@@ -6,7 +6,7 @@ from pathlib import Path, PurePosixPath
 import re
 
 from asset_service.animation_projection import (
-    IMAGE_VERSION_TABLE, SPRITE_SHEET_TABLE, EFFECT_ASSET_TABLE, ANIMATION_DOCUMENT_SUFFIX,
+    IMAGE_VERSION_TABLE, SPRITE_SHEET_TABLE, EFFECT_ASSET_TABLE, ANIMATION_DOCUMENT_SUFFIX, sheet_history_versions,
 )
 from asset_service.asset_edit_contracts import BILLBOARD_VERSION_PREFIX, billboard_image_path
 from asset_service.ledger_yaml import LEDGER_MANIFEST_NAME, dump_yaml, load_yaml, read_verified_manifest
@@ -270,10 +270,8 @@ def image_history_key(key, source):
         return key[0], image_version_key
     if 'sheetHistoryId' not in source:
         return key
-    history = source['sheetHistoryId']
-    if key[1] not in ('main', 'v1') or not isinstance(history, str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,80}', history):
-        raise ValueError('시트 이력 ID 오류')
-    return key[0], key[1] + '-edit-' + history
+    _, image_version = sheet_history_versions(key[1], source['sheetHistoryId'])
+    return key[0], image_version
 
 
 def expand_entries(rows, tables):

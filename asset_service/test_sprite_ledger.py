@@ -66,3 +66,10 @@ class SpriteLedgerTests(TestCase):
         with self.assertRaisesRegex(ValueError, '등록 키 중복'):
             split_sprite_sheet(self.tables, self.sheet, self.entries)
         self.assertEqual(self.tables, previous)
+
+    def test_internal_versions_require_same_history_format_as_public_entries(self):
+        for history in ('bad/path', 'a' * 81, 7):
+            image = dict(self.entries[0], version=f'main-edit-{history}')
+            entries = (image, self.entries[1], {'sheetHistoryId': history})
+            with self.subTest(history=history), self.assertRaises(ValueError):
+                split_sprite_sheet(self.tables, dict(self.sheet, historyId=history), entries)

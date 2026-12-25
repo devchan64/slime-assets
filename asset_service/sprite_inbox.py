@@ -5,6 +5,7 @@ import fcntl
 import json
 
 from asset_service.local_asset_paths import LEDGER_LOCK_DIRECTORY, REGISTRATION_LOCK_ORDER, SPRITE_DELIVERY_PATH
+from asset_service.animation_projection import SHEET_EDIT_PREFIXES
 from asset_service.ledger_import import apply_table_changes, collect_source_hashes, LedgerMergeConflict
 from asset_service.sprite_ledger import (
     COMPANION_PROFILE_KIND, RIGHT_FACING_DIRECTION, split_sprite_sheet, decimal_sprite_value,
@@ -169,7 +170,7 @@ def apply_effect_delivery(current_database_connection, current_delivery_record, 
 def validate_companion_reconfirmation(sprite_binding_edit):
     if (
         not sprite_binding_edit.current_metadata_path.startswith(CHARACTER_ASSET_PREFIX)
-        or not sprite_binding_edit.current_sheet_key[1].startswith(('v1.edit-', 'main.edit-'))
+        or not sprite_binding_edit.current_sheet_key[1].startswith(SHEET_EDIT_PREFIXES)
         or 'newProfileName' in sprite_binding_edit.current_source_data
         or not sprite_binding_edit.current_delivery_record['before']
     ):

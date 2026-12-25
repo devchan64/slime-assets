@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import re
 from itertools import product
 
 IMAGE_VERSION_TABLE = 'image_versions'
@@ -10,6 +11,35 @@ EFFECT_ASSET_TABLE = 'effect_assets'
 ANIMATION_DOCUMENT_SUFFIX = '.animation.json'
 ANIMATION_ASSET_PREFIX = 'assets/'
 EFFECT_LEDGER_FILENAME = EFFECT_ASSET_TABLE + '.yaml'
+
+
+PUBLIC_SHEET_VERSIONS = ('main', 'v1')
+SHEET_EDIT_SEPARATOR = '.edit-'
+IMAGE_EDIT_SEPARATOR = '-edit-'
+SHEET_HISTORY_PATTERN = re.compile(r'[A-Za-z0-9_-]{1,80}')
+SHEET_EDIT_PREFIXES = tuple(label + SHEET_EDIT_SEPARATOR for label in PUBLIC_SHEET_VERSIONS)
+
+
+def sheet_history_versions(label, history):
+    """같은 작업에서 생성한 시트와 이미지의 내부 버전을 순서대로 반환한다."""
+    if (
+        label not in PUBLIC_SHEET_VERSIONS
+        or not isinstance(history, str)
+        or not SHEET_HISTORY_PATTERN.fullmatch(history)
+    ):
+        raise ValueError('시트 이력 ID 오류')
+    return label + SHEET_EDIT_SEPARATOR + history, label + IMAGE_EDIT_SEPARATOR + history
+
+
+def restore_sheet_identity(sheet):
+    identity = dict(animationId=sheet[0], version=sheet[1])
+    if 'sheetHistoryId' in sheet[5]:
+        history = sheet[5]['sheetHistoryId']
+        label = sheet[1].partition(SHEET_EDIT_SEPARATOR)[0]
+        if (sheet[1], sheet[3]) != sheet_history_versions(label, history):
+            raise ValueError('시트 이력 불일치 ' + sheet[4])
+        identity.update(version=label, historyId=history)
+    return identity
 
 
 def validate_animation_path(path):
@@ -49,23 +79,14 @@ def restore_animation(tables, sheet):
         for clip in clips
     }
     markers = [dict(clipId=row[2], frameIndex=row[3], type=row[4]) for row in rows('sprite_markers', key, 5)]
+    identity = restore_sheet_identity(sheet)
     # 기존 잠금 해시에는 JSON 속성 순서와 정수 좌표의 소수점 표기까지 반영되어 있다.
     for decimal_x, decimal_y, late_fps, late_frames in product((False, True), repeat=4):
 
         def coordinate(value, decimals):
             return float(value) if decimals or '.' in value else int(value)
 
-        result = dict(animationId=sheet[0], version=sheet[1])
-        if 'sheetHistoryId' in sheet[5]:
-            history = sheet[5]['sheetHistoryId']
-            label = sheet[1].split('.edit-')[0]
-            if (
-                label not in ('main', 'v1')
-                or sheet[1] != label + '.edit-' + history
-                or sheet[3] != label + '-edit-' + history
-            ):
-                raise ValueError('시트 이력 불일치 ' + sheet[4])
-            result.update(version=label, historyId=history)
+        result = identity.copy()
         if sheet[8] is not None and not late_fps:
             result['fps'] = sheet[8]
         result['sheet'] = size

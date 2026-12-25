@@ -2,7 +2,7 @@
 
 from collections import defaultdict
 from decimal import Decimal
-from asset_service.animation_projection import IMAGE_VERSION_TABLE, SPRITE_SHEET_TABLE
+from asset_service.animation_projection import IMAGE_VERSION_TABLE, SPRITE_SHEET_TABLE, sheet_history_versions
 from asset_service.table_ledger import (
     PUBLIC_TABLE_LAYOUTS,
     normalize_table_value,
@@ -90,11 +90,8 @@ def stage_sheet_versions(current_table_rows, current_sheet_data, current_registr
         from asset_service.registrations import image_history_key
 
         history = current_sheet_data.get('historyId')
-        if (
-            not history
-            or current_sheet_key[1] not in ('main', 'v1')
-            or current_source_entry.get('sheetHistoryId') != history
-        ):
+        sheet_version, image_version = sheet_history_versions(current_sheet_key[1], history)
+        if current_source_entry.get('sheetHistoryId') != history:
             raise ValueError('시트 이력과 확정본 불일치')
         # 원장 재검증은 내부 키를 제공하고 편집기 전달은 공개 등록 쌍을 제공한다.
         if 'source' in current_image_entry:
@@ -104,9 +101,9 @@ def stage_sheet_versions(current_table_rows, current_sheet_data, current_registr
             ):
                 raise ValueError('등록 쌍 이력 불일치')
             current_image_key = list(image_history_key(current_image_key, current_image_entry['source']))
-        if current_image_key[1] != current_sheet_key[1] + '-edit-' + history:
+        if current_image_key[1] != image_version:
             raise ValueError('이미지 이력 불일치')
-        current_sheet_key[1] = current_sheet_key[1] + '.edit-' + history
+        current_sheet_key[1] = sheet_version
     current_image_path = current_image_entry['path']
     current_sheet_size = current_sheet_data['sheet']
     insert_sprite_record(
