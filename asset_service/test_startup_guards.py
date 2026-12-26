@@ -29,6 +29,23 @@ class StartupGuardTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '필드 크기 불일치'):
             battlefield_grid(dict(data, rows=3, obstacleLayout='automatic'))
 
+    def test_battlefield_metadata_preserves_spawn_order_for_large_units(self):
+        from slime_engine.spawn import plan_formation, spawn_positions
+
+        field = dict(columns=4, rows=3, terrain=['gggg'] * 3, obstacleLayout='explicit',
+                     allySpawns=[[0, 0], [1, 0], [0, 1], [1, 1]],
+                     enemySpawns=[[3, 2], [2, 2], [3, 1], [2, 1]])
+        document = dict(managementId='sample', data=field)
+        validate_battlefield_registered_objects(document, {})
+        metadata, *_ = split_map_document_records('terrain/battlefields/sample.yaml', document)
+        board = dict(columns=4, rows=3, blocked=[], **spawn_positions(metadata))
+        self.assertEqual(board['enemySpawns'][0], dict(column=3, row=2))
+        enemy = dict(side='enemy', sizeClass='large', position=board['enemySpawns'][0])
+        ally = dict(side='ally', position=board['allySpawns'][0])
+        self.assertEqual(plan_formation(board, [ally, enemy]), [(enemy, enemy['position']), (ally, ally['position'])])
+        board['enemySpawns'][0]['column'] = 1
+        self.assertEqual(field['enemySpawns'][0], [3, 2])
+
     def test_ground_override_error_precedes_spawn_validation(self):
         field = dict(columns=4, rows=3, terrain=['gggg'] * 3, obstacleLayout='explicit',
                      groundOverrides=[{}], allySpawns=[], enemySpawns=[])
