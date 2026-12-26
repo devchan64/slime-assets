@@ -24,29 +24,57 @@ registrations:
     title: 잿빛 위에 돋은 잎 (보컬)
   version: v1
 - managementId: audio.bgm.boar-ridge.instrumental.mp3
-  path: assets/audio/bgm/boar-ridge/v1/boar-ridge-instrumental.mp3
+  path: assets/audio/history/bgm/boar-ridge/v1/boar-ridge-instrumental.mp3
   sha256: 3b786579cc71edaef059f3add6a665532eb34dba4e7bd3451895289cfe192c6c
   source:
     attempt: e368db46c6e844b6aa5345fb1bd02932
     duration_seconds: 114.48
     generation_id: 2026-10-25_19-38-12-4febe4c5
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 강모 능선 원곡·MR 등록 · 가사 기반 제목 ID3v2.3 추가
+    original_path: assets/audio/bgm/boar-ridge/v1/boar-ridge-instrumental.mp3
     repository: slime-workflow
     title: 능선 너머 집으로 (MR)
   version: v1
+- managementId: audio.bgm.boar-ridge.instrumental.mp3
+  path: assets/audio/bgm/boar-ridge/v2/boar-ridge-instrumental-main.mp3
+  sha256: 336a3adf639fc6b557802a10acbbec36c5b2cc136b9b15437db93b8dca619022
+  source:
+    attempt: f291846dd1644873a0a53043ff348e59
+    duration_seconds: 113.905
+    filename: mr.mp3
+    generation_id: 2026-12-26_08-46-50-7dbe76f4
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 강모 능선 BGM r3 원곡·MR 채택 · main
+    repository: slime-workflow
+  version: v2
 - managementId: audio.bgm.boar-ridge.vocal.mp3
-  path: assets/audio/bgm/boar-ridge/v1/boar-ridge-vocal.mp3
+  path: assets/audio/history/bgm/boar-ridge/v1/boar-ridge-vocal.mp3
   sha256: c602f401be44ed6215d122b1791197e757335ae2dcecaff344877144002d2aeb
   source:
     attempt: e368db46c6e844b6aa5345fb1bd02932
     duration_seconds: 114.48
     generation_id: 2026-10-25_19-38-12-4febe4c5
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 강모 능선 원곡·MR 등록 · 가사 기반 제목 ID3v2.3 추가
+    original_path: assets/audio/bgm/boar-ridge/v1/boar-ridge-vocal.mp3
     repository: slime-workflow
     title: 능선 너머 집으로 (보컬)
   version: v1
+- managementId: audio.bgm.boar-ridge.vocal.mp3
+  path: assets/audio/bgm/boar-ridge/v2/boar-ridge-vocal-main.mp3
+  sha256: 1bcfcff5b30a2e6d7b135693bd46ca6f5a7cf19acea4c3c86b0339ca5cc9985b
+  source:
+    attempt: f291846dd1644873a0a53043ff348e59
+    duration_seconds: 113.905
+    filename: music.mp3
+    generation_id: 2026-12-26_08-46-50-7dbe76f4
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 강모 능선 BGM r3 원곡·MR 채택 · main
+    repository: slime-workflow
+  version: v2
 - managementId: audio.bgm.brine-bank.instrumental.mp3
   path: assets/audio/bgm/brine-bank/v1/brine-bank-instrumental.mp3
   sha256: 6497a8fbe3d2f7e0218ce840962a14d3567a0c8f42a523d9b1bdcdc135ea8b2c
@@ -953,10 +981,10 @@ registrations:
   version: v1
 - managementId: audio.map-bgm.catalog
   path: assets/audio/map-bgm.yaml
-  sha256: 5078ff3804a7b5ca031d6e06d5d7636c7b9fcc3a8b9f5ff0d8fef64294317ef7
+  sha256: 8c7d076b871b53cba1282d9bd2873a58966c30dd3c22baeed44bd51101cd3ebf
   source:
-    operation: 뿌리 오솔길 BGM r3 채택 · main
-    previous_catalog_sha256: e12acd041c1603ae72cfa0df808089e21cb408b03a27cf260095a7f51a713336
+    operation: 강모 능선 BGM r3 채택 · main
+    previous_catalog_sha256: 5078ff3804a7b5ca031d6e06d5d7636c7b9fcc3a8b9f5ff0d8fef64294317ef7
     repository: slime-assets
   version: v1
 - managementId: audio.map-bgm.catalog
