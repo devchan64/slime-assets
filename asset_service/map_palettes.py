@@ -2,6 +2,7 @@
 
 from copy import deepcopy
 from functools import partial
+from slime_engine.city import TERRAIN_ROWS
 from asset_service.asset_edit_contracts import WARD_TOWER_KIND
 
 TEXTURE_KEY_FIELD = 'textureKey'
@@ -15,7 +16,7 @@ TILE_PALETTE_KIND = 'tile'
 BILLBOARD_PALETTE_KIND = 'billboard'
 TERRAIN_LAYER_NAME = 'terrain'
 CLIFF_LAYER_NAME = 'cliff'
-MAP_GRID_BY_KIND = {CITY_MAP_KIND: 'terrainRows', FIELD_MAP_KIND: 'rows', BATTLE_MAP_KIND: 'terrain'}
+MAP_GRID_BY_KIND = {CITY_MAP_KIND: TERRAIN_ROWS, FIELD_MAP_KIND: 'rows', BATTLE_MAP_KIND: 'terrain'}
 MAP_TEXTURE_COLLECTIONS = {
     'objects': BILLBOARD_PALETTE_KIND,
     'groundOverrides': GROUND_LAYER_NAME,

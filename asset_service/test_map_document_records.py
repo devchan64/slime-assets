@@ -7,6 +7,27 @@ from asset_service.content_map_documents import split_map_document_records
 
 
 class MapDocumentRecordTests(TestCase):
+    def test_city_import_and_edit_require_the_same_registered_grid(self):
+        from asset_service.content_map_store import validate_map_field_changes
+
+        path = 'city_layouts/sample.yaml'
+        source = dict(cityId='sample', columns=2, rows=1, terrainRows=['gw'])
+        before = dict(managementId='sample', data=source)
+        previous = dict(management_id='sample')
+        for changes in (dict(terrainRows=['gx']), dict(terrainRows=['g']), dict(rows=2),
+                        dict(elevations=['01']), dict(elevations=[[0, 21]]), dict(elevations=[[0, '2']])):
+            candidate = dict(before, data=dict(source, **changes))
+            with self.subTest(changes=changes):
+                with self.assertRaises(ValueError):
+                    split_map_document_records(path, candidate)
+                with self.assertRaises(ValueError):
+                    validate_map_field_changes(path, candidate, candidate, previous)
+        validate_map_field_changes(path, before, before, previous)
+        _, formats, cells, _, _ = split_map_document_records(path, before)
+        self.assertNotIn('elevations', formats)
+        self.assertEqual(cells[-1], ('terrainRows', 1, 0, 'w'))
+        self.assertNotIn('elevations', before['data'])
+
     def setUp(self):
         self.path = 'field_tiles/sample.yaml'
         self.document = {'managementId': 'map.sample', 'data': {'rows': ['ab', 'cd']}}

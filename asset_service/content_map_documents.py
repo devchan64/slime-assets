@@ -11,6 +11,7 @@ from slime_engine.battlefield import (
     ObstacleCoverage, PlacementIssue, explicit_grid, is_blocked_cell, placement_issue, validate_explicit_field,
     validate_ground_overrides as validate_engine_ground_overrides, validate_spawns,
 )
+from slime_engine.city import CITY_ID, TERRAIN_ROWS, city_grid
 from slime_engine.geometry import COLUMN, COLUMNS, ROW, ROWS, point, rectangle_cells
 from slime_engine.spawn import SPAWNS
 from slime_engine.terrain import ELEVATIONS, HEIGHT_MOVEMENT, MOVEMENT_VERSION, elevation_grid, field_elevations
@@ -35,7 +36,7 @@ CITY_LAYOUT_INDEX = CITY_LAYOUT_PREFIX + 'index.yaml'
 SHARED_PROPERTY_DOCUMENT = 'sprite-display-properties.yaml'
 STRING_GRID_FORMAT = 'string'
 LIST_GRID_FORMAT = 'list'
-MAP_GRID_FIELD_NAMES = ('terrainRows', 'terrain', ELEVATIONS)
+MAP_GRID_FIELD_NAMES = (TERRAIN_ROWS, 'terrain', ELEVATIONS)
 MAP_PLACEMENT_KINDS = (WARD_TOWER_KIND, 'decoration', 'billboard')
 MAP_ANCHOR_VALUES = ('back', 'center', 'front')
 MAP_PLACEMENT_PATTERN = re.compile(r'[a-z][a-z0-9-]*')
@@ -407,6 +408,14 @@ def validate_field_heights(data: dict) -> None:
         elevation_grid(data, data.get(COLUMNS), data.get(ROWS))
 
 
+def validate_city_surface(data: dict) -> None:
+    """도시 원본과 크기를 선언한 격자를 검사한다. 배치만 담은 부분 문서에는 지형을 요구하지 않는다."""
+    if CITY_ID in data or (TERRAIN_ROWS in data and (COLUMNS in data or ROWS in data)):
+        city_grid(data)
+    elif data.get(ELEVATIONS) is not None:
+        elevation_grid(data, data.get(COLUMNS), data.get(ROWS))
+
+
 def split_map_document_records(current_document_path, current_document_record, current_footprint_sizes=None):
     validate_public_map_path(current_document_path)
     if not isinstance(current_document_record, dict) or set(current_document_record) != {
@@ -420,6 +429,8 @@ def split_map_document_records(current_document_path, current_document_record, c
         raise ValueError('맵 문서 data는 객체여야 합니다.')
     if current_document_path.startswith(TERRAIN_DOCUMENT_PREFIX):
         validate_field_heights(current_document_data)
+    elif current_document_path.startswith(CITY_LAYOUT_PREFIX):
+        validate_city_surface(current_document_data)
     current_grid_formats, current_grid_records = extract_map_grids(
         current_document_path, current_document_data
     )
