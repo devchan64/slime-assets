@@ -496,29 +496,57 @@ registrations:
     repository: slime-workflow
   version: v6
 - managementId: audio.bgm.lantern-wood.instrumental.mp3
-  path: assets/audio/bgm/lantern-wood/v1/lantern-wood-instrumental.mp3
+  path: assets/audio/history/bgm/lantern-wood/v1/lantern-wood-instrumental.mp3
   sha256: bed995cda84312918495ee8ed644e73dc829187ba9f6ddc31085017c59f9f637
   source:
     attempt: 33c177a027a1444e9f314200d7a6b2c1
     duration_seconds: 69.52
     generation_id: 2026-10-25_21-59-54-7f591b6c
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 등불 숲 원곡·MR 등록 · 가사 기반 제목 ID3v2.3 추가
+    original_path: assets/audio/bgm/lantern-wood/v1/lantern-wood-instrumental.mp3
     repository: slime-workflow
     title: 작은 빛이 이끄는 밤길 (MR)
   version: v1
+- managementId: audio.bgm.lantern-wood.instrumental.mp3
+  path: assets/audio/bgm/lantern-wood/v2/lantern-wood-instrumental-main.mp3
+  sha256: 0b541b61e30dfa5085c982eea9485a38544080fb105248bbf8f73afd0a2e75c9
+  source:
+    attempt: 80a735d19f044886a69acfcaf59babf0
+    duration_seconds: 114.219
+    filename: mr.mp3
+    generation_id: 2026-12-25_20-11-11-db38b102
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 등불 숲 BGM r4 원곡·MR 채택 · main
+    repository: slime-workflow
+  version: v2
 - managementId: audio.bgm.lantern-wood.vocal.mp3
-  path: assets/audio/bgm/lantern-wood/v1/lantern-wood-vocal.mp3
+  path: assets/audio/history/bgm/lantern-wood/v1/lantern-wood-vocal.mp3
   sha256: e70a416e9d02d1079c9691cccabd44dd00731c2b61ae7e4b68108bb9a8ae56b5
   source:
     attempt: 33c177a027a1444e9f314200d7a6b2c1
     duration_seconds: 69.52
     generation_id: 2026-10-25_21-59-54-7f591b6c
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 등불 숲 원곡·MR 등록 · 가사 기반 제목 ID3v2.3 추가
+    original_path: assets/audio/bgm/lantern-wood/v1/lantern-wood-vocal.mp3
     repository: slime-workflow
     title: 작은 빛이 이끄는 밤길 (보컬)
   version: v1
+- managementId: audio.bgm.lantern-wood.vocal.mp3
+  path: assets/audio/bgm/lantern-wood/v2/lantern-wood-vocal-main.mp3
+  sha256: 7add9d509a71445d78416b417ed4bbe9054a601b8e85a3467af31851162d747a
+  source:
+    attempt: 80a735d19f044886a69acfcaf59babf0
+    duration_seconds: 114.219
+    filename: music.mp3
+    generation_id: 2026-12-25_20-11-11-db38b102
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 등불 숲 BGM r4 원곡·MR 채택 · main
+    repository: slime-workflow
+  version: v2
 - managementId: audio.bgm.meadow-battle.instrumental.mp3
   path: assets/audio/bgm/meadow-battle/v1/meadow-battle-main.mp3
   sha256: 2bac29355f74dc710b2a80220dbd0507606508db93806121cc0f2a04dc57ffd4
@@ -1093,10 +1121,10 @@ registrations:
   version: v1
 - managementId: audio.map-bgm.catalog
   path: assets/audio/map-bgm.yaml
-  sha256: d71a30964a9131bf17fce09947375be28c3c1537cf57338dbb442b6be3a98514
+  sha256: 78a6e0b55438e66061fb83e116db55d69482e698cb17091d7d944b9cc3f070b3
   source:
-    operation: 갈대나루 BGM r4 채택 · main
-    previous_catalog_sha256: 1838064874bfeb9930eb51f051e25bfd46c2ad8b1386cbfde1969c905e68121b
+    operation: 등불 숲 BGM r4 채택 · main
+    previous_catalog_sha256: d71a30964a9131bf17fce09947375be28c3c1537cf57338dbb442b6be3a98514
     repository: slime-assets
   version: v1
 - managementId: audio.map-bgm.catalog
