@@ -168,14 +168,16 @@ registrations:
     title: 무너진 돌벽 너머
   version: v1
 - managementId: audio.bgm.broken-quarry.instrumental.mp3
-  path: assets/audio/bgm/broken-quarry/v1/broken-quarry-instrumental.mp3
+  path: assets/audio/history/bgm/broken-quarry/v1/broken-quarry-instrumental.mp3
   sha256: 48e7d69a131b616a775c2884dcf0c969be6b2158cde4af21c7965883c1da93c5
   source:
     attempt: ad67c75a6b394920baf6d6dd303cf523
     duration_seconds: 62.88
     generation_id: 2026-10-25_21-11-26-2c6e836e
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 깨진 채석장 원곡·MR 등록 · 가사 기반 제목 ID3v2.3 추가
+    original_path: assets/audio/bgm/broken-quarry/v1/broken-quarry-instrumental.mp3
     repository: slime-workflow
     title: 돌틈에 깃든 빛 (MR)
   version: v1
@@ -193,15 +195,29 @@ registrations:
     repository: slime-workflow
     title: 돌틈에 깃든 빛 (MR)
   version: v2
+- managementId: audio.bgm.broken-quarry.instrumental.mp3
+  path: assets/audio/bgm/broken-quarry/v3/broken-quarry-instrumental-main.mp3
+  sha256: 52365abb170c84b38a7f81103ea1e4c96e1ee69f4e9f8a74234b041e24568a6d
+  source:
+    attempt: 4916df83e63e46c7831867352f9108c7
+    duration_seconds: 101.564
+    filename: mr.mp3
+    generation_id: 2026-12-26_12-43-02-403c2694
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 깨진 채석장 BGM r5 원곡·MR 채택 · main
+    repository: slime-workflow
+  version: v3
 - managementId: audio.bgm.broken-quarry.vocal.mp3
-  path: assets/audio/bgm/broken-quarry/v1/broken-quarry-vocal.mp3
+  path: assets/audio/history/bgm/broken-quarry/v1/broken-quarry-vocal.mp3
   sha256: c861632428e9558fa772109570faffafe0544d4260f809f16e0f4db82f05f98e
   source:
     attempt: ad67c75a6b394920baf6d6dd303cf523
     duration_seconds: 62.88
     generation_id: 2026-10-25_21-11-26-2c6e836e
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 깨진 채석장 원곡·MR 등록 · 가사 기반 제목 ID3v2.3 추가
+    original_path: assets/audio/bgm/broken-quarry/v1/broken-quarry-vocal.mp3
     repository: slime-workflow
     title: 돌틈에 깃든 빛 (보컬)
   version: v1
@@ -219,6 +235,18 @@ registrations:
     repository: slime-workflow
     title: 돌틈에 깃든 빛 (보컬)
   version: v2
+- managementId: audio.bgm.broken-quarry.vocal.mp3
+  path: assets/audio/bgm/broken-quarry/v3/broken-quarry-vocal-main.mp3
+  sha256: c9a966edef13c6f60820471076cebe9d39bf910d14a62b79688fce4f03be0fe3
+  source:
+    attempt: 4916df83e63e46c7831867352f9108c7
+    duration_seconds: 101.564
+    filename: music.mp3
+    generation_id: 2026-12-26_12-43-02-403c2694
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 깨진 채석장 BGM r5 원곡·MR 채택 · main
+    repository: slime-workflow
+  version: v3
 - managementId: audio.bgm.cinder-path.instrumental.mp3
   path: assets/audio/history/bgm/cinder-path/v1/cinder-path-instrumental.mp3
   sha256: ab8b96003463f47a4edb1a8af4c5daf65bbe81adc1128198bbb48318b1b8a509
@@ -272,29 +300,57 @@ registrations:
     repository: slime-workflow
   version: v2
 - managementId: audio.bgm.clover-bank.instrumental.mp3
-  path: assets/audio/bgm/clover-bank/v1/clover-bank-instrumental.mp3
+  path: assets/audio/history/bgm/clover-bank/v1/clover-bank-instrumental.mp3
   sha256: 27c2aac935d4ec345058567b0b7a2f1e57c0971c4d7e60d6ceb55a8f4f52a58d
   source:
     attempt: 61494830719f4c54bc675750fd7ed28a
     duration_seconds: 66.95997916666667
     generation_id: 2026-10-25_18-57-08-46ce2f09
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 토끼풀 언덕 원곡·MR 등록 · 가사 기반 제목 ID3v2.3 추가
+    original_path: assets/audio/bgm/clover-bank/v1/clover-bank-instrumental.mp3
     repository: slime-workflow
     title: 작은 발걸음이 나누는 길 (MR)
   version: v1
+- managementId: audio.bgm.clover-bank.instrumental.mp3
+  path: assets/audio/bgm/clover-bank/v2/clover-bank-instrumental-main.mp3
+  sha256: 0d5bc52d9d6b3d0986c139c1838251dfe7ddb7ed77ca518b292aefa405a48462
+  source:
+    attempt: f953cc67e6d348e9b304df4c72b065bb
+    duration_seconds: 102.609
+    filename: mr.mp3
+    generation_id: 2026-12-26_12-43-01-c25cef5f
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 토끼풀 언덕 BGM r5 원곡·MR 채택 · main
+    repository: slime-workflow
+  version: v2
 - managementId: audio.bgm.clover-bank.vocal.mp3
-  path: assets/audio/bgm/clover-bank/v1/clover-bank-vocal.mp3
+  path: assets/audio/history/bgm/clover-bank/v1/clover-bank-vocal.mp3
   sha256: 454ce4f32a3e61622d9a2e238cf6138e9310f584358ceceeb608574a2f3304e3
   source:
     attempt: 61494830719f4c54bc675750fd7ed28a
     duration_seconds: 66.95997916666667
     generation_id: 2026-10-25_18-57-08-46ce2f09
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 토끼풀 언덕 원곡·MR 등록 · 가사 기반 제목 ID3v2.3 추가
+    original_path: assets/audio/bgm/clover-bank/v1/clover-bank-vocal.mp3
     repository: slime-workflow
     title: 작은 발걸음이 나누는 길 (보컬)
   version: v1
+- managementId: audio.bgm.clover-bank.vocal.mp3
+  path: assets/audio/bgm/clover-bank/v2/clover-bank-vocal-main.mp3
+  sha256: a0607297ab97f211a8bea9dc17ed3f711b69897e770b20756ba51ff6884ffcbb
+  source:
+    attempt: f953cc67e6d348e9b304df4c72b065bb
+    duration_seconds: 102.609
+    filename: music.mp3
+    generation_id: 2026-12-26_12-43-01-c25cef5f
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 토끼풀 언덕 BGM r5 원곡·MR 채택 · main
+    repository: slime-workflow
+  version: v2
 - managementId: audio.bgm.crystal-cut.instrumental.mp3
   path: assets/audio/bgm/crystal-cut/v1/crystal-cut-instrumental.mp3
   sha256: 233ad73ac7d440ca17a6cd2e284b735d3006e29c53f8ee872d8d5596142feb74
@@ -396,29 +452,57 @@ registrations:
     title: 등불 너머의 발소리
   version: v1
 - managementId: audio.bgm.dry-creek.instrumental.mp3
-  path: assets/audio/bgm/dry-creek/v1/dry-creek-instrumental.mp3
+  path: assets/audio/history/bgm/dry-creek/v1/dry-creek-instrumental.mp3
   sha256: b67e92be001b09996a78b7b0ed9c91937565f4ea5e868a07ae17d2315a361394
   source:
     attempt: f1abf46620cb48af8bafe521d41d42c4
     duration_seconds: 69.68
     generation_id: 2026-10-25_21-27-38-d2e37619
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 마른 개울 원곡·MR 등록 · 가사 기반 제목 ID3v2.3 추가
+    original_path: assets/audio/bgm/dry-creek/v1/dry-creek-instrumental.mp3
     repository: slime-workflow
     title: 물길이 남긴 지도 (MR)
   version: v1
+- managementId: audio.bgm.dry-creek.instrumental.mp3
+  path: assets/audio/bgm/dry-creek/v2/dry-creek-instrumental-main.mp3
+  sha256: 9319ada2b147614ed91f0be6615c3eb4608f2b52f7a3f036251c7ea0daadeca7
+  source:
+    attempt: d5b690a15d6a4dd1820713d16701b4ac
+    duration_seconds: 115.136
+    filename: mr.mp3
+    generation_id: 2026-12-26_12-43-03-2de93147
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 마른 개울 BGM r3 원곡·MR 채택 · main
+    repository: slime-workflow
+  version: v2
 - managementId: audio.bgm.dry-creek.vocal.mp3
-  path: assets/audio/bgm/dry-creek/v1/dry-creek-vocal.mp3
+  path: assets/audio/history/bgm/dry-creek/v1/dry-creek-vocal.mp3
   sha256: b766da547efa5cb426ffba82bcc45f54dc741081abd770b2f568f22dc4a0a6a6
   source:
     attempt: f1abf46620cb48af8bafe521d41d42c4
     duration_seconds: 69.68
     generation_id: 2026-10-25_21-27-38-d2e37619
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 마른 개울 원곡·MR 등록 · 가사 기반 제목 ID3v2.3 추가
+    original_path: assets/audio/bgm/dry-creek/v1/dry-creek-vocal.mp3
     repository: slime-workflow
     title: 물길이 남긴 지도 (보컬)
   version: v1
+- managementId: audio.bgm.dry-creek.vocal.mp3
+  path: assets/audio/bgm/dry-creek/v2/dry-creek-vocal-main.mp3
+  sha256: 34fb0b2a33eead657efb2aafccc658a2c2c21e1c89f1afea595ccbd7bbca6ab8
+  source:
+    attempt: d5b690a15d6a4dd1820713d16701b4ac
+    duration_seconds: 115.136
+    filename: music.mp3
+    generation_id: 2026-12-26_12-43-03-2de93147
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 마른 개울 BGM r3 원곡·MR 채택 · main
+    repository: slime-workflow
+  version: v2
 - managementId: audio.bgm.grainstead.instrumental.mp3
   path: assets/audio/bgm/grainstead/v1/grainstead-instrumental.mp3
   sha256: 4284324b00913433d277eae21f6cfb419226f3cebfab80832b0b6fcb467c98f4
@@ -876,29 +960,57 @@ registrations:
     repository: slime-workflow
   version: v2
 - managementId: audio.bgm.old-boundary-gate.instrumental.mp3
-  path: assets/audio/bgm/old-boundary-gate/v1/old-boundary-gate-instrumental.mp3
+  path: assets/audio/history/bgm/old-boundary-gate/v1/old-boundary-gate-instrumental.mp3
   sha256: 134b31116c95a28a511e7da9b5fd84b6786d403266ba07898b97791cd9437a49
   source:
     attempt: 22a604bd27004db39b779a0e179352ea
     duration_seconds: 61.44
     generation_id: 2026-10-25_22-35-48-7a202bd8
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 옛 경계문터 원곡·MR 등록 · 가사 기반 제목 ID3v2.3 추가
+    original_path: assets/audio/bgm/old-boundary-gate/v1/old-boundary-gate-instrumental.mp3
     repository: slime-workflow
     title: 무너진 경계 너머의 길 (MR)
   version: v1
+- managementId: audio.bgm.old-boundary-gate.instrumental.mp3
+  path: assets/audio/bgm/old-boundary-gate/v2/old-boundary-gate-instrumental-main.mp3
+  sha256: dbf267e6686d345ab80cd99ac1dd381f3a0eccb6519a34e4083db9de66257b7b
+  source:
+    attempt: a3b250862f664d179f4e8aac15781786
+    duration_seconds: 105.813
+    filename: mr.mp3
+    generation_id: 2026-12-26_12-43-01-4bd56f73
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 옛 경계문터 BGM r6 원곡·MR 채택 · main
+    repository: slime-workflow
+  version: v2
 - managementId: audio.bgm.old-boundary-gate.vocal.mp3
-  path: assets/audio/bgm/old-boundary-gate/v1/old-boundary-gate-vocal.mp3
+  path: assets/audio/history/bgm/old-boundary-gate/v1/old-boundary-gate-vocal.mp3
   sha256: a7a46a8a60a1e2f8c24f7b3eb6378dac5ce3df4b750c21a8a423bf73f369c56b
   source:
     attempt: 22a604bd27004db39b779a0e179352ea
     duration_seconds: 61.44
     generation_id: 2026-10-25_22-35-48-7a202bd8
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 옛 경계문터 원곡·MR 등록 · 가사 기반 제목 ID3v2.3 추가
+    original_path: assets/audio/bgm/old-boundary-gate/v1/old-boundary-gate-vocal.mp3
     repository: slime-workflow
     title: 무너진 경계 너머의 길 (보컬)
   version: v1
+- managementId: audio.bgm.old-boundary-gate.vocal.mp3
+  path: assets/audio/bgm/old-boundary-gate/v2/old-boundary-gate-vocal-main.mp3
+  sha256: 0b9489c4a8d87afe72a224c5610dbd898d7cc63b42441483e9e9c604b172ade6
+  source:
+    attempt: a3b250862f664d179f4e8aac15781786
+    duration_seconds: 105.813
+    filename: music.mp3
+    generation_id: 2026-12-26_12-43-01-4bd56f73
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 옛 경계문터 BGM r6 원곡·MR 채택 · main
+    repository: slime-workflow
+  version: v2
 - managementId: audio.bgm.old-orchard.instrumental.mp3
   path: assets/audio/history/bgm/old-orchard/v1/old-orchard-instrumental.mp3
   sha256: ba26e218cd3ff46134c36ef5b6c038bbd7913684a297a34b88a6618444fa02da
@@ -1272,29 +1384,57 @@ registrations:
     title: 갈대 사이 은빛 노래 (보컬)
   version: v1
 - managementId: audio.bgm.stonewarm.instrumental.mp3
-  path: assets/audio/bgm/stonewarm/v1/stonewarm-instrumental.mp3
+  path: assets/audio/history/bgm/stonewarm/v1/stonewarm-instrumental.mp3
   sha256: 807738967a65c431eae3543f169b9c3cd8336bb2e5b7f7f8c3b20b241f38e1ef
   source:
     attempt: 234c44787b3141f8a08f0a3223ab21f7
     duration_seconds: 76.64
     generation_id: 2026-10-25_21-27-39-47078adb
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 돌온재 원곡·MR 등록 · 가사 기반 제목 ID3v2.3 추가
+    original_path: assets/audio/bgm/stonewarm/v1/stonewarm-instrumental.mp3
     repository: slime-workflow
     title: 돌벽에 남은 온기 (MR)
   version: v1
+- managementId: audio.bgm.stonewarm.instrumental.mp3
+  path: assets/audio/bgm/stonewarm/v2/stonewarm-instrumental-main.mp3
+  sha256: 33bf61ac00da67c87e9e183b8973537977de8fad72121200ece156b76a50f55b
+  source:
+    attempt: 992c0e3855c24a8fab80c9f081ea798c
+    duration_seconds: 115.264
+    filename: mr.mp3
+    generation_id: 2026-12-26_12-43-03-3cdf9012
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 돌온재 BGM r3 원곡·MR 채택 · main
+    repository: slime-workflow
+  version: v2
 - managementId: audio.bgm.stonewarm.vocal.mp3
-  path: assets/audio/bgm/stonewarm/v1/stonewarm-vocal.mp3
+  path: assets/audio/history/bgm/stonewarm/v1/stonewarm-vocal.mp3
   sha256: 849d891cdf7558fe81f9534346c922ccb4e06c2b2a0b0cd8f726d1524ca71a10
   source:
     attempt: 234c44787b3141f8a08f0a3223ab21f7
     duration_seconds: 76.64
     generation_id: 2026-10-25_21-27-39-47078adb
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 돌온재 원곡·MR 등록 · 가사 기반 제목 ID3v2.3 추가
+    original_path: assets/audio/bgm/stonewarm/v1/stonewarm-vocal.mp3
     repository: slime-workflow
     title: 돌벽에 남은 온기 (보컬)
   version: v1
+- managementId: audio.bgm.stonewarm.vocal.mp3
+  path: assets/audio/bgm/stonewarm/v2/stonewarm-vocal-main.mp3
+  sha256: 94227957c8adfeacd6577f898c40d4bd2608000434d2ee5621654099aa7dc15c
+  source:
+    attempt: 992c0e3855c24a8fab80c9f081ea798c
+    duration_seconds: 115.264
+    filename: music.mp3
+    generation_id: 2026-12-26_12-43-03-3cdf9012
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 돌온재 BGM r3 원곡·MR 채택 · main
+    repository: slime-workflow
+  version: v2
 - managementId: audio.bgm.wind-hills.instrumental.mp3
   path: assets/audio/bgm/wind-hills/v1/wind-hills-instrumental.mp3
   sha256: fec99300b190475921a4f0ef8897a01e2ac1215e29679034600f5a3773add3ce
@@ -1373,10 +1513,10 @@ registrations:
   version: v1
 - managementId: audio.map-bgm.catalog
   path: assets/audio/map-bgm.yaml
-  sha256: 8ea08653114b34c4c31fc07d11aa029f371bc5a395bdc767e54c1e10164a3b3a
+  sha256: 25a784247c9ef6d9ec1f9d263e930129ee60497bc54c4b3d4a7907fb84c846a7
   source:
-    operation: 잿빛 숲가 BGM r2 채택 · main
-    previous_catalog_sha256: 0e5c41820ccd01b2a89e663ffc773ba695049a1719ab30ad17781907e4a4a28e
+    operation: 돌온재 BGM r3 채택 · main
+    previous_catalog_sha256: e10b9caec4ecbb7b5f16c5e0520fc9357429db0032f6c75f4c82e2e32c6d4693
     repository: slime-assets
   version: v1
 - managementId: audio.map-bgm.catalog
