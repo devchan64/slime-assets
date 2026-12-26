@@ -10,7 +10,7 @@
 
 1. 현행 YAML의 영문 `prompt` 값 전체를 그대로 생성 요청에 넣는다. `prompt_ko`는 제작자가 뜻을 확인하고 결과를 검수할 때 사용한다. 인물 컷과 장소·사물 컷 모두 같은 화풍을 적용한다.
 2. 이어서 해당 대사 구간에서 보여 줄 인물, 행동, 단서와 구도를 적는다. 인물이 있으면 승인된 전신 4방향 원화와 얼굴 기준을 참조 이미지로 전달하고 어느 이미지가 누구인지 명시한다. 등이나 팔만 보이는 인물도 해당 방향 원화에서 옷의 색, 소매, 장비가 이어지는 방식을 확인한다.
-3. 예를 들어 `cs-garam-ep00-art-023-v1.webp`에는 공통 화풍 원문 뒤에 “도윤이 칼자루를 잡고 뒤를 돌아본다. 유나는 수레의 짐을 묶고, 길 앞에는 슬라임 둘이 있다”라는 장면 지시를 붙인다. 도윤의 등판과 유나의 소매는 두 사람의 전신 원화에 맞추고, 칼자루를 잡은 손과 수레 고정줄이 대화창 크기에서도 보이게 배치한다.
+3. 예를 들어 `cs-garam-ep00-art-023-main.webp`에는 공통 화풍 원문 뒤에 “도윤이 칼자루를 잡고 뒤를 돌아본다. 유나는 수레의 짐을 묶고, 길 앞에는 슬라임 둘이 있다”라는 장면 지시를 붙인다. 도윤의 등판과 유나의 소매는 두 사람의 전신 원화에 맞추고, 칼자루를 잡은 손과 수레 고정줄이 대화창 크기에서도 보이게 배치한다.
 
 ## 파일 이름과 버전
 
@@ -21,7 +21,7 @@
 | 용도 | 경로 예시 | 적용 기준 |
 |---|---|---|
 | 신규 장면·장소 삽화 | `assets/story/illustrations/garam/ep00-prologue/cs-garam-ep00-art-017-main.webp` | 대본의 삽화 ID와 파일명을 일치시킨다. |
-| 여러 장면에서 쓰는 단서 | `assets/story/illustrations/garam/ep00-prologue/cs-garam-ep00-art-013-v1.webp` | 같은 그림을 사용하는 장면들이 하나의 식별자를 공유한다. |
+| 여러 장면에서 쓰는 단서 | `assets/story/illustrations/garam/ep00-prologue/cs-garam-ep00-art-029-main.webp` | 같은 그림을 사용하는 장면들이 하나의 식별자를 공유한다. |
 | 화자 초상화 | `assets/story/portraits/mire-face-v1.webp` | 얼굴 원화와 표시 규격은 저장소의 [초상화 지침](../../../AGENTS.md#스토리-대화-초상화)을 따른다. |
 
 가람편 삽화는 처음 사용한 에피소드의 폴더에 둔다. 폴더는 `ep00-prologue`부터 `ep07-epilogue`까지 기존 에피소드 문서에 대응한다. 최초 배정한 세 자리 번호와 소유 에피소드는 유지한다. 다른 에피소드에서는 복사 없이 소유 팔레트를 참조한다. 기존 그림을 재사용할 때는 최초 사용 에피소드에 등록하고 제작 대기표에서 제외한다.
@@ -30,14 +30,14 @@
 
 1. `content.asset_registrations`에 실제 WebP의 저장소 상대 경로, 관리 ID, 버전, SHA-256, 가로·세로 크기와 출처를 등록한다.
 2. 서버 개발 저장소의 `ledger/character-story/illustrations.yaml`에 같은 관리 ID·버전·경로·해시를 등록한다. `illustrationId`는 확장자를 뺀 파일명이다. 기존 대본 키는 호환 별칭으로 유지한다. 게임 응답에는 버전을 포함한 삽화 ID를 사용한다.
-3. 서버의 `ledger/character-story/illustrations/`에 소유 키와 버전 ID를 기록한다. 장면별 `bindings.illustrations.palette`에는 `ref`와 대체 설명을 등록한다. 예를 들어 프롤로그의 표식 그림은 `art-013`, 다른 부에서 회상할 때는 `CS-GARAM-EP00/art-013`을 쓴다. `screens`에서 대사·행동·분기 ID와 그림을 연결한다. 진입 경로에는 이미 알려진 단서만 보이는 그림을 고른다.
-4. 게임에서 /v1/game/story/illustrations/cs-garam-ep00-art-013-v1 같은 주소로 이미지를 요청하고 응답 해시와 화면의 대체 설명을 확인한다.
+3. 서버의 `ledger/character-story/illustrations/`에 소유 키와 버전 ID를 기록한다. 장면별 `bindings.illustrations.palette`에는 `ref`와 대체 설명을 등록한다. 예를 들어 프롤로그의 나침반 그림은 `art-029`, 다른 부에서 회상할 때는 `CS-GARAM-EP00/art-029`을 쓴다. `screens`에서 대사·행동·분기 ID와 그림을 연결한다. 진입 경로에는 이미 알려진 단서만 보이는 그림을 고른다.
+4. 게임에서 /v1/game/story/illustrations/cs-garam-ep00-art-029-main 같은 주소로 이미지를 요청하고 응답 해시와 화면의 대체 설명을 확인한다.
 
 경로만 옮기는 경우에는 그림의 관리 ID·버전·해시를 보존하고 등록부와 소비자 경로를 함께 갱신한다. 이전 버전의 삭제는 장면 대본과 소비자 잠금에서 참조가 끝났는지 확인한 뒤 진행한다.
 
 ## 스토리 원장 관리
 
-캐릭터 스토리 관리 ID는 `image.backend.story.cs-garam-ep00-art-013`처럼 버전과 확장자를 제외한다. 버전은 `version` 필드에 기록한다. 등록 전에 `asset_service.registrations.story_catalog_owner()`로 원장 파일을 결정한다. 이 예시는 `ledger/catalog/story-garam-ep00.yaml`에 모든 버전을 모은다. 등록된 그림이 없는 에피소드는 첫 등록 시 원장을 만든다. 초상화 등 기존 이름은 기존 알파벳 구간을 유지한다.
+캐릭터 스토리 관리 ID는 `image.backend.story.cs-garam-ep00-art-029`처럼 버전과 확장자를 제외한다. 버전은 `version` 필드에 기록한다. 등록 전에 `asset_service.registrations.story_catalog_owner()`로 원장 파일을 결정한다. 이 예시는 `ledger/catalog/story-garam-ep00.yaml`에 모든 버전을 모은다. 등록된 그림이 없는 에피소드는 첫 등록 시 원장을 만든다. 초상화 등 기존 이름은 기존 알파벳 구간을 유지한다.
 
 1. 전체 조회는 저장소 루트에서 `python -m asset_service.registrations .` 또는 `read_catalog()`를 사용한다. 단일 파일을 가정하는 구형 도구는 사용하지 않는다. 구간별 최신 건수는 `grep -c '  managementId:' ledger/catalog/story-*.yaml`로 확인한다.
 2. 등록은 기존 등록 서비스의 `update_entries()`와 원장 발행 절차를 사용한다. 변경한 구간과 `ledger/manifest.yaml`을 함께 검토한다. 변경 도중 다른 세대가 발행되면 최신 원장을 다시 읽고 미반영 건만 재시도한다. 단일 원장과 분할 원장을 섞거나 이전 매니페스트로 덮어쓰지 않는다.
