@@ -552,29 +552,57 @@ registrations:
     repository: slime-workflow
   version: v5
 - managementId: audio.bgm.mill-ridge.instrumental.mp3
-  path: assets/audio/bgm/mill-ridge/v1/mill-ridge-instrumental.mp3
+  path: assets/audio/history/bgm/mill-ridge/v1/mill-ridge-instrumental.mp3
   sha256: 6781625e01e808927f5e7e96d1a6b660dd884f35592d301b8bb4b018e7f76513
   source:
     attempt: a8115fbef07343ddb95919d86ca97a1a
     duration_seconds: 86.56
     generation_id: 2026-10-25_21-27-40-97defb88
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 맷돌등성이 원곡·MR 등록 · 가사 기반 제목 ID3v2.3 추가
+    original_path: assets/audio/bgm/mill-ridge/v1/mill-ridge-instrumental.mp3
     repository: slime-workflow
     title: 바람 속에 여민 걸음 (MR)
   version: v1
+- managementId: audio.bgm.mill-ridge.instrumental.mp3
+  path: assets/audio/bgm/mill-ridge/v2/mill-ridge-instrumental-main.mp3
+  sha256: 180233760d5b1cd2e06f78bc1915d5ef854504a7c94a8617c1f42333e0b7105d
+  source:
+    attempt: df3b1a4697f7477099bf6db2cea2f0cf
+    duration_seconds: 108.855
+    filename: mr.mp3
+    generation_id: 2026-12-25_20-11-11-6b2a1b97
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 맷돌등성이 BGM r4 원곡·MR 채택 · main
+    repository: slime-workflow
+  version: v2
 - managementId: audio.bgm.mill-ridge.vocal.mp3
-  path: assets/audio/bgm/mill-ridge/v1/mill-ridge-vocal.mp3
+  path: assets/audio/history/bgm/mill-ridge/v1/mill-ridge-vocal.mp3
   sha256: 6d00487f25f1968194162d80c51e8034668b73927289319a88384e36c6355d5d
   source:
     attempt: a8115fbef07343ddb95919d86ca97a1a
     duration_seconds: 86.56
     generation_id: 2026-10-25_21-27-40-97defb88
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 맷돌등성이 원곡·MR 등록 · 가사 기반 제목 ID3v2.3 추가
+    original_path: assets/audio/bgm/mill-ridge/v1/mill-ridge-vocal.mp3
     repository: slime-workflow
     title: 바람 속에 여민 걸음 (보컬)
   version: v1
+- managementId: audio.bgm.mill-ridge.vocal.mp3
+  path: assets/audio/bgm/mill-ridge/v2/mill-ridge-vocal-main.mp3
+  sha256: 681339d082b160725aa8cf128dca85186523cfc32a94db432f785726326dc540
+  source:
+    attempt: df3b1a4697f7477099bf6db2cea2f0cf
+    duration_seconds: 108.855
+    filename: music.mp3
+    generation_id: 2026-12-25_20-11-11-6b2a1b97
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 맷돌등성이 BGM r4 원곡·MR 채택 · main
+    repository: slime-workflow
+  version: v2
 - managementId: audio.bgm.mist-lake.instrumental.mp3
   path: assets/audio/bgm/mist-lake/v1/mist-lake-instrumental.mp3
   sha256: 8cb4bcb0551058c16c78a53082088400b189fa36c58f396493d8b9bad906b139
@@ -981,10 +1009,10 @@ registrations:
   version: v1
 - managementId: audio.map-bgm.catalog
   path: assets/audio/map-bgm.yaml
-  sha256: 8c7d076b871b53cba1282d9bd2873a58966c30dd3c22baeed44bd51101cd3ebf
+  sha256: 7e5fac44c602a738eeaedde872941d8f966be80bda962803da12d63f3e41f0c6
   source:
-    operation: 강모 능선 BGM r3 채택 · main
-    previous_catalog_sha256: 5078ff3804a7b5ca031d6e06d5d7636c7b9fcc3a8b9f5ff0d8fef64294317ef7
+    operation: 맷돌등성이 BGM r4 채택 · main
+    previous_catalog_sha256: 8c7d076b871b53cba1282d9bd2873a58966c30dd3c22baeed44bd51101cd3ebf
     repository: slime-assets
   version: v1
 - managementId: audio.map-bgm.catalog
