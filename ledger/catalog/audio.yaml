@@ -628,29 +628,57 @@ registrations:
     title: 안개 너머 다시 찾은 길 (보컬)
   version: v1
 - managementId: audio.bgm.moss-clearing.instrumental.mp3
-  path: assets/audio/bgm/moss-clearing/v1/moss-clearing-instrumental.mp3
+  path: assets/audio/history/bgm/moss-clearing/v1/moss-clearing-instrumental.mp3
   sha256: 6d75a11be766a274bedaad997a43a1d2c5f02af6476d07705ad9e9869c2e0114
   source:
     attempt: 81ac271010a743b797f848d6f20c3754
     duration_seconds: 94.64
     generation_id: 2026-10-25_21-27-39-0a644cd4
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 이끼 공터 원곡·MR 등록 · 가사 기반 제목 ID3v2.3 추가
+    original_path: assets/audio/bgm/moss-clearing/v1/moss-clearing-instrumental.mp3
     repository: slime-workflow
     title: 다시 숨 쉬는 초록 (MR)
   version: v1
+- managementId: audio.bgm.moss-clearing.instrumental.mp3
+  path: assets/audio/bgm/moss-clearing/v2/moss-clearing-instrumental-main.mp3
+  sha256: ff3bb32079a87c2a41d1f6e3296e8e2b6d701777db0448f9b8c24ef1cd353ae1
+  source:
+    attempt: 187737e0dccc45c9b294f1988c1a4154
+    duration_seconds: 124.111
+    filename: mr.mp3
+    generation_id: 2026-12-25_20-11-11-e9e43cfd
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 이끼 공터 BGM r4 원곡·MR 채택 · main
+    repository: slime-workflow
+  version: v2
 - managementId: audio.bgm.moss-clearing.vocal.mp3
-  path: assets/audio/bgm/moss-clearing/v1/moss-clearing-vocal.mp3
+  path: assets/audio/history/bgm/moss-clearing/v1/moss-clearing-vocal.mp3
   sha256: 2b927a83e505403bea7354f79614223dbf53923e17a5c506bf8f4feeb0d529b3
   source:
     attempt: 81ac271010a743b797f848d6f20c3754
     duration_seconds: 94.64
     generation_id: 2026-10-25_21-27-39-0a644cd4
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 이끼 공터 원곡·MR 등록 · 가사 기반 제목 ID3v2.3 추가
+    original_path: assets/audio/bgm/moss-clearing/v1/moss-clearing-vocal.mp3
     repository: slime-workflow
     title: 다시 숨 쉬는 초록 (보컬)
   version: v1
+- managementId: audio.bgm.moss-clearing.vocal.mp3
+  path: assets/audio/bgm/moss-clearing/v2/moss-clearing-vocal-main.mp3
+  sha256: a330bbf2757f45ffac21d98a242544bf9d1c60ccc8e4e04337ddf53f77a9350a
+  source:
+    attempt: 187737e0dccc45c9b294f1988c1a4154
+    duration_seconds: 124.111
+    filename: music.mp3
+    generation_id: 2026-12-25_20-11-11-e9e43cfd
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 이끼 공터 BGM r4 원곡·MR 채택 · main
+    repository: slime-workflow
+  version: v2
 - managementId: audio.bgm.old-boundary-gate.instrumental.mp3
   path: assets/audio/bgm/old-boundary-gate/v1/old-boundary-gate-instrumental.mp3
   sha256: 134b31116c95a28a511e7da9b5fd84b6786d403266ba07898b97791cd9437a49
@@ -1009,10 +1037,10 @@ registrations:
   version: v1
 - managementId: audio.map-bgm.catalog
   path: assets/audio/map-bgm.yaml
-  sha256: 7e5fac44c602a738eeaedde872941d8f966be80bda962803da12d63f3e41f0c6
+  sha256: c056c8ad2cf86e815ad47c8a644910266c2c1e09e3ac0a93cb863cc1ffaac3ec
   source:
-    operation: 맷돌등성이 BGM r4 채택 · main
-    previous_catalog_sha256: 8c7d076b871b53cba1282d9bd2873a58966c30dd3c22baeed44bd51101cd3ebf
+    operation: 이끼 공터 BGM r4 채택 · main
+    previous_catalog_sha256: 7e5fac44c602a738eeaedde872941d8f966be80bda962803da12d63f3e41f0c6
     repository: slime-assets
   version: v1
 - managementId: audio.map-bgm.catalog
