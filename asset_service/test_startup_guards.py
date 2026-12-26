@@ -29,6 +29,15 @@ class StartupGuardTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '필드 크기 불일치'):
             battlefield_grid(dict(data, rows=3, obstacleLayout='automatic'))
 
+    def test_ground_override_error_precedes_spawn_validation(self):
+        field = dict(columns=4, rows=3, terrain=['gggg'] * 3, obstacleLayout='explicit',
+                     groundOverrides=[{}], allySpawns=[], enemySpawns=[])
+        with self.assertRaisesRegex(ValueError, '지면 외형'):
+            validate_battlefield_registered_objects(dict(data=field), {})
+        field['groundOverrides'] = []
+        with self.assertRaisesRegex(ValueError, '스폰 후보 오류: allySpawns'):
+            validate_battlefield_registered_objects(dict(data=field), {})
+
     def test_battlefield_registered_scenery_contract(current_test_case):
         current_object_record = dict(id='fern', kind='decoration', textureKey='fern', position=dict(column=2, row=1))
         current_document_record = dict(data=dict(columns=4, rows=3, terrain=['gggg'] * 3, obstacleLayout='explicit',

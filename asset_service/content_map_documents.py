@@ -7,12 +7,11 @@ from psycopg.types.json import Jsonb
 from slime_engine.battlefield import (
     BLOCKED_CELLS, OBSTACLE as BATTLEFIELD_OBSTACLE_ROLE, ROLE, SCENERY as BATTLEFIELD_SCENERY_ROLE,
     EXPLICIT_BLOCKED_CODES as BLOCKED_TERRAIN_CODES, EXPLICIT_LAYOUT as EXPLICIT_OBSTACLE_LAYOUT,
-    EXPLICIT_TERRAIN_CODES as BATTLEFIELD_TERRAIN_CODES, TERRAIN,
-    PlacementIssue, explicit_blocked_cells, opposing_spawns, placement_issue,
+    EXPLICIT_TERRAIN_CODES as BATTLEFIELD_TERRAIN_CODES, OBSTACLE_LAYOUT,
+    PlacementIssue, explicit_grid, placement_issue, validate_spawns,
 )
-from slime_engine.geometry import COLUMN, COLUMNS, ROW, ROWS, point, rectangle_cells
+from slime_engine.geometry import COLUMN, ROW, point, rectangle_cells
 from slime_engine.spawn import SPAWNS
-from slime_engine.terrain import BRIDGES
 from slime_engine.billboard import ANCHOR_MODE, ANCHOR_X, ANCHOR_Y, MOVEMENT_FIELDS, PLACEMENT_ANCHOR, POSITION
 from asset_service.asset_edit_contracts import WARD_TOWER_KIND
 
@@ -69,7 +68,6 @@ PUBLIC_MAP_DOCUMENT_ROOTS = frozenset(
 )
 
 
-OBSTACLE_LAYOUT = 'obstacleLayout'
 BATTLEFIELD_SPAWN_FIELDS = tuple(SPAWNS.values())
 # BattlefieldGroundOverride와 동일한 육지 외형만 발행한다. 빌보드 이름에는 이 제한을 적용하지 않는다.
 BATTLEFIELD_GROUND_TEXTURES = frozenset(
@@ -94,18 +92,8 @@ BATTLEFIELD_GROUND_TEXTURES = frozenset(
 
 
 def battlefield_grid(current_field_data: dict) -> tuple[int, int, set[tuple[int, int]]]:
-    """먼저 문서 크기와 배치 형식을 확인한 뒤 지형만으로 차단 칸을 계산한다."""
-    columns, rows = current_field_data.get(COLUMNS), current_field_data.get(ROWS)
-    terrain = current_field_data.get(TERRAIN)
-    if type(columns) is not int or type(rows) is not int or columns <= 0 or rows <= 0:
-        raise ValueError('전투필드 크기 오류')
-    if not isinstance(terrain, list) or len(terrain) != rows or any(
-        not isinstance(row, str) or len(row) != columns for row in terrain
-    ):
-        raise ValueError('전투필드 지형과 필드 크기 불일치')
-    if current_field_data.get(OBSTACLE_LAYOUT) != EXPLICIT_OBSTACLE_LAYOUT or current_field_data.get(BRIDGES):
-        raise ValueError('전투필드에는 명시적 장애물 배치가 필요하며 교량은 사용할 수 없습니다.')
-    return columns, rows, explicit_blocked_cells(terrain, columns, rows)
+    """등록과 복원에서 같은 명시적 전투필드 형식을 요구한다."""
+    return explicit_grid(current_field_data)
 
 
 def validate_ground_overrides(current_field_data, current_column_count, current_row_count):
@@ -137,32 +125,8 @@ def validate_ground_overrides(current_field_data, current_column_count, current_
 
 
 def validate_battlefield_spawns(current_field_data, current_column_count, current_row_count, blocked):
-    current_spawn_positions = []
-    for current_spawn_name in BATTLEFIELD_SPAWN_FIELDS:
-        current_spawn_records = current_field_data.get(current_spawn_name)
-        if (
-            not isinstance(current_spawn_records, list)
-            or len(current_spawn_records) < 4
-            or any(
-                not isinstance(current_position, list)
-                or len(current_position) != 2
-                or any(type(current_axis) is not int or current_axis < 0 for current_axis in current_position)
-                or current_position[0] >= current_column_count
-                or current_position[1] >= current_row_count
-                for current_position in current_spawn_records
-            )
-        ):
-            raise ValueError('전투필드 스폰 후보 오류: ' + current_spawn_name)
-        current_spawn_positions.append(
-            {tuple(current_position) for current_position in current_spawn_records}
-        )
-        if len(current_spawn_positions[-1]) != len(current_spawn_records):
-            raise ValueError('전투필드 스폰 후보 중복')
-    current_ally_positions, current_enemy_positions = current_spawn_positions
-    if not opposing_spawns(current_ally_positions, current_enemy_positions, current_column_count, current_row_count):
-        raise ValueError('전투필드 스폰 후보는 180도 회전 대칭이어야 합니다.')
-    if blocked & (current_ally_positions | current_enemy_positions):
-        raise ValueError('전투필드 스폰 후보가 차단 칸과 겹칩니다.')
+    """지면 외형 검사 뒤 후보를 확인해 기존 문서 오류의 보고 순서를 유지한다."""
+    validate_spawns(current_field_data, current_column_count, current_row_count, blocked)
 
 
 def battlefield_obstacle_cells(
