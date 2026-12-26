@@ -236,29 +236,57 @@ registrations:
     title: 돌결에 모인 새벽빛 (보컬)
   version: v1
 - managementId: audio.bgm.dawn-overlook.instrumental.mp3
-  path: assets/audio/bgm/dawn-overlook/v1/dawn-overlook-instrumental.mp3
+  path: assets/audio/history/bgm/dawn-overlook/v1/dawn-overlook-instrumental.mp3
   sha256: bab6e9a47c86a561540aa4fb007e1e8a4fac3c9a01f0092e535a65c2c28a4b0e
   source:
     attempt: 9436afc52355452a82abc8bc28aeb466
     duration_seconds: 63.76
     generation_id: 2026-10-25_21-27-38-df5ba618
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 새벽 전망대 원곡·MR 등록 · 가사 기반 제목 ID3v2.3 추가
+    original_path: assets/audio/bgm/dawn-overlook/v1/dawn-overlook-instrumental.mp3
     repository: slime-workflow
     title: 첫빛 아래 이어진 길 (MR)
   version: v1
+- managementId: audio.bgm.dawn-overlook.instrumental.mp3
+  path: assets/audio/bgm/dawn-overlook/v2/dawn-overlook-instrumental-main.mp3
+  sha256: 9bf697fe355b23be0be3009ba59c8d675003fd36f610364577b9a6ce280bdccc
+  source:
+    attempt: e598c705d2d24282aa26f04c8c277121
+    duration_seconds: 124.238
+    filename: mr.mp3
+    generation_id: 2026-12-25_20-11-11-afe4ce29
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 새벽 전망대 BGM r4 원곡·MR 채택 · main
+    repository: slime-workflow
+  version: v2
 - managementId: audio.bgm.dawn-overlook.vocal.mp3
-  path: assets/audio/bgm/dawn-overlook/v1/dawn-overlook-vocal.mp3
+  path: assets/audio/history/bgm/dawn-overlook/v1/dawn-overlook-vocal.mp3
   sha256: 2f66f66a120218d9bf9f967d3b3d819b8cb36926f606579927e2ce940f034d1b
   source:
     attempt: 9436afc52355452a82abc8bc28aeb466
     duration_seconds: 63.76
     generation_id: 2026-10-25_21-27-38-df5ba618
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 새벽 전망대 원곡·MR 등록 · 가사 기반 제목 ID3v2.3 추가
+    original_path: assets/audio/bgm/dawn-overlook/v1/dawn-overlook-vocal.mp3
     repository: slime-workflow
     title: 첫빛 아래 이어진 길 (보컬)
   version: v1
+- managementId: audio.bgm.dawn-overlook.vocal.mp3
+  path: assets/audio/bgm/dawn-overlook/v2/dawn-overlook-vocal-main.mp3
+  sha256: 2efd24b89a83a33bf484b899428f905ff0c8f261d22f0dcc9f573414cdbd54ce
+  source:
+    attempt: e598c705d2d24282aa26f04c8c277121
+    duration_seconds: 124.238
+    filename: music.mp3
+    generation_id: 2026-12-25_20-11-11-afe4ce29
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 새벽 전망대 BGM r4 원곡·MR 채택 · main
+    repository: slime-workflow
+  version: v2
 - managementId: audio.bgm.depot-maze-battle.instrumental.mp3
   path: assets/audio/bgm/depot-maze-battle/v1/depot-maze-battle-main.mp3
   sha256: 03b08d81f2b99d8b208a4ead2b24cfdf24a757a8470f5a9cc5462264d2c1a800
@@ -1037,10 +1065,10 @@ registrations:
   version: v1
 - managementId: audio.map-bgm.catalog
   path: assets/audio/map-bgm.yaml
-  sha256: c056c8ad2cf86e815ad47c8a644910266c2c1e09e3ac0a93cb863cc1ffaac3ec
+  sha256: 1838064874bfeb9930eb51f051e25bfd46c2ad8b1386cbfde1969c905e68121b
   source:
-    operation: 이끼 공터 BGM r4 채택 · main
-    previous_catalog_sha256: 7e5fac44c602a738eeaedde872941d8f966be80bda962803da12d63f3e41f0c6
+    operation: 새벽 전망대 BGM r4 채택 · main
+    previous_catalog_sha256: c056c8ad2cf86e815ad47c8a644910266c2c1e09e3ac0a93cb863cc1ffaac3ec
     repository: slime-assets
   version: v1
 - managementId: audio.map-bgm.catalog
