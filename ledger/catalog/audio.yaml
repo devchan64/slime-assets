@@ -76,29 +76,57 @@ registrations:
     repository: slime-workflow
   version: v2
 - managementId: audio.bgm.brine-bank.instrumental.mp3
-  path: assets/audio/bgm/brine-bank/v1/brine-bank-instrumental.mp3
+  path: assets/audio/history/bgm/brine-bank/v1/brine-bank-instrumental.mp3
   sha256: 6497a8fbe3d2f7e0218ce840962a14d3567a0c8f42a523d9b1bdcdc135ea8b2c
   source:
     attempt: 094f00d31c424edbbae0af155439db06
     duration_seconds: 98.64
     generation_id: 2026-10-25_22-28-16-b20fc278
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 짠물둔덕 원곡·MR 등록 · 가사 기반 제목 ID3v2.3 추가
+    original_path: assets/audio/bgm/brine-bank/v1/brine-bank-instrumental.mp3
     repository: slime-workflow
     title: 소금바람 따라 집으로 (MR)
   version: v1
+- managementId: audio.bgm.brine-bank.instrumental.mp3
+  path: assets/audio/bgm/brine-bank/v2/brine-bank-instrumental-main.mp3
+  sha256: 0bddbec72e1a5a2abcf146726f1673d3bc88f794c24f5a8041a785febd7109a4
+  source:
+    attempt: 569d402838e74dc59a2bfdb017a48629
+    duration_seconds: 105.21
+    filename: mr.mp3
+    generation_id: 2026-12-25_20-11-10-4577f360
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 짠물둔덕 BGM r2 원곡·MR 채택 · main
+    repository: slime-workflow
+  version: v2
 - managementId: audio.bgm.brine-bank.vocal.mp3
-  path: assets/audio/bgm/brine-bank/v1/brine-bank-vocal.mp3
+  path: assets/audio/history/bgm/brine-bank/v1/brine-bank-vocal.mp3
   sha256: 2cc303e5b2b7b80c930be66b746e1607eea3df3c097943d5e82cde6699f94622
   source:
     attempt: 094f00d31c424edbbae0af155439db06
     duration_seconds: 98.64
     generation_id: 2026-10-25_22-28-16-b20fc278
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 짠물둔덕 원곡·MR 등록 · 가사 기반 제목 ID3v2.3 추가
+    original_path: assets/audio/bgm/brine-bank/v1/brine-bank-vocal.mp3
     repository: slime-workflow
     title: 소금바람 따라 집으로 (보컬)
   version: v1
+- managementId: audio.bgm.brine-bank.vocal.mp3
+  path: assets/audio/bgm/brine-bank/v2/brine-bank-vocal-main.mp3
+  sha256: b2421ac55f77d52d12f3dc3f1dcd794227f039bd0d1a68d5be67b6791c4148d7
+  source:
+    attempt: 569d402838e74dc59a2bfdb017a48629
+    duration_seconds: 105.21
+    filename: music.mp3
+    generation_id: 2026-12-25_20-11-10-4577f360
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 짠물둔덕 BGM r2 원곡·MR 채택 · main
+    repository: slime-workflow
+  version: v2
 - managementId: audio.bgm.broken-quarry-battle.instrumental.mp3
   path: assets/audio/bgm/broken-quarry-battle/v1/broken-quarry-battle-main.mp3
   sha256: bcbaf24976ceb795d05abff0f4203aa96b049253b1c1b544a86d29bfe28896ba
@@ -760,53 +788,109 @@ registrations:
     title: 무너진 경계 너머의 길 (보컬)
   version: v1
 - managementId: audio.bgm.old-orchard.instrumental.mp3
-  path: assets/audio/bgm/old-orchard/v1/old-orchard-instrumental.mp3
+  path: assets/audio/history/bgm/old-orchard/v1/old-orchard-instrumental.mp3
   sha256: ba26e218cd3ff46134c36ef5b6c038bbd7913684a297a34b88a6618444fa02da
   source:
     attempt: 5dca4f119dff414ea1bda39588121d21
     duration_seconds: 66.56
     generation_id: 2026-10-25_21-27-39-8beb45cd
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 묵은 과수원 원곡·MR 등록 · 가사 기반 제목 ID3v2.3 추가
+    original_path: assets/audio/bgm/old-orchard/v1/old-orchard-instrumental.mp3
     repository: slime-workflow
     title: 오래된 나무의 다정한 노래 (MR)
   version: v1
+- managementId: audio.bgm.old-orchard.instrumental.mp3
+  path: assets/audio/bgm/old-orchard/v2/old-orchard-instrumental-main.mp3
+  sha256: 0a720be464d4e3f07933e9b47878846cf8f124765dc7d692b24286cb8d571b4c
+  source:
+    attempt: e6f32701d5734659bd99adbb29713240
+    duration_seconds: 120.395
+    filename: mr.mp3
+    generation_id: 2026-12-25_20-11-10-ea5b1075
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 묵은 과수원 BGM r4 원곡·MR 채택 · main
+    repository: slime-workflow
+  version: v2
 - managementId: audio.bgm.old-orchard.vocal.mp3
-  path: assets/audio/bgm/old-orchard/v1/old-orchard-vocal.mp3
+  path: assets/audio/history/bgm/old-orchard/v1/old-orchard-vocal.mp3
   sha256: 996d42dcae899482d1f0c9c37192844bbe84c5c4d612ad1af227b6b269858c86
   source:
     attempt: 5dca4f119dff414ea1bda39588121d21
     duration_seconds: 66.56
     generation_id: 2026-10-25_21-27-39-8beb45cd
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 묵은 과수원 원곡·MR 등록 · 가사 기반 제목 ID3v2.3 추가
+    original_path: assets/audio/bgm/old-orchard/v1/old-orchard-vocal.mp3
     repository: slime-workflow
     title: 오래된 나무의 다정한 노래 (보컬)
   version: v1
+- managementId: audio.bgm.old-orchard.vocal.mp3
+  path: assets/audio/bgm/old-orchard/v2/old-orchard-vocal-main.mp3
+  sha256: a909d4df4b3339c443cd6eee7812ad016612f86cc4f209f55b44993d0d1c7f70
+  source:
+    attempt: e6f32701d5734659bd99adbb29713240
+    duration_seconds: 120.395
+    filename: music.mp3
+    generation_id: 2026-12-25_20-11-10-ea5b1075
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 묵은 과수원 BGM r4 원곡·MR 채택 · main
+    repository: slime-workflow
+  version: v2
 - managementId: audio.bgm.pebble-shore.instrumental.mp3
-  path: assets/audio/bgm/pebble-shore/v1/pebble-shore-instrumental.mp3
+  path: assets/audio/history/bgm/pebble-shore/v1/pebble-shore-instrumental.mp3
   sha256: f1a7e51d13a7ac71df9cb2b1b9dda2eb71a492693baaa566f66a39f6486b3543
   source:
     attempt: ad5d8fa19a8c4890a52131dc8a89aaaa
     duration_seconds: 91.04
     generation_id: 2026-10-25_23-35-37-2c45623e
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 조약돌 물가 원곡·MR 등록 · 가사 기반 제목 ID3v2.3 추가
+    original_path: assets/audio/bgm/pebble-shore/v1/pebble-shore-instrumental.mp3
     repository: slime-workflow
     title: 물결에 담아 온 햇살 (MR)
   version: v1
+- managementId: audio.bgm.pebble-shore.instrumental.mp3
+  path: assets/audio/bgm/pebble-shore/v2/pebble-shore-instrumental-main.mp3
+  sha256: 153e3a0594d8e650310caf37cb872bc180715631e8aae95f4d54012b47e7fc0b
+  source:
+    attempt: a84d7c7b5d1a4d5ba4450894b1011f4f
+    duration_seconds: 129.324
+    filename: mr.mp3
+    generation_id: 2026-12-25_20-11-10-1d2d913b
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 조약돌 물가 BGM r2 원곡·MR 채택 · main
+    repository: slime-workflow
+  version: v2
 - managementId: audio.bgm.pebble-shore.vocal.mp3
-  path: assets/audio/bgm/pebble-shore/v1/pebble-shore-vocal.mp3
+  path: assets/audio/history/bgm/pebble-shore/v1/pebble-shore-vocal.mp3
   sha256: 448aab31828c02516d5d32eefd751869321583a3a9fe967da9c5def30aa3137a
   source:
     attempt: ad5d8fa19a8c4890a52131dc8a89aaaa
     duration_seconds: 91.04
     generation_id: 2026-10-25_23-35-37-2c45623e
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 조약돌 물가 원곡·MR 등록 · 가사 기반 제목 ID3v2.3 추가
+    original_path: assets/audio/bgm/pebble-shore/v1/pebble-shore-vocal.mp3
     repository: slime-workflow
     title: 물결에 담아 온 햇살 (보컬)
   version: v1
+- managementId: audio.bgm.pebble-shore.vocal.mp3
+  path: assets/audio/bgm/pebble-shore/v2/pebble-shore-vocal-main.mp3
+  sha256: b57761596da54082121148b69dc0245182b34229b7ef62e1e46cc7ad60d21e3b
+  source:
+    attempt: a84d7c7b5d1a4d5ba4450894b1011f4f
+    duration_seconds: 129.324
+    filename: music.mp3
+    generation_id: 2026-12-25_20-11-10-1d2d913b
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 조약돌 물가 BGM r2 원곡·MR 채택 · main
+    repository: slime-workflow
+  version: v2
 - managementId: audio.bgm.reed-crossing-battle.instrumental.mp3
   path: assets/audio/bgm/reed-crossing-battle/v1/reed-crossing-battle-main.mp3
   sha256: e29adead4317eab2e67739d14c30441b40705c09fbb077f003dfdc485351bc71
@@ -1121,10 +1205,10 @@ registrations:
   version: v1
 - managementId: audio.map-bgm.catalog
   path: assets/audio/map-bgm.yaml
-  sha256: 78a6e0b55438e66061fb83e116db55d69482e698cb17091d7d944b9cc3f070b3
+  sha256: 9b26e596ec1ef6547828602e801065753f542172e650d6f9b8d7cae4866f57f2
   source:
-    operation: 등불 숲 BGM r4 채택 · main
-    previous_catalog_sha256: d71a30964a9131bf17fce09947375be28c3c1537cf57338dbb442b6be3a98514
+    operation: 조약돌 물가 BGM r2 채택 · main
+    previous_catalog_sha256: a3dffa9b828c457d47247bbbf51fbf3edc03f11217a4aeb773ac504755d3d1b3
     repository: slime-assets
   version: v1
 - managementId: audio.map-bgm.catalog
