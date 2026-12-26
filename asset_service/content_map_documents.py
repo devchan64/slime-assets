@@ -4,6 +4,7 @@ from copy import deepcopy
 import re
 from pathlib import PurePosixPath
 from psycopg.types.json import Jsonb
+from slime_engine.billboard import ANCHOR_MODE, ANCHOR_X, ANCHOR_Y, MOVEMENT_FIELDS, PLACEMENT_ANCHOR
 from asset_service.asset_edit_contracts import WARD_TOWER_KIND
 
 BATTLEFIELD_DOCUMENT_PREFIX = 'terrain/battlefields/'
@@ -32,14 +33,12 @@ BATTLEFIELD_OBSTACLE_ROLE = 'obstacle'
 MAP_PLACEMENT_COLUMNS = frozenset(('id', 'position', 'textureKey'))
 MAP_SHARED_PROPERTY_FIELDS = frozenset(
     (
-        'anchorX',
-        'anchorY',
-        'groundFootprintColumns',
-        'groundFootprintRows',
+        ANCHOR_X,
+        ANCHOR_Y,
+        *MOVEMENT_FIELDS,
         'displayHeight',
-        'billboardBlocksMovement',
-        'billboardPlacementAnchor',
-        'billboardAnchorMode',
+        PLACEMENT_ANCHOR,
+        ANCHOR_MODE,
         'shadowOffsetColumn',
         'shadowOffsetRow',
         'shadowScaleX',

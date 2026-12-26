@@ -11,6 +11,17 @@ class MapDocumentRecordTests(TestCase):
         self.path = 'field_tiles/sample.yaml'
         self.document = {'managementId': 'map.sample', 'data': {'rows': ['ab', 'cd']}}
 
+    def test_billboard_fields_keep_the_api_and_database_contract(self):
+        from asset_service.content_asset_contracts import BILLBOARD_PROPERTY_COLUMN_NAMES, BillboardPropertyValues
+        from asset_service.content_asset_store import BATTLEFIELD_PLACEMENT_PROPERTIES
+        from asset_service.content_map_documents import MAP_SHARED_PROPERTY_FIELDS
+
+        self.assertEqual(BATTLEFIELD_PLACEMENT_PROPERTIES, (
+            'groundFootprintColumns', 'groundFootprintRows', 'billboardBlocksMovement',
+        ))
+        self.assertEqual(MAP_SHARED_PROPERTY_FIELDS, set(BillboardPropertyValues.model_fields))
+        self.assertEqual(MAP_SHARED_PROPERTY_FIELDS, set(BILLBOARD_PROPERTY_COLUMN_NAMES))
+
     def test_map_id_requires_nonempty_text(self):
         for identifier in (None, '', True, 1):
             with self.subTest(identifier=identifier), self.assertRaisesRegex(ValueError, '식별자'):

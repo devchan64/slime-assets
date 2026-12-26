@@ -4,6 +4,7 @@ from dataclasses import dataclass
 import hashlib
 import json
 from psycopg import sql
+from slime_engine.billboard import MOVEMENT_FIELDS
 from asset_service.content_asset_seed import ContentImageSeed
 from asset_service.content_map_store import validate_billboard_battlefields
 from asset_service.edit_receipts import (
@@ -24,7 +25,7 @@ from asset_service.content_asset_contracts import (
 )
 
 
-BATTLEFIELD_PLACEMENT_PROPERTIES = ('groundFootprintColumns', 'groundFootprintRows', 'billboardBlocksMovement')
+BATTLEFIELD_PLACEMENT_PROPERTIES = MOVEMENT_FIELDS
 
 
 def replace_billboard_image(
