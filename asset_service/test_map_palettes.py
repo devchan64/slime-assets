@@ -224,6 +224,21 @@ class PaletteInputTests(unittest.TestCase):
                                           y='tree-base', R='dry-soil-branches'))
             self.assertEqual(read_palette_terrain_codes(None, FIELD_MAP_KIND), dict(r='reed-bed', g='grass'))
 
+    def test_palette_obstacle_names_do_not_replace_movement_tile_ids(self):
+        from unittest.mock import patch
+        from slime_engine.terrain_costs import battle_cost_surface, field_tile_at
+        from asset_service.palette_store import read_palette_terrain_codes, BATTLE_MAP_KIND, FIELD_MAP_KIND
+
+        source = dict(data=dict(r='reed-bed', g='grass'))
+        with patch('asset_service.palette_store.read_map_document_records', return_value=source):
+            field = read_palette_terrain_codes(None, FIELD_MAP_KIND)
+            battle = read_palette_terrain_codes(None, BATTLE_MAP_KIND)
+        self.assertEqual(field_tile_at({}, ['r'], field, dict(column=0, row=0)), 'reed-bed')
+        self.assertEqual([battle[code] for code in 'rty'], ['rock', 'thicket', 'tree-base'])
+        board = battle_cost_surface(dict(terrain=['rty']), 1, dict(boulder=None, wall=None))
+        self.assertEqual(board['tiles'], [['boulder', 'wall', 'wall']])
+        self.assertEqual(board['blocked'], [dict(column=x, row=0) for x in range(3)])
+
     def test_invalid_document_precedes_palette_lookup(self):
         from unittest.mock import Mock, patch
         from asset_service.content_map_store import prepare_map_changes

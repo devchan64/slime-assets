@@ -18,6 +18,15 @@ class TerrainBridgeTests(TestCase):
             end=dict(column=3, row=0),
         )
 
+    def test_validated_bridge_keeps_endpoint_costs_and_uses_road_on_deck(self):
+        from slime_engine.terrain_costs import field_tile_at
+
+        source = dict(columns=4, rows=1, terrainMovementVersion=2, bridges=[self.bridge], elevations=['2002'])
+        bridges.validate_map_bridges(source)
+        codes = dict(g='grass', w='water', s='stone')
+        tiles = [field_tile_at(source, ['gwws'], codes, dict(column=x, row=0)) for x in range(4)]
+        self.assertEqual(tiles, ['grass', 'road', 'road', 'stone'])
+
     def test_validated_bridge_uses_deck_height_and_rejects_side_entry(self):
         source = dict(columns=4, rows=2, terrainMovementVersion=2,
                       bridges=[self.bridge], elevations=['2002', '2222'])
