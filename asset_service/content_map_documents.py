@@ -11,9 +11,9 @@ from slime_engine.battlefield import (
     ObstacleCoverage, PlacementIssue, explicit_grid, is_blocked_cell, placement_issue, validate_explicit_field,
     validate_ground_overrides as validate_engine_ground_overrides, validate_spawns,
 )
-from slime_engine.geometry import COLUMN, ROW, point, rectangle_cells
+from slime_engine.geometry import COLUMN, COLUMNS, ROW, ROWS, point, rectangle_cells
 from slime_engine.spawn import SPAWNS
-from slime_engine.terrain import ELEVATIONS, elevation_grid
+from slime_engine.terrain import ELEVATIONS, HEIGHT_MOVEMENT, MOVEMENT_VERSION, elevation_grid, field_elevations
 from slime_engine.billboard import ANCHOR_MODE, ANCHOR_X, ANCHOR_Y, MOVEMENT_FIELDS, PLACEMENT_ANCHOR, POSITION
 from asset_service.asset_edit_contracts import WARD_TOWER_KIND
 
@@ -399,6 +399,14 @@ def extract_map_placements(
     return current_object_present, current_object_records
 
 
+def validate_field_heights(data: dict) -> None:
+    """검사 결과를 저장하지 않아 문자열 행과 숫자 행의 원본 표현을 보존한다."""
+    if data.get(MOVEMENT_VERSION) == HEIGHT_MOVEMENT:
+        field_elevations(data)
+    elif ELEVATIONS in data:
+        elevation_grid(data, data.get(COLUMNS), data.get(ROWS))
+
+
 def split_map_document_records(current_document_path, current_document_record, current_footprint_sizes=None):
     validate_public_map_path(current_document_path)
     if not isinstance(current_document_record, dict) or set(current_document_record) != {
@@ -410,6 +418,8 @@ def split_map_document_records(current_document_path, current_document_record, c
     current_document_data = deepcopy(current_document_record['data'])
     if not isinstance(current_document_data, dict):
         raise ValueError('맵 문서 data는 객체여야 합니다.')
+    if current_document_path.startswith(TERRAIN_DOCUMENT_PREFIX):
+        validate_field_heights(current_document_data)
     current_grid_formats, current_grid_records = extract_map_grids(
         current_document_path, current_document_data
     )

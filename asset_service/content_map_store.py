@@ -15,6 +15,7 @@ from asset_service.content_map_documents import (
     read_map_document_records,
     split_map_document_records,
     validate_public_map_path,
+    validate_field_heights,
     validate_battlefield_registered_objects,
 )
 
@@ -72,10 +73,10 @@ def validate_map_field_changes(
         validate_map_bridges(current_document_record['data'])
     data = current_document_record['data']
     # 교량 밖의 높이도 이동에 쓰인다. 이전 도시의 null은 평지로 유지한다.
-    if current_document_path.startswith((TERRAIN_DOCUMENT_PREFIX, CITY_LAYOUT_PREFIX)):
-        legacy_flat = current_document_path.startswith(CITY_LAYOUT_PREFIX) and data.get(ELEVATIONS) is None
-        if ELEVATIONS in data and not legacy_flat:
-            elevation_grid(data, data.get(COLUMNS), data.get(ROWS))
+    if current_document_path.startswith(TERRAIN_DOCUMENT_PREFIX):
+        validate_field_heights(data)
+    elif current_document_path.startswith(CITY_LAYOUT_PREFIX) and data.get(ELEVATIONS) is not None:
+        elevation_grid(data, data.get(COLUMNS), data.get(ROWS))
     changed_field_names = set(current_document_record['data']) ^ set(current_before_record['data'])
     if (
         current_document_record['managementId'] != current_old_record['management_id']

@@ -37,6 +37,27 @@ class TerrainBridgeTests(TestCase):
         self.assertTrue(bridges.resolve_bridge_step(cells[0], cells[1], surface))
         self.assertFalse(bridges.resolve_bridge_step(cells[1], dict(column=1, row=2), surface))
 
+    def test_field_import_and_edit_apply_the_same_height_rules_without_rewriting_rows(self):
+        from asset_service.content_map_documents import split_map_document_records
+        from asset_service.content_map_store import validate_map_field_changes
+
+        path = 'terrain/maps/a.yaml'
+        data = dict(columns=2, rows=1, terrainMovementVersion=2)
+        document = dict(managementId='map', data=data)
+        for heights in (None, [[-1, 0]], [[1, 21]], [['1', 2]], ['０１']):
+            data['elevations'] = heights
+            with self.subTest(heights=heights):
+                with self.assertRaises(ValueError):
+                    split_map_document_records(path, document)
+                with self.assertRaises(ValueError):
+                    validate_map_field_changes(path, document, document, {'management_id': 'map'})
+        data['elevations'] = ['09']
+        validate_map_field_changes(path, document, document, {'management_id': 'map'})
+        _, formats, cells, _, _ = split_map_document_records(path, document)
+        self.assertEqual(formats['elevations']['format'], 'string')
+        self.assertEqual(cells[-1][-1], '9')
+        self.assertEqual(data['elevations'], ['09'])
+
     def test_map_change_checks_heights_outside_bridge_without_rewriting_rows(self):
         from asset_service.content_map_store import validate_map_field_changes
 
