@@ -34,7 +34,14 @@ class StartupGuardTests(unittest.TestCase):
                      groundOverrides=[{}], allySpawns=[], enemySpawns=[])
         with self.assertRaisesRegex(ValueError, '지면 외형'):
             validate_battlefield_registered_objects(dict(data=field), {})
-        field['groundOverrides'] = []
+        tile = dict(position=dict(column=0, row=0), textureKey='grass')
+        field['groundOverrides'] = [dict(tile, textureKey='mist-lake-deep-water-v1')]
+        with self.assertRaisesRegex(ValueError, '허용되지 않은 지면 외형'):
+            validate_battlefield_registered_objects(dict(data=field), {})
+        field['groundOverrides'] = [tile, tile]
+        with self.assertRaisesRegex(ValueError, '지면 외형 좌표'):
+            validate_battlefield_registered_objects(dict(data=field), {})
+        field['groundOverrides'] = [tile]
         with self.assertRaisesRegex(ValueError, '스폰 후보 오류: allySpawns'):
             validate_battlefield_registered_objects(dict(data=field), {})
 

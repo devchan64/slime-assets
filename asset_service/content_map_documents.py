@@ -8,7 +8,8 @@ from slime_engine.battlefield import (
     BLOCKED_CELLS, OBSTACLE as BATTLEFIELD_OBSTACLE_ROLE, ROLE, SCENERY as BATTLEFIELD_SCENERY_ROLE,
     EXPLICIT_BLOCKED_CODES as BLOCKED_TERRAIN_CODES, EXPLICIT_LAYOUT as EXPLICIT_OBSTACLE_LAYOUT,
     EXPLICIT_TERRAIN_CODES as BATTLEFIELD_TERRAIN_CODES, OBSTACLE_LAYOUT,
-    PlacementIssue, explicit_grid, placement_issue, validate_spawns,
+    PlacementIssue, explicit_grid, placement_issue, validate_explicit_field,
+    validate_ground_overrides as validate_engine_ground_overrides, validate_spawns,
 )
 from slime_engine.geometry import COLUMN, ROW, point, rectangle_cells
 from slime_engine.spawn import SPAWNS
@@ -97,31 +98,10 @@ def battlefield_grid(current_field_data: dict) -> tuple[int, int, set[tuple[int,
 
 
 def validate_ground_overrides(current_field_data, current_column_count, current_row_count):
-    overrides = current_field_data.get('groundOverrides', [])
-    if not isinstance(overrides, list):
-        raise ValueError('전투필드 지면 외형은 목록이어야 합니다.')
-    positions = set()
-    for item in overrides:
-        if (
-            not isinstance(item, dict)
-            or set(item) != {'position', 'textureKey'}
-            or not isinstance(item['textureKey'], str)
-            or item['textureKey'] not in BATTLEFIELD_GROUND_TEXTURES
-        ):
-            raise ValueError('전투필드에 허용되지 않은 지면 외형입니다.')
-        position = item['position']
-        if not isinstance(position, dict) or set(position) != {'column', 'row'}:
-            raise ValueError('전투필드 지면 외형 좌표 오류')
-        x, y = position['column'], position['row']
-        if (
-            type(x) is not int
-            or type(y) is not int
-            or not 0 <= x < current_column_count
-            or not 0 <= y < current_row_count
-            or (x, y) in positions
-        ):
-            raise ValueError('전투필드 지면 외형 좌표 범위 오류 또는 중복')
-        positions.add((x, y))
+    """개별 검증 호출에도 발행용 육지 외형 목록을 적용한다."""
+    validate_engine_ground_overrides(
+        current_field_data, current_column_count, current_row_count, allowed_textures=BATTLEFIELD_GROUND_TEXTURES,
+    )
 
 
 def validate_battlefield_spawns(current_field_data, current_column_count, current_row_count, blocked):
@@ -164,9 +144,7 @@ def battlefield_obstacle_cells(
 def validate_battlefield_registered_objects(current_document_record, current_registered_properties):
     """등록된 장애물과 지형의 차단 칸이 중복이나 누락 없이 일치해야 한다."""
     data = current_document_record['data']
-    columns, rows, blocked = battlefield_grid(data)
-    validate_ground_overrides(data, columns, rows)
-    validate_battlefield_spawns(data, columns, rows, blocked)
+    columns, rows, blocked = validate_explicit_field(data, allowed_textures=BATTLEFIELD_GROUND_TEXTURES)
     covered = set()
     for placement in data.get('objects', []):
         cells = battlefield_obstacle_cells(placement, current_registered_properties, columns, rows, blocked)
