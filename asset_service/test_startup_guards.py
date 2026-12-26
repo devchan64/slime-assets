@@ -46,6 +46,22 @@ class StartupGuardTests(unittest.TestCase):
         board['enemySpawns'][0]['column'] = 1
         self.assertEqual(field['enemySpawns'][0], [3, 2])
 
+    def test_battlefield_split_preserves_target_order_at_minimum_range(self):
+        from slime_engine.spawn import spawn_positions
+        from slime_engine.targeting import preferred_target
+
+        field = dict(columns=4, rows=3, terrain=['gggg'] * 3, obstacleLayout='explicit',
+                     allySpawns=[[0, 0], [1, 0], [0, 1], [1, 1]],
+                     enemySpawns=[[2, 1], [3, 1], [2, 2], [3, 2]])
+        document = dict(managementId='sample', data=field)
+        validate_battlefield_registered_objects(document, {})
+        metadata, *_ = split_map_document_records('terrain/battlefields/sample.yaml', document)
+        starts = spawn_positions(metadata)
+        actor = dict(position=starts['allySpawns'][-1], range=[2, 2])
+        enemies = [dict(position=pos) for pos in starts['enemySpawns']]
+        self.assertEqual(preferred_target(actor, enemies)['position'], dict(column=3, row=1))
+        self.assertEqual(metadata['enemySpawns'], [[2, 1], [3, 1], [2, 2], [3, 2]])
+
     def test_registered_terrain_and_large_enemy_limit_ally_routes(self):
         from slime_engine.battle_routes import battle_routes, occupied_cells
         from slime_engine.battlefield import explicit_movement_grid
