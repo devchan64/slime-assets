@@ -4,20 +4,26 @@ title: 함께 거둔 하루
 status: main
 source:
   repository: slime-workflow
-  model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
-  generation_id: 2026-10-25_21-27-40-17af0a88
-  attempt: 560c2a480b874c8192650af975ba21dd
-  duration_seconds: 67.12
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-26_20-28-55-d992c146
+  attempt: f46a119573c34d19897f922967ff0024
+  duration_seconds: 141.862
+  revision: r5
+settings:
+  seed: 1035201031
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: false
+  separate_mr: true
+termination_reason: audio_end_token
 tracks:
   vocal:
     file: grainstead-vocal-main.mp3
     management_id: audio.bgm.grainstead.vocal.mp3
-    version: v1
-    sha256: 42cfd1b1836a7730bac788bd8322f8feafefa2f873cbb7bb17b71db35196ed15
-    title: 함께 거둔 하루 (보컬)
+    version: v2
+    sha256: 6dbf1d7253919e2a06614843945fe5f953812f44064161420c95679d3d43bfc2
   instrumental:
     file: grainstead-instrumental-main.mp3
     management_id: audio.bgm.grainstead.instrumental.mp3
-    version: v1
-    sha256: 5980c050665ddc15da61360823380cb4a9c1d0645d550acfe82a1241f396eac5
-    title: 함께 거둔 하루 (MR)
+    version: v2
+    sha256: cc2c6a9a2cfaf6c2be16f94b73dea3ada4e847bd2a45e43c4f3d758e9e209baf

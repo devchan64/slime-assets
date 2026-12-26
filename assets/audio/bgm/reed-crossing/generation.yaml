@@ -4,20 +4,26 @@ title: 갈대 사이로 이어진 둑길
 status: main
 source:
   repository: slime-workflow
-  model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
-  generation_id: 2026-10-25_22-14-59-9c63d1b9
-  attempt: 956ceff797e54b68b8ecdfcc657af803
-  duration_seconds: 63.84
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-26_20-28-55-97d0c9f1
+  attempt: 43172c98a02c485785ad0691d0d9ea0b
+  duration_seconds: 110.457
+  revision: r7
+settings:
+  seed: 1201491063
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: false
+  separate_mr: true
+termination_reason: audio_end_token
 tracks:
   vocal:
     file: reed-crossing-vocal-main.mp3
     management_id: audio.bgm.reed-crossing.vocal.mp3
-    version: v1
-    sha256: 6c42a2951b3730bbf2bbdbbd297251cad9661af5eff04a7504f6506497b95e21
-    title: 갈대 사이로 이어진 둑길 (보컬)
+    version: v2
+    sha256: dc94dd136d618c256be77e6bd24ba929fac55976c0708ad5de0ad8acf1d09b5c
   instrumental:
     file: reed-crossing-instrumental-main.mp3
     management_id: audio.bgm.reed-crossing.instrumental.mp3
-    version: v1
-    sha256: 4cfeba23ce06553d3b103cfbdcb9bd69d6a9602f0128a6b0fcd5a78509d27cf2
-    title: 갈대 사이로 이어진 둑길 (MR)
+    version: v2
+    sha256: 8a185ba2ff56379bc5fa95e4525169a70185360df51e8080c8d4567737c8d725
