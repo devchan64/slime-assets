@@ -728,29 +728,57 @@ registrations:
     title: 물가에 남은 창빛 (보컬)
   version: v1
 - managementId: audio.bgm.root-trail.instrumental.mp3
-  path: assets/audio/bgm/root-trail/v1/root-trail-instrumental.mp3
+  path: assets/audio/history/bgm/root-trail/v1/root-trail-instrumental.mp3
   sha256: a846fc6b53780afed5164ca5ab3f3a5e80ceb4b44e837cc88ec955539ed4539c
   source:
     attempt: dc4a215eec8f4d72a5b6b56f5a985f28
     duration_seconds: 71.28
     generation_id: 2026-10-26_00-17-00-8e2b8f0c
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 뿌리 오솔길 원곡·MR 등록 · 가사 기반 제목 ID3v2.3 추가
+    original_path: assets/audio/bgm/root-trail/v1/root-trail-instrumental.mp3
     repository: slime-workflow
     title: 얽힌 길 끝에 열린 하늘 (MR)
   version: v1
+- managementId: audio.bgm.root-trail.instrumental.mp3
+  path: assets/audio/bgm/root-trail/v2/root-trail-instrumental-main.mp3
+  sha256: dc4e2a521c2f6625301d42fdeb2e76e91be6063c1ad441f47e8a5932748537f8
+  source:
+    attempt: 6fc76003daea4fcabd77dcd2d4864423
+    duration_seconds: 120.024
+    filename: mr.mp3
+    generation_id: 2026-12-26_08-46-50-c6e70542
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 뿌리 오솔길 BGM r3 원곡·MR 채택 · main
+    repository: slime-workflow
+  version: v2
 - managementId: audio.bgm.root-trail.vocal.mp3
-  path: assets/audio/bgm/root-trail/v1/root-trail-vocal.mp3
+  path: assets/audio/history/bgm/root-trail/v1/root-trail-vocal.mp3
   sha256: 181f4e2ceb2a99be30e2e88bc0080b458adb18e3fdfea27fa29815825cc918d3
   source:
     attempt: dc4a215eec8f4d72a5b6b56f5a985f28
     duration_seconds: 71.28
     generation_id: 2026-10-26_00-17-00-8e2b8f0c
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 뿌리 오솔길 원곡·MR 등록 · 가사 기반 제목 ID3v2.3 추가
+    original_path: assets/audio/bgm/root-trail/v1/root-trail-vocal.mp3
     repository: slime-workflow
     title: 얽힌 길 끝에 열린 하늘 (보컬)
   version: v1
+- managementId: audio.bgm.root-trail.vocal.mp3
+  path: assets/audio/bgm/root-trail/v2/root-trail-vocal-main.mp3
+  sha256: 77b6ce87d8b9b0db2bc531dfb57db404064b35ff0f735725ac7ba57d79c0f626
+  source:
+    attempt: 6fc76003daea4fcabd77dcd2d4864423
+    duration_seconds: 120.024
+    filename: music.mp3
+    generation_id: 2026-12-26_08-46-50-c6e70542
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 뿌리 오솔길 BGM r3 원곡·MR 채택 · main
+    repository: slime-workflow
+  version: v2
 - managementId: audio.bgm.salt-flat.instrumental.mp3
   path: assets/audio/bgm/salt-flat/v1/salt-flat-instrumental.mp3
   sha256: 5dd36b18f9bcb2af1f1763cdd72a05d501636f1edfa8611a685ab850d3f324e4
@@ -925,10 +953,10 @@ registrations:
   version: v1
 - managementId: audio.map-bgm.catalog
   path: assets/audio/map-bgm.yaml
-  sha256: e12acd041c1603ae72cfa0df808089e21cb408b03a27cf260095a7f51a713336
+  sha256: 5078ff3804a7b5ca031d6e06d5d7636c7b9fcc3a8b9f5ff0d8fef64294317ef7
   source:
-    operation: 이슬온 BGM r7 채택 · main
-    previous_catalog_sha256: 784a371e232e77eff6d1ff5eeede5315fe77d74fa199fc26614e8eb5f8ddfd52
+    operation: 뿌리 오솔길 BGM r3 채택 · main
+    previous_catalog_sha256: e12acd041c1603ae72cfa0df808089e21cb408b03a27cf260095a7f51a713336
     repository: slime-assets
   version: v1
 - managementId: audio.map-bgm.catalog
