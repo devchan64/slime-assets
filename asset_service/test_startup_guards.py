@@ -46,6 +46,25 @@ class StartupGuardTests(unittest.TestCase):
         board['enemySpawns'][0]['column'] = 1
         self.assertEqual(field['enemySpawns'][0], [3, 2])
 
+    def test_registered_terrain_and_large_enemy_limit_ally_routes(self):
+        from slime_engine.battle_routes import battle_routes, occupied_cells
+        from slime_engine.battlefield import explicit_movement_grid
+        from slime_engine.spawn import spawn_positions
+
+        field = dict(columns=4, rows=3, terrain=['gggg', 'gggg', 'gggg'], obstacleLayout='explicit',
+                     elevations=['0022', '0000', '0000'],
+                     allySpawns=[[0, 0], [1, 0], [0, 1], [1, 1]],
+                     enemySpawns=[[3, 2], [2, 2], [3, 1], [2, 1]])
+        validate_battlefield_registered_objects(dict(data=field), {})
+        columns, rows, _, heights = explicit_movement_grid(field)
+        board = dict(columns=columns, rows=rows, elevations=heights, **spawn_positions(field))
+        enemy = dict(sizeClass='large', position=board['enemySpawns'][0])
+        ally = dict(position=board['allySpawns'][0])
+        occupied = occupied_cells(board, [], [enemy])
+        reached = {(pos['column'], pos['row']) for _, pos, _ in battle_routes(board, ally, occupied)}
+        self.assertEqual(reached, {(x, y) for x in range(2) for y in range(3)})
+        self.assertEqual(field['elevations'], ['0022', '0000', '0000'])
+
     def test_ground_override_error_precedes_spawn_validation(self):
         field = dict(columns=4, rows=3, terrain=['gggg'] * 3, obstacleLayout='explicit',
                      groundOverrides=[{}], allySpawns=[], enemySpawns=[])
