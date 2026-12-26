@@ -4,9 +4,18 @@ from copy import deepcopy
 import re
 from pathlib import PurePosixPath
 from psycopg.types.json import Jsonb
-from slime_engine.billboard import ANCHOR_MODE, ANCHOR_X, ANCHOR_Y, MOVEMENT_FIELDS, PLACEMENT_ANCHOR
+from slime_engine.battlefield import (
+    BLOCKED_CELLS, OBSTACLE as BATTLEFIELD_OBSTACLE_ROLE, ROLE, SCENERY as BATTLEFIELD_SCENERY_ROLE,
+    PlacementIssue, opposing_spawns, placement_issue,
+)
+from slime_engine.geometry import COLUMN, ROW, point, rectangle_cells
+from slime_engine.spawn import SPAWNS
+from slime_engine.billboard import ANCHOR_MODE, ANCHOR_X, ANCHOR_Y, MOVEMENT_FIELDS, PLACEMENT_ANCHOR, POSITION
 from asset_service.asset_edit_contracts import WARD_TOWER_KIND
 
+FOOTPRINT_WIDTH_COLUMN = 'footprint_columns'
+FOOTPRINT_HEIGHT_COLUMN = 'footprint_rows'
+MOVEMENT_BLOCK_COLUMN = 'blocks_movement'
 BATTLEFIELD_DOCUMENT_PREFIX = 'terrain/battlefields/'
 TERRAIN_DOCUMENT_PREFIX = 'terrain/maps/'
 FIELD_TILE_PREFIX = 'field_tiles/'
@@ -28,8 +37,7 @@ MAP_ANCHOR_VALUES = ('back', 'center', 'front')
 MAP_PLACEMENT_PATTERN = re.compile(r'[a-z][a-z0-9-]*')
 MAP_REQUIRED_PLACEMENT_FIELDS = frozenset(('id', 'kind', 'position'))
 MAP_PLACEMENT_FIELDS = MAP_REQUIRED_PLACEMENT_FIELDS | {'textureKey', 'tileAnchor', 'frameSize'}
-BATTLEFIELD_PLACEMENT_FIELDS = MAP_PLACEMENT_FIELDS | {'role', 'blockedCells'}
-BATTLEFIELD_OBSTACLE_ROLE = 'obstacle'
+BATTLEFIELD_PLACEMENT_FIELDS = MAP_PLACEMENT_FIELDS | {ROLE, BLOCKED_CELLS}
 MAP_PLACEMENT_COLUMNS = frozenset(('id', 'position', 'textureKey'))
 MAP_SHARED_PROPERTY_FIELDS = frozenset(
     (
@@ -58,9 +66,8 @@ PUBLIC_MAP_DOCUMENT_ROOTS = frozenset(
 )
 
 
-BATTLEFIELD_SCENERY_ROLE = 'scenery'
 EXPLICIT_OBSTACLE_LAYOUT = 'explicit'
-BATTLEFIELD_SPAWN_FIELDS = ('allySpawns', 'enemySpawns')
+BATTLEFIELD_SPAWN_FIELDS = tuple(SPAWNS.values())
 BATTLEFIELD_TERRAIN_CODES = frozenset('gdfprtabvlmucesyxkRABCDEFGHIJK')
 BLOCKED_TERRAIN_CODES = frozenset('brtxyk')
 # BattlefieldGroundOverride와 동일한 육지 외형만 발행한다. 빌보드 이름에는 이 제한을 적용하지 않는다.
@@ -173,14 +180,7 @@ def validate_battlefield_spawns(current_field_data, current_column_count, curren
         if len(current_spawn_positions[-1]) != len(current_spawn_records):
             raise ValueError('전투필드 스폰 후보 중복')
     current_ally_positions, current_enemy_positions = current_spawn_positions
-    if (
-        current_ally_positions & current_enemy_positions
-        or {
-            (current_column_count - 1 - current_column, current_row_count - 1 - current_row)
-            for current_column, current_row in current_ally_positions
-        }
-        != current_enemy_positions
-    ):
+    if not opposing_spawns(current_ally_positions, current_enemy_positions, current_column_count, current_row_count):
         raise ValueError('전투필드 스폰 후보는 180도 회전 대칭이어야 합니다.')
     if blocked & (current_ally_positions | current_enemy_positions):
         raise ValueError('전투필드 스폰 후보가 차단 칸과 겹칩니다.')
@@ -195,32 +195,27 @@ def battlefield_obstacle_cells(
     if (
         not current_properties
         or current_properties['retired']
-        or current_properties['footprint_columns'] is None
+        or current_properties[FOOTPRINT_WIDTH_COLUMN] is None
     ):
         raise ValueError('전투필드에 활성 등록 빌보드와 공용 속성이 필요합니다: ' + str(current_texture_key))
-    current_position = current_object_record['position']
-    if (
-        current_position['column'] + current_properties['footprint_columns'] > current_column_count
-        or current_position['row'] + current_properties['footprint_rows'] > current_row_count
-    ):
+    position = current_object_record[POSITION]
+    width, height = current_properties[FOOTPRINT_WIDTH_COLUMN], current_properties[FOOTPRINT_HEIGHT_COLUMN]
+    if position[COLUMN] + width > current_column_count or position[ROW] + height > current_row_count:
         raise ValueError('전투필드 빌보드 점유 범위가 필드를 벗어났습니다: ' + current_texture_key)
-    is_scenery = current_object_record.get('role', BATTLEFIELD_SCENERY_ROLE) == BATTLEFIELD_SCENERY_ROLE
-    if is_scenery and current_properties['blocks_movement']:
+
+    footprint = set(rectangle_cells(position, width, height))
+    is_scenery = current_object_record.get(ROLE, BATTLEFIELD_SCENERY_ROLE) == BATTLEFIELD_SCENERY_ROLE
+    issue = placement_issue(
+        current_object_record, footprint, blocked,
+        blocks_movement=current_properties[MOVEMENT_BLOCK_COLUMN] if is_scenery else False,
+    )
+    if issue is PlacementIssue.SCENERY_BLOCKS:
         raise ValueError('전투필드 통행 장식은 이동 차단 빌보드를 사용할 수 없습니다: ' + current_texture_key)
-    footprint = {
-        (current_position['column'] + x, current_position['row'] + y)
-        for x in range(current_properties['footprint_columns'])
-        for y in range(current_properties['footprint_rows'])
-    }
-    if is_scenery:
-        if footprint & blocked:
-            raise ValueError('통행 장식이 전투필드 차단 칸과 겹칩니다.')
-        return set()
-    coordinates = current_object_record.get('blockedCells', [])
-    cells = {tuple(cell) for cell in coordinates}
-    if not cells or len(cells) != len(coordinates) or not cells <= blocked & footprint:
+    if issue is PlacementIssue.SCENERY_OVERLAP:
+        raise ValueError('통행 장식이 전투필드 차단 칸과 겹칩니다.')
+    if issue is not None:
         raise ValueError('잘못된 차단 좌표 또는 중복된 장애물 표시입니다.')
-    return cells
+    return {tuple(cell) for cell in current_object_record.get(BLOCKED_CELLS, [])}
 
 
 def validate_battlefield_registered_objects(current_document_record, current_registered_properties):
@@ -281,10 +276,10 @@ def validate_battlefield_object_cells(
     current_footprint_sizes,
 ):
     # 지형의 실제 통행 판정은 게임 서버가 담당한다. 여기서는 표시 범위와 좌표 형식을 검증한다.
-    current_object_role = current_object_record.get('role', BATTLEFIELD_SCENERY_ROLE)
-    current_blocked_cells = current_object_record.get('blockedCells', [])
-    current_object_position = current_object_record['position']
-    current_origin_cell = (current_object_position['column'], current_object_position['row'])
+    current_object_role = current_object_record.get(ROLE, BATTLEFIELD_SCENERY_ROLE)
+    current_blocked_cells = current_object_record.get(BLOCKED_CELLS, [])
+    current_object_position = current_object_record[POSITION]
+    current_origin_cell = point(current_object_position)
     current_seen_cells = set()
     if current_object_role not in (BATTLEFIELD_OBSTACLE_ROLE, BATTLEFIELD_SCENERY_ROLE) or not isinstance(
         current_blocked_cells, list
@@ -452,9 +447,9 @@ def extract_map_placements(
         if current_object_identifier in current_object_identifiers:
             raise ValueError('맵 오브젝트 ID 중복')
         current_object_identifiers.add(current_object_identifier)
-        current_position_record = current_object_record['position']
+        current_position_record = current_object_record[POSITION]
         validate_placement_position(current_position_record, current_grid_formats)
-        if 'role' in current_object_record or 'blockedCells' in current_object_record:
+        if ROLE in current_object_record or BLOCKED_CELLS in current_object_record:
             validate_battlefield_object_cells(
                 current_object_record,
                 current_document_data,
@@ -462,9 +457,9 @@ def extract_map_placements(
                 current_object_context,
                 current_footprint_sizes,
             )
-            if current_object_record.get('role') == BATTLEFIELD_OBSTACLE_ROLE:
+            if current_object_record.get(ROLE) == BATTLEFIELD_OBSTACLE_ROLE:
                 current_object_blocked_cells = {
-                    tuple(current_cell) for current_cell in current_object_record['blockedCells']
+                    tuple(current_cell) for current_cell in current_object_record[BLOCKED_CELLS]
                 }
                 if current_linked_blocked_cells & current_object_blocked_cells:
                     raise ValueError(f'{current_object_context} 다른 장애물과 차단 좌표 중복')
@@ -541,8 +536,8 @@ def insert_map_document_records(
     if current_document_path.startswith(BATTLEFIELD_DOCUMENT_PREFIX):
         current_footprint_sizes = {
             current_asset_row['asset_id']: (
-                current_asset_row['footprint_columns'],
-                current_asset_row['footprint_rows'],
+                current_asset_row[FOOTPRINT_WIDTH_COLUMN],
+                current_asset_row[FOOTPRINT_HEIGHT_COLUMN],
             )
             for current_asset_row in current_database_connection.execute(
                 'SELECT asset_id,footprint_columns,footprint_rows FROM content.billboard_properties'

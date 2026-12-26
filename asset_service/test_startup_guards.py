@@ -52,6 +52,18 @@ class StartupGuardTests(unittest.TestCase):
         validate_battlefield_registered_objects(current_document_record,
             {'fern': current_property_record | {'blocks_movement': True}})
 
+    def test_registered_obstacle_requires_unique_links_including_origin(self):
+        from asset_service.content_map_documents import battlefield_obstacle_cells
+
+        obstacle = dict(textureKey='rock', role='obstacle', position=dict(column=1, row=0))
+        catalog = dict(rock=dict(retired=False, footprint_columns=2, footprint_rows=1, blocks_movement=False))
+        blocked = {(1, 0), (2, 0)}
+        for cells in ([], [[2, 0]], [[1, 0], [1, 0]], [[True, 0]]):
+            with self.subTest(cells=cells), self.assertRaisesRegex(ValueError, '잘못된 차단 좌표'):
+                battlefield_obstacle_cells(dict(obstacle, blockedCells=cells), catalog, 3, 1, blocked)
+        partial = dict(obstacle, blockedCells=[[1, 0]])
+        self.assertEqual(battlefield_obstacle_cells(partial, catalog, 3, 1, blocked), {(1, 0)})
+
     def test_battlefield_object_metadata(current_test_case):
         current_document_path = 'terrain/battlefields/example.yaml'
         current_object_record = dict(id='rock', kind='decoration', textureKey='rock',
