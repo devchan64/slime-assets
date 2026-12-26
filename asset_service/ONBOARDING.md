@@ -24,6 +24,12 @@
 
 `dev check`만으로 대기 중인 발행이 완료되지는 않는다. [워커](ledger_worker.py)는 등록 잠금 안에서 시트를 접수한 뒤 [테이블 발행](ledger_publisher.py)을 시도한다. 시트 접수가 먼저 커밋될 수 있으므로 발행이 중단되면 [복원과 충돌 처리](README.md#복원과-충돌-처리)에 따라 대기 상태부터 확인한다.
 
+### 조회와 검증을 구분하는 방법
+
+[run_local_ledger_sync](ledger_sync.py)의 `--status` 분기는 테이블 상태와 스프라이트 전달 파일 유무(`spritePending`)를 출력한다. 이 값만으로 발행 성공 여부를 판단할 수 없다. `--check`를 함께 주어도 상태 조회가 먼저 끝나므로 반영 검증은 별도로 실행한다.
+
+파일 묶음 반영 경로에서 `--check`는 쓰기 검증 후 롤백한다. `PendingLedgerEdits`가 발생하면 연결을 벗어나 잠금을 해제한 뒤 처리한다. 검사 모드는 실패로 종료한다. 일반 기동에서 `--interactive-start`로 기존 DB 사용을 선택하면 파일 변경은 적용되지 않는다. [동기화 테스트](test_ledger_sync.py)에서 미발행 편집 차단과 앞선 쓰기의 롤백을 함께 확인한다.
+
 ## 시작 전 오류를 구분하는 순서
 
 1. [공통 환경 파일 해석기](../scripts/asset_environment.sh)가 셸보다 파일 값을 우선한다. [등록 CLI와 보조 워커](local_environment.py)도 같은 규칙을 따른다. `dev start`와 `--start-db`는 기존 서버 조회 전에 DB 주소가 `127.0.0.1:25432`인지 확인한다. 별도 로컬 포트의 DB가 이미 실행 중이면 `service start`를 사용한다.
