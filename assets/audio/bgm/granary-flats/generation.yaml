@@ -4,20 +4,26 @@ title: 황금 들녘의 쉼
 status: main
 source:
   repository: slime-workflow
-  model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
-  generation_id: 2026-10-25_21-27-40-a5ded9fc
-  attempt: e4069113170548b0b6264fcd95d06d43
-  duration_seconds: 105.84
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-26_22-39-34-cfce2717
+  attempt: 5844416ec31e4c3e985a48345e4b5a0c
+  duration_seconds: 106.092
+  revision: r9
+settings:
+  seed: 607247751
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: false
+  separate_mr: true
+termination_reason: audio_end_token
 tracks:
   vocal:
     file: granary-flats-vocal-main.mp3
     management_id: audio.bgm.granary-flats.vocal.mp3
-    version: v1
-    sha256: d2ef81a840defe19d9a073e1b9f53a8ca2f2e68326c282c3815be776004494a0
-    title: 황금 들녘의 쉼 (보컬)
+    version: v2
+    sha256: 397677c696eeba8cdffcca0bf85f487fd6cb53d7ce2e337a35b80d177b679f0b
   instrumental:
     file: granary-flats-instrumental-main.mp3
     management_id: audio.bgm.granary-flats.instrumental.mp3
-    version: v1
-    sha256: f55bd07c12bc9594591d77d854f960db7ed4939993d4cd0aeeb0cdd26a942827
-    title: 황금 들녘의 쉼 (MR)
+    version: v2
+    sha256: 258eefa5b6fc750929301a65ba763014b9e539cd13e47b5e699c05286312b3f0

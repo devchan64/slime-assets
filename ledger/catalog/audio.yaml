@@ -635,31 +635,65 @@ registrations:
     title: 함께 거둔 하루
   version: v2
 - managementId: audio.bgm.granary-flats.instrumental.mp3
-  path: assets/audio/bgm/granary-flats/granary-flats-instrumental-main.mp3
+  path: assets/audio/history/bgm/granary-flats/v1/granary-flats-instrumental-main.mp3
   sha256: f55bd07c12bc9594591d77d854f960db7ed4939993d4cd0aeeb0cdd26a942827
   source:
     attempt: e4069113170548b0b6264fcd95d06d43
     duration_seconds: 105.84
     generation_id: 2026-10-25_21-27-40-a5ded9fc
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 곡창들 원곡·MR 등록 · 가사 기반 제목 ID3v2.3 추가
+    original_path: assets/audio/bgm/granary-flats/granary-flats-instrumental-main.mp3
     previous_mp3_sha256: 95dab617853f5dce899f58c15ad918c7243c39d46e173f0378775f31be806dc9
     repository: slime-workflow
     title: 황금 들녘의 쉼
   version: v1
+- managementId: audio.bgm.granary-flats.instrumental.mp3
+  path: assets/audio/bgm/granary-flats/granary-flats-instrumental-main.mp3
+  sha256: 258eefa5b6fc750929301a65ba763014b9e539cd13e47b5e699c05286312b3f0
+  source:
+    attempt: 5844416ec31e4c3e985a48345e4b5a0c
+    duration_seconds: 106.092
+    filename: mr.mp3
+    generation_id: 2026-12-26_22-39-34-cfce2717
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 곡창들 BGM r9 채택 · main
+    previous_mp3_sha256: dc55b0a6d70f02a8c6f4d0b24302655bc9cb7c54f3cecfb89cbe3b8eb8d8bf80
+    repository: slime-workflow
+    revision: r9
+    title: 황금 들녘의 쉼
+  version: v2
 - managementId: audio.bgm.granary-flats.vocal.mp3
-  path: assets/audio/bgm/granary-flats/granary-flats-vocal-main.mp3
+  path: assets/audio/history/bgm/granary-flats/v1/granary-flats-vocal-main.mp3
   sha256: d2ef81a840defe19d9a073e1b9f53a8ca2f2e68326c282c3815be776004494a0
   source:
     attempt: e4069113170548b0b6264fcd95d06d43
     duration_seconds: 105.84
     generation_id: 2026-10-25_21-27-40-a5ded9fc
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 곡창들 원곡·MR 등록 · 가사 기반 제목 ID3v2.3 추가
+    original_path: assets/audio/bgm/granary-flats/granary-flats-vocal-main.mp3
     previous_mp3_sha256: 52b9a1cfb5cad2db7d91d6e1f490a105df5c3e31eed3a41697b898600f25d7fb
     repository: slime-workflow
     title: 황금 들녘의 쉼
   version: v1
+- managementId: audio.bgm.granary-flats.vocal.mp3
+  path: assets/audio/bgm/granary-flats/granary-flats-vocal-main.mp3
+  sha256: 397677c696eeba8cdffcca0bf85f487fd6cb53d7ce2e337a35b80d177b679f0b
+  source:
+    attempt: 5844416ec31e4c3e985a48345e4b5a0c
+    duration_seconds: 106.092
+    filename: music.mp3
+    generation_id: 2026-12-26_22-39-34-cfce2717
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 곡창들 BGM r9 채택 · main
+    previous_mp3_sha256: f562353f566942d6549552466088a00ed86c15143733eb94d267f98277355c80
+    repository: slime-workflow
+    revision: r9
+    title: 황금 들녘의 쉼
+  version: v2
 - managementId: audio.bgm.grove.instrumental.mp3
   path: assets/audio/history/bgm/grove/v1/grove-instrumental-retired.mp3
   sha256: 0a002cd00f79edfb7e1fbb3edcd746e2ac182a8cd2a74af2baaf67b1641aee14
@@ -1828,10 +1862,10 @@ registrations:
   version: v2
 - managementId: audio.map-bgm.catalog
   path: assets/audio/map-bgm.yaml
-  sha256: 9bc573375330b790d6d012ee32a6c3be9332ad919eb424527d5e05fd806d8d60
+  sha256: 47f3ca1bd78e5870046a5fb307453b10c81deeaabf1ca71956f3d343c9825817
   source:
-    operation: 결정 절개지·갈대 여울·곡온벌 BGM 교체
-    previous_catalog_sha256: 64a95607ae6834d4bac337dd702c31ab0b05be6382d62930ac2ef71a3a7183bc
+    operation: 곡창들 r9 BGM 교체
+    previous_catalog_sha256: 9bc573375330b790d6d012ee32a6c3be9332ad919eb424527d5e05fd806d8d60
     repository: slime-assets
   version: v1
 - managementId: audio.map-bgm.catalog
