@@ -9,7 +9,8 @@ readonly asset_requirements=asset_service/requirements.txt
 
 verify_asset_engine() {
     local asset_python_executable="$1"
-    if ! "$asset_python_executable" -m "$engine_verification_module" "$engine_vendor_directory"; then
+    if ! "$asset_python_executable" -I -S -B "$engine_tool" "$asset_requirements" ||
+       ! "$asset_python_executable" -I -B -m "$engine_verification_module" "$engine_vendor_directory"; then
         echo '엔진 설치본을 확인하세요. ./scripts/asset.sh dev install' >&2
         return 1
     fi

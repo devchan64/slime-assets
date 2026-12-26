@@ -29,16 +29,25 @@ class AssetLauncherTests(TestCase):
             self.assertFalse((root / '.local/venvs/asset-service').exists())
 
     def run_isolated_launcher(self, *command_line_arguments: str, database_host_name: str = 'localhost',
-                              listener_probe_status: int = 10, engine_check_status: int = 0) -> subprocess.CompletedProcess[str]:
+                              listener_probe_status: int = 10, engine_check_status: int = 0,
+                              stale_engine_pin: bool = False) -> subprocess.CompletedProcess[str]:
         with TemporaryDirectory() as temporary_root_name:
             temporary_asset_root = Path(temporary_root_name)
             source_script_directory = Path(__file__).resolve().parents[1] / 'scripts'
             shutil.copytree(source_script_directory, temporary_asset_root / 'scripts')
+            source = source_script_directory.parent
+            shutil.copytree(source / 'vendor', temporary_asset_root / 'vendor')
+            requirements = temporary_asset_root / 'asset_service/requirements.txt'
+            requirements.parent.mkdir()
+            shutil.copyfile(source / 'asset_service/requirements.txt', requirements)
+            if stale_engine_pin:
+                requirements.write_text('./vendor/slime_engine-old-py3-none-any.whl\n')
             mock_python_path = temporary_asset_root / 'mock-python'
             mock_python_path.write_text(
                 '#!/bin/bash\n'
+                'if [[ "$4" == vendor/engine_distribution.py ]]; then exec "$TEST_PYTHON" "$@"; fi\n'
+                'if [[ "$4" == slime_engine.verify_install ]]; then echo ENGINE_CHECK; exit "$ENGINE_STATUS"; fi\n'
                 'case "$2" in\n'
-                '  slime_engine.verify_install) echo ENGINE_CHECK; exit "$ENGINE_STATUS" ;;\n'
                 '  scripts.check_asset_settings) exit 0 ;;\n'
                 '  scripts.probe_asset_server) echo PROBED; exit "$PROBE_STATUS" ;;\n'
                 'esac\n'
@@ -56,9 +65,20 @@ class AssetLauncherTests(TestCase):
             return subprocess.run(
                 ['bash', 'scripts/asset.sh', *command_line_arguments], cwd=temporary_asset_root,
                 env=dict(PATH=f'{temporary_asset_root}:{os.defpath}', ASSET_SERVICE_ENV_FILE=str(current_environment_path),
-                         PROBE_STATUS=str(listener_probe_status), ENGINE_STATUS=str(engine_check_status)),
+                         TEST_PYTHON=sys.executable, PROBE_STATUS=str(listener_probe_status), ENGINE_STATUS=str(engine_check_status)),
                 stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=15,
             )
+
+    def test_stale_pin_stops_before_running_installed_engine(self) -> None:
+        for command in (('dev', 'setup'), ('dev', 'check'), ('dev', 'start'), ('service', 'start')):
+            with self.subTest(command=command):
+                result = self.run_isolated_launcher(*command, database_host_name='127.0.0.1', stale_engine_pin=True)
+                output = result.stdout + result.stderr
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn('엔진 경로', output)
+                self.assertNotIn('ENGINE_CHECK', output)
+                self.assertNotIn('PROBED', output)
+                self.assertNotIn('UNEXPECTED_CALL', output)
 
     def test_engine_mismatch_stops_before_database_and_listener(self) -> None:
         for current_start_command in (('dev', 'setup'), ('dev', 'check'), ('service', 'start')):
