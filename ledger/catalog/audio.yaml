@@ -364,14 +364,16 @@ registrations:
     repository: slime-workflow
   version: v2
 - managementId: audio.bgm.iseulon.mr.mp3
-  path: assets/audio/bgm/iseulon/v1/iseulon-mr.mp3
+  path: assets/audio/history/bgm/iseulon/v1/iseulon-mr.mp3
   sha256: 6febc3c9b0f092b281bae3f01cfc4d42227a8b1a3de28344e540fb4efb814d57
   source:
     attempt: a7fd5febe19d4d079f798e1fc36061cd
     duration_seconds: 148.96
     generation_id: 2026-11-09_20-43-04-659711dc
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 이슬온 원곡 및 MR 등록
+    original_path: assets/audio/bgm/iseulon/v1/iseulon-mr.mp3
     repository: slime-workflow
   version: v1
 - managementId: audio.bgm.iseulon.mr.mp3
@@ -387,15 +389,29 @@ registrations:
     original_path: assets/audio/bgm/iseulon/v5/iseulon-mr.mp3
     repository: slime-workflow
   version: v5
+- managementId: audio.bgm.iseulon.mr.mp3
+  path: assets/audio/bgm/iseulon/v6/iseulon-mr-main.mp3
+  sha256: 7ef05a7a454d452b6891f242f180812fb9939dcc719752a2c137624b47fc1f26
+  source:
+    attempt: 40fea37b0e0449e7b0064832780f4d8c
+    duration_seconds: 111.015
+    filename: mr.mp3
+    generation_id: 2026-12-26_11-52-55-ae456149
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 이슬온 BGM r7 원곡·MR 채택 · main
+    repository: slime-workflow
+  version: v6
 - managementId: audio.bgm.iseulon.vocal.mp3
-  path: assets/audio/bgm/iseulon/v1/iseulon-vocal.mp3
+  path: assets/audio/history/bgm/iseulon/v1/iseulon-vocal.mp3
   sha256: 08a5a366234b6adf4c4d2656e6a2149dc0ef1411d9b185dd63fef4b3d88033d1
   source:
     attempt: a7fd5febe19d4d079f798e1fc36061cd
     duration_seconds: 148.96
     generation_id: 2026-11-09_20-43-04-659711dc
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 이슬온 원곡 및 MR 등록
+    original_path: assets/audio/bgm/iseulon/v1/iseulon-vocal.mp3
     repository: slime-workflow
   version: v1
 - managementId: audio.bgm.iseulon.vocal.mp3
@@ -411,6 +427,18 @@ registrations:
     original_path: assets/audio/bgm/iseulon/v5/iseulon-vocal.mp3
     repository: slime-workflow
   version: v5
+- managementId: audio.bgm.iseulon.vocal.mp3
+  path: assets/audio/bgm/iseulon/v6/iseulon-vocal-main.mp3
+  sha256: e457809ab93bdf712e5e67ba54de50724d85dd8ad3f84bfdc5684dbf1558095e
+  source:
+    attempt: 40fea37b0e0449e7b0064832780f4d8c
+    duration_seconds: 111.015
+    filename: music.mp3
+    generation_id: 2026-12-26_11-52-55-ae456149
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 이슬온 BGM r7 원곡·MR 채택 · main
+    repository: slime-workflow
+  version: v6
 - managementId: audio.bgm.lantern-wood.instrumental.mp3
   path: assets/audio/bgm/lantern-wood/v1/lantern-wood-instrumental.mp3
   sha256: bed995cda84312918495ee8ed644e73dc829187ba9f6ddc31085017c59f9f637
@@ -897,10 +925,10 @@ registrations:
   version: v1
 - managementId: audio.map-bgm.catalog
   path: assets/audio/map-bgm.yaml
-  sha256: 784a371e232e77eff6d1ff5eeede5315fe77d74fa199fc26614e8eb5f8ddfd52
+  sha256: e12acd041c1603ae72cfa0df808089e21cb408b03a27cf260095a7f51a713336
   source:
-    operation: 가람편 00·01 전투 MR r1 채택
-    previous_catalog_sha256: e943b8849676496bf78e2f49933f01243a5ec4f8419a6cf2e0d194f10a33e2e5
+    operation: 이슬온 BGM r7 채택 · main
+    previous_catalog_sha256: 784a371e232e77eff6d1ff5eeede5315fe77d74fa199fc26614e8eb5f8ddfd52
     repository: slime-assets
   version: v1
 - managementId: audio.map-bgm.catalog
