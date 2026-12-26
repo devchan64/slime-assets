@@ -10,7 +10,7 @@ from unittest import TestCase
 
 class AssetLauncherTests(TestCase):
     def run_isolated_launcher(self, *command_line_arguments: str, database_host_name: str = 'localhost',
-                              listener_probe_status: int = 10) -> subprocess.CompletedProcess[str]:
+                              listener_probe_status: int = 10, engine_check_status: int = 0) -> subprocess.CompletedProcess[str]:
         with TemporaryDirectory() as temporary_root_name:
             temporary_asset_root = Path(temporary_root_name)
             source_script_directory = Path(__file__).resolve().parents[1] / 'scripts'
@@ -19,6 +19,7 @@ class AssetLauncherTests(TestCase):
             mock_python_path.write_text(
                 '#!/bin/bash\n'
                 'case "$2" in\n'
+                '  slime_engine.verify_install) echo ENGINE_CHECK; exit "$ENGINE_STATUS" ;;\n'
                 '  scripts.check_asset_settings) exit 0 ;;\n'
                 '  scripts.probe_asset_server) echo PROBED; exit "$PROBE_STATUS" ;;\n'
                 'esac\n'
@@ -36,9 +37,19 @@ class AssetLauncherTests(TestCase):
             return subprocess.run(
                 ['bash', 'scripts/asset.sh', *command_line_arguments], cwd=temporary_asset_root,
                 env=dict(PATH=f'{temporary_asset_root}:{os.defpath}', ASSET_SERVICE_ENV_FILE=str(current_environment_path),
-                         PROBE_STATUS=str(listener_probe_status)),
+                         PROBE_STATUS=str(listener_probe_status), ENGINE_STATUS=str(engine_check_status)),
                 stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=15,
             )
+
+    def test_engine_mismatch_stops_before_database_and_listener(self) -> None:
+        for current_start_command in (('dev', 'setup'), ('dev', 'check'), ('service', 'start')):
+            with self.subTest(command=current_start_command):
+                current_start_result = self.run_isolated_launcher(*current_start_command, engine_check_status=1)
+                current_execution_output = current_start_result.stdout + current_start_result.stderr
+                self.assertNotEqual(current_start_result.returncode, 0)
+                self.assertIn('ENGINE_CHECK', current_execution_output)
+                self.assertNotIn('PROBED', current_execution_output)
+                self.assertNotIn('UNEXPECTED_CALL', current_execution_output)
 
     def test_compose_target_checked_before_listener_probe(self) -> None:
         for current_start_command in (('dev', 'start'), ('service', 'start', '--start-db'), ('dev', 'check', '--start-db')):

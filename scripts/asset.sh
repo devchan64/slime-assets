@@ -2,6 +2,17 @@
 # 에셋 개발 환경의 공통 명령 진입점.
 set -Eeuo pipefail
 asset_command_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+readonly engine_verification_module=slime_engine.verify_install
+readonly engine_vendor_directory=vendor
+
+verify_asset_engine() {
+    local asset_python_executable="$1"
+    if ! "$asset_python_executable" -m "$engine_verification_module" "$engine_vendor_directory"; then
+        echo '엔진 설치본을 확인하세요. ./scripts/asset.sh dev install' >&2
+        return 1
+    fi
+}
+
 print_asset_command_help() {
     cat <<'HELP'
 사용: ./scripts/asset.sh <dev|service> <명령> [옵션]
@@ -109,6 +120,7 @@ emit_dependency_install_trace install 'requirements의 고정 버전 설치'
 "$ASSET_SERVICE_VENV_PATH/bin/python" -m pip install --disable-pip-version-check -r asset_service/requirements.txt
 emit_dependency_install_trace verify '의존성 충돌·API import 검사'
 "$ASSET_SERVICE_VENV_PATH/bin/python" -m pip check
+verify_asset_engine "$ASSET_SERVICE_VENV_PATH/bin/python"
 "$ASSET_SERVICE_VENV_PATH/bin/python" - <<'PY'
 import fastapi
 import psycopg
@@ -150,6 +162,7 @@ mkdir -p .local/logs/asset-service
 current_setup_log="$ASSET_SCRIPT_ROOT/.local/logs/asset-service/setup-$(date -u +%Y%m%dT%H%M%SZ)-$$.log"
 trap 'printf "%s/asset-setup/error 실패 위치=%s 로그=%s\n" "$(date -u +%FT%TZ)" "$LINENO" "$current_setup_log" >&2; tail -n 20 "$current_setup_log" >&2' ERR
 printf '%s/asset-setup/start 개발 DB 초기 준비\n' "$(date -u +%FT%TZ)"
+verify_asset_engine "$ASSET_PYTHON_EXECUTABLE"
 "$ASSET_PYTHON_EXECUTABLE" -m database.setup_local 2>&1 | tee "$current_setup_log"
 printf '%s/asset-setup/complete 로그=%s\n' "$(date -u +%FT%TZ)" "$current_setup_log"
 )
@@ -267,6 +280,7 @@ fi
 current_heartbeat_process=$!
 # 기존 서버에 종료를 요청하기 전에도 다음 실행의 설정을 먼저 검증한다.
 emit_asset_server_trace validate '개발 연결 설정·의존성·비밀 파일 검사'
+verify_asset_engine "$ASSET_PYTHON_EXECUTABLE"
 "$ASSET_PYTHON_EXECUTABLE" -m scripts.check_asset_settings
 if ! "$current_check_only"; then
     # 같은 저장소에서 동시에 시작해 원장 동기화와 포트 바인딩이 겹치지 않게 한다.
