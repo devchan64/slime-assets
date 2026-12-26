@@ -20,6 +20,7 @@ from asset_service.content_map_documents import (
     TERRAIN_CODE_DOCUMENT,
 )
 from asset_service.terrain_bridges import bridge_deck_positions
+from slime_engine.terrain import resolve_field_obstacles
 from asset_service.ledger_yaml import dump_yaml, load_yaml
 
 MAP_GRID_CELLS_TABLE = 'map_grid_cells'
@@ -211,13 +212,14 @@ def encounter_blocked_cells(surface, map_id):
     bridges = surface.get('bridges', [])
     if not isinstance(bridges, list):
         raise ValueError('야외 필드 교량 좌표 오류 ' + map_id)
-    # 지면의 차단 목록은 보존하고 조우 판정에서만 교량 상판을 제외한다.
+    # 조우 구역은 지면과 상판을 기준으로 검증한다. 배치물과 간선은 실제 이동 시 반영한다.
+    validated_deck_positions = set()
     for bridge in bridges:
         try:
-            positions.difference_update(bridge_deck_positions(bridge, columns, rows))
+            validated_deck_positions.update(bridge_deck_positions(bridge, columns, rows))
         except (KeyError, TypeError, ValueError) as error:
             raise ValueError('야외 필드 교량 좌표 오류 ' + map_id) from error
-    return positions
+    return resolve_field_obstacles(positions, validated_deck_positions)
 
 
 def validate_encounter_grid(map_id, surface, region_data):

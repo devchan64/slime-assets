@@ -158,3 +158,26 @@ class TerrainBridgeTests(TestCase):
         ):
             with self.subTest(row=current_height_row), self.assertRaisesRegex(ValueError, expected_error_message):
                 bridges.validate_bridge_geometry([current_bridge_record], [current_height_row], 4, 1)
+
+    def test_deck_preserves_tower_occupancy_and_blocked_edges(self):
+        from asset_service.map_ledger import encounter_blocked_cells
+        from slime_engine.field import tower_cells
+        from slime_engine.terrain import field_blocked_cells
+
+        current_map_surface = dict(columns=4, rows=1, terrainMovementVersion=2, elevations=[[2, 0, 0, 2]],
+                                   blocked=[[1, 0], [2, 0]], bridges=[self.bridge])
+        self.assertEqual(encounter_blocked_cells(current_map_surface, 'crossing'), set())
+        current_tower_record = dict(kind='ward-tower', position=dict(column=2, row=0))
+        current_blocked_cells = field_blocked_cells(
+            current_map_surface, ['gwwg'], dict(g='grass', w='water'),
+            blocked_tiles={'water'}, occupied=tower_cells([current_tower_record]),
+        )
+        self.assertEqual(current_blocked_cells, {(2, 0)})
+        current_walkable_cells = {(0, 0), (1, 0), (3, 0)}
+        current_step_arguments = current_map_surface, self.bridge['start'], dict(column=1, row=0)
+        self.assertTrue(permits_field_step(*current_step_arguments, walkable=current_walkable_cells))
+        self.assertFalse(permits_field_step(
+            *current_step_arguments, walkable=current_walkable_cells,
+            blocked_edges={frozenset({(0, 0), (1, 0)})},
+        ))
+        self.assertEqual(current_map_surface['blocked'], [[1, 0], [2, 0]])
