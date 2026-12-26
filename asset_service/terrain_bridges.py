@@ -3,6 +3,13 @@
 from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+# 기존 편집·복원 호출 경로를 유지하고 직선 교량 계산은 설치된 엔진과 공유한다.
+from slime_engine.terrain import (
+    enumerate_bridge_cells as enumerate_bridge_cells,
+    find_bridge_surface as find_bridge_surface,
+    resolve_bridge_step as resolve_bridge_step,
+)
+
 BRIDGE_MAXIMUM_ELEVATION = 20
 
 
@@ -50,44 +57,6 @@ def validate_bridge_bounds(start, end, column_count, row_count):
     for cell in (start, end):
         if cell.column >= column_count or cell.row >= row_count:
             raise ValueError('교량 좌표가 맵 범위를 벗어났습니다.')
-
-
-def enumerate_bridge_cells(current_bridge_record):
-    current_start_cell = current_bridge_record['start']
-    current_end_cell = current_bridge_record['end']
-    current_column_delta = current_end_cell['column'] - current_start_cell['column']
-    current_row_delta = current_end_cell['row'] - current_start_cell['row']
-    current_span_length = abs(current_column_delta) + abs(current_row_delta)
-    current_column_step = (current_column_delta > 0) - (current_column_delta < 0)
-    current_row_step = (current_row_delta > 0) - (current_row_delta < 0)
-    return [
-        dict(
-            column=current_start_cell['column'] + current_column_step * current_step_index,
-            row=current_start_cell['row'] + current_row_step * current_step_index,
-        )
-        for current_step_index in range(current_span_length + 1)
-    ]
-
-
-def find_bridge_surface(current_cell_position, current_map_definition):
-    return next(
-        (
-            current_bridge_record
-            for current_bridge_record in current_map_definition.get('bridges', [])
-            if current_cell_position in enumerate_bridge_cells(current_bridge_record)[1:-1]
-        ),
-        None,
-    )
-
-
-def resolve_bridge_step(current_start_cell, current_end_cell, current_map_definition):
-    for current_cell_position in (current_start_cell, current_end_cell):
-        current_bridge_record = find_bridge_surface(current_cell_position, current_map_definition)
-        if current_bridge_record:
-            current_bridge_cells = enumerate_bridge_cells(current_bridge_record)
-            if current_start_cell not in current_bridge_cells or current_end_cell not in current_bridge_cells:
-                return False
-    return True
 
 
 def validate_map_bridges(surface):

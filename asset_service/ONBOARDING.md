@@ -61,6 +61,8 @@
 
 ## 테스트를 추가할 때
 
+교량 편집과 복원은 [terrain_bridges.py](terrain_bridges.py)에서 직선 여부와 양 끝의 경계를 확인한 뒤 엔진으로 셀을 나열한다. 긴 구간을 만들기 전에 범위를 검사해야 한다. 고도표 형식과 교량 중복은 에셋 서비스에서 검사한다. 교량 경로를 수정하면 저장소 루트에서 `python -m unittest asset_service.test_engine_distribution asset_service.test_terrain_bridges asset_service.test_map_ledger`로 설치본과 상판 판정을 확인한다.
+
 테스트 전용 가상환경에서 `python -m pip install -r asset_service/requirements-test.txt`를 실행한다. API 테스트의 실행 경로와 DB 준비는 [test_api.py](test_api.py)에 있다. 새 사례는 [빌보드](api_billboard_cases.py), [맵·건물](api_map_cases.py), [효과](api_effect_cases.py), [스냅샷·발행](api_delivery_cases.py), [워크플로 연계](api_workflow_cases.py) 중 해당 클래스에 추가한다. 다른 모듈의 TestCase를 최상위 이름으로 가져오면 unittest가 같은 검사를 다시 수집하므로 모듈을 가져와 참조한다.
 
 최초 적재를 직접 검사할 때는 [`@requires_empty_catalog`](api_test_fixtures.py)를 테스트 메서드에 붙인다. 공통 `setUp`의 마이그레이션과 인증 준비는 유지하고 예제 빌보드만 생략한다. 테스트 본문에서 스키마를 다시 초기화하지 않는다. 임시 HTTP 주소는 [서버 컨텍스트 관리자](integration_servers.py)의 `with` 블록 안에서만 사용한다.
