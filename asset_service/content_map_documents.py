@@ -8,7 +8,7 @@ from slime_engine.battlefield import (
     BLOCKED_CELLS, OBSTACLE as BATTLEFIELD_OBSTACLE_ROLE, ROLE, SCENERY as BATTLEFIELD_SCENERY_ROLE,
     EXPLICIT_BLOCKED_CODES as BLOCKED_TERRAIN_CODES, EXPLICIT_LAYOUT as EXPLICIT_OBSTACLE_LAYOUT,
     EXPLICIT_TERRAIN_CODES as BATTLEFIELD_TERRAIN_CODES, OBSTACLE_LAYOUT,
-    PlacementIssue, explicit_grid, placement_issue, validate_explicit_field,
+    ObstacleCoverage, PlacementIssue, explicit_grid, is_blocked_cell, placement_issue, validate_explicit_field,
     validate_ground_overrides as validate_engine_ground_overrides, validate_spawns,
 )
 from slime_engine.geometry import COLUMN, ROW, point, rectangle_cells
@@ -145,13 +145,12 @@ def validate_battlefield_registered_objects(current_document_record, current_reg
     """등록된 장애물과 지형의 차단 칸이 중복이나 누락 없이 일치해야 한다."""
     data = current_document_record['data']
     columns, rows, blocked = validate_explicit_field(data, allowed_textures=BATTLEFIELD_GROUND_TEXTURES)
-    covered = set()
+    coverage = ObstacleCoverage()
     for placement in data.get('objects', []):
         cells = battlefield_obstacle_cells(placement, current_registered_properties, columns, rows, blocked)
-        if cells & covered:
+        if coverage.add(cells):
             raise ValueError('잘못된 차단 좌표 또는 중복된 장애물 표시입니다.')
-        covered.update(cells)
-    if covered != blocked:
+    if coverage.missing(blocked):
         raise ValueError('장애물 표시가 없는 전투필드 차단 칸이 있습니다.')
 
 
@@ -225,12 +224,7 @@ def validate_battlefield_object_cells(
         raise ValueError(f'{current_object_context} 장애물 점유 정보 누락')
     for current_blocked_cell in current_blocked_cells:
         if (
-            not isinstance(current_blocked_cell, list)
-            or len(current_blocked_cell) != 2
-            or any(
-                type(current_axis_value) is not int or current_axis_value < 0
-                for current_axis_value in current_blocked_cell
-            )
+            not is_blocked_cell(current_blocked_cell)
             or tuple(current_blocked_cell) in current_seen_cells
             or any(
                 not 0 <= current_axis_value - current_origin_value < current_axis_extent
@@ -360,7 +354,7 @@ def extract_map_placements(
         raise ValueError('맵 objects는 목록이어야 합니다.')
     current_object_records = []
     current_object_identifiers = set()
-    current_linked_blocked_cells = set()
+    coverage = ObstacleCoverage()
     for current_object_index, current_object_record in enumerate(current_object_values):
         current_object_context = f'{current_document_path} objects[{current_object_index}]'
         validate_placement_fields(current_object_record, allowed_fields, current_object_context)
@@ -382,9 +376,8 @@ def extract_map_placements(
                 current_object_blocked_cells = {
                     tuple(current_cell) for current_cell in current_object_record[BLOCKED_CELLS]
                 }
-                if current_linked_blocked_cells & current_object_blocked_cells:
+                if coverage.add(current_object_blocked_cells):
                     raise ValueError(f'{current_object_context} 다른 장애물과 차단 좌표 중복')
-                current_linked_blocked_cells.update(current_object_blocked_cells)
         current_object_metadata = {
             current_field_name: current_field_value
             for current_field_name, current_field_value in current_object_record.items()

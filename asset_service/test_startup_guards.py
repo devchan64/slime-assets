@@ -89,6 +89,20 @@ class StartupGuardTests(unittest.TestCase):
         partial = dict(obstacle, blockedCells=[[1, 0]])
         self.assertEqual(battlefield_obstacle_cells(partial, catalog, 3, 1, blocked), {(1, 0)})
 
+    def test_registered_obstacle_coverage_is_local_to_each_validation(self):
+        field = dict(columns=4, rows=3, terrain=['ggbb', 'gggg', 'gggg'], obstacleLayout='explicit',
+                     allySpawns=[[0,0],[1,0],[0,1],[1,1]], enemySpawns=[[3,2],[2,2],[3,1],[2,1]])
+        rock = dict(textureKey='rock', role='obstacle', position=dict(column=2, row=0), blockedCells=[[2, 0]])
+        catalog = dict(rock=dict(retired=False, footprint_columns=2, footprint_rows=1, blocks_movement=False))
+        field['objects'] = [rock, rock]
+        with self.assertRaisesRegex(ValueError, '중복된 장애물'):
+            validate_battlefield_registered_objects(dict(data=field), catalog)
+        field['objects'] = [rock]
+        with self.assertRaisesRegex(ValueError, '표시가 없는'):
+            validate_battlefield_registered_objects(dict(data=field), catalog)
+        rock['blockedCells'].append([3, 0])
+        validate_battlefield_registered_objects(dict(data=field), catalog)
+
     def test_battlefield_object_metadata(current_test_case):
         current_document_path = 'terrain/battlefields/example.yaml'
         current_object_record = dict(id='rock', kind='decoration', textureKey='rock',
