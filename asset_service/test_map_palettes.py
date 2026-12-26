@@ -199,6 +199,31 @@ class MapPaletteApiTests(unittest.TestCase):
 
 
 class PaletteInputTests(unittest.TestCase):
+    def test_city_palette_does_not_depend_on_field_documents(self):
+        from unittest.mock import patch
+        from asset_service.palette_store import read_palette_terrain_codes
+
+        with patch('asset_service.palette_store.read_map_document_records') as read:
+            codes = read_palette_terrain_codes(None, 'city')
+            self.assertEqual(codes, dict(
+                d='dry-soil-branches', s='stone', g='grass', p='paving', w='water',
+                h='shallow-water', q='deep-water', r='reed-bed', v='gravel', b='boulder',
+            ))
+            codes.clear()
+            self.assertEqual(read_palette_terrain_codes(None, 'city')['r'], 'reed-bed')
+            read.assert_not_called()
+
+    def test_battle_palette_overrides_do_not_change_field_codes(self):
+        from unittest.mock import patch
+        from asset_service.palette_store import read_palette_terrain_codes, BATTLE_MAP_KIND, FIELD_MAP_KIND
+
+        field = dict(r='reed-bed', g='grass')
+        with patch('asset_service.palette_store.read_map_document_records', return_value=dict(data=field)):
+            battle = read_palette_terrain_codes(None, BATTLE_MAP_KIND)
+            self.assertEqual(battle, dict(g='grass', r='rock', t='thicket', e='reed-bed',
+                                          y='tree-base', R='dry-soil-branches'))
+            self.assertEqual(read_palette_terrain_codes(None, FIELD_MAP_KIND), dict(r='reed-bed', g='grass'))
+
     def test_invalid_document_precedes_palette_lookup(self):
         from unittest.mock import Mock, patch
         from asset_service.content_map_store import prepare_map_changes

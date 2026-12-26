@@ -2,6 +2,7 @@
 
 from pathlib import PurePosixPath
 from psycopg.types.json import Jsonb
+from slime_engine.city import TERRAIN_CODES as CITY_TERRAIN_CODES
 from asset_service.edit_receipts import ContentRevisionConflict
 from asset_service.content_asset_queries import read_content_generation_state
 from asset_service.content_map_documents import (
@@ -232,24 +233,13 @@ def verify_published_palette_documents(current_database_connection):
 
 
 def read_palette_terrain_codes(current_database_connection, current_map_kind):
-    # 편집 범례의 의미만 확인한다. 실제 통행·비용은 게임 서버가 판정한다.
+    """도시 범례는 엔진에서 복사한다. 야외와 전투필드만 현재 DB의 지형 코드표를 읽는다."""
+    if current_map_kind == CITY_MAP_KIND:
+        return dict(CITY_TERRAIN_CODES)
     current_terrain_codes = read_map_document_records(current_database_connection, TERRAIN_CODE_DOCUMENT)[
         'data'
     ]
-    if current_map_kind == CITY_MAP_KIND:
-        current_terrain_codes = dict(
-            d='dry-soil-branches',
-            s='stone',
-            g='grass',
-            p='paving',
-            w='water',
-            h='shallow-water',
-            q='deep-water',
-            r='reed-bed',
-            v='gravel',
-            b='boulder',
-        )
-    elif current_map_kind == BATTLE_MAP_KIND:
+    if current_map_kind == BATTLE_MAP_KIND:
         current_terrain_codes = dict(
             current_terrain_codes, r='rock', t='thicket', e='reed-bed', y='tree-base', R='dry-soil-branches'
         )
