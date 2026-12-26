@@ -97,6 +97,12 @@ class TerrainBridgeTests(TestCase):
         for grid in (['2002'], [[2, 0, 0, 2]]):
             bridges.validate_bridge_geometry([record], grid, 4, 1)
 
+    def test_encounter_deck_preserves_reverse_order_and_excludes_endpoints(self):
+        span = dict(start=dict(column=3, row=0), end=dict(column=0, row=0))
+        self.assertEqual(list(bridges.bridge_deck_positions(span, 4, 1)), [(2, 0), (1, 0)])
+        with self.assertRaises(ValueError):
+            list(bridges.bridge_deck_positions(span, 3, 1))
+
     def test_bridge_requires_straight_span_with_interior(self):
         for bridge_end_position in (dict(column=0, row=0), dict(column=1, row=0), dict(column=2, row=1)):
             current_bridge_record = dict(self.bridge, end=bridge_end_position)

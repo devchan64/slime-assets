@@ -2,6 +2,7 @@
 
 from pathlib import PurePosixPath
 from psycopg.types.json import Jsonb
+from slime_engine.battlefield import PALETTE_OBSTACLES, PALETTE_OVERRIDES
 from slime_engine.city import TERRAIN_CODES as CITY_TERRAIN_CODES
 from asset_service.edit_receipts import ContentRevisionConflict
 from asset_service.content_asset_queries import read_content_generation_state
@@ -29,7 +30,7 @@ GROUND_TEXTURE_ALIASES = {
 
 # 실행 엔진에서 직접 제공하는 지면 키와 야외 코드표에 없는 지형 명칭이다.
 ENGINE_GROUND_TEXTURES = frozenset(('grass', 'ash', 'dirt-road'))
-ADDITIONAL_TERRAIN_NAMES = frozenset(('rock', 'tree-base', 'thicket'))
+ADDITIONAL_TERRAIN_NAMES = frozenset(PALETTE_OBSTACLES.values())
 MAP_KIND_BY_DIRECTORY = {
     'city_layouts': CITY_MAP_KIND,
     'field_tiles': FIELD_MAP_KIND,
@@ -240,9 +241,7 @@ def read_palette_terrain_codes(current_database_connection, current_map_kind):
         'data'
     ]
     if current_map_kind == BATTLE_MAP_KIND:
-        current_terrain_codes = dict(
-            current_terrain_codes, r='rock', t='thicket', e='reed-bed', y='tree-base', R='dry-soil-branches'
-        )
+        return {**current_terrain_codes, **PALETTE_OVERRIDES}
     return current_terrain_codes
 
 

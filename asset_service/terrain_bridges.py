@@ -5,6 +5,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 # 기존 편집·복원 호출 경로를 유지하고 직선 교량 계산은 설치된 엔진과 공유한다.
 from slime_engine.terrain import (
+    bridge_deck_positions as engine_deck_positions,
     enumerate_bridge_cells as enumerate_bridge_cells,
     find_bridge_surface as find_bridge_surface,
     ELEVATIONS, elevation_value, is_bridge_span, validate_elevation_shape,
@@ -48,8 +49,7 @@ def bridge_deck_positions(bridge, columns, rows):
     end = BridgeCellPosition.model_validate(bridge['end'])
     validate_straight_span(start, end)
     validate_bridge_bounds(start, end, columns, rows)
-    for cell in enumerate_bridge_cells(bridge)[1:-1]:
-        yield cell['column'], cell['row']
+    yield from engine_deck_positions(bridge)
 
 
 def validate_bridge_bounds(start, end, column_count, row_count):
