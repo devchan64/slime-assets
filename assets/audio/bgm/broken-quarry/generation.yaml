@@ -1,0 +1,29 @@
+schema_version: 1
+map_id: broken-quarry
+title: 돌 틈에 튀는 가락
+status: main
+source:
+  repository: slime-workflow
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-26_12-43-02-403c2694
+  attempt: 4916df83e63e46c7831867352f9108c7
+  duration_seconds: 101.564
+  revision: r5
+settings:
+  seed: 1387228766
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: false
+  separate_mr: true
+termination_reason: audio_end_token
+tracks:
+  vocal:
+    file: broken-quarry-vocal-main.mp3
+    management_id: audio.bgm.broken-quarry.vocal.mp3
+    version: v3
+    sha256: e82a6d8882ef65c2fdbe286407b88eebcef6e70a36f0b38a44def39271be2b10
+  instrumental:
+    file: broken-quarry-instrumental-main.mp3
+    management_id: audio.bgm.broken-quarry.instrumental.mp3
+    version: v3
+    sha256: 0797040209442a633bce2b64a798b9b87f1b97619b1f2d6a16381d55dfaa0057

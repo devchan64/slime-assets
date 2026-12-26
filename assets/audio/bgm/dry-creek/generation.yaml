@@ -1,0 +1,29 @@
+schema_version: 1
+map_id: dry-creek
+title: 물이 떠난 자리에
+status: main
+source:
+  repository: slime-workflow
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-26_12-43-03-2de93147
+  attempt: d5b690a15d6a4dd1820713d16701b4ac
+  duration_seconds: 115.136
+  revision: r3
+settings:
+  seed: 471341984
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: false
+  separate_mr: true
+termination_reason: audio_end_token
+tracks:
+  vocal:
+    file: dry-creek-vocal-main.mp3
+    management_id: audio.bgm.dry-creek.vocal.mp3
+    version: v2
+    sha256: e65f158b15d1d9db207e0cab8448c2bb9628b064161e753965f9151228e70eae
+  instrumental:
+    file: dry-creek-instrumental-main.mp3
+    management_id: audio.bgm.dry-creek.instrumental.mp3
+    version: v2
+    sha256: a922c4a04d48d92a37d86babd82e1f7a312046078a1db0b1813da047727e3108

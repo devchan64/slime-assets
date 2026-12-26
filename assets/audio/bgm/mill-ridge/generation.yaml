@@ -1,0 +1,29 @@
+schema_version: 1
+map_id: mill-ridge
+title: 맷돌이 한 바퀴 돌 동안
+status: main
+source:
+  repository: slime-workflow
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-25_20-11-11-6b2a1b97
+  attempt: df3b1a4697f7477099bf6db2cea2f0cf
+  duration_seconds: 108.855
+  revision: r4
+settings:
+  seed: 514845683
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: false
+  separate_mr: true
+termination_reason: audio_end_token
+tracks:
+  vocal:
+    file: mill-ridge-vocal-main.mp3
+    management_id: audio.bgm.mill-ridge.vocal.mp3
+    version: v2
+    sha256: 0da21fac731bdec43d5bad1dde6764c86854ce7ba68233d14a40941db3fe966d
+  instrumental:
+    file: mill-ridge-instrumental-main.mp3
+    management_id: audio.bgm.mill-ridge.instrumental.mp3
+    version: v2
+    sha256: 867fe8daeefdc7be25940275c1560b5eb05928d57f5377d7f69ef5802f0afabc

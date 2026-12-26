@@ -1,0 +1,29 @@
+schema_version: 1
+map_id: salt-flat
+title: 하얀 벌판의 발자국
+status: main
+source:
+  repository: slime-workflow
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-25_14-02-53-6b437d9a
+  attempt: 9f98e27c464741ffad53abd392b9ebd1
+  duration_seconds: 137.334
+  revision: r3
+settings:
+  seed: 1347310311
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: false
+  separate_mr: true
+termination_reason: audio_end_token
+tracks:
+  vocal:
+    file: salt-flat-vocal-main.mp3
+    management_id: audio.bgm.salt-flat.vocal.mp3
+    version: v2
+    sha256: 29222f1d6b757412f172854c596b73a37c49caeb4914690943b213999ba4606f
+  instrumental:
+    file: salt-flat-instrumental-main.mp3
+    management_id: audio.bgm.salt-flat.instrumental.mp3
+    version: v2
+    sha256: b8f1d5bc1f499bbe5bd6e4d111dc66138b7759aafcd358fe2260f970e647b65d

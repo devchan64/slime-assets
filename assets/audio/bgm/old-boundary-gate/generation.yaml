@@ -1,0 +1,29 @@
+schema_version: 1
+map_id: old-boundary-gate
+title: 문지기가 떠난 뒤
+status: main
+source:
+  repository: slime-workflow
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-26_12-43-01-4bd56f73
+  attempt: a3b250862f664d179f4e8aac15781786
+  duration_seconds: 105.813
+  revision: r6
+settings:
+  seed: 1046570580
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: false
+  separate_mr: true
+termination_reason: audio_end_token
+tracks:
+  vocal:
+    file: old-boundary-gate-vocal-main.mp3
+    management_id: audio.bgm.old-boundary-gate.vocal.mp3
+    version: v2
+    sha256: 2429a81b701904bfed1193af13ffb2b290dcd5734fc45188678c7a076d13cb6d
+  instrumental:
+    file: old-boundary-gate-instrumental-main.mp3
+    management_id: audio.bgm.old-boundary-gate.instrumental.mp3
+    version: v2
+    sha256: 9a93f6fd82099222d673a80d5b4b00863eb64adf7bc36dd35968f2c23f7757be

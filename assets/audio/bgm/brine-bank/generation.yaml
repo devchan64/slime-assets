@@ -1,0 +1,29 @@
+schema_version: 1
+map_id: brine-bank
+title: 소금바람에 실려 온 고향
+status: main
+source:
+  repository: slime-workflow
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-25_20-11-10-4577f360
+  attempt: 569d402838e74dc59a2bfdb017a48629
+  duration_seconds: 105.21
+  revision: r2
+settings:
+  seed: 904263777
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: false
+  separate_mr: true
+termination_reason: audio_end_token
+tracks:
+  vocal:
+    file: brine-bank-vocal-main.mp3
+    management_id: audio.bgm.brine-bank.vocal.mp3
+    version: v2
+    sha256: ffe7cb9d4d96ef3de69a3b0e930ab22ae78835bc4775d654392342355a8a292d
+  instrumental:
+    file: brine-bank-instrumental-main.mp3
+    management_id: audio.bgm.brine-bank.instrumental.mp3
+    version: v2
+    sha256: 175302f6722f7fd97b0a270b8bd5d03e94068b8deb48991225601f2b862861a0

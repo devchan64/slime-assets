@@ -1,0 +1,29 @@
+schema_version: 1
+map_id: clover-bank
+title: 네 잎을 찾는 오후
+status: main
+source:
+  repository: slime-workflow
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-26_12-43-01-c25cef5f
+  attempt: f953cc67e6d348e9b304df4c72b065bb
+  duration_seconds: 102.609
+  revision: r5
+settings:
+  seed: 7
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: false
+  separate_mr: true
+termination_reason: audio_end_token
+tracks:
+  vocal:
+    file: clover-bank-vocal-main.mp3
+    management_id: audio.bgm.clover-bank.vocal.mp3
+    version: v2
+    sha256: a9de60d24e1f54646c6d4663e9a29021798edef2a164830791f913e3b23969ef
+  instrumental:
+    file: clover-bank-instrumental-main.mp3
+    management_id: audio.bgm.clover-bank.instrumental.mp3
+    version: v2
+    sha256: 384be53dd9b0bde2742aa436712628b266be356fae663d2f183ce999f7ea4e82

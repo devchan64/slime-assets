@@ -1,0 +1,29 @@
+schema_version: 1
+map_id: iseulon
+title: 우물가에 빵 굽는 냄새
+status: main
+source:
+  repository: slime-workflow
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-26_11-52-55-ae456149
+  attempt: 40fea37b0e0449e7b0064832780f4d8c
+  duration_seconds: 111.015
+  revision: r7
+settings:
+  seed: 7
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: false
+  separate_mr: true
+termination_reason: audio_end_token
+tracks:
+  vocal:
+    file: iseulon-vocal-main.mp3
+    management_id: audio.bgm.iseulon.vocal.mp3
+    version: v6
+    sha256: cd3b55fd84cf61f1a8f58900d2045bef2db46b1514daf1522fd9184a61186ee8
+  instrumental:
+    file: iseulon-instrumental-main.mp3
+    management_id: audio.bgm.iseulon.mr.mp3
+    version: v6
+    sha256: cb3f0ed5932bbf60d03b5d644380ca1a82b7b085de65bfc44c3e4ee3cef5184c

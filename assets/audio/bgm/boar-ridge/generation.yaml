@@ -1,0 +1,29 @@
+schema_version: 1
+map_id: boar-ridge
+title: 발자국이 꺾이는 곳
+status: main
+source:
+  repository: slime-workflow
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-26_08-46-50-7dbe76f4
+  attempt: f291846dd1644873a0a53043ff348e59
+  duration_seconds: 113.905
+  revision: r3
+settings:
+  seed: 7
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: false
+  separate_mr: true
+termination_reason: audio_end_token
+tracks:
+  vocal:
+    file: boar-ridge-vocal-main.mp3
+    management_id: audio.bgm.boar-ridge.vocal.mp3
+    version: v2
+    sha256: 56eca1f04fad464afaf6a886388c4e3c9c79e0edc7f2052d20cc07045b8cc274
+  instrumental:
+    file: boar-ridge-instrumental-main.mp3
+    management_id: audio.bgm.boar-ridge.instrumental.mp3
+    version: v2
+    sha256: 234d4d531fcb420a72568d591ec74487788b6c74424b3bbb864475baaea50421

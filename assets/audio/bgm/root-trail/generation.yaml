@@ -1,0 +1,29 @@
+schema_version: 1
+map_id: root-trail
+title: 뿌리 사이로 비친 햇살
+status: main
+source:
+  repository: slime-workflow
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-26_08-46-50-c6e70542
+  attempt: 6fc76003daea4fcabd77dcd2d4864423
+  duration_seconds: 120.024
+  revision: r3
+settings:
+  seed: 1042654027
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: false
+  separate_mr: true
+termination_reason: audio_end_token
+tracks:
+  vocal:
+    file: root-trail-vocal-main.mp3
+    management_id: audio.bgm.root-trail.vocal.mp3
+    version: v2
+    sha256: 6552a6db8b8afb4966b5235bd0b7ccf5f2236e1d06346da665b565de3c40eaaa
+  instrumental:
+    file: root-trail-instrumental-main.mp3
+    management_id: audio.bgm.root-trail.instrumental.mp3
+    version: v2
+    sha256: 1fb7f6e9290b33c109127300ac47b3dc0c456ffccaa03d1316b65e72eb78eeef

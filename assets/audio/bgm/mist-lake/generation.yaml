@@ -1,0 +1,29 @@
+schema_version: 1
+map_id: mist-lake
+title: 은빛이 파랗게 물들 때
+status: main
+source:
+  repository: slime-workflow
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-25_14-08-20-5247408a
+  attempt: 133fd9ae99374d45b01d17bf5bd27c9f
+  duration_seconds: 126.92
+  revision: r3
+settings:
+  seed: 53
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: false
+  separate_mr: true
+termination_reason: audio_end_token
+tracks:
+  vocal:
+    file: mist-lake-vocal-main.mp3
+    management_id: audio.bgm.mist-lake.vocal.mp3
+    version: v2
+    sha256: 276a45cb8fb40c73a595211cfb3b3820d48a8ee183a7aede158ff1f65ce471f3
+  instrumental:
+    file: mist-lake-instrumental-main.mp3
+    management_id: audio.bgm.mist-lake.instrumental.mp3
+    version: v2
+    sha256: 11fdbc4fac440e58aa0ab0aee2026f77d41bfb8fc96e85cc83eb052bfab51388

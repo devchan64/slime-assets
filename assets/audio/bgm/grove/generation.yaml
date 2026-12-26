@@ -1,0 +1,29 @@
+schema_version: 1
+map_id: grove
+title: 초록이 나를 부르면
+status: main
+source:
+  repository: slime-workflow
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-24_23-36-44-2391e707
+  attempt: c0c98adbeae64c05b64d75d354464e02
+  duration_seconds: 113.824
+  revision: r1
+settings:
+  seed: 17
+  min_duration_seconds: 0
+  max_duration_seconds: 120.0
+  loop_request: false
+  separate_mr: true
+termination_reason: audio_end_token
+tracks:
+  vocal:
+    file: grove-vocal-main.mp3
+    management_id: audio.bgm.grove.vocal.mp3
+    version: v3
+    sha256: 6cb5519be42ce5f90a335fedd7b111fdcba84d0ded7627726bed40ebd25d525e
+  instrumental:
+    file: grove-instrumental-main.mp3
+    management_id: audio.bgm.grove.instrumental.mp3
+    version: v3
+    sha256: 54324cb186dc4456747e1df72e436090fd075995882c68254c1f52271892ecca

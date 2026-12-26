@@ -1,0 +1,29 @@
+schema_version: 1
+map_id: cinder-path
+title: 재 위에 그은 한 줄
+status: main
+source:
+  repository: slime-workflow
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-25_20-11-10-3bd663b6
+  attempt: 44245209c883415abe784afd350a96e2
+  duration_seconds: 107.694
+  revision: r2
+settings:
+  seed: 7
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: false
+  separate_mr: true
+termination_reason: audio_end_token
+tracks:
+  vocal:
+    file: cinder-path-vocal-main.mp3
+    management_id: audio.bgm.cinder-path.vocal.mp3
+    version: v2
+    sha256: 358d64b54aa4565ccdbfd1b6e5becfb40077cbc37a9644c4da382552d4e0df8c
+  instrumental:
+    file: cinder-path-instrumental-main.mp3
+    management_id: audio.bgm.cinder-path.instrumental.mp3
+    version: v2
+    sha256: 6a70a2dee03e4fa67809e55739e47866f9f24bc3a35b0ba74965dc9c1674d14c

@@ -129,6 +129,10 @@ curl -fsS http://127.0.0.1:8791/internal/v1/content/status | python3 -c 'import 
 
 건물은 `assets/buildings/`에 완성형 스프라이트로 등록한다. 벽·문·창문·지붕을 조립하는 건물 타일은 사용하지 않는다. 맵 배경 이미지는 반복 배치하는 지형 타일과 구분해 `assets/backgrounds/`에서 관리한다.
 
+현행 BGM은 `assets/audio/bgm/<맵 ID>/`에 둔다. 등록 버전은 재생 목록과 등록부에서 `v1`, `v2`처럼 관리하고 채택 상태는 파일명의 `main`으로 표시한다. 원곡은 `<맵 ID>-vocal-main.mp3`, 반주는 `<맵 ID>-instrumental-main.mp3`로 저장한다. 반주 전용 맵에는 반주 파일만 둔다. 교체 전 음원은 `assets/audio/history/bgm/`에 보존하고 기존 관리 ID와 과거 경로를 유지한다.
+
+각 맵의 `generation.yaml`은 현재 채택한 음원의 생성 기록이다. 최상위 `title`에 원곡과 반주가 공유하는 한국어 곡명을 적는다. 원곡과 반주의 MP3 ID3 제목(TIT2)은 최상위 `title`과 일치시킨다. 기존 `tracks`의 개별 제목은 제작 당시 기록으로 보존한다. 교체할 때 등록부와 생성 작업의 최종 시도를 대조해 함께 갱신한다. `source.revision`은 생성 후보 번호이고 `tracks`의 `version`은 등록 버전이다. 생성 요청이나 종료 기록을 확인할 수 없는 항목은 생략한다. 내부 프롬프트와 가사, 로그는 포함하지 않는다. 재생 경로와 해시는 `map-bgm.yaml`과 등록부를 기준으로 검증한다.
+
 신규 승인 음악은 `assets/audio/`에 배포용 320kbps MP3만 보관한다. 원장에 버전·출처·해시를 기록하고 생성 WAV는 워크플로우 생성 이력에 보존한다. `map-bgm.yaml`의 스키마 2는 맵별 `instrumental`·`vocal` 버전을 구분한다. 프론트엔드에서 해시를 검증해 MP3를 번들링하고 재생한다.
 
 ## 이용 조건

@@ -1,0 +1,29 @@
+schema_version: 1
+map_id: stonewarm
+title: 돌담에 남은 온기
+status: main
+source:
+  repository: slime-workflow
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-26_12-43-03-3cdf9012
+  attempt: 992c0e3855c24a8fab80c9f081ea798c
+  duration_seconds: 115.264
+  revision: r3
+settings:
+  seed: 1784023315
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: false
+  separate_mr: true
+termination_reason: audio_end_token
+tracks:
+  vocal:
+    file: stonewarm-vocal-main.mp3
+    management_id: audio.bgm.stonewarm.vocal.mp3
+    version: v2
+    sha256: e358459c1d8b817302fb494846bd9d6ca34c0bb162ea157af58fa66418ae07f6
+  instrumental:
+    file: stonewarm-instrumental-main.mp3
+    management_id: audio.bgm.stonewarm.instrumental.mp3
+    version: v2
+    sha256: f8751099538813b7a5842d06af2a7d6c34afc2d076f902f7c18a2e1540527d5f

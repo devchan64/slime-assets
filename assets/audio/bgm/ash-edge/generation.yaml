@@ -1,0 +1,29 @@
+schema_version: 1
+map_id: ash-edge
+title: 잿빛 너머 첫 잎
+status: main
+source:
+  repository: slime-workflow
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-25_20-11-10-8f37864b
+  attempt: 5074a6f632544fd8b6f606003f200f17
+  duration_seconds: 125.039
+  revision: r2
+settings:
+  seed: 7
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: false
+  separate_mr: true
+termination_reason: audio_end_token
+tracks:
+  vocal:
+    file: ash-edge-vocal-main.mp3
+    management_id: audio.bgm.ash-edge.vocal.mp3
+    version: v2
+    sha256: 60d60d9aa65c84277472f23875d3badc885bc5bca4d6d15ac32e066c69f5778c
+  instrumental:
+    file: ash-edge-instrumental-main.mp3
+    management_id: audio.bgm.ash-edge.instrumental.mp3
+    version: v2
+    sha256: 6bf13f2fb2fe2388f008e44f123b2029000ffd8b113c2118afac122211d61015
