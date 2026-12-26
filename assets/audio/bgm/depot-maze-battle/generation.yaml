@@ -3,15 +3,22 @@ map_id: depot-maze-battle
 title: 등불 아래의 격돌
 status: main
 source:
-  repository: slime-assets
-  generator: Sound
-  revision: r1
-  review_file: depot-maze-battle-r1.mp3
-  duration_seconds: 72
+  repository: slime-workflow
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-26_23-18-13-499d865f
+  attempt: 72b341ebf34c4efa9742398743cb9faf
+  duration_seconds: 108.774
+  revision: r2
+settings:
+  seed: 4203
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: true
+  separate_mr: true
+termination_reason: audio_end_token
 tracks:
   instrumental:
     file: depot-maze-battle-instrumental-main.mp3
     management_id: audio.bgm.depot-maze-battle.instrumental.mp3
-    version: v1
-    sha256: 3d686ffe54e6a017b78c4f3de730dbe80c951cb485b3e7f2963655c1ef8cec03
-    title: 등불 아래의 격돌
+    version: v2
+    sha256: 57534df01ebf837bb5d822588d19691178c07dc8077a6e57bac456fdb63ddadf
