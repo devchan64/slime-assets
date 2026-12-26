@@ -94,6 +94,9 @@ class StartupGuardTests(unittest.TestCase):
                      allySpawns=[[0,0],[1,0],[0,1],[1,1]], enemySpawns=[[3,2],[2,2],[3,1],[2,1]])
         rock = dict(textureKey='rock', role='obstacle', position=dict(column=2, row=0), blockedCells=[[2, 0]])
         catalog = dict(rock=dict(retired=False, footprint_columns=2, footprint_rows=1, blocks_movement=False))
+        for heights in (['0000'], ['0000', '0000', '00x0']):
+            with self.subTest(heights=heights), self.assertRaisesRegex(ValueError, '지면 높이'):
+                validate_battlefield_registered_objects(dict(data=dict(field, elevations=heights)), catalog)
         field['objects'] = [rock, rock]
         with self.assertRaisesRegex(ValueError, '중복된 장애물'):
             validate_battlefield_registered_objects(dict(data=field), catalog)

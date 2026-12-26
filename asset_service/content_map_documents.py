@@ -13,6 +13,7 @@ from slime_engine.battlefield import (
 )
 from slime_engine.geometry import COLUMN, ROW, point, rectangle_cells
 from slime_engine.spawn import SPAWNS
+from slime_engine.terrain import ELEVATIONS, elevation_grid
 from slime_engine.billboard import ANCHOR_MODE, ANCHOR_X, ANCHOR_Y, MOVEMENT_FIELDS, PLACEMENT_ANCHOR, POSITION
 from asset_service.asset_edit_contracts import WARD_TOWER_KIND
 
@@ -34,7 +35,7 @@ CITY_LAYOUT_INDEX = CITY_LAYOUT_PREFIX + 'index.yaml'
 SHARED_PROPERTY_DOCUMENT = 'sprite-display-properties.yaml'
 STRING_GRID_FORMAT = 'string'
 LIST_GRID_FORMAT = 'list'
-MAP_GRID_FIELD_NAMES = ('terrainRows', 'terrain', 'elevations')
+MAP_GRID_FIELD_NAMES = ('terrainRows', 'terrain', ELEVATIONS)
 MAP_PLACEMENT_KINDS = (WARD_TOWER_KIND, 'decoration', 'billboard')
 MAP_ANCHOR_VALUES = ('back', 'center', 'front')
 MAP_PLACEMENT_PATTERN = re.compile(r'[a-z][a-z0-9-]*')
@@ -145,6 +146,8 @@ def validate_battlefield_registered_objects(current_document_record, current_reg
     """등록된 장애물과 지형의 차단 칸이 중복이나 누락 없이 일치해야 한다."""
     data = current_document_record['data']
     columns, rows, blocked = validate_explicit_field(data, allowed_textures=BATTLEFIELD_GROUND_TEXTURES)
+    if ELEVATIONS in data:
+        elevation_grid(data, columns, rows)
     coverage = ObstacleCoverage()
     for placement in data.get('objects', []):
         cells = battlefield_obstacle_cells(placement, current_registered_properties, columns, rows, blocked)

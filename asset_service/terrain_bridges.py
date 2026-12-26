@@ -7,7 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from slime_engine.terrain import (
     enumerate_bridge_cells as enumerate_bridge_cells,
     find_bridge_surface as find_bridge_surface,
-    is_bridge_span,
+    ELEVATIONS, elevation_value, is_bridge_span, validate_elevation_shape,
     resolve_bridge_step as resolve_bridge_step,
     validate_bridge_clearance,
 )
@@ -68,16 +68,14 @@ def validate_map_bridges(surface):
     if not bridge_values:
         return
     bridges = [TerrainBridgeDefinition.model_validate(value) for value in bridge_values]
-    validate_bridge_geometry(bridges, surface.get('elevations'), surface.get('columns'), surface.get('rows'))
+    validate_bridge_geometry(bridges, surface.get(ELEVATIONS), surface.get('columns'), surface.get('rows'))
 
 
 def validate_bridge_height_grid(height_rows, columns, rows):
-    if (
-        not isinstance(height_rows, list)
-        or len(height_rows) != rows
-        or any(not isinstance(row, (list, str)) or len(row) != columns for row in height_rows)
-    ):
-        raise ValueError('교량 지면 높이 격자와 맵 크기가 다릅니다.')
+    try:
+        validate_elevation_shape(height_rows, columns, rows)
+    except ValueError as error:
+        raise ValueError('교량 지면 높이 격자와 맵 크기가 다릅니다.') from error
 
 
 def validate_bridge_geometry(
@@ -105,9 +103,10 @@ def validate_bridge_geometry(
                 raise ValueError('교량 구간이나 진입점이 겹칩니다.')
             current_used_positions.add(current_position_pair)
             height_value = current_height_rows[current_row_index][current_column_index]
-            if type(height_value) not in (int, str):
-                raise ValueError('교량 지면 높이는 정수여야 합니다.')
-            current_ground_height = int(height_value)
+            try:
+                current_ground_height = elevation_value(height_value)
+            except ValueError as error:
+                raise ValueError('교량 지면 높이는 정수여야 합니다.') from error
             validate_bridge_clearance(
                 current_ground_height,
                 current_bridge_record.elevation,

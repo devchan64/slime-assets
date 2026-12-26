@@ -37,6 +37,24 @@ class TerrainBridgeTests(TestCase):
         self.assertTrue(bridges.resolve_bridge_step(cells[0], cells[1], surface))
         self.assertFalse(bridges.resolve_bridge_step(cells[1], dict(column=1, row=2), surface))
 
+    def test_map_change_checks_heights_outside_bridge_without_rewriting_rows(self):
+        from asset_service.content_map_store import validate_map_field_changes
+
+        def validate(path, heights):
+            data = dict(columns=2, rows=1, elevations=heights)
+            document = dict(managementId='map', data=data)
+            validate_map_field_changes(path, document, document, {'management_id': 'map'})
+            self.assertIs(data['elevations'], heights)
+
+        for path in ('terrain/maps/a.yaml', 'city_layouts/a.yaml'):
+            validate(path, ['01'])
+            for heights in (['0'], ['0x'], [[0, False]], [[0, 1.5]]):
+                with self.subTest(path=path, heights=heights), self.assertRaises(ValueError):
+                    validate(path, heights)
+        validate('city_layouts/a.yaml', None)
+        with self.assertRaises(ValueError):
+            validate('terrain/maps/a.yaml', None)
+
     def test_editor_rejects_invalid_bridge_list_or_height_grid(self):
         from asset_service.content_map_store import validate_map_field_changes
 
