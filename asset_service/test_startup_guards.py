@@ -20,6 +20,15 @@ class StartupGuardTests(unittest.TestCase):
         with current_test_case.assertRaises(ValueError):
             validate_terrain_effect_records([current_fog_record | dict(objectId='reed')], 32, 32)
 
+    def test_explicit_grid_uses_terrain_instead_of_obstacle_links(self):
+        from asset_service.content_map_documents import battlefield_grid
+
+        data = dict(columns=6, rows=2, obstacleLayout='explicit', terrain=['brtxyk', 'gReABC'],
+                    objects=[dict(role='obstacle', blockedCells=[[0, 1]])])
+        self.assertEqual(battlefield_grid(data), (6, 2, {(x, 0) for x in range(6)}))
+        with self.assertRaisesRegex(ValueError, '필드 크기 불일치'):
+            battlefield_grid(dict(data, rows=3, obstacleLayout='automatic'))
+
     def test_battlefield_registered_scenery_contract(current_test_case):
         current_object_record = dict(id='fern', kind='decoration', textureKey='fern', position=dict(column=2, row=1))
         current_document_record = dict(data=dict(columns=4, rows=3, terrain=['gggg'] * 3, obstacleLayout='explicit',

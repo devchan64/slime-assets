@@ -6,10 +6,13 @@ from pathlib import PurePosixPath
 from psycopg.types.json import Jsonb
 from slime_engine.battlefield import (
     BLOCKED_CELLS, OBSTACLE as BATTLEFIELD_OBSTACLE_ROLE, ROLE, SCENERY as BATTLEFIELD_SCENERY_ROLE,
-    PlacementIssue, opposing_spawns, placement_issue,
+    EXPLICIT_BLOCKED_CODES as BLOCKED_TERRAIN_CODES, EXPLICIT_LAYOUT as EXPLICIT_OBSTACLE_LAYOUT,
+    EXPLICIT_TERRAIN_CODES as BATTLEFIELD_TERRAIN_CODES, TERRAIN,
+    PlacementIssue, explicit_blocked_cells, opposing_spawns, placement_issue,
 )
-from slime_engine.geometry import COLUMN, ROW, point, rectangle_cells
+from slime_engine.geometry import COLUMN, COLUMNS, ROW, ROWS, point, rectangle_cells
 from slime_engine.spawn import SPAWNS
+from slime_engine.terrain import BRIDGES
 from slime_engine.billboard import ANCHOR_MODE, ANCHOR_X, ANCHOR_Y, MOVEMENT_FIELDS, PLACEMENT_ANCHOR, POSITION
 from asset_service.asset_edit_contracts import WARD_TOWER_KIND
 
@@ -66,10 +69,8 @@ PUBLIC_MAP_DOCUMENT_ROOTS = frozenset(
 )
 
 
-EXPLICIT_OBSTACLE_LAYOUT = 'explicit'
+OBSTACLE_LAYOUT = 'obstacleLayout'
 BATTLEFIELD_SPAWN_FIELDS = tuple(SPAWNS.values())
-BATTLEFIELD_TERRAIN_CODES = frozenset('gdfprtabvlmucesyxkRABCDEFGHIJK')
-BLOCKED_TERRAIN_CODES = frozenset('brtxyk')
 # BattlefieldGroundOverride와 동일한 육지 외형만 발행한다. 빌보드 이름에는 이 제한을 적용하지 않는다.
 BATTLEFIELD_GROUND_TEXTURES = frozenset(
     {
@@ -93,40 +94,18 @@ BATTLEFIELD_GROUND_TEXTURES = frozenset(
 
 
 def battlefield_grid(current_field_data: dict) -> tuple[int, int, set[tuple[int, int]]]:
-    current_column_count, current_row_count = (
-        current_field_data.get('columns'),
-        current_field_data.get('rows'),
-    )
-    if (
-        type(current_column_count) is not int
-        or type(current_row_count) is not int
-        or current_column_count <= 0
-        or current_row_count <= 0
-    ):
+    """먼저 문서 크기와 배치 형식을 확인한 뒤 지형만으로 차단 칸을 계산한다."""
+    columns, rows = current_field_data.get(COLUMNS), current_field_data.get(ROWS)
+    terrain = current_field_data.get(TERRAIN)
+    if type(columns) is not int or type(rows) is not int or columns <= 0 or rows <= 0:
         raise ValueError('전투필드 크기 오류')
-    current_terrain_rows = current_field_data.get('terrain')
-    if (
-        not isinstance(current_terrain_rows, list)
-        or len(current_terrain_rows) != current_row_count
-        or any(
-            not isinstance(current_terrain_row, str) or len(current_terrain_row) != current_column_count
-            for current_terrain_row in current_terrain_rows
-        )
+    if not isinstance(terrain, list) or len(terrain) != rows or any(
+        not isinstance(row, str) or len(row) != columns for row in terrain
     ):
         raise ValueError('전투필드 지형과 필드 크기 불일치')
-    if current_field_data.get('obstacleLayout') != EXPLICIT_OBSTACLE_LAYOUT or current_field_data.get(
-        'bridges'
-    ):
+    if current_field_data.get(OBSTACLE_LAYOUT) != EXPLICIT_OBSTACLE_LAYOUT or current_field_data.get(BRIDGES):
         raise ValueError('전투필드에는 명시적 장애물 배치가 필요하며 교량은 사용할 수 없습니다.')
-    if any(set(row) - BATTLEFIELD_TERRAIN_CODES for row in current_terrain_rows):
-        raise ValueError('전투필드에 물 또는 미등록 지형이 있습니다.')
-    blocked = {
-        (x, y)
-        for y, row in enumerate(current_terrain_rows)
-        for x, code in enumerate(row)
-        if code in BLOCKED_TERRAIN_CODES
-    }
-    return current_column_count, current_row_count, blocked
+    return columns, rows, explicit_blocked_cells(terrain, columns, rows)
 
 
 def validate_ground_overrides(current_field_data, current_column_count, current_row_count):
@@ -290,7 +269,7 @@ def validate_battlefield_object_cells(
             raise ValueError(f'{current_object_context} 장식에 차단 좌표 지정 불가')
         return
     if (
-        current_document_data.get('obstacleLayout') != EXPLICIT_OBSTACLE_LAYOUT
+        current_document_data.get(OBSTACLE_LAYOUT) != EXPLICIT_OBSTACLE_LAYOUT
         or 'terrain' not in current_grid_formats
     ):
         raise ValueError(f'{current_object_context} 명시적 장애물에는 explicit 설정과 지형이 필요합니다.')
