@@ -4,6 +4,8 @@ set -Eeuo pipefail
 asset_command_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 readonly engine_verification_module=slime_engine.verify_install
 readonly engine_vendor_directory=vendor
+readonly engine_tool="$engine_vendor_directory/engine_distribution.py"
+readonly asset_requirements=asset_service/requirements.txt
 
 verify_asset_engine() {
     local asset_python_executable="$1"
@@ -103,6 +105,8 @@ import venv
 if sys.version_info < (3, 10):
     raise RuntimeError('Python 3.10 이상이 필요합니다.')
 PY
+emit_dependency_install_trace verify '엔진 Wheel의 설치 경로와 SHA-256 확인'
+"$ASSET_BOOTSTRAP_PYTHON" -I -S -B "$engine_tool" "$asset_requirements"
 if [[ ! -e "$ASSET_SERVICE_VENV_PATH" ]]; then
     emit_dependency_install_trace venv '에셋 API 전용 가상환경 생성'
     if ! "$ASSET_BOOTSTRAP_PYTHON" -m venv "$ASSET_SERVICE_VENV_PATH"; then
@@ -114,10 +118,9 @@ if [[ ! -f "$ASSET_SERVICE_VENV_PATH/pyvenv.cfg" || ! -x "$ASSET_SERVICE_VENV_PA
     emit_dependency_install_trace error '기존 가상환경이 불완전합니다. .local/venvs/asset-service를 확인하세요. 자동 삭제하지 않습니다.'
     exit 1
 fi
-emit_dependency_install_trace verify '저장소에 포함된 엔진 Wheel의 SHA-256 확인'
-(cd vendor && sha256sum -c SHA256SUMS)
 emit_dependency_install_trace install 'requirements의 고정 버전 설치'
-"$ASSET_SERVICE_VENV_PATH/bin/python" -m pip install --disable-pip-version-check -r asset_service/requirements.txt
+"$ASSET_SERVICE_VENV_PATH/bin/python" -m pip install --disable-pip-version-check -r "$asset_requirements"
+"$ASSET_SERVICE_VENV_PATH/bin/python" -I -S -B "$engine_tool" "$asset_requirements" --repair
 emit_dependency_install_trace verify '의존성 충돌·API import 검사'
 "$ASSET_SERVICE_VENV_PATH/bin/python" -m pip check
 verify_asset_engine "$ASSET_SERVICE_VENV_PATH/bin/python"

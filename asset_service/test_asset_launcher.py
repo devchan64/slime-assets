@@ -4,11 +4,30 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
 
 class AssetLauncherTests(TestCase):
+    def test_invalid_engine_pin_stops_before_venv_creation(self) -> None:
+        source = Path(__file__).resolve().parents[1]
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name in ('scripts', 'vendor'):
+                shutil.copytree(source / name, root / name)
+            requirements = root / 'asset_service/requirements.txt'
+            requirements.parent.mkdir()
+            requirements.write_text('./vendor/slime_engine-old-py3-none-any.whl\n')
+            result = subprocess.run(
+                ['bash', 'scripts/asset.sh', 'dev', 'install'], cwd=root,
+                env=dict(PATH=os.defpath, ASSET_BOOTSTRAP_PYTHON=sys.executable),
+                capture_output=True, text=True, timeout=15,
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn('엔진 경로', result.stdout + result.stderr)
+            self.assertFalse((root / '.local/venvs/asset-service').exists())
+
     def run_isolated_launcher(self, *command_line_arguments: str, database_host_name: str = 'localhost',
                               listener_probe_status: int = 10, engine_check_status: int = 0) -> subprocess.CompletedProcess[str]:
         with TemporaryDirectory() as temporary_root_name:
