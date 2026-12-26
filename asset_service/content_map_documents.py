@@ -8,7 +8,7 @@ from slime_engine.battlefield import (
     BLOCKED_CELLS, OBSTACLE as BATTLEFIELD_OBSTACLE_ROLE, ROLE, SCENERY as BATTLEFIELD_SCENERY_ROLE,
     EXPLICIT_BLOCKED_CODES as BLOCKED_TERRAIN_CODES, EXPLICIT_LAYOUT as EXPLICIT_OBSTACLE_LAYOUT,
     EXPLICIT_TERRAIN_CODES as BATTLEFIELD_TERRAIN_CODES, OBSTACLE_LAYOUT,
-    ObstacleCoverage, PlacementIssue, explicit_grid, is_blocked_cell, placement_issue, validate_explicit_field,
+    ObstacleCoverage, PlacementIssue, explicit_grid, is_blocked_cell, placement_issue, explicit_movement_grid,
     validate_ground_overrides as validate_engine_ground_overrides, validate_spawns,
 )
 from slime_engine.city import CITY_ID, TERRAIN_ROWS, city_grid
@@ -147,9 +147,7 @@ def battlefield_obstacle_cells(
 def validate_battlefield_registered_objects(current_document_record, current_registered_properties):
     """등록된 장애물과 지형의 차단 칸이 중복이나 누락 없이 일치해야 한다."""
     data = current_document_record['data']
-    columns, rows, blocked = validate_explicit_field(data, allowed_textures=BATTLEFIELD_GROUND_TEXTURES)
-    if ELEVATIONS in data:
-        elevation_grid(data, columns, rows)
+    columns, rows, blocked, _ = explicit_movement_grid(data, allowed_textures=BATTLEFIELD_GROUND_TEXTURES)
     coverage = ObstacleCoverage()
     for placement in data.get('objects', []):
         cells = battlefield_obstacle_cells(placement, current_registered_properties, columns, rows, blocked)
