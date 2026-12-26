@@ -57,3 +57,23 @@ class TerrainBridgeTests(TestCase):
         record = bridges.TerrainBridgeDefinition.model_validate(self.bridge)
         for grid in (['2002'], [[2, 0, 0, 2]]):
             bridges.validate_bridge_geometry([record], grid, 4, 1)
+
+    def test_bridge_requires_straight_span_with_interior(self):
+        for bridge_end_position in (dict(column=0, row=0), dict(column=1, row=0), dict(column=2, row=1)):
+            current_bridge_record = dict(self.bridge, end=bridge_end_position)
+            with self.subTest(end=bridge_end_position), self.assertRaisesRegex(ValueError, '중간 상판'):
+                bridges.TerrainBridgeDefinition.model_validate(current_bridge_record)
+            with self.assertRaisesRegex(ValueError, '중간 상판'):
+                list(bridges.bridge_deck_positions(current_bridge_record, 4, 2))
+
+    def test_bridge_endpoints_and_deck_have_different_height_limits(self):
+        current_bridge_record = bridges.TerrainBridgeDefinition.model_validate(self.bridge)
+        bridges.validate_bridge_geometry([current_bridge_record], [[1, 1, 0, 3]], 4, 1)
+        for current_height_row, expected_error_message in (
+            ([0, 0, 0, 2], '진입점과 상판'),
+            ([2, 0, 0, 4], '진입점과 상판'),
+            ([2, 2, 0, 2], '아래 지면'),
+            ([2, 0, 3, 2], '아래 지면'),
+        ):
+            with self.subTest(row=current_height_row), self.assertRaisesRegex(ValueError, expected_error_message):
+                bridges.validate_bridge_geometry([current_bridge_record], [current_height_row], 4, 1)
