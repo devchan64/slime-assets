@@ -3,6 +3,8 @@
 from unittest import TestCase
 from unittest.mock import patch
 
+from slime_engine.terrain import field_elevations, permits_field_step
+
 from asset_service import terrain_bridges as bridges
 
 
@@ -15,6 +17,17 @@ class TerrainBridgeTests(TestCase):
             start=dict(column=0, row=0),
             end=dict(column=3, row=0),
         )
+
+    def test_validated_bridge_uses_deck_height_and_rejects_side_entry(self):
+        source = dict(columns=4, rows=2, terrainMovementVersion=2,
+                      bridges=[self.bridge], elevations=['2002', '2222'])
+        bridges.validate_map_bridges(source)
+        terrain = dict(source, elevations=field_elevations(source))
+        deck = dict(column=1, row=0)
+        side = dict(column=1, row=1)
+        self.assertTrue(permits_field_step(terrain, self.bridge['start'], deck, walkable={(1, 0)}))
+        self.assertFalse(permits_field_step(terrain, side, deck, walkable={(1, 0)}))
+        self.assertEqual(source['elevations'], ['2002', '2222'])
 
     def test_outside_endpoint_rejected_before_enumerating_span(self):
         for reverse in (False, True):
