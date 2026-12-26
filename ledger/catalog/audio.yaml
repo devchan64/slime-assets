@@ -1461,31 +1461,65 @@ registrations:
     title: 창마다 호박빛
   version: v2
 - managementId: audio.bgm.silver-marsh.instrumental.mp3
-  path: assets/audio/bgm/silver-marsh/silver-marsh-instrumental-main.mp3
+  path: assets/audio/history/bgm/silver-marsh/v1/silver-marsh-instrumental-main.mp3
   sha256: 07db9dbfa5bdd9f88a3950ae5cce58820e90464ed7ec2a1e4abb3bcea2ac3cd5
   source:
     attempt: 5b964b6ceab641399895752b97e7e3d1
     duration_seconds: 68.08
     generation_id: 2026-10-25_22-15-38-5646b105
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 은빛 습지 원곡·MR 등록 · 가사 기반 제목 ID3v2.3 추가
+    original_path: assets/audio/bgm/silver-marsh/silver-marsh-instrumental-main.mp3
     previous_mp3_sha256: 18a579edbbabc159f7389ddb0a395ccabbc2f6b1f475c56b8d974f88066105dc
     repository: slime-workflow
     title: 갈대 사이 은빛 노래
   version: v1
+- managementId: audio.bgm.silver-marsh.instrumental.mp3
+  path: assets/audio/bgm/silver-marsh/silver-marsh-instrumental-main.mp3
+  sha256: 06f8dca60df09ab0090242f06bfee64958f732f096043a84848966421ed60556
+  source:
+    attempt: 86a1bec1e6464d6691719990d311794a
+    duration_seconds: 133.364
+    filename: mr.mp3
+    generation_id: 2026-12-26_17-51-39-cb8c00bf
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 은빛 습지 BGM r4 채택 · main
+    previous_mp3_sha256: 336833da0ead8e9fa03193bbd4b31f652afa142c1eb370fde35c892b5685c681
+    repository: slime-workflow
+    revision: r4
+    title: 갈대 사이 은빛 노래
+  version: v2
 - managementId: audio.bgm.silver-marsh.vocal.mp3
-  path: assets/audio/bgm/silver-marsh/silver-marsh-vocal-main.mp3
+  path: assets/audio/history/bgm/silver-marsh/v1/silver-marsh-vocal-main.mp3
   sha256: 1edd19f47ef793d7cf576a2bc25298e2c43e5595ee1c9b78254f05447cd2eb04
   source:
     attempt: 5b964b6ceab641399895752b97e7e3d1
     duration_seconds: 68.08
     generation_id: 2026-10-25_22-15-38-5646b105
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 은빛 습지 원곡·MR 등록 · 가사 기반 제목 ID3v2.3 추가
+    original_path: assets/audio/bgm/silver-marsh/silver-marsh-vocal-main.mp3
     previous_mp3_sha256: d511eadfc8649bcc234f90cbd9e21bcf203af90a5fd0f39e530b7711b94fdb38
     repository: slime-workflow
     title: 갈대 사이 은빛 노래
   version: v1
+- managementId: audio.bgm.silver-marsh.vocal.mp3
+  path: assets/audio/bgm/silver-marsh/silver-marsh-vocal-main.mp3
+  sha256: e4a8cd69222858b0970908909a69c7ad1f94418ee43942b8dc64489d99fa65d8
+  source:
+    attempt: 86a1bec1e6464d6691719990d311794a
+    duration_seconds: 133.364
+    filename: music.mp3
+    generation_id: 2026-12-26_17-51-39-cb8c00bf
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 은빛 습지 BGM r4 채택 · main
+    previous_mp3_sha256: b47502d63cd9004af3efc4ac2bb82afcfd57e7937e3d96ba3402f65da728c800
+    repository: slime-workflow
+    revision: r4
+    title: 갈대 사이 은빛 노래
+  version: v2
 - managementId: audio.bgm.stonewarm.instrumental.mp3
   path: assets/audio/history/bgm/stonewarm/v1/stonewarm-instrumental.mp3
   sha256: 807738967a65c431eae3543f169b9c3cd8336bb2e5b7f7f8c3b20b241f38e1ef
@@ -1543,14 +1577,16 @@ registrations:
     title: 돌담에 남은 온기
   version: v2
 - managementId: audio.bgm.wind-hills.instrumental.mp3
-  path: assets/audio/bgm/wind-hills/wind-hills-instrumental-main.mp3
+  path: assets/audio/history/bgm/wind-hills/v1/wind-hills-instrumental-main.mp3
   sha256: 8ef6c8a52fe222d1b669ab9108db18cb29f1b7af20b3d1e9099815bf1028da5b
   source:
     attempt: 467cd3f8d1f540dcaeb9c25bd7c37e55
     duration_seconds: 71.52
     generation_id: 2026-10-25_18-57-08-b2c37e30
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 바람 구릉 원곡·MR 등록 · 가사 기반 제목 ID3v2.3 추가
+    original_path: assets/audio/bgm/wind-hills/wind-hills-instrumental-main.mp3
     previous_mp3_sha256: fec99300b190475921a4f0ef8897a01e2ac1215e29679034600f5a3773add3ce
     repository: slime-workflow
     title: 바람 아래 쉼터
@@ -1569,15 +1605,32 @@ registrations:
     repository: slime-workflow
     title: 바람 아래 쉼터 (MR)
   version: v2
+- managementId: audio.bgm.wind-hills.instrumental.mp3
+  path: assets/audio/bgm/wind-hills/wind-hills-instrumental-main.mp3
+  sha256: 1bf6b92ff889cc99961d444459f6556865b7f90ee50c1df8c0e538c20c850aa3
+  source:
+    attempt: 120a139f686a4c2ca67602aff7a6177f
+    duration_seconds: 115.136
+    filename: mr.mp3
+    generation_id: 2026-12-26_17-51-38-6c52c0c8
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 바람 구릉 BGM r6 채택 · main
+    previous_mp3_sha256: 32f205766c5f8bfb4297063fe48b5d34c4f7cc8801805498f12048fe45516648
+    repository: slime-workflow
+    revision: r6
+    title: 바람 아래 쉼터
+  version: v3
 - managementId: audio.bgm.wind-hills.vocal.mp3
-  path: assets/audio/bgm/wind-hills/wind-hills-vocal-main.mp3
+  path: assets/audio/history/bgm/wind-hills/v1/wind-hills-vocal-main.mp3
   sha256: df10acd0aefa5c7b7a91b7acaafea7351e1aa61ba2bd4b4b6dada51e6ab8d95e
   source:
     attempt: 467cd3f8d1f540dcaeb9c25bd7c37e55
     duration_seconds: 71.52
     generation_id: 2026-10-25_18-57-08-b2c37e30
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 바람 구릉 원곡·MR 등록 · 가사 기반 제목 ID3v2.3 추가
+    original_path: assets/audio/bgm/wind-hills/wind-hills-vocal-main.mp3
     previous_mp3_sha256: 482c7d93eb71f4ad814e1b9d1218e3c403c9d6075b3edd4faf7101a4a6a15115
     repository: slime-workflow
     title: 바람 아래 쉼터
@@ -1596,38 +1649,87 @@ registrations:
     repository: slime-workflow
     title: 바람 아래 쉼터 (보컬)
   version: v2
+- managementId: audio.bgm.wind-hills.vocal.mp3
+  path: assets/audio/bgm/wind-hills/wind-hills-vocal-main.mp3
+  sha256: 856d8b960da18c4a5c4d4fa32e5528f922f91d8449c6a9ceee02a16c0be37efd
+  source:
+    attempt: 120a139f686a4c2ca67602aff7a6177f
+    duration_seconds: 115.136
+    filename: music.mp3
+    generation_id: 2026-12-26_17-51-38-6c52c0c8
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 바람 구릉 BGM r6 채택 · main
+    previous_mp3_sha256: 19d4c67d3e62a18fc77824e9b16c307dc04fa2386141ca9a73321a6e2436beeb
+    repository: slime-workflow
+    revision: r6
+    title: 바람 아래 쉼터
+  version: v3
 - managementId: audio.bgm.windrow-road.instrumental.mp3
-  path: assets/audio/bgm/windrow-road/windrow-road-instrumental-main.mp3
+  path: assets/audio/history/bgm/windrow-road/v1/windrow-road-instrumental-main.mp3
   sha256: b422d73957895392823eb1333d28ef915552d9df5bcb28966a1f2d3d1138ede6
   source:
     attempt: 58c75bd73da041aa91eedae89b1960e5
     duration_seconds: 126.64
     generation_id: 2026-10-25_22-29-57-4c1a25e3
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 이삭바람길 원곡·MR 등록 · 가사 기반 제목 ID3v2.3 추가
+    original_path: assets/audio/bgm/windrow-road/windrow-road-instrumental-main.mp3
     previous_mp3_sha256: 346d68ec0fd829ac54dbf55ace69c748b017f439a1eb234f2cf81748ace9103e
     repository: slime-workflow
     title: 이삭이 고개 숙이는 길
   version: v1
+- managementId: audio.bgm.windrow-road.instrumental.mp3
+  path: assets/audio/bgm/windrow-road/windrow-road-instrumental-main.mp3
+  sha256: 00564c37a00ec775136136d9c9f2d42a2bf1f9a528ea68a7a9b32ce677a17638
+  source:
+    attempt: ab2700c916c1448ab76a8228328a880c
+    duration_seconds: 132.447
+    filename: mr.mp3
+    generation_id: 2026-12-26_17-51-39-299dd1b6
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 이삭바람길 BGM r4 채택 · main
+    previous_mp3_sha256: 797ea6dcea3873871af5a772193ea5f4b2913c4b25e9e53ed6354e85b447d88f
+    repository: slime-workflow
+    revision: r4
+    title: 이삭이 고개 숙이는 길
+  version: v2
 - managementId: audio.bgm.windrow-road.vocal.mp3
-  path: assets/audio/bgm/windrow-road/windrow-road-vocal-main.mp3
+  path: assets/audio/history/bgm/windrow-road/v1/windrow-road-vocal-main.mp3
   sha256: 0b307132710caa8b982efa964cd7bafd3f216f55013b07b4dd88395854587ef4
   source:
     attempt: 58c75bd73da041aa91eedae89b1960e5
     duration_seconds: 126.64
     generation_id: 2026-10-25_22-29-57-4c1a25e3
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 이삭바람길 원곡·MR 등록 · 가사 기반 제목 ID3v2.3 추가
+    original_path: assets/audio/bgm/windrow-road/windrow-road-vocal-main.mp3
     previous_mp3_sha256: 00b76fb4102a06e421b0224ef7c026c6de7fa4b4bd2f296a405aed2977fffadb
     repository: slime-workflow
     title: 이삭이 고개 숙이는 길
   version: v1
+- managementId: audio.bgm.windrow-road.vocal.mp3
+  path: assets/audio/bgm/windrow-road/windrow-road-vocal-main.mp3
+  sha256: cc852ebc409eb0aa74b5bd1c966abb12ad59cb01e4ac81913fc95bbb9d4e5c99
+  source:
+    attempt: ab2700c916c1448ab76a8228328a880c
+    duration_seconds: 132.447
+    filename: music.mp3
+    generation_id: 2026-12-26_17-51-39-299dd1b6
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 이삭바람길 BGM r4 채택 · main
+    previous_mp3_sha256: aef1b68d50b23290606293ffea3548150439bd59e65220fb4a5250fe82285b66
+    repository: slime-workflow
+    revision: r4
+    title: 이삭이 고개 숙이는 길
+  version: v2
 - managementId: audio.map-bgm.catalog
   path: assets/audio/map-bgm.yaml
-  sha256: a36e5853433702c9148f86f067b5f419b99bc5c4c5f3563935256bb658ef9e4d
+  sha256: 64a95607ae6834d4bac337dd702c31ab0b05be6382d62930ac2ef71a3a7183bc
   source:
-    operation: BGM 채택 경로 및 MP3 제목 통일
-    previous_catalog_sha256: b9cdc8f13a9e0d4e114f305fc38876030d99becf6d38110a8f8fd73297ebe257
+    operation: 이삭바람길·은빛 습지·바람 구릉 BGM 교체
+    previous_catalog_sha256: a36e5853433702c9148f86f067b5f419b99bc5c4c5f3563935256bb658ef9e4d
     repository: slime-assets
   version: v1
 - managementId: audio.map-bgm.catalog

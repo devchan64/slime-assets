@@ -4,20 +4,26 @@ title: 갈대 사이 은빛 노래
 status: main
 source:
   repository: slime-workflow
-  model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
-  generation_id: 2026-10-25_22-15-38-5646b105
-  attempt: 5b964b6ceab641399895752b97e7e3d1
-  duration_seconds: 68.08
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-26_17-51-39-cb8c00bf
+  attempt: 86a1bec1e6464d6691719990d311794a
+  duration_seconds: 133.364
+  revision: r4
+settings:
+  seed: 758545774
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: false
+  separate_mr: true
+termination_reason: audio_end_token
 tracks:
   vocal:
     file: silver-marsh-vocal-main.mp3
     management_id: audio.bgm.silver-marsh.vocal.mp3
-    version: v1
-    sha256: 1edd19f47ef793d7cf576a2bc25298e2c43e5595ee1c9b78254f05447cd2eb04
-    title: 갈대 사이 은빛 노래 (보컬)
+    version: v2
+    sha256: e4a8cd69222858b0970908909a69c7ad1f94418ee43942b8dc64489d99fa65d8
   instrumental:
     file: silver-marsh-instrumental-main.mp3
     management_id: audio.bgm.silver-marsh.instrumental.mp3
-    version: v1
-    sha256: 07db9dbfa5bdd9f88a3950ae5cce58820e90464ed7ec2a1e4abb3bcea2ac3cd5
-    title: 갈대 사이 은빛 노래 (MR)
+    version: v2
+    sha256: 06f8dca60df09ab0090242f06bfee64958f732f096043a84848966421ed60556

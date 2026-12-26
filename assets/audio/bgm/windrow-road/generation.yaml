@@ -4,20 +4,26 @@ title: 이삭이 고개 숙이는 길
 status: main
 source:
   repository: slime-workflow
-  model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
-  generation_id: 2026-10-25_22-29-57-4c1a25e3
-  attempt: 58c75bd73da041aa91eedae89b1960e5
-  duration_seconds: 126.64
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-26_17-51-39-299dd1b6
+  attempt: ab2700c916c1448ab76a8228328a880c
+  duration_seconds: 132.447
+  revision: r4
+settings:
+  seed: 531256572
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: false
+  separate_mr: true
+termination_reason: audio_end_token
 tracks:
   vocal:
     file: windrow-road-vocal-main.mp3
     management_id: audio.bgm.windrow-road.vocal.mp3
-    version: v1
-    sha256: 0b307132710caa8b982efa964cd7bafd3f216f55013b07b4dd88395854587ef4
-    title: 이삭이 고개 숙이는 길 (보컬)
+    version: v2
+    sha256: cc852ebc409eb0aa74b5bd1c966abb12ad59cb01e4ac81913fc95bbb9d4e5c99
   instrumental:
     file: windrow-road-instrumental-main.mp3
     management_id: audio.bgm.windrow-road.instrumental.mp3
-    version: v1
-    sha256: b422d73957895392823eb1333d28ef915552d9df5bcb28966a1f2d3d1138ede6
-    title: 이삭이 고개 숙이는 길 (MR)
+    version: v2
+    sha256: 00564c37a00ec775136136d9c9f2d42a2bf1f9a528ea68a7a9b32ce677a17638
