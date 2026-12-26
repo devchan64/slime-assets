@@ -816,29 +816,57 @@ registrations:
     title: 갈대 사이로 이어진 둑길 (보컬)
   version: v1
 - managementId: audio.bgm.reedhaven.instrumental.mp3
-  path: assets/audio/bgm/reedhaven/v1/reedhaven-instrumental.mp3
+  path: assets/audio/history/bgm/reedhaven/v1/reedhaven-instrumental.mp3
   sha256: d484a4d130de911c7a59d06a084acd2efea250768e108f4c51ca0c8f5f508af8
   source:
     attempt: c2b7c791785743399cd161f35c7acfe7
     duration_seconds: 107.2
     generation_id: 2026-10-25_21-27-39-58c062a4
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 갈대나루 원곡·MR 등록 · 가사 기반 제목 ID3v2.3 추가
+    original_path: assets/audio/bgm/reedhaven/v1/reedhaven-instrumental.mp3
     repository: slime-workflow
     title: 물가에 남은 창빛 (MR)
   version: v1
+- managementId: audio.bgm.reedhaven.instrumental.mp3
+  path: assets/audio/bgm/reedhaven/v2/reedhaven-instrumental-main.mp3
+  sha256: e4515fd80c554a8fd2bfbe6d6f4b1a1a9d461c2fc5894a898143ef919e22ddd5
+  source:
+    attempt: 01527ab7db9d474c9cbb39ec3dd64517
+    duration_seconds: 122.671
+    filename: mr.mp3
+    generation_id: 2026-12-25_20-11-11-72007774
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 갈대나루 BGM r4 원곡·MR 채택 · main
+    repository: slime-workflow
+  version: v2
 - managementId: audio.bgm.reedhaven.vocal.mp3
-  path: assets/audio/bgm/reedhaven/v1/reedhaven-vocal.mp3
+  path: assets/audio/history/bgm/reedhaven/v1/reedhaven-vocal.mp3
   sha256: b64f0afbc5b967631de39fac658789cbc4d4a08d8a320f909babecd4f3ffc101
   source:
     attempt: c2b7c791785743399cd161f35c7acfe7
     duration_seconds: 107.2
     generation_id: 2026-10-25_21-27-39-58c062a4
+    lifecycle_status: retired
     model: HeartMuLa/HeartMuLa-oss-3B-happy-new-year
     operation: 사용자 승인 · 갈대나루 원곡·MR 등록 · 가사 기반 제목 ID3v2.3 추가
+    original_path: assets/audio/bgm/reedhaven/v1/reedhaven-vocal.mp3
     repository: slime-workflow
     title: 물가에 남은 창빛 (보컬)
   version: v1
+- managementId: audio.bgm.reedhaven.vocal.mp3
+  path: assets/audio/bgm/reedhaven/v2/reedhaven-vocal-main.mp3
+  sha256: 17ae1322a9708f67939b28018ec94bc355cf099fb4c6f4a04b0e771fac75d19f
+  source:
+    attempt: 01527ab7db9d474c9cbb39ec3dd64517
+    duration_seconds: 122.671
+    filename: music.mp3
+    generation_id: 2026-12-25_20-11-11-72007774
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 갈대나루 BGM r4 원곡·MR 채택 · main
+    repository: slime-workflow
+  version: v2
 - managementId: audio.bgm.root-trail.instrumental.mp3
   path: assets/audio/history/bgm/root-trail/v1/root-trail-instrumental.mp3
   sha256: a846fc6b53780afed5164ca5ab3f3a5e80ceb4b44e837cc88ec955539ed4539c
@@ -1065,10 +1093,10 @@ registrations:
   version: v1
 - managementId: audio.map-bgm.catalog
   path: assets/audio/map-bgm.yaml
-  sha256: 1838064874bfeb9930eb51f051e25bfd46c2ad8b1386cbfde1969c905e68121b
+  sha256: d71a30964a9131bf17fce09947375be28c3c1537cf57338dbb442b6be3a98514
   source:
-    operation: 새벽 전망대 BGM r4 채택 · main
-    previous_catalog_sha256: c056c8ad2cf86e815ad47c8a644910266c2c1e09e3ac0a93cb863cc1ffaac3ec
+    operation: 갈대나루 BGM r4 채택 · main
+    previous_catalog_sha256: 1838064874bfeb9930eb51f051e25bfd46c2ad8b1386cbfde1969c905e68121b
     repository: slime-assets
   version: v1
 - managementId: audio.map-bgm.catalog
