@@ -3,7 +3,7 @@
 from copy import deepcopy
 from functools import partial
 from slime_engine.city import TERRAIN_ROWS
-from asset_service.asset_edit_contracts import WARD_TOWER_KIND
+from slime_engine.field import WARD_TOWER as WARD_TOWER_KIND
 
 TEXTURE_KEY_FIELD = 'textureKey'
 TERRAIN_ID_FIELD = 'terrainId'

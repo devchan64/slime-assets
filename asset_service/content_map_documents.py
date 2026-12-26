@@ -16,7 +16,7 @@ from slime_engine.geometry import COLUMN, COLUMNS, ROW, ROWS, point, rectangle_c
 from slime_engine.spawn import SPAWNS
 from slime_engine.terrain import ELEVATIONS, HEIGHT_MOVEMENT, MOVEMENT_VERSION, elevation_grid, field_elevations
 from slime_engine.billboard import ANCHOR_MODE, ANCHOR_X, ANCHOR_Y, MOVEMENT_FIELDS, PLACEMENT_ANCHOR, POSITION
-from asset_service.asset_edit_contracts import WARD_TOWER_KIND
+from slime_engine.field import WARD_TOWER as WARD_TOWER_KIND
 from asset_service.terrain_bridges import validate_map_bridges
 
 FOOTPRINT_WIDTH_COLUMN = 'footprint_columns'
