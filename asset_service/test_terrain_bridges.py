@@ -22,7 +22,7 @@ class TerrainBridgeTests(TestCase):
             if reverse:
                 record['start'], record['end'] = record['end'], record['start']
             bridge = bridges.TerrainBridgeDefinition.model_validate(record)
-            with self.subTest(reverse=reverse), patch.object(bridges, 'enumerate_bridge_cells') as cells:
+            with self.subTest(reverse=reverse), patch('slime_engine.bridges.enumerate_bridge_cells') as cells:
                 with self.assertRaisesRegex(ValueError, '맵 범위'):
                     bridges.validate_bridge_geometry([bridge], [[2, 0, 0, 2]], 4, 1)
                 cells.assert_not_called()
@@ -91,6 +91,20 @@ class TerrainBridgeTests(TestCase):
             after = dict(before, data={**surface, **change})
             with self.subTest(change=change), self.assertRaises(ValueError):
                 validate_map_field_changes('terrain/maps/a.yaml', after, before, {'management_id': 'map'})
+
+    def test_field_import_checks_bridge_before_splitting_height_rows(self):
+        from asset_service.content_map_documents import split_map_document_records
+
+        data = dict(columns=4, rows=1, terrainMovementVersion=2, elevations=['2002'], bridges=[self.bridge])
+        document = dict(managementId='map', data=data)
+        path = 'terrain/maps/a.yaml'
+        for change in (dict(elevations=['2202']), dict(bridges=[self.bridge, self.bridge]),
+                       dict(bridges=[dict(self.bridge, material='unknown')])):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                split_map_document_records(path, dict(document, data=dict(data, **change)))
+        metadata, _, cells, _, _ = split_map_document_records(path, document)
+        self.assertEqual(metadata['bridges'], [self.bridge])
+        self.assertEqual(cells[1][-1], '0')
 
     def test_height_grid_preserves_string_rows_and_integer_rows(self):
         record = bridges.TerrainBridgeDefinition.model_validate(self.bridge)

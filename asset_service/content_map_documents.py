@@ -17,6 +17,7 @@ from slime_engine.spawn import SPAWNS
 from slime_engine.terrain import ELEVATIONS, HEIGHT_MOVEMENT, MOVEMENT_VERSION, elevation_grid, field_elevations
 from slime_engine.billboard import ANCHOR_MODE, ANCHOR_X, ANCHOR_Y, MOVEMENT_FIELDS, PLACEMENT_ANCHOR, POSITION
 from asset_service.asset_edit_contracts import WARD_TOWER_KIND
+from asset_service.terrain_bridges import validate_map_bridges
 
 FOOTPRINT_WIDTH_COLUMN = 'footprint_columns'
 FOOTPRINT_HEIGHT_COLUMN = 'footprint_rows'
@@ -429,6 +430,9 @@ def split_map_document_records(current_document_path, current_document_record, c
         raise ValueError('맵 문서 data는 객체여야 합니다.')
     if current_document_path.startswith(TERRAIN_DOCUMENT_PREFIX):
         validate_field_heights(current_document_data)
+        # 이전 조우 원장에는 양 끝만 있는 교량도 남아 있다.
+        if current_document_data.get(MOVEMENT_VERSION) == HEIGHT_MOVEMENT:
+            validate_map_bridges(current_document_data)
     elif current_document_path.startswith(CITY_LAYOUT_PREFIX):
         validate_city_surface(current_document_data)
     current_grid_formats, current_grid_records = extract_map_grids(

@@ -4,16 +4,19 @@ from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 # 기존 편집·복원 호출 경로를 유지하고 직선 교량 계산은 설치된 엔진과 공유한다.
+from slime_engine.bridges import (
+    validate_bridge_bounds as engine_bridge_bounds,
+    validate_bridge_height_grid as engine_height_grid,
+    validate_field_bridges,
+)
+from slime_engine.geometry import COLUMNS, END, ROWS, START
 from slime_engine.terrain import (
     bridge_deck_positions as engine_deck_positions,
     enumerate_bridge_cells as enumerate_bridge_cells,
     find_bridge_surface as find_bridge_surface,
-    ELEVATIONS, elevation_value, is_bridge_span, validate_elevation_shape,
+    BRIDGES, ELEVATIONS, MAX_MAP_ELEVATION as BRIDGE_MAXIMUM_ELEVATION, is_bridge_span,
     resolve_bridge_step as resolve_bridge_step,
-    validate_bridge_clearance,
 )
-
-BRIDGE_MAXIMUM_ELEVATION = 20
 
 
 class BridgeCellPosition(BaseModel):
@@ -45,8 +48,8 @@ def validate_straight_span(start, end):
 
 def bridge_deck_positions(bridge, columns, rows):
     """조우 원장은 외형 속성 없이 양 끝 좌표만 있어도 진입점을 제외한 상판을 판정한다."""
-    start = BridgeCellPosition.model_validate(bridge['start'])
-    end = BridgeCellPosition.model_validate(bridge['end'])
+    start = BridgeCellPosition.model_validate(bridge[START])
+    end = BridgeCellPosition.model_validate(bridge[END])
     validate_straight_span(start, end)
     validate_bridge_bounds(start, end, columns, rows)
     yield from engine_deck_positions(bridge)
@@ -54,61 +57,29 @@ def bridge_deck_positions(bridge, columns, rows):
 
 def validate_bridge_bounds(start, end, column_count, row_count):
     """직선 교량은 양 끝이 맵 안이면 중간 상판도 모두 맵 안이다. 셀 목록 생성 전에 확인한다."""
-    if any(type(size) is not int or size <= 0 for size in (column_count, row_count)):
-        raise ValueError('교량 맵 크기 오류')
-    for cell in (start, end):
-        if cell.column >= column_count or cell.row >= row_count:
-            raise ValueError('교량 좌표가 맵 범위를 벗어났습니다.')
+    engine_bridge_bounds(start.model_dump(), end.model_dump(), column_count, row_count)
 
 
 def validate_map_bridges(surface):
-    bridge_values = surface.get('bridges', [])
-    if not isinstance(bridge_values, list):
-        raise ValueError('교량은 목록이어야 합니다.')
-    if not bridge_values:
-        return
-    bridges = [TerrainBridgeDefinition.model_validate(value) for value in bridge_values]
-    validate_bridge_geometry(bridges, surface.get(ELEVATIONS), surface.get('columns'), surface.get('rows'))
+    """발행 ID·재질과 허용 필드를 확인한 뒤 교량 전체의 점유와 높이를 대조한다."""
+    bridge_values = surface.get(BRIDGES, [])
+    if isinstance(bridge_values, list):
+        for value in bridge_values:
+            TerrainBridgeDefinition.model_validate(value)
+    validate_field_bridges(surface)
 
 
 def validate_bridge_height_grid(height_rows, columns, rows):
-    try:
-        validate_elevation_shape(height_rows, columns, rows)
-    except ValueError as error:
-        raise ValueError('교량 지면 높이 격자와 맵 크기가 다릅니다.') from error
+    engine_height_grid(height_rows, columns, rows)
 
 
 def validate_bridge_geometry(
     current_bridge_records, current_height_rows, current_column_count, current_row_count
 ):
-    if current_bridge_records:
-        validate_bridge_height_grid(current_height_rows, current_column_count, current_row_count)
-    current_used_identifiers = set()
-    current_used_positions = set()
-    for current_bridge_record in current_bridge_records:
-        if current_bridge_record.id in current_used_identifiers:
-            raise ValueError('교량 ID가 중복되었습니다.')
-        current_used_identifiers.add(current_bridge_record.id)
-        validate_bridge_bounds(
-            current_bridge_record.start, current_bridge_record.end, current_column_count, current_row_count
-        )
-        current_bridge_cells = enumerate_bridge_cells(current_bridge_record.model_dump())
-        for current_cell_index, current_cell_position in enumerate(current_bridge_cells):
-            current_column_index, current_row_index = (
-                current_cell_position['column'],
-                current_cell_position['row'],
-            )
-            current_position_pair = (current_column_index, current_row_index)
-            if current_position_pair in current_used_positions:
-                raise ValueError('교량 구간이나 진입점이 겹칩니다.')
-            current_used_positions.add(current_position_pair)
-            height_value = current_height_rows[current_row_index][current_column_index]
-            try:
-                current_ground_height = elevation_value(height_value)
-            except ValueError as error:
-                raise ValueError('교량 지면 높이는 정수여야 합니다.') from error
-            validate_bridge_clearance(
-                current_ground_height,
-                current_bridge_record.elevation,
-                endpoint=current_cell_index in (0, len(current_bridge_cells) - 1),
-            )
+    """이미 형식 검사를 마친 교량 모델을 원본 좌표와 같은 기준으로 검사한다."""
+    validate_field_bridges({
+        BRIDGES: [bridge.model_dump() for bridge in current_bridge_records],
+        ELEVATIONS: current_height_rows,
+        COLUMNS: current_column_count,
+        ROWS: current_row_count,
+    })
