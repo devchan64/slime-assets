@@ -7,7 +7,9 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from slime_engine.terrain import (
     enumerate_bridge_cells as enumerate_bridge_cells,
     find_bridge_surface as find_bridge_surface,
+    is_bridge_span,
     resolve_bridge_step as resolve_bridge_step,
+    validate_bridge_clearance,
 )
 
 BRIDGE_MAXIMUM_ELEVATION = 20
@@ -34,9 +36,9 @@ class TerrainBridgeDefinition(BaseModel):
 
 
 def validate_straight_span(start, end):
-    column_distance = abs(end.column - start.column)
-    row_distance = abs(end.row - start.row)
-    if (column_distance and row_distance) or column_distance + row_distance < 2:
+    bridge_start_point = (start.column, start.row)
+    bridge_end_point = (end.column, end.row)
+    if not is_bridge_span(bridge_start_point, bridge_end_point, require_deck=True):
         raise ValueError('교량은 중간 상판이 있는 직선 구간이어야 합니다.')
 
 
@@ -106,8 +108,8 @@ def validate_bridge_geometry(
             if type(height_value) not in (int, str):
                 raise ValueError('교량 지면 높이는 정수여야 합니다.')
             current_ground_height = int(height_value)
-            if current_cell_index in (0, len(current_bridge_cells) - 1):
-                if abs(current_ground_height - current_bridge_record.elevation) > 1:
-                    raise ValueError('교량 진입점과 상판의 높이 차이는 1 이하여야 합니다.')
-            elif current_ground_height >= current_bridge_record.elevation:
-                raise ValueError('교량 상판은 아래 지면보다 높아야 합니다.')
+            validate_bridge_clearance(
+                current_ground_height,
+                current_bridge_record.elevation,
+                endpoint=current_cell_index in (0, len(current_bridge_cells) - 1),
+            )
