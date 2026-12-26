@@ -29,7 +29,7 @@
 
 ## 실행 준비
 
-1. 이 저장소의 Python 환경에 `asset_service/requirements.txt`를 설치한다. 테스트 환경에서는 대신 `python -m pip install -r asset_service/requirements-test.txt`로 API와 이미지 검사 의존성까지 설치한다.
+1. 저장소 루트에서 `./scripts/asset.sh dev install`을 실행한다. 이 명령은 `vendor/SHA256SUMS`로 엔진 Wheel을 확인한 뒤 `asset_service/requirements.txt`를 설치한다. 별도 엔진 저장소나 서버 소스는 필요하지 않다. 테스트 환경에서는 대신 `python -m pip install -r asset_service/requirements-test.txt`로 API와 이미지 검사 의존성까지 설치한다.
 2. [DB 안내](../database/README.md)에 따라 명시적으로 마이그레이션한다. API는 스키마 생성·초기 시드를 자동 실행하지 않는다.
 3. DB 관리자가 전용 LOGIN 계정을 만들고 `asset_content_writer` 권한 그룹만 부여한다. 비밀번호는 비밀 관리 도구로 설정한다. 슈퍼유저·CREATEDB·CREATEROLE·REPLICATION·BYPASSRLS 권한이나 content 스키마 CREATE 권한을 주지 않는다. 서비스 시작 시 이를 검사한다.
 4. `ASSET_DB_STAGE`, `ASSET_DB_HOST`, `ASSET_DB_PORT`, `ASSET_DB_NAME`, `ASSET_DB_USER`, `ASSET_DB_PASSWORD_FILE`을 설정한다. 비밀 파일은 소유자만 접근 가능한 일반 파일이어야 한다. `SLIME_CONTENT_SERVICE_SECRET_FILE`에 별도의 API 인증 토큰 파일 경로를 설정한다. 비밀번호·토큰을 env 파일에 저장하지 않는다.

@@ -103,6 +103,8 @@ if [[ ! -f "$ASSET_SERVICE_VENV_PATH/pyvenv.cfg" || ! -x "$ASSET_SERVICE_VENV_PA
     emit_dependency_install_trace error '기존 가상환경이 불완전합니다. .local/venvs/asset-service를 확인하세요. 자동 삭제하지 않습니다.'
     exit 1
 fi
+emit_dependency_install_trace verify '저장소에 포함된 엔진 Wheel의 SHA-256 확인'
+(cd vendor && sha256sum -c SHA256SUMS)
 emit_dependency_install_trace install 'requirements의 고정 버전 설치'
 "$ASSET_SERVICE_VENV_PATH/bin/python" -m pip install --disable-pip-version-check -r asset_service/requirements.txt
 emit_dependency_install_trace verify '의존성 충돌·API import 검사'
