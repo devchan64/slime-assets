@@ -106,7 +106,7 @@ class WorkflowIntegrationApiCases:
             current_test_case.assertEqual(current_api_client.post('/internal/v1/content/seed/bundle',json=current_seed_bundle).json(),current_seed_response.json())
             current_test_case.assertEqual(current_api_client.post('/internal/v1/content/seed/bundle',content=b'x'*(ASSET_SEED_MAXIMUM_BYTES+1)).status_code,413)
 
-    @unittest.skipUnless(os.environ.get('ASSET_TEST_WORKFLOW_ROOT'), '관리도구 HTTP 검증 저장소를 명시해야 합니다.')
+    @unittest.skipUnless(os.environ.get('ASSET_TEST_WORKFLOW_ROOT'), '워크플로 HTTP 검증 저장소를 명시해야 합니다.')
     @requires_empty_catalog
     def test_public_map_editor_save_with_automatic_ledger(current_test_case):
         import shutil
@@ -184,7 +184,7 @@ class WorkflowIntegrationApiCases:
                         current_thread.join(timeout=15)
                         current_test_case.assertFalse(current_thread.is_alive(), '격리 에셋 서버 종료 실패')
 
-    @unittest.skipUnless(os.environ.get('ASSET_TEST_WORKFLOW_ROOT'), '관리도구 HTTP 검증 저장소를 명시해야 합니다.')
+    @unittest.skipUnless(os.environ.get('ASSET_TEST_WORKFLOW_ROOT'), '워크플로 HTTP 검증 저장소를 명시해야 합니다.')
     def test_building_management_recovers_lost_responses_over_http(current_test_case):
         import base64
         import io
@@ -240,7 +240,7 @@ class WorkflowIntegrationApiCases:
                     current_test_case.assertIsNone(current_database_connection.execute("SELECT 1 FROM content.building_properties WHERE asset_id='town-http-test-v1'").fetchone())
                     current_test_case.assertEqual(current_database_connection.execute("SELECT count(*) AS total FROM content.change_receipts WHERE request_id IN ('building-http-register','building-http-retire')").fetchone()['total'],2)
 
-    @unittest.skipUnless(os.environ.get('ASSET_TEST_WORKFLOW_ROOT'), '관리도구 HTTP 검증 저장소를 명시해야 합니다.')
+    @unittest.skipUnless(os.environ.get('ASSET_TEST_WORKFLOW_ROOT'), '워크플로 HTTP 검증 저장소를 명시해야 합니다.')
     def test_management_gateway_over_real_http(current_test_case):
         import socket
         import subprocess
@@ -302,7 +302,7 @@ class WorkflowIntegrationApiCases:
             current_server_socket.close()
             current_test_case.assertFalse(current_server_thread.is_alive(),'격리 API 종료 실패')
 
-    @unittest.skipUnless(os.environ.get('ASSET_TEST_WORKFLOW_ROOT') and os.environ.get('ASSET_TEST_LEGACY_BACKEND_ROOT'), '관리도구와 기존 백엔드 경로를 명시해야 합니다.')
+    @unittest.skipUnless(os.environ.get('ASSET_TEST_WORKFLOW_ROOT') and os.environ.get('ASSET_TEST_LEGACY_BACKEND_ROOT'), '워크플로와 기존 백엔드 경로를 명시해야 합니다.')
     def test_legacy_backend_waypoint_management_over_real_http(current_test_case):
         import socket
         import subprocess
@@ -376,7 +376,7 @@ class WorkflowIntegrationApiCases:
             current_server_socket.close()
             current_test_case.assertFalse(current_server_thread.is_alive(),'격리 기존 API 종료 실패')
 
-    @unittest.skipUnless(os.environ.get('ASSET_TEST_WORKFLOW_ROOT'), '관리도구 저장소가 필요합니다.')
+    @unittest.skipUnless(os.environ.get('ASSET_TEST_WORKFLOW_ROOT'), '워크플로 저장소가 필요합니다.')
     @requires_empty_catalog
     def test_registration_file_recovery(current_test_case):
         """격리 PostgreSQL과 HTTP에서 등록 거절, 발행 중단 및 재시도를 검증한다."""

@@ -52,7 +52,7 @@ python3 -m venv .local/venvs/catalog
 
 ## 필드와 전투 인물 키
 
-필드, 전투판, 확대 전투 액션, 관전 화면과 관리도구 미리보기는 같은 인물별 비율을 사용한다. 각 화면에서 가람의 기준 신장에 비율을 한 번 적용한다. 공격자와 피격자 모두 같은 기준으로 계산한다.
+필드, 전투판, 확대 전투 액션, 관전 화면과 워크플로 미리보기는 같은 인물별 비율을 사용한다. 각 화면에서 가람의 기준 신장에 비율을 한 번 적용한다. 공격자와 피격자 모두 같은 기준으로 계산한다.
 
 [캐릭터별 원장](ledger/actors/)의 `sprite_profiles.height_percent`가 인물별 키 비율의 단일 원본이다. 가람은 [기본 플레이어](ledger/actors/player-garam.yaml)의 100%이며 필드에서 160cm가 카메라 확대 전 80px에 대응한다. [다미](ledger/actors/companion-dami.yaml)의 110%는 176cm, 88px다. 비율은 양의 정수이며 미지정(`null`)이면 기존 기본 신장이나 몬스터 체급을 유지한다. 동작의 원본 신체 높이와 발 앵커는 그대로 둔다. 각 동작의 배율은 화면상 신장을 해당 동작의 기준 신체 높이로 나누어 구한다.
 
@@ -67,7 +67,7 @@ python -m asset_service.actor_height guest_example 105 --new-companion '예시 �
 
 - 기존 인물은 현재 비율을 `--expected`로 전달한다. 미지정 상태에서는 `--expected null`을 쓴다. 값이 달라졌으면 최신 원장을 다시 확인한다.
 - 신규 동료는 시트 없이 프로필부터 만들 수 있다. 이후 첫 대기 시트를 기존 프로필에 연결하면 키가 유지된다. 시트부터 새로 등록하는 동료의 초기 비율은 100%다.
-- 발행 후 캐릭터 파일과 `ledger/manifest.yaml`을 확인한다. 비교 시트를 다시 만들고 프론트엔드에서 `npm run prepare:sprite-assets`와 `npm run check:sprite-assets`를 실행해 `actor-ledger.lock.yaml`을 갱신·검증한다. 관리도구 전투 렌더러도 다시 빌드·설치한다.
+- 발행 후 캐릭터 파일과 `ledger/manifest.yaml`을 확인한다. 비교 시트를 다시 만들고 프론트엔드에서 `npm run prepare:sprite-assets`와 `npm run check:sprite-assets`를 실행해 `actor-ledger.lock.yaml`을 갱신·검증한다. 워크플로 전투 렌더러도 다시 빌드·설치한다.
 - 통합 키 파일 `field-heights-v1.yaml`과 `field-heights-v2.yaml`은 삭제했다. [캐릭터 카탈로그](ledger/catalog/characters.yaml)에 두 버전을 `retired`로 기록하고 원래 경로와 SHA-256을 보존한다. 환산 cm·px나 개별 비율을 다른 설정에 복사하지 않는다.
 - 이전 값을 대조할 때는 카탈로그의 `source.archive_commit`과 `source.original_path`로 Git 이력을 조회한다. 예를 들어 `git show 7c7e7fc94b5bb7f75b1bc20cfc112a1ff06c40cc:assets/characters/field-heights-v2.yaml`로 이관 전 36명의 값을 확인할 수 있다.
 
@@ -133,7 +133,7 @@ curl -fsS http://127.0.0.1:8791/internal/v1/content/status | python3 -c 'import 
 
 각 맵의 `generation.yaml`은 현재 채택한 음원의 생성 기록이다. 최상위 `title`에 원곡과 반주가 공유하는 한국어 곡명을 적는다. 원곡과 반주의 MP3 ID3 제목(TIT2)은 최상위 `title`과 일치시킨다. 기존 `tracks`의 개별 제목은 제작 당시 기록으로 보존한다. 교체할 때 등록부와 생성 작업의 최종 시도를 대조해 함께 갱신한다. `source.revision`은 생성 후보 번호이고 `tracks`의 `version`은 등록 버전이다. 생성 요청이나 종료 기록을 확인할 수 없는 항목은 생략한다. 내부 프롬프트와 가사, 로그는 포함하지 않는다. 재생 경로와 해시는 `map-bgm.yaml`과 등록부를 기준으로 검증한다.
 
-신규 승인 음악은 `assets/audio/`에 배포용 320kbps MP3만 보관한다. 원장에 버전·출처·해시를 기록하고 생성 WAV는 워크플로우 생성 이력에 보존한다. `map-bgm.yaml`의 스키마 2는 맵별 `instrumental`·`vocal` 버전을 구분한다. 프론트엔드에서 해시를 검증해 MP3를 번들링하고 재생한다.
+신규 승인 음악은 `assets/audio/`에 배포용 320kbps MP3만 보관한다. 원장에 버전·출처·해시를 기록하고 생성 WAV는 워크플로 생성 이력에 보존한다. `map-bgm.yaml`의 스키마 2는 맵별 `instrumental`·`vocal` 버전을 구분한다. 프론트엔드에서 해시를 검증해 MP3를 번들링하고 재생한다.
 
 ## 이용 조건
 

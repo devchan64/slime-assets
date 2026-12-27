@@ -173,7 +173,7 @@ def read_map_palette_catalog(
 def validate_palette_map_change(
     current_database_connection, current_change_record, *, current_validation_cache=None
 ):
-    """기존 관리도구가 검증한 실행 문서와 DB 팔레트로 복원한 문서가 같아야 한다."""
+    """기존 워크플로가 검증한 실행 문서와 DB 팔레트로 복원한 문서가 같아야 한다."""
     import re
     from asset_service.map_palettes import expand_map_palette_document
 
