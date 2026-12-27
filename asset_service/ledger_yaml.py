@@ -12,7 +12,8 @@ LEDGER_MANIFEST_NAME = 'manifest.yaml'
 LEDGER_DIRECTORY = 'ledger'
 ASSET_MANIFEST_PATH = f'{LEDGER_DIRECTORY}/{LEDGER_MANIFEST_NAME}'
 LEDGER_SCHEMA_VERSION = 3
-LEDGER_MANIFEST_FIELDS = frozenset(('actors', 'tables', 'generation', 'schemaVersion'))
+MANIFEST_GENERATION_FIELD = 'generation'
+LEDGER_MANIFEST_FIELDS = frozenset(('actors', 'tables', MANIFEST_GENERATION_FIELD, 'schemaVersion'))
 
 
 class LedgerLoader(yaml.CSafeLoader):
@@ -60,7 +61,7 @@ def load_manifest_document(raw):
         or manifest['schemaVersion'] != LEDGER_SCHEMA_VERSION
         or not isinstance(manifest['actors'], dict)
         or not isinstance(manifest['tables'], dict)
-        or not isinstance(manifest['generation'], str)
+        or not isinstance(manifest[MANIFEST_GENERATION_FIELD], str)
     ):
         raise ValueError('원장 매니페스트 구조 오류')
     return manifest
@@ -89,11 +90,11 @@ def read_verified_manifest(ledger_root):
     """파일만 읽는 소비자에게 세대 검증을 마친 문서와 같은 시점의 원본을 반환한다."""
     raw = resolve_ledger_path(ledger_root, LEDGER_MANIFEST_NAME).read_bytes()
     manifest = load_manifest_document(raw)
-    payload = {key: value for key, value in manifest.items() if key != 'generation'}
+    payload = {key: value for key, value in manifest.items() if key != MANIFEST_GENERATION_FIELD}
     encoded = json.dumps(
         payload, sort_keys=True, ensure_ascii=False, allow_nan=False, separators=(',', ':')
     ).encode()
-    if sha256(encoded).hexdigest() != manifest['generation']:
+    if sha256(encoded).hexdigest() != manifest[MANIFEST_GENERATION_FIELD]:
         raise ValueError('원장 매니페스트 해시 오류')
     return manifest, raw
 

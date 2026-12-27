@@ -64,6 +64,8 @@ from asset_service.table_ledger import (
     resolve_ledger_path,
 )
 
+EFFECT_ANIMATION_FIELD = 'animation'
+EFFECT_PATH_FIELDS = ('image', EFFECT_ANIMATION_FIELD)
 STORY_CATALOG_PREFIX = 'catalog/story'
 LEGACY_EPISODE_OWNER_PATH = STORY_CATALOG_PREFIX + '-m.yaml'
 IMAGE_SEED_FIELDS = ('imageId', 'version', 'path', 'sha256', 'width', 'height', 'publishedPath')
@@ -349,7 +351,7 @@ def collect_source_hashes(current_repository_root, current_table_records, *, pen
 
         current_registry_entries = expand_entries(current_table_records[TABLE], current_table_records)
         for current_asset_id, current_document_record in current_table_records[EFFECT_ASSET_TABLE].values():
-            for current_path_field in ('image', 'animation'):
+            for current_path_field in EFFECT_PATH_FIELDS:
                 if current_path_field not in current_document_record:
                     continue
                 current_asset_path = current_document_record[current_path_field]
@@ -360,7 +362,7 @@ def collect_source_hashes(current_repository_root, current_table_records, *, pen
                     for current_registry_entry in current_registry_entries
                     if current_registry_entry['path'] == current_asset_path
                 ]
-                if current_path_field == 'animation':
+                if current_path_field == EFFECT_ANIMATION_FIELD:
                     from asset_service.animation_projection import effect_bytes
 
                     if (

@@ -286,3 +286,26 @@ class PaletteRegistrationLayerTests(unittest.TestCase):
                 layers = read_palette_registration_layers(connection)
             self.assertEqual(alias in layers['ground'], expected_alias)
             self.assertEqual(layers['cliff'], {'mist-lake-silver-water-v1'})
+
+
+class PaletteIndexTests(unittest.TestCase):
+    def test_battlefield_subdirectory_is_required_only_for_battlefields(self):
+        from unittest.mock import patch
+        from asset_service.palette_migration import list_registered_palette_paths
+
+        indexes = {
+            'city_layouts/index.yaml': {'layouts': {'port': 'port.yaml'}},
+            'field_tiles/index.yaml': {'maps': {'road': 'road.yaml'}},
+            'terrain/index.yaml': {'battlefields': {'lake': 'battlefields/lake.yaml'}},
+        }
+
+        def read_test_index(connection, path):
+            return {'data': {'includes': indexes[path]}}
+
+        with patch('asset_service.palette_migration.read_map_document_records', read_test_index):
+            self.assertEqual(list_registered_palette_paths(None), [
+                'city_layouts/port.yaml', 'field_tiles/road.yaml', 'terrain/battlefields/lake.yaml',
+            ])
+            indexes['terrain/index.yaml']['battlefields']['lake'] = 'lake.yaml'
+            with self.assertRaisesRegex(ValueError, '경로 불일치'):
+                list_registered_palette_paths(None)

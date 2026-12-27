@@ -1,6 +1,7 @@
 """파일 경로 계약을 DB의 정규화된 맵·공용 속성 조회에 연결한다."""
 
 import re
+from asset_service.map_palettes import TEXTURE_KEY_FIELD
 
 from asset_service.content_building_properties import decode_building_property_record
 from asset_service.content_asset_contracts import decode_billboard_property_record
@@ -117,7 +118,7 @@ def collect_document_texture_keys(current_document_value):
     current_texture_keys = set()
     if isinstance(current_document_value, dict):
         for current_field_name, current_field_value in current_document_value.items():
-            if current_field_name == 'textureKey' and isinstance(current_field_value, str):
+            if current_field_name == TEXTURE_KEY_FIELD and isinstance(current_field_value, str):
                 current_texture_keys.add(current_field_value)
             else:
                 current_texture_keys.update(collect_document_texture_keys(current_field_value))

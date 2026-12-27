@@ -11,8 +11,11 @@ TOWN_BUILDING_PATTERN = re.compile(r'town-[a-z0-9-]+-v[1-9][0-9]*')
 
 BUILDING_ANCHOR_FIELDS = frozenset(('anchorX', 'anchorY'))
 
+SHADOW_SHAPE_FIELD = 'shadowShape'
+DEFAULT_SHADOW_SHAPE = 'circle'
+SUPPORTED_SHADOW_SHAPES = (DEFAULT_SHADOW_SHAPE, 'rectangle')
 BUILDING_SHADOW_DEFAULT_VALUES = {
-    'shadowShape': 'circle',
+    SHADOW_SHAPE_FIELD: DEFAULT_SHADOW_SHAPE,
     'shadowOffsetColumn': 0,
     'shadowOffsetRow': 0,
     'shadowScaleX': 1,
@@ -67,14 +70,11 @@ def validate_building_property_values(current_property_values):
         or any(
             not is_finite_building_number(current_numeric_value)
             for current_field_name, current_numeric_value in current_property_values.items()
-            if current_field_name != 'shadowShape'
+            if current_field_name != SHADOW_SHAPE_FIELD
         )
     ):
         raise ValueError('건물 공용 앵커·표시 크기 보정 형식 오류')
-    if 'shadowShape' in current_property_values and current_property_values['shadowShape'] not in (
-        'circle',
-        'rectangle',
-    ):
+    if current_property_values.get(SHADOW_SHAPE_FIELD, DEFAULT_SHADOW_SHAPE) not in SUPPORTED_SHADOW_SHAPES:
         raise ValueError('그림자 형태는 circle 또는 rectangle이어야 합니다.')
     if set(
         current_property_values

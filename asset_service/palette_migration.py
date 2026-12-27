@@ -1,7 +1,7 @@
 """현재 실행 문서를 보존하면서 팔레트 적용 요청을 만든다."""
 
 from pathlib import PurePosixPath
-from asset_service.content_map_documents import read_map_document_records
+from asset_service.content_map_documents import CITY_LAYOUT_INDEX, FIELD_TILE_INDEX, read_map_document_records
 from asset_service.map_palettes import (
     MAP_GRID_BY_KIND,
     iterate_map_texture_slots,
@@ -20,6 +20,12 @@ from asset_service.map_palettes import (
     CLIFF_LAYER_NAME,
 )
 
+# 인덱스 경로, includes 그룹, 인덱스 위치를 기준으로 한 하위 폴더.
+PALETTE_MAP_INDEXES = (
+    (CITY_LAYOUT_INDEX, 'layouts', ''),
+    (FIELD_TILE_INDEX, 'maps', ''),
+    ('terrain/index.yaml', 'battlefields', 'battlefields/'),
+)
 OUTDOOR_TILE_ALIAS = 'outdoor-tile'
 WATER_ASSET_MARKER = 'water'
 
@@ -100,17 +106,11 @@ def prepare_palette_migration(current_database_connection, current_document_path
 def list_registered_palette_paths(current_database_connection):
     """이관 대상은 파일 목록이 아닌 각 실행 인덱스에서 가져온다."""
     current_registered_paths = []
-    for current_directory_name, current_index_group in (
-        ('city_layouts', 'layouts'),
-        ('field_tiles', 'maps'),
-        ('terrain', 'battlefields'),
-    ):
-        current_index_record = read_map_document_records(
-            current_database_connection, current_directory_name + '/index.yaml'
-        )
+    for index_path, current_index_group, current_prefix_path in PALETTE_MAP_INDEXES:
+        current_directory_name = PurePosixPath(index_path).parent.as_posix()
+        current_index_record = read_map_document_records(current_database_connection, index_path)
         current_index_entries = current_index_record['data']['includes'][current_index_group]
         for current_map_identifier, current_relative_path in current_index_entries.items():
-            current_prefix_path = 'battlefields/' if current_directory_name == 'terrain' else ''
             if current_relative_path != current_prefix_path + current_map_identifier + '.yaml':
                 raise ValueError('맵 인덱스와 문서 경로 불일치: ' + current_map_identifier)
             current_registered_paths.append(current_directory_name + '/' + current_relative_path)
