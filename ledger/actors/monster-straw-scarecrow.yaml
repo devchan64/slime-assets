@@ -8,6 +8,20 @@ image_versions:
     - image_height
     - published_path
   rows:
+    - - sprite.monster.straw-scarecrow.attack.main.image
+      - main
+      - assets/sprites/monsters/registered/straw-scarecrow/attack-main/sheet.png
+      - 7de6c77b8d2108c7efb8f33b70b0971514d66a2b63e7f82b602dfd532e168998
+      - 464
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/straw-scarecrow/attack-main/sheet.png
+    - - sprite.monster.straw-scarecrow.hurt.main.image
+      - main
+      - assets/sprites/monsters/registered/straw-scarecrow/hurt-main/sheet.png
+      - d03fbe1d8da71d5c6339ce5a91e34a942aa6a0fda7b62887d9adcd190d5455a0
+      - 560
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/straw-scarecrow/hurt-main/sheet.png
     - - sprite.monster.straw-scarecrow.idle.main.image
       - main
       - assets/sprites/monsters/registered/straw-scarecrow/idle-main/sheet.png
@@ -37,6 +51,26 @@ sprite_action_bindings:
   rows:
     - - straw-scarecrow
       - battle
+      - attack
+      - monster.straw-scarecrow.attack
+      - main
+      - attack.down_left
+      - null
+      - '96'
+      - '1'
+      - null
+    - - straw-scarecrow
+      - battle
+      - hurt
+      - monster.straw-scarecrow.hurt
+      - main
+      - hurt.down_left
+      - null
+      - '96'
+      - '1'
+      - null
+    - - straw-scarecrow
+      - battle
       - ready
       - monster.straw-scarecrow.ready
       - main
@@ -64,6 +98,102 @@ sprite_clip_frames:
     - frame_id
     - duration_ms
   rows:
+    - - monster.straw-scarecrow.attack
+      - main
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.straw-scarecrow.attack
+      - main
+      - attack.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.straw-scarecrow.attack
+      - main
+      - attack.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.straw-scarecrow.attack
+      - main
+      - attack.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.straw-scarecrow.attack
+      - main
+      - attack.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.straw-scarecrow.attack
+      - main
+      - attack.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.straw-scarecrow.attack
+      - main
+      - attack.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.straw-scarecrow.attack
+      - main
+      - attack.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.straw-scarecrow.hurt
+      - main
+      - hurt.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.straw-scarecrow.hurt
+      - main
+      - hurt.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.straw-scarecrow.hurt
+      - main
+      - hurt.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.straw-scarecrow.hurt
+      - main
+      - hurt.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.straw-scarecrow.hurt
+      - main
+      - hurt.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.straw-scarecrow.hurt
+      - main
+      - hurt.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.straw-scarecrow.hurt
+      - main
+      - hurt.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.straw-scarecrow.hurt
+      - main
+      - hurt.down_left
+      - 7
+      - frame.7
+      - 166
     - - monster.straw-scarecrow.idle
       - main
       - idle.down_left
@@ -165,6 +295,22 @@ sprite_clips:
     - loop
     - next_clip_id
   rows:
+    - - monster.straw-scarecrow.attack
+      - main
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
+    - - monster.straw-scarecrow.hurt
+      - main
+      - hurt.down_left
+      - 0
+      - hurt
+      - down_left
+      - false
+      - null
     - - monster.straw-scarecrow.idle
       - main
       - idle.down_left
@@ -194,6 +340,166 @@ sprite_frames:
     - anchor_x
     - anchor_y
   rows:
+    - - monster.straw-scarecrow.attack
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 116
+      - 128
+      - '56'
+      - '125'
+    - - monster.straw-scarecrow.attack
+      - main
+      - frame.1
+      - 1
+      - 116
+      - 0
+      - 116
+      - 128
+      - '56'
+      - '125'
+    - - monster.straw-scarecrow.attack
+      - main
+      - frame.2
+      - 2
+      - 232
+      - 0
+      - 116
+      - 128
+      - '56'
+      - '125'
+    - - monster.straw-scarecrow.attack
+      - main
+      - frame.3
+      - 3
+      - 348
+      - 0
+      - 116
+      - 128
+      - '56'
+      - '125'
+    - - monster.straw-scarecrow.attack
+      - main
+      - frame.4
+      - 4
+      - 0
+      - 128
+      - 116
+      - 128
+      - '56'
+      - '125'
+    - - monster.straw-scarecrow.attack
+      - main
+      - frame.5
+      - 5
+      - 116
+      - 128
+      - 116
+      - 128
+      - '56'
+      - '125'
+    - - monster.straw-scarecrow.attack
+      - main
+      - frame.6
+      - 6
+      - 232
+      - 128
+      - 116
+      - 128
+      - '56'
+      - '125'
+    - - monster.straw-scarecrow.attack
+      - main
+      - frame.7
+      - 7
+      - 348
+      - 128
+      - 116
+      - 128
+      - '56'
+      - '125'
+    - - monster.straw-scarecrow.hurt
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 140
+      - 128
+      - '56'
+      - '125'
+    - - monster.straw-scarecrow.hurt
+      - main
+      - frame.1
+      - 1
+      - 140
+      - 0
+      - 140
+      - 128
+      - '56'
+      - '125'
+    - - monster.straw-scarecrow.hurt
+      - main
+      - frame.2
+      - 2
+      - 280
+      - 0
+      - 140
+      - 128
+      - '56'
+      - '125'
+    - - monster.straw-scarecrow.hurt
+      - main
+      - frame.3
+      - 3
+      - 420
+      - 0
+      - 140
+      - 128
+      - '56'
+      - '125'
+    - - monster.straw-scarecrow.hurt
+      - main
+      - frame.4
+      - 4
+      - 0
+      - 128
+      - 140
+      - 128
+      - '56'
+      - '125'
+    - - monster.straw-scarecrow.hurt
+      - main
+      - frame.5
+      - 5
+      - 140
+      - 128
+      - 140
+      - 128
+      - '56'
+      - '125'
+    - - monster.straw-scarecrow.hurt
+      - main
+      - frame.6
+      - 6
+      - 280
+      - 128
+      - 140
+      - 128
+      - '56'
+      - '125'
+    - - monster.straw-scarecrow.hurt
+      - main
+      - frame.7
+      - 7
+      - 420
+      - 128
+      - 140
+      - 128
+      - '56'
+      - '125'
     - - monster.straw-scarecrow.idle
       - main
       - frame.0
@@ -381,6 +687,30 @@ sprite_sheet_versions:
     - fps
     - has_markers
   rows:
+    - - monster.straw-scarecrow.attack
+      - main
+      - sprite.monster.straw-scarecrow.attack.main.image
+      - main
+      - assets/sprites/monsters/registered/straw-scarecrow/attack-main/sheet.animation.json
+      - confirmedRevision: r1
+        mirroredFrames: false
+        source: palette-2026-12-27_15-26-27-469eb783
+      - 38c29a81ba59564adb4c6691147b854a359d58050716487a60e32c68c048c9b8
+      - 75d0188a5ecbcf613ae87e6c43b1f3d75af005912e8207096bb2e2fce2817286
+      - 6
+      - false
+    - - monster.straw-scarecrow.hurt
+      - main
+      - sprite.monster.straw-scarecrow.hurt.main.image
+      - main
+      - assets/sprites/monsters/registered/straw-scarecrow/hurt-main/sheet.animation.json
+      - confirmedRevision: r1
+        mirroredFrames: false
+        source: palette-2026-12-27_15-37-36-c303be16
+      - 95f003bf4da62274daba3d2c027428058087ba6cd87b2fc3d10bb7b82ffa8c9a
+      - c42eab155293c3a15af67a66cd78007262dd9bef124dab658092762dfd691f55
+      - 6
+      - false
     - - monster.straw-scarecrow.idle
       - main
       - sprite.monster.straw-scarecrow.idle.main.image
@@ -406,6 +736,30 @@ sprite_sheet_versions:
       - 6
       - false
 registrations:
+- managementId: sprite.monster.straw-scarecrow.attack.main.animation
+  sheet:
+  - monster.straw-scarecrow.attack
+  - main
+  source:
+    repository: palette-2026-12-27_15-26-27-469eb783
+  version: main
+- image: original
+  managementId: sprite.monster.straw-scarecrow.attack.main.image
+  source:
+    repository: palette-2026-12-27_15-26-27-469eb783
+  version: main
+- managementId: sprite.monster.straw-scarecrow.hurt.main.animation
+  sheet:
+  - monster.straw-scarecrow.hurt
+  - main
+  source:
+    repository: palette-2026-12-27_15-37-36-c303be16
+  version: main
+- image: original
+  managementId: sprite.monster.straw-scarecrow.hurt.main.image
+  source:
+    repository: palette-2026-12-27_15-37-36-c303be16
+  version: main
 - managementId: sprite.monster.straw-scarecrow.idle.main.animation
   sheet:
   - monster.straw-scarecrow.idle
