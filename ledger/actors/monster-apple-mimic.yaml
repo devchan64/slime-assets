@@ -29,6 +29,13 @@ image_versions:
       - 600
       - 256
       - /registered-assets/assets/sprites/monsters/registered/apple-mimic/idle-main/sheet.png
+    - - sprite.monster.apple-mimic.ready.main.image
+      - main
+      - assets/sprites/monsters/registered/apple-mimic/ready-main/sheet.png
+      - 01bb495f6a9dd657c090e3aa523e235bcfde353125664961aac6e994115acc85
+      - 384
+      - 384
+      - /registered-assets/assets/sprites/monsters/registered/apple-mimic/ready-main/sheet.png
 sprite_action_bindings:
   columns:
     - profile_id
@@ -58,6 +65,16 @@ sprite_action_bindings:
       - monster.apple-mimic.hurt
       - main
       - hurt.down_left
+      - null
+      - '96'
+      - '1'
+      - null
+    - - apple-mimic
+      - battle
+      - ready
+      - monster.apple-mimic.ready
+      - main
+      - ready.down_left
       - null
       - '96'
       - '1'
@@ -237,6 +254,60 @@ sprite_clip_frames:
       - 9
       - frame.9
       - 167
+    - - monster.apple-mimic.ready
+      - main
+      - ready.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.apple-mimic.ready
+      - main
+      - ready.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.apple-mimic.ready
+      - main
+      - ready.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.apple-mimic.ready
+      - main
+      - ready.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.apple-mimic.ready
+      - main
+      - ready.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.apple-mimic.ready
+      - main
+      - ready.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.apple-mimic.ready
+      - main
+      - ready.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.apple-mimic.ready
+      - main
+      - ready.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.apple-mimic.ready
+      - main
+      - ready.down_left
+      - 8
+      - frame.8
+      - 167
 sprite_clips:
   columns:
     - animation_id
@@ -269,6 +340,14 @@ sprite_clips:
       - idle.down_left
       - 0
       - idle
+      - down_left
+      - true
+      - null
+    - - monster.apple-mimic.ready
+      - main
+      - ready.down_left
+      - 0
+      - ready
       - down_left
       - true
       - null
@@ -545,6 +624,96 @@ sprite_frames:
       - 128
       - '49'
       - '126'
+    - - monster.apple-mimic.ready
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 128
+      - 128
+      - '53'
+      - '126'
+    - - monster.apple-mimic.ready
+      - main
+      - frame.1
+      - 1
+      - 128
+      - 0
+      - 128
+      - 128
+      - '53'
+      - '126'
+    - - monster.apple-mimic.ready
+      - main
+      - frame.2
+      - 2
+      - 256
+      - 0
+      - 128
+      - 128
+      - '53'
+      - '126'
+    - - monster.apple-mimic.ready
+      - main
+      - frame.3
+      - 3
+      - 0
+      - 128
+      - 128
+      - 128
+      - '53'
+      - '126'
+    - - monster.apple-mimic.ready
+      - main
+      - frame.4
+      - 4
+      - 128
+      - 128
+      - 128
+      - 128
+      - '53'
+      - '126'
+    - - monster.apple-mimic.ready
+      - main
+      - frame.5
+      - 5
+      - 256
+      - 128
+      - 128
+      - 128
+      - '53'
+      - '126'
+    - - monster.apple-mimic.ready
+      - main
+      - frame.6
+      - 6
+      - 0
+      - 256
+      - 128
+      - 128
+      - '53'
+      - '126'
+    - - monster.apple-mimic.ready
+      - main
+      - frame.7
+      - 7
+      - 128
+      - 256
+      - 128
+      - 128
+      - '53'
+      - '126'
+    - - monster.apple-mimic.ready
+      - main
+      - frame.8
+      - 8
+      - 256
+      - 256
+      - 128
+      - 128
+      - '53'
+      - '126'
 sprite_markers:
   columns:
     - animation_id
@@ -618,6 +787,18 @@ sprite_sheet_versions:
       - a86d40beb3a8f4cc47e0c108b721d600cf16b8a952bf39bd6131e814635faad0
       - 6
       - false
+    - - monster.apple-mimic.ready
+      - main
+      - sprite.monster.apple-mimic.ready.main.image
+      - main
+      - assets/sprites/monsters/registered/apple-mimic/ready-main/sheet.animation.json
+      - confirmedRevision: r1
+        mirroredFrames: false
+        source: palette-2026-12-27_16-33-57-b236a0cd
+      - 92acc231d09bc208679847ed70cd4454f5e0b911ee449d36d0c5166a0d466cad
+      - 75e9d3d1974b145e97288e849c57c2739ed66c59df97aef7d5a3e2a09c1dfa12
+      - 6
+      - false
 registrations:
 - managementId: sprite.monster.apple-mimic.attack.main.animation
   sheet:
@@ -654,4 +835,16 @@ registrations:
   managementId: sprite.monster.apple-mimic.idle.main.image
   source:
     repository: palette-2026-12-27_16-03-54-33472cdc
+  version: main
+- managementId: sprite.monster.apple-mimic.ready.main.animation
+  sheet:
+  - monster.apple-mimic.ready
+  - main
+  source:
+    repository: palette-2026-12-27_16-33-57-b236a0cd
+  version: main
+- image: original
+  managementId: sprite.monster.apple-mimic.ready.main.image
+  source:
+    repository: palette-2026-12-27_16-33-57-b236a0cd
   version: main
