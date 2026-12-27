@@ -8,6 +8,20 @@ image_versions:
     - image_height
     - published_path
   rows:
+    - - sprite.monster.apple-mimic.attack.main.image
+      - main
+      - assets/sprites/monsters/registered/apple-mimic/attack-main/sheet.png
+      - 2b392e743f85d8064198f391f0206a75a9488f57faf0019c94e5ed1f970934d2
+      - 600
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/apple-mimic/attack-main/sheet.png
+    - - sprite.monster.apple-mimic.hurt.main.image
+      - main
+      - assets/sprites/monsters/registered/apple-mimic/hurt-main/sheet.png
+      - 63d89d75ae657c2faba719194274164a7d9c4573f491236d450373bcb4909c53
+      - 640
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/apple-mimic/hurt-main/sheet.png
     - - sprite.monster.apple-mimic.idle.main.image
       - main
       - assets/sprites/monsters/registered/apple-mimic/idle-main/sheet.png
@@ -29,6 +43,26 @@ sprite_action_bindings:
     - fixed_frame_index
   rows:
     - - apple-mimic
+      - battle
+      - attack
+      - monster.apple-mimic.attack
+      - main
+      - attack.down_left
+      - null
+      - '96'
+      - '1'
+      - null
+    - - apple-mimic
+      - battle
+      - hurt
+      - monster.apple-mimic.hurt
+      - main
+      - hurt.down_left
+      - null
+      - '96'
+      - '1'
+      - null
+    - - apple-mimic
       - field
       - idle
       - monster.apple-mimic.idle
@@ -47,6 +81,102 @@ sprite_clip_frames:
     - frame_id
     - duration_ms
   rows:
+    - - monster.apple-mimic.attack
+      - main
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.apple-mimic.attack
+      - main
+      - attack.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.apple-mimic.attack
+      - main
+      - attack.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.apple-mimic.attack
+      - main
+      - attack.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.apple-mimic.attack
+      - main
+      - attack.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.apple-mimic.attack
+      - main
+      - attack.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.apple-mimic.attack
+      - main
+      - attack.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.apple-mimic.attack
+      - main
+      - attack.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.apple-mimic.hurt
+      - main
+      - hurt.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.apple-mimic.hurt
+      - main
+      - hurt.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.apple-mimic.hurt
+      - main
+      - hurt.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.apple-mimic.hurt
+      - main
+      - hurt.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.apple-mimic.hurt
+      - main
+      - hurt.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.apple-mimic.hurt
+      - main
+      - hurt.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.apple-mimic.hurt
+      - main
+      - hurt.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.apple-mimic.hurt
+      - main
+      - hurt.down_left
+      - 7
+      - frame.7
+      - 166
     - - monster.apple-mimic.idle
       - main
       - idle.down_left
@@ -118,6 +248,22 @@ sprite_clips:
     - loop
     - next_clip_id
   rows:
+    - - monster.apple-mimic.attack
+      - main
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
+    - - monster.apple-mimic.hurt
+      - main
+      - hurt.down_left
+      - 0
+      - hurt
+      - down_left
+      - false
+      - null
     - - monster.apple-mimic.idle
       - main
       - idle.down_left
@@ -139,6 +285,166 @@ sprite_frames:
     - anchor_x
     - anchor_y
   rows:
+    - - monster.apple-mimic.attack
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 150
+      - 128
+      - '53'
+      - '126'
+    - - monster.apple-mimic.attack
+      - main
+      - frame.1
+      - 1
+      - 150
+      - 0
+      - 150
+      - 128
+      - '53'
+      - '126'
+    - - monster.apple-mimic.attack
+      - main
+      - frame.2
+      - 2
+      - 300
+      - 0
+      - 150
+      - 128
+      - '53'
+      - '126'
+    - - monster.apple-mimic.attack
+      - main
+      - frame.3
+      - 3
+      - 450
+      - 0
+      - 150
+      - 128
+      - '53'
+      - '126'
+    - - monster.apple-mimic.attack
+      - main
+      - frame.4
+      - 4
+      - 0
+      - 128
+      - 150
+      - 128
+      - '53'
+      - '126'
+    - - monster.apple-mimic.attack
+      - main
+      - frame.5
+      - 5
+      - 150
+      - 128
+      - 150
+      - 128
+      - '53'
+      - '126'
+    - - monster.apple-mimic.attack
+      - main
+      - frame.6
+      - 6
+      - 300
+      - 128
+      - 150
+      - 128
+      - '53'
+      - '126'
+    - - monster.apple-mimic.attack
+      - main
+      - frame.7
+      - 7
+      - 450
+      - 128
+      - 150
+      - 128
+      - '53'
+      - '126'
+    - - monster.apple-mimic.hurt
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 160
+      - 128
+      - '50'
+      - '126'
+    - - monster.apple-mimic.hurt
+      - main
+      - frame.1
+      - 1
+      - 160
+      - 0
+      - 160
+      - 128
+      - '50'
+      - '126'
+    - - monster.apple-mimic.hurt
+      - main
+      - frame.2
+      - 2
+      - 320
+      - 0
+      - 160
+      - 128
+      - '50'
+      - '126'
+    - - monster.apple-mimic.hurt
+      - main
+      - frame.3
+      - 3
+      - 480
+      - 0
+      - 160
+      - 128
+      - '50'
+      - '126'
+    - - monster.apple-mimic.hurt
+      - main
+      - frame.4
+      - 4
+      - 0
+      - 128
+      - 160
+      - 128
+      - '50'
+      - '126'
+    - - monster.apple-mimic.hurt
+      - main
+      - frame.5
+      - 5
+      - 160
+      - 128
+      - 160
+      - 128
+      - '50'
+      - '126'
+    - - monster.apple-mimic.hurt
+      - main
+      - frame.6
+      - 6
+      - 320
+      - 128
+      - 160
+      - 128
+      - '50'
+      - '126'
+    - - monster.apple-mimic.hurt
+      - main
+      - frame.7
+      - 7
+      - 480
+      - 128
+      - 160
+      - 128
+      - '50'
+      - '126'
     - - monster.apple-mimic.idle
       - main
       - frame.0
@@ -276,6 +582,30 @@ sprite_sheet_versions:
     - fps
     - has_markers
   rows:
+    - - monster.apple-mimic.attack
+      - main
+      - sprite.monster.apple-mimic.attack.main.image
+      - main
+      - assets/sprites/monsters/registered/apple-mimic/attack-main/sheet.animation.json
+      - confirmedRevision: r1
+        mirroredFrames: false
+        source: palette-2026-12-27_16-19-48-99cfa918
+      - 723a0ed3b6e84c88aa6b662b754738443cb148e1abb9ca4e8b4acb42c8652467
+      - 08681db37e53df502f632123fddc1cae80f07370b5e466f7449612f8c6f3e3d3
+      - 6
+      - false
+    - - monster.apple-mimic.hurt
+      - main
+      - sprite.monster.apple-mimic.hurt.main.image
+      - main
+      - assets/sprites/monsters/registered/apple-mimic/hurt-main/sheet.animation.json
+      - confirmedRevision: r1
+        mirroredFrames: false
+        source: palette-2026-12-27_16-11-38-050ff319
+      - c703797f5fec6e02f0c6283d1372ef5047534946d94fc4dc61fd3a9a2391589e
+      - e2626a24e6159bd1c814402c441ae578993e177d890f896d44813f978d25c61b
+      - 6
+      - false
     - - monster.apple-mimic.idle
       - main
       - sprite.monster.apple-mimic.idle.main.image
@@ -289,6 +619,30 @@ sprite_sheet_versions:
       - 6
       - false
 registrations:
+- managementId: sprite.monster.apple-mimic.attack.main.animation
+  sheet:
+  - monster.apple-mimic.attack
+  - main
+  source:
+    repository: palette-2026-12-27_16-19-48-99cfa918
+  version: main
+- image: original
+  managementId: sprite.monster.apple-mimic.attack.main.image
+  source:
+    repository: palette-2026-12-27_16-19-48-99cfa918
+  version: main
+- managementId: sprite.monster.apple-mimic.hurt.main.animation
+  sheet:
+  - monster.apple-mimic.hurt
+  - main
+  source:
+    repository: palette-2026-12-27_16-11-38-050ff319
+  version: main
+- image: original
+  managementId: sprite.monster.apple-mimic.hurt.main.image
+  source:
+    repository: palette-2026-12-27_16-11-38-050ff319
+  version: main
 - managementId: sprite.monster.apple-mimic.idle.main.animation
   sheet:
   - monster.apple-mimic.idle
