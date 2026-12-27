@@ -3,15 +3,22 @@ map_id: depot-maze
 title: 등불 너머의 발소리
 status: main
 source:
-  repository: slime-assets
-  generator: Sound
-  generation_id: music-96s-6024ebb53eaf
-  revision: r1
-  duration_seconds: 95.96
+  repository: slime-workflow
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-27_08-27-51-0da34fe0
+  attempt: 05134e137bb844e59c87aec2d19ccb94
+  duration_seconds: 105.535
+  revision: r3
+settings:
+  seed: 4201
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: true
+  separate_mr: true
+termination_reason: audio_end_token
 tracks:
   instrumental:
     file: depot-maze-instrumental-main.mp3
     management_id: audio.bgm.depot-maze.instrumental.mp3
-    version: v1
-    sha256: 365cc25d0f84de97fa33baad18ed43ab01aa7cc5645345b24394f3b411513bf6
-    title: 등불 너머의 발소리
+    version: v2
+    sha256: 1bda4c7a9ab1b25b681ffad5e12372428641d14920451dc76d5c46641708ce94

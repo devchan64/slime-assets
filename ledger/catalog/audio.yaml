@@ -553,18 +553,35 @@ registrations:
     title: 등불 아래의 격돌
   version: v2
 - managementId: audio.bgm.depot-maze.instrumental.mp3
-  path: assets/audio/bgm/depot-maze/depot-maze-instrumental-main.mp3
+  path: assets/audio/history/bgm/depot-maze/v1/depot-maze-instrumental-main.mp3
   sha256: 365cc25d0f84de97fa33baad18ed43ab01aa7cc5645345b24394f3b411513bf6
   source:
     duration_seconds: 95.96
     generation_id: music-96s-6024ebb53eaf
     generator: Sound
+    lifecycle_status: retired
     operation: 프롤로그 00 창고 미로 r1 채택
+    original_path: assets/audio/bgm/depot-maze/depot-maze-instrumental-main.mp3
     previous_mp3_sha256: dde31f1e3cd7a72e3c73f63660abd3907467e1a38b0dce198fd52e094fd8fea3
     repository: slime-assets
     revision: r1
     title: 등불 너머의 발소리
   version: v1
+- managementId: audio.bgm.depot-maze.instrumental.mp3
+  path: assets/audio/bgm/depot-maze/depot-maze-instrumental-main.mp3
+  sha256: 1bda4c7a9ab1b25b681ffad5e12372428641d14920451dc76d5c46641708ce94
+  source:
+    attempt: 05134e137bb844e59c87aec2d19ccb94
+    duration_seconds: 105.535
+    filename: mr.mp3
+    generation_id: 2026-12-27_08-27-51-0da34fe0
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 창고 미로 r3 MR 채택 · main
+    previous_mp3_sha256: 0bf4d53e4247b654f525b2841715cb51982a057e20287e8ae88189e4dc844264
+    repository: slime-workflow
+    revision: r3
+    title: 등불 너머의 발소리
+  version: v2
 - managementId: audio.bgm.dry-creek.instrumental.mp3
   path: assets/audio/history/bgm/dry-creek/v1/dry-creek-instrumental.mp3
   sha256: b67e92be001b09996a78b7b0ed9c91937565f4ea5e868a07ae17d2315a361394
@@ -1939,10 +1956,10 @@ registrations:
   version: v2
 - managementId: audio.map-bgm.catalog
   path: assets/audio/map-bgm.yaml
-  sha256: b5c51cd3ff1a06584be632a26c712c73abc1740bf93561b443e5ff8a8df89213
+  sha256: c71abf40cc7a8ca043724eb6213e7758dca3fb3ac8b4bde6e9cd91aaecd78235
   source:
-    operation: 창고 미로 전투 교체 및 필드 전투 4곡 신규 등록
-    previous_catalog_sha256: 47f3ca1bd78e5870046a5fb307453b10c81deeaabf1ca71956f3d343c9825817
+    operation: 창고 미로 r3 MR 교체
+    previous_catalog_sha256: b5c51cd3ff1a06584be632a26c712c73abc1740bf93561b443e5ff8a8df89213
     repository: slime-assets
   version: v1
 - managementId: audio.map-bgm.catalog
