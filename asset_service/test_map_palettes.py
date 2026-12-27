@@ -269,3 +269,20 @@ class PaletteInputTests(unittest.TestCase):
         restored = restore_palette_references(document, previous, 'battle', {'g': 'grass'}, choices)
         self.assertEqual(restored['document']['data']['groundOverrides'][0]['entryRef'], 'land.b')
         self.assertEqual(document, original)
+
+
+class PaletteRegistrationLayerTests(unittest.TestCase):
+    def test_alias_requires_matching_registration_and_preserves_cliff_name(self):
+        from unittest.mock import Mock, patch
+        from asset_service.palette_store import read_palette_registration_layers
+
+        path = 'assets/tiles/terrain/blocked/mist-lake-silver-water-v1.png'
+        alias = 'mist-lake-silver-water-v2'
+        for management_id, expected_alias in [('image.terrain.' + alias, True), ('other', False)]:
+            connection = Mock()
+            registration = dict(management_id=management_id, document=dict(path=path, source={}))
+            connection.execute.side_effect = [[], [registration]]
+            with patch('asset_service.palette_store.read_map_document_records', return_value={'data': {}}):
+                layers = read_palette_registration_layers(connection)
+            self.assertEqual(alias in layers['ground'], expected_alias)
+            self.assertEqual(layers['cliff'], {'mist-lake-silver-water-v1'})

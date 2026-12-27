@@ -13,6 +13,7 @@ from asset_service.content_map_documents import (
 from asset_service.registrations import is_retired_registration
 from asset_service.map_palettes import (
     CITY_MAP_KIND,
+    GROUND_LAYER_NAME, DECAL_LAYER_NAME, CLIFF_LAYER_NAME, TERRAIN_LAYER_NAME,
     MAP_GRID_BY_KIND,
     restore_palette_references,
     FIELD_MAP_KIND,
@@ -38,6 +39,31 @@ MAP_KIND_BY_DIRECTORY = {
 }
 
 
+TILE_DECAL_DIRECTORY = ('assets', 'tiles', 'decals')
+TILE_TERRAIN_DIRECTORY = ('assets', 'tiles', 'terrain')
+BLOCKED_TILE_DIRECTORY = 'blocked'
+TERRAIN_IMAGE_PREFIX = 'image.terrain.'
+
+
+def add_palette_texture_keys(layer_keys, registration):
+    """기존 맵 별칭은 등록 ID까지 맞을 때만 지면에 추가하고 절벽에는 원본 이름만 쓴다."""
+    asset_path = registration['document']['path']
+    texture_path = PurePosixPath(asset_path)
+    directory = texture_path.parts[:3]
+    if directory == TILE_DECAL_DIRECTORY:
+        layer_keys[DECAL_LAYER_NAME].add(texture_path.stem)
+        return
+    if directory != TILE_TERRAIN_DIRECTORY:
+        return
+
+    layer_keys[GROUND_LAYER_NAME].add(texture_path.stem)
+    alias = GROUND_TEXTURE_ALIASES.get(asset_path)
+    if alias and registration['management_id'] == TERRAIN_IMAGE_PREFIX + alias:
+        layer_keys[GROUND_LAYER_NAME].add(alias)
+    if texture_path.parent.name == BLOCKED_TILE_DIRECTORY:
+        layer_keys[CLIFF_LAYER_NAME].add(texture_path.stem)
+
+
 def read_palette_registration_layers(current_database_connection):
     current_billboard_keys = {
         current_record['asset_id']
@@ -48,13 +74,13 @@ def read_palette_registration_layers(current_database_connection):
     current_terrain_names = set(
         read_map_document_records(current_database_connection, TERRAIN_CODE_DOCUMENT)['data'].values()
     )
-    current_layer_keys = dict(
-        terrain=current_terrain_names | ADDITIONAL_TERRAIN_NAMES,
-        billboard=current_billboard_keys,
-        ground=set(ENGINE_GROUND_TEXTURES),
-        cliff=set(),
-        decal=set(),
-    )
+    current_layer_keys = {
+        TERRAIN_LAYER_NAME: current_terrain_names | ADDITIONAL_TERRAIN_NAMES,
+        BILLBOARD_PALETTE_KIND: current_billboard_keys,
+        GROUND_LAYER_NAME: set(ENGINE_GROUND_TEXTURES),
+        CLIFF_LAYER_NAME: set(),
+        DECAL_LAYER_NAME: set(),
+    }
     for current_asset_row in current_database_connection.execute(
         """SELECT management_id,document FROM content.asset_registrations
                WHERE owner_file='catalog/tiles.yaml' AND management_id LIKE 'image.%'"""
@@ -62,17 +88,7 @@ def read_palette_registration_layers(current_database_connection):
         current_asset_document = current_asset_row['document']
         if is_retired_registration(current_asset_document):
             continue
-        current_texture_path = PurePosixPath(current_asset_document['path'])
-        current_texture_name = current_texture_path.stem
-        if current_texture_path.parts[:3] == ('assets', 'tiles', 'decals'):
-            current_layer_keys['decal'].add(current_texture_name)
-        elif current_texture_path.parts[:3] == ('assets', 'tiles', 'terrain'):
-            current_layer_keys['ground'].add(current_texture_name)
-            alias = GROUND_TEXTURE_ALIASES.get(current_asset_document['path'])
-            if alias and current_asset_row['management_id'] == 'image.terrain.' + alias:
-                current_layer_keys['ground'].add(alias)
-            if current_texture_path.parent.name == 'blocked':
-                current_layer_keys['cliff'].add(current_texture_name)
+        add_palette_texture_keys(current_layer_keys, current_asset_row)
     return current_layer_keys
 
 
