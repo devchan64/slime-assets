@@ -15,6 +15,13 @@ image_versions:
       - 512
       - 256
       - /registered-assets/assets/sprites/monsters/registered/straw-scarecrow/idle-main/sheet.png
+    - - sprite.monster.straw-scarecrow.ready.main.image
+      - main
+      - assets/sprites/monsters/registered/straw-scarecrow/ready-main/sheet.png
+      - 3edcd84be251e2a01bb48a8076978ca20c961f2760df74a837b2db291c63ecba
+      - 840
+      - 128
+      - /registered-assets/assets/sprites/monsters/registered/straw-scarecrow/ready-main/sheet.png
 sprite_action_bindings:
   columns:
     - profile_id
@@ -28,6 +35,16 @@ sprite_action_bindings:
     - scale_ratio
     - fixed_frame_index
   rows:
+    - - straw-scarecrow
+      - battle
+      - ready
+      - monster.straw-scarecrow.ready
+      - main
+      - ready.down_left
+      - null
+      - '96'
+      - '1'
+      - null
     - - straw-scarecrow
       - field
       - idle
@@ -95,6 +112,48 @@ sprite_clip_frames:
       - 7
       - frame.7
       - 166
+    - - monster.straw-scarecrow.ready
+      - main
+      - ready.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.straw-scarecrow.ready
+      - main
+      - ready.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.straw-scarecrow.ready
+      - main
+      - ready.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.straw-scarecrow.ready
+      - main
+      - ready.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.straw-scarecrow.ready
+      - main
+      - ready.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.straw-scarecrow.ready
+      - main
+      - ready.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.straw-scarecrow.ready
+      - main
+      - ready.down_left
+      - 6
+      - frame.6
+      - 167
 sprite_clips:
   columns:
     - animation_id
@@ -111,6 +170,14 @@ sprite_clips:
       - idle.down_left
       - 0
       - idle
+      - down_left
+      - true
+      - null
+    - - monster.straw-scarecrow.ready
+      - main
+      - ready.down_left
+      - 0
+      - ready
       - down_left
       - true
       - null
@@ -207,6 +274,76 @@ sprite_frames:
       - 128
       - '61'
       - '126'
+    - - monster.straw-scarecrow.ready
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 120
+      - 128
+      - '60'
+      - '126'
+    - - monster.straw-scarecrow.ready
+      - main
+      - frame.1
+      - 1
+      - 120
+      - 0
+      - 120
+      - 128
+      - '60'
+      - '126'
+    - - monster.straw-scarecrow.ready
+      - main
+      - frame.2
+      - 2
+      - 240
+      - 0
+      - 120
+      - 128
+      - '60'
+      - '126'
+    - - monster.straw-scarecrow.ready
+      - main
+      - frame.3
+      - 3
+      - 360
+      - 0
+      - 120
+      - 128
+      - '60'
+      - '126'
+    - - monster.straw-scarecrow.ready
+      - main
+      - frame.4
+      - 4
+      - 480
+      - 0
+      - 120
+      - 128
+      - '60'
+      - '126'
+    - - monster.straw-scarecrow.ready
+      - main
+      - frame.5
+      - 5
+      - 600
+      - 0
+      - 120
+      - 128
+      - '60'
+      - '126'
+    - - monster.straw-scarecrow.ready
+      - main
+      - frame.6
+      - 6
+      - 720
+      - 0
+      - 120
+      - 128
+      - '60'
+      - '126'
 sprite_markers:
   columns:
     - animation_id
@@ -256,6 +393,18 @@ sprite_sheet_versions:
       - 24177ac07bea92b6882b03a858aaced38b2d06ea352f3414d39e93307145d528
       - 6
       - false
+    - - monster.straw-scarecrow.ready
+      - main
+      - sprite.monster.straw-scarecrow.ready.main.image
+      - main
+      - assets/sprites/monsters/registered/straw-scarecrow/ready-main/sheet.animation.json
+      - confirmedRevision: r2
+        mirroredFrames: false
+        source: palette-2026-12-27_15-14-23-54d34cbe
+      - e4dd6cc68195285c66479cd7267c096e086d51f07a736e723fc4bf320711e86e
+      - 9a8612042b14b93f837b0a72764e4411edbe9701f85a2e4b33f960587b0424a4
+      - 6
+      - false
 registrations:
 - managementId: sprite.monster.straw-scarecrow.idle.main.animation
   sheet:
@@ -268,4 +417,16 @@ registrations:
   managementId: sprite.monster.straw-scarecrow.idle.main.image
   source:
     repository: palette-2026-12-27_15-02-37-5035cdbf
+  version: main
+- managementId: sprite.monster.straw-scarecrow.ready.main.animation
+  sheet:
+  - monster.straw-scarecrow.ready
+  - main
+  source:
+    repository: palette-2026-12-27_15-14-23-54d34cbe
+  version: main
+- image: original
+  managementId: sprite.monster.straw-scarecrow.ready.main.image
+  source:
+    repository: palette-2026-12-27_15-14-23-54d34cbe
   version: main
