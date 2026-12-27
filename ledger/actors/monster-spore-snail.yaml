@@ -8,6 +8,27 @@ image_versions:
     - image_height
     - published_path
   rows:
+    - - sprite.monster.spore-snail.attack.main.image
+      - main
+      - assets/sprites/monsters/registered/spore-snail/attack-main/sheet.png
+      - 236ececee8ef9872a12b230dc39ce8c7af10acbb4bd3f0729c9d201adee223ee
+      - 1336
+      - 512
+      - /registered-assets/assets/sprites/monsters/registered/spore-snail/attack-main/sheet.png
+    - - sprite.monster.spore-snail.hide.main.image
+      - main
+      - assets/sprites/monsters/registered/spore-snail/hide-main/sheet.png
+      - ab62fb458f3e677e45e5e39031e39b05efc80c4e7ca90b81a3d24f6ff3480e34
+      - 1500
+      - 512
+      - /registered-assets/assets/sprites/monsters/registered/spore-snail/hide-main/sheet.png
+    - - sprite.monster.spore-snail.hurt.main.image
+      - main
+      - assets/sprites/monsters/registered/spore-snail/hurt-main/sheet.png
+      - d225576f765f9866d8be4eda8152f3ae9024d83d53c9c969aebf4cb82206771c
+      - 1204
+      - 512
+      - /registered-assets/assets/sprites/monsters/registered/spore-snail/hurt-main/sheet.png
     - - sprite.monster.spore-snail.idle.main.image
       - main
       - assets/sprites/monsters/registered/spore-snail/idle-main/sheet.png
@@ -15,6 +36,13 @@ image_versions:
       - 2212
       - 512
       - /registered-assets/assets/sprites/monsters/registered/spore-snail/idle-main/sheet.png
+    - - sprite.monster.spore-snail.release.main.image
+      - main
+      - assets/sprites/monsters/registered/spore-snail/release-main/sheet.png
+      - aff899e6144434f8a24228b39bce81778342d5269af1b831676e18cc18ca28f3
+      - 2010
+      - 512
+      - /registered-assets/assets/sprites/monsters/registered/spore-snail/release-main/sheet.png
 sprite_action_bindings:
   columns:
     - profile_id
@@ -28,6 +56,46 @@ sprite_action_bindings:
     - scale_ratio
     - fixed_frame_index
   rows:
+    - - spore-snail
+      - battle
+      - attack
+      - monster.spore-snail.attack
+      - main
+      - attack.down_left
+      - null
+      - '192'
+      - '1'
+      - null
+    - - spore-snail
+      - battle
+      - hide
+      - monster.spore-snail.hide
+      - main
+      - hide.down_left
+      - null
+      - '192'
+      - '1'
+      - null
+    - - spore-snail
+      - battle
+      - hurt
+      - monster.spore-snail.hurt
+      - main
+      - hurt.down_left
+      - null
+      - '192'
+      - '1'
+      - null
+    - - spore-snail
+      - battle
+      - release
+      - monster.spore-snail.release
+      - main
+      - release.down_left
+      - null
+      - '192'
+      - '1'
+      - null
     - - spore-snail
       - field
       - idle
@@ -47,6 +115,162 @@ sprite_clip_frames:
     - frame_id
     - duration_ms
   rows:
+    - - monster.spore-snail.attack
+      - main
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.spore-snail.attack
+      - main
+      - attack.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.spore-snail.attack
+      - main
+      - attack.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.spore-snail.attack
+      - main
+      - attack.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.spore-snail.attack
+      - main
+      - attack.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.spore-snail.attack
+      - main
+      - attack.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.spore-snail.attack
+      - main
+      - attack.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.spore-snail.attack
+      - main
+      - attack.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.spore-snail.hide
+      - main
+      - hide.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.spore-snail.hide
+      - main
+      - hide.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.spore-snail.hide
+      - main
+      - hide.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.spore-snail.hide
+      - main
+      - hide.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.spore-snail.hide
+      - main
+      - hide.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.spore-snail.hide
+      - main
+      - hide.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.spore-snail.hide
+      - main
+      - hide.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.spore-snail.hide
+      - main
+      - hide.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.spore-snail.hide
+      - main
+      - hide.down_left
+      - 8
+      - frame.8
+      - 167
+    - - monster.spore-snail.hide
+      - main
+      - hide.down_left
+      - 9
+      - frame.9
+      - 167
+    - - monster.spore-snail.hurt
+      - main
+      - hurt.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.spore-snail.hurt
+      - main
+      - hurt.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.spore-snail.hurt
+      - main
+      - hurt.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.spore-snail.hurt
+      - main
+      - hurt.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.spore-snail.hurt
+      - main
+      - hurt.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.spore-snail.hurt
+      - main
+      - hurt.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.spore-snail.hurt
+      - main
+      - hurt.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.spore-snail.hurt
+      - main
+      - hurt.down_left
+      - 7
+      - frame.7
+      - 166
     - - monster.spore-snail.idle
       - main
       - idle.down_left
@@ -131,6 +355,66 @@ sprite_clip_frames:
       - 13
       - frame.13
       - 166
+    - - monster.spore-snail.release
+      - main
+      - release.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.spore-snail.release
+      - main
+      - release.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.spore-snail.release
+      - main
+      - release.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.spore-snail.release
+      - main
+      - release.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.spore-snail.release
+      - main
+      - release.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.spore-snail.release
+      - main
+      - release.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.spore-snail.release
+      - main
+      - release.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.spore-snail.release
+      - main
+      - release.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.spore-snail.release
+      - main
+      - release.down_left
+      - 8
+      - frame.8
+      - 167
+    - - monster.spore-snail.release
+      - main
+      - release.down_left
+      - 9
+      - frame.9
+      - 167
 sprite_clips:
   columns:
     - animation_id
@@ -142,6 +426,30 @@ sprite_clips:
     - loop
     - next_clip_id
   rows:
+    - - monster.spore-snail.attack
+      - main
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
+    - - monster.spore-snail.hide
+      - main
+      - hide.down_left
+      - 0
+      - hide
+      - down_left
+      - false
+      - null
+    - - monster.spore-snail.hurt
+      - main
+      - hurt.down_left
+      - 0
+      - hurt
+      - down_left
+      - false
+      - null
     - - monster.spore-snail.idle
       - main
       - idle.down_left
@@ -149,6 +457,14 @@ sprite_clips:
       - idle
       - down_left
       - true
+      - null
+    - - monster.spore-snail.release
+      - main
+      - release.down_left
+      - 0
+      - release
+      - down_left
+      - false
       - null
 sprite_frames:
   columns:
@@ -163,6 +479,266 @@ sprite_frames:
     - anchor_x
     - anchor_y
   rows:
+    - - monster.spore-snail.attack
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 334
+      - 256
+      - '182'
+      - '234'
+    - - monster.spore-snail.attack
+      - main
+      - frame.1
+      - 1
+      - 334
+      - 0
+      - 334
+      - 256
+      - '182'
+      - '234'
+    - - monster.spore-snail.attack
+      - main
+      - frame.2
+      - 2
+      - 668
+      - 0
+      - 334
+      - 256
+      - '182'
+      - '234'
+    - - monster.spore-snail.attack
+      - main
+      - frame.3
+      - 3
+      - 1002
+      - 0
+      - 334
+      - 256
+      - '182'
+      - '234'
+    - - monster.spore-snail.attack
+      - main
+      - frame.4
+      - 4
+      - 0
+      - 256
+      - 334
+      - 256
+      - '182'
+      - '234'
+    - - monster.spore-snail.attack
+      - main
+      - frame.5
+      - 5
+      - 334
+      - 256
+      - 334
+      - 256
+      - '182'
+      - '234'
+    - - monster.spore-snail.attack
+      - main
+      - frame.6
+      - 6
+      - 668
+      - 256
+      - 334
+      - 256
+      - '182'
+      - '234'
+    - - monster.spore-snail.attack
+      - main
+      - frame.7
+      - 7
+      - 1002
+      - 256
+      - 334
+      - 256
+      - '182'
+      - '234'
+    - - monster.spore-snail.hide
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 300
+      - 256
+      - '150'
+      - '236'
+    - - monster.spore-snail.hide
+      - main
+      - frame.1
+      - 1
+      - 300
+      - 0
+      - 300
+      - 256
+      - '150'
+      - '236'
+    - - monster.spore-snail.hide
+      - main
+      - frame.2
+      - 2
+      - 600
+      - 0
+      - 300
+      - 256
+      - '150'
+      - '236'
+    - - monster.spore-snail.hide
+      - main
+      - frame.3
+      - 3
+      - 900
+      - 0
+      - 300
+      - 256
+      - '150'
+      - '236'
+    - - monster.spore-snail.hide
+      - main
+      - frame.4
+      - 4
+      - 1200
+      - 0
+      - 300
+      - 256
+      - '150'
+      - '236'
+    - - monster.spore-snail.hide
+      - main
+      - frame.5
+      - 5
+      - 0
+      - 256
+      - 300
+      - 256
+      - '150'
+      - '236'
+    - - monster.spore-snail.hide
+      - main
+      - frame.6
+      - 6
+      - 300
+      - 256
+      - 300
+      - 256
+      - '150'
+      - '236'
+    - - monster.spore-snail.hide
+      - main
+      - frame.7
+      - 7
+      - 600
+      - 256
+      - 300
+      - 256
+      - '150'
+      - '236'
+    - - monster.spore-snail.hide
+      - main
+      - frame.8
+      - 8
+      - 900
+      - 256
+      - 300
+      - 256
+      - '150'
+      - '236'
+    - - monster.spore-snail.hide
+      - main
+      - frame.9
+      - 9
+      - 1200
+      - 256
+      - 300
+      - 256
+      - '150'
+      - '236'
+    - - monster.spore-snail.hurt
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 301
+      - 256
+      - '150'
+      - '235'
+    - - monster.spore-snail.hurt
+      - main
+      - frame.1
+      - 1
+      - 301
+      - 0
+      - 301
+      - 256
+      - '150'
+      - '235'
+    - - monster.spore-snail.hurt
+      - main
+      - frame.2
+      - 2
+      - 602
+      - 0
+      - 301
+      - 256
+      - '150'
+      - '235'
+    - - monster.spore-snail.hurt
+      - main
+      - frame.3
+      - 3
+      - 903
+      - 0
+      - 301
+      - 256
+      - '150'
+      - '235'
+    - - monster.spore-snail.hurt
+      - main
+      - frame.4
+      - 4
+      - 0
+      - 256
+      - 301
+      - 256
+      - '150'
+      - '235'
+    - - monster.spore-snail.hurt
+      - main
+      - frame.5
+      - 5
+      - 301
+      - 256
+      - 301
+      - 256
+      - '150'
+      - '235'
+    - - monster.spore-snail.hurt
+      - main
+      - frame.6
+      - 6
+      - 602
+      - 256
+      - 301
+      - 256
+      - '150'
+      - '235'
+    - - monster.spore-snail.hurt
+      - main
+      - frame.7
+      - 7
+      - 903
+      - 256
+      - 301
+      - 256
+      - '150'
+      - '235'
     - - monster.spore-snail.idle
       - main
       - frame.0
@@ -303,6 +879,106 @@ sprite_frames:
       - 256
       - '158'
       - '254'
+    - - monster.spore-snail.release
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 402
+      - 256
+      - '201'
+      - '252'
+    - - monster.spore-snail.release
+      - main
+      - frame.1
+      - 1
+      - 402
+      - 0
+      - 402
+      - 256
+      - '201'
+      - '252'
+    - - monster.spore-snail.release
+      - main
+      - frame.2
+      - 2
+      - 804
+      - 0
+      - 402
+      - 256
+      - '201'
+      - '252'
+    - - monster.spore-snail.release
+      - main
+      - frame.3
+      - 3
+      - 1206
+      - 0
+      - 402
+      - 256
+      - '201'
+      - '252'
+    - - monster.spore-snail.release
+      - main
+      - frame.4
+      - 4
+      - 1608
+      - 0
+      - 402
+      - 256
+      - '201'
+      - '252'
+    - - monster.spore-snail.release
+      - main
+      - frame.5
+      - 5
+      - 0
+      - 256
+      - 402
+      - 256
+      - '201'
+      - '252'
+    - - monster.spore-snail.release
+      - main
+      - frame.6
+      - 6
+      - 402
+      - 256
+      - 402
+      - 256
+      - '201'
+      - '252'
+    - - monster.spore-snail.release
+      - main
+      - frame.7
+      - 7
+      - 804
+      - 256
+      - 402
+      - 256
+      - '201'
+      - '252'
+    - - monster.spore-snail.release
+      - main
+      - frame.8
+      - 8
+      - 1206
+      - 256
+      - 402
+      - 256
+      - '201'
+      - '252'
+    - - monster.spore-snail.release
+      - main
+      - frame.9
+      - 9
+      - 1608
+      - 256
+      - 402
+      - 256
+      - '201'
+      - '252'
 sprite_markers:
   columns:
     - animation_id
@@ -340,6 +1016,42 @@ sprite_sheet_versions:
     - fps
     - has_markers
   rows:
+    - - monster.spore-snail.attack
+      - main
+      - sprite.monster.spore-snail.attack.main.image
+      - main
+      - assets/sprites/monsters/registered/spore-snail/attack-main/sheet.animation.json
+      - confirmedRevision: r1
+        mirroredFrames: false
+        source: palette-2026-12-27_14-44-52-4f10b1e1
+      - edcc552460e2a7b08a80d26f75f4b1a83b12e976034b08e0e54448a7e2527a31
+      - b2e3dfca414877bf421d5f2511e8769669df41bae9ec99a43a97c07b9ad067f6
+      - 6
+      - false
+    - - monster.spore-snail.hide
+      - main
+      - sprite.monster.spore-snail.hide.main.image
+      - main
+      - assets/sprites/monsters/registered/spore-snail/hide-main/sheet.animation.json
+      - confirmedRevision: r1
+        mirroredFrames: false
+        source: palette-2026-12-27_14-44-24-324790c3
+      - 8e176ba1d96d0cb66a9376f4bb7001090efebb5c04fe401c3b44f2f4d579061c
+      - 6944812d3b707359d942adadba596386cf91deba35e4e73c7c74dc3fc97f343a
+      - 6
+      - false
+    - - monster.spore-snail.hurt
+      - main
+      - sprite.monster.spore-snail.hurt.main.image
+      - main
+      - assets/sprites/monsters/registered/spore-snail/hurt-main/sheet.animation.json
+      - confirmedRevision: r1
+        mirroredFrames: false
+        source: palette-2026-12-27_14-44-49-d8efe233
+      - a36f401b93c644da095bf32e4914bd8b22448d9470b640ee4002aed794f96059
+      - 9147e150c69371cf6681e35d1bf2b8bf35d00d8b98f2d5c0094ab23719ef08ae
+      - 6
+      - false
     - - monster.spore-snail.idle
       - main
       - sprite.monster.spore-snail.idle.main.image
@@ -352,7 +1064,55 @@ sprite_sheet_versions:
       - e48388777a120a933dd0d490deb7b01d3058b128a3de05b87c9005e36fa00a06
       - 6
       - false
+    - - monster.spore-snail.release
+      - main
+      - sprite.monster.spore-snail.release.main.image
+      - main
+      - assets/sprites/monsters/registered/spore-snail/release-main/sheet.animation.json
+      - confirmedRevision: r1
+        mirroredFrames: false
+        source: palette-2026-12-27_14-44-28-8e361d39
+      - 57a16795f98a4bfda1d2068903542cbaeb56b79dd8d3a1f16b89271363c082e8
+      - b2e4a2ec22a677589bbd2fbac043ac765dd4bd44df229d613c68822306d7e455
+      - 6
+      - false
 registrations:
+- managementId: sprite.monster.spore-snail.attack.main.animation
+  sheet:
+  - monster.spore-snail.attack
+  - main
+  source:
+    repository: palette-2026-12-27_14-44-52-4f10b1e1
+  version: main
+- image: original
+  managementId: sprite.monster.spore-snail.attack.main.image
+  source:
+    repository: palette-2026-12-27_14-44-52-4f10b1e1
+  version: main
+- managementId: sprite.monster.spore-snail.hide.main.animation
+  sheet:
+  - monster.spore-snail.hide
+  - main
+  source:
+    repository: palette-2026-12-27_14-44-24-324790c3
+  version: main
+- image: original
+  managementId: sprite.monster.spore-snail.hide.main.image
+  source:
+    repository: palette-2026-12-27_14-44-24-324790c3
+  version: main
+- managementId: sprite.monster.spore-snail.hurt.main.animation
+  sheet:
+  - monster.spore-snail.hurt
+  - main
+  source:
+    repository: palette-2026-12-27_14-44-49-d8efe233
+  version: main
+- image: original
+  managementId: sprite.monster.spore-snail.hurt.main.image
+  source:
+    repository: palette-2026-12-27_14-44-49-d8efe233
+  version: main
 - managementId: sprite.monster.spore-snail.idle.main.animation
   sheet:
   - monster.spore-snail.idle
@@ -364,4 +1124,16 @@ registrations:
   managementId: sprite.monster.spore-snail.idle.main.image
   source:
     repository: palette-2026-12-27_14-28-01-22a5f8ad
+  version: main
+- managementId: sprite.monster.spore-snail.release.main.animation
+  sheet:
+  - monster.spore-snail.release
+  - main
+  source:
+    repository: palette-2026-12-27_14-44-28-8e361d39
+  version: main
+- image: original
+  managementId: sprite.monster.spore-snail.release.main.image
+  source:
+    repository: palette-2026-12-27_14-44-28-8e361d39
   version: main
