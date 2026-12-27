@@ -1,0 +1,303 @@
+image_versions:
+  columns:
+    - image_id
+    - image_version
+    - source_path
+    - image_sha256
+    - image_width
+    - image_height
+    - published_path
+  rows:
+    - - sprite.monster.apple-mimic.idle.main.image
+      - main
+      - assets/sprites/monsters/registered/apple-mimic/idle-main/sheet.png
+      - f321047eb2448b57d174fba2a8f9f0b24f26403071da6a6473a46de293bce6c6
+      - 600
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/apple-mimic/idle-main/sheet.png
+sprite_action_bindings:
+  columns:
+    - profile_id
+    - context
+    - action
+    - animation_id
+    - sheet_version
+    - clip_id
+    - playback_fps
+    - body_height
+    - scale_ratio
+    - fixed_frame_index
+  rows:
+    - - apple-mimic
+      - field
+      - idle
+      - monster.apple-mimic.idle
+      - main
+      - idle.down_left
+      - 6
+      - '96'
+      - '1'
+      - null
+sprite_clip_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - frame_id
+    - duration_ms
+  rows:
+    - - monster.apple-mimic.idle
+      - main
+      - idle.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.apple-mimic.idle
+      - main
+      - idle.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.apple-mimic.idle
+      - main
+      - idle.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.apple-mimic.idle
+      - main
+      - idle.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.apple-mimic.idle
+      - main
+      - idle.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.apple-mimic.idle
+      - main
+      - idle.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.apple-mimic.idle
+      - main
+      - idle.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.apple-mimic.idle
+      - main
+      - idle.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.apple-mimic.idle
+      - main
+      - idle.down_left
+      - 8
+      - frame.8
+      - 167
+    - - monster.apple-mimic.idle
+      - main
+      - idle.down_left
+      - 9
+      - frame.9
+      - 167
+sprite_clips:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - clip_order
+    - action
+    - direction
+    - loop
+    - next_clip_id
+  rows:
+    - - monster.apple-mimic.idle
+      - main
+      - idle.down_left
+      - 0
+      - idle
+      - down_left
+      - true
+      - null
+sprite_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - frame_id
+    - frame_order
+    - rect_x
+    - rect_y
+    - width
+    - height
+    - anchor_x
+    - anchor_y
+  rows:
+    - - monster.apple-mimic.idle
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 120
+      - 128
+      - '49'
+      - '126'
+    - - monster.apple-mimic.idle
+      - main
+      - frame.1
+      - 1
+      - 120
+      - 0
+      - 120
+      - 128
+      - '49'
+      - '126'
+    - - monster.apple-mimic.idle
+      - main
+      - frame.2
+      - 2
+      - 240
+      - 0
+      - 120
+      - 128
+      - '49'
+      - '126'
+    - - monster.apple-mimic.idle
+      - main
+      - frame.3
+      - 3
+      - 360
+      - 0
+      - 120
+      - 128
+      - '49'
+      - '126'
+    - - monster.apple-mimic.idle
+      - main
+      - frame.4
+      - 4
+      - 480
+      - 0
+      - 120
+      - 128
+      - '49'
+      - '126'
+    - - monster.apple-mimic.idle
+      - main
+      - frame.5
+      - 5
+      - 0
+      - 128
+      - 120
+      - 128
+      - '49'
+      - '126'
+    - - monster.apple-mimic.idle
+      - main
+      - frame.6
+      - 6
+      - 120
+      - 128
+      - 120
+      - 128
+      - '49'
+      - '126'
+    - - monster.apple-mimic.idle
+      - main
+      - frame.7
+      - 7
+      - 240
+      - 128
+      - 120
+      - 128
+      - '49'
+      - '126'
+    - - monster.apple-mimic.idle
+      - main
+      - frame.8
+      - 8
+      - 360
+      - 128
+      - 120
+      - 128
+      - '49'
+      - '126'
+    - - monster.apple-mimic.idle
+      - main
+      - frame.9
+      - 9
+      - 480
+      - 128
+      - 120
+      - 128
+      - '49'
+      - '126'
+sprite_markers:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - marker_type
+    - marker_order
+  rows: []
+sprite_profiles:
+  columns:
+    - profile_id
+    - actor_kind
+    - display_name
+    - artwork_direction
+    - retired
+    - height_percent
+  rows:
+    - - apple-mimic
+      - monster
+      - apple-mimic
+      - down_left
+      - false
+      - null
+sprite_sheet_versions:
+  columns:
+    - animation_id
+    - sheet_version
+    - image_id
+    - image_version
+    - metadata_path
+    - source_metadata
+    - metadata_sha256
+    - source_sha256
+    - fps
+    - has_markers
+  rows:
+    - - monster.apple-mimic.idle
+      - main
+      - sprite.monster.apple-mimic.idle.main.image
+      - main
+      - assets/sprites/monsters/registered/apple-mimic/idle-main/sheet.animation.json
+      - confirmedRevision: r1
+        mirroredFrames: false
+        source: palette-2026-12-27_16-03-54-33472cdc
+      - 70084485a25dfa439fce1b5c71f6178dccc7056353067234dabaf8a5d4aeb137
+      - a86d40beb3a8f4cc47e0c108b721d600cf16b8a952bf39bd6131e814635faad0
+      - 6
+      - false
+registrations:
+- managementId: sprite.monster.apple-mimic.idle.main.animation
+  sheet:
+  - monster.apple-mimic.idle
+  - main
+  source:
+    repository: palette-2026-12-27_16-03-54-33472cdc
+  version: main
+- image: original
+  managementId: sprite.monster.apple-mimic.idle.main.image
+  source:
+    repository: palette-2026-12-27_16-03-54-33472cdc
+  version: main
