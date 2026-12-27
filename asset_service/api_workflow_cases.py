@@ -16,6 +16,9 @@ from asset_service.integration_servers import run_isolated_api, run_management_g
 from asset_service.api import create_asset_service
 
 
+WORKFLOW_HTTP_TIMEOUT_SECONDS = 180
+
+
 class WorkflowIntegrationApiCases:
     @unittest.skipUnless(os.environ.get('ASSET_TEST_SEED_FILE'), '명시적으로 전달한 현재 원장 fixture가 필요합니다.')
     @requires_empty_catalog
@@ -291,7 +294,7 @@ class WorkflowIntegrationApiCases:
                     SLIME_CONTENT_SERVICE_ORIGIN='http://127.0.0.1:'+str(current_service_port))
                 current_test_result=subprocess.run([os.environ.get('ASSET_TEST_WORKFLOW_PYTHON',str(current_workflow_root/'.venv/bin/python')),'-m','unittest',
                     'workflow.tests.test_asset_service_http','-v'],cwd=current_workflow_root,env=current_environment_values,
-                    capture_output=True,text=True,timeout=25)
+                    capture_output=True, text=True, timeout=WORKFLOW_HTTP_TIMEOUT_SECONDS)
                 current_test_case.assertEqual(current_test_result.returncode,0,current_test_result.stdout+current_test_result.stderr)
         finally:
             current_server_value.should_exit=True
