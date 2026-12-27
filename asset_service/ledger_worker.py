@@ -24,6 +24,7 @@ from database.migrate import ASSET_LOCAL_STAGE, ASSET_STAGE_VARIABLE
 
 LEDGER_THREAD_NAME = 'asset-table-ledger'
 LEDGER_LISTEN_QUERY = 'LISTEN asset_ledger_changed'
+LEDGER_FAILURE_QUERY = 'UPDATE content.ledger_sync_state SET last_error=%s WHERE singleton'
 LEDGER_NOTIFICATION_SECONDS = 0.25
 LEDGER_RETRY_SECONDS = 2
 LEDGER_HEALTH_SECONDS = 5
@@ -77,26 +78,32 @@ class TableLedgerWorker:
         with protect_ledger_synchronization():
             current_worker_instance.stop_requested.set()
             current_worker_instance.worker_thread.join()
-            # dev에서는 마지막 시트 접수까지 포함해 종료 시 한 번만 부분 발행한다.
-            is_development_shutdown = dev_ledger_enabled()
-            current_publication_result = current_worker_instance.synchronize(
-                dev_shutdown=is_development_shutdown
-            )
-            if (
-                is_development_shutdown
-                and isinstance(current_publication_result, dict)
-                and current_publication_result.get(EXCLUDED_FILES_FIELD)
-            ):
-                logging.warning(
-                    'dev 종료 · 충돌 원장 제외 · %s · 나머지 저장 완료. 제외한 DB 변경은 발행 대기로 유지합니다.',
-                    ', '.join(current_publication_result[EXCLUDED_FILES_FIELD]),
-                )
+            excluded_ledger_files = current_worker_instance.publish_shutdown_changes()
+            if excluded_ledger_files:
                 return
-            with current_worker_instance.connection_factory() as current_database_connection:
-                current_ledger_status = read_table_ledger_status(current_database_connection)
-            if current_ledger_status[LEDGER_PENDING_COUNT_FIELD]:
-                raise RuntimeError('종료 시 원장 발행 대기 작업이 남았습니다.')
+            current_worker_instance.verify_shutdown_queue()
         print('종료 전 원장 동기화를 완료했습니다.', flush=True)
+
+    def publish_shutdown_changes(self) -> list[str]:
+        """마지막 시트까지 동기화하고 개발 환경에서 충돌로 제외된 파일만 반환한다."""
+        is_development_shutdown = dev_ledger_enabled()
+        current_publication_result = self.synchronize(dev_shutdown=is_development_shutdown)
+        if not is_development_shutdown or not isinstance(current_publication_result, dict):
+            return []
+        excluded_ledger_files = current_publication_result.get(EXCLUDED_FILES_FIELD) or []
+        if excluded_ledger_files:
+            logging.warning(
+                'dev 종료 · 충돌 원장 제외 · %s · 나머지 저장 완료. 제외한 DB 변경은 발행 대기로 유지합니다.',
+                ', '.join(excluded_ledger_files),
+            )
+        return excluded_ledger_files
+
+    def verify_shutdown_queue(self) -> None:
+        """부분 발행으로 남긴 변경이 없을 때만 새 연결로 최종 대기 건수를 확인한다."""
+        with self.connection_factory() as current_database_connection:
+            current_ledger_status = read_table_ledger_status(current_database_connection)
+        if current_ledger_status[LEDGER_PENDING_COUNT_FIELD]:
+            raise RuntimeError('종료 시 원장 발행 대기 작업이 남았습니다.')
 
     def synchronize(self, *, dev_shutdown: bool = False) -> bool | PartialLedgerPublication:
         """등록 잠금을 유지하되 시트 접수는 먼저 커밋한다. 발행 실패 시 다음 주기에 DB 변경을 재발행한다."""
@@ -157,7 +164,7 @@ class TableLedgerWorker:
         try:
             with self.connection_factory() as failure_reporting_connection:
                 failure_reporting_connection.execute(
-                    'UPDATE content.ledger_sync_state SET last_error=%s WHERE singleton',
+                    LEDGER_FAILURE_QUERY,
                     (type(export_error).__name__,),
                 )
         except Exception:

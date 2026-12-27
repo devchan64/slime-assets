@@ -95,6 +95,52 @@ class LedgerShutdownTests(unittest.TestCase):
         worker.worker_thread.join.assert_called_once()
         self.assertEqual(events, ['consume', 'export'])
 
+    def test_empty_exclusion_list_still_checks_pending_transactions_after_join(self):
+        shutdown_event_order = []
+
+        @contextmanager
+        def open_status_connection():
+            shutdown_event_order.append('status')
+            yield object()
+
+        current_ledger_worker = TableLedgerWorker(open_status_connection, self.root)
+        current_ledger_worker.worker_thread = Mock()
+        current_ledger_worker.worker_thread.join.side_effect = lambda: shutdown_event_order.append('joined')
+
+        def publish_final_changes(*, dev_shutdown):
+            self.assertTrue(dev_shutdown)
+            self.assertTrue(current_ledger_worker.stop_requested.is_set())
+            shutdown_event_order.append('published')
+            return {'excluded': [], 'pending': []}
+
+        with (
+            patch('asset_service.ledger_worker.dev_ledger_enabled', return_value=True),
+            patch.object(current_ledger_worker, 'synchronize', publish_final_changes),
+            patch('asset_service.ledger_worker.read_table_ledger_status', return_value={'pending_transactions': 1}),
+            self.assertRaisesRegex(RuntimeError, '대기'),
+        ):
+            current_ledger_worker.__exit__(None, None, None)
+        self.assertEqual(shutdown_event_order, ['joined', 'published', 'status'])
+
+    def test_failed_status_report_does_not_cancel_publication_retry(self):
+        current_ledger_worker = TableLedgerWorker(Mock(side_effect=OSError()), self.root)
+        current_listen_attempts = []
+
+        def listen_until_retry():
+            current_listen_attempts.append('listen')
+            if len(current_listen_attempts) == 1:
+                raise ValueError('invalid input')
+            current_ledger_worker.stop_requested.set()
+
+        with (
+            patch.object(current_ledger_worker, 'listen_for_ledger_changes', listen_until_retry),
+            patch.object(current_ledger_worker.stop_requested, 'wait') as retry_wait_call,
+            self.assertLogs(level='ERROR'),
+        ):
+            current_ledger_worker.process_ledger_changes()
+        retry_wait_call.assert_called_once()
+        self.assertEqual(current_listen_attempts, ['listen', 'listen'])
+
     def test_shutdown_reports_pending_transaction(self):
         @contextmanager
         def open_test_connection():
