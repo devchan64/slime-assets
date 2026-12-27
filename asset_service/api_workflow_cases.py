@@ -333,7 +333,7 @@ class WorkflowIntegrationApiCases:
                 current_environment_values=os.environ.copy()
                 current_environment_values.update(ASSET_HTTP_LEGACY_TEST='1',SLIME_CONTENT_SERVICE_ORIGIN='http://127.0.0.1:'+str(current_service_port))
                 current_workflow_python=os.environ.get('ASSET_TEST_WORKFLOW_PYTHON',str(current_workflow_root/'.venv/bin/python'))
-                current_test_result=subprocess.run([current_workflow_python,'-m','unittest','workflow.tests.test_asset_service_http.LegacyAssetServiceHttpTests','-v'],cwd=current_workflow_root,env=current_environment_values,capture_output=True,text=True,timeout=25)
+                current_test_result=subprocess.run([current_workflow_python,'-m','unittest','workflow.tests.test_asset_service_http.LegacyAssetServiceHttpTests','-v'],cwd=current_workflow_root,env=current_environment_values,capture_output=True,text=True,timeout=WORKFLOW_HTTP_TIMEOUT_SECONDS)
                 current_test_case.assertEqual(current_test_result.returncode,0,current_test_result.stdout+current_test_result.stderr)
                 from concurrent.futures import ThreadPoolExecutor, TimeoutError
                 from threading import Event
