@@ -3,15 +3,22 @@ map_id: broken-quarry-battle
 title: 무너진 돌벽 너머
 status: main
 source:
-  repository: slime-assets
-  generator: Sound
-  revision: r1
-  review_file: broken-quarry-battle-r1.mp3
-  duration_seconds: 72
+  repository: slime-workflow
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-27_20-23-58-6bdbc258
+  attempt: 7a6473d67f614667b656a6efe0c45bdc
+  duration_seconds: 110.376
+  revision: r5
+settings:
+  seed: 4205
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: true
+  separate_mr: true
+termination_reason: audio_end_token
 tracks:
   instrumental:
     file: broken-quarry-battle-instrumental-main.mp3
     management_id: audio.bgm.broken-quarry-battle.instrumental.mp3
-    version: v1
-    sha256: c33d73c3339c1134befc2176fd2d4361c22737f799f9fc847edc87e9d4bca459
-    title: 무너진 돌벽 너머
+    version: v2
+    sha256: ba0739f2e6913756e788f12e0639e092db71f12e6d9bbbd9380ca6c39b6e31cb
