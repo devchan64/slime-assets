@@ -1,0 +1,802 @@
+image_versions:
+  columns:
+    - image_id
+    - image_version
+    - source_path
+    - image_sha256
+    - image_width
+    - image_height
+    - published_path
+  rows:
+    - - sprite.monster.cactus-golem.attack.main.image
+      - main
+      - assets/sprites/monsters/registered/cactus-golem/attack-main/sheet.png
+      - d324420e11324b9965a337e54cff9cd1165244fdc7e4afe2f54cd680e9dccfde
+      - 1280
+      - 512
+      - /registered-assets/assets/sprites/monsters/registered/cactus-golem/attack-main/sheet.png
+    - - sprite.monster.cactus-golem.hurt.main.image
+      - main
+      - assets/sprites/monsters/registered/cactus-golem/hurt-main/sheet.png
+      - 86e3a3c11eab97a7cdf873e2ad331afcaa7784a88f5cddc6f72bb99c16fca184
+      - 1280
+      - 512
+      - /registered-assets/assets/sprites/monsters/registered/cactus-golem/hurt-main/sheet.png
+    - - sprite.monster.cactus-golem.idle.main.image
+      - main
+      - assets/sprites/monsters/registered/cactus-golem/idle-main/sheet.png
+      - 684f10f1c71b1cc9c869c87f4fb392f2f8e605579af8e2c9857b5d13fadf7859
+      - 2880
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/cactus-golem/idle-main/sheet.png
+    - - sprite.monster.cactus-golem.ready.main.image
+      - main
+      - assets/sprites/monsters/registered/cactus-golem/ready-main/sheet.png
+      - 95461cb25b83f915d3887a1f5b610e599d9d7fae30ad9c175c82a4baca3a27b3
+      - 2240
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/cactus-golem/ready-main/sheet.png
+sprite_action_bindings:
+  columns:
+    - profile_id
+    - context
+    - action
+    - animation_id
+    - sheet_version
+    - clip_id
+    - playback_fps
+    - body_height
+    - scale_ratio
+    - fixed_frame_index
+  rows:
+    - - cactus-golem
+      - battle
+      - attack
+      - monster.cactus-golem.attack
+      - main
+      - attack.down_left
+      - null
+      - '192'
+      - '1'
+      - null
+    - - cactus-golem
+      - battle
+      - hurt
+      - monster.cactus-golem.hurt
+      - main
+      - hurt.down_left
+      - null
+      - '192'
+      - '1'
+      - null
+    - - cactus-golem
+      - battle
+      - ready
+      - monster.cactus-golem.ready
+      - main
+      - ready.down_left
+      - null
+      - '192'
+      - '1'
+      - null
+    - - cactus-golem
+      - field
+      - idle
+      - monster.cactus-golem.idle
+      - main
+      - idle.down_left
+      - 6
+      - '192'
+      - '1'
+      - null
+sprite_clip_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - frame_id
+    - duration_ms
+  rows:
+    - - monster.cactus-golem.attack
+      - main
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.cactus-golem.attack
+      - main
+      - attack.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.cactus-golem.attack
+      - main
+      - attack.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.cactus-golem.attack
+      - main
+      - attack.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.cactus-golem.attack
+      - main
+      - attack.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.cactus-golem.attack
+      - main
+      - attack.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.cactus-golem.attack
+      - main
+      - attack.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.cactus-golem.attack
+      - main
+      - attack.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.cactus-golem.hurt
+      - main
+      - hurt.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.cactus-golem.hurt
+      - main
+      - hurt.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.cactus-golem.hurt
+      - main
+      - hurt.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.cactus-golem.hurt
+      - main
+      - hurt.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.cactus-golem.hurt
+      - main
+      - hurt.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.cactus-golem.hurt
+      - main
+      - hurt.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.cactus-golem.hurt
+      - main
+      - hurt.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.cactus-golem.hurt
+      - main
+      - hurt.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.cactus-golem.idle
+      - main
+      - idle.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.cactus-golem.idle
+      - main
+      - idle.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.cactus-golem.idle
+      - main
+      - idle.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.cactus-golem.idle
+      - main
+      - idle.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.cactus-golem.idle
+      - main
+      - idle.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.cactus-golem.idle
+      - main
+      - idle.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.cactus-golem.idle
+      - main
+      - idle.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.cactus-golem.idle
+      - main
+      - idle.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.cactus-golem.idle
+      - main
+      - idle.down_left
+      - 8
+      - frame.8
+      - 167
+    - - monster.cactus-golem.ready
+      - main
+      - ready.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.cactus-golem.ready
+      - main
+      - ready.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.cactus-golem.ready
+      - main
+      - ready.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.cactus-golem.ready
+      - main
+      - ready.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.cactus-golem.ready
+      - main
+      - ready.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.cactus-golem.ready
+      - main
+      - ready.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.cactus-golem.ready
+      - main
+      - ready.down_left
+      - 6
+      - frame.6
+      - 167
+sprite_clips:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - clip_order
+    - action
+    - direction
+    - loop
+    - next_clip_id
+  rows:
+    - - monster.cactus-golem.attack
+      - main
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
+    - - monster.cactus-golem.hurt
+      - main
+      - hurt.down_left
+      - 0
+      - hurt
+      - down_left
+      - false
+      - null
+    - - monster.cactus-golem.idle
+      - main
+      - idle.down_left
+      - 0
+      - idle
+      - down_left
+      - true
+      - null
+    - - monster.cactus-golem.ready
+      - main
+      - ready.down_left
+      - 0
+      - ready
+      - down_left
+      - true
+      - null
+sprite_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - frame_id
+    - frame_order
+    - rect_x
+    - rect_y
+    - width
+    - height
+    - anchor_x
+    - anchor_y
+  rows:
+    - - monster.cactus-golem.attack
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 320
+      - 256
+      - '186'
+      - '254'
+    - - monster.cactus-golem.attack
+      - main
+      - frame.1
+      - 1
+      - 320
+      - 0
+      - 320
+      - 256
+      - '186'
+      - '254'
+    - - monster.cactus-golem.attack
+      - main
+      - frame.2
+      - 2
+      - 640
+      - 0
+      - 320
+      - 256
+      - '186'
+      - '254'
+    - - monster.cactus-golem.attack
+      - main
+      - frame.3
+      - 3
+      - 960
+      - 0
+      - 320
+      - 256
+      - '186'
+      - '254'
+    - - monster.cactus-golem.attack
+      - main
+      - frame.4
+      - 4
+      - 0
+      - 256
+      - 320
+      - 256
+      - '186'
+      - '254'
+    - - monster.cactus-golem.attack
+      - main
+      - frame.5
+      - 5
+      - 320
+      - 256
+      - 320
+      - 256
+      - '186'
+      - '254'
+    - - monster.cactus-golem.attack
+      - main
+      - frame.6
+      - 6
+      - 640
+      - 256
+      - 320
+      - 256
+      - '186'
+      - '254'
+    - - monster.cactus-golem.attack
+      - main
+      - frame.7
+      - 7
+      - 960
+      - 256
+      - 320
+      - 256
+      - '186'
+      - '254'
+    - - monster.cactus-golem.hurt
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 320
+      - 256
+      - '157'
+      - '254'
+    - - monster.cactus-golem.hurt
+      - main
+      - frame.1
+      - 1
+      - 320
+      - 0
+      - 320
+      - 256
+      - '157'
+      - '254'
+    - - monster.cactus-golem.hurt
+      - main
+      - frame.2
+      - 2
+      - 640
+      - 0
+      - 320
+      - 256
+      - '157'
+      - '254'
+    - - monster.cactus-golem.hurt
+      - main
+      - frame.3
+      - 3
+      - 960
+      - 0
+      - 320
+      - 256
+      - '157'
+      - '254'
+    - - monster.cactus-golem.hurt
+      - main
+      - frame.4
+      - 4
+      - 0
+      - 256
+      - 320
+      - 256
+      - '157'
+      - '254'
+    - - monster.cactus-golem.hurt
+      - main
+      - frame.5
+      - 5
+      - 320
+      - 256
+      - 320
+      - 256
+      - '157'
+      - '254'
+    - - monster.cactus-golem.hurt
+      - main
+      - frame.6
+      - 6
+      - 640
+      - 256
+      - 320
+      - 256
+      - '157'
+      - '254'
+    - - monster.cactus-golem.hurt
+      - main
+      - frame.7
+      - 7
+      - 960
+      - 256
+      - 320
+      - 256
+      - '157'
+      - '254'
+    - - monster.cactus-golem.idle
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 320
+      - 256
+      - '159'
+      - '254'
+    - - monster.cactus-golem.idle
+      - main
+      - frame.1
+      - 1
+      - 320
+      - 0
+      - 320
+      - 256
+      - '159'
+      - '254'
+    - - monster.cactus-golem.idle
+      - main
+      - frame.2
+      - 2
+      - 640
+      - 0
+      - 320
+      - 256
+      - '159'
+      - '254'
+    - - monster.cactus-golem.idle
+      - main
+      - frame.3
+      - 3
+      - 960
+      - 0
+      - 320
+      - 256
+      - '159'
+      - '254'
+    - - monster.cactus-golem.idle
+      - main
+      - frame.4
+      - 4
+      - 1280
+      - 0
+      - 320
+      - 256
+      - '159'
+      - '254'
+    - - monster.cactus-golem.idle
+      - main
+      - frame.5
+      - 5
+      - 1600
+      - 0
+      - 320
+      - 256
+      - '159'
+      - '254'
+    - - monster.cactus-golem.idle
+      - main
+      - frame.6
+      - 6
+      - 1920
+      - 0
+      - 320
+      - 256
+      - '159'
+      - '254'
+    - - monster.cactus-golem.idle
+      - main
+      - frame.7
+      - 7
+      - 2240
+      - 0
+      - 320
+      - 256
+      - '159'
+      - '254'
+    - - monster.cactus-golem.idle
+      - main
+      - frame.8
+      - 8
+      - 2560
+      - 0
+      - 320
+      - 256
+      - '159'
+      - '254'
+    - - monster.cactus-golem.ready
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 320
+      - 256
+      - '168'
+      - '254'
+    - - monster.cactus-golem.ready
+      - main
+      - frame.1
+      - 1
+      - 320
+      - 0
+      - 320
+      - 256
+      - '168'
+      - '254'
+    - - monster.cactus-golem.ready
+      - main
+      - frame.2
+      - 2
+      - 640
+      - 0
+      - 320
+      - 256
+      - '168'
+      - '254'
+    - - monster.cactus-golem.ready
+      - main
+      - frame.3
+      - 3
+      - 960
+      - 0
+      - 320
+      - 256
+      - '168'
+      - '254'
+    - - monster.cactus-golem.ready
+      - main
+      - frame.4
+      - 4
+      - 1280
+      - 0
+      - 320
+      - 256
+      - '168'
+      - '254'
+    - - monster.cactus-golem.ready
+      - main
+      - frame.5
+      - 5
+      - 1600
+      - 0
+      - 320
+      - 256
+      - '168'
+      - '254'
+    - - monster.cactus-golem.ready
+      - main
+      - frame.6
+      - 6
+      - 1920
+      - 0
+      - 320
+      - 256
+      - '168'
+      - '254'
+sprite_markers:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - marker_type
+    - marker_order
+  rows: []
+sprite_profiles:
+  columns:
+    - profile_id
+    - actor_kind
+    - display_name
+    - artwork_direction
+    - retired
+    - height_percent
+  rows:
+    - - cactus-golem
+      - monster
+      - cactus-golem
+      - down_left
+      - false
+      - null
+sprite_sheet_versions:
+  columns:
+    - animation_id
+    - sheet_version
+    - image_id
+    - image_version
+    - metadata_path
+    - source_metadata
+    - metadata_sha256
+    - source_sha256
+    - fps
+    - has_markers
+  rows:
+    - - monster.cactus-golem.attack
+      - main
+      - sprite.monster.cactus-golem.attack.main.image
+      - main
+      - assets/sprites/monsters/registered/cactus-golem/attack-main/sheet.animation.json
+      - confirmedRevision: r1
+        mirroredFrames: false
+        source: palette-2026-12-28_09-32-35-46c9db1c
+      - 94b14644dc4b05d16753882e494e052002baeb061cc680081c33113817f262c9
+      - 0c21758cea58bb47e90cd325753f7e67439c11e54523e5634938629ff8a2c63f
+      - 6
+      - false
+    - - monster.cactus-golem.hurt
+      - main
+      - sprite.monster.cactus-golem.hurt.main.image
+      - main
+      - assets/sprites/monsters/registered/cactus-golem/hurt-main/sheet.animation.json
+      - confirmedRevision: r1
+        mirroredFrames: false
+        source: palette-2026-12-28_09-33-33-1264cc75
+      - 8282765e96486dbb56b627a2b6aa9256036343d89c4206c8d8508e348f31b709
+      - 07484cd66a347f30bb206cd8521149d78d9da90f86417f21ab7fd7d342bc05d9
+      - 6
+      - false
+    - - monster.cactus-golem.idle
+      - main
+      - sprite.monster.cactus-golem.idle.main.image
+      - main
+      - assets/sprites/monsters/registered/cactus-golem/idle-main/sheet.animation.json
+      - confirmedRevision: r1
+        mirroredFrames: false
+        source: palette-2026-12-28_09-31-32-95f109c5
+      - 68308c9b2ef10fd37a16edb87cd441335a8bb563121033984c5c4b9d865f59e6
+      - 5c5f71d246848613d45ecc1757ae3053bd4b6f2507a4a3dc26d1da1891a1ec4f
+      - 6
+      - false
+    - - monster.cactus-golem.ready
+      - main
+      - sprite.monster.cactus-golem.ready.main.image
+      - main
+      - assets/sprites/monsters/registered/cactus-golem/ready-main/sheet.animation.json
+      - confirmedRevision: r1
+        mirroredFrames: false
+        source: palette-2026-12-28_09-32-04-73ac27d1
+      - 4c2fba56475282e4f8294cb63257aa4b5ea6e7939b36216199ae80d582f3a81d
+      - 0a779f4daea4e26a4fb6867177d6dccd6d9f7b0cea8f1e45fd67d29497eb558a
+      - 6
+      - false
+registrations:
+- managementId: sprite.monster.cactus-golem.attack.main.animation
+  sheet:
+  - monster.cactus-golem.attack
+  - main
+  source:
+    repository: palette-2026-12-28_09-32-35-46c9db1c
+  version: main
+- image: original
+  managementId: sprite.monster.cactus-golem.attack.main.image
+  source:
+    repository: palette-2026-12-28_09-32-35-46c9db1c
+  version: main
+- managementId: sprite.monster.cactus-golem.hurt.main.animation
+  sheet:
+  - monster.cactus-golem.hurt
+  - main
+  source:
+    repository: palette-2026-12-28_09-33-33-1264cc75
+  version: main
+- image: original
+  managementId: sprite.monster.cactus-golem.hurt.main.image
+  source:
+    repository: palette-2026-12-28_09-33-33-1264cc75
+  version: main
+- managementId: sprite.monster.cactus-golem.idle.main.animation
+  sheet:
+  - monster.cactus-golem.idle
+  - main
+  source:
+    repository: palette-2026-12-28_09-31-32-95f109c5
+  version: main
+- image: original
+  managementId: sprite.monster.cactus-golem.idle.main.image
+  source:
+    repository: palette-2026-12-28_09-31-32-95f109c5
+  version: main
+- managementId: sprite.monster.cactus-golem.ready.main.animation
+  sheet:
+  - monster.cactus-golem.ready
+  - main
+  source:
+    repository: palette-2026-12-28_09-32-04-73ac27d1
+  version: main
+- image: original
+  managementId: sprite.monster.cactus-golem.ready.main.image
+  source:
+    repository: palette-2026-12-28_09-32-04-73ac27d1
+  version: main

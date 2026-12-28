@@ -1,0 +1,866 @@
+image_versions:
+  columns:
+    - image_id
+    - image_version
+    - source_path
+    - image_sha256
+    - image_width
+    - image_height
+    - published_path
+  rows:
+    - - sprite.monster.coal-panda.attack.main.image
+      - main
+      - assets/sprites/monsters/registered/coal-panda/attack-main/sheet.png
+      - 36871ef4e1a0a958a3645e0c125bc075e91d89c01f64202b478ca56605222736
+      - 1280
+      - 512
+      - /registered-assets/assets/sprites/monsters/registered/coal-panda/attack-main/sheet.png
+    - - sprite.monster.coal-panda.hurt.main.image
+      - main
+      - assets/sprites/monsters/registered/coal-panda/hurt-main/sheet.png
+      - 458890dc45e28cf9006425e4b4c1149c59ecc3c5423ba8f29025e34e021b594a
+      - 1280
+      - 512
+      - /registered-assets/assets/sprites/monsters/registered/coal-panda/hurt-main/sheet.png
+    - - sprite.monster.coal-panda.idle.main.image
+      - main
+      - assets/sprites/monsters/registered/coal-panda/idle-main/sheet.png
+      - 75c1ccc5e7ac8b9f4457608ab54b9b94c5288517f4c64bdff3d93576c1beb8f3
+      - 1600
+      - 512
+      - /registered-assets/assets/sprites/monsters/registered/coal-panda/idle-main/sheet.png
+    - - sprite.monster.coal-panda.ready.main.image
+      - main
+      - assets/sprites/monsters/registered/coal-panda/ready-main/sheet.png
+      - 318da1bb285981c1f16ea8d90de09db1ec620949b90d7d82e54ec0549fb2d94f
+      - 1600
+      - 512
+      - /registered-assets/assets/sprites/monsters/registered/coal-panda/ready-main/sheet.png
+sprite_action_bindings:
+  columns:
+    - profile_id
+    - context
+    - action
+    - animation_id
+    - sheet_version
+    - clip_id
+    - playback_fps
+    - body_height
+    - scale_ratio
+    - fixed_frame_index
+  rows:
+    - - coal-panda
+      - battle
+      - attack
+      - monster.coal-panda.attack
+      - main
+      - attack.down_left
+      - null
+      - '192'
+      - '1'
+      - null
+    - - coal-panda
+      - battle
+      - hurt
+      - monster.coal-panda.hurt
+      - main
+      - hurt.down_left
+      - null
+      - '192'
+      - '1'
+      - null
+    - - coal-panda
+      - battle
+      - ready
+      - monster.coal-panda.ready
+      - main
+      - ready.down_left
+      - null
+      - '192'
+      - '1'
+      - null
+    - - coal-panda
+      - field
+      - idle
+      - monster.coal-panda.idle
+      - main
+      - idle.down_left
+      - 6
+      - '192'
+      - '1'
+      - null
+sprite_clip_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - frame_id
+    - duration_ms
+  rows:
+    - - monster.coal-panda.attack
+      - main
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.coal-panda.attack
+      - main
+      - attack.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.coal-panda.attack
+      - main
+      - attack.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.coal-panda.attack
+      - main
+      - attack.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.coal-panda.attack
+      - main
+      - attack.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.coal-panda.attack
+      - main
+      - attack.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.coal-panda.attack
+      - main
+      - attack.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.coal-panda.attack
+      - main
+      - attack.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.coal-panda.hurt
+      - main
+      - hurt.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.coal-panda.hurt
+      - main
+      - hurt.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.coal-panda.hurt
+      - main
+      - hurt.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.coal-panda.hurt
+      - main
+      - hurt.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.coal-panda.hurt
+      - main
+      - hurt.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.coal-panda.hurt
+      - main
+      - hurt.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.coal-panda.hurt
+      - main
+      - hurt.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.coal-panda.hurt
+      - main
+      - hurt.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.coal-panda.idle
+      - main
+      - idle.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.coal-panda.idle
+      - main
+      - idle.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.coal-panda.idle
+      - main
+      - idle.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.coal-panda.idle
+      - main
+      - idle.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.coal-panda.idle
+      - main
+      - idle.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.coal-panda.idle
+      - main
+      - idle.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.coal-panda.idle
+      - main
+      - idle.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.coal-panda.idle
+      - main
+      - idle.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.coal-panda.idle
+      - main
+      - idle.down_left
+      - 8
+      - frame.8
+      - 167
+    - - monster.coal-panda.idle
+      - main
+      - idle.down_left
+      - 9
+      - frame.9
+      - 167
+    - - monster.coal-panda.ready
+      - main
+      - ready.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.coal-panda.ready
+      - main
+      - ready.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.coal-panda.ready
+      - main
+      - ready.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.coal-panda.ready
+      - main
+      - ready.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.coal-panda.ready
+      - main
+      - ready.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.coal-panda.ready
+      - main
+      - ready.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.coal-panda.ready
+      - main
+      - ready.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.coal-panda.ready
+      - main
+      - ready.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.coal-panda.ready
+      - main
+      - ready.down_left
+      - 8
+      - frame.8
+      - 167
+    - - monster.coal-panda.ready
+      - main
+      - ready.down_left
+      - 9
+      - frame.9
+      - 167
+sprite_clips:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - clip_order
+    - action
+    - direction
+    - loop
+    - next_clip_id
+  rows:
+    - - monster.coal-panda.attack
+      - main
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
+    - - monster.coal-panda.hurt
+      - main
+      - hurt.down_left
+      - 0
+      - hurt
+      - down_left
+      - false
+      - null
+    - - monster.coal-panda.idle
+      - main
+      - idle.down_left
+      - 0
+      - idle
+      - down_left
+      - true
+      - null
+    - - monster.coal-panda.ready
+      - main
+      - ready.down_left
+      - 0
+      - ready
+      - down_left
+      - true
+      - null
+sprite_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - frame_id
+    - frame_order
+    - rect_x
+    - rect_y
+    - width
+    - height
+    - anchor_x
+    - anchor_y
+  rows:
+    - - monster.coal-panda.attack
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 320
+      - 256
+      - '155'
+      - '254'
+    - - monster.coal-panda.attack
+      - main
+      - frame.1
+      - 1
+      - 320
+      - 0
+      - 320
+      - 256
+      - '155'
+      - '254'
+    - - monster.coal-panda.attack
+      - main
+      - frame.2
+      - 2
+      - 640
+      - 0
+      - 320
+      - 256
+      - '155'
+      - '254'
+    - - monster.coal-panda.attack
+      - main
+      - frame.3
+      - 3
+      - 960
+      - 0
+      - 320
+      - 256
+      - '155'
+      - '254'
+    - - monster.coal-panda.attack
+      - main
+      - frame.4
+      - 4
+      - 0
+      - 256
+      - 320
+      - 256
+      - '155'
+      - '254'
+    - - monster.coal-panda.attack
+      - main
+      - frame.5
+      - 5
+      - 320
+      - 256
+      - 320
+      - 256
+      - '155'
+      - '254'
+    - - monster.coal-panda.attack
+      - main
+      - frame.6
+      - 6
+      - 640
+      - 256
+      - 320
+      - 256
+      - '155'
+      - '254'
+    - - monster.coal-panda.attack
+      - main
+      - frame.7
+      - 7
+      - 960
+      - 256
+      - 320
+      - 256
+      - '155'
+      - '254'
+    - - monster.coal-panda.hurt
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 320
+      - 256
+      - '128'
+      - '254'
+    - - monster.coal-panda.hurt
+      - main
+      - frame.1
+      - 1
+      - 320
+      - 0
+      - 320
+      - 256
+      - '128'
+      - '254'
+    - - monster.coal-panda.hurt
+      - main
+      - frame.2
+      - 2
+      - 640
+      - 0
+      - 320
+      - 256
+      - '128'
+      - '254'
+    - - monster.coal-panda.hurt
+      - main
+      - frame.3
+      - 3
+      - 960
+      - 0
+      - 320
+      - 256
+      - '128'
+      - '254'
+    - - monster.coal-panda.hurt
+      - main
+      - frame.4
+      - 4
+      - 0
+      - 256
+      - 320
+      - 256
+      - '128'
+      - '254'
+    - - monster.coal-panda.hurt
+      - main
+      - frame.5
+      - 5
+      - 320
+      - 256
+      - 320
+      - 256
+      - '128'
+      - '254'
+    - - monster.coal-panda.hurt
+      - main
+      - frame.6
+      - 6
+      - 640
+      - 256
+      - 320
+      - 256
+      - '128'
+      - '254'
+    - - monster.coal-panda.hurt
+      - main
+      - frame.7
+      - 7
+      - 960
+      - 256
+      - 320
+      - 256
+      - '128'
+      - '254'
+    - - monster.coal-panda.idle
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 320
+      - 256
+      - '147'
+      - '254'
+    - - monster.coal-panda.idle
+      - main
+      - frame.1
+      - 1
+      - 320
+      - 0
+      - 320
+      - 256
+      - '147'
+      - '254'
+    - - monster.coal-panda.idle
+      - main
+      - frame.2
+      - 2
+      - 640
+      - 0
+      - 320
+      - 256
+      - '147'
+      - '254'
+    - - monster.coal-panda.idle
+      - main
+      - frame.3
+      - 3
+      - 960
+      - 0
+      - 320
+      - 256
+      - '147'
+      - '254'
+    - - monster.coal-panda.idle
+      - main
+      - frame.4
+      - 4
+      - 1280
+      - 0
+      - 320
+      - 256
+      - '147'
+      - '254'
+    - - monster.coal-panda.idle
+      - main
+      - frame.5
+      - 5
+      - 0
+      - 256
+      - 320
+      - 256
+      - '147'
+      - '254'
+    - - monster.coal-panda.idle
+      - main
+      - frame.6
+      - 6
+      - 320
+      - 256
+      - 320
+      - 256
+      - '147'
+      - '254'
+    - - monster.coal-panda.idle
+      - main
+      - frame.7
+      - 7
+      - 640
+      - 256
+      - 320
+      - 256
+      - '147'
+      - '254'
+    - - monster.coal-panda.idle
+      - main
+      - frame.8
+      - 8
+      - 960
+      - 256
+      - 320
+      - 256
+      - '147'
+      - '254'
+    - - monster.coal-panda.idle
+      - main
+      - frame.9
+      - 9
+      - 1280
+      - 256
+      - 320
+      - 256
+      - '147'
+      - '254'
+    - - monster.coal-panda.ready
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 320
+      - 256
+      - '154'
+      - '254'
+    - - monster.coal-panda.ready
+      - main
+      - frame.1
+      - 1
+      - 320
+      - 0
+      - 320
+      - 256
+      - '154'
+      - '254'
+    - - monster.coal-panda.ready
+      - main
+      - frame.2
+      - 2
+      - 640
+      - 0
+      - 320
+      - 256
+      - '154'
+      - '254'
+    - - monster.coal-panda.ready
+      - main
+      - frame.3
+      - 3
+      - 960
+      - 0
+      - 320
+      - 256
+      - '154'
+      - '254'
+    - - monster.coal-panda.ready
+      - main
+      - frame.4
+      - 4
+      - 1280
+      - 0
+      - 320
+      - 256
+      - '154'
+      - '254'
+    - - monster.coal-panda.ready
+      - main
+      - frame.5
+      - 5
+      - 0
+      - 256
+      - 320
+      - 256
+      - '154'
+      - '254'
+    - - monster.coal-panda.ready
+      - main
+      - frame.6
+      - 6
+      - 320
+      - 256
+      - 320
+      - 256
+      - '154'
+      - '254'
+    - - monster.coal-panda.ready
+      - main
+      - frame.7
+      - 7
+      - 640
+      - 256
+      - 320
+      - 256
+      - '154'
+      - '254'
+    - - monster.coal-panda.ready
+      - main
+      - frame.8
+      - 8
+      - 960
+      - 256
+      - 320
+      - 256
+      - '154'
+      - '254'
+    - - monster.coal-panda.ready
+      - main
+      - frame.9
+      - 9
+      - 1280
+      - 256
+      - 320
+      - 256
+      - '154'
+      - '254'
+sprite_markers:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - marker_type
+    - marker_order
+  rows: []
+sprite_profiles:
+  columns:
+    - profile_id
+    - actor_kind
+    - display_name
+    - artwork_direction
+    - retired
+    - height_percent
+  rows:
+    - - coal-panda
+      - monster
+      - coal-panda
+      - down_left
+      - false
+      - null
+sprite_sheet_versions:
+  columns:
+    - animation_id
+    - sheet_version
+    - image_id
+    - image_version
+    - metadata_path
+    - source_metadata
+    - metadata_sha256
+    - source_sha256
+    - fps
+    - has_markers
+  rows:
+    - - monster.coal-panda.attack
+      - main
+      - sprite.monster.coal-panda.attack.main.image
+      - main
+      - assets/sprites/monsters/registered/coal-panda/attack-main/sheet.animation.json
+      - confirmedRevision: r1
+        mirroredFrames: false
+        source: palette-2026-12-28_09-28-35-5febd70f
+      - 0adabf8c6817f3e4c7f7c9fd0d7db46e1802dc15b7e0670043cfe26620245495
+      - e031ffa950d7022e687ba8086d547518566b13ff5d527a9891ce9c62433c1d00
+      - 6
+      - false
+    - - monster.coal-panda.hurt
+      - main
+      - sprite.monster.coal-panda.hurt.main.image
+      - main
+      - assets/sprites/monsters/registered/coal-panda/hurt-main/sheet.animation.json
+      - confirmedRevision: r1
+        mirroredFrames: false
+        source: palette-2026-12-28_09-28-56-7df9eae8
+      - 65d22310817af179a5c9c1aad04b56987bd6697295a82cf4b128f6387506e01b
+      - 72c12841050c9692e731f2b935f15890694bba4aa68f63cc21d3c001d7e738fd
+      - 6
+      - false
+    - - monster.coal-panda.idle
+      - main
+      - sprite.monster.coal-panda.idle.main.image
+      - main
+      - assets/sprites/monsters/registered/coal-panda/idle-main/sheet.animation.json
+      - confirmedRevision: r1
+        mirroredFrames: false
+        source: palette-2026-12-28_09-28-03-3981ab08
+      - 8ca265551fe7edff846324b4679a3eef0c41407ee6aafbe07e2d9d7ea61e549f
+      - a8e0056d2a2e360b92766258dc5b242e9529e783679481eb7d6e900c902d1c50
+      - 6
+      - false
+    - - monster.coal-panda.ready
+      - main
+      - sprite.monster.coal-panda.ready.main.image
+      - main
+      - assets/sprites/monsters/registered/coal-panda/ready-main/sheet.animation.json
+      - confirmedRevision: r1
+        mirroredFrames: false
+        source: palette-2026-12-28_09-28-19-087b6a1e
+      - f4a2d8a9f3ddd314ef0911f3eff135482d9334e8fa62acefa694658d2aac353a
+      - 198a031d2c2d72a7b3538ab9fb3bda2fe5b400f74e4d952cf1bc1ce210ed546f
+      - 6
+      - false
+registrations:
+- managementId: sprite.monster.coal-panda.attack.main.animation
+  sheet:
+  - monster.coal-panda.attack
+  - main
+  source:
+    repository: palette-2026-12-28_09-28-35-5febd70f
+  version: main
+- image: original
+  managementId: sprite.monster.coal-panda.attack.main.image
+  source:
+    repository: palette-2026-12-28_09-28-35-5febd70f
+  version: main
+- managementId: sprite.monster.coal-panda.hurt.main.animation
+  sheet:
+  - monster.coal-panda.hurt
+  - main
+  source:
+    repository: palette-2026-12-28_09-28-56-7df9eae8
+  version: main
+- image: original
+  managementId: sprite.monster.coal-panda.hurt.main.image
+  source:
+    repository: palette-2026-12-28_09-28-56-7df9eae8
+  version: main
+- managementId: sprite.monster.coal-panda.idle.main.animation
+  sheet:
+  - monster.coal-panda.idle
+  - main
+  source:
+    repository: palette-2026-12-28_09-28-03-3981ab08
+  version: main
+- image: original
+  managementId: sprite.monster.coal-panda.idle.main.image
+  source:
+    repository: palette-2026-12-28_09-28-03-3981ab08
+  version: main
+- managementId: sprite.monster.coal-panda.ready.main.animation
+  sheet:
+  - monster.coal-panda.ready
+  - main
+  source:
+    repository: palette-2026-12-28_09-28-19-087b6a1e
+  version: main
+- image: original
+  managementId: sprite.monster.coal-panda.ready.main.image
+  source:
+    repository: palette-2026-12-28_09-28-19-087b6a1e
+  version: main

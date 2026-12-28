@@ -1,0 +1,770 @@
+image_versions:
+  columns:
+    - image_id
+    - image_version
+    - source_path
+    - image_sha256
+    - image_width
+    - image_height
+    - published_path
+  rows:
+    - - sprite.monster.amber-mole.attack.main.image
+      - main
+      - assets/sprites/monsters/registered/amber-mole/attack-main/sheet.png
+      - 015226348394574d0dd06f52364ba94f8636710c9db5463def6980fd8329b921
+      - 1280
+      - 512
+      - /registered-assets/assets/sprites/monsters/registered/amber-mole/attack-main/sheet.png
+    - - sprite.monster.amber-mole.hurt.main.image
+      - main
+      - assets/sprites/monsters/registered/amber-mole/hurt-main/sheet.png
+      - 74b681ff362d739ad823ab16532d24d605e0f54efb6d149a1be29055d1af6dd5
+      - 1280
+      - 512
+      - /registered-assets/assets/sprites/monsters/registered/amber-mole/hurt-main/sheet.png
+    - - sprite.monster.amber-mole.idle.main.image
+      - main
+      - assets/sprites/monsters/registered/amber-mole/idle-main/sheet.png
+      - 3ea51b5dd907fe95dc15c90ab8203e4f1f65fad327337d8b2f2b2a31351f01ff
+      - 1920
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/amber-mole/idle-main/sheet.png
+    - - sprite.monster.amber-mole.ready.main.image
+      - main
+      - assets/sprites/monsters/registered/amber-mole/ready-main/sheet.png
+      - 00e79c1c1f8b10bc673cdf44949944b450eade9e9d979dcf29d3036e1fd1a5ab
+      - 2560
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/amber-mole/ready-main/sheet.png
+sprite_action_bindings:
+  columns:
+    - profile_id
+    - context
+    - action
+    - animation_id
+    - sheet_version
+    - clip_id
+    - playback_fps
+    - body_height
+    - scale_ratio
+    - fixed_frame_index
+  rows:
+    - - amber-mole
+      - battle
+      - attack
+      - monster.amber-mole.attack
+      - main
+      - attack.down_left
+      - null
+      - '192'
+      - '1'
+      - null
+    - - amber-mole
+      - battle
+      - hurt
+      - monster.amber-mole.hurt
+      - main
+      - hurt.down_left
+      - null
+      - '192'
+      - '1'
+      - null
+    - - amber-mole
+      - battle
+      - ready
+      - monster.amber-mole.ready
+      - main
+      - ready.down_left
+      - null
+      - '192'
+      - '1'
+      - null
+    - - amber-mole
+      - field
+      - idle
+      - monster.amber-mole.idle
+      - main
+      - idle.down_left
+      - 6
+      - '192'
+      - '1'
+      - null
+sprite_clip_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - frame_id
+    - duration_ms
+  rows:
+    - - monster.amber-mole.attack
+      - main
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.amber-mole.attack
+      - main
+      - attack.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.amber-mole.attack
+      - main
+      - attack.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.amber-mole.attack
+      - main
+      - attack.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.amber-mole.attack
+      - main
+      - attack.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.amber-mole.attack
+      - main
+      - attack.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.amber-mole.attack
+      - main
+      - attack.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.amber-mole.attack
+      - main
+      - attack.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.amber-mole.hurt
+      - main
+      - hurt.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.amber-mole.hurt
+      - main
+      - hurt.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.amber-mole.hurt
+      - main
+      - hurt.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.amber-mole.hurt
+      - main
+      - hurt.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.amber-mole.hurt
+      - main
+      - hurt.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.amber-mole.hurt
+      - main
+      - hurt.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.amber-mole.hurt
+      - main
+      - hurt.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.amber-mole.hurt
+      - main
+      - hurt.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.amber-mole.idle
+      - main
+      - idle.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.amber-mole.idle
+      - main
+      - idle.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.amber-mole.idle
+      - main
+      - idle.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.amber-mole.idle
+      - main
+      - idle.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.amber-mole.idle
+      - main
+      - idle.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.amber-mole.idle
+      - main
+      - idle.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.amber-mole.ready
+      - main
+      - ready.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.amber-mole.ready
+      - main
+      - ready.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.amber-mole.ready
+      - main
+      - ready.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.amber-mole.ready
+      - main
+      - ready.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.amber-mole.ready
+      - main
+      - ready.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.amber-mole.ready
+      - main
+      - ready.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.amber-mole.ready
+      - main
+      - ready.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.amber-mole.ready
+      - main
+      - ready.down_left
+      - 7
+      - frame.7
+      - 166
+sprite_clips:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - clip_order
+    - action
+    - direction
+    - loop
+    - next_clip_id
+  rows:
+    - - monster.amber-mole.attack
+      - main
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
+    - - monster.amber-mole.hurt
+      - main
+      - hurt.down_left
+      - 0
+      - hurt
+      - down_left
+      - false
+      - null
+    - - monster.amber-mole.idle
+      - main
+      - idle.down_left
+      - 0
+      - idle
+      - down_left
+      - true
+      - null
+    - - monster.amber-mole.ready
+      - main
+      - ready.down_left
+      - 0
+      - ready
+      - down_left
+      - true
+      - null
+sprite_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - frame_id
+    - frame_order
+    - rect_x
+    - rect_y
+    - width
+    - height
+    - anchor_x
+    - anchor_y
+  rows:
+    - - monster.amber-mole.attack
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 320
+      - 256
+      - '179'
+      - '254'
+    - - monster.amber-mole.attack
+      - main
+      - frame.1
+      - 1
+      - 320
+      - 0
+      - 320
+      - 256
+      - '179'
+      - '254'
+    - - monster.amber-mole.attack
+      - main
+      - frame.2
+      - 2
+      - 640
+      - 0
+      - 320
+      - 256
+      - '179'
+      - '254'
+    - - monster.amber-mole.attack
+      - main
+      - frame.3
+      - 3
+      - 960
+      - 0
+      - 320
+      - 256
+      - '179'
+      - '254'
+    - - monster.amber-mole.attack
+      - main
+      - frame.4
+      - 4
+      - 0
+      - 256
+      - 320
+      - 256
+      - '179'
+      - '254'
+    - - monster.amber-mole.attack
+      - main
+      - frame.5
+      - 5
+      - 320
+      - 256
+      - 320
+      - 256
+      - '179'
+      - '254'
+    - - monster.amber-mole.attack
+      - main
+      - frame.6
+      - 6
+      - 640
+      - 256
+      - 320
+      - 256
+      - '179'
+      - '254'
+    - - monster.amber-mole.attack
+      - main
+      - frame.7
+      - 7
+      - 960
+      - 256
+      - 320
+      - 256
+      - '179'
+      - '254'
+    - - monster.amber-mole.hurt
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 320
+      - 256
+      - '148'
+      - '254'
+    - - monster.amber-mole.hurt
+      - main
+      - frame.1
+      - 1
+      - 320
+      - 0
+      - 320
+      - 256
+      - '148'
+      - '254'
+    - - monster.amber-mole.hurt
+      - main
+      - frame.2
+      - 2
+      - 640
+      - 0
+      - 320
+      - 256
+      - '148'
+      - '254'
+    - - monster.amber-mole.hurt
+      - main
+      - frame.3
+      - 3
+      - 960
+      - 0
+      - 320
+      - 256
+      - '148'
+      - '254'
+    - - monster.amber-mole.hurt
+      - main
+      - frame.4
+      - 4
+      - 0
+      - 256
+      - 320
+      - 256
+      - '148'
+      - '254'
+    - - monster.amber-mole.hurt
+      - main
+      - frame.5
+      - 5
+      - 320
+      - 256
+      - 320
+      - 256
+      - '148'
+      - '254'
+    - - monster.amber-mole.hurt
+      - main
+      - frame.6
+      - 6
+      - 640
+      - 256
+      - 320
+      - 256
+      - '148'
+      - '254'
+    - - monster.amber-mole.hurt
+      - main
+      - frame.7
+      - 7
+      - 960
+      - 256
+      - 320
+      - 256
+      - '148'
+      - '254'
+    - - monster.amber-mole.idle
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 320
+      - 256
+      - '163'
+      - '254'
+    - - monster.amber-mole.idle
+      - main
+      - frame.1
+      - 1
+      - 320
+      - 0
+      - 320
+      - 256
+      - '163'
+      - '254'
+    - - monster.amber-mole.idle
+      - main
+      - frame.2
+      - 2
+      - 640
+      - 0
+      - 320
+      - 256
+      - '163'
+      - '254'
+    - - monster.amber-mole.idle
+      - main
+      - frame.3
+      - 3
+      - 960
+      - 0
+      - 320
+      - 256
+      - '163'
+      - '254'
+    - - monster.amber-mole.idle
+      - main
+      - frame.4
+      - 4
+      - 1280
+      - 0
+      - 320
+      - 256
+      - '163'
+      - '254'
+    - - monster.amber-mole.idle
+      - main
+      - frame.5
+      - 5
+      - 1600
+      - 0
+      - 320
+      - 256
+      - '163'
+      - '254'
+    - - monster.amber-mole.ready
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 320
+      - 256
+      - '167'
+      - '254'
+    - - monster.amber-mole.ready
+      - main
+      - frame.1
+      - 1
+      - 320
+      - 0
+      - 320
+      - 256
+      - '167'
+      - '254'
+    - - monster.amber-mole.ready
+      - main
+      - frame.2
+      - 2
+      - 640
+      - 0
+      - 320
+      - 256
+      - '167'
+      - '254'
+    - - monster.amber-mole.ready
+      - main
+      - frame.3
+      - 3
+      - 960
+      - 0
+      - 320
+      - 256
+      - '167'
+      - '254'
+    - - monster.amber-mole.ready
+      - main
+      - frame.4
+      - 4
+      - 1280
+      - 0
+      - 320
+      - 256
+      - '167'
+      - '254'
+    - - monster.amber-mole.ready
+      - main
+      - frame.5
+      - 5
+      - 1600
+      - 0
+      - 320
+      - 256
+      - '167'
+      - '254'
+    - - monster.amber-mole.ready
+      - main
+      - frame.6
+      - 6
+      - 1920
+      - 0
+      - 320
+      - 256
+      - '167'
+      - '254'
+    - - monster.amber-mole.ready
+      - main
+      - frame.7
+      - 7
+      - 2240
+      - 0
+      - 320
+      - 256
+      - '167'
+      - '254'
+sprite_markers:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - marker_type
+    - marker_order
+  rows: []
+sprite_profiles:
+  columns:
+    - profile_id
+    - actor_kind
+    - display_name
+    - artwork_direction
+    - retired
+    - height_percent
+  rows:
+    - - amber-mole
+      - monster
+      - amber-mole
+      - down_left
+      - false
+      - null
+sprite_sheet_versions:
+  columns:
+    - animation_id
+    - sheet_version
+    - image_id
+    - image_version
+    - metadata_path
+    - source_metadata
+    - metadata_sha256
+    - source_sha256
+    - fps
+    - has_markers
+  rows:
+    - - monster.amber-mole.attack
+      - main
+      - sprite.monster.amber-mole.attack.main.image
+      - main
+      - assets/sprites/monsters/registered/amber-mole/attack-main/sheet.animation.json
+      - confirmedRevision: r1
+        mirroredFrames: false
+        source: palette-2026-12-28_09-27-24-9ed1eb13
+      - 03abd97f4955029ac5c0f2d8e1eeb726a49af57a9893f5b210d5ab67401a0aaa
+      - c2dac3ea399582f0f1fe63a050df9175cada3c386676451986bf231990c18f3d
+      - 6
+      - false
+    - - monster.amber-mole.hurt
+      - main
+      - sprite.monster.amber-mole.hurt.main.image
+      - main
+      - assets/sprites/monsters/registered/amber-mole/hurt-main/sheet.animation.json
+      - confirmedRevision: r1
+        mirroredFrames: false
+        source: palette-2026-12-28_09-27-46-269fd798
+      - 4f99b0bdc7cfe1d81efb7091c362cb51c173a0a30abb9ca72d9b152e15b19ca6
+      - 67ceee6f7e5b1eb87ce1bc762e4da828f840a0e9b768ddc3a9a1b284b32cca17
+      - 6
+      - false
+    - - monster.amber-mole.idle
+      - main
+      - sprite.monster.amber-mole.idle.main.image
+      - main
+      - assets/sprites/monsters/registered/amber-mole/idle-main/sheet.animation.json
+      - confirmedRevision: r1
+        mirroredFrames: false
+        source: palette-2026-12-28_09-26-12-a91f6bae
+      - ebbc9e32fc30a72cb9ebcb3ec26aba887170871d773398af94943e722f2da60e
+      - 51d38cca984656c5bb7d5be6b3a1749d7e611815764ce34e785c1181b5567d03
+      - 6
+      - false
+    - - monster.amber-mole.ready
+      - main
+      - sprite.monster.amber-mole.ready.main.image
+      - main
+      - assets/sprites/monsters/registered/amber-mole/ready-main/sheet.animation.json
+      - confirmedRevision: r1
+        mirroredFrames: false
+        source: palette-2026-12-28_09-26-55-780a9dbf
+      - 8b25001b53249d2c2665cb1132e2ea0affbbb8e538d75bc391dea4db31bc78bf
+      - 10f382fdbcf0f95f2c7cfcc487a54934e1cf393b1a34ff582f63265569e70973
+      - 6
+      - false
+registrations:
+- managementId: sprite.monster.amber-mole.attack.main.animation
+  sheet:
+  - monster.amber-mole.attack
+  - main
+  source:
+    repository: palette-2026-12-28_09-27-24-9ed1eb13
+  version: main
+- image: original
+  managementId: sprite.monster.amber-mole.attack.main.image
+  source:
+    repository: palette-2026-12-28_09-27-24-9ed1eb13
+  version: main
+- managementId: sprite.monster.amber-mole.hurt.main.animation
+  sheet:
+  - monster.amber-mole.hurt
+  - main
+  source:
+    repository: palette-2026-12-28_09-27-46-269fd798
+  version: main
+- image: original
+  managementId: sprite.monster.amber-mole.hurt.main.image
+  source:
+    repository: palette-2026-12-28_09-27-46-269fd798
+  version: main
+- managementId: sprite.monster.amber-mole.idle.main.animation
+  sheet:
+  - monster.amber-mole.idle
+  - main
+  source:
+    repository: palette-2026-12-28_09-26-12-a91f6bae
+  version: main
+- image: original
+  managementId: sprite.monster.amber-mole.idle.main.image
+  source:
+    repository: palette-2026-12-28_09-26-12-a91f6bae
+  version: main
+- managementId: sprite.monster.amber-mole.ready.main.animation
+  sheet:
+  - monster.amber-mole.ready
+  - main
+  source:
+    repository: palette-2026-12-28_09-26-55-780a9dbf
+  version: main
+- image: original
+  managementId: sprite.monster.amber-mole.ready.main.image
+  source:
+    repository: palette-2026-12-28_09-26-55-780a9dbf
+  version: main
