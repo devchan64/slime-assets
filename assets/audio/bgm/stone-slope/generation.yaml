@@ -1,0 +1,29 @@
+schema_version: 1
+map_id: stone-slope
+title: 세 갈래의 발판
+status: main
+source:
+  repository: slime-workflow
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-28_12-42-03-29bae790
+  attempt: cce18853af57411eba25797faf8a08b6
+  duration_seconds: 128.604
+  revision: r1
+settings:
+  seed: 5308
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: true
+  separate_mr: true
+termination_reason: audio_end_token
+tracks:
+  vocal:
+    file: stone-slope-vocal-main.mp3
+    management_id: audio.bgm.stone-slope.vocal.mp3
+    version: v1
+    sha256: 48b369e5dc69fcb3fd95cbefb65f12ce201301cfb5a468630a5c7bb6cebc04b9
+  instrumental:
+    file: stone-slope-instrumental-main.mp3
+    management_id: audio.bgm.stone-slope.instrumental.mp3
+    version: v1
+    sha256: d06507599dab197d1af6021c6beba8f171cb5a855b9e6285888c17de694434b1
