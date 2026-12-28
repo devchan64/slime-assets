@@ -1,0 +1,818 @@
+image_versions:
+  columns:
+    - image_id
+    - image_version
+    - source_path
+    - image_sha256
+    - image_width
+    - image_height
+    - published_path
+  rows:
+    - - sprite.monster.turnip-sprout.attack.main.image
+      - main
+      - assets/sprites/monsters/registered/turnip-sprout/attack-main/sheet.png
+      - 97661cf4edc93194506a256f272bf4f9d1013a52f3dabf3c58f0344c891120db
+      - 640
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/turnip-sprout/attack-main/sheet.png
+    - - sprite.monster.turnip-sprout.hurt.main.image
+      - main
+      - assets/sprites/monsters/registered/turnip-sprout/hurt-main/sheet.png
+      - 055ea778cca7730f5d2dc599b29d24ac611cd52a94a7f7df1e54d0c1e457fe02
+      - 640
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/turnip-sprout/hurt-main/sheet.png
+    - - sprite.monster.turnip-sprout.idle.main.image
+      - main
+      - assets/sprites/monsters/registered/turnip-sprout/idle-main/sheet.png
+      - 93759199ef2c76ae511707b0584fb148b0a8c755595f2828332d7b6bd41258ba
+      - 1280
+      - 128
+      - /registered-assets/assets/sprites/monsters/registered/turnip-sprout/idle-main/sheet.png
+    - - sprite.monster.turnip-sprout.ready.main.image
+      - main
+      - assets/sprites/monsters/registered/turnip-sprout/ready-main/sheet.png
+      - bb6ff19a8b6d2040444340efa8b5659ef82ae5978ebe7c5012e13235a247f76c
+      - 1440
+      - 128
+      - /registered-assets/assets/sprites/monsters/registered/turnip-sprout/ready-main/sheet.png
+sprite_action_bindings:
+  columns:
+    - profile_id
+    - context
+    - action
+    - animation_id
+    - sheet_version
+    - clip_id
+    - playback_fps
+    - body_height
+    - scale_ratio
+    - fixed_frame_index
+  rows:
+    - - turnip-sprout
+      - battle
+      - attack
+      - monster.turnip-sprout.attack
+      - main
+      - attack.down_left
+      - null
+      - '96'
+      - '1'
+      - null
+    - - turnip-sprout
+      - battle
+      - hurt
+      - monster.turnip-sprout.hurt
+      - main
+      - hurt.down_left
+      - null
+      - '96'
+      - '1'
+      - null
+    - - turnip-sprout
+      - battle
+      - ready
+      - monster.turnip-sprout.ready
+      - main
+      - ready.down_left
+      - null
+      - '96'
+      - '1'
+      - null
+    - - turnip-sprout
+      - field
+      - idle
+      - monster.turnip-sprout.idle
+      - main
+      - idle.down_left
+      - 6
+      - '96'
+      - '1'
+      - null
+sprite_clip_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - frame_id
+    - duration_ms
+  rows:
+    - - monster.turnip-sprout.attack
+      - main
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.turnip-sprout.attack
+      - main
+      - attack.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.turnip-sprout.attack
+      - main
+      - attack.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.turnip-sprout.attack
+      - main
+      - attack.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.turnip-sprout.attack
+      - main
+      - attack.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.turnip-sprout.attack
+      - main
+      - attack.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.turnip-sprout.attack
+      - main
+      - attack.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.turnip-sprout.attack
+      - main
+      - attack.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.turnip-sprout.hurt
+      - main
+      - hurt.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.turnip-sprout.hurt
+      - main
+      - hurt.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.turnip-sprout.hurt
+      - main
+      - hurt.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.turnip-sprout.hurt
+      - main
+      - hurt.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.turnip-sprout.hurt
+      - main
+      - hurt.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.turnip-sprout.hurt
+      - main
+      - hurt.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.turnip-sprout.hurt
+      - main
+      - hurt.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.turnip-sprout.hurt
+      - main
+      - hurt.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.turnip-sprout.idle
+      - main
+      - idle.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.turnip-sprout.idle
+      - main
+      - idle.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.turnip-sprout.idle
+      - main
+      - idle.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.turnip-sprout.idle
+      - main
+      - idle.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.turnip-sprout.idle
+      - main
+      - idle.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.turnip-sprout.idle
+      - main
+      - idle.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.turnip-sprout.idle
+      - main
+      - idle.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.turnip-sprout.idle
+      - main
+      - idle.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.turnip-sprout.ready
+      - main
+      - ready.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.turnip-sprout.ready
+      - main
+      - ready.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.turnip-sprout.ready
+      - main
+      - ready.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.turnip-sprout.ready
+      - main
+      - ready.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.turnip-sprout.ready
+      - main
+      - ready.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.turnip-sprout.ready
+      - main
+      - ready.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.turnip-sprout.ready
+      - main
+      - ready.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.turnip-sprout.ready
+      - main
+      - ready.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.turnip-sprout.ready
+      - main
+      - ready.down_left
+      - 8
+      - frame.8
+      - 167
+sprite_clips:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - clip_order
+    - action
+    - direction
+    - loop
+    - next_clip_id
+  rows:
+    - - monster.turnip-sprout.attack
+      - main
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
+    - - monster.turnip-sprout.hurt
+      - main
+      - hurt.down_left
+      - 0
+      - hurt
+      - down_left
+      - false
+      - null
+    - - monster.turnip-sprout.idle
+      - main
+      - idle.down_left
+      - 0
+      - idle
+      - down_left
+      - true
+      - null
+    - - monster.turnip-sprout.ready
+      - main
+      - ready.down_left
+      - 0
+      - ready
+      - down_left
+      - true
+      - null
+sprite_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - frame_id
+    - frame_order
+    - rect_x
+    - rect_y
+    - width
+    - height
+    - anchor_x
+    - anchor_y
+  rows:
+    - - monster.turnip-sprout.attack
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 160
+      - 128
+      - '85'
+      - '126'
+    - - monster.turnip-sprout.attack
+      - main
+      - frame.1
+      - 1
+      - 160
+      - 0
+      - 160
+      - 128
+      - '85'
+      - '126'
+    - - monster.turnip-sprout.attack
+      - main
+      - frame.2
+      - 2
+      - 320
+      - 0
+      - 160
+      - 128
+      - '85'
+      - '126'
+    - - monster.turnip-sprout.attack
+      - main
+      - frame.3
+      - 3
+      - 480
+      - 0
+      - 160
+      - 128
+      - '85'
+      - '126'
+    - - monster.turnip-sprout.attack
+      - main
+      - frame.4
+      - 4
+      - 0
+      - 128
+      - 160
+      - 128
+      - '85'
+      - '126'
+    - - monster.turnip-sprout.attack
+      - main
+      - frame.5
+      - 5
+      - 160
+      - 128
+      - 160
+      - 128
+      - '85'
+      - '126'
+    - - monster.turnip-sprout.attack
+      - main
+      - frame.6
+      - 6
+      - 320
+      - 128
+      - 160
+      - 128
+      - '85'
+      - '126'
+    - - monster.turnip-sprout.attack
+      - main
+      - frame.7
+      - 7
+      - 480
+      - 128
+      - 160
+      - 128
+      - '85'
+      - '126'
+    - - monster.turnip-sprout.hurt
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 160
+      - 128
+      - '69'
+      - '126'
+    - - monster.turnip-sprout.hurt
+      - main
+      - frame.1
+      - 1
+      - 160
+      - 0
+      - 160
+      - 128
+      - '69'
+      - '126'
+    - - monster.turnip-sprout.hurt
+      - main
+      - frame.2
+      - 2
+      - 320
+      - 0
+      - 160
+      - 128
+      - '69'
+      - '126'
+    - - monster.turnip-sprout.hurt
+      - main
+      - frame.3
+      - 3
+      - 480
+      - 0
+      - 160
+      - 128
+      - '69'
+      - '126'
+    - - monster.turnip-sprout.hurt
+      - main
+      - frame.4
+      - 4
+      - 0
+      - 128
+      - 160
+      - 128
+      - '69'
+      - '126'
+    - - monster.turnip-sprout.hurt
+      - main
+      - frame.5
+      - 5
+      - 160
+      - 128
+      - 160
+      - 128
+      - '69'
+      - '126'
+    - - monster.turnip-sprout.hurt
+      - main
+      - frame.6
+      - 6
+      - 320
+      - 128
+      - 160
+      - 128
+      - '69'
+      - '126'
+    - - monster.turnip-sprout.hurt
+      - main
+      - frame.7
+      - 7
+      - 480
+      - 128
+      - 160
+      - 128
+      - '69'
+      - '126'
+    - - monster.turnip-sprout.idle
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 160
+      - 128
+      - '80'
+      - '126'
+    - - monster.turnip-sprout.idle
+      - main
+      - frame.1
+      - 1
+      - 160
+      - 0
+      - 160
+      - 128
+      - '80'
+      - '126'
+    - - monster.turnip-sprout.idle
+      - main
+      - frame.2
+      - 2
+      - 320
+      - 0
+      - 160
+      - 128
+      - '80'
+      - '126'
+    - - monster.turnip-sprout.idle
+      - main
+      - frame.3
+      - 3
+      - 480
+      - 0
+      - 160
+      - 128
+      - '80'
+      - '126'
+    - - monster.turnip-sprout.idle
+      - main
+      - frame.4
+      - 4
+      - 640
+      - 0
+      - 160
+      - 128
+      - '80'
+      - '126'
+    - - monster.turnip-sprout.idle
+      - main
+      - frame.5
+      - 5
+      - 800
+      - 0
+      - 160
+      - 128
+      - '80'
+      - '126'
+    - - monster.turnip-sprout.idle
+      - main
+      - frame.6
+      - 6
+      - 960
+      - 0
+      - 160
+      - 128
+      - '80'
+      - '126'
+    - - monster.turnip-sprout.idle
+      - main
+      - frame.7
+      - 7
+      - 1120
+      - 0
+      - 160
+      - 128
+      - '80'
+      - '126'
+    - - monster.turnip-sprout.ready
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 160
+      - 128
+      - '87'
+      - '126'
+    - - monster.turnip-sprout.ready
+      - main
+      - frame.1
+      - 1
+      - 160
+      - 0
+      - 160
+      - 128
+      - '87'
+      - '126'
+    - - monster.turnip-sprout.ready
+      - main
+      - frame.2
+      - 2
+      - 320
+      - 0
+      - 160
+      - 128
+      - '87'
+      - '126'
+    - - monster.turnip-sprout.ready
+      - main
+      - frame.3
+      - 3
+      - 480
+      - 0
+      - 160
+      - 128
+      - '87'
+      - '126'
+    - - monster.turnip-sprout.ready
+      - main
+      - frame.4
+      - 4
+      - 640
+      - 0
+      - 160
+      - 128
+      - '87'
+      - '126'
+    - - monster.turnip-sprout.ready
+      - main
+      - frame.5
+      - 5
+      - 800
+      - 0
+      - 160
+      - 128
+      - '87'
+      - '126'
+    - - monster.turnip-sprout.ready
+      - main
+      - frame.6
+      - 6
+      - 960
+      - 0
+      - 160
+      - 128
+      - '87'
+      - '126'
+    - - monster.turnip-sprout.ready
+      - main
+      - frame.7
+      - 7
+      - 1120
+      - 0
+      - 160
+      - 128
+      - '87'
+      - '126'
+    - - monster.turnip-sprout.ready
+      - main
+      - frame.8
+      - 8
+      - 1280
+      - 0
+      - 160
+      - 128
+      - '87'
+      - '126'
+sprite_markers:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - marker_type
+    - marker_order
+  rows: []
+sprite_profiles:
+  columns:
+    - profile_id
+    - actor_kind
+    - display_name
+    - artwork_direction
+    - retired
+    - height_percent
+  rows:
+    - - turnip-sprout
+      - monster
+      - turnip-sprout
+      - down_left
+      - false
+      - null
+sprite_sheet_versions:
+  columns:
+    - animation_id
+    - sheet_version
+    - image_id
+    - image_version
+    - metadata_path
+    - source_metadata
+    - metadata_sha256
+    - source_sha256
+    - fps
+    - has_markers
+  rows:
+    - - monster.turnip-sprout.attack
+      - main
+      - sprite.monster.turnip-sprout.attack.main.image
+      - main
+      - assets/sprites/monsters/registered/turnip-sprout/attack-main/sheet.animation.json
+      - confirmedRevision: r1
+        mirroredFrames: false
+        source: palette-2026-12-28_09-41-46-2e27afad
+      - 2bae7cb0863b1ac845f2cfe50d5fcc434d3032b9e387f09ea19cbc48214af6b6
+      - 2ed1520a072ebd08ac25755357b6551ea267c57903fda3b97bda1bed8937e2aa
+      - 6
+      - false
+    - - monster.turnip-sprout.hurt
+      - main
+      - sprite.monster.turnip-sprout.hurt.main.image
+      - main
+      - assets/sprites/monsters/registered/turnip-sprout/hurt-main/sheet.animation.json
+      - confirmedRevision: r1
+        mirroredFrames: false
+        source: palette-2026-12-28_09-42-16-899e62ac
+      - b04114101710c5a859f12cd8ae1321555048f972b4dd972b1265cef7c60961ca
+      - 5fda28bb9a8cc0b2dff79056620077ec2e2c7c8bc5a18fb441c3095996ddc4d5
+      - 6
+      - false
+    - - monster.turnip-sprout.idle
+      - main
+      - sprite.monster.turnip-sprout.idle.main.image
+      - main
+      - assets/sprites/monsters/registered/turnip-sprout/idle-main/sheet.animation.json
+      - confirmedRevision: r1
+        mirroredFrames: false
+        source: palette-2026-12-28_09-40-43-d6de5d38
+      - 8ddefeb6aa027e32c34caf39a10a2ed2b538fa968e72c35d9afcaf97fb1f3f71
+      - c4ebe14979c26a096e928cee256048fd7e56fd76c214afcd6ba7f36594d92398
+      - 6
+      - false
+    - - monster.turnip-sprout.ready
+      - main
+      - sprite.monster.turnip-sprout.ready.main.image
+      - main
+      - assets/sprites/monsters/registered/turnip-sprout/ready-main/sheet.animation.json
+      - confirmedRevision: r1
+        mirroredFrames: false
+        source: palette-2026-12-28_09-41-15-963591ca
+      - fe7ac9124463a51d1eee51f58d65866a00451dd6b212b7ba19dbdba45d626ed5
+      - b4ecb72546a0c7410bf113eac4cdb978c688d8ec035a132c1945dcdbe8eaa5e1
+      - 6
+      - false
+registrations:
+- managementId: sprite.monster.turnip-sprout.attack.main.animation
+  sheet:
+  - monster.turnip-sprout.attack
+  - main
+  source:
+    repository: palette-2026-12-28_09-41-46-2e27afad
+  version: main
+- image: original
+  managementId: sprite.monster.turnip-sprout.attack.main.image
+  source:
+    repository: palette-2026-12-28_09-41-46-2e27afad
+  version: main
+- managementId: sprite.monster.turnip-sprout.hurt.main.animation
+  sheet:
+  - monster.turnip-sprout.hurt
+  - main
+  source:
+    repository: palette-2026-12-28_09-42-16-899e62ac
+  version: main
+- image: original
+  managementId: sprite.monster.turnip-sprout.hurt.main.image
+  source:
+    repository: palette-2026-12-28_09-42-16-899e62ac
+  version: main
+- managementId: sprite.monster.turnip-sprout.idle.main.animation
+  sheet:
+  - monster.turnip-sprout.idle
+  - main
+  source:
+    repository: palette-2026-12-28_09-40-43-d6de5d38
+  version: main
+- image: original
+  managementId: sprite.monster.turnip-sprout.idle.main.image
+  source:
+    repository: palette-2026-12-28_09-40-43-d6de5d38
+  version: main
+- managementId: sprite.monster.turnip-sprout.ready.main.animation
+  sheet:
+  - monster.turnip-sprout.ready
+  - main
+  source:
+    repository: palette-2026-12-28_09-41-15-963591ca
+  version: main
+- image: original
+  managementId: sprite.monster.turnip-sprout.ready.main.image
+  source:
+    repository: palette-2026-12-28_09-41-15-963591ca
+  version: main
