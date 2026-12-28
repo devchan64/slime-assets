@@ -1,0 +1,180 @@
+city_layouts/waterknot.yaml:
+  data:
+    buildings:
+    - entrance:
+        column: 10
+        row: 13
+      facilityId: waterknot-market
+      facing: south
+      floors: 1
+      height: 4
+      id: waterknot-market
+      name: 장터
+      origin:
+        column: 8
+        row: 9
+      sprite:
+        contentWidth: 0.93746
+        textureKey: town-reedhaven-market-guide-v1
+      width: 4
+    - entrance:
+        column: 4
+        row: 8
+      facilityId: null
+      facing: south
+      floors: 1
+      height: 3
+      id: waterknot-house-1
+      kind: residence
+      name: 주택 1
+      origin:
+        column: 3
+        row: 5
+      sprite:
+        contentWidth: 0.92349
+        textureKey: town-reedhaven-residence-slate-guide-v1
+      width: 3
+    - entrance:
+        column: 20
+        row: 11
+      facilityId: null
+      facing: south
+      floors: 1
+      height: 3
+      id: waterknot-house-2
+      kind: residence
+      name: 주택 2
+      origin:
+        column: 19
+        row: 8
+      sprite:
+        contentWidth: 0.87782
+        textureKey: town-reedhaven-residence-herbal-guide-v1
+      width: 3
+    - entrance:
+        column: 7
+        row: 22
+      facilityId: null
+      facing: south
+      floors: 1
+      height: 3
+      id: waterknot-house-3
+      kind: residence
+      name: 주택 3
+      origin:
+        column: 6
+        row: 19
+      sprite:
+        contentWidth: 0.8606
+        textureKey: town-reedhaven-residence-thatch-guide-v1
+      width: 3
+    - entrance:
+        column: 15
+        row: 23
+      facilityId: null
+      facing: south
+      floors: 1
+      height: 3
+      id: waterknot-house-4
+      kind: residence
+      name: 주택 4
+      origin:
+        column: 14
+        row: 20
+      sprite:
+        contentWidth: 0.92349
+        textureKey: town-reedhaven-residence-slate-guide-v1
+      width: 3
+    - entrance:
+        column: 23
+        row: 22
+      facilityId: null
+      facing: south
+      floors: 1
+      height: 3
+      id: waterknot-house-5
+      kind: residence
+      name: 주택 5
+      origin:
+        column: 22
+        row: 19
+      sprite:
+        contentWidth: 0.87782
+        textureKey: town-reedhaven-residence-herbal-guide-v1
+      width: 3
+    cityId: waterknot
+    columns: 30
+    connections:
+    - column: 0
+      direction: west
+      id: waterknot-to-moonstone-flat
+      row: 15
+      target: moonstone-flat
+    - column: 15
+      direction: north
+      id: waterknot-to-reed-knee
+      row: 0
+      target: reed-knee
+    objects: []
+    rows: 30
+    safeTown: true
+    startPoint:
+      column: 12
+      row: 15
+    terrainRows:
+    - ggggggggggggggppggggggggggrhww
+    - ggggggggggggggppggggggggggrhww
+    - ggggggggggggggppggggggggggrhww
+    - ggggggggggggggppggggggggggrhww
+    - ggggggggggggggppggggggggggrhww
+    - ggggggggggggggppggggggggggrhww
+    - ggggggggggggggppggggggggggrhww
+    - ggggggggggggggppggggggggggrhww
+    - ggggpgggggggggppggggggggggrhww
+    - ggggpgggggggggppggggggggggrhww
+    - ggggpgggggggggppggggggggggrhww
+    - ggggpgggggggggppggggpgggggrhww
+    - ggggpgggggggggppggggpgggggrhww
+    - ggggpgggggpgggppggggpgggggrhww
+    - pppppppppppppppppppppppppprhww
+    - pppppppppppppppppppppppppprhww
+    - pppppppppppppppppppppppppprhww
+    - ggpgggggggggggggggggggggggrhww
+    - ggpgggggggggggggggggggggggrhww
+    - ggpgggggggggggggggggggggggrhww
+    - ggpgggggggggggggggggggggggrhww
+    - ggpgggggggggggggggggggggggrhww
+    - ggpggggpgggggggggggggggpggrhww
+    - ggpggggpgggggggpgggggggpggrhww
+    - ggpggggpgggggggpgggggggpggrhww
+    - ggpggggpgggggggpgggggggpggrhww
+    - ggpggggpgggggggpgggggggpggrhww
+    - pppppppppppppppppppppppppgrhww
+    - ggggggggggggggggggggggggggrhww
+    - ggggggggggggggggggggggggggrhww
+    version: 1
+  managementId: config.city-layouts.waterknot
+  revision: 1
+map_names/waterknot.yaml:
+  data:
+    en: Waterknot
+    ko: 물매듭
+  managementId: config.map-names.waterknot
+  revision: 1
+registrations:
+- managementId: config.city-layouts.waterknot
+  path: assets/maps/city_layouts/waterknot.yaml
+  sha256: eb0219e0a48ca4bf91265da26ec88384d0d979e319971d2aa9a51e1d472346da
+  source:
+    operation: 트레이스편 지역 추가
+    path: assets/maps/city_layouts/waterknot.yaml
+    repository: slime-assets
+  version: main
+- managementId: config.map-names.waterknot
+  path: assets/maps/map_names/waterknot.yaml
+  sha256: 7a4427b60bbbe9ee086697d6bcab45e0b93d7b57ea40a04e789c198995f1407d
+  source:
+    operation: 트레이스편 지역 추가
+    path: assets/maps/map_names/waterknot.yaml
+    repository: slime-assets
+  version: main

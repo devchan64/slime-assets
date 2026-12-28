@@ -5,6 +5,10 @@ world-map.yaml:
         column: -1
         row: 3
         thumbnailId: image.ui.world-map.ash-edge
+      basket-road:
+        column: 6
+        row: -5
+        thumbnailId: image.ui.world-map.mill-ridge
       boar-ridge:
         column: 0
         row: 3
@@ -37,6 +41,10 @@ world-map.yaml:
         column: 2
         row: 2
         thumbnailId: image.ui.world-map.dry-creek
+      first-hearth:
+        column: 5
+        row: -5
+        thumbnailId: image.ui.world-map.cinder-path
       grainstead:
         column: -5
         row: 0
@@ -69,6 +77,10 @@ world-map.yaml:
         column: 1
         row: 0
         thumbnailId: image.ui.world-map.mist-lake
+      moonstone-flat:
+        column: 3
+        row: -2
+        thumbnailId: image.ui.world-map.dry-creek
       moss-clearing:
         column: -1
         row: -2
@@ -85,9 +97,17 @@ world-map.yaml:
         column: 2
         row: 1
         thumbnailId: image.ui.world-map.pebble-shore
+      potpass:
+        column: 7
+        row: -5
+        thumbnailId: image.ui.world-map.stonewarm
       reed-crossing:
         column: 1
         row: -1
+        thumbnailId: image.ui.world-map.reed-crossing
+      reed-knee:
+        column: 4
+        row: -3
         thumbnailId: image.ui.world-map.reed-crossing
       reedhaven:
         column: 2
@@ -97,6 +117,10 @@ world-map.yaml:
         column: -1
         row: -1
         thumbnailId: image.ui.world-map.root-trail
+      rope-bank:
+        column: 3
+        row: -3
+        thumbnailId: image.ui.world-map.clover-bank
       salt-flat:
         column: 4
         row: 0
@@ -109,10 +133,26 @@ world-map.yaml:
         column: 2
         row: 0
         thumbnailId: image.ui.world-map.silver-marsh
+      stone-slope:
+        column: 5
+        row: -4
+        thumbnailId: image.ui.world-map.broken-quarry
       stonewarm:
         column: 1
         row: 4
         thumbnailId: image.ui.world-map.stonewarm
+      upper-valley:
+        column: 4
+        row: -5
+        thumbnailId: image.ui.world-map.grove
+      waterknot:
+        column: 4
+        row: -2
+        thumbnailId: image.ui.world-map.reedhaven
+      white-ledge:
+        column: 4
+        row: -4
+        thumbnailId: image.ui.world-map.wind-hills
       wind-hills:
         column: 0
         row: 1
@@ -123,11 +163,11 @@ world-map.yaml:
         thumbnailId: image.ui.world-map.windrow-road
     version: 1
   managementId: config.world-map.presentation
-  revision: 2
+  revision: 3
 registrations:
 - managementId: config.world-map.presentation
   path: assets/maps/world-map.yaml
-  sha256: a6ad7db91ee1f925efcfbd12862f831171730ee42e24a90fa37165a918f20e0e
+  sha256: bcf36a623fc346381694dd63e3214f641302e29992b8337cec167bf1b9305c6d
   source:
     operation: 기존 월드맵 상대 좌표를 표시 전용 원본으로 분리; 이동 연결은 기존 웨이포인트 원본 유지
     repository: slime-server-private

@@ -1,0 +1,175 @@
+city_layouts/potpass.yaml:
+  data:
+    buildings:
+    - entrance:
+        column: 10
+        row: 13
+      facilityId: potpass-market
+      facing: south
+      floors: 1
+      height: 4
+      id: potpass-market
+      name: 광주리 시장
+      origin:
+        column: 8
+        row: 9
+      sprite:
+        contentWidth: 0.93746
+        textureKey: town-stonewarm-market-guide-v1
+      width: 4
+    - entrance:
+        column: 4
+        row: 8
+      facilityId: null
+      facing: south
+      floors: 1
+      height: 3
+      id: potpass-house-1
+      kind: residence
+      name: 주택 1
+      origin:
+        column: 3
+        row: 5
+      sprite:
+        contentWidth: 0.88936
+        textureKey: town-stonewarm-residence-artisan-guide-v1
+      width: 3
+    - entrance:
+        column: 20
+        row: 10
+      facilityId: null
+      facing: south
+      floors: 1
+      height: 2
+      id: potpass-house-2
+      kind: residence
+      name: 주택 2
+      origin:
+        column: 19
+        row: 8
+      sprite:
+        contentWidth: 0.83354
+        textureKey: town-stonewarm-residence-small-guide-v1
+      width: 2
+    - entrance:
+        column: 7
+        row: 22
+      facilityId: null
+      facing: south
+      floors: 1
+      height: 3
+      id: potpass-house-3
+      kind: residence
+      name: 주택 3
+      origin:
+        column: 6
+        row: 19
+      sprite:
+        contentWidth: 0.88936
+        textureKey: town-stonewarm-residence-artisan-guide-v1
+      width: 3
+    - entrance:
+        column: 15
+        row: 22
+      facilityId: null
+      facing: south
+      floors: 1
+      height: 2
+      id: potpass-house-4
+      kind: residence
+      name: 주택 4
+      origin:
+        column: 14
+        row: 20
+      sprite:
+        contentWidth: 0.83354
+        textureKey: town-stonewarm-residence-small-guide-v1
+      width: 2
+    - entrance:
+        column: 23
+        row: 22
+      facilityId: null
+      facing: south
+      floors: 1
+      height: 3
+      id: potpass-house-5
+      kind: residence
+      name: 주택 5
+      origin:
+        column: 22
+        row: 19
+      sprite:
+        contentWidth: 0.88936
+        textureKey: town-stonewarm-residence-artisan-guide-v1
+      width: 3
+    cityId: potpass
+    columns: 30
+    connections:
+    - column: 0
+      direction: west
+      id: potpass-to-basket-road
+      row: 15
+      target: basket-road
+    objects: []
+    rows: 30
+    safeTown: true
+    startPoint:
+      column: 12
+      row: 15
+    terrainRows:
+    - vvvddddddddddddddddddddddddsss
+    - vvvddddddddddddddddddddddddsss
+    - vvvddddddddddddddddddddddddsss
+    - vvvddddddddddddddddddddddddsss
+    - vvvddddddddddddddddddddddddsss
+    - vvvddddddddddddddddddddddddsss
+    - vvvddddddddddddddddddddddddsss
+    - vvvddddddddddddddddddddddddsss
+    - vvvdpddddddddddddddddddddddsss
+    - vvvdpddddddddddddddddddddddsss
+    - vvvdpdddddddddddddddpddddddsss
+    - vvvdpdddddddddddddddpddddddsss
+    - vvvdpdddddddddddddddpddddddsss
+    - vvvdpdddddpdddddddddpddddddsss
+    - ppppppppppppppppppppppppppdsss
+    - ppppppppppppppppppppppppppdsss
+    - ppppppppppppppppppppppppppdsss
+    - vvpddddddddddddddddddddddddsss
+    - vvpddddddddddddddddddddddddsss
+    - vvpddddddddddddddddddddddddsss
+    - vvpddddddddddddddddddddddddsss
+    - vvpddddddddddddddddddddddddsss
+    - vvpddddpdddddddpdddddddpdddsss
+    - vvpddddpdddddddpdddddddpdddsss
+    - vvpddddpdddddddpdddddddpdddsss
+    - vvpddddpdddddddpdddddddpdddsss
+    - vvpddddpdddddddpdddddddpdddsss
+    - pppppppppppppppppppppppppddsss
+    - vvvddddddddddddddddddddddddsss
+    - vvvddddddddddddddddddddddddsss
+    version: 1
+  managementId: config.city-layouts.potpass
+  revision: 1
+map_names/potpass.yaml:
+  data:
+    en: Potpass
+    ko: 솥고개
+  managementId: config.map-names.potpass
+  revision: 1
+registrations:
+- managementId: config.city-layouts.potpass
+  path: assets/maps/city_layouts/potpass.yaml
+  sha256: 2eb3564f68387e4ea10f2da3077309b89393cee4c478323086075a85a77ae1a4
+  source:
+    operation: 트레이스편 지역 추가
+    path: assets/maps/city_layouts/potpass.yaml
+    repository: slime-assets
+  version: main
+- managementId: config.map-names.potpass
+  path: assets/maps/map_names/potpass.yaml
+  sha256: 18f9fb8465b039c04fabc4d136d96031a678d224f5f459f3415ee8d2221a1ac3
+  source:
+    operation: 트레이스편 지역 추가
+    path: assets/maps/map_names/potpass.yaml
+    repository: slime-assets
+  version: main

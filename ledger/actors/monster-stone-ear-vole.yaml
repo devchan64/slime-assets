@@ -1,0 +1,224 @@
+image_versions:
+  columns:
+    - image_id
+    - image_version
+    - source_path
+    - image_sha256
+    - image_width
+    - image_height
+    - published_path
+  rows:
+    - - sprite.monster.stone-ear-vole.idle.main.image
+      - main
+      - assets/sprites/monsters/registered/stone-ear-vole/idle-main/sheet.png
+      - f7b2d735576ae04114acffb2b54c17db4b278b8a8ff7abeedf382ba63e702075
+      - 153
+      - 128
+      - /registered-assets/assets/sprites/monsters/registered/stone-ear-vole/idle-main/sheet.png
+    - - sprite.monster.stone-ear-vole.ready.main.image
+      - main
+      - assets/sprites/monsters/registered/stone-ear-vole/ready-main/sheet.png
+      - 872690c2f84ba19580c74559b0d40baf725f7e82da93cd2bbf75a4330a713a7b
+      - 241
+      - 128
+      - /registered-assets/assets/sprites/monsters/registered/stone-ear-vole/ready-main/sheet.png
+sprite_action_bindings:
+  columns:
+    - profile_id
+    - context
+    - action
+    - animation_id
+    - sheet_version
+    - clip_id
+    - playback_fps
+    - body_height
+    - scale_ratio
+    - fixed_frame_index
+  rows:
+    - - stone-ear-vole
+      - battle
+      - ready
+      - monster.stone-ear-vole.ready
+      - main
+      - ready.down_left
+      - null
+      - '96'
+      - '1'
+      - null
+    - - stone-ear-vole
+      - field
+      - idle
+      - monster.stone-ear-vole.idle
+      - main
+      - idle.down_left
+      - 6
+      - '96'
+      - '1'
+      - null
+sprite_clip_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - frame_id
+    - duration_ms
+  rows:
+    - - monster.stone-ear-vole.idle
+      - main
+      - idle.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.stone-ear-vole.ready
+      - main
+      - ready.down_left
+      - 0
+      - frame.0
+      - 167
+sprite_clips:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - clip_order
+    - action
+    - direction
+    - loop
+    - next_clip_id
+  rows:
+    - - monster.stone-ear-vole.idle
+      - main
+      - idle.down_left
+      - 0
+      - idle
+      - down_left
+      - true
+      - null
+    - - monster.stone-ear-vole.ready
+      - main
+      - ready.down_left
+      - 0
+      - ready
+      - down_left
+      - true
+      - null
+sprite_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - frame_id
+    - frame_order
+    - rect_x
+    - rect_y
+    - width
+    - height
+    - anchor_x
+    - anchor_y
+  rows:
+    - - monster.stone-ear-vole.idle
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 153
+      - 128
+      - '76'
+      - '126'
+    - - monster.stone-ear-vole.ready
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 241
+      - 128
+      - '120'
+      - '126'
+sprite_markers:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - marker_type
+    - marker_order
+  rows: []
+sprite_profiles:
+  columns:
+    - profile_id
+    - actor_kind
+    - display_name
+    - artwork_direction
+    - retired
+    - height_percent
+  rows:
+    - - stone-ear-vole
+      - monster
+      - stone-ear-vole
+      - down_left
+      - false
+      - null
+sprite_sheet_versions:
+  columns:
+    - animation_id
+    - sheet_version
+    - image_id
+    - image_version
+    - metadata_path
+    - source_metadata
+    - metadata_sha256
+    - source_sha256
+    - fps
+    - has_markers
+  rows:
+    - - monster.stone-ear-vole.idle
+      - main
+      - sprite.monster.stone-ear-vole.idle.main.image
+      - main
+      - assets/sprites/monsters/registered/stone-ear-vole/idle-main/sheet.animation.json
+      - confirmedRevision: r1
+        mirroredFrames: false
+        source: imagegen-b512f03a-62f4-4113-80e6-8b332ebfc85d
+      - 6e0c22b17e80174285a3d891ee937435d78c86c5d843a3cdbcd3100541aee565
+      - 027aeb88244ad49bea5efe29276eab951444ba733297926f815c987c899517d6
+      - 6
+      - false
+    - - monster.stone-ear-vole.ready
+      - main
+      - sprite.monster.stone-ear-vole.ready.main.image
+      - main
+      - assets/sprites/monsters/registered/stone-ear-vole/ready-main/sheet.animation.json
+      - confirmedRevision: r1
+        mirroredFrames: false
+        source: imagegen-b512f03a-62f4-4113-80e6-8b332ebfc85d
+      - f56878ed3b8aae2cccda66647a3477c1b0729ace89813c1c54ef54b36c876f0b
+      - 027aeb88244ad49bea5efe29276eab951444ba733297926f815c987c899517d6
+      - 6
+      - false
+registrations:
+- managementId: sprite.monster.stone-ear-vole.idle.main.animation
+  sheet:
+  - monster.stone-ear-vole.idle
+  - main
+  source:
+    repository: imagegen-b512f03a-62f4-4113-80e6-8b332ebfc85d
+  version: main
+- image: original
+  managementId: sprite.monster.stone-ear-vole.idle.main.image
+  source:
+    repository: imagegen-b512f03a-62f4-4113-80e6-8b332ebfc85d
+  version: main
+- managementId: sprite.monster.stone-ear-vole.ready.main.animation
+  sheet:
+  - monster.stone-ear-vole.ready
+  - main
+  source:
+    repository: imagegen-b512f03a-62f4-4113-80e6-8b332ebfc85d
+  version: main
+- image: original
+  managementId: sprite.monster.stone-ear-vole.ready.main.image
+  source:
+    repository: imagegen-b512f03a-62f4-4113-80e6-8b332ebfc85d
+  version: main

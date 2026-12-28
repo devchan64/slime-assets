@@ -1258,8 +1258,14 @@ field_waypoints/lantern-wood.yaml:
       name: 남쪽 웨이포인트
       target: silver-marsh
       targetWaypointId: silver-marsh-to-lantern-wood
+    - direction: east
+      edgeOffset: 16
+      id: lantern-wood-to-moonstone-flat
+      name: 동쪽 웨이포인트
+      target: moonstone-flat
+      targetWaypointId: moonstone-flat-to-lantern-wood
   managementId: config.field-waypoints.lantern-wood
-  revision: 2
+  revision: 3
 map_names/lantern-wood.yaml:
   data:
     en: Lantern Wood
@@ -3029,7 +3035,7 @@ registrations:
   version: v1
 - managementId: config.field-waypoints.lantern-wood
   path: assets/maps/field_waypoints/lantern-wood.yaml
-  sha256: 403ead01eed353462be5f2c6010fb681abfede2abab4922a80acd41dab3a3dff
+  sha256: 5ace50cf225f2d2fc1ce21c1c552a22a93f18ed1144b6e8e0d3d3bb90b503115
   source:
     operation: 맵 배치·통행 원본 이전
     path: config/field_waypoints/lantern-wood.yaml
