@@ -1,0 +1,29 @@
+schema_version: 1
+map_id: upper-valley
+title: 그물 너머의 메아리
+status: main
+source:
+  repository: slime-workflow
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-28_14-53-50-bc000361
+  attempt: 7e5ac65eeace4a06969e4156bdfa5875
+  duration_seconds: 131.123
+  revision: r2
+settings:
+  seed: 5309
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: true
+  separate_mr: true
+termination_reason: audio_end_token
+tracks:
+  vocal:
+    file: upper-valley-vocal-main.mp3
+    management_id: audio.bgm.upper-valley.vocal.mp3
+    version: v1
+    sha256: 6b20d21dbc64b53d101ae5492659ce9f69d6f0b2d02cc7a351b4bf59df7398df
+  instrumental:
+    file: upper-valley-instrumental-main.mp3
+    management_id: audio.bgm.upper-valley.instrumental.mp3
+    version: v1
+    sha256: 732de9393ea91d11da6b96c4842c736e9644f2aa0c95e6314a6cc685e8082eb9

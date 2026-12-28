@@ -3,15 +3,22 @@ map_id: reed-crossing-battle
 title: 물살을 가르며
 status: main
 source:
-  repository: slime-assets
-  generator: Sound
-  revision: r1
-  review_file: reed-crossing-battle-r1.mp3
-  duration_seconds: 72
+  repository: slime-workflow
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-28_13-01-06-a56a39c0
+  attempt: 5f510c6074d140b4b30139286a417904
+  duration_seconds: 106.696
+  revision: r9
+settings:
+  seed: 4204
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: true
+  separate_mr: true
+termination_reason: audio_end_token
 tracks:
   instrumental:
     file: reed-crossing-battle-instrumental-main.mp3
     management_id: audio.bgm.reed-crossing-battle.instrumental.mp3
-    version: v1
-    sha256: 2e0868f7ed1016a4647a81c24c76499bb0450d4293eb30687946b5aa43855142
-    title: 물살을 가르며
+    version: v2
+    sha256: d0bddb6b7c2941b208af1151b66863d217293bacc14ded1c0c2e4ecfb9c981b6

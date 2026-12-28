@@ -1,0 +1,29 @@
+schema_version: 1
+map_id: first-hearth
+title: 돌에 남은 온기
+status: main
+source:
+  repository: slime-workflow
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-28_14-06-54-d174813c
+  attempt: 53884bb6194242d9bae51cdd5fb58d78
+  duration_seconds: 100.241
+  revision: r2
+settings:
+  seed: 5304
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: true
+  separate_mr: true
+termination_reason: audio_end_token
+tracks:
+  vocal:
+    file: first-hearth-vocal-main.mp3
+    management_id: audio.bgm.first-hearth.vocal.mp3
+    version: v1
+    sha256: bc84440ad3f76729ceb6d5e8a5af70bd0cd734701172c422187920bcd360a4f4
+  instrumental:
+    file: first-hearth-instrumental-main.mp3
+    management_id: audio.bgm.first-hearth.instrumental.mp3
+    version: v1
+    sha256: 99f5d79ae94ccc25114bf47fbcaea47b03796450678a9f9f8e7f1f60684eda47

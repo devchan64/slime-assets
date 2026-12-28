@@ -1,0 +1,29 @@
+schema_version: 1
+map_id: moonstone-flat
+title: 두 줄의 달빛
+status: main
+source:
+  repository: slime-workflow
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-28_14-06-54-47fe187d
+  attempt: 55c3f22047624d7dbe97c4a5e9d07646
+  duration_seconds: 115.101
+  revision: r2
+settings:
+  seed: 5305
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: true
+  separate_mr: true
+termination_reason: audio_end_token
+tracks:
+  vocal:
+    file: moonstone-flat-vocal-main.mp3
+    management_id: audio.bgm.moonstone-flat.vocal.mp3
+    version: v1
+    sha256: 9a9d552e784ec666cb5405be85d1a482eaadfa51ea5d28740272b6963544c6c8
+  instrumental:
+    file: moonstone-flat-instrumental-main.mp3
+    management_id: audio.bgm.moonstone-flat.instrumental.mp3
+    version: v1
+    sha256: a45d967b028aa60717794f50d14b033fea2c979400e7282d298e3df582eaeaab

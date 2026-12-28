@@ -1,0 +1,29 @@
+schema_version: 1
+map_id: waterknot
+title: 저울이 멎는 자리
+status: main
+source:
+  repository: slime-workflow
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-28_14-06-54-4175f0ba
+  attempt: 11b5564a824b486db175b773c522f1da
+  duration_seconds: 116.1
+  revision: r2
+settings:
+  seed: 5302
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: true
+  separate_mr: true
+termination_reason: audio_end_token
+tracks:
+  vocal:
+    file: waterknot-vocal-main.mp3
+    management_id: audio.bgm.waterknot.vocal.mp3
+    version: v1
+    sha256: 730fd5db37d6f099e1ffab5e7ed93c0a6d25485792a7c35da3cb227ac78a4752
+  instrumental:
+    file: waterknot-instrumental-main.mp3
+    management_id: audio.bgm.waterknot.instrumental.mp3
+    version: v1
+    sha256: c7a9bb0a88447fcdd7ceb6133e0a312283359d6fe67eebf9aa814433bd3a5f6a
