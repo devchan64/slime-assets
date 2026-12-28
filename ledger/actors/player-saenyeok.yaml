@@ -1,0 +1,177 @@
+image_versions:
+  columns:
+    - image_id
+    - image_version
+    - source_path
+    - image_sha256
+    - image_width
+    - image_height
+    - published_path
+  rows:
+    - - image.character.saenyeok.idle-main
+      - main-edit-2026-12-28_22-04-34-b60318cd
+      - assets/characters/saenyeok/animations/idle/idle-main.png
+      - 728eed48698742be8c1783308f4d3b49579a4f627169d6837d870335c1364a7c
+      - 256
+      - 256
+      - /registered-assets/assets/characters/saenyeok/animations/idle/idle-main.png
+sprite_action_bindings:
+  columns:
+    - profile_id
+    - context
+    - action
+    - animation_id
+    - sheet_version
+    - clip_id
+    - playback_fps
+    - body_height
+    - scale_ratio
+    - fixed_frame_index
+  rows:
+    - - saenyeok
+      - field
+      - idle
+      - character.saenyeok.idle
+      - main.edit-2026-12-28_22-04-34-b60318cd
+      - idle.down_right
+      - 6
+      - '243'
+      - '1'
+      - null
+sprite_clip_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - frame_id
+    - duration_ms
+  rows:
+    - - character.saenyeok.idle
+      - main.edit-2026-12-28_22-04-34-b60318cd
+      - idle.down_right
+      - 0
+      - down_right.0
+      - 167
+sprite_clips:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - clip_order
+    - action
+    - direction
+    - loop
+    - next_clip_id
+  rows:
+    - - character.saenyeok.idle
+      - main.edit-2026-12-28_22-04-34-b60318cd
+      - idle.down_right
+      - 0
+      - idle
+      - down_right
+      - false
+      - null
+sprite_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - frame_id
+    - frame_order
+    - rect_x
+    - rect_y
+    - width
+    - height
+    - anchor_x
+    - anchor_y
+  rows:
+    - - character.saenyeok.idle
+      - main.edit-2026-12-28_22-04-34-b60318cd
+      - down_right.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+sprite_markers:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - marker_type
+    - marker_order
+  rows: []
+sprite_profiles:
+  columns:
+    - profile_id
+    - actor_kind
+    - display_name
+    - artwork_direction
+    - retired
+    - height_percent
+  rows:
+    - - saenyeok
+      - player
+      - 새녘
+      - down_right
+      - false
+      - 103
+sprite_sheet_versions:
+  columns:
+    - animation_id
+    - sheet_version
+    - image_id
+    - image_version
+    - metadata_path
+    - source_metadata
+    - metadata_sha256
+    - source_sha256
+    - fps
+    - has_markers
+  rows:
+    - - character.saenyeok.idle
+      - main.edit-2026-12-28_22-04-34-b60318cd
+      - image.character.saenyeok.idle-main
+      - main-edit-2026-12-28_22-04-34-b60318cd
+      - assets/characters/saenyeok/animations/idle/idle-main.animation.json
+      - bodyReference:
+          frameId: down_right.0
+          headY: 11
+        expectedBinding: null
+        newPlayerHeightPercent: 103
+        newProfileName: 새녘
+        operation: exec-acc62fd3-1b9f-4cfa-99e3-6c27153dc854
+        path: baseline/player/mimyeong/sprite-sheets/saenyeok-idle-down-right-main.png
+        referenceBodyHeight: 243
+        replaceBinding:
+        - saenyeok
+        - field
+        - idle
+        repository: slime-workflow
+        sheetHistoryId: 2026-12-28_22-04-34-b60318cd
+      - 0f6f0a2b68f4697c016f3c5e2970292cadf42a25caf3bc71cf9052d5150dd30b
+      - 97696e69299daf6a554d265e6c5893c8f29c902867d87edbfaa3589018453750
+      - 6
+      - true
+registrations:
+- image: original
+  managementId: image.character.saenyeok.idle-main
+  source:
+    operation: exec-acc62fd3-1b9f-4cfa-99e3-6c27153dc854
+    path: baseline/player/mimyeong/sprite-sheets/saenyeok-idle-down-right-main.png
+    repository: slime-workflow
+    sheetHistoryId: 2026-12-28_22-04-34-b60318cd
+  version: main
+- managementId: sprite.animation.characters.saenyeok.idle-main
+  sheet:
+  - character.saenyeok.idle
+  - main.edit-2026-12-28_22-04-34-b60318cd
+  source:
+    operation: exec-acc62fd3-1b9f-4cfa-99e3-6c27153dc854
+    path: baseline/player/mimyeong/sprite-sheets/saenyeok-idle-down-right-main.png
+    repository: slime-workflow
+    sheetHistoryId: 2026-12-28_22-04-34-b60318cd
+  version: main

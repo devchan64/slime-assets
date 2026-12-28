@@ -182,3 +182,36 @@ class SpriteInboxTests(TestCase):
             ):
                 with self.subTest(option=option, change=change), self.assertRaises(ValueError):
                     sprite_inbox.validate_sprite_delivery_record(valid | change)
+
+
+class FirstPlayerIdleTests(TestCase):
+    def setUp(self):
+        tables = dict(sprite_profiles={}, sprite_action_bindings={})
+        self.edit = sprite_inbox.SpriteBindingEdit(
+            dict(metadata='assets/characters/sample/animations/idle/idle-main.animation.json'),
+            dict(sprite_profiles={}, sprite_action_bindings={}),
+            dict(animationId='character.sample.idle', version='main', fps=6,
+                 clips=[dict(action='idle', direction='down_right', clipId='idle.down_right')]),
+            dict(newPlayerHeightPercent=103, newProfileName='예시', expectedBinding=None,
+                 replaceBinding=['sample', 'field', 'idle'], referenceBodyHeight=243),
+            tables, ('character.sample.idle', 'main'),
+        )
+
+    def test_separate_player_and_field_binding(self):
+        sprite_inbox.prepare_first_player_idle(self.edit)
+        rows = self.edit.current_table_rows
+        self.assertEqual(rows['sprite_profiles'][('sample',)], ['sample', 'player', '예시', 'down_right', False, 103])
+        binding = rows['sprite_action_bindings'][('sample', 'field', 'idle')]
+        self.assertEqual(binding[3:8], ['character.sample.idle', 'main', 'idle.down_right', 6, '243'])
+
+    def test_existing_profile_is_not_replaced(self):
+        self.edit.previous_database_tables['sprite_profiles'][('sample',)] = ['sample', 'companion']
+        with self.assertRaises(sprite_inbox.LedgerMergeConflict):
+            sprite_inbox.prepare_first_player_idle(self.edit)
+        self.assertFalse(any(self.edit.current_table_rows.values()))
+
+    def test_invalid_body_height_leaves_no_partial_profile(self):
+        self.edit.current_source_data['referenceBodyHeight'] = 0
+        with self.assertRaises(ValueError):
+            sprite_inbox.prepare_first_player_idle(self.edit)
+        self.assertFalse(any(self.edit.current_table_rows.values()))

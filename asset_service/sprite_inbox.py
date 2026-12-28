@@ -57,6 +57,8 @@ from asset_service.registrations import (
 
 
 MONSTER_BODY_HEIGHT_RATIO = 0.75
+NEW_PLAYER_HEIGHT = 'newPlayerHeightPercent'
+PLAYER_FIELD_FPS = 6
 NEW_PROFILE_NAME = 'newProfileName'
 REPLACEMENT_BINDING_FIELD = 'replaceBinding'
 EXPECTED_BINDING_FIELD = 'expectedBinding'
@@ -83,6 +85,10 @@ LEFT_READY_CLIP = f'{READY_ACTION_NAME}.{LEFT_FACING_DIRECTION}'
 ATTACK_ACTION_NAME = 'attack'
 HURT_ACTION_NAME = 'hurt'
 ACTOR_ANIMATION_DIRECTORY = 'animations'
+PLAYER_IDLE_PATH = (
+    f'{CHARACTER_ASSET_PREFIX}{{}}/{ACTOR_ANIMATION_DIRECTORY}/{IDLE_ACTION_NAME}/'
+    f'{IDLE_ACTION_NAME}-{ADOPTED_SHEET_VERSION}{ANIMATION_DOCUMENT_SUFFIX}'
+)
 PLAYER_BATTLE_ACTIONS = ('push-kick', 'heavy-slash', 'rising-slash', 'thrust', 'strong-strike', HURT_ACTION_NAME)
 PLAYER_ACTION_BY_PATH = {
     f'assets/characters/garam/animations/light-leather/{battle_action_name}/{battle_action_name}-main.animation.json': battle_action_name
@@ -327,6 +333,38 @@ def prepare_player_binding(sprite_binding_edit, player_battle_action):
     ]
 
 
+def prepare_first_player_idle(edit: SpriteBindingEdit):
+    """첫 야외 대기 시트에 한해 별도 플레이어를 만든다. 기존 프로필은 재사용하지 않는다."""
+    source = edit.current_source_data
+    actor_id = sheet_actor_id(edit.current_metadata_path, edit.current_sheet_key[0])
+    key = (actor_id, FIELD_ACTION_CONTEXT, IDLE_ACTION_NAME)
+    if (actor_id,) in edit.previous_database_tables[SPRITE_PROFILE_TABLE] or key in edit.current_bindings_table:
+        raise LedgerMergeConflict('플레이어 프로필 또는 대기 동작이 이미 등록됐습니다.')
+    name = source.get(NEW_PROFILE_NAME)
+    height = source[NEW_PLAYER_HEIGHT]
+    sheet = edit.current_sheet_data
+    (clip,) = sheet['clips']
+    if (
+        not isinstance(name, str) or not name.isprintable() or not 1 <= len(name) <= 64 or name.strip() != name
+        or type(height) is not int or not 0 < height <= 2147483647
+        or source.get(REPLACEMENT_BINDING_FIELD) != list(key)
+        or source.get(EXPECTED_BINDING_FIELD, False) is not None
+        or edit.current_metadata_path != PLAYER_IDLE_PATH.format(actor_id)
+        or sheet['animationId'] != CHARACTER_ANIMATION_TEMPLATE.format(actor_id, IDLE_ACTION_NAME)
+        or sheet['version'] != ADOPTED_SHEET_VERSION or sheet.get('fps') != PLAYER_FIELD_FPS
+        or clip['action'] != IDLE_ACTION_NAME or clip['direction'] != RIGHT_FACING_DIRECTION
+        or clip['clipId'] != f'{IDLE_ACTION_NAME}.{RIGHT_FACING_DIRECTION}'
+    ):
+        raise ValueError('최초 플레이어 대기 시트의 프로필 또는 동작 오류')
+    body_height = character_body_height(edit)
+    edit.current_table_rows[SPRITE_PROFILE_TABLE][(actor_id,)] = [
+        actor_id, PLAYER_PROFILE_KIND, name, RIGHT_FACING_DIRECTION, False, height,
+    ]
+    edit.current_table_rows[SPRITE_BINDING_TABLE][key] = [
+        *key, *edit.current_sheet_key, clip['clipId'], PLAYER_FIELD_FPS, body_height, '1', None,
+    ]
+
+
 def read_companion_target(sprite_binding_edit: SpriteBindingEdit) -> tuple[str, str]:
     metadata_path_parts = sprite_binding_edit.current_metadata_path.split('/')
     if (
@@ -564,6 +602,8 @@ def apply_sprite_delivery(current_database_connection, current_delivery_data):
 
     if current_delivery_record['before'] is not None and not sprite_binding_edit.reconfirm_companion_sheet:
         replace_sheet_bindings(sprite_binding_edit)
+    elif NEW_PLAYER_HEIGHT in current_source_data:
+        prepare_first_player_idle(sprite_binding_edit)
     elif current_metadata_path in PLAYER_ACTION_BY_PATH:
         prepare_player_binding(sprite_binding_edit, PLAYER_ACTION_BY_PATH[current_metadata_path])
     elif current_metadata_path.startswith(CHARACTER_ASSET_PREFIX):
