@@ -1,0 +1,802 @@
+image_versions:
+  columns:
+    - image_id
+    - image_version
+    - source_path
+    - image_sha256
+    - image_width
+    - image_height
+    - published_path
+  rows:
+    - - sprite.monster.jade-beetle.attack.main.image
+      - main
+      - assets/sprites/monsters/registered/jade-beetle/attack-main/sheet.png
+      - c186f3bf81e1682906fda7a26a25249cbe5549682791bf425d2511890c6fc7d5
+      - 1152
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/jade-beetle/attack-main/sheet.png
+    - - sprite.monster.jade-beetle.hurt.main.image
+      - main
+      - assets/sprites/monsters/registered/jade-beetle/hurt-main/sheet.png
+      - 4a0e48b0a7cbcb04e5b19238272c4b10b2c130071ab209b7a081fc1dc9d5afff
+      - 1152
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/jade-beetle/hurt-main/sheet.png
+    - - sprite.monster.jade-beetle.idle.main.image
+      - main
+      - assets/sprites/monsters/registered/jade-beetle/idle-main/sheet.png
+      - 82a1580d35014c4e668b76e7b0675369b8f4f14e735970b144403d741533accb
+      - 1728
+      - 128
+      - /registered-assets/assets/sprites/monsters/registered/jade-beetle/idle-main/sheet.png
+    - - sprite.monster.jade-beetle.ready.main.image
+      - main
+      - assets/sprites/monsters/registered/jade-beetle/ready-main/sheet.png
+      - 4826634b5b1e11aef51ce799d1623066aefad8062e7df38e76679acecbe88101
+      - 2880
+      - 128
+      - /registered-assets/assets/sprites/monsters/registered/jade-beetle/ready-main/sheet.png
+sprite_action_bindings:
+  columns:
+    - profile_id
+    - context
+    - action
+    - animation_id
+    - sheet_version
+    - clip_id
+    - playback_fps
+    - body_height
+    - scale_ratio
+    - fixed_frame_index
+  rows:
+    - - jade-beetle
+      - battle
+      - attack
+      - monster.jade-beetle.attack
+      - main
+      - attack.down_left
+      - null
+      - '96'
+      - '1'
+      - null
+    - - jade-beetle
+      - battle
+      - hurt
+      - monster.jade-beetle.hurt
+      - main
+      - hurt.down_left
+      - null
+      - '96'
+      - '1'
+      - null
+    - - jade-beetle
+      - battle
+      - ready
+      - monster.jade-beetle.ready
+      - main
+      - ready.down_left
+      - null
+      - '96'
+      - '1'
+      - null
+    - - jade-beetle
+      - field
+      - idle
+      - monster.jade-beetle.idle
+      - main
+      - idle.down_left
+      - 6
+      - '96'
+      - '1'
+      - null
+sprite_clip_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - frame_id
+    - duration_ms
+  rows:
+    - - monster.jade-beetle.attack
+      - main
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.jade-beetle.attack
+      - main
+      - attack.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.jade-beetle.attack
+      - main
+      - attack.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.jade-beetle.attack
+      - main
+      - attack.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.jade-beetle.attack
+      - main
+      - attack.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.jade-beetle.attack
+      - main
+      - attack.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.jade-beetle.attack
+      - main
+      - attack.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.jade-beetle.attack
+      - main
+      - attack.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.jade-beetle.hurt
+      - main
+      - hurt.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.jade-beetle.hurt
+      - main
+      - hurt.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.jade-beetle.hurt
+      - main
+      - hurt.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.jade-beetle.hurt
+      - main
+      - hurt.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.jade-beetle.hurt
+      - main
+      - hurt.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.jade-beetle.hurt
+      - main
+      - hurt.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.jade-beetle.hurt
+      - main
+      - hurt.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.jade-beetle.hurt
+      - main
+      - hurt.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.jade-beetle.idle
+      - main
+      - idle.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.jade-beetle.idle
+      - main
+      - idle.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.jade-beetle.idle
+      - main
+      - idle.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.jade-beetle.idle
+      - main
+      - idle.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.jade-beetle.idle
+      - main
+      - idle.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.jade-beetle.idle
+      - main
+      - idle.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.jade-beetle.ready
+      - main
+      - ready.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.jade-beetle.ready
+      - main
+      - ready.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.jade-beetle.ready
+      - main
+      - ready.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.jade-beetle.ready
+      - main
+      - ready.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.jade-beetle.ready
+      - main
+      - ready.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.jade-beetle.ready
+      - main
+      - ready.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.jade-beetle.ready
+      - main
+      - ready.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.jade-beetle.ready
+      - main
+      - ready.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.jade-beetle.ready
+      - main
+      - ready.down_left
+      - 8
+      - frame.8
+      - 167
+    - - monster.jade-beetle.ready
+      - main
+      - ready.down_left
+      - 9
+      - frame.9
+      - 167
+sprite_clips:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - clip_order
+    - action
+    - direction
+    - loop
+    - next_clip_id
+  rows:
+    - - monster.jade-beetle.attack
+      - main
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
+    - - monster.jade-beetle.hurt
+      - main
+      - hurt.down_left
+      - 0
+      - hurt
+      - down_left
+      - false
+      - null
+    - - monster.jade-beetle.idle
+      - main
+      - idle.down_left
+      - 0
+      - idle
+      - down_left
+      - true
+      - null
+    - - monster.jade-beetle.ready
+      - main
+      - ready.down_left
+      - 0
+      - ready
+      - down_left
+      - true
+      - null
+sprite_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - frame_id
+    - frame_order
+    - rect_x
+    - rect_y
+    - width
+    - height
+    - anchor_x
+    - anchor_y
+  rows:
+    - - monster.jade-beetle.attack
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 288
+      - 128
+      - '145'
+      - '124'
+    - - monster.jade-beetle.attack
+      - main
+      - frame.1
+      - 1
+      - 288
+      - 0
+      - 288
+      - 128
+      - '145'
+      - '124'
+    - - monster.jade-beetle.attack
+      - main
+      - frame.2
+      - 2
+      - 576
+      - 0
+      - 288
+      - 128
+      - '145'
+      - '124'
+    - - monster.jade-beetle.attack
+      - main
+      - frame.3
+      - 3
+      - 864
+      - 0
+      - 288
+      - 128
+      - '145'
+      - '124'
+    - - monster.jade-beetle.attack
+      - main
+      - frame.4
+      - 4
+      - 0
+      - 128
+      - 288
+      - 128
+      - '145'
+      - '124'
+    - - monster.jade-beetle.attack
+      - main
+      - frame.5
+      - 5
+      - 288
+      - 128
+      - 288
+      - 128
+      - '145'
+      - '124'
+    - - monster.jade-beetle.attack
+      - main
+      - frame.6
+      - 6
+      - 576
+      - 128
+      - 288
+      - 128
+      - '145'
+      - '124'
+    - - monster.jade-beetle.attack
+      - main
+      - frame.7
+      - 7
+      - 864
+      - 128
+      - 288
+      - 128
+      - '145'
+      - '124'
+    - - monster.jade-beetle.hurt
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 288
+      - 128
+      - '143'
+      - '124'
+    - - monster.jade-beetle.hurt
+      - main
+      - frame.1
+      - 1
+      - 288
+      - 0
+      - 288
+      - 128
+      - '143'
+      - '124'
+    - - monster.jade-beetle.hurt
+      - main
+      - frame.2
+      - 2
+      - 576
+      - 0
+      - 288
+      - 128
+      - '143'
+      - '124'
+    - - monster.jade-beetle.hurt
+      - main
+      - frame.3
+      - 3
+      - 864
+      - 0
+      - 288
+      - 128
+      - '143'
+      - '124'
+    - - monster.jade-beetle.hurt
+      - main
+      - frame.4
+      - 4
+      - 0
+      - 128
+      - 288
+      - 128
+      - '143'
+      - '124'
+    - - monster.jade-beetle.hurt
+      - main
+      - frame.5
+      - 5
+      - 288
+      - 128
+      - 288
+      - 128
+      - '143'
+      - '124'
+    - - monster.jade-beetle.hurt
+      - main
+      - frame.6
+      - 6
+      - 576
+      - 128
+      - 288
+      - 128
+      - '143'
+      - '124'
+    - - monster.jade-beetle.hurt
+      - main
+      - frame.7
+      - 7
+      - 864
+      - 128
+      - 288
+      - 128
+      - '143'
+      - '124'
+    - - monster.jade-beetle.idle
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 288
+      - 128
+      - '144'
+      - '126'
+    - - monster.jade-beetle.idle
+      - main
+      - frame.1
+      - 1
+      - 288
+      - 0
+      - 288
+      - 128
+      - '144'
+      - '126'
+    - - monster.jade-beetle.idle
+      - main
+      - frame.2
+      - 2
+      - 576
+      - 0
+      - 288
+      - 128
+      - '144'
+      - '126'
+    - - monster.jade-beetle.idle
+      - main
+      - frame.3
+      - 3
+      - 864
+      - 0
+      - 288
+      - 128
+      - '144'
+      - '126'
+    - - monster.jade-beetle.idle
+      - main
+      - frame.4
+      - 4
+      - 1152
+      - 0
+      - 288
+      - 128
+      - '144'
+      - '126'
+    - - monster.jade-beetle.idle
+      - main
+      - frame.5
+      - 5
+      - 1440
+      - 0
+      - 288
+      - 128
+      - '144'
+      - '126'
+    - - monster.jade-beetle.ready
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 288
+      - 128
+      - '146'
+      - '126'
+    - - monster.jade-beetle.ready
+      - main
+      - frame.1
+      - 1
+      - 288
+      - 0
+      - 288
+      - 128
+      - '146'
+      - '126'
+    - - monster.jade-beetle.ready
+      - main
+      - frame.2
+      - 2
+      - 576
+      - 0
+      - 288
+      - 128
+      - '146'
+      - '126'
+    - - monster.jade-beetle.ready
+      - main
+      - frame.3
+      - 3
+      - 864
+      - 0
+      - 288
+      - 128
+      - '146'
+      - '126'
+    - - monster.jade-beetle.ready
+      - main
+      - frame.4
+      - 4
+      - 1152
+      - 0
+      - 288
+      - 128
+      - '146'
+      - '126'
+    - - monster.jade-beetle.ready
+      - main
+      - frame.5
+      - 5
+      - 1440
+      - 0
+      - 288
+      - 128
+      - '146'
+      - '126'
+    - - monster.jade-beetle.ready
+      - main
+      - frame.6
+      - 6
+      - 1728
+      - 0
+      - 288
+      - 128
+      - '146'
+      - '126'
+    - - monster.jade-beetle.ready
+      - main
+      - frame.7
+      - 7
+      - 2016
+      - 0
+      - 288
+      - 128
+      - '146'
+      - '126'
+    - - monster.jade-beetle.ready
+      - main
+      - frame.8
+      - 8
+      - 2304
+      - 0
+      - 288
+      - 128
+      - '146'
+      - '126'
+    - - monster.jade-beetle.ready
+      - main
+      - frame.9
+      - 9
+      - 2592
+      - 0
+      - 288
+      - 128
+      - '146'
+      - '126'
+sprite_markers:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - marker_type
+    - marker_order
+  rows: []
+sprite_profiles:
+  columns:
+    - profile_id
+    - actor_kind
+    - display_name
+    - artwork_direction
+    - retired
+    - height_percent
+  rows:
+    - - jade-beetle
+      - monster
+      - jade-beetle
+      - down_left
+      - false
+      - null
+sprite_sheet_versions:
+  columns:
+    - animation_id
+    - sheet_version
+    - image_id
+    - image_version
+    - metadata_path
+    - source_metadata
+    - metadata_sha256
+    - source_sha256
+    - fps
+    - has_markers
+  rows:
+    - - monster.jade-beetle.attack
+      - main
+      - sprite.monster.jade-beetle.attack.main.image
+      - main
+      - assets/sprites/monsters/registered/jade-beetle/attack-main/sheet.animation.json
+      - confirmedRevision: r1
+        mirroredFrames: false
+        source: palette-2026-12-28_09-39-40-20c42091
+      - f24d306551c97452c71fc868db61172ae57b0fa673ba36c780e1df327afa23f3
+      - 9c2268a306916ef3f4cd579dd3d25949f55e9e089c781e536ce12eeaef7f9d45
+      - 6
+      - false
+    - - monster.jade-beetle.hurt
+      - main
+      - sprite.monster.jade-beetle.hurt.main.image
+      - main
+      - assets/sprites/monsters/registered/jade-beetle/hurt-main/sheet.animation.json
+      - confirmedRevision: r1
+        mirroredFrames: false
+        source: palette-2026-12-28_09-40-11-9fc87f0f
+      - 81df8bf7cb29e6493c0cfee769545eeae02ba18a891715f11cea400f04e48791
+      - e1b9c46f6b458c05fd31e9bb287228581562ce5161319ca93b6045d91728d3ac
+      - 6
+      - false
+    - - monster.jade-beetle.idle
+      - main
+      - sprite.monster.jade-beetle.idle.main.image
+      - main
+      - assets/sprites/monsters/registered/jade-beetle/idle-main/sheet.animation.json
+      - confirmedRevision: r1
+        mirroredFrames: false
+        source: palette-2026-12-28_09-38-07-74efc659
+      - a00cfcaaf7f98601380e82c99f24e26a3c2b4f020cd2b7c9c07ac21e0500fd9d
+      - ce6321592e92f14f85d020505ee7aa077318076ef3060c5e17eaad4e0896e644
+      - 6
+      - false
+    - - monster.jade-beetle.ready
+      - main
+      - sprite.monster.jade-beetle.ready.main.image
+      - main
+      - assets/sprites/monsters/registered/jade-beetle/ready-main/sheet.animation.json
+      - confirmedRevision: r1
+        mirroredFrames: false
+        source: palette-2026-12-28_09-39-09-292beb0d
+      - 3a913aa40542e788133f5fa40e72aa89a3373e2e85fba96baa6cb8c372349cba
+      - 3005bddac0e122fb08b690f5bb921d2b0ef41549304c77c09113b7d78f265dfd
+      - 6
+      - false
+registrations:
+- managementId: sprite.monster.jade-beetle.attack.main.animation
+  sheet:
+  - monster.jade-beetle.attack
+  - main
+  source:
+    repository: palette-2026-12-28_09-39-40-20c42091
+  version: main
+- image: original
+  managementId: sprite.monster.jade-beetle.attack.main.image
+  source:
+    repository: palette-2026-12-28_09-39-40-20c42091
+  version: main
+- managementId: sprite.monster.jade-beetle.hurt.main.animation
+  sheet:
+  - monster.jade-beetle.hurt
+  - main
+  source:
+    repository: palette-2026-12-28_09-40-11-9fc87f0f
+  version: main
+- image: original
+  managementId: sprite.monster.jade-beetle.hurt.main.image
+  source:
+    repository: palette-2026-12-28_09-40-11-9fc87f0f
+  version: main
+- managementId: sprite.monster.jade-beetle.idle.main.animation
+  sheet:
+  - monster.jade-beetle.idle
+  - main
+  source:
+    repository: palette-2026-12-28_09-38-07-74efc659
+  version: main
+- image: original
+  managementId: sprite.monster.jade-beetle.idle.main.image
+  source:
+    repository: palette-2026-12-28_09-38-07-74efc659
+  version: main
+- managementId: sprite.monster.jade-beetle.ready.main.animation
+  sheet:
+  - monster.jade-beetle.ready
+  - main
+  source:
+    repository: palette-2026-12-28_09-39-09-292beb0d
+  version: main
+- image: original
+  managementId: sprite.monster.jade-beetle.ready.main.image
+  source:
+    repository: palette-2026-12-28_09-39-09-292beb0d
+  version: main
