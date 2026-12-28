@@ -1,0 +1,173 @@
+image_versions:
+  columns:
+    - image_id
+    - image_version
+    - source_path
+    - image_sha256
+    - image_width
+    - image_height
+    - published_path
+  rows:
+    - - image.character.kiran.idle-main
+      - main-edit-2026-12-29_08-13-09-d6508427
+      - assets/characters/kiran/animations/idle/idle-main.png
+      - fbc5419070467d6372d938737b201d53adc16ea6d6a30fc6fd6a999f33755ef9
+      - 256
+      - 256
+      - /registered-assets/assets/characters/kiran/animations/idle/idle-main.png
+sprite_action_bindings:
+  columns:
+    - profile_id
+    - context
+    - action
+    - animation_id
+    - sheet_version
+    - clip_id
+    - playback_fps
+    - body_height
+    - scale_ratio
+    - fixed_frame_index
+  rows:
+    - - kiran
+      - story
+      - idle
+      - character.kiran.idle
+      - main.edit-2026-12-29_08-13-09-d6508427
+      - idle.down_right
+      - 6
+      - '252'
+      - '1'
+      - null
+sprite_clip_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - frame_id
+    - duration_ms
+  rows:
+    - - character.kiran.idle
+      - main.edit-2026-12-29_08-13-09-d6508427
+      - idle.down_right
+      - 0
+      - down_right.0
+      - 167
+sprite_clips:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - clip_order
+    - action
+    - direction
+    - loop
+    - next_clip_id
+  rows:
+    - - character.kiran.idle
+      - main.edit-2026-12-29_08-13-09-d6508427
+      - idle.down_right
+      - 0
+      - idle
+      - down_right
+      - false
+      - null
+sprite_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - frame_id
+    - frame_order
+    - rect_x
+    - rect_y
+    - width
+    - height
+    - anchor_x
+    - anchor_y
+  rows:
+    - - character.kiran.idle
+      - main.edit-2026-12-29_08-13-09-d6508427
+      - down_right.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+sprite_markers:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - marker_type
+    - marker_order
+  rows: []
+sprite_profiles:
+  columns:
+    - profile_id
+    - actor_kind
+    - display_name
+    - artwork_direction
+    - retired
+    - height_percent
+  rows:
+    - - kiran
+      - companion
+      - 키란
+      - down_right
+      - false
+      - 100
+sprite_sheet_versions:
+  columns:
+    - animation_id
+    - sheet_version
+    - image_id
+    - image_version
+    - metadata_path
+    - source_metadata
+    - metadata_sha256
+    - source_sha256
+    - fps
+    - has_markers
+  rows:
+    - - character.kiran.idle
+      - main.edit-2026-12-29_08-13-09-d6508427
+      - image.character.kiran.idle-main
+      - main-edit-2026-12-29_08-13-09-d6508427
+      - assets/characters/kiran/animations/idle/idle-main.animation.json
+      - expectedBinding: null
+        newProfileName: 키란
+        operation: exec-ba90ed35-67c4-40b0-86b1-1aa346b05d2e
+        path: baseline/npc-companions/kiran/sprite-sheets/kiran-idle-down-right-main.png
+        referenceBodyHeight: 252
+        replaceBinding:
+        - kiran
+        - story
+        - idle
+        repository: slime-workflow
+        sheetHistoryId: 2026-12-29_08-13-09-d6508427
+      - 4e6342e29665341ae0e412195597811f31b0ac2a235060ea79068044b0bb13ea
+      - 8c4864b2568448edde680e259eb7535ae755f7548f180b698b55925a796297a2
+      - 6
+      - true
+registrations:
+- image: original
+  managementId: image.character.kiran.idle-main
+  source:
+    operation: exec-ba90ed35-67c4-40b0-86b1-1aa346b05d2e
+    path: baseline/npc-companions/kiran/sprite-sheets/kiran-idle-down-right-main.png
+    repository: slime-workflow
+    sheetHistoryId: 2026-12-29_08-13-09-d6508427
+  version: main
+- managementId: sprite.animation.characters.kiran.idle-main
+  sheet:
+  - character.kiran.idle
+  - main.edit-2026-12-29_08-13-09-d6508427
+  source:
+    operation: exec-ba90ed35-67c4-40b0-86b1-1aa346b05d2e
+    path: baseline/npc-companions/kiran/sprite-sheets/kiran-idle-down-right-main.png
+    repository: slime-workflow
+    sheetHistoryId: 2026-12-29_08-13-09-d6508427
+  version: main
