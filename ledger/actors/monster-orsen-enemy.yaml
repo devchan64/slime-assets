@@ -1,0 +1,289 @@
+image_versions:
+  columns:
+    - image_id
+    - image_version
+    - source_path
+    - image_sha256
+    - image_width
+    - image_height
+    - published_path
+  rows:
+    - - sprite.monster.orsen-enemy.attack.main.image
+      - main
+      - assets/sprites/monsters/registered/orsen-enemy/attack-main/sheet.png
+      - 14126347644368dcf4e2c1c07099aac1b57a6690fb6d610bb8daa27c1363cb83
+      - 256
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/orsen-enemy/attack-main/sheet.png
+    - - sprite.monster.orsen-enemy.hurt.main.image
+      - main
+      - assets/sprites/monsters/registered/orsen-enemy/hurt-main/sheet.png
+      - 5a111708f7cf07fbbd042b8987eaa10884558ebac1f8538f4e11c6ab00c020dc
+      - 256
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/orsen-enemy/hurt-main/sheet.png
+    - - sprite.monster.orsen-enemy.ready.main.image
+      - main
+      - assets/sprites/monsters/registered/orsen-enemy/ready-main/sheet.png
+      - 68609f871c77118101815e6c3ec53ab51eccb27372dfacfa5f607f0daab33887
+      - 256
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/orsen-enemy/ready-main/sheet.png
+sprite_action_bindings:
+  columns:
+    - profile_id
+    - context
+    - action
+    - animation_id
+    - sheet_version
+    - clip_id
+    - playback_fps
+    - body_height
+    - scale_ratio
+    - fixed_frame_index
+  rows:
+    - - orsen-enemy
+      - battle
+      - attack
+      - monster.orsen-enemy.attack
+      - main
+      - attack.down_left
+      - null
+      - '192'
+      - '1'
+      - null
+    - - orsen-enemy
+      - battle
+      - hurt
+      - monster.orsen-enemy.hurt
+      - main
+      - hurt.down_left
+      - null
+      - '192'
+      - '1'
+      - null
+    - - orsen-enemy
+      - battle
+      - ready
+      - monster.orsen-enemy.ready
+      - main
+      - ready.down_left
+      - null
+      - '192'
+      - '1'
+      - null
+sprite_clip_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - frame_id
+    - duration_ms
+  rows:
+    - - monster.orsen-enemy.attack
+      - main
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.orsen-enemy.hurt
+      - main
+      - hurt.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.orsen-enemy.ready
+      - main
+      - ready.down_left
+      - 0
+      - frame.0
+      - 167
+sprite_clips:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - clip_order
+    - action
+    - direction
+    - loop
+    - next_clip_id
+  rows:
+    - - monster.orsen-enemy.attack
+      - main
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
+    - - monster.orsen-enemy.hurt
+      - main
+      - hurt.down_left
+      - 0
+      - hurt
+      - down_left
+      - false
+      - null
+    - - monster.orsen-enemy.ready
+      - main
+      - ready.down_left
+      - 0
+      - ready
+      - down_left
+      - true
+      - null
+sprite_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - frame_id
+    - frame_order
+    - rect_x
+    - rect_y
+    - width
+    - height
+    - anchor_x
+    - anchor_y
+  rows:
+    - - monster.orsen-enemy.attack
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '253'
+    - - monster.orsen-enemy.hurt
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '253'
+    - - monster.orsen-enemy.ready
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '253'
+sprite_markers:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - marker_type
+    - marker_order
+  rows: []
+sprite_profiles:
+  columns:
+    - profile_id
+    - actor_kind
+    - display_name
+    - artwork_direction
+    - retired
+    - height_percent
+  rows:
+    - - orsen-enemy
+      - monster
+      - orsen-enemy
+      - down_left
+      - false
+      - 105
+sprite_sheet_versions:
+  columns:
+    - animation_id
+    - sheet_version
+    - image_id
+    - image_version
+    - metadata_path
+    - source_metadata
+    - metadata_sha256
+    - source_sha256
+    - fps
+    - has_markers
+  rows:
+    - - monster.orsen-enemy.attack
+      - main
+      - sprite.monster.orsen-enemy.attack.main.image
+      - main
+      - assets/sprites/monsters/registered/orsen-enemy/attack-main/sheet.animation.json
+      - confirmedRevision: r1
+        mirroredFrames: false
+        source: imagegen
+      - 9ee003379984b4f7b38ffdec31c12b9df76bec05da540b38e12354f20d268587
+      - 0dd8d15a866ea65f792f4553fde29748fea5316649775fc8d44d649cbc971b36
+      - 6
+      - false
+    - - monster.orsen-enemy.hurt
+      - main
+      - sprite.monster.orsen-enemy.hurt.main.image
+      - main
+      - assets/sprites/monsters/registered/orsen-enemy/hurt-main/sheet.animation.json
+      - confirmedRevision: r1
+        mirroredFrames: false
+        source: imagegen
+      - ba728dd91a15ea901abc83dec7ce8b5ff08429de3792823ab647d5cefce85bba
+      - 0dd8d15a866ea65f792f4553fde29748fea5316649775fc8d44d649cbc971b36
+      - 6
+      - false
+    - - monster.orsen-enemy.ready
+      - main
+      - sprite.monster.orsen-enemy.ready.main.image
+      - main
+      - assets/sprites/monsters/registered/orsen-enemy/ready-main/sheet.animation.json
+      - confirmedRevision: r1
+        mirroredFrames: false
+        source: imagegen
+      - 9894f5aa18747044c7e037eb4e1af8d6859d6611980cdbf93b4ab3ab0f91a44e
+      - 0dd8d15a866ea65f792f4553fde29748fea5316649775fc8d44d649cbc971b36
+      - 6
+      - false
+registrations:
+- managementId: sprite.monster.orsen-enemy.attack.main.animation
+  sheet:
+  - monster.orsen-enemy.attack
+  - main
+  source:
+    repository: imagegen
+  version: main
+- image: original
+  managementId: sprite.monster.orsen-enemy.attack.main.image
+  source:
+    repository: imagegen
+  version: main
+- managementId: sprite.monster.orsen-enemy.hurt.main.animation
+  sheet:
+  - monster.orsen-enemy.hurt
+  - main
+  source:
+    repository: imagegen
+  version: main
+- image: original
+  managementId: sprite.monster.orsen-enemy.hurt.main.image
+  source:
+    repository: imagegen
+  version: main
+- managementId: sprite.monster.orsen-enemy.ready.main.animation
+  sheet:
+  - monster.orsen-enemy.ready
+  - main
+  source:
+    repository: imagegen
+  version: main
+- image: original
+  managementId: sprite.monster.orsen-enemy.ready.main.image
+  source:
+    repository: imagegen
+  version: main

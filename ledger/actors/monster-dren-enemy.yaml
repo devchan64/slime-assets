@@ -1,0 +1,289 @@
+image_versions:
+  columns:
+    - image_id
+    - image_version
+    - source_path
+    - image_sha256
+    - image_width
+    - image_height
+    - published_path
+  rows:
+    - - sprite.monster.dren-enemy.attack.main.image
+      - main
+      - assets/sprites/monsters/registered/dren-enemy/attack-main/sheet.png
+      - 40788f60cc7fb46ad2b822f7cb8fcf2be73534ccc7330967736f37bc81eaa8a8
+      - 256
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/dren-enemy/attack-main/sheet.png
+    - - sprite.monster.dren-enemy.hurt.main.image
+      - main
+      - assets/sprites/monsters/registered/dren-enemy/hurt-main/sheet.png
+      - 3d85c7a77911da97b878477eacd590ef8c262a4f62cda34e77ab3e21841887a4
+      - 256
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/dren-enemy/hurt-main/sheet.png
+    - - sprite.monster.dren-enemy.ready.main.image
+      - main
+      - assets/sprites/monsters/registered/dren-enemy/ready-main/sheet.png
+      - 63a9550813897283b0f2944d765b28589da22c7b5f29445fa4e56e5c22a352c5
+      - 256
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/dren-enemy/ready-main/sheet.png
+sprite_action_bindings:
+  columns:
+    - profile_id
+    - context
+    - action
+    - animation_id
+    - sheet_version
+    - clip_id
+    - playback_fps
+    - body_height
+    - scale_ratio
+    - fixed_frame_index
+  rows:
+    - - dren-enemy
+      - battle
+      - attack
+      - monster.dren-enemy.attack
+      - main
+      - attack.down_left
+      - null
+      - '192'
+      - '1'
+      - null
+    - - dren-enemy
+      - battle
+      - hurt
+      - monster.dren-enemy.hurt
+      - main
+      - hurt.down_left
+      - null
+      - '192'
+      - '1'
+      - null
+    - - dren-enemy
+      - battle
+      - ready
+      - monster.dren-enemy.ready
+      - main
+      - ready.down_left
+      - null
+      - '192'
+      - '1'
+      - null
+sprite_clip_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - frame_id
+    - duration_ms
+  rows:
+    - - monster.dren-enemy.attack
+      - main
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.dren-enemy.hurt
+      - main
+      - hurt.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.dren-enemy.ready
+      - main
+      - ready.down_left
+      - 0
+      - frame.0
+      - 167
+sprite_clips:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - clip_order
+    - action
+    - direction
+    - loop
+    - next_clip_id
+  rows:
+    - - monster.dren-enemy.attack
+      - main
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
+    - - monster.dren-enemy.hurt
+      - main
+      - hurt.down_left
+      - 0
+      - hurt
+      - down_left
+      - false
+      - null
+    - - monster.dren-enemy.ready
+      - main
+      - ready.down_left
+      - 0
+      - ready
+      - down_left
+      - true
+      - null
+sprite_frames:
+  columns:
+    - animation_id
+    - sheet_version
+    - frame_id
+    - frame_order
+    - rect_x
+    - rect_y
+    - width
+    - height
+    - anchor_x
+    - anchor_y
+  rows:
+    - - monster.dren-enemy.attack
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '253'
+    - - monster.dren-enemy.hurt
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '253'
+    - - monster.dren-enemy.ready
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '253'
+sprite_markers:
+  columns:
+    - animation_id
+    - sheet_version
+    - clip_id
+    - frame_index
+    - marker_type
+    - marker_order
+  rows: []
+sprite_profiles:
+  columns:
+    - profile_id
+    - actor_kind
+    - display_name
+    - artwork_direction
+    - retired
+    - height_percent
+  rows:
+    - - dren-enemy
+      - monster
+      - dren-enemy
+      - down_left
+      - false
+      - 102
+sprite_sheet_versions:
+  columns:
+    - animation_id
+    - sheet_version
+    - image_id
+    - image_version
+    - metadata_path
+    - source_metadata
+    - metadata_sha256
+    - source_sha256
+    - fps
+    - has_markers
+  rows:
+    - - monster.dren-enemy.attack
+      - main
+      - sprite.monster.dren-enemy.attack.main.image
+      - main
+      - assets/sprites/monsters/registered/dren-enemy/attack-main/sheet.animation.json
+      - confirmedRevision: r1
+        mirroredFrames: false
+        source: imagegen
+      - da66288037355df0e3102afade36d3923fdc98180b018078f2122167e5c3db9e
+      - 0dd8d15a866ea65f792f4553fde29748fea5316649775fc8d44d649cbc971b36
+      - 6
+      - false
+    - - monster.dren-enemy.hurt
+      - main
+      - sprite.monster.dren-enemy.hurt.main.image
+      - main
+      - assets/sprites/monsters/registered/dren-enemy/hurt-main/sheet.animation.json
+      - confirmedRevision: r1
+        mirroredFrames: false
+        source: imagegen
+      - cc480cacc65deed1ff1d8105173a8ddf97593bfa77d029b0026a3e79753d3341
+      - 0dd8d15a866ea65f792f4553fde29748fea5316649775fc8d44d649cbc971b36
+      - 6
+      - false
+    - - monster.dren-enemy.ready
+      - main
+      - sprite.monster.dren-enemy.ready.main.image
+      - main
+      - assets/sprites/monsters/registered/dren-enemy/ready-main/sheet.animation.json
+      - confirmedRevision: r1
+        mirroredFrames: false
+        source: imagegen
+      - 1f58b8a05fb6d95c90f049f49e1b1f8cb7a7f33460cd0731f5c905b4cd01dcf2
+      - 0dd8d15a866ea65f792f4553fde29748fea5316649775fc8d44d649cbc971b36
+      - 6
+      - false
+registrations:
+- managementId: sprite.monster.dren-enemy.attack.main.animation
+  sheet:
+  - monster.dren-enemy.attack
+  - main
+  source:
+    repository: imagegen
+  version: main
+- image: original
+  managementId: sprite.monster.dren-enemy.attack.main.image
+  source:
+    repository: imagegen
+  version: main
+- managementId: sprite.monster.dren-enemy.hurt.main.animation
+  sheet:
+  - monster.dren-enemy.hurt
+  - main
+  source:
+    repository: imagegen
+  version: main
+- image: original
+  managementId: sprite.monster.dren-enemy.hurt.main.image
+  source:
+    repository: imagegen
+  version: main
+- managementId: sprite.monster.dren-enemy.ready.main.animation
+  sheet:
+  - monster.dren-enemy.ready
+  - main
+  source:
+    repository: imagegen
+  version: main
+- image: original
+  managementId: sprite.monster.dren-enemy.ready.main.image
+  source:
+    repository: imagegen
+  version: main

@@ -46,6 +46,7 @@ actors:
   actors/monster-amber-mole.yaml: 6678d68d24631d5f9697ba13cb6a6cdaf8d8d2ff9f51c3ce68237e0eb4e8a74f
   actors/monster-apple-mimic.yaml: 1cc58f773bff357c839c12d9ff0f0478649360b63f9792bea8674cfe8f743139
   actors/monster-ash-fox.yaml: 84a453ef7b9e5e8a7e37e3e6a1e4b4aff547418fe7d3ccff46f25404a1c638cf
+  actors/monster-barden-enemy.yaml: 2057c56e8e918acc5d91e2eb24050a89ae5cb7421952b524ecdf5f8f2fd13eaa
   actors/monster-beast-elder.yaml: 21420027360ff6408cf485d6613669c7f719a627b568983d04ac473439dacd14
   actors/monster-beast.yaml: 91b9b681f0c4e81ae71016442bbfbb9059b4e18b325b49405ea7530834e63579
   actors/monster-cactus-golem.yaml: 5c4228f75b80755c067502ae3eb72019737e90d023ec1c3482adc4e809c08920
@@ -56,16 +57,20 @@ actors:
   actors/monster-crescent-owl.yaml: 8eeb907c0c4c5fea3b992e639b6fdd7ff47440b2f86bcf77af694b756306b877
   actors/monster-crystal-bat.yaml: 263c25197453fa549786361284c1fcc76da30be9829b9db98d57cbb04154e279
   actors/monster-crystal-lizard.yaml: 65e04fa3faf396801b09aa4bf71ebf80a345272822f507429728484c2fef3afb
+  actors/monster-dren-enemy.yaml: 4e692531b540c1bf300f9f9da3345ed20d43f392b3d5940691a98f983c440b48
   actors/monster-ember-hedgehog.yaml: 428bddf1901426b4ccfdae0fe6413aaa21dc8e402e12b5f218162e724c94cba8
   actors/monster-field-rabbit.yaml: 50935df44d6f96be63dd5e591176869f5e37ed4ab1dd98fdf747631e62d4a6e9
   actors/monster-giant.yaml: d530cd784411734f46bc2afea5344b2e0629b67dad486cfac1d03b51c1f97145
   actors/monster-guard.yaml: 1bc84fbf7354ff5f8ba4bd628ba47cca891cc658793d9839639685843a0e449b
+  actors/monster-heavy-escort.yaml: 79a195f0eb489d915d7a47517997603389e93039e7185fbf5cc7399eb90101bb
   actors/monster-jade-beetle.yaml: 5df2cfdeecb558067a3de6de38196e410df69cd654138f18f9ce10f17213a450
   actors/monster-lantern-moth.yaml: 02245ce0b2e947eef959e1d5a9b151e671cd8dd043164e07b4aaea51cf3d9c36
   actors/monster-lotus-duck.yaml: e96ce00aef681677006031a3516ab172a391b1d0d3fde0e2060ebc8ffeb9bbba
   actors/monster-mist-frog.yaml: e86c1ee113718f1169053d176186e551ae8b2e736a59adba43d8f76254f2acae
   actors/monster-moss-turtle.yaml: cdf33f1d34cb7aecf4b197804925caead6ed4ef4f5d4dfca444e0eb4ae1bfb82
+  actors/monster-musketeer.yaml: 8010c8430677070dc8bf2f4558c5777471a9ac24e10916b34f1ad79488becc80
   actors/monster-orchard-moss-turtle.yaml: 5aa9bf0ed4c8f9ee54810cd47ef1091f8a71834483193f0e8fa582258fd045a8
+  actors/monster-orsen-enemy.yaml: c5a86ef28d7cfdd1eacd8a3f32e09a9d59f77761d064cd69b74de95c66811ce0
   actors/monster-pursuer.yaml: 8f61537bda0f714bb14938e0d775eeb40a403a57427bc135632e551ac981b727
   actors/monster-reed-crawler.yaml: 484d58ea6d501f4bd0f18120dd0a96bbf1227bd58f378f48f67a8910fa5ac2f7
   actors/monster-reed-weasel.yaml: d03d0a82b7f587ea61f66196fb35d1405609befd6d195cdd3c5178cf220109f2
@@ -81,11 +86,11 @@ actors:
   actors/monster-straw-scarecrow.yaml: ae7fa57956219b69ade989200f45a8752a35294946356229d0f0180b13ace8ea
   actors/monster-turnip-sprout.yaml: df5d9d1ad1864ccaf3635368fce00c44ba4a0616a2d5f92d25bb3bddcf92a491
   actors/player-garam.yaml: 0d19cbe138ffee18075954ff9dac667447b342fe8871d23edbebf7455f9fbe01
-generation: 89370cfdadd4cbd1e6ed7e3d43521e2e2d62b4560d4d64cfd6cef6f3fd987434
+generation: e559ce615fab8fcf4d3b7f9ca5b9dd5a42ff376227bb0caafcab731cc3ace8e3
 schemaVersion: 3
 tables:
   asset_registrations:
-    count: 6206
+    count: 6237
     files:
       catalog/audio.yaml: 509b114db9d7dd72a67f1fc102b5b7f9e35dcdbdf1839c7c69646c8a68478426
       catalog/backgrounds.yaml: 492169eb4ea4145d8acb6da21b909f1078aa4f0a53383a5833d1b374eea242cd
@@ -96,12 +101,12 @@ tables:
       catalog/story-a-c.yaml: 454a66ebe42ec947ea3bbd0fe9d0e9f06759c8535b3634699b599a427b5f2f3e
       catalog/story-d-g.yaml: 95312061a80b943944122a8a0d8fd1e4739c5577179cd688c34f38e4e24b7dc6
       catalog/story-garam-ep00.yaml: 7ab78709132c5e380b5ea24194262336216d9acd63aaa3488ca20ff4b0a897f9
-      catalog/story-garam-ep01.yaml: 4bb2024d63e477cee494e82be9c8c086f2a4c46b567270d0b5f0362c77df9363
-      catalog/story-garam-ep02.yaml: 407ff12ffd4f1005c308283aa92e1a563faa270d3773cc2545162fa5855bdff3
-      catalog/story-garam-ep03.yaml: 9181b7a39e4aa034f37983cc165babde3e6fe3b0579f9cf63e4c02b5f10b36c9
-      catalog/story-garam-ep04.yaml: dd067974ffd7fcfc55dba40be5dc68f9310122bf8b72646e2fb5a41fdbcf910a
-      catalog/story-garam-ep05.yaml: 83ac7df0557eb3bf810d0ffaeaee6372807ab439017f4bf69cd717eb4bea3722
-      catalog/story-garam-ep06.yaml: 6d863ed07aa93e6517f5af3fd86c3e541a3a8b3f55a013cd866eb90ea855dd0b
+      catalog/story-garam-ep01.yaml: 4d982f4c9ff80740bd500b13b5859e931ce0b5871e84a8e41d3ec2b121451dba
+      catalog/story-garam-ep02.yaml: d076949b70cf34d9624be6231bdd4e38a58769104efc6862c50185eaf5160724
+      catalog/story-garam-ep03.yaml: a2f4994f6255891d782bd8600be7bf213792b1caba3dd669effa8ffea501dbb2
+      catalog/story-garam-ep04.yaml: e60efdff5ef3c108c6f9f9bcb3298ba56d1682f4379036c33a0b6e5a6f026fe9
+      catalog/story-garam-ep05.yaml: bb883360e742e100a52789b821a67a2eda0c52ce3454ec5d760b3f9a8acded4d
+      catalog/story-garam-ep06.yaml: 29a50cca90812c72fed07d08960f6f1734f666fe9fabf430734e2d51a980d5db
       catalog/story-garam-ep07.yaml: b359ac39eca9fe1870fdc6b9dff5338ee4d117f1c8f93bb11b3596534b43cdf5
       catalog/story-h-l.yaml: 276a494196b1e52dc6c5aab5a733039b989f61edda9ddd39166265dd21d98067
       catalog/story-m.yaml: 809c4603e2003a9925478c13daf8742d637d4263272a4a216fccfe5f8beea72f
@@ -110,8 +115,8 @@ tables:
       catalog/story-s.yaml: 88913976ce91db4104fa13417ef536d1d4c0e12840f4ca076f974e51b1c6d23d
       catalog/story-t-z.yaml: 93eb5dee2d7a938c76937c658e378aa1ce088dc9472089216fb3b8f91cc53f1a
       catalog/tiles.yaml: b799da3c916954f1c5d5dd868ee0bad1b422033f8d0ffc8ea4fd5b97fad9004f
-      catalog/ui.yaml: 43a3ad509f2c67b065bc429c5e20ab4a0ada9279446d999899b73873489d0015
-    sha256: 81c261ee7b73cdfc4fa4ee636b4e1cdc1f036483ad87fadf31acef6ec8837076
+      catalog/ui.yaml: b4eac0b39a243db6d3752e166723f6b31a43c35e6da01916e09561214b8c2614
+    sha256: 1919b1cd00e5a4390ff6a40bbc378b7df41d7d1efb8741392afcc10de611ca9f
   asset_types:
     count: 5
     files:
@@ -138,10 +143,10 @@ tables:
       effect_assets.yaml: 2c5e8ee1536d9bfb7ac444ef220eb05b43310520206380bb5586d461f98d3e46
     sha256: d8d7117958b784dd67d41e2bfc1fb74d1a650a991c6dca9f8f3f0ddd822877cd
   image_versions:
-    count: 1123
+    count: 1138
     files:
       image_versions.yaml: 3ebae957b82c7b8f92962b2c6683c375b766871c7d5169966e92be7389c36d07
-    sha256: 1c2a6659fd333a77ef716b726c1a51389685505cddaab74ea3d39bef3a3b7da6
+    sha256: 23d921b8acbf6fd24c11d29058c5c7de291f331a96eb018c8e9c249539e08e37
   map_documents:
     count: 331
     files:
@@ -390,30 +395,30 @@ tables:
       palette_versions.yaml: 881cc441d8e16442c8b30691c8a13bfc6db92ad7a39c1aac7eed4746e714240e
     sha256: bb7066ebddcb3d984339fceeaed510585be98b88ceaca0a9215eb4a782a7c70f
   sprite_action_bindings:
-    count: 259
+    count: 274
     files: {}
-    sha256: d7b676f89f283074d4f54c0c401ec11b6f974956835988f14ec8a0d11a4e2add
+    sha256: 947a4e7005c9836c127775dc28f0ba755e2be01159fc10d911508d942efd8b14
   sprite_clip_frames:
-    count: 9679
+    count: 9694
     files: {}
-    sha256: b507ce70b28ffe35b46132db7db0ba26ca57e8994c07be3938261116550e92d3
+    sha256: af88cc7ed00a5b44716821001a3f5a4967e749b828a5012084e1a55346f4d2db
   sprite_clips:
-    count: 865
+    count: 880
     files: {}
-    sha256: 8589caf5875bd0abc4be88f20ccff87c6e2074882808ba9184d828908eceaf33
+    sha256: 753975f1426e64202a378a4b9ca503e96b64f71dbf9a2ba18620138b6cd24f45
   sprite_frames:
-    count: 9661
+    count: 9676
     files: {}
-    sha256: 426327a210b0f3f0b9253f040ee84d68f84fe83f9682108b556db6d5720bda58
+    sha256: ae4f835657bea10a72fdae0ec0710a151351991372908ece745d412f31f421d2
   sprite_markers:
     count: 120
     files: {}
     sha256: 7a75f10a527c1c4313abcd4426cd9b22c7113ac424147e733af3676e46cce25b
   sprite_profiles:
-    count: 82
+    count: 87
     files: {}
-    sha256: da435c7b34c02ab57bd12971d3496f26ac570bea566d8a55095ed09c710da888
+    sha256: ea401ae386c6434be26644224dfd82a23e7d3bba6a8196f0c8e3e7228dbb2e3f
   sprite_sheet_versions:
-    count: 849
+    count: 864
     files: {}
-    sha256: d8cafe0de725e55ffee8c2580ebf1248a88ab24a9f22edfc4d0f6d0562ba6698
+    sha256: 28d4038ecfe8147850d3fbecca00f2694bc1c19a5f7b5cacd33fbce9f3faef47
