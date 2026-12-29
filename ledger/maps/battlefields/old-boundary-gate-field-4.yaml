@@ -22,16 +22,16 @@ terrain/battlefields/old-boundary-gate-field-4.yaml:
     elevations:
     - '000000000000'
     - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
+    - '000000011111'
+    - '000000111111'
+    - '000000111111'
+    - '000000111111'
+    - '000000011111'
+    - '000000011111'
+    - '000000001111'
+    - '000000001111'
+    - '000000000011'
+    - '000000000001'
     enemySpawns:
     - - 10
       - 8
@@ -87,6 +87,30 @@ terrain/battlefields/old-boundary-gate-field-4.yaml:
         column: 10
         row: 11
       textureKey: dry-grass-variant-2-v1
+    - id: fringe-0-0
+      kind: decoration
+      position:
+        column: 4
+        row: 8
+      textureKey: dry-grass-v1
+    - id: fringe-0-1
+      kind: decoration
+      position:
+        column: 5
+        row: 8
+      textureKey: dry-grass-variant-2-v1
+    - id: fringe-1-0
+      kind: decoration
+      position:
+        column: 8
+        row: 4
+      textureKey: dry-grass-variant-2-v1
+    - id: fringe-1-1
+      kind: decoration
+      position:
+        column: 7
+        row: 4
+      textureKey: dry-grass-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
@@ -104,11 +128,11 @@ terrain/battlefields/old-boundary-gate-field-4.yaml:
     - vvvvvvvsssss
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.old-boundary-gate-field-4
-  revision: 7
+  revision: 8
 registrations:
 - managementId: config.terrain.battlefields.old-boundary-gate-field-4
   path: assets/maps/terrain/battlefields/old-boundary-gate-field-4.yaml
-  sha256: 265c02621b4d0a710f2381bdf4deda0acfa64ad46fdec8aa569b9c097d085fd7
+  sha256: 76a05e23b25bc676ed46d526101d71644056b2f49ce6d4026f587a515cc1c2c4
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/old-boundary-gate-field-4.yaml

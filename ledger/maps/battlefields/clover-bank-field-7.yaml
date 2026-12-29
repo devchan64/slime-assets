@@ -28,10 +28,10 @@ terrain/battlefields/clover-bank-field-7.yaml:
     - '000000000000'
     - '000000000000'
     - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
+    - '000011000000'
+    - '011111110000'
+    - '111111111000'
+    - '111111110000'
     enemySpawns:
     - - 10
       - 8
@@ -52,13 +52,13 @@ terrain/battlefields/clover-bank-field-7.yaml:
     name: 토끼풀 언덕 · 밭가의 곡식 포대 7
     objects:
     - blockedCells:
-      - - 3
-        - 3
+      - - 4
+        - 5
       id: clover-obstacle-1
       kind: decoration
       position:
-        column: 3
-        row: 3
+        column: 4
+        row: 5
       role: obstacle
       textureKey: town-grain-sacks-v1
     - id: clover-scenery-1
@@ -91,15 +91,39 @@ terrain/battlefields/clover-bank-field-7.yaml:
         column: 5
         row: 10
       textureKey: clover-variant-3-v1
+    - id: fringe-0-0
+      kind: decoration
+      position:
+        column: 4
+        row: 7
+      textureKey: grass-clump-v1
+    - id: fringe-0-1
+      kind: decoration
+      position:
+        column: 5
+        row: 7
+      textureKey: clover-variant-2-v1
+    - id: fringe-1-0
+      kind: decoration
+      position:
+        column: 8
+        row: 2
+      textureKey: clover-variant-2-v1
+    - id: fringe-1-1
+      kind: decoration
+      position:
+        column: 7
+        row: 2
+      textureKey: town-grainstead-field-clover-cushion-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
     - Hfffgfffffff
     - HHHHffffffff
     - gffHffffffff
-    - gfftEEEEEfff
-    - ggfHEEEfffff
     - gffHEEEEEfff
+    - ggfHEEEfffff
+    - gffHtEEEEfff
     - gfffEEEfEfff
     - ffffffffffff
     - ffffffffffff
@@ -108,11 +132,11 @@ terrain/battlefields/clover-bank-field-7.yaml:
     - ffffffffffff
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.clover-bank-field-7
-  revision: 6
+  revision: 7
 registrations:
 - managementId: config.terrain.battlefields.clover-bank-field-7
   path: assets/maps/terrain/battlefields/clover-bank-field-7.yaml
-  sha256: d0400e6592b27f51d92200a28076bc8495efb1a570c8be91d6f72ce6c9a711b9
+  sha256: 3599ec5ca64762b19b32e9628b8d3de3764f2c7a052ecaad02b10007bb24ef61
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/clover-bank-field-7.yaml

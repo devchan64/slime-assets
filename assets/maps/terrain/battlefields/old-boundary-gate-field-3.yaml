@@ -19,10 +19,10 @@ data:
   columns: 12
   description: 흩어진 경계석과 돌을 돌아 폐허를 지난다.
   elevations:
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
+  - '011111111100'
+  - '111111111100'
+  - '011111111100'
+  - '011111111000'
   - '000000000000'
   - '000000000000'
   - '000000000000'
@@ -67,14 +67,14 @@ data:
     role: obstacle
     textureKey: quarry-cut-blocks-v1
   - blockedCells:
-    - - 7
+    - - 6
       - 7
-    - - 8
+    - - 7
       - 7
     id: boundary-obstacle-2
     kind: decoration
     position:
-      column: 7
+      column: 6
       row: 7
     role: obstacle
     textureKey: mill-ridge-weathered-rock-v1
@@ -102,6 +102,30 @@ data:
       column: 2
       row: 10
     textureKey: dry-grass-v1
+  - id: fringe-0-0
+    kind: decoration
+    position:
+      column: 4
+      row: 3
+    textureKey: dry-grass-v1
+  - id: fringe-0-1
+    kind: decoration
+    position:
+      column: 4
+      row: 4
+    textureKey: dry-grass-variant-2-v1
+  - id: fringe-1-0
+    kind: decoration
+    position:
+      column: 7
+      row: 8
+    textureKey: dry-grass-variant-2-v1
+  - id: fringe-1-1
+    kind: decoration
+    position:
+      column: 6
+      row: 8
+    textureKey: dry-grass-v1
   obstacleLayout: explicit
   rows: 12
   terrain:
@@ -112,7 +136,7 @@ data:
   - vvvvvvvvssss
   - vvvvvvvvssss
   - vvvvvvvvssss
-  - vvvvvvvbbsss
+  - vvvvvvbbssss
   - vvvvvvvvssss
   - vvvvvvvsssss
   - vvvvvvvsssss

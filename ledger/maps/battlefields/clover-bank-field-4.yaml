@@ -20,18 +20,18 @@ terrain/battlefields/clover-bank-field-4.yaml:
     columns: 12
     description: 어린나무와 토끼풀이 자라는 열린 언덕이다.
     elevations:
-    - '001111111000'
-    - '001111111000'
-    - '011111111100'
-    - '011111111100'
-    - '011111111100'
-    - '011111111100'
-    - '011111111100'
-    - '011111111100'
-    - '011111111100'
-    - '011111111100'
-    - '011111111100'
-    - '001111111000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000011000'
+    - '000011111110'
+    - '000111111111'
+    - '001111111111'
+    - '000111111111'
+    - '000111111111'
+    - '000011111111'
+    - '000000111111'
+    - '000000000011'
     enemySpawns:
     - - 10
       - 8
@@ -87,6 +87,30 @@ terrain/battlefields/clover-bank-field-4.yaml:
         column: 10
         row: 11
       textureKey: clover-variant-3-v1
+    - id: fringe-0-0
+      kind: decoration
+      position:
+        column: 4
+        row: 7
+      textureKey: town-grainstead-field-clover-cushion-v1
+    - id: fringe-0-1
+      kind: decoration
+      position:
+        column: 5
+        row: 7
+      textureKey: clover-variant-2-v1
+    - id: fringe-1-0
+      kind: decoration
+      position:
+        column: 8
+        row: 4
+      textureKey: grass-clump-v1
+    - id: fringe-1-1
+      kind: decoration
+      position:
+        column: 7
+        row: 4
+      textureKey: wildflower-clump-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
@@ -104,11 +128,11 @@ terrain/battlefields/clover-bank-field-4.yaml:
     - fgggggggggff
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.clover-bank-field-4
-  revision: 7
+  revision: 8
 registrations:
 - managementId: config.terrain.battlefields.clover-bank-field-4
   path: assets/maps/terrain/battlefields/clover-bank-field-4.yaml
-  sha256: cb8353fdddff393b28716eb4a53a818acaaeac09773553853fd29340fa6e0761
+  sha256: c42e9fd39e57e930a395af1df3399834ec780a2e16d5282e2fc11909b438b4c1
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/clover-bank-field-4.yaml

@@ -20,18 +20,18 @@ terrain/battlefields/clover-bank-field-6.yaml:
     columns: 12
     description: 길가에 토끼풀과 들꽃이 자란다.
     elevations:
-    - '111100000011'
-    - '111100000011'
-    - '111100000011'
-    - '111100000011'
-    - '111000000001'
-    - '000000000001'
     - '000000000000'
     - '000000000000'
-    - '111111000000'
-    - '111111110000'
-    - '111111111100'
-    - '111111111100'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000001111'
+    - '000000011111'
+    - '000000011111'
+    - '000000111111'
+    - '000000011111'
     enemySpawns:
     - - 10
       - 8
@@ -108,6 +108,30 @@ terrain/battlefields/clover-bank-field-6.yaml:
         column: 10
         row: 11
       textureKey: town-grainstead-field-clover-cushion-v1
+    - id: fringe-0-0
+      kind: decoration
+      position:
+        column: 4
+        row: 7
+      textureKey: clover-variant-2-v1
+    - id: fringe-0-1
+      kind: decoration
+      position:
+        column: 5
+        row: 7
+      textureKey: wildflower-clump-v1
+    - id: fringe-1-0
+      kind: decoration
+      position:
+        column: 8
+        row: 3
+      textureKey: town-grainstead-field-clover-cushion-v1
+    - id: fringe-1-1
+      kind: decoration
+      position:
+        column: 7
+        row: 3
+      textureKey: grass-clump-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
@@ -125,11 +149,11 @@ terrain/battlefields/clover-bank-field-6.yaml:
     - gggggggggggf
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.clover-bank-field-6
-  revision: 9
+  revision: 10
 registrations:
 - managementId: config.terrain.battlefields.clover-bank-field-6
   path: assets/maps/terrain/battlefields/clover-bank-field-6.yaml
-  sha256: 63971612ef0456d43a9857d2ca9bc9b7c41cc5269daf69b92e964c39224b8306
+  sha256: 5e018f1be602c2ebf8499f4b2e56dd5fc0af4f2e2c385487197c754a68091aa9
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/clover-bank-field-6.yaml

@@ -20,13 +20,13 @@ terrain/battlefields/old-boundary-gate-field-6.yaml:
     columns: 12
     description: 풀과 틈새 식물이 자라는 폐허 주변의 열린 땅이다.
     elevations:
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
+    - '111100000000'
+    - '111110000000'
+    - '111111000000'
+    - '111111000000'
+    - '111111100000'
+    - '111111100000'
+    - '011111000000'
     - '000000000000'
     - '000000000000'
     - '000000000000'
@@ -112,6 +112,30 @@ terrain/battlefields/old-boundary-gate-field-6.yaml:
         column: 10
         row: 11
       textureKey: dry-grass-variant-2-v1
+    - id: fringe-0-0
+      kind: decoration
+      position:
+        column: 4
+        row: 7
+      textureKey: fern-variant-2-v1
+    - id: fringe-0-1
+      kind: decoration
+      position:
+        column: 5
+        row: 7
+      textureKey: grass-clump-v1
+    - id: fringe-1-0
+      kind: decoration
+      position:
+        column: 8
+        row: 3
+      textureKey: grass-clump-v1
+    - id: fringe-1-1
+      kind: decoration
+      position:
+        column: 7
+        row: 3
+      textureKey: dry-grass-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
@@ -129,11 +153,11 @@ terrain/battlefields/old-boundary-gate-field-6.yaml:
     - gggggggmmmmm
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.old-boundary-gate-field-6
-  revision: 10
+  revision: 11
 registrations:
 - managementId: config.terrain.battlefields.old-boundary-gate-field-6
   path: assets/maps/terrain/battlefields/old-boundary-gate-field-6.yaml
-  sha256: e356ea5d3cccbba7eaa4784b97953f6ef00e08c78013f1518f2a844e51697fc1
+  sha256: 4b92db1b91f9380a9fbf45785264a8f7bf4db0bcb162f12254154f288fc40ffd
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/old-boundary-gate-field-6.yaml

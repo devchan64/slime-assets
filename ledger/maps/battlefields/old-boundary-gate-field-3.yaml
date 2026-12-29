@@ -20,10 +20,10 @@ terrain/battlefields/old-boundary-gate-field-3.yaml:
     columns: 12
     description: 흩어진 경계석과 돌을 돌아 폐허를 지난다.
     elevations:
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
+    - '011111111100'
+    - '111111111100'
+    - '011111111100'
+    - '011111111000'
     - '000000000000'
     - '000000000000'
     - '000000000000'
@@ -68,14 +68,14 @@ terrain/battlefields/old-boundary-gate-field-3.yaml:
       role: obstacle
       textureKey: quarry-cut-blocks-v1
     - blockedCells:
-      - - 7
+      - - 6
         - 7
-      - - 8
+      - - 7
         - 7
       id: boundary-obstacle-2
       kind: decoration
       position:
-        column: 7
+        column: 6
         row: 7
       role: obstacle
       textureKey: mill-ridge-weathered-rock-v1
@@ -103,6 +103,30 @@ terrain/battlefields/old-boundary-gate-field-3.yaml:
         column: 2
         row: 10
       textureKey: dry-grass-v1
+    - id: fringe-0-0
+      kind: decoration
+      position:
+        column: 4
+        row: 3
+      textureKey: dry-grass-v1
+    - id: fringe-0-1
+      kind: decoration
+      position:
+        column: 4
+        row: 4
+      textureKey: dry-grass-variant-2-v1
+    - id: fringe-1-0
+      kind: decoration
+      position:
+        column: 7
+        row: 8
+      textureKey: dry-grass-variant-2-v1
+    - id: fringe-1-1
+      kind: decoration
+      position:
+        column: 6
+        row: 8
+      textureKey: dry-grass-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
@@ -113,18 +137,18 @@ terrain/battlefields/old-boundary-gate-field-3.yaml:
     - vvvvvvvvssss
     - vvvvvvvvssss
     - vvvvvvvvssss
-    - vvvvvvvbbsss
+    - vvvvvvbbssss
     - vvvvvvvvssss
     - vvvvvvvsssss
     - vvvvvvvsssss
     - vvvvvvvsssss
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.old-boundary-gate-field-3
-  revision: 7
+  revision: 8
 registrations:
 - managementId: config.terrain.battlefields.old-boundary-gate-field-3
   path: assets/maps/terrain/battlefields/old-boundary-gate-field-3.yaml
-  sha256: fbf2b5fa740b181dbe9022e08c342b31a714c1d1d422eb323888395fe0ec66c8
+  sha256: 7c890b8c0668fde2e36d19c1feded704e936b6ccba6d1f288fb34379f5660589
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/old-boundary-gate-field-3.yaml

@@ -52,39 +52,39 @@ terrain/battlefields/old-boundary-gate-field-1.yaml:
     name: 옛 경계문터 · 경계문 기둥 사이 1
     objects:
     - blockedCells:
-      - - 3
-        - 2
-      - - 4
-        - 2
-      - - 3
-        - 3
       - - 4
         - 3
+      - - 5
+        - 3
+      - - 4
+        - 4
+      - - 5
+        - 4
       id: boundary-obstacle-1
       kind: decoration
       position:
-        column: 3
-        row: 2
+        column: 4
+        row: 3
       role: obstacle
       textureKey: old-boundary-gate-pillar-left-v1
     - blockedCells:
-      - - 7
-        - 2
-      - - 8
-        - 2
-      - - 9
-        - 2
-      - - 7
-        - 3
       - - 8
         - 3
       - - 9
         - 3
+      - - 10
+        - 3
+      - - 8
+        - 4
+      - - 9
+        - 4
+      - - 10
+        - 4
       id: boundary-obstacle-2
       kind: decoration
       position:
-        column: 7
-        row: 2
+        column: 8
+        row: 3
       role: obstacle
       textureKey: old-boundary-gate-pillar-right-v1
     - id: boundary-scenery-1
@@ -111,14 +111,38 @@ terrain/battlefields/old-boundary-gate-field-1.yaml:
         column: 2
         row: 10
       textureKey: dry-grass-variant-2-v1
+    - id: fringe-0-0
+      kind: decoration
+      position:
+        column: 3
+        row: 5
+      textureKey: dry-grass-v1
+    - id: fringe-0-1
+      kind: decoration
+      position:
+        column: 3
+        row: 6
+      textureKey: dry-grass-variant-2-v1
+    - id: fringe-1-0
+      kind: decoration
+      position:
+        column: 8
+        row: 6
+      textureKey: grass-clump-v1
+    - id: fringe-1-1
+      kind: decoration
+      position:
+        column: 7
+        row: 6
+      textureKey: fern-variant-2-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
     - vvvvccccgggg
     - vvvvccccgggg
-    - vvvbbccbbbgg
-    - vvvbbccbbbgg
     - vvvvccccgggg
+    - vvvvbbccbbbg
+    - vvvvbbccbbbg
     - vvvvccccgggg
     - vvvvccccgggg
     - vvvvccccgggg
@@ -128,11 +152,11 @@ terrain/battlefields/old-boundary-gate-field-1.yaml:
     - vvvvccccgggg
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.old-boundary-gate-field-1
-  revision: 6
+  revision: 7
 registrations:
 - managementId: config.terrain.battlefields.old-boundary-gate-field-1
   path: assets/maps/terrain/battlefields/old-boundary-gate-field-1.yaml
-  sha256: ba681abeb631e3b778e353f55c8adce17d0a0683c8fe296bbea7ad5df71339e3
+  sha256: 56a2dfa92e1160b1ef92adb5f0bbda78054c313d98ed16c03f0938264fddf6e4
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/old-boundary-gate-field-1.yaml

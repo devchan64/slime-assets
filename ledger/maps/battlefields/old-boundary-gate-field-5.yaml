@@ -27,11 +27,11 @@ terrain/battlefields/old-boundary-gate-field-5.yaml:
     - '000000000000'
     - '000000000000'
     - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
+    - '011111111100'
+    - '111111111110'
+    - '111111111110'
+    - '111111111000'
+    - '111111110000'
     enemySpawns:
     - - 10
       - 8
@@ -53,12 +53,12 @@ terrain/battlefields/old-boundary-gate-field-5.yaml:
     objects:
     - blockedCells:
       - - 5
-        - 1
+        - 5
       id: boundary-obstacle-1
       kind: decoration
       position:
         column: 5
-        row: 1
+        row: 5
       role: obstacle
       textureKey: quarry-fallen-limestone-v1
     - blockedCells:
@@ -97,15 +97,39 @@ terrain/battlefields/old-boundary-gate-field-5.yaml:
         column: 2
         row: 10
       textureKey: dry-grass-variant-2-v1
+    - id: fringe-0-0
+      kind: decoration
+      position:
+        column: 4
+        row: 2
+      textureKey: fern-variant-2-v1
+    - id: fringe-0-1
+      kind: decoration
+      position:
+        column: 5
+        row: 2
+      textureKey: dry-grass-v1
+    - id: fringe-1-0
+      kind: decoration
+      position:
+        column: 7
+        row: 7
+      textureKey: grass-clump-v1
+    - id: fringe-1-1
+      kind: decoration
+      position:
+        column: 6
+        row: 7
+      textureKey: fern-variant-2-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
     - gggggggmmmmm
-    - gggggbgmmmmm
+    - gggggggmmmmm
     - gggggggmmmmm
     - gggggggmmmmm
     - ggggggggmmmm
-    - ggggggggmmmm
+    - gggggbggmmmm
     - ggggggggmmmm
     - gggggggmmmmm
     - ggggggbbmmmm
@@ -114,11 +138,11 @@ terrain/battlefields/old-boundary-gate-field-5.yaml:
     - gggggggmmmmm
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.old-boundary-gate-field-5
-  revision: 7
+  revision: 8
 registrations:
 - managementId: config.terrain.battlefields.old-boundary-gate-field-5
   path: assets/maps/terrain/battlefields/old-boundary-gate-field-5.yaml
-  sha256: 6d3357a3e2683113e6bedb9219604c7520e1d00f39f5b4d5489c6c9aba46a3e6
+  sha256: 1ac5dba4653c8a29d9d841c28b3dde3132d20c3d50e597c76df616b1161935a1
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/old-boundary-gate-field-5.yaml

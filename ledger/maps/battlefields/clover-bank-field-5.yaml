@@ -22,16 +22,16 @@ terrain/battlefields/clover-bank-field-5.yaml:
     elevations:
     - '000000000000'
     - '000000000000'
+    - '011110000000'
+    - '111110000000'
+    - '111110000000'
+    - '111110000000'
+    - '111100000000'
+    - '111100000000'
+    - '111100000000'
+    - '111000000000'
+    - '110000000000'
     - '000000000000'
-    - '000000000000'
-    - '100000000000'
-    - '110000000001'
-    - '111000000001'
-    - '111000000011'
-    - '111000000011'
-    - '111000000011'
-    - '111000000011'
-    - '111100000011'
     enemySpawns:
     - - 10
       - 8
@@ -62,13 +62,13 @@ terrain/battlefields/clover-bank-field-5.yaml:
       role: obstacle
       textureKey: town-grainstead-hazel-leaf-shrub-v1
     - blockedCells:
-      - - 8
-        - 7
+      - - 7
+        - 6
       id: clover-obstacle-2
       kind: decoration
       position:
-        column: 8
-        row: 7
+        column: 7
+        row: 6
       role: obstacle
       textureKey: town-grain-sacks-v1
     - id: clover-scenery-1
@@ -95,6 +95,30 @@ terrain/battlefields/clover-bank-field-5.yaml:
         column: 4
         row: 11
       textureKey: clover-variant-1-v1
+    - id: fringe-0-0
+      kind: decoration
+      position:
+        column: 4
+        row: 2
+      textureKey: wildflower-clump-v1
+    - id: fringe-0-1
+      kind: decoration
+      position:
+        column: 5
+        row: 2
+      textureKey: clover-variant-2-v1
+    - id: fringe-1-0
+      kind: decoration
+      position:
+        column: 7
+        row: 8
+      textureKey: town-grainstead-field-clover-cushion-v1
+    - id: fringe-1-1
+      kind: decoration
+      position:
+        column: 6
+        row: 8
+      textureKey: wildflower-clump-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
@@ -104,19 +128,19 @@ terrain/battlefields/clover-bank-field-5.yaml:
     - gffffHHHffff
     - ggffffHHHffg
     - gggfffHHHfgg
-    - ggggffHHHfgg
-    - ggggffHHtggg
+    - ggggffHtHfgg
+    - ggggffHHHggg
     - ggggHHHffBBB
     - ggggHHHffgBB
     - ggggHHHffggg
     - ggggHHHffggg
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.clover-bank-field-5
-  revision: 6
+  revision: 7
 registrations:
 - managementId: config.terrain.battlefields.clover-bank-field-5
   path: assets/maps/terrain/battlefields/clover-bank-field-5.yaml
-  sha256: 98c281350378e2aaa8971d204aca496c16b4f19c17c4055fb5c5eae423218d40
+  sha256: 973294198dc3c407dc3e816c99fe2c29ef951ae088e7d5f5f6d622a73c2dfb79
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/clover-bank-field-5.yaml

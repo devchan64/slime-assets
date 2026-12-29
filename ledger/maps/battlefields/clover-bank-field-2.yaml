@@ -24,14 +24,14 @@ terrain/battlefields/clover-bank-field-2.yaml:
     - '000000000000'
     - '000000000000'
     - '000000000000'
-    - '001111100000'
-    - '011111110000'
-    - '011111110000'
-    - '111111111000'
-    - '111111111000'
-    - '111111111000'
-    - '111111111000'
-    - '111111111000'
+    - '110000000000'
+    - '111110000000'
+    - '111111000000'
+    - '111111100000'
+    - '111111100000'
+    - '111111110000'
+    - '111111110000'
+    - '011111100000'
     enemySpawns:
     - - 10
       - 8
@@ -87,6 +87,30 @@ terrain/battlefields/clover-bank-field-2.yaml:
         column: 10
         row: 11
       textureKey: town-grainstead-field-clover-cushion-v1
+    - id: fringe-0-0
+      kind: decoration
+      position:
+        column: 3
+        row: 8
+      textureKey: town-reedhaven-river-sedge-tuft-v1
+    - id: fringe-0-1
+      kind: decoration
+      position:
+        column: 4
+        row: 8
+      textureKey: grass-clump-v1
+    - id: fringe-1-0
+      kind: decoration
+      position:
+        column: 8
+        row: 3
+      textureKey: wildflower-clump-v1
+    - id: fringe-1-1
+      kind: decoration
+      position:
+        column: 7
+        row: 3
+      textureKey: clover-variant-2-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
@@ -104,11 +128,11 @@ terrain/battlefields/clover-bank-field-2.yaml:
     - ggggggggggff
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.clover-bank-field-2
-  revision: 8
+  revision: 9
 registrations:
 - managementId: config.terrain.battlefields.clover-bank-field-2
   path: assets/maps/terrain/battlefields/clover-bank-field-2.yaml
-  sha256: 7ae80c41e1e3d37d253c9c4194ffde29a4d4a0a7a3a5147b4dea51b8aeb5efb5
+  sha256: 418159a6cdb19b23a0241cb64c72adf7a0242ce100a0512df6c9ad03526408f7
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/clover-bank-field-2.yaml

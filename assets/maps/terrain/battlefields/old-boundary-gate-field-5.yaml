@@ -26,11 +26,11 @@ data:
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
+  - '011111111100'
+  - '111111111110'
+  - '111111111110'
+  - '111111111000'
+  - '111111110000'
   enemySpawns:
   - - 10
     - 8
@@ -52,12 +52,12 @@ data:
   objects:
   - blockedCells:
     - - 5
-      - 1
+      - 5
     id: boundary-obstacle-1
     kind: decoration
     position:
       column: 5
-      row: 1
+      row: 5
     role: obstacle
     textureKey: quarry-fallen-limestone-v1
   - blockedCells:
@@ -96,15 +96,39 @@ data:
       column: 2
       row: 10
     textureKey: dry-grass-variant-2-v1
+  - id: fringe-0-0
+    kind: decoration
+    position:
+      column: 4
+      row: 2
+    textureKey: fern-variant-2-v1
+  - id: fringe-0-1
+    kind: decoration
+    position:
+      column: 5
+      row: 2
+    textureKey: dry-grass-v1
+  - id: fringe-1-0
+    kind: decoration
+    position:
+      column: 7
+      row: 7
+    textureKey: grass-clump-v1
+  - id: fringe-1-1
+    kind: decoration
+    position:
+      column: 6
+      row: 7
+    textureKey: fern-variant-2-v1
   obstacleLayout: explicit
   rows: 12
   terrain:
   - gggggggmmmmm
-  - gggggbgmmmmm
+  - gggggggmmmmm
   - gggggggmmmmm
   - gggggggmmmmm
   - ggggggggmmmm
-  - ggggggggmmmm
+  - gggggbggmmmm
   - ggggggggmmmm
   - gggggggmmmmm
   - ggggggbbmmmm

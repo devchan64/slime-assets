@@ -20,17 +20,17 @@ terrain/battlefields/clover-bank-field-3.yaml:
     columns: 12
     description: 풀 언덕의 수풀과 작은 식물 사이를 지난다.
     elevations:
-    - '111111111110'
-    - '111111111110'
-    - '111111111110'
-    - '111111111110'
-    - '111111111110'
-    - '111111111111'
-    - '111111111111'
-    - '011111111111'
-    - '001111111111'
+    - '000001111110'
     - '000111111111'
-    - '000011111110'
+    - '001111111111'
+    - '011111111110'
+    - '011111111110'
+    - '001111111100'
+    - '001111111000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
     - '000000000000'
     enemySpawns:
     - - 10
@@ -95,6 +95,30 @@ terrain/battlefields/clover-bank-field-3.yaml:
         column: 3
         row: 10
       textureKey: clover-variant-2-v1
+    - id: fringe-0-0
+      kind: decoration
+      position:
+        column: 4
+        row: 3
+      textureKey: clover-variant-2-v1
+    - id: fringe-0-1
+      kind: decoration
+      position:
+        column: 5
+        row: 3
+      textureKey: grass-clump-v1
+    - id: fringe-1-0
+      kind: decoration
+      position:
+        column: 7
+        row: 6
+      textureKey: town-grainstead-field-clover-cushion-v1
+    - id: fringe-1-1
+      kind: decoration
+      position:
+        column: 6
+        row: 6
+      textureKey: wildflower-clump-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
@@ -112,11 +136,11 @@ terrain/battlefields/clover-bank-field-3.yaml:
     - ffffffffffff
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.clover-bank-field-3
-  revision: 6
+  revision: 7
 registrations:
 - managementId: config.terrain.battlefields.clover-bank-field-3
   path: assets/maps/terrain/battlefields/clover-bank-field-3.yaml
-  sha256: 02fa195e08cef8a072a930bb638052a395c4945bcdb9390a54c1ea22a8888f72
+  sha256: 88f2623c3abcb18db659649a00fa595c49446f122e61712459bbc2329461c652
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/clover-bank-field-3.yaml

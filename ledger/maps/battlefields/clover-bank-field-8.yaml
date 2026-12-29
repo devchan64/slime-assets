@@ -20,14 +20,14 @@ terrain/battlefields/clover-bank-field-8.yaml:
     columns: 12
     description: 밭 가장자리에 토끼풀과 작은 꽃이 자란다.
     elevations:
+    - '111100000000'
+    - '111110000000'
+    - '111111000000'
+    - '111111000000'
+    - '111110000000'
+    - '000100000000'
     - '000000000000'
     - '000000000000'
-    - '000000000000'
-    - '100000000000'
-    - '100000000000'
-    - '100000000000'
-    - '100000000000'
-    - '100000000000'
     - '000000000000'
     - '000000000000'
     - '000000000000'
@@ -87,6 +87,30 @@ terrain/battlefields/clover-bank-field-8.yaml:
         column: 10
         row: 11
       textureKey: town-grainstead-field-clover-cushion-v1
+    - id: fringe-0-0
+      kind: decoration
+      position:
+        column: 4
+        row: 8
+      textureKey: clover-variant-2-v1
+    - id: fringe-0-1
+      kind: decoration
+      position:
+        column: 5
+        row: 8
+      textureKey: wildflower-clump-v1
+    - id: fringe-1-0
+      kind: decoration
+      position:
+        column: 7
+        row: 2
+      textureKey: town-grainstead-field-clover-cushion-v1
+    - id: fringe-1-1
+      kind: decoration
+      position:
+        column: 6
+        row: 2
+      textureKey: grass-clump-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
@@ -104,11 +128,11 @@ terrain/battlefields/clover-bank-field-8.yaml:
     - ffffffffffff
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.clover-bank-field-8
-  revision: 6
+  revision: 7
 registrations:
 - managementId: config.terrain.battlefields.clover-bank-field-8
   path: assets/maps/terrain/battlefields/clover-bank-field-8.yaml
-  sha256: 64380d8bd81d7e5e0d58d4343c8c70e1e241a6127d1fd994ca1ec4a197ff3ff1
+  sha256: 14aece06501aea24cf073249b7124e49aa5470f3c5b200b8212755f053955eda
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/clover-bank-field-8.yaml
