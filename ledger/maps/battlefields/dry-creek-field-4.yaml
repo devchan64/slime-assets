@@ -20,18 +20,18 @@ terrain/battlefields/dry-creek-field-4.yaml:
     columns: 12
     description: 바람에 마른 풀이 보이는 넓은 흙길이다.
     elevations:
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
+    - '000111111111'
+    - '000011111111'
+    - '000001111111'
+    - '000001111111'
+    - '000000111111'
+    - '110000001111'
+    - '111000000111'
+    - '111000000011'
+    - '111100000001'
+    - '111110000000'
+    - '111111000000'
+    - '111111000000'
     enemySpawns:
     - - 10
       - 8
@@ -51,79 +51,579 @@ terrain/battlefields/dry-creek-field-4.yaml:
       - 5
     groundOverrides:
     - position:
+        column: 0
+        row: 0
+      textureKey: dirt-road
+    - position:
+        column: 1
+        row: 0
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
         column: 2
+        row: 0
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 3
+        row: 0
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 4
+        row: 0
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 5
+        row: 0
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 6
+        row: 0
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 7
+        row: 0
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 8
+        row: 0
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 9
+        row: 0
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 10
+        row: 0
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 11
+        row: 0
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 0
         row: 1
       textureKey: dirt-road
     - position:
+        column: 1
+        row: 1
+      textureKey: dirt-road
+    - position:
+        column: 2
+        row: 1
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 3
+        row: 1
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 4
+        row: 1
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 5
+        row: 1
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 6
+        row: 1
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 7
+        row: 1
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 8
+        row: 1
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 9
+        row: 1
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 10
+        row: 1
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 11
+        row: 1
+      textureKey: pebble-sand-scattered-v1
+    - position:
         column: 0
+        row: 2
+      textureKey: dirt-road
+    - position:
+        column: 1
+        row: 2
+      textureKey: dirt-road
+    - position:
+        column: 2
+        row: 2
+      textureKey: dirt-road
+    - position:
+        column: 3
+        row: 2
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 4
+        row: 2
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 5
+        row: 2
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 6
+        row: 2
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 7
+        row: 2
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 8
+        row: 2
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 9
+        row: 2
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 10
+        row: 2
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 11
+        row: 2
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 0
+        row: 3
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 1
         row: 3
       textureKey: dirt-road
     - position:
+        column: 2
+        row: 3
+      textureKey: dirt-road
+    - position:
+        column: 3
+        row: 3
+      textureKey: dirt-road
+    - position:
+        column: 4
+        row: 3
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 5
+        row: 3
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 6
+        row: 3
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 7
+        row: 3
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 8
+        row: 3
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 9
+        row: 3
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 10
+        row: 3
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 11
+        row: 3
+      textureKey: pebble-sand-scattered-v1
+    - position:
         column: 0
         row: 4
-      textureKey: dirt-road
+      textureKey: pebble-sand-scattered-v1
     - position:
         column: 1
         row: 4
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 2
+        row: 4
       textureKey: dirt-road
+    - position:
+        column: 3
+        row: 4
+      textureKey: dirt-road
+    - position:
+        column: 4
+        row: 4
+      textureKey: dirt-road
+    - position:
+        column: 5
+        row: 4
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 6
+        row: 4
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 7
+        row: 4
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 8
+        row: 4
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 9
+        row: 4
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 10
+        row: 4
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 11
+        row: 4
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 0
+        row: 5
+      textureKey: pebble-sand-scattered-v1
     - position:
         column: 1
         row: 5
-      textureKey: dirt-road
+      textureKey: pebble-sand-scattered-v1
     - position:
         column: 2
+        row: 5
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 3
+        row: 5
+      textureKey: dirt-road
+    - position:
+        column: 4
+        row: 5
+      textureKey: dirt-road
+    - position:
+        column: 5
         row: 5
       textureKey: dirt-road
     - position:
         column: 6
         row: 5
-      textureKey: dirt-road
+      textureKey: pebble-sand-scattered-v1
     - position:
         column: 7
         row: 5
-      textureKey: dirt-road
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 8
+        row: 5
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 9
+        row: 5
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 10
+        row: 5
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 11
+        row: 5
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 0
+        row: 6
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 1
+        row: 6
+      textureKey: pebble-sand-scattered-v1
     - position:
         column: 2
+        row: 6
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 3
+        row: 6
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 4
+        row: 6
+      textureKey: dirt-road
+    - position:
+        column: 5
+        row: 6
+      textureKey: dirt-road
+    - position:
+        column: 6
         row: 6
       textureKey: dirt-road
     - position:
         column: 7
         row: 6
-      textureKey: dirt-road
+      textureKey: pebble-sand-scattered-v1
     - position:
         column: 8
         row: 6
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 9
+        row: 6
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 10
+        row: 6
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 11
+        row: 6
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 0
+        row: 7
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 1
+        row: 7
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 2
+        row: 7
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 3
+        row: 7
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 4
+        row: 7
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 5
+        row: 7
+      textureKey: dirt-road
+    - position:
+        column: 6
+        row: 7
+      textureKey: dirt-road
+    - position:
+        column: 7
+        row: 7
       textureKey: dirt-road
     - position:
         column: 8
         row: 7
-      textureKey: dirt-road
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 9
         row: 7
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 10
+        row: 7
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 11
+        row: 7
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 0
+        row: 8
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 1
+        row: 8
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 2
+        row: 8
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 3
+        row: 8
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 4
+        row: 8
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 5
+        row: 8
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 6
+        row: 8
+      textureKey: dirt-road
+    - position:
+        column: 7
+        row: 8
+      textureKey: dirt-road
+    - position:
+        column: 8
+        row: 8
       textureKey: dirt-road
     - position:
         column: 9
         row: 8
-      textureKey: dirt-road
+      textureKey: pebble-sand-scattered-v1
     - position:
         column: 10
         row: 8
-      textureKey: dirt-road
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 11
+        row: 8
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 0
+        row: 9
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 1
+        row: 9
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 2
+        row: 9
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 3
+        row: 9
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 4
+        row: 9
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 5
+        row: 9
+      textureKey: pebble-sand-scattered-v1
     - position:
         column: 6
+        row: 9
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 7
+        row: 9
+      textureKey: dirt-road
+    - position:
+        column: 8
+        row: 9
+      textureKey: dirt-road
+    - position:
+        column: 9
         row: 9
       textureKey: dirt-road
     - position:
         column: 10
         row: 9
-      textureKey: dirt-road
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 11
+        row: 9
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 0
+        row: 10
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 1
+        row: 10
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 2
+        row: 10
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 3
+        row: 10
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 4
+        row: 10
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 5
+        row: 10
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 6
+        row: 10
+      textureKey: pebble-sand-scattered-v1
     - position:
         column: 7
         row: 10
-      textureKey: dirt-road
+      textureKey: pebble-sand-scattered-v1
     - position:
         column: 8
+        row: 10
+      textureKey: dirt-road
+    - position:
+        column: 9
+        row: 10
+      textureKey: dirt-road
+    - position:
+        column: 10
+        row: 10
+      textureKey: dirt-road
+    - position:
+        column: 11
+        row: 10
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 0
+        row: 11
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 1
+        row: 11
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 2
+        row: 11
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 3
+        row: 11
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 4
+        row: 11
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 5
+        row: 11
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 6
+        row: 11
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 7
+        row: 11
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 8
+        row: 11
+      textureKey: pebble-sand-scattered-v1
+    - position:
+        column: 9
+        row: 11
+      textureKey: dirt-road
+    - position:
+        column: 10
+        row: 11
+      textureKey: dirt-road
+    - position:
+        column: 11
         row: 11
       textureKey: dirt-road
     name: 마른 개울 · 넓게 열린 마른 길 4
@@ -164,6 +664,36 @@ terrain/battlefields/dry-creek-field-4.yaml:
         column: 10
         row: 11
       textureKey: dry-grass-variant-2-v1
+    - id: bank-tuft-0
+      kind: decoration
+      position:
+        column: 4
+        row: 2
+      textureKey: dry-grass-variant-3-v1
+    - id: bank-tuft-1
+      kind: decoration
+      position:
+        column: 5
+        row: 2
+      textureKey: town-stonewarm-dry-golden-grass-v1
+    - id: bank-tuft-2
+      kind: decoration
+      position:
+        column: 7
+        row: 4
+      textureKey: pebble-shore-pebble-scatter-v1
+    - id: bank-tuft-3
+      kind: decoration
+      position:
+        column: 4
+        row: 8
+      textureKey: mill-ridge-rooted-grass-v1
+    - id: bank-tuft-4
+      kind: decoration
+      position:
+        column: 4
+        row: 9
+      textureKey: dry-grass-variant-3-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
@@ -181,11 +711,11 @@ terrain/battlefields/dry-creek-field-4.yaml:
     - RRRRRRRRRHHH
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.dry-creek-field-4
-  revision: 12
+  revision: 13
 registrations:
 - managementId: config.terrain.battlefields.dry-creek-field-4
   path: assets/maps/terrain/battlefields/dry-creek-field-4.yaml
-  sha256: f08e8809481e188b1b0ab89e9986ff17d4e50060be35ab6cd3b82db8bd6c0434
+  sha256: 87cf95d1488ed9680314e6709f280be10234741e59efd4c5116bac05b6b4df79
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/dry-creek-field-4.yaml
