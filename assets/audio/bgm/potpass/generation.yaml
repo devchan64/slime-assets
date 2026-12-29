@@ -1,0 +1,29 @@
+schema_version: 1
+map_id: potpass
+title: 처마 밑의 저녁
+status: main
+source:
+  repository: slime-workflow
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-28_21-17-34-c195633d
+  attempt: f03b47deb95e4a76a288207607c86f3c
+  duration_seconds: 105.256
+  revision: r3
+settings:
+  seed: 5301
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: true
+  separate_mr: true
+termination_reason: audio_end_token
+tracks:
+  vocal:
+    file: potpass-vocal-main.mp3
+    management_id: audio.bgm.potpass.vocal.mp3
+    version: v1
+    sha256: fbf58df26161482fbb3465804bbeb70c4f86b70425857d19371d743315dce15c
+  instrumental:
+    file: potpass-instrumental-main.mp3
+    management_id: audio.bgm.potpass.instrumental.mp3
+    version: v1
+    sha256: 37625e14d897381241502ee70c478045a8357a37e0d4915b73621a3f3614e5c2
