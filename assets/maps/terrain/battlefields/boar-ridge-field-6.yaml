@@ -26,11 +26,11 @@ data:
   - '000000000000'
   - '000000000000'
   - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '111100000000'
-  - '111100000000'
-  - '111100000000'
+  - '001110000000'
+  - '111111000000'
+  - '111111000000'
+  - '111111000000'
+  - '111111000000'
   enemySpawns:
   - - 10
     - 8
@@ -48,56 +48,57 @@ data:
     - 6
   - - 9
     - 5
+  groundOverrides: []
   name: 강모 능선 · 풀이 자라는 능선길 6
   objects:
   - id: ridge-scenery-1
     kind: decoration
     position:
-      column: 2
-      row: 0
+      column: 4
+      row: 1
     textureKey: dry-grass-v1
   - id: ridge-scenery-2
     kind: decoration
     position:
-      column: 6
-      row: 1
+      column: 5
+      row: 2
     textureKey: orchard-chunky-grass-v1
   - id: ridge-scenery-3
     kind: decoration
     position:
-      column: 10
+      column: 4
       row: 2
     textureKey: sapling-variant-1-v1
   - id: ridge-scenery-4
     kind: decoration
     position:
-      column: 0
+      column: 8
       row: 8
     textureKey: orchard-chunky-fern-v1
   - id: ridge-scenery-5
     kind: decoration
     position:
-      column: 5
-      row: 10
+      column: 7
+      row: 9
     textureKey: dry-grass-v1
   - id: ridge-scenery-6
     kind: decoration
     position:
-      column: 10
-      row: 11
+      column: 8
+      row: 9
     textureKey: young-sapling-v1
   obstacleLayout: explicit
   rows: 12
   terrain:
-  - RRRRggHHHggR
-  - RRRRggHHHggR
-  - RRRRggHHHgHH
-  - RRRRggHHHHHH
-  - RRHHHHHHHHHH
-  - HHHHHHHHHHgR
-  - HHHHHHHggggR
-  - HHRRRlllglgR
-  - RRRRRlllllgR
+  - ggggggHHHggg
+  - ggggggHHHggg
+  - ggggggHHHgHH
+  - ggggggHHHHHH
+  - ggHHHHHHHHHH
+  - HHHHHHHHHHgg
+  - HHHHHHHggggg
+  - HHRRRlllglgg
+  - RRRRRlllllgg
   - sssRRRllllgg
   - sssRRRlllllg
   - sssRRRlllllg

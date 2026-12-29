@@ -19,11 +19,11 @@ data:
   columns: 12
   description: 능선길 곁의 관목을 돌아 이동한다.
   elevations:
-  - '110000000000'
-  - '100000000000'
-  - '100000000000'
-  - '100000000000'
-  - '000000000000'
+  - '000000001111'
+  - '000000001111'
+  - '000000001111'
+  - '000000011111'
+  - '000000001111'
   - '000000000000'
   - '000000000000'
   - '000000000000'
@@ -50,28 +50,16 @@ data:
     - 5
   groundOverrides:
   - position:
-      column: 7
-      row: 6
+      column: 4
+      row: 1
     textureKey: grass
   - position:
-      column: 8
-      row: 6
-    textureKey: grass
-  - position:
-      column: 8
-      row: 7
+      column: 6
+      row: 5
     textureKey: grass
   - position:
       column: 5
       row: 9
-    textureKey: grass
-  - position:
-      column: 5
-      row: 10
-    textureKey: grass
-  - position:
-      column: 6
-      row: 10
     textureKey: grass
   name: 강모 능선 · 관목이 있는 능선길 5
   objects:
@@ -86,13 +74,13 @@ data:
     role: obstacle
     textureKey: orchard-chunky-shrub-v1
   - blockedCells:
-    - - 7
-      - 6
+    - - 6
+      - 5
     id: ridge-obstacle-2
     kind: decoration
     position:
-      column: 7
-      row: 6
+      column: 6
+      row: 5
     role: obstacle
     textureKey: orchard-chunky-dryshrub-v1
   - blockedCells:
@@ -108,41 +96,41 @@ data:
   - id: ridge-scenery-1
     kind: decoration
     position:
-      column: 0
-      row: 0
+      column: 3
+      row: 1
     textureKey: dry-grass-v1
   - id: ridge-scenery-2
     kind: decoration
     position:
-      column: 9
-      row: 1
+      column: 7
+      row: 4
     textureKey: dry-grass-variant-1-v1
   - id: ridge-scenery-3
     kind: decoration
     position:
-      column: 11
-      row: 8
+      column: 5
+      row: 10
     textureKey: orchard-chunky-fern-v1
   - id: ridge-scenery-4
     kind: decoration
     position:
-      column: 2
-      row: 10
+      column: 3
+      row: 2
     textureKey: orchard-chunky-grass-v1
   obstacleLayout: explicit
   rows: 12
   terrain:
-  - sRRRgHHHglRR
-  - RRRgbHHHglRR
-  - RRRggHHHglRR
-  - RRggHHHggRRR
-  - RRggHHHggRRR
-  - RRggHHHggRRR
-  - RRggHHHbHHHH
-  - RRggHHHHHHHH
+  - gggggHHHglRR
+  - ggggbHHHglRR
+  - gggggHHHglRR
+  - ggggHHHggRRR
+  - ggggHHHggRRR
+  - ggggHHbggggg
+  - ggggHHHgHHHH
+  - ggggHHHHHHHH
   - HHHHHHHHHHHH
-  - HHHHHbHHgRRR
-  - HHHHHggggRRR
-  - RRRlllglgRRR
+  - HHHHHbHHgggg
+  - HHHHHggggggg
+  - ggglllglgggg
   terrainMovementVersion: 2
 managementId: config.terrain.battlefields.boar-ridge-field-5

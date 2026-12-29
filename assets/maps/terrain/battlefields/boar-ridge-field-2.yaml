@@ -20,17 +20,17 @@ data:
   description: 마른 풀과 어린 식물이 흩어진 열린 능선이다.
   elevations:
   - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000111111000'
+  - '000001100000'
+  - '000001111000'
   - '000011111000'
-  - '000011111000'
-  - '000001111000'
-  - '000001111000'
-  - '000001111000'
+  - '000011111100'
+  - '000011111100'
   - '000001111100'
-  - '000001111100'
-  - '000000000000'
+  - '000001111110'
+  - '000001111110'
+  - '000000111110'
+  - '000000111110'
+  - '000000001100'
   enemySpawns:
   - - 10
     - 8
@@ -48,58 +48,59 @@ data:
     - 6
   - - 9
     - 5
+  groundOverrides: []
   name: 강모 능선 · 열린 능선 2
   objects:
   - id: ridge-scenery-1
     kind: decoration
     position:
       column: 4
-      row: 0
+      row: 2
     textureKey: dry-grass-v1
   - id: ridge-scenery-2
     kind: decoration
     position:
-      column: 6
-      row: 1
+      column: 5
+      row: 2
     textureKey: orchard-chunky-grass-v1
   - id: ridge-scenery-3
     kind: decoration
     position:
-      column: 10
-      row: 2
+      column: 4
+      row: 3
     textureKey: grass-clump-v1
   - id: ridge-scenery-4
     kind: decoration
     position:
-      column: 0
+      column: 7
       row: 8
     textureKey: orchard-chunky-fern-v1
   - id: ridge-scenery-5
     kind: decoration
     position:
-      column: 5
-      row: 10
+      column: 6
+      row: 9
     textureKey: dry-grass-v1
   - id: ridge-scenery-6
     kind: decoration
     position:
-      column: 10
-      row: 11
+      column: 7
+      row: 9
     textureKey: fern-clump-v1
   obstacleLayout: explicit
   rows: 12
   terrain:
-  - gRRRRRRRRRgg
-  - gRRRRRRRRRgg
-  - gRRRRRRRRRgg
-  - ggRRRRRRRRRg
-  - lgRRRRsRRRRg
-  - lgRRRRssRRRg
-  - lggRRRssRRRR
-  - lggRRRRsRRRR
-  - lggRRRRRRRRR
-  - gggRRRRRRRRR
-  - gggRRRRRRRRR
-  - gggRRRRRRRRR
+  - ggggRRRggggg
+  - gggRRRRRRggg
+  - gggRRRRRRggg
+  - gggRRsssRRgg
+  - lggRRsssRRRg
+  - lggRRRsssRRg
+  - lgggRRsssRRg
+  - lgggRRsssRRR
+  - lgggRRRsssRR
+  - gggggRRssRRg
+  - gggggRRRRRRR
+  - ggggggRRRRRg
   terrainMovementVersion: 2
 managementId: config.terrain.battlefields.boar-ridge-field-2

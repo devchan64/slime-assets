@@ -114250,18 +114250,18 @@ rows:
           columns: 12
           description: 바위와 마른 관목 사이에 풀이 자라는 능선이다.
           elevations:
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '001111111110'
-          - '000111111110'
-          - '000111111110'
-          - '000111111100'
-          - '000111111100'
+          - '000001110000'
+          - '000011111000'
+          - '000011111000'
           - '000111111000'
-          - '000111110000'
-          - '000111110000'
+          - '000111111000'
+          - '001111111000'
           - '001111110000'
+          - '001111110000'
+          - '001111100000'
+          - '001111100000'
+          - '000111000000'
+          - '000110000000'
           enemySpawns:
           - - 10
             - 8
@@ -114279,17 +114279,18 @@ rows:
             - 6
           - - 9
             - 5
+          groundOverrides: []
           name: 강모 능선 · 바위와 마른 관목 1
           objects:
           - blockedCells:
             - - 5
-              - 2
+              - 5
             entryRef: billboard.billboard-cinder-path-cooled-rocks-v1
             id: ridge-obstacle-1
             kind: decoration
             position:
               column: 5
-              row: 2
+              row: 5
             role: obstacle
           - blockedCells:
             - - 6
@@ -114305,41 +114306,41 @@ rows:
             id: ridge-scenery-1
             kind: decoration
             position:
-              column: 0
-              row: 1
+              column: 6
+              row: 8
           - entryRef: billboard.billboard-orchard-chunky-grass-v1
             id: ridge-scenery-2
             kind: decoration
             position:
-              column: 9
-              row: 1
+              column: 7
+              row: 9
           - entryRef: billboard.billboard-sapling-variant-1-v1
             id: ridge-scenery-3
             kind: decoration
             position:
-              column: 11
+              column: 6
               row: 2
           - entryRef: billboard.billboard-orchard-chunky-fern-v1
             id: ridge-scenery-4
             kind: decoration
             position:
-              column: 2
-              row: 10
+              column: 5
+              row: 3
           obstacleLayout: explicit
           rows: 12
           terrain:
-          - lRRRRRRRRRgg
-          - lRRRRRRRRRgg
-          - llRRRbRRRRRg
-          - llRRsssssRRg
-          - llRRssssssRg
-          - llRRsssssRRg
-          - llRRsssssRRg
-          - llRRsssssRRg
-          - llRRssssRRRg
-          - lRRRssbRRRgg
-          - lRRRsssRRRgg
-          - RRRsssRRRggR
+          - lgggRRRRRRgg
+          - lggRRRRRRRgg
+          - llgRRsssRRgg
+          - llgRRsssRggg
+          - llRRsssRRggg
+          - llRRsbsRRggg
+          - llRRsssRRggg
+          - llRssssRgggg
+          - lRRsssRRgggg
+          - lRRRRRbRgggg
+          - lRRRRRRggggg
+          - ggRRRRgggggg
           terrainMovementVersion: 2
         managementId: config.terrain.battlefields.boar-ridge-field-1
       schemaVersion: 2
@@ -114380,17 +114381,17 @@ rows:
           description: 마른 풀과 어린 식물이 흩어진 열린 능선이다.
           elevations:
           - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000111111000'
+          - '000001100000'
+          - '000001111000'
           - '000011111000'
-          - '000011111000'
-          - '000001111000'
-          - '000001111000'
-          - '000001111000'
+          - '000011111100'
+          - '000011111100'
           - '000001111100'
-          - '000001111100'
-          - '000000000000'
+          - '000001111110'
+          - '000001111110'
+          - '000000111110'
+          - '000000111110'
+          - '000000001100'
           enemySpawns:
           - - 10
             - 8
@@ -114408,6 +114409,7 @@ rows:
             - 6
           - - 9
             - 5
+          groundOverrides: []
           name: 강모 능선 · 열린 능선 2
           objects:
           - entryRef: billboard.billboard-dry-grass-v1
@@ -114415,52 +114417,52 @@ rows:
             kind: decoration
             position:
               column: 4
-              row: 0
+              row: 2
           - entryRef: billboard.billboard-orchard-chunky-grass-v1
             id: ridge-scenery-2
             kind: decoration
             position:
-              column: 6
-              row: 1
+              column: 5
+              row: 2
           - entryRef: billboard.billboard-grass-clump-v1
             id: ridge-scenery-3
             kind: decoration
             position:
-              column: 10
-              row: 2
+              column: 4
+              row: 3
           - entryRef: billboard.billboard-orchard-chunky-fern-v1
             id: ridge-scenery-4
             kind: decoration
             position:
-              column: 0
+              column: 7
               row: 8
           - entryRef: billboard.billboard-dry-grass-v1
             id: ridge-scenery-5
             kind: decoration
             position:
-              column: 5
-              row: 10
+              column: 6
+              row: 9
           - entryRef: billboard.billboard-fern-clump-v1
             id: ridge-scenery-6
             kind: decoration
             position:
-              column: 10
-              row: 11
+              column: 7
+              row: 9
           obstacleLayout: explicit
           rows: 12
           terrain:
-          - gRRRRRRRRRgg
-          - gRRRRRRRRRgg
-          - gRRRRRRRRRgg
-          - ggRRRRRRRRRg
-          - lgRRRRsRRRRg
-          - lgRRRRssRRRg
-          - lggRRRssRRRR
-          - lggRRRRsRRRR
-          - lggRRRRRRRRR
-          - gggRRRRRRRRR
-          - gggRRRRRRRRR
-          - gggRRRRRRRRR
+          - ggggRRRggggg
+          - gggRRRRRRggg
+          - gggRRRRRRggg
+          - gggRRsssRRgg
+          - lggRRsssRRRg
+          - lggRRRsssRRg
+          - lgggRRsssRRg
+          - lgggRRsssRRR
+          - lgggRRRsssRR
+          - gggggRRssRRg
+          - gggggRRRRRRR
+          - ggggggRRRRRg
           terrainMovementVersion: 2
         managementId: config.terrain.battlefields.boar-ridge-field-2
       schemaVersion: 2
@@ -114499,13 +114501,13 @@ rows:
           columns: 12
           description: 수풀과 그루터기 주변으로 식생이 자라는 능선 가장자리다.
           elevations:
+          - '000000011111'
           - '000000111111'
-          - '000000111111'
-          - '000000111110'
           - '000000111110'
           - '000001111110'
-          - '000000000000'
-          - '000000000000'
+          - '000001111110'
+          - '000001111100'
+          - '000001110000'
           - '000000000000'
           - '000000000000'
           - '000000000000'
@@ -114528,6 +114530,15 @@ rows:
             - 6
           - - 9
             - 5
+          groundOverrides:
+          - entryRef: tile.ground-grass
+            position:
+              column: 4
+              row: 2
+          - entryRef: tile.ground-grass
+            position:
+              column: 6
+              row: 5
           name: 강모 능선 · 수풀과 그루터기 3
           objects:
           - blockedCells:
@@ -114541,54 +114552,54 @@ rows:
               row: 2
             role: obstacle
           - blockedCells:
-            - - 7
-              - 7
+            - - 6
+              - 5
             entryRef: billboard.billboard-stump-variant-1-v1
             id: ridge-obstacle-2
             kind: decoration
             position:
-              column: 7
-              row: 7
+              column: 6
+              row: 5
             role: obstacle
           - entryRef: billboard.billboard-orchard-chunky-fern-v1
             id: ridge-scenery-1
             kind: decoration
             position:
-              column: 0
-              row: 1
+              column: 3
+              row: 2
           - entryRef: billboard.billboard-dry-grass-v1
             id: ridge-scenery-2
             kind: decoration
             position:
-              column: 9
-              row: 1
+              column: 6
+              row: 6
           - entryRef: billboard.billboard-fern-variant-2-v1
             id: ridge-scenery-3
             kind: decoration
             position:
-              column: 8
-              row: 0
+              column: 4
+              row: 1
           - entryRef: billboard.billboard-orchard-chunky-grass-v1
             id: ridge-scenery-4
             kind: decoration
             position:
-              column: 2
-              row: 10
+              column: 5
+              row: 7
           obstacleLayout: explicit
           rows: 12
           terrain:
-          - lllllRRsssss
+          - lllllgRRsssR
           - lllllRRssssR
           - glllbRRsssRR
-          - ggllRRRsssRR
-          - gggRRRsssRRR
-          - gggRRRRRRRRR
-          - gggRRRRRRRRR
-          - gggRRRRbRRRR
-          - RRgRRRRRRRRR
-          - RRRRRRRRRRRR
-          - RRRRRRRRRRRR
-          - ggRRRRRRRRRR
+          - ggllgRssssRR
+          - ggggRRRssRRg
+          - ggggRRbRRRgg
+          - ggggRRRRRggg
+          - gggggRRRgggg
+          - gggggggggggg
+          - gggggggggggg
+          - gggggggggggg
+          - gggggggggggg
           terrainMovementVersion: 2
         managementId: config.terrain.battlefields.boar-ridge-field-3
       schemaVersion: 2
@@ -114630,16 +114641,16 @@ rows:
           elevations:
           - '000000000000'
           - '000000000000'
-          - '000000000000'
+          - '000000011100'
+          - '000000111110'
+          - '000000111111'
+          - '000000111111'
+          - '000000111111'
           - '000000111111'
           - '000000011111'
           - '000000011111'
-          - '000000011111'
-          - '000000011111'
-          - '000000111111'
-          - '000001111111'
-          - '000001111111'
-          - '000000000000'
+          - '000000001111'
+          - '000000001111'
           enemySpawns:
           - - 10
             - 8
@@ -114657,59 +114668,60 @@ rows:
             - 6
           - - 9
             - 5
+          groundOverrides: []
           name: 강모 능선 · 어린나무 공터 4
           objects:
           - entryRef: billboard.billboard-young-sapling-v1
             id: ridge-scenery-1
             kind: decoration
             position:
-              column: 3
-              row: 1
+              column: 4
+              row: 3
           - entryRef: billboard.billboard-orchard-chunky-fern-v1
             id: ridge-scenery-2
             kind: decoration
             position:
-              column: 6
-              row: 1
+              column: 3
+              row: 3
           - entryRef: billboard.billboard-dry-grass-v1
             id: ridge-scenery-3
             kind: decoration
             position:
-              column: 10
-              row: 2
+              column: 7
+              row: 8
           - entryRef: billboard.billboard-sapling-variant-1-v1
             id: ridge-scenery-4
             kind: decoration
             position:
-              column: 0
-              row: 8
+              column: 6
+              row: 9
           - entryRef: billboard.billboard-orchard-chunky-grass-v1
             id: ridge-scenery-5
             kind: decoration
             position:
-              column: 5
-              row: 10
+              column: 7
+              row: 9
           - entryRef: billboard.billboard-dry-grass-v1
             id: ridge-scenery-6
             kind: decoration
             position:
-              column: 10
-              row: 11
+              column: 4
+              row: 2
           obstacleLayout: explicit
           rows: 12
           terrain:
-          - ggRRRRRRRRRR
-          - ggggRRRRRRRR
-          - ggggRRRRRRRR
-          - gggggRRRsssR
-          - gggggRRRsssR
-          - gggggRRRsssR
-          - gggggRRRsssR
-          - gggggRRRssss
-          - gggggRRsssss
-          - gggggRRsssss
-          - ggggRRsssssR
-          - ggglRRRRRRRR
+          - gggggggggggg
+          - gggggggRRRgg
+          - ggggggRRRRRg
+          - gggggRRRRRRR
+          - gggggRRRssRR
+          - gggggRRssssR
+          - gggggRRssssR
+          - ggggggRRssss
+          - ggggggRRssss
+          - ggggggRRsssR
+          - gggggggRRRsR
+          - ggglggggRRRR
           terrainMovementVersion: 2
         managementId: config.terrain.battlefields.boar-ridge-field-4
       schemaVersion: 2
@@ -114748,11 +114760,11 @@ rows:
           columns: 12
           description: 능선길 곁의 관목을 돌아 이동한다.
           elevations:
-          - '110000000000'
-          - '100000000000'
-          - '100000000000'
-          - '100000000000'
-          - '000000000000'
+          - '000000001111'
+          - '000000001111'
+          - '000000001111'
+          - '000000011111'
+          - '000000001111'
           - '000000000000'
           - '000000000000'
           - '000000000000'
@@ -114780,28 +114792,16 @@ rows:
           groundOverrides:
           - entryRef: tile.ground-grass
             position:
-              column: 7
-              row: 6
+              column: 4
+              row: 1
           - entryRef: tile.ground-grass
             position:
-              column: 8
-              row: 6
-          - entryRef: tile.ground-grass
-            position:
-              column: 8
-              row: 7
+              column: 6
+              row: 5
           - entryRef: tile.ground-grass
             position:
               column: 5
               row: 9
-          - entryRef: tile.ground-grass
-            position:
-              column: 5
-              row: 10
-          - entryRef: tile.ground-grass
-            position:
-              column: 6
-              row: 10
           name: 강모 능선 · 관목이 있는 능선길 5
           objects:
           - blockedCells:
@@ -114815,14 +114815,14 @@ rows:
               row: 1
             role: obstacle
           - blockedCells:
-            - - 7
-              - 6
+            - - 6
+              - 5
             entryRef: billboard.billboard-orchard-chunky-dryshrub-v1
             id: ridge-obstacle-2
             kind: decoration
             position:
-              column: 7
-              row: 6
+              column: 6
+              row: 5
             role: obstacle
           - blockedCells:
             - - 5
@@ -114838,41 +114838,41 @@ rows:
             id: ridge-scenery-1
             kind: decoration
             position:
-              column: 0
-              row: 0
+              column: 3
+              row: 1
           - entryRef: billboard.billboard-dry-grass-variant-1-v1
             id: ridge-scenery-2
             kind: decoration
             position:
-              column: 9
-              row: 1
+              column: 7
+              row: 4
           - entryRef: billboard.billboard-orchard-chunky-fern-v1
             id: ridge-scenery-3
             kind: decoration
             position:
-              column: 11
-              row: 8
+              column: 5
+              row: 10
           - entryRef: billboard.billboard-orchard-chunky-grass-v1
             id: ridge-scenery-4
             kind: decoration
             position:
-              column: 2
-              row: 10
+              column: 3
+              row: 2
           obstacleLayout: explicit
           rows: 12
           terrain:
-          - sRRRgHHHglRR
-          - RRRgbHHHglRR
-          - RRRggHHHglRR
-          - RRggHHHggRRR
-          - RRggHHHggRRR
-          - RRggHHHggRRR
-          - RRggHHHbHHHH
-          - RRggHHHHHHHH
+          - gggggHHHglRR
+          - ggggbHHHglRR
+          - gggggHHHglRR
+          - ggggHHHggRRR
+          - ggggHHHggRRR
+          - ggggHHbggggg
+          - ggggHHHgHHHH
+          - ggggHHHHHHHH
           - HHHHHHHHHHHH
-          - HHHHHbHHgRRR
-          - HHHHHggggRRR
-          - RRRlllglgRRR
+          - HHHHHbHHgggg
+          - HHHHHggggggg
+          - ggglllglgggg
           terrainMovementVersion: 2
         managementId: config.terrain.battlefields.boar-ridge-field-5
       schemaVersion: 2
@@ -114882,7 +114882,6 @@ rows:
         b: tile.terrain-boulder
         g: tile.terrain-grass
         l: tile.terrain-leaf-litter
-        s: tile.terrain-stone
   - - terrain/battlefields/boar-ridge-field-6.yaml
     - bindings:
         billboard:
@@ -114920,11 +114919,11 @@ rows:
           - '000000000000'
           - '000000000000'
           - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '111100000000'
-          - '111100000000'
-          - '111100000000'
+          - '001110000000'
+          - '111111000000'
+          - '111111000000'
+          - '111111000000'
+          - '111111000000'
           enemySpawns:
           - - 10
             - 8
@@ -114942,56 +114941,57 @@ rows:
             - 6
           - - 9
             - 5
+          groundOverrides: []
           name: 강모 능선 · 풀이 자라는 능선길 6
           objects:
           - entryRef: billboard.billboard-dry-grass-v1
             id: ridge-scenery-1
             kind: decoration
             position:
-              column: 2
-              row: 0
+              column: 4
+              row: 1
           - entryRef: billboard.billboard-orchard-chunky-grass-v1
             id: ridge-scenery-2
             kind: decoration
             position:
-              column: 6
-              row: 1
+              column: 5
+              row: 2
           - entryRef: billboard.billboard-sapling-variant-1-v1
             id: ridge-scenery-3
             kind: decoration
             position:
-              column: 10
+              column: 4
               row: 2
           - entryRef: billboard.billboard-orchard-chunky-fern-v1
             id: ridge-scenery-4
             kind: decoration
             position:
-              column: 0
+              column: 8
               row: 8
           - entryRef: billboard.billboard-dry-grass-v1
             id: ridge-scenery-5
             kind: decoration
             position:
-              column: 5
-              row: 10
+              column: 7
+              row: 9
           - entryRef: billboard.billboard-young-sapling-v1
             id: ridge-scenery-6
             kind: decoration
             position:
-              column: 10
-              row: 11
+              column: 8
+              row: 9
           obstacleLayout: explicit
           rows: 12
           terrain:
-          - RRRRggHHHggR
-          - RRRRggHHHggR
-          - RRRRggHHHgHH
-          - RRRRggHHHHHH
-          - RRHHHHHHHHHH
-          - HHHHHHHHHHgR
-          - HHHHHHHggggR
-          - HHRRRlllglgR
-          - RRRRRlllllgR
+          - ggggggHHHggg
+          - ggggggHHHggg
+          - ggggggHHHgHH
+          - ggggggHHHHHH
+          - ggHHHHHHHHHH
+          - HHHHHHHHHHgg
+          - HHHHHHHggggg
+          - HHRRRlllglgg
+          - RRRRRlllllgg
           - sssRRRllllgg
           - sssRRRlllllg
           - sssRRRlllllg

@@ -20,13 +20,13 @@ terrain/battlefields/boar-ridge-field-3.yaml:
     columns: 12
     description: 수풀과 그루터기 주변으로 식생이 자라는 능선 가장자리다.
     elevations:
+    - '000000011111'
     - '000000111111'
-    - '000000111111'
-    - '000000111110'
     - '000000111110'
     - '000001111110'
-    - '000000000000'
-    - '000000000000'
+    - '000001111110'
+    - '000001111100'
+    - '000001110000'
     - '000000000000'
     - '000000000000'
     - '000000000000'
@@ -49,6 +49,15 @@ terrain/battlefields/boar-ridge-field-3.yaml:
       - 6
     - - 9
       - 5
+    groundOverrides:
+    - position:
+        column: 4
+        row: 2
+      textureKey: grass
+    - position:
+        column: 6
+        row: 5
+      textureKey: grass
     name: 강모 능선 · 수풀과 그루터기 3
     objects:
     - blockedCells:
@@ -62,61 +71,61 @@ terrain/battlefields/boar-ridge-field-3.yaml:
       role: obstacle
       textureKey: berry-variant-3-v1
     - blockedCells:
-      - - 7
-        - 7
+      - - 6
+        - 5
       id: ridge-obstacle-2
       kind: decoration
       position:
-        column: 7
-        row: 7
+        column: 6
+        row: 5
       role: obstacle
       textureKey: stump-variant-1-v1
     - id: ridge-scenery-1
       kind: decoration
       position:
-        column: 0
-        row: 1
+        column: 3
+        row: 2
       textureKey: orchard-chunky-fern-v1
     - id: ridge-scenery-2
       kind: decoration
       position:
-        column: 9
-        row: 1
+        column: 6
+        row: 6
       textureKey: dry-grass-v1
     - id: ridge-scenery-3
       kind: decoration
       position:
-        column: 8
-        row: 0
+        column: 4
+        row: 1
       textureKey: fern-variant-2-v1
     - id: ridge-scenery-4
       kind: decoration
       position:
-        column: 2
-        row: 10
+        column: 5
+        row: 7
       textureKey: orchard-chunky-grass-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
-    - lllllRRsssss
+    - lllllgRRsssR
     - lllllRRssssR
     - glllbRRsssRR
-    - ggllRRRsssRR
-    - gggRRRsssRRR
-    - gggRRRRRRRRR
-    - gggRRRRRRRRR
-    - gggRRRRbRRRR
-    - RRgRRRRRRRRR
-    - RRRRRRRRRRRR
-    - RRRRRRRRRRRR
-    - ggRRRRRRRRRR
+    - ggllgRssssRR
+    - ggggRRRssRRg
+    - ggggRRbRRRgg
+    - ggggRRRRRggg
+    - gggggRRRgggg
+    - gggggggggggg
+    - gggggggggggg
+    - gggggggggggg
+    - gggggggggggg
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.boar-ridge-field-3
-  revision: 7
+  revision: 8
 registrations:
 - managementId: config.terrain.battlefields.boar-ridge-field-3
   path: assets/maps/terrain/battlefields/boar-ridge-field-3.yaml
-  sha256: 73d8d71c8d1e160500e6d911d646d73d867941033621181189a7a9055b467dcc
+  sha256: 871cf1139cc757dd9e32bf04a430c9048babf79b40d985028d6f0be06181be42
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/boar-ridge-field-3.yaml
