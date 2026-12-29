@@ -20,18 +20,18 @@ terrain/battlefields/crystal-cut-field-1.yaml:
     columns: 12
     description: 석영 띠가 드러난 암반을 피해 절개지를 지난다.
     elevations:
-    - '111111111111'
-    - '111111111111'
-    - '111111111111'
-    - '111111111111'
-    - '111111111111'
-    - '111111111111'
-    - '111111111111'
-    - '111111000100'
-    - '111111000000'
-    - '111110000000'
-    - '111110000000'
-    - '111111000000'
+    - '111122222221'
+    - '101112222211'
+    - '000011111110'
+    - '000000111000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '111100000001'
+    - '121110000111'
+    - '222211111112'
+    - '222222111222'
     enemySpawns:
     - - 10
       - 8
@@ -50,6 +50,146 @@ terrain/battlefields/crystal-cut-field-1.yaml:
     - - 9
       - 5
     groundOverrides:
+    - position:
+        column: 0
+        row: 3
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 1
+        row: 3
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 2
+        row: 3
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 9
+        row: 3
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 10
+        row: 3
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 0
+        row: 4
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 1
+        row: 4
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 2
+        row: 4
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 3
+        row: 4
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 7
+        row: 4
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 8
+        row: 4
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 9
+        row: 4
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 10
+        row: 4
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 11
+        row: 4
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 0
+        row: 5
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 1
+        row: 5
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 2
+        row: 5
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 3
+        row: 5
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 4
+        row: 5
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 5
+        row: 5
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 7
+        row: 5
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 8
+        row: 5
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 9
+        row: 5
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 10
+        row: 5
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 11
+        row: 5
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 3
+        row: 6
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 4
+        row: 6
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 5
+        row: 6
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 6
+        row: 6
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 7
+        row: 6
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 8
+        row: 6
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 11
+        row: 6
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 4
+        row: 7
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 5
+        row: 7
+      textureKey: dry-creek-eroded-sand-v1
+    - position:
+        column: 6
+        row: 7
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 8
         row: 10
@@ -91,13 +231,13 @@ terrain/battlefields/crystal-cut-field-1.yaml:
       role: obstacle
       textureKey: crystal-cut-quartz-1x1-band-v1
     - blockedCells:
-      - - 5
-        - 7
+      - - 6
+        - 5
       id: crystal-cut-obstacle-2
       kind: decoration
       position:
-        column: 5
-        row: 7
+        column: 6
+        row: 5
       role: obstacle
       textureKey: crystal-cut-quartz-1x1-lens-v1
     - id: crystal-cut-scenery-1
@@ -124,6 +264,36 @@ terrain/battlefields/crystal-cut-field-1.yaml:
         column: 2
         row: 10
       textureKey: dry-grass-variant-1-v1
+    - id: ledge-0
+      kind: decoration
+      position:
+        column: 4
+        row: 3
+      textureKey: dry-grass-variant-2-v1
+    - id: ledge-1
+      kind: decoration
+      position:
+        column: 5
+        row: 3
+      textureKey: seed-grass-variant-2-v1
+    - id: ledge-2
+      kind: decoration
+      position:
+        column: 7
+        row: 8
+      textureKey: dry-grass-variant-3-v1
+    - id: ledge-3
+      kind: decoration
+      position:
+        column: 7
+        row: 9
+      textureKey: dry-grass-variant-2-v1
+    - id: ledge-4
+      kind: decoration
+      position:
+        column: 8
+        row: 8
+      textureKey: pebble-shore-pebble-scatter-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
@@ -132,20 +302,20 @@ terrain/battlefields/crystal-cut-field-1.yaml:
     - JJJJJbJJJJJJ
     - JJJJJJJJJJJJ
     - JJJJJJJJJJJJ
+    - JJJJJJbJJJJJ
     - JJJJJJJJJJJJ
     - JJJJJJJJJJJJ
-    - JJJJJbJJJJJJ
     - JJJJJJJJJJJJ
     - JJJJJJJJJJJJ
     - JJJJJJJJJJJJ
     - JJJJJJJJJJJJ
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.crystal-cut-field-1
-  revision: 8
+  revision: 9
 registrations:
 - managementId: config.terrain.battlefields.crystal-cut-field-1
   path: assets/maps/terrain/battlefields/crystal-cut-field-1.yaml
-  sha256: 5f85856deafa6dca135eb7d95c61a3e0675cb2c828e3083664c65d3c996e715d
+  sha256: 6041ed9b5592c63e5a9f3cc65b18c2b587886b501a710fb525156e0dbb4b6133
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/crystal-cut-field-1.yaml
