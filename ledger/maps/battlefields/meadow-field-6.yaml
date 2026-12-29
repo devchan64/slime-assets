@@ -18,7 +18,7 @@ terrain/battlefields/meadow-field-6.yaml:
     - - 2
       - 6
     columns: 12
-    description: 세 수풀 주변에 데이지가 피어 있는 완만한 둔덕이다.
+    description: 수풀 사이로 흙길이 굽고 길가에는 민들레와 데이지가 피어 있다.
     elevations:
     - '000000000000'
     - '000000000000'
@@ -53,32 +53,32 @@ terrain/battlefields/meadow-field-6.yaml:
     objects:
     - blockedCells:
       - - 5
-        - 1
+        - 2
       id: meadow-obstacle-1
       kind: decoration
       position:
         column: 5
-        row: 1
+        row: 2
       role: obstacle
       textureKey: berry-variant-3-v1
     - blockedCells:
-      - - 7
+      - - 6
         - 5
       id: meadow-obstacle-2
       kind: decoration
       position:
-        column: 7
+        column: 6
         row: 5
       role: obstacle
       textureKey: town-grainstead-hazel-leaf-shrub-v1
     - blockedCells:
       - - 4
-        - 9
+        - 7
       id: meadow-obstacle-3
       kind: decoration
       position:
         column: 4
-        row: 9
+        row: 7
       role: obstacle
       textureKey: berry-variant-3-v1
     - id: meadow-scenery-1
@@ -105,28 +105,56 @@ terrain/battlefields/meadow-field-6.yaml:
         column: 2
         row: 10
       textureKey: meadow-daisy-small-v1
+    - blockedCells:
+      - - 6
+        - 4
+      id: meadow-thicket-3
+      kind: decoration
+      position:
+        column: 6
+        row: 4
+      role: obstacle
+      textureKey: berry-variant-3-v1
+    - id: meadow-margin-0
+      kind: decoration
+      position:
+        column: 4
+        row: 2
+      textureKey: yellow-dandelions-v1
+    - id: meadow-margin-1
+      kind: decoration
+      position:
+        column: 6
+        row: 3
+      textureKey: grass-clump-v1
+    - id: meadow-margin-2
+      kind: decoration
+      position:
+        column: 4
+        row: 8
+      textureKey: meadow-daisy-small-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
     - ffffggggggff
-    - ffffgtggffff
-    - ffffgggffffg
+    - ffffggggffff
+    - ffffftgffffg
     - fffgggffffgg
-    - fffgfgfgfffg
-    - ffffffftfffg
+    - fffgfgtgfffg
+    - HHHHHHtgfffg
+    - ffggfHHHHHHH
+    - ffggtffggggf
     - ffggfffggggf
-    - ffgggffggggf
-    - ffgggffggggf
-    - fgggtffggggf
+    - fggggffggggf
     - fggggffggggf
     - gggggffggggf
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.meadow-field-6
-  revision: 8
+  revision: 9
 registrations:
 - managementId: config.terrain.battlefields.meadow-field-6
   path: assets/maps/terrain/battlefields/meadow-field-6.yaml
-  sha256: c2d40527dc2acf789c987f96adf88093b31b97efcf2db6b837a84caea39c5a2d
+  sha256: 84bc5e2318a4471c28fd0060f2a29ff39dc4d78ef7aa504b492fd911e92d3f6e
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/meadow-field-6.yaml

@@ -25,13 +25,13 @@ terrain/battlefields/grove-field-8.yaml:
     - '000000000000'
     - '000000000000'
     - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
+    - '000111110000'
+    - '011111111000'
+    - '011111111000'
+    - '111111111000'
+    - '111111110000'
+    - '111111110000'
+    - '011111000000'
     enemySpawns:
     - - 10
       - 8
@@ -65,13 +65,13 @@ terrain/battlefields/grove-field-8.yaml:
     name: 푸른 숲 · 이끼 낀 숲 공터 8
     objects:
     - blockedCells:
-      - - 7
-        - 8
+      - - 6
+        - 5
       id: grove-obstacle-2
       kind: decoration
       position:
-        column: 7
-        row: 8
+        column: 6
+        row: 5
       role: obstacle
       textureKey: old-stump-v1
     - id: grove-scenery-1
@@ -104,28 +104,46 @@ terrain/battlefields/grove-field-8.yaml:
         column: 4
         row: 11
       textureKey: broadleaf-weed-v1
+    - id: grove-margin-0
+      kind: decoration
+      position:
+        column: 5
+        row: 4
+      textureKey: fern-variant-2-v1
+    - id: grove-margin-1
+      kind: decoration
+      position:
+        column: 6
+        row: 4
+      textureKey: broadleaf-weed-v1
+    - id: grove-margin-2
+      kind: decoration
+      position:
+        column: 7
+        row: 6
+      textureKey: fern-clump-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
-    - llllllmmmmll
-    - mlllllllmlll
-    - mmmlllllllll
-    - mmmmmllllmml
-    - llmmmllllmml
-    - lllmlllllmml
-    - lllmmmlllmml
-    - llllmmlllmmm
-    - llllmmlymmmm
-    - mlllmmlmllmm
-    - mlllmmlllllm
-    - mlllmmmlllll
+    - mmmmlllmmmmm
+    - mmmllllmmmmm
+    - mmlllllmmmmm
+    - llllllllmmmm
+    - llllllllmmmm
+    - llllllyllmml
+    - llllllllmmll
+    - mllllllmmmll
+    - mllllmmmmmml
+    - mlllmmmmmmml
+    - llllmmmmmmml
+    - llllmmmmmmml
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.grove-field-8
-  revision: 7
+  revision: 8
 registrations:
 - managementId: config.terrain.battlefields.grove-field-8
   path: assets/maps/terrain/battlefields/grove-field-8.yaml
-  sha256: ede26b8ce0fd351560c91cc8ca281339cf9caa5dc7a353701b8b14334d6ded61
+  sha256: b84cf1c9f743046c344601f0bf0279ac6c21383169d3eaf40a393915a152cf91
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/grove-field-8.yaml

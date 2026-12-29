@@ -1,36 +1,4 @@
-managementId: config.terrain.battlefields.grove-field-1
 data:
-  columns: 12
-  rows: 12
-  terrainMovementVersion: 2
-  elevations:
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  name: 푸른 숲 · 그루터기와 고사리 1
-  description: 숲 가장자리의 그루터기와 고사리 주변으로 이동한다.
-  terrain:
-  - ylllllmmmlll
-  - lllllllmmmll
-  - mmmlllllmmmm
-  - mmmmmtlllmmm
-  - mmmlmmlllmmm
-  - llllmmmllllm
-  - lllmmmmllmll
-  - mlmmmlllllll
-  - mmmlllllmlll
-  - mmmllllmmmmm
-  - lmmmllllmmmm
-  - llmmmlllllll
   allySpawns:
   - - 1
     - 3
@@ -48,6 +16,21 @@ data:
     - 5
   - - 2
     - 6
+  columns: 12
+  description: 숲 가장자리의 그루터기와 고사리 주변으로 이동한다.
+  elevations:
+  - '111111110000'
+  - '111111110000'
+  - '111111110000'
+  - '111111110000'
+  - '111111100000'
+  - '111111000000'
+  - '111100000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
   enemySpawns:
   - - 10
     - 8
@@ -65,28 +48,28 @@ data:
     - 6
   - - 9
     - 5
-  obstacleLayout: explicit
+  name: 푸른 숲 · 그루터기와 고사리 1
   objects:
-  - id: grove-obstacle-1
+  - blockedCells:
+    - - 6
+      - 7
+    id: grove-obstacle-1
     kind: decoration
     position:
-      column: 0
-      row: 0
-    textureKey: old-stump-v1
+      column: 6
+      row: 7
     role: obstacle
-    blockedCells:
-    - - 0
-      - 0
-  - id: grove-obstacle-2
+    textureKey: old-stump-v1
+  - blockedCells:
+    - - 5
+      - 3
+    id: grove-obstacle-2
     kind: decoration
     position:
       column: 5
       row: 3
-    textureKey: orchard-chunky-shrub-v1
     role: obstacle
-    blockedCells:
-    - - 5
-      - 3
+    textureKey: orchard-chunky-shrub-v1
   - id: grove-scenery-1
     kind: decoration
     position:
@@ -117,3 +100,38 @@ data:
       column: 10
       row: 11
     textureKey: wildflower-clump-v1
+  - id: grove-margin-0
+    kind: decoration
+    position:
+      column: 4
+      row: 3
+    textureKey: fern-variant-2-v1
+  - id: grove-margin-1
+    kind: decoration
+    position:
+      column: 5
+      row: 8
+    textureKey: broadleaf-weed-v1
+  - id: grove-margin-2
+    kind: decoration
+    position:
+      column: 6
+      row: 8
+    textureKey: fern-clump-v1
+  obstacleLayout: explicit
+  rows: 12
+  terrain:
+  - mmmmllllllll
+  - mmmmlllllllm
+  - mmmmmllllmmm
+  - mmmmmtllmmmm
+  - mmmmlllmmmmm
+  - mmlllllmmmmm
+  - llllllllmmmm
+  - llllllylmmmm
+  - lllllllllmmm
+  - lllllllllmll
+  - mllllllmmmll
+  - mlllllmmmmll
+  terrainMovementVersion: 2
+managementId: config.terrain.battlefields.grove-field-1

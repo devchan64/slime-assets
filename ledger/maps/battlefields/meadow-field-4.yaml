@@ -18,7 +18,7 @@ terrain/battlefields/meadow-field-4.yaml:
     - - 2
       - 6
     columns: 12
-    description: 초원 언덕의 수풀 둘 사이로 열린 길이 이어진다.
+    description: 두 수풀 무리가 엇갈려 자라 꽃밭 안쪽과 바깥으로 길이 갈린다.
     elevations:
     - '000000000000'
     - '000000000000'
@@ -53,22 +53,22 @@ terrain/battlefields/meadow-field-4.yaml:
     objects:
     - blockedCells:
       - - 4
-        - 2
+        - 4
       id: meadow-obstacle-1
       kind: decoration
       position:
         column: 4
-        row: 2
+        row: 4
       role: obstacle
       textureKey: town-grainstead-hazel-leaf-shrub-v1
     - blockedCells:
-      - - 8
-        - 7
+      - - 7
+        - 6
       id: meadow-obstacle-2
       kind: decoration
       position:
-        column: 8
-        row: 7
+        column: 7
+        row: 6
       role: obstacle
       textureKey: berry-variant-3-v1
     - id: meadow-scenery-1
@@ -101,28 +101,66 @@ terrain/battlefields/meadow-field-4.yaml:
         column: 6
         row: 10
       textureKey: meadow-daisy-fringe-v1
+    - blockedCells:
+      - - 4
+        - 5
+      id: meadow-thicket-2
+      kind: decoration
+      position:
+        column: 4
+        row: 5
+      role: obstacle
+      textureKey: town-grainstead-hazel-leaf-shrub-v1
+    - blockedCells:
+      - - 7
+        - 5
+      id: meadow-thicket-3
+      kind: decoration
+      position:
+        column: 7
+        row: 5
+      role: obstacle
+      textureKey: berry-variant-3-v1
+    - id: meadow-margin-0
+      kind: decoration
+      position:
+        column: 3
+        row: 3
+      textureKey: meadow-daisy-small-v1
+    - id: meadow-margin-1
+      kind: decoration
+      position:
+        column: 5
+        row: 3
+      textureKey: meadow-daisy-groundcover-v1
+    - id: meadow-margin-2
+      kind: decoration
+      position:
+        column: 7
+        row: 8
+      textureKey: meadow-daisy-fringe-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
     - gffggggffggg
     - fffgggffgggg
-    - ffggtfffgggf
+    - ffgggfffgggf
     - fgfffffgggff
-    - fgfffffgggff
-    - fggffffgggff
+    - fgfftffgggff
+    - fggftfftggff
+    - ffgfggftggff
     - ffgfggfgggff
-    - ffgfggfgtgff
-    - gffggffgggff
+    - gffggfffggff
     - gffgggfgffff
     - gffgggggffff
     - gffgggffffgf
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.meadow-field-4
-  revision: 7
+  revision: 8
 registrations:
 - managementId: config.terrain.battlefields.meadow-field-4
   path: assets/maps/terrain/battlefields/meadow-field-4.yaml
-  sha256: 19326c8bd34866db8af6c88424da9d2209609d0c74077445f1935dcf95cd3a65
+  sha256: 88ec614c7a18753123a77fffcd800d9f4aba4935d545fb72eeceeba62e4710c5
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/meadow-field-4.yaml

@@ -25,13 +25,13 @@ terrain/battlefields/grove-field-4.yaml:
     - '000000000000'
     - '000000000000'
     - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
+    - '000000000111'
+    - '000000011111'
+    - '000000111111'
+    - '000001111111'
+    - '000001111111'
+    - '000001111111'
+    - '000001111111'
     enemySpawns:
     - - 10
       - 8
@@ -53,24 +53,24 @@ terrain/battlefields/grove-field-4.yaml:
     objects:
     - blockedCells:
       - - 5
-        - 2
-      - - 5
         - 3
+      - - 5
+        - 4
       id: grove-obstacle-1
       kind: decoration
       position:
         column: 5
-        row: 2
+        row: 3
       role: obstacle
       textureKey: log-variant-1-v1
     - blockedCells:
-      - - 8
-        - 8
+      - - 7
+        - 7
       id: grove-obstacle-2
       kind: decoration
       position:
-        column: 8
-        row: 8
+        column: 7
+        row: 7
       role: obstacle
       textureKey: old-stump-v1
     - id: grove-scenery-1
@@ -103,28 +103,46 @@ terrain/battlefields/grove-field-4.yaml:
         column: 6
         row: 10
       textureKey: fern-clump-v1
+    - id: grove-margin-0
+      kind: decoration
+      position:
+        column: 4
+        row: 3
+      textureKey: fern-variant-2-v1
+    - id: grove-margin-1
+      kind: decoration
+      position:
+        column: 4
+        row: 4
+      textureKey: broadleaf-weed-v1
+    - id: grove-margin-2
+      kind: decoration
+      position:
+        column: 7
+        row: 8
+      textureKey: fern-clump-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
-    - lllllmmmmmml
-    - llllllmmmmmm
-    - mmmlltlmmmmm
-    - mmmlltllllll
-    - llmmmmmlllll
-    - lllmmmmmlmml
-    - llllmmlmmmmm
-    - mlllmlmmmmmm
-    - mmllllllylll
-    - mmmlllllllll
-    - llmmlllllmml
-    - lllmmmllmmmm
+    - llllmmmmmmll
+    - lllmmmmmmmll
+    - lllmmmmmmmll
+    - lllmmtmmmmll
+    - lllmmtmmmmll
+    - llllmmmmllll
+    - llllmmllllll
+    - llllmllyllll
+    - llmmmmllllll
+    - lmmmmmllllll
+    - mmmmmmmlllll
+    - mmmmmmmlllll
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.grove-field-4
-  revision: 6
+  revision: 7
 registrations:
 - managementId: config.terrain.battlefields.grove-field-4
   path: assets/maps/terrain/battlefields/grove-field-4.yaml
-  sha256: ff0aaffd0086c269efb31678e5ca03a76c8988790f9de684bdab02f4a8306e90
+  sha256: 28e03b199f5ab90cbff201d7d25b9d53aae22d450e6258040fd5dcde2f96e29b
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/grove-field-4.yaml

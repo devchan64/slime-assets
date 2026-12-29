@@ -20,18 +20,18 @@ terrain/battlefields/meadow-field-1.yaml:
     columns: 12
     description: 흰 데이지와 민들레가 자라는 통행 가능한 초원이다.
     elevations:
-    - '000000000000'
+    - '000001100000'
     - '000111110000'
-    - '001111111100'
-    - '011111111110'
-    - '001111111110'
-    - '001111111110'
-    - '001111111110'
-    - '011111111110'
-    - '011111111100'
-    - '011111111100'
     - '001111111000'
-    - '000111110000'
+    - '001111111100'
+    - '011111111100'
+    - '011111111100'
+    - '011111111000'
+    - '001111111000'
+    - '001111110000'
+    - '000111100000'
+    - '000011000000'
+    - '000000000000'
     enemySpawns:
     - - 10
       - 8
@@ -87,28 +87,52 @@ terrain/battlefields/meadow-field-1.yaml:
         column: 10
         row: 10
       textureKey: meadow-daisy-groundcover-v1
+    - id: meadow-margin-0
+      kind: decoration
+      position:
+        column: 3
+        row: 2
+      textureKey: meadow-daisy-small-v1
+    - id: meadow-margin-1
+      kind: decoration
+      position:
+        column: 4
+        row: 2
+      textureKey: meadow-daisy-fringe-v1
+    - id: meadow-margin-2
+      kind: decoration
+      position:
+        column: 7
+        row: 8
+      textureKey: meadow-daisy-groundcover-v1
+    - id: meadow-margin-3
+      kind: decoration
+      position:
+        column: 8
+        row: 9
+      textureKey: meadow-daisy-small-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
     - ggggffffffff
     - ggggfffgffff
-    - ggggfffgfffg
+    - gggffffgfffg
     - fggggfffgffg
     - ffggffffffgg
     - fffgfffgffgg
     - gfffffggfffg
     - ggfffgggfffg
-    - gggffgggfffg
+    - gggffggffffg
     - gggffgggffgg
     - ggggfgggffgg
     - ggggfgggffgg
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.meadow-field-1
-  revision: 6
+  revision: 7
 registrations:
 - managementId: config.terrain.battlefields.meadow-field-1
   path: assets/maps/terrain/battlefields/meadow-field-1.yaml
-  sha256: 7603dc7cca5e9f0c945a8ad954f71a37f69793487964712e21cb87cf2311210d
+  sha256: 0c437ae51b42c66872dfab3e99b667ef714f526b07c5a4ed05bfc8661ea57111
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/meadow-field-1.yaml

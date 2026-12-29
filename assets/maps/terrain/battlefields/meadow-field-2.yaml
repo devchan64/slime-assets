@@ -52,21 +52,21 @@ data:
   objects:
   - blockedCells:
     - - 5
-      - 2
+      - 3
     id: meadow-obstacle-1
     kind: decoration
     position:
       column: 5
-      row: 2
+      row: 3
     role: obstacle
     textureKey: berry-variant-3-v1
   - blockedCells:
-    - - 7
+    - - 6
       - 7
     id: meadow-obstacle-2
     kind: decoration
     position:
-      column: 7
+      column: 6
       row: 7
     role: obstacle
     textureKey: orchard-chunky-shrub-v1
@@ -100,18 +100,56 @@ data:
       column: 8
       row: 11
     textureKey: meadow-daisy-fringe-v1
+  - blockedCells:
+    - - 5
+      - 4
+    id: meadow-thicket-2
+    kind: decoration
+    position:
+      column: 5
+      row: 4
+    role: obstacle
+    textureKey: berry-variant-3-v1
+  - blockedCells:
+    - - 6
+      - 8
+    id: meadow-thicket-3
+    kind: decoration
+    position:
+      column: 6
+      row: 8
+    role: obstacle
+    textureKey: orchard-chunky-shrub-v1
+  - id: meadow-margin-0
+    kind: decoration
+    position:
+      column: 4
+      row: 3
+    textureKey: meadow-daisy-fringe-v1
+  - id: meadow-margin-1
+    kind: decoration
+    position:
+      column: 6
+      row: 2
+    textureKey: meadow-daisy-small-v1
+  - id: meadow-margin-2
+    kind: decoration
+    position:
+      column: 7
+      row: 8
+    textureKey: yellow-dandelions-v1
   obstacleLayout: explicit
   rows: 12
   terrain:
   - ggggffgggfgg
   - gggffggggfgg
-  - gfffgtgfgfgg
-  - ffggggfffffg
-  - fggggffgffgf
+  - gfffggffgfgg
+  - ffggftfffffg
+  - fggggtfgffgf
   - fgggffgggfff
   - fffgfgggfffg
-  - fggggggtffgg
-  - fgggfgggfggg
+  - fgggggtgffgg
+  - fgggfgtffggg
   - fggffggffggf
   - fggffggffggf
   - fggffggffggf

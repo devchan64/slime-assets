@@ -1,36 +1,4 @@
-managementId: config.terrain.battlefields.grove-field-6
 data:
-  columns: 12
-  rows: 12
-  terrainMovementVersion: 2
-  elevations:
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  name: 푸른 숲 · 들꽃이 핀 빈터 6
-  description: 고사리와 들꽃이 자라는 장애물 없는 숲의 빈터다.
-  terrain:
-  - lllmllmmmlll
-  - lllmlmmmmmml
-  - mllllmllmmmm
-  - mmmlmlmmlmmm
-  - mmmmmlmlllmm
-  - llmmmllmmlmm
-  - llllmmmmlmmm
-  - llmmmmmmmlmm
-  - llllmmmmmlmm
-  - mlmmlmllllmm
-  - mmlllmllmllm
-  - mmlllmmllllm
   allySpawns:
   - - 1
     - 3
@@ -48,6 +16,21 @@ data:
     - 5
   - - 2
     - 6
+  columns: 12
+  description: 고사리와 들꽃이 자라는 장애물 없는 숲의 빈터다.
+  elevations:
+  - '000001111111'
+  - '000001111111'
+  - '000001111111'
+  - '000000111111'
+  - '000000011111'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
   enemySpawns:
   - - 10
     - 8
@@ -65,7 +48,7 @@ data:
     - 6
   - - 9
     - 5
-  obstacleLayout: explicit
+  name: 푸른 숲 · 들꽃이 핀 빈터 6
   objects:
   - id: grove-scenery-1
     kind: decoration
@@ -103,3 +86,44 @@ data:
       column: 10
       row: 11
     textureKey: fern-clump-v1
+  - id: grove-margin-0
+    kind: decoration
+    position:
+      column: 3
+      row: 8
+    textureKey: wildflower-clump-v1
+  - id: grove-margin-1
+    kind: decoration
+    position:
+      column: 4
+      row: 8
+    textureKey: broadleaf-weed-v1
+  - id: grove-margin-2
+    kind: decoration
+    position:
+      column: 7
+      row: 3
+    textureKey: wildflower-clump-v1
+  - id: grove-margin-3
+    kind: decoration
+    position:
+      column: 8
+      row: 3
+    textureKey: fern-variant-2-v1
+  obstacleLayout: explicit
+  rows: 12
+  terrain:
+  - mmmmmmmlllll
+  - mmmmmmmmlllm
+  - mmmmmmmlllgg
+  - gmmmmmllgggg
+  - gggmllggggHH
+  - HgggggggHHHH
+  - HHHgggHHHHgg
+  - gHHHHHHHgggg
+  - gggHHHgggglm
+  - mggggggglmmm
+  - mmmgggllmmmm
+  - mmmmlllmmmmm
+  terrainMovementVersion: 2
+managementId: config.terrain.battlefields.grove-field-6

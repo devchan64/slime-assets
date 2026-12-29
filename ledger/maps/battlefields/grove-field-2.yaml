@@ -20,12 +20,12 @@ terrain/battlefields/grove-field-2.yaml:
     columns: 12
     description: 수풀과 그루터기 사이에 통로가 이어진다.
     elevations:
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
+    - '000011111111'
+    - '000011111111'
+    - '000011111111'
+    - '000011111111'
+    - '000001111111'
+    - '000000111110'
     - '000000000000'
     - '000000000000'
     - '000000000000'
@@ -52,13 +52,13 @@ terrain/battlefields/grove-field-2.yaml:
     name: 푸른 숲 · 수풀과 고목 흔적 2
     objects:
     - blockedCells:
-      - - 5
-        - 2
+      - - 4
+        - 5
       id: grove-obstacle-1
       kind: decoration
       position:
-        column: 5
-        row: 2
+        column: 4
+        row: 5
       role: obstacle
       textureKey: orchard-chunky-shrub-v1
     - blockedCells:
@@ -101,28 +101,46 @@ terrain/battlefields/grove-field-2.yaml:
         column: 8
         row: 10
       textureKey: wildflower-clump-v1
+    - id: grove-margin-0
+      kind: decoration
+      position:
+        column: 3
+        row: 4
+      textureKey: fern-variant-2-v1
+    - id: grove-margin-1
+      kind: decoration
+      position:
+        column: 7
+        row: 3
+      textureKey: broadleaf-weed-v1
+    - id: grove-margin-2
+      kind: decoration
+      position:
+        column: 8
+        row: 3
+      textureKey: fern-clump-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
-    - lmmmlllmllll
-    - llmmmmmmllmm
-    - llmmmtmmlmmm
-    - lllmlllllmmm
-    - lllmlllylllm
-    - lllmllllllll
-    - mlllllllllll
-    - mmmmmmmmmlll
-    - mmmmlmmmmmll
-    - lmmlmmmmmmml
-    - llllllllmmml
-    - lllllllllmmm
+    - mmmllllllmmm
+    - mmmlllllmmmm
+    - mmmlllmmmmmm
+    - mmllllmmmmmm
+    - mlllllmymmmm
+    - lllltlmmmmmm
+    - lllllllmmmmm
+    - lllllllmmmll
+    - lllllllmmlll
+    - llllllmmllll
+    - lllllmmmmlll
+    - lllmmmmmmlll
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.grove-field-2
-  revision: 6
+  revision: 7
 registrations:
 - managementId: config.terrain.battlefields.grove-field-2
   path: assets/maps/terrain/battlefields/grove-field-2.yaml
-  sha256: 2e3569134c3b24474587d28355b5db98602047a7c4901d76c63d2cad6141da25
+  sha256: c79f3c14f110cf418b8a74f816e2b9ae5be1d2dd1603f061ff1fe4c662997db2
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/grove-field-2.yaml

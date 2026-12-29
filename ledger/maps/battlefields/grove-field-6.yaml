@@ -20,11 +20,11 @@ terrain/battlefields/grove-field-6.yaml:
     columns: 12
     description: 고사리와 들꽃이 자라는 장애물 없는 숲의 빈터다.
     elevations:
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
+    - '000001111111'
+    - '000001111111'
+    - '000001111111'
+    - '000000111111'
+    - '000000011111'
     - '000000000000'
     - '000000000000'
     - '000000000000'
@@ -87,28 +87,52 @@ terrain/battlefields/grove-field-6.yaml:
         column: 10
         row: 11
       textureKey: fern-clump-v1
+    - id: grove-margin-0
+      kind: decoration
+      position:
+        column: 3
+        row: 8
+      textureKey: wildflower-clump-v1
+    - id: grove-margin-1
+      kind: decoration
+      position:
+        column: 4
+        row: 8
+      textureKey: broadleaf-weed-v1
+    - id: grove-margin-2
+      kind: decoration
+      position:
+        column: 7
+        row: 3
+      textureKey: wildflower-clump-v1
+    - id: grove-margin-3
+      kind: decoration
+      position:
+        column: 8
+        row: 3
+      textureKey: fern-variant-2-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
-    - lllmllmmmlll
-    - lllmlmmmmmml
-    - mllllmllmmmm
-    - mmmlmlmmlmmm
-    - mmmmmlmlllmm
-    - llmmmllmmlmm
-    - llllmmmmlmmm
-    - llmmmmmmmlmm
-    - llllmmmmmlmm
-    - mlmmlmllllmm
-    - mmlllmllmllm
-    - mmlllmmllllm
+    - mmmmmmmlllll
+    - mmmmmmmmlllm
+    - mmmmmmmlllgg
+    - gmmmmmllgggg
+    - gggmllggggHH
+    - HgggggggHHHH
+    - HHHgggHHHHgg
+    - gHHHHHHHgggg
+    - gggHHHgggglm
+    - mggggggglmmm
+    - mmmgggllmmmm
+    - mmmmlllmmmmm
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.grove-field-6
-  revision: 6
+  revision: 7
 registrations:
 - managementId: config.terrain.battlefields.grove-field-6
   path: assets/maps/terrain/battlefields/grove-field-6.yaml
-  sha256: 67f7d859c7758feb0f73b98f2b4a70a4a3d5ac4c3a586206b82c450cfc9adaed
+  sha256: 254d091208db96defd26a9af0f4a557dc2658ad5b30861d4f61654f38f27522a
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/grove-field-6.yaml

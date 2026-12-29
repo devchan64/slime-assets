@@ -87,28 +87,58 @@ terrain/battlefields/meadow-field-5.yaml:
         column: 10
         row: 11
       textureKey: meadow-daisy-small-v1
+    - id: meadow-margin-0
+      kind: decoration
+      position:
+        column: 3
+        row: 8
+      textureKey: yellow-dandelions-v1
+    - id: meadow-margin-1
+      kind: decoration
+      position:
+        column: 4
+        row: 8
+      textureKey: yellow-dandelions-v1
+    - id: meadow-margin-2
+      kind: decoration
+      position:
+        column: 4
+        row: 9
+      textureKey: grass-clump-v1
+    - id: meadow-margin-3
+      kind: decoration
+      position:
+        column: 7
+        row: 2
+      textureKey: yellow-dandelions-v1
+    - id: meadow-margin-4
+      kind: decoration
+      position:
+        column: 8
+        row: 2
+      textureKey: yellow-dandelions-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
     - ffgggffgggff
     - fgggfffgggff
-    - fgggffggggff
+    - fgggffgffgff
     - fgggffggggff
     - fgggggfggfff
-    - fggfgggggffg
-    - ffggggggffff
+    - HHHHHHgggffg
+    - ffgggHHHHHHH
     - ffggggffgffg
-    - gffggggffggg
+    - gffffggffggg
     - gfffggffffgg
     - gfffgfffffgg
     - ggffggffffgg
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.meadow-field-5
-  revision: 7
+  revision: 8
 registrations:
 - managementId: config.terrain.battlefields.meadow-field-5
   path: assets/maps/terrain/battlefields/meadow-field-5.yaml
-  sha256: 1ced68b562b20e12004cd281b04fcd820f544a00680756217cb3909c3083605c
+  sha256: ff24f4f3fac9e33bb510abd1dc16a5bdd4b3768429eb2ba835c09a0b872d578d
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/meadow-field-5.yaml

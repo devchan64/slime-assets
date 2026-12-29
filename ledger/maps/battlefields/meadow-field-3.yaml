@@ -87,12 +87,36 @@ terrain/battlefields/meadow-field-3.yaml:
         column: 9
         row: 11
       textureKey: meadow-daisy-groundcover-v1
+    - id: meadow-margin-0
+      kind: decoration
+      position:
+        column: 5
+        row: 2
+      textureKey: grass-clump-v1
+    - id: meadow-margin-1
+      kind: decoration
+      position:
+        column: 6
+        row: 2
+      textureKey: meadow-daisy-fringe-v1
+    - id: meadow-margin-2
+      kind: decoration
+      position:
+        column: 4
+        row: 8
+      textureKey: meadow-daisy-groundcover-v1
+    - id: meadow-margin-3
+      kind: decoration
+      position:
+        column: 5
+        row: 8
+      textureKey: meadow-daisy-small-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
     - gggffgggffgg
     - ggfffggffggg
-    - gfffffgffggg
+    - gffffffffggg
     - gfffggffgggf
     - ffggfffgffff
     - fggffgggggff
@@ -104,11 +128,11 @@ terrain/battlefields/meadow-field-3.yaml:
     - ffgggffggffg
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.meadow-field-3
-  revision: 6
+  revision: 7
 registrations:
 - managementId: config.terrain.battlefields.meadow-field-3
   path: assets/maps/terrain/battlefields/meadow-field-3.yaml
-  sha256: fff6b1e2aa94d07470eae800d78c16af8c63b182978a1bd0ec262225b69f88bf
+  sha256: 4367585ac167b83295a056d6fe7eb5756e646cb9c37ae4d23b8de3f77cb0076d
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/meadow-field-3.yaml

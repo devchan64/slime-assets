@@ -53,21 +53,21 @@ terrain/battlefields/meadow-field-2.yaml:
     objects:
     - blockedCells:
       - - 5
-        - 2
+        - 3
       id: meadow-obstacle-1
       kind: decoration
       position:
         column: 5
-        row: 2
+        row: 3
       role: obstacle
       textureKey: berry-variant-3-v1
     - blockedCells:
-      - - 7
+      - - 6
         - 7
       id: meadow-obstacle-2
       kind: decoration
       position:
-        column: 7
+        column: 6
         row: 7
       role: obstacle
       textureKey: orchard-chunky-shrub-v1
@@ -101,28 +101,66 @@ terrain/battlefields/meadow-field-2.yaml:
         column: 8
         row: 11
       textureKey: meadow-daisy-fringe-v1
+    - blockedCells:
+      - - 5
+        - 4
+      id: meadow-thicket-2
+      kind: decoration
+      position:
+        column: 5
+        row: 4
+      role: obstacle
+      textureKey: berry-variant-3-v1
+    - blockedCells:
+      - - 6
+        - 8
+      id: meadow-thicket-3
+      kind: decoration
+      position:
+        column: 6
+        row: 8
+      role: obstacle
+      textureKey: orchard-chunky-shrub-v1
+    - id: meadow-margin-0
+      kind: decoration
+      position:
+        column: 4
+        row: 3
+      textureKey: meadow-daisy-fringe-v1
+    - id: meadow-margin-1
+      kind: decoration
+      position:
+        column: 6
+        row: 2
+      textureKey: meadow-daisy-small-v1
+    - id: meadow-margin-2
+      kind: decoration
+      position:
+        column: 7
+        row: 8
+      textureKey: yellow-dandelions-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
     - ggggffgggfgg
     - gggffggggfgg
-    - gfffgtgfgfgg
-    - ffggggfffffg
-    - fggggffgffgf
+    - gfffggffgfgg
+    - ffggftfffffg
+    - fggggtfgffgf
     - fgggffgggfff
     - fffgfgggfffg
-    - fggggggtffgg
-    - fgggfgggfggg
+    - fgggggtgffgg
+    - fgggfgtffggg
     - fggffggffggf
     - fggffggffggf
     - fggffggffggf
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.meadow-field-2
-  revision: 7
+  revision: 8
 registrations:
 - managementId: config.terrain.battlefields.meadow-field-2
   path: assets/maps/terrain/battlefields/meadow-field-2.yaml
-  sha256: 39f495aec85c852ca8e9a05b468f4b87ef1b636ace33be3238017ff3deb0af23
+  sha256: 8fd5ff1a4376d2a327a679d753fb77b3662274d33f9bf5c172bd64c15bbd581a
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/meadow-field-2.yaml

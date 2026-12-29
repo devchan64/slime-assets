@@ -26,12 +26,12 @@ terrain/battlefields/grove-field-3.yaml:
     - '000000000000'
     - '000000000000'
     - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
+    - '111110000000'
+    - '111111000000'
+    - '111111100000'
+    - '111111100000'
+    - '111111100000'
+    - '111111100000'
     enemySpawns:
     - - 10
       - 8
@@ -97,28 +97,46 @@ terrain/battlefields/grove-field-3.yaml:
         column: 10
         row: 11
       textureKey: fern-variant-1-v1
+    - id: grove-margin-0
+      kind: decoration
+      position:
+        column: 4
+        row: 7
+      textureKey: fern-variant-2-v1
+    - id: grove-margin-1
+      kind: decoration
+      position:
+        column: 4
+        row: 8
+      textureKey: broadleaf-weed-v1
+    - id: grove-margin-2
+      kind: decoration
+      position:
+        column: 8
+        row: 2
+      textureKey: fern-clump-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
-    - llllmmmmmmmm
-    - mlllllllllll
-    - mlllllllllll
-    - mmllllllllll
-    - mmmlllmmmmll
-    - lmmllmmmmmmm
-    - llmmmtmmmmmm
-    - lllllmlmmlmm
-    - llllmmmmlllm
-    - llllllllllll
-    - mmmmllmmllll
-    - mmmmmmmmmlll
+    - mmlllllmmmml
+    - mmlllmmmmmml
+    - mllgggmmmmmm
+    - lgggggggmmmm
+    - gggHHHgggmmm
+    - gHHHHHHHgggg
+    - HHHggtHHHggg
+    - HgggggggHHHH
+    - gggllmgggHHH
+    - gllmmmmlgggg
+    - llmmmmmmlggg
+    - lmmmmmmmllll
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.grove-field-3
-  revision: 6
+  revision: 7
 registrations:
 - managementId: config.terrain.battlefields.grove-field-3
   path: assets/maps/terrain/battlefields/grove-field-3.yaml
-  sha256: a9c657df668d0878131b4e0cfbbfcf330f44d2a2202a7fbc20076e45c39ace22
+  sha256: 6dbdac63641c18fba517d0938d2345ada2ff65fd1f9264363d81739bf4260600
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/grove-field-3.yaml

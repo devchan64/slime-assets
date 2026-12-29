@@ -12,18 +12,18 @@ terrain/battlefields/meadow-guardian-ring.yaml:
     columns: 12
     description: 고목 수호자가 머무는 초원 공터. 그루터기와 수풀, 돌 사이로 길이 이어진다.
     elevations:
-    - '000000000000'
-    - '000111110000'
-    - '001111111100'
+    - '000111000000'
+    - '001111100000'
+    - '001111110000'
+    - '011111111000'
+    - '111111111100'
+    - '111111111100'
     - '011111111110'
     - '001111111110'
-    - '001111111110'
-    - '001111111110'
-    - '011111111110'
-    - '011111111100'
-    - '011111111100'
-    - '001111111000'
-    - '000111110000'
+    - '000111111100'
+    - '000011111100'
+    - '000001111000'
+    - '000000110000'
     enemySpawns:
     - - 10
       - 8
@@ -99,28 +99,52 @@ terrain/battlefields/meadow-guardian-ring.yaml:
         column: 10
         row: 10
       textureKey: meadow-daisy-groundcover-v1
+    - id: meadow-margin-0
+      kind: decoration
+      position:
+        column: 3
+        row: 2
+      textureKey: grass-clump-v1
+    - id: meadow-margin-1
+      kind: decoration
+      position:
+        column: 5
+        row: 2
+      textureKey: meadow-daisy-small-v1
+    - id: meadow-margin-2
+      kind: decoration
+      position:
+        column: 6
+        row: 8
+      textureKey: grass-clump-v1
+    - id: meadow-margin-3
+      kind: decoration
+      position:
+        column: 8
+        row: 9
+      textureKey: yellow-dandelions-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
     - ffggggHffggg
     - gggggfHggggg
-    - gggfyggtggff
+    - gggfyfHtggff
     - gffgggHgffgg
     - HHHHHHHHHHHH
     - ggggffgggggf
     - ggffgggggffg
     - ffggggggfggg
     - ggggtffbgggg
-    - gggffgggggff
+    - gggffgggfgff
     - gggffgggggff
     - gggffgggggff
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.meadow-guardian-ring
-  revision: 4
+  revision: 5
 registrations:
 - managementId: config.terrain.battlefields.meadow-guardian-ring
   path: assets/maps/terrain/battlefields/meadow-guardian-ring.yaml
-  sha256: de8a62b37598b8735162286e6f21cad99fa9f064cf381d9d7f32d6f1ae5e0a8e
+  sha256: 565014d0346b7463d876310d8ff79064bf63813c63aa2ff31edeb358a0aaffeb
   source:
     operation: 맵 배치·통행 원본 이전
     path: config/terrain/battlefields/meadow-guardian-ring.yaml
