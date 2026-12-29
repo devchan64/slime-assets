@@ -2,6 +2,7 @@
 
 from copy import deepcopy
 import re
+from asset_service.content_asset_contracts import BILLBOARD_SHAPE_FIELD
 from pathlib import PurePosixPath
 from psycopg.types.json import Jsonb
 from slime_engine.battlefield import (
@@ -53,6 +54,7 @@ MAP_SHARED_PROPERTY_FIELDS = frozenset(
         'displayHeight',
         PLACEMENT_ANCHOR,
         ANCHOR_MODE,
+        BILLBOARD_SHAPE_FIELD,
         'shadowOffsetColumn',
         'shadowOffsetRow',
         'shadowScaleX',

@@ -261,9 +261,9 @@ def synchronize_billboard_records(current_database_connection, current_billboard
             ('asset_id',),
             'asset_revision',
         )
-        current_billboard_properties = BillboardPropertyValues.model_validate(
+        current_billboard_properties = dict(BillboardPropertyValues.model_validate(
             current_asset_record['properties']
-        ).model_dump()
+        ))
         current_properties_changed = upsert_ledger_record(
             current_database_connection,
             BILLBOARD_PROPERTIES_TABLE,

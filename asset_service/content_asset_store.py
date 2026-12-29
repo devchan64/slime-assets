@@ -20,6 +20,7 @@ from asset_service.asset_edit_contracts import (
 )
 from asset_service.content_asset_contracts import (
     BILLBOARD_PROPERTY_COLUMN_NAMES,
+    BILLBOARD_SHAPE_FIELD,
     BillboardSaveRequest,
     decode_billboard_property_record,
 )
@@ -90,17 +91,17 @@ def update_billboard_properties(
     current_database_connection, current_asset_identifier: str, current_save_request: BillboardSaveRequest,
     current_missing_fields: set[str],
 ) -> tuple[dict, dict]:
-    """영수증에 쓸 변경 전후 속성을 반환한다. 생략된 그라데이션은 잠근 행의 값으로 채운다."""
+    """영수증에 쓸 변경 전후 속성을 반환한다. 생략된 그림자 설정은 잠근 행의 값으로 채운다."""
     current_property_record = current_database_connection.execute(
         'SELECT * FROM content.billboard_properties WHERE asset_id=%s', (current_asset_identifier,)
     ).fetchone()
     if current_property_record is None:
         raise ValueError('공용 속성이 등록되지 않았습니다: ' + current_asset_identifier)
     current_before_values = decode_billboard_property_record(current_property_record)
-    current_property_values = current_save_request.properties.model_dump()
-    # 기존 클라이언트가 보내지 않은 그라데이션은 기존 값을 보존한다.
-    for current_gradient_field in current_missing_fields:
-        current_property_values[current_gradient_field] = current_before_values[current_gradient_field]
+    current_property_values = dict(current_save_request.properties)
+    # 기존 클라이언트가 보내지 않은 그림자 설정은 기존 값을 보존한다.
+    for current_omitted_field in current_missing_fields:
+        current_property_values[current_omitted_field] = current_before_values.get(current_omitted_field)
     current_after_values = {key: value for key, value in current_property_values.items() if value is not None}
     current_update_statement = sql.SQL('UPDATE content.billboard_properties SET {} WHERE asset_id=%s').format(
         sql.SQL(',').join(
@@ -119,16 +120,16 @@ def update_billboard_properties(
     return current_before_values, current_after_values
 
 
-BILLBOARD_GRADIENT_FIELDS = frozenset(('shadowGradientStart', 'shadowLengthRatio', 'shadowOpacity'))
+OPTIONAL_BILLBOARD_SHADOW_FIELDS = frozenset((BILLBOARD_SHAPE_FIELD, 'shadowGradientStart', 'shadowLengthRatio', 'shadowOpacity'))
 BILLBOARD_REQUEST_FIELDS = frozenset(BillboardSaveRequest.model_fields)
 
 
 def billboard_request_hash(
-    asset_id: str, editor: str, request: BillboardSaveRequest, image: dict | None, missing_gradients: set[str]
+    asset_id: str, editor: str, request: BillboardSaveRequest, image: dict | None, omitted_shadow_fields: set[str]
 ) -> str:
-    """경로별 추가 필드는 별도로 기록하고, 생략한 그라데이션과 명시한 기본값을 구분한다."""
+    """경로별 추가 필드는 별도로 기록하고, 생략한 그림자 설정과 명시한 기본값을 구분한다."""
     values = request.model_dump(
-        include=set(BILLBOARD_REQUEST_FIELDS), exclude={'properties': missing_gradients}
+        include=set(BILLBOARD_REQUEST_FIELDS), exclude={'properties': omitted_shadow_fields}
     )
     payload = {'asset': asset_id, 'editor': editor, 'request': values, 'image': image}
     return hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
@@ -152,7 +153,7 @@ class PreparedBillboardEdit:
     validated_save_request: BillboardSaveRequest
     validated_image_record: ContentImageSeed | None
     image_receipt_values: dict | None
-    omitted_gradient_fields: set[str]
+    omitted_shadow_fields: set[str]
     original_request_hash: str
 
 
@@ -165,7 +166,7 @@ def prepare_billboard_edit(
         ContentImageSeed.model_validate(current_image_values) if current_image_values is not None else None
     )
     current_missing_fields = set(
-        BILLBOARD_GRADIENT_FIELDS.difference(current_save_request.properties.model_fields_set)
+        OPTIONAL_BILLBOARD_SHADOW_FIELDS.difference(current_save_request.properties.model_fields_set)
     )
     current_image_values_for_receipt = current_image_record.model_dump() if current_image_record else None
     current_request_hash = billboard_request_hash(
@@ -179,7 +180,7 @@ def prepare_billboard_edit(
         validated_save_request=current_save_request,
         validated_image_record=current_image_record,
         image_receipt_values=current_image_values_for_receipt,
-        omitted_gradient_fields=current_missing_fields,
+        omitted_shadow_fields=current_missing_fields,
         original_request_hash=current_request_hash,
     )
 
@@ -207,7 +208,7 @@ def apply_locked_billboard_edit(
         )
     current_before_values, current_after_values = update_billboard_properties(
         current_database_connection, current_asset_identifier, current_save_request,
-        prepared_billboard_edit.omitted_gradient_fields,
+        prepared_billboard_edit.omitted_shadow_fields,
     )
     if any(
         current_before_values[current_property_name] != current_after_values[current_property_name]

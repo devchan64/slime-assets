@@ -59,11 +59,11 @@ modeling_contract:
   missing: 설정 필요 항목은 크기를 추측하여 배치하지 않는다.
   shadow:
     profile: billboard-contact-gradient-v4
-    implementation: '@slime/field-renderer 1.0.272 · drawBillboardContactShadow'
+    implementation: '@slime/field-renderer · drawBillboardContactShadow'
     enabled: 기본 활성화. 렌더러 옵션 billboardShadows=false로 전체 비활성화.
     geometry: 열 길이=점유 열×shadowScaleX타일, 행 길이=점유 행×shadowScaleY타일(shadowSizeVersion=2).
-      모든 점유 형태에서 모서리 반경=짧은 반축×0.35인 둥근 직사각형을 지면에 투영한다. 표시 높이·이미지 여백과 무관하며 2×3 점유에서
-      1·1은 전체 2×3칸을 채운다.
+      shadowShape가 circle이면 타원형, rectangle이면 사각형을 지면에 투영한다. 미지정 시 기존 둥근 직사각형(모서리 반경=짧은
+      반축×0.35)을 유지한다.
     gradient:
       shadowGradientStart: 0.55
       shadowLengthRatio: 0.45

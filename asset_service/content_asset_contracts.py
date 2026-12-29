@@ -2,6 +2,10 @@
 from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field
 
+BILLBOARD_SHAPE_FIELD = 'shadowShape'
+BILLBOARD_SHAPE_COLUMN = 'shadow_shape'
+BillboardShadowShape = Literal['circle', 'rectangle']
+
 ContentFiniteNumber = Annotated[float, Field(strict=True, allow_inf_nan=False)]
 ContentAssetIdentifier = Annotated[str, Field(pattern=r'^[a-z][a-z0-9-]*$', max_length=180)]
 
@@ -16,6 +20,8 @@ class BillboardPropertyValues(BaseModel):
     billboardBlocksMovement: bool
     billboardPlacementAnchor: Literal['top', 'bottom'] | None = None
     billboardAnchorMode: Literal['tile-bottom-center', 'tile-intersection'] | None = None
+    # 기존 등록·시드 요청의 영수증 해시에 미지정 열을 추가하지 않는다.
+    shadowShape: BillboardShadowShape | None = Field(default=None, exclude_if=lambda shape: shape is None)
     shadowOffsetColumn: Annotated[float, Field(ge=-4, le=4, allow_inf_nan=False)]
     shadowOffsetRow: Annotated[float, Field(ge=-4, le=4, allow_inf_nan=False)]
     shadowScaleX: Annotated[float, Field(ge=0.001, le=4, allow_inf_nan=False)]
@@ -46,6 +52,7 @@ BILLBOARD_PROPERTY_COLUMN_NAMES = {
     'shadowGradientStart': 'shadow_gradient_start',
     'shadowLengthRatio': 'shadow_length_ratio',
     'shadowOpacity': 'shadow_opacity',
+    BILLBOARD_SHAPE_FIELD: BILLBOARD_SHAPE_COLUMN,
 }
 
 

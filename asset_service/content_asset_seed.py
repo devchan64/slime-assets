@@ -128,7 +128,7 @@ def insert_billboard_seed_rows(current_database_connection, current_seed_bundle:
                 Jsonb(current_asset_record.metadata),
             ),
         )
-        current_property_values = current_asset_record.properties.model_dump()
+        current_property_values = dict(current_asset_record.properties)
         current_database_connection.execute(
             current_property_statement,
             (

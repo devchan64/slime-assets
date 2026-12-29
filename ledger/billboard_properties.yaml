@@ -17,6 +17,7 @@ columns:
   - shadow_gradient_start
   - shadow_length_ratio
   - shadow_opacity
+  - shadow_shape
 rows:
   - - ash-edge-charred-regrowth-v1
     - '0.02'
@@ -27,15 +28,16 @@ rows:
     - false
     - null
     - tile-intersection
+    - '0.05'
     - '0'
-    - '0'
-    - '1'
-    - '1'
+    - '0.99'
+    - '0.99'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - ash-edge-decomposer-log-v1
     - '-0.02'
     - '-0.09'
@@ -45,15 +47,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '0'
-    - '0'
-    - '0.71'
-    - '0.71'
+    - '0.02'
+    - '0.06'
+    - '0.77'
+    - '0.73'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - berry-shrub-v1
     - '0'
     - '-0.38'
@@ -72,6 +75,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.31'
+    - null
   - - berry-variant-1-v1
     - '0.01'
     - '-0.5'
@@ -90,6 +94,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.29'
+    - null
   - - berry-variant-2-v1
     - '0'
     - '-0.24'
@@ -108,6 +113,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - berry-variant-3-v1
     - '0'
     - '-0.41'
@@ -117,15 +123,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '0'
-    - '0'
-    - '0.61'
-    - '0.61'
+    - '-0.06'
+    - '-0.06'
+    - '0.76'
+    - '0.76'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.32'
+    - circle
   - - bramble-clump-v1
     - '0'
     - '-0.2'
@@ -135,15 +142,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '0.05'
-    - '0.05'
-    - '0.67'
-    - '0.59'
+    - '-0.01'
+    - '0.06'
+    - '0.52'
+    - '0.94'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.27'
+    - circle
   - - bramble-variant-1-v1
     - '0.01'
     - '-0.2'
@@ -162,6 +170,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.3'
+    - null
   - - brine-bank-carrying-buckets-v1
     - '0'
     - '-0.2'
@@ -180,6 +189,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.25'
+    - null
   - - brine-bank-painted-hill-v1
     - '0'
     - '0'
@@ -198,6 +208,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - brine-bank-painted-low-bank-v1
     - '0'
     - '0'
@@ -216,6 +227,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - brine-bank-painted-stones-v1
     - '0'
     - '0.05'
@@ -225,15 +237,16 @@ rows:
     - true
     - null
     - tile-intersection
-    - '-0.25'
-    - '-0.25'
-    - '0.8'
-    - '0.8'
+    - '-0.33'
+    - '-0.33'
+    - '1.05'
+    - '1.05'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - brine-bank-salt-crust-v1
     - '0'
     - '0'
@@ -252,6 +265,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - brine-bank-saltbush-v1
     - '0'
     - '-0.63'
@@ -261,15 +275,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '-0.23'
-    - '-0.23'
-    - '0.47'
-    - '0.46'
+    - '-0.24'
+    - '-0.27'
+    - '0.53'
+    - '0.53'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.31'
+    - circle
   - - broadleaf-variant-2-v1
     - '0'
     - '-0.71'
@@ -279,15 +294,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '-0.29'
     - '-0.31'
-    - '0.4'
-    - '0.37'
+    - '-0.31'
+    - '0.42'
+    - '0.42'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - broadleaf-weed-v1
     - '-0.01'
     - '-0.67'
@@ -306,6 +322,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.28'
+    - null
   - - cinder-path-ash-cargo-v1
     - '0'
     - '-0.1'
@@ -315,15 +332,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '0.1'
-    - '0.1'
-    - '1.21'
-    - '0.71'
+    - '0.08'
+    - '0.08'
+    - '1.3'
+    - '0.89'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - cinder-path-basalt-outcrop-v1
     - '-0.02'
     - '0.5'
@@ -333,15 +351,16 @@ rows:
     - true
     - null
     - tile-intersection
-    - '0'
-    - '0'
-    - '1.41'
-    - '1.31'
+    - '0.22'
+    - '0.23'
+    - '1.45'
+    - '1.21'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - cinder-path-buried-deadwood-v1
     - '-0.04'
     - '-0.04'
@@ -360,6 +379,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - cinder-path-cooled-rocks-v1
     - '0.02'
     - '-0.2'
@@ -378,6 +398,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - cinder-path-gray-green-shoots-v1
     - '0.03'
     - '-0.77'
@@ -396,6 +417,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - cinder-path-split-stump-v1
     - '0'
     - '-0.1'
@@ -405,15 +427,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '0'
-    - '0'
-    - '0.74'
-    - '0.74'
+    - '0.12'
+    - '0.12'
+    - '0.88'
+    - '0.88'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - clover-bank-rabbit-burrow-v1
     - '0'
     - '0.11'
@@ -432,6 +455,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - clover-clump-v1
     - '0'
     - '-0.68'
@@ -441,15 +465,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '-0.27'
-    - '-0.29'
-    - '0.44'
-    - '0.39'
+    - '-0.28'
+    - '-0.28'
+    - '0.46'
+    - '0.46'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - clover-variant-1-v1
     - '0'
     - '-0.75'
@@ -468,6 +493,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - clover-variant-2-v1
     - '-0.02'
     - '-0.66'
@@ -478,14 +504,15 @@ rows:
     - null
     - tile-intersection
     - '-0.28'
-    - '-0.25'
-    - '0.44'
-    - '0.47'
+    - '-0.24'
+    - '0.51'
+    - '0.51'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - clover-variant-3-v1
     - '-0.01'
     - '-0.68'
@@ -504,6 +531,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - conifer-tree-compact-v1
     - '-0.03'
     - '0.2'
@@ -522,6 +550,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.35'
+    - null
   - - conifer-tree-open-v1
     - '-0.05'
     - '0.2'
@@ -531,15 +560,16 @@ rows:
     - true
     - null
     - tile-intersection
-    - '0'
-    - '0'
-    - '2.16'
-    - '2.16'
+    - '0.33'
+    - '0.17'
+    - '2.51'
+    - '2.51'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.35'
+    - circle
   - - crystal-cut-guide-1x2-medium-v1
     - '0.01'
     - '0.17'
@@ -549,15 +579,16 @@ rows:
     - true
     - null
     - tile-intersection
-    - '0'
-    - '0'
-    - '1.41'
-    - '1.41'
+    - '0.03'
+    - '0.01'
+    - '1.19'
+    - '1.14'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - rectangle
   - - crystal-cut-guide-1x3-medium-v1
     - '0.22'
     - '0.19'
@@ -567,15 +598,16 @@ rows:
     - true
     - null
     - tile-intersection
-    - '0'
-    - '0'
-    - '1.31'
-    - '1.31'
+    - '0.03'
+    - '0.09'
+    - '1.2'
+    - '1.11'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - rectangle
   - - crystal-cut-guide-2x1-medium-v1
     - '0'
     - '0.21'
@@ -594,6 +626,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - crystal-cut-guide-2x2-low-v1
     - '0'
     - '0.49'
@@ -612,6 +645,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - crystal-cut-guide-3x1-medium-v1
     - '-0.26'
     - '0.13'
@@ -630,6 +664,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - crystal-cut-low-branch-2x1-v1
     - '0.02'
     - '0.18'
@@ -648,6 +683,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - crystal-cut-low-lenses-3x1-v1
     - '-0.19'
     - '0.2'
@@ -666,6 +702,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - crystal-cut-low-rubble-3x1-v1
     - '-0.16'
     - '0.16'
@@ -684,6 +721,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - crystal-cut-low-split-2x1-v1
     - '0.05'
     - '0.15'
@@ -702,6 +740,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - crystal-cut-medium-breccia-1x2-v1
     - '0'
     - '0.19'
@@ -711,15 +750,16 @@ rows:
     - true
     - null
     - tile-intersection
-    - '0.17'
-    - '-0.17'
-    - '1'
-    - '1'
+    - '0.11'
+    - '0.06'
+    - '1.4'
+    - '1.37'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - crystal-cut-medium-pockets-2x1-v1
     - '0'
     - '0.19'
@@ -738,6 +778,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - crystal-cut-medium-strata-2x1-v1
     - '0'
     - '0.2'
@@ -756,6 +797,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - crystal-cut-medium-tilted-1x2-v1
     - '-0.03'
     - '0.12'
@@ -765,15 +807,16 @@ rows:
     - true
     - null
     - tile-intersection
-    - '0'
-    - '0'
-    - '1.41'
-    - '1.21'
+    - '-0.03'
+    - '0.03'
+    - '1.19'
+    - '1.08'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - rectangle
   - - crystal-cut-quartz-1x1-band-v1
     - '0.01'
     - '-0.2'
@@ -783,15 +826,16 @@ rows:
     - true
     - null
     - tile-intersection
-    - '0'
-    - '0'
-    - '1.41'
-    - '1.31'
+    - '0.01'
+    - '-0.01'
+    - '1.48'
+    - '1.48'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - crystal-cut-quartz-1x1-branch-v1
     - '0'
     - '0.1'
@@ -810,6 +854,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - crystal-cut-quartz-1x1-inclusions-v1
     - '0'
     - '-0.1'
@@ -821,13 +866,14 @@ rows:
     - tile-intersection
     - '0'
     - '0'
-    - '1.31'
-    - '1.21'
+    - '1.12'
+    - '1.12'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - rectangle
   - - crystal-cut-quartz-1x1-lens-v1
     - '0.01'
     - '0'
@@ -846,6 +892,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - crystal-cut-quartz-1x1-paired-v1
     - '0.01'
     - '0'
@@ -855,15 +902,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '0'
-    - '0'
-    - '1.41'
-    - '1.41'
+    - '0.08'
+    - '0.07'
+    - '1.16'
+    - '1.16'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - rectangle
   - - crystal-cut-quartz-1x1-parallel-v1
     - '0'
     - '0'
@@ -873,15 +921,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '0'
-    - '0'
-    - '1.41'
-    - '1.31'
+    - '0.05'
+    - '0.05'
+    - '1.12'
+    - '1.12'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - rectangle
   - - crystal-cut-quartz-1x1-web-v1
     - '0.01'
     - '-0.1'
@@ -900,6 +949,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - crystal-cut-quartz-detail-asymmetric-v1
     - '0'
     - '-0.1'
@@ -918,6 +968,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - crystal-cut-quartz-detail-buried-v1
     - '0.01'
     - '-0.23'
@@ -927,15 +978,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '0'
-    - '0'
-    - '1.01'
-    - '1.01'
+    - '-0.02'
+    - '-0.04'
+    - '0.88'
+    - '0.88'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - rectangle
   - - crystal-cut-quartz-detail-hairline-v1
     - '0'
     - '-0.1'
@@ -945,15 +997,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '0'
-    - '0'
-    - '1.31'
-    - '1.31'
+    - '0.02'
+    - '0.03'
+    - '1.12'
+    - '1.12'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - rectangle
   - - crystal-cut-quartz-detail-scatter-v1
     - '-0.02'
     - '0'
@@ -972,6 +1025,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - crystal-cut-quartz-detail-scree-v1
     - '0'
     - '-0.1'
@@ -990,6 +1044,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - crystal-cut-quartz-detail-shelf-v1
     - '-0.01'
     - '0'
@@ -1008,6 +1063,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - daisy-variant-1-v1
     - '0.02'
     - '-0.72'
@@ -1017,15 +1073,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '-0.28'
-    - '-0.33'
-    - '0.4'
-    - '0.3'
+    - '-0.27'
+    - '-0.31'
+    - '0.34'
+    - '0.34'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - daisy-variant-2-v1
     - '0.02'
     - '-0.68'
@@ -1035,15 +1092,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '-0.28'
+    - '-0.26'
     - '-0.3'
-    - '0.4'
-    - '0.36'
+    - '0.41'
+    - '0.41'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - daisy-variant-3-v1
     - '-0.01'
     - '-0.6'
@@ -1053,15 +1111,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '-0.27'
-    - '-0.26'
-    - '0.44'
-    - '0.48'
+    - '-0.23'
+    - '-0.21'
+    - '0.42'
+    - '0.42'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - dandelion-variant-1-v1
     - '0.05'
     - '-0.7'
@@ -1071,15 +1130,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '-0.25'
+    - '-0.22'
     - '-0.32'
-    - '0.47'
-    - '0.33'
+    - '0.37'
+    - '0.37'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - dandelion-variant-3-v1
     - '0'
     - '-0.71'
@@ -1098,6 +1158,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - dawn-overlook-conifer-tree-medium-v1
     - '-0.1'
     - '0.3'
@@ -1107,15 +1168,16 @@ rows:
     - true
     - null
     - tile-intersection
-    - '0'
-    - '0'
-    - '2.28'
-    - '2.28'
+    - '0.4'
+    - '0.2'
+    - '2.67'
+    - '2.67'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.35'
+    - circle
   - - dawn-overlook-conifer-tree-tall-v1
     - '0.01'
     - '0'
@@ -1125,15 +1187,16 @@ rows:
     - true
     - null
     - tile-intersection
-    - '0'
-    - '0'
-    - '2.87'
-    - '2.87'
+    - '0.01'
+    - '-0.01'
+    - '2.81'
+    - '2.81'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - dry-branches-v1
     - '0.09'
     - '-0.27'
@@ -1152,6 +1215,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.32'
+    - null
   - - dry-grass-v1
     - '-0.01'
     - '-0.69'
@@ -1170,6 +1234,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - dry-grass-variant-1-v1
     - '0'
     - '-0.62'
@@ -1188,6 +1253,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - dry-grass-variant-2-v1
     - '-0.02'
     - '-0.67'
@@ -1206,6 +1272,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - dry-grass-variant-3-v1
     - '-0.02'
     - '-0.59'
@@ -1215,15 +1282,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '-0.26'
-    - '-0.25'
-    - '0.47'
-    - '0.5'
+    - '-0.23'
+    - '-0.19'
+    - '0.46'
+    - '0.46'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - dry-shrub-variant-1-v1
     - '0'
     - '-0.4'
@@ -1233,15 +1301,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '0'
-    - '0'
-    - '0.64'
-    - '0.64'
+    - '-0.03'
+    - '-0.03'
+    - '0.67'
+    - '0.67'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - dry-shrub-variant-3-v1
     - '0'
     - '-0.5'
@@ -1260,6 +1329,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.31'
+    - null
   - - fallen-apples-v1
     - '0'
     - '-0.4'
@@ -1278,6 +1348,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.32'
+    - null
   - - fallen-canopy-debris-branches-1x1-v1
     - '0.01'
     - '-0.14'
@@ -1296,6 +1367,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - fallen-canopy-debris-flat-decay-1x1-v1
     - '0.01'
     - '-0.27'
@@ -1314,6 +1386,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - fallen-canopy-debris-thick-break-1x1-v1
     - '-0.02'
     - '-0.22'
@@ -1332,6 +1405,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - fallen-canopy-debris-thin-branches-1x1-v1
     - '0.02'
     - '-0.16'
@@ -1350,6 +1424,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - fallen-canopy-giant-hollow-trunk-v1
     - '-0.2'
     - '0.2'
@@ -1368,6 +1443,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - fallen-canopy-whole-fallen-tree-v1
     - '0.5'
     - '0.18'
@@ -1386,6 +1462,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - fallen-leaves-v1
     - '0'
     - '-0.4'
@@ -1404,6 +1481,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.27'
+    - null
   - - fern-clump-v1
     - '0.03'
     - '-0.62'
@@ -1413,15 +1491,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '-0.2'
-    - '-0.23'
-    - '0.44'
-    - '0.4'
+    - '-0.24'
+    - '-0.3'
+    - '0.41'
+    - '0.41'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.3'
+    - circle
   - - fern-variant-1-v1
     - '0.01'
     - '-0.73'
@@ -1440,6 +1519,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - fern-variant-2-v1
     - '0.01'
     - '-0.61'
@@ -1451,13 +1531,14 @@ rows:
     - tile-intersection
     - '-0.22'
     - '-0.24'
-    - '0.54'
-    - '0.5'
+    - '0.48'
+    - '0.48'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - fern-variant-3-v1
     - '-0.07'
     - '-0.68'
@@ -1468,14 +1549,15 @@ rows:
     - null
     - tile-intersection
     - '-0.34'
-    - '-0.29'
-    - '0.28'
-    - '0.4'
+    - '-0.22'
+    - '0.32'
+    - '0.32'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - field-basket-road-basket-rack-v1
     - '-0.25'
     - '0.25'
@@ -1494,6 +1576,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - field-basket-road-chestnut-v1
     - '0'
     - '-0.24'
@@ -1503,15 +1586,16 @@ rows:
     - true
     - null
     - tile-intersection
-    - '-0.16'
-    - '-0.16'
-    - '0.85'
-    - '0.8'
+    - '-0.03'
+    - '0.05'
+    - '1.34'
+    - '1.34'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.36'
+    - circle
   - - field-basket-road-silver-grass-v1
     - '0'
     - '-0.3'
@@ -1521,15 +1605,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '-0.22'
-    - '-0.22'
-    - '0.54'
-    - '0.62'
+    - '0.06'
+    - '-0.01'
+    - '0.65'
+    - '0.65'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - field-dry-wall-v1
     - '-0.25'
     - '0.6'
@@ -1548,6 +1633,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - field-first-hearth-cold-pot-v1
     - '0'
     - '-0.22'
@@ -1557,15 +1643,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '0'
-    - '0'
-    - '1'
-    - '1'
+    - '-0.02'
+    - '-0.02'
+    - '0.99'
+    - '0.99'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - field-first-hearth-hemp-net-v1
     - '0'
     - '0.9'
@@ -1584,6 +1671,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - field-grove-cargo-crate-4-v1
     - '-0.02'
     - '-0.19'
@@ -1602,6 +1690,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.34'
+    - null
   - - field-grove-cargo-crate-5-v1
     - '0'
     - '-0.26'
@@ -1620,6 +1709,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.34'
+    - null
   - - field-mill-ridge-weathered-stones-4-v1
     - '0'
     - '0'
@@ -1638,6 +1728,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - field-mill-ridge-worn-millstone-1-v1
     - '-0.01'
     - '-0.37'
@@ -1647,15 +1738,16 @@ rows:
     - false
     - null
     - tile-intersection
+    - '-0.06'
     - '-0.04'
-    - '-0.02'
-    - '0.61'
-    - '0.59'
+    - '0.74'
+    - '0.74'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - field-moss-clearing-boundary-stone-size-large-v1
     - '0.04'
     - '-0.2'
@@ -1665,15 +1757,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '0.03'
-    - '-0.04'
-    - '1.01'
-    - '1.01'
+    - '0.07'
+    - '-0.01'
+    - '0.81'
+    - '0.81'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - rectangle
   - - field-pebble-shore-rope-coil-size-large-v1
     - '-0.01'
     - '-0.61'
@@ -1683,15 +1776,16 @@ rows:
     - false
     - null
     - tile-intersection
+    - '-0.22'
     - '-0.2'
-    - '-0.18'
-    - '0.28'
-    - '0.28'
+    - '0.41'
+    - '0.41'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - field-rope-bank-rope-posts-v1
     - '0'
     - '0.02'
@@ -1701,15 +1795,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '0'
-    - '0'
-    - '1'
-    - '1'
+    - '0.07'
+    - '0.07'
+    - '1.09'
+    - '0.57'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - field-salt-causeway-repair-stakes-2-v1
     - '-0.01'
     - '-0.51'
@@ -1719,15 +1814,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '-0.22'
-    - '-0.21'
-    - '0.55'
-    - '0.55'
+    - '-0.17'
+    - '-0.15'
+    - '0.49'
+    - '0.49'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - field-salt-flat-brine-barrel-1-v1
     - '0'
     - '-0.43'
@@ -1737,15 +1833,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '-0.14'
-    - '-0.15'
-    - '0.68'
-    - '0.65'
+    - '-0.13'
+    - '-0.13'
+    - '0.71'
+    - '0.71'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - field-sluice-v1
     - '-0.25'
     - '0.83'
@@ -1764,6 +1861,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - field-valley-net-v1
     - '-0.25'
     - '0.27'
@@ -1782,6 +1880,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - granary-flats-ripe-wheat-v1
     - '-0.02'
     - '-0.39'
@@ -1791,15 +1890,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '-0.15'
-    - '-0.16'
-    - '0.71'
-    - '0.68'
+    - '-0.05'
+    - '-0.03'
+    - '0.6'
+    - '0.6'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - grass-clump-v1
     - '-0.03'
     - '-0.68'
@@ -1818,6 +1918,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - hollow-log-v1
     - '0.03'
     - '0.09'
@@ -1827,15 +1928,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '0'
-    - '0'
-    - '1'
-    - '1'
+    - '0.12'
+    - '0.06'
+    - '1.07'
+    - '0.97'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - ivy-clump-v1
     - '0.03'
     - '-0.66'
@@ -1845,15 +1947,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '-0.2'
-    - '-0.28'
-    - '0.47'
-    - '0.37'
+    - '-0.23'
+    - '-0.29'
+    - '0.48'
+    - '0.48'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.29'
+    - circle
   - - ivy-variant-1-v1
     - '0.02'
     - '-0.74'
@@ -1872,6 +1975,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - log-variant-1-v1
     - '-0.02'
     - '-0.2'
@@ -1881,15 +1985,16 @@ rows:
     - true
     - null
     - tile-intersection
-    - '0'
-    - '0'
-    - '0.71'
-    - '0.71'
+    - '-0.11'
+    - '-0.09'
+    - '0.93'
+    - '0.84'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - log-variant-2-v1
     - '0.13'
     - '-0.3'
@@ -1908,6 +2013,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.3'
+    - null
   - - meadow-daisy-fringe-v1
     - '0'
     - '-0.28'
@@ -1917,15 +2023,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '0'
-    - '0'
-    - '0.55'
-    - '0.55'
+    - '-0.01'
+    - '-0.01'
+    - '0.85'
+    - '0.85'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - meadow-daisy-groundcover-v1
     - '0'
     - '-0.24'
@@ -1935,15 +2042,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '0'
-    - '0'
-    - '0.65'
-    - '0.65'
+    - '0.01'
+    - '0.01'
+    - '0.97'
+    - '0.97'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - meadow-daisy-small-v1
     - '0'
     - '-0.33'
@@ -1953,15 +2061,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '0'
-    - '0'
-    - '0.38'
-    - '0.38'
+    - '0.02'
+    - '0.02'
+    - '0.51'
+    - '0.51'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - meadow-prologue-depot-v1
     - '0'
     - '0.49'
@@ -1980,6 +2089,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.38'
+    - null
   - - meadow-roadside-shelter-v1
     - '0.01'
     - '0.48'
@@ -1998,6 +2108,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.38'
+    - null
   - - meadow-sedge-v1
     - '0'
     - '-0.09'
@@ -2016,6 +2127,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - meadow-verge-v1
     - '0'
     - '-0.08'
@@ -2034,6 +2146,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - mill-ridge-rooted-grass-v1
     - '0'
     - '-0.15'
@@ -2043,15 +2156,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '0.2'
-    - '0.2'
-    - '0.68'
-    - '0.63'
+    - '0.08'
+    - '0.08'
+    - '0.62'
+    - '1.48'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.32'
+    - circle
   - - mill-ridge-weathered-rock-v1
     - '0'
     - '-0.15'
@@ -2061,15 +2175,16 @@ rows:
     - true
     - null
     - tile-intersection
-    - '0.09'
-    - '0.09'
-    - '0.59'
-    - '0.52'
+    - '-0.17'
+    - '-0.17'
+    - '1.33'
+    - '1.11'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.33'
+    - circle
   - - moss-clearing-ancient-stump-v1
     - '0'
     - '0'
@@ -2079,15 +2194,16 @@ rows:
     - true
     - null
     - tile-intersection
-    - '-1.05'
-    - '-1.05'
-    - '0.8'
-    - '0.8'
+    - '0.75'
+    - '0.75'
+    - '0.84'
+    - '0.84'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - mushroom-cluster-v1
     - '0'
     - '-0.47'
@@ -2106,6 +2222,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.32'
+    - null
   - - mushroom-variant-2-v1
     - '0.01'
     - '-0.4'
@@ -2115,15 +2232,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '0'
-    - '0'
-    - '0.43'
-    - '0.43'
+    - '-0.02'
+    - '-0.04'
+    - '0.51'
+    - '0.51'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.33'
+    - circle
   - - mushroom-variant-3-v1
     - '0.01'
     - '-0.4'
@@ -2133,15 +2251,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '0'
-    - '0'
-    - '0.57'
-    - '0.57'
+    - '-0.03'
+    - '-0.12'
+    - '0.92'
+    - '0.92'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - old-boundary-gate-pillar-left-v1
     - '-0.38'
     - '0.12'
@@ -2160,6 +2279,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - old-boundary-gate-pillar-right-v1
     - '-0.32'
     - '0'
@@ -2178,6 +2298,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - old-stump-v1
     - '0.01'
     - '-0.24'
@@ -2196,6 +2317,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - orchard-apple-tree-v1
     - '0.01'
     - '0'
@@ -2214,6 +2336,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.36'
+    - null
   - - orchard-apple-tree-variant-1-v1
     - '-0.03'
     - '0.3'
@@ -2232,6 +2355,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.36'
+    - null
   - - orchard-apple-tree-variant-2-v1
     - '-0.04'
     - '0.1'
@@ -2241,15 +2365,16 @@ rows:
     - true
     - null
     - tile-intersection
-    - '0'
-    - '0'
-    - '2.13'
-    - '2.13'
+    - '0.19'
+    - '0.12'
+    - '2.58'
+    - '2.58'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.36'
+    - circle
   - - orchard-autumn-tree-v1
     - '0'
     - '0.1'
@@ -2268,6 +2393,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.36'
+    - null
   - - orchard-autumn-tree-variant-1-v1
     - '-0.03'
     - '0.2'
@@ -2286,6 +2412,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.36'
+    - null
   - - orchard-autumn-tree-variant-2-v1
     - '0.01'
     - '0.1'
@@ -2304,6 +2431,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.36'
+    - null
   - - orchard-chunky-dryshrub-v1
     - '0.01'
     - '-0.4'
@@ -2313,15 +2441,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '0'
-    - '0'
-    - '0.54'
-    - '0.54'
+    - '-0.02'
+    - '-0.04'
+    - '0.55'
+    - '0.55'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.31'
+    - circle
   - - orchard-chunky-fern-v1
     - '0.02'
     - '-0.61'
@@ -2331,15 +2460,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '-0.16'
-    - '-0.19'
-    - '0.46'
+    - '-0.21'
+    - '-0.25'
+    - '0.42'
     - '0.42'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.3'
+    - circle
   - - orchard-chunky-flower-v1
     - '-0.06'
     - '-0.75'
@@ -2349,15 +2479,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '-0.36'
-    - '-0.28'
-    - '0.26'
+    - '-0.41'
+    - '-0.29'
+    - '0.34'
     - '0.34'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.3'
+    - circle
   - - orchard-chunky-grass-v1
     - '0.02'
     - '-0.74'
@@ -2367,15 +2498,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '-0.28'
-    - '-0.3'
-    - '0.28'
-    - '0.27'
+    - '-0.29'
+    - '-0.34'
+    - '0.3'
+    - '0.3'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.3'
+    - circle
   - - orchard-chunky-mushroom-v1
     - '0.01'
     - '-0.4'
@@ -2385,15 +2517,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '0'
-    - '0'
-    - '0.5'
-    - '0.48'
+    - '-0.05'
+    - '-0.1'
+    - '0.6'
+    - '0.6'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.32'
+    - circle
   - - orchard-chunky-shrub-v1
     - '0.01'
     - '-0.4'
@@ -2403,15 +2536,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '0'
-    - '0'
-    - '0.61'
-    - '0.61'
+    - '-0.04'
+    - '-0.06'
+    - '0.6'
+    - '0.6'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.32'
+    - circle
   - - orchard-dead-tree-v1
     - '-0.08'
     - '-0.1'
@@ -2430,6 +2564,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.35'
+    - null
   - - orchard-dead-tree-variant-1-v1
     - '0.03'
     - '0'
@@ -2448,6 +2583,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.35'
+    - null
   - - orchard-dead-tree-variant-2-v1
     - '0.01'
     - '-0.1'
@@ -2466,6 +2602,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - orchard-old-tree-v1
     - '-0.05'
     - '0.1'
@@ -2484,6 +2621,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.36'
+    - null
   - - orchard-old-tree-variant-1-v1
     - '-0.05'
     - '0.1'
@@ -2502,6 +2640,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.36'
+    - null
   - - orchard-old-tree-variant-2-v1
     - '0'
     - '0.2'
@@ -2520,6 +2659,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.36'
+    - null
   - - orchard-young-tree-v1
     - '0.01'
     - '0'
@@ -2538,6 +2678,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.36'
+    - null
   - - orchard-young-tree-variant-1-v1
     - '0'
     - '0'
@@ -2556,6 +2697,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.36'
+    - null
   - - orchard-young-tree-variant-2-v1
     - '-0.1'
     - '0.2'
@@ -2565,15 +2707,16 @@ rows:
     - true
     - null
     - tile-intersection
-    - '0'
-    - '0'
-    - '2.21'
-    - '2.21'
+    - '0.21'
+    - '0.24'
+    - '2.51'
+    - '2.51'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.36'
+    - circle
   - - orchard-young-tree-variant-3-v1
     - '-0.05'
     - '0.2'
@@ -2583,15 +2726,16 @@ rows:
     - true
     - null
     - tile-intersection
-    - '0'
-    - '0'
-    - '2.09'
-    - '2.09'
+    - '0.21'
+    - '0.29'
+    - '2.65'
+    - '2.65'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.36'
+    - circle
   - - pebble-shore-pebble-scatter-v1
     - '0'
     - '0'
@@ -2610,6 +2754,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - pebble-shore-rounded-boulders-v1
     - '0'
     - '0.05'
@@ -2620,14 +2765,15 @@ rows:
     - null
     - tile-intersection
     - '-0.25'
-    - '-0.25'
-    - '0.8'
-    - '0.8'
+    - '-0.2'
+    - '1.15'
+    - '1.15'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - pebble-shore-rounded-pair-v1
     - '0'
     - '0.05'
@@ -2637,15 +2783,16 @@ rows:
     - true
     - null
     - tile-intersection
-    - '-0.25'
-    - '-0.25'
-    - '0.8'
-    - '0.8'
+    - '0.21'
+    - '0.24'
+    - '1.03'
+    - '1.03'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - quarry-broken-slabs-v1
     - '-0.01'
     - '-0.1'
@@ -2655,15 +2802,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '0.1'
-    - '0.1'
-    - '0.91'
-    - '0.81'
+    - '0.11'
+    - '0.14'
+    - '0.97'
+    - '0.97'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - quarry-collapse-fan-v1
     - '0.1'
     - '0.5'
@@ -2682,6 +2830,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.32'
+    - null
   - - quarry-crevice-plants-v1
     - '0.01'
     - '-0.4'
@@ -2700,6 +2849,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.32'
+    - null
   - - quarry-cut-blocks-v1
     - '-0.01'
     - '0.1'
@@ -2718,6 +2868,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - quarry-fallen-limestone-v1
     - '0.01'
     - '0.1'
@@ -2736,6 +2887,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - quarry-hand-winch-v1
     - '0'
     - '0'
@@ -2754,6 +2906,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.34'
+    - null
   - - quarry-mason-tools-v1
     - '0'
     - '0'
@@ -2772,6 +2925,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - quarry-splitting-tools-v1
     - '0'
     - '-0.3'
@@ -2781,15 +2935,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '0.1'
-    - '0'
-    - '0.51'
-    - '0.51'
+    - '0.06'
+    - '0.04'
+    - '0.49'
+    - '0.36'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - rectangle
   - - quarry-stone-bearers-v1
     - '0'
     - '0.1'
@@ -2808,6 +2963,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - quarry-weathered-boulders-v1
     - '0'
     - '0.2'
@@ -2826,6 +2982,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - quarry-wooden-derrick-v1
     - '-0.42'
     - '0.12'
@@ -2844,6 +3001,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - sapling-variant-1-v1
     - '0'
     - '-0.3'
@@ -2855,13 +3013,14 @@ rows:
     - tile-intersection
     - '0'
     - '0'
-    - '0.8'
-    - '0.8'
+    - '0.81'
+    - '0.81'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - sapling-variant-2-v1
     - '-0.02'
     - '-0.4'
@@ -2871,15 +3030,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '0'
-    - '0'
-    - '0.62'
-    - '0.62'
+    - '-0.03'
+    - '-0.02'
+    - '0.58'
+    - '0.58'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - seed-grass-v1
     - '0.02'
     - '-0.7'
@@ -2898,6 +3058,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - seed-grass-variant-1-v1
     - '-0.02'
     - '-0.68'
@@ -2916,6 +3077,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - seed-grass-variant-2-v1
     - '0.04'
     - '-0.58'
@@ -2925,15 +3087,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '-0.23'
-    - '-0.24'
-    - '0.53'
-    - '0.5'
+    - '-0.19'
+    - '-0.22'
+    - '0.51'
+    - '0.51'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - seed-grass-variant-3-v1
     - '-0.01'
     - '-0.6'
@@ -2952,6 +3115,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - silver-marsh-silver-reed-v1
     - '-0.02'
     - '-0.29'
@@ -2970,6 +3134,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - sorrel-clump-v1
     - '0.05'
     - '-0.69'
@@ -2979,15 +3144,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '-0.23'
-    - '-0.33'
-    - '0.43'
-    - '0.27'
+    - '-0.26'
+    - '-0.36'
+    - '0.39'
+    - '0.39'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.3'
+    - circle
   - - sorrel-variant-1-v1
     - '0'
     - '-0.66'
@@ -2998,14 +3164,15 @@ rows:
     - null
     - tile-intersection
     - '-0.27'
-    - '-0.32'
-    - '0.43'
-    - '0.33'
+    - '-0.3'
+    - '0.41'
+    - '0.41'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - sorrel-variant-2-v1
     - '0'
     - '-0.68'
@@ -3024,6 +3191,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - stonewarm-limestone-outcrop-v1
     - '0'
     - '0.1'
@@ -3033,15 +3201,16 @@ rows:
     - true
     - null
     - tile-intersection
-    - '0'
-    - '0'
-    - '1'
-    - '1'
+    - '-0.14'
+    - '-0.06'
+    - '1.34'
+    - '1.34'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - stump-variant-1-v1
     - '0.04'
     - '-0.3'
@@ -3060,6 +3229,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - stump-variant-2-v1
     - '0.01'
     - '-0.3'
@@ -3078,6 +3248,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - town-charcoal-stack-v1
     - '-0.01'
     - '-0.2'
@@ -3096,6 +3267,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - town-coastal-stall-v1
     - '0.1'
     - '0.2'
@@ -3114,6 +3286,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - town-delivery-crates-v1
     - '0.01'
     - '-0.3'
@@ -3132,6 +3305,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - town-fish-rack-v1
     - '-0.03'
     - '-0.1'
@@ -3150,6 +3324,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.27'
+    - null
   - - town-food-stall-v1
     - '0'
     - '0'
@@ -3168,6 +3343,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - town-grain-sacks-v1
     - '0'
     - '-0.3'
@@ -3186,6 +3362,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - town-grainstead-field-clover-cushion-v1
     - '-0.02'
     - '-0.69'
@@ -3204,6 +3381,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - town-grainstead-golden-meadow-tuft-v1
     - '-0.06'
     - '-0.53'
@@ -3213,15 +3391,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '-0.22'
-    - '-0.15'
-    - '0.55'
-    - '0.7'
+    - '-0.23'
+    - '-0.13'
+    - '0.62'
+    - '0.62'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - town-grainstead-grain-drying-v1
     - '-0.04'
     - '-0.1'
@@ -3240,6 +3419,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.33'
+    - null
   - - town-grainstead-hazel-leaf-shrub-v1
     - '-0.01'
     - '-0.4'
@@ -3258,6 +3438,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.31'
+    - null
   - - town-grainstead-milling-dispatch-v1
     - '0'
     - '0'
@@ -3276,6 +3457,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - town-grainstead-white-field-daisy-v1
     - '-0.03'
     - '-0.56'
@@ -3285,15 +3467,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '-0.22'
-    - '-0.19'
-    - '0.56'
-    - '0.62'
+    - '-0.24'
+    - '-0.18'
+    - '0.6'
+    - '0.6'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - town-grindstone-v1
     - '0'
     - '-0.2'
@@ -3312,6 +3495,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.32'
+    - null
   - - town-ground-lantern-v1
     - '-0.1'
     - '-0.3'
@@ -3321,15 +3505,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '0'
-    - '0.08'
-    - '0.63'
-    - '0.44'
+    - '0.06'
+    - '0.04'
+    - '0.6'
+    - '0.6'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - town-handcart-v1
     - '0'
     - '0'
@@ -3348,6 +3533,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.28'
+    - null
   - - town-harvest-cart-v1
     - '0'
     - '0'
@@ -3366,6 +3552,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.31'
+    - null
   - - town-herb-planter-v1
     - '0'
     - '-0.1'
@@ -3384,6 +3571,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - town-herb-rack-v1
     - '0'
     - '-0.1'
@@ -3402,6 +3590,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - town-iseulon-jelly-counter-v1
     - '-0.03'
     - '0'
@@ -3420,6 +3609,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - town-iseulon-lemon-herb-clump-v1
     - '0.02'
     - '-0.64'
@@ -3438,6 +3628,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - town-iseulon-material-training-v1
     - '0'
     - '0'
@@ -3456,6 +3647,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.31'
+    - null
   - - town-iseulon-red-berry-bush-v1
     - '-0.01'
     - '-0.3'
@@ -3465,15 +3657,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '0'
-    - '0'
-    - '1.04'
-    - '1.04'
+    - '-0.01'
+    - '0.01'
+    - '0.94'
+    - '0.94'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - town-iseulon-round-rose-shrub-v1
     - '0.01'
     - '-0.3'
@@ -3483,15 +3676,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '0'
-    - '0'
-    - '1.03'
-    - '1.03'
+    - '-0.01'
+    - '0.02'
+    - '0.97'
+    - '0.97'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - town-iseulon-soft-fern-cluster-v1
     - '-0.01'
     - '-0.55'
@@ -3501,15 +3695,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '-0.18'
-    - '-0.21'
+    - '-0.16'
+    - '-0.19'
     - '0.51'
-    - '0.46'
+    - '0.51'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.29'
+    - circle
   - - town-iseulon-violet-garden-tuft-v1
     - '-0.05'
     - '-0.68'
@@ -3519,15 +3714,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '-0.3'
+    - '-0.33'
     - '-0.23'
-    - '0.33'
+    - '0.42'
     - '0.42'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.3'
+    - circle
   - - town-iseulon-white-bloom-hedge-v1
     - '0'
     - '-0.5'
@@ -3546,6 +3742,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.31'
+    - null
   - - town-low-fence-v1
     - '0'
     - '0'
@@ -3564,6 +3761,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - town-low-reeds-v1
     - '-0.05'
     - '-0.56'
@@ -3573,15 +3771,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '-0.25'
-    - '-0.23'
-    - '0.48'
-    - '0.51'
+    - '-0.2'
+    - '-0.17'
+    - '0.55'
+    - '0.55'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - town-metal-bin-v1
     - '0'
     - '0'
@@ -3600,6 +3799,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.32'
+    - null
   - - town-notice-board-v1
     - '0'
     - '-0.23'
@@ -3618,6 +3818,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.31'
+    - null
   - - town-ore-basket-v1
     - '0'
     - '-0.3'
@@ -3636,6 +3837,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - town-record-chest-v1
     - '0'
     - '-0.1'
@@ -3654,6 +3856,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - town-reed-bundles-v1
     - '0.03'
     - '-0.4'
@@ -3672,6 +3875,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - town-reedhaven-blue-marsh-iris-v1
     - '0.03'
     - '-0.39'
@@ -3681,15 +3885,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '-0.06'
+    - '-0.03'
     - '-0.1'
-    - '0.9'
-    - '0.82'
+    - '0.78'
+    - '0.78'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - town-reedhaven-broad-marsh-fern-v1
     - '-0.01'
     - '-0.51'
@@ -3699,15 +3904,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '-0.17'
-    - '-0.2'
-    - '0.67'
-    - '0.62'
+    - '-0.16'
+    - '-0.16'
+    - '0.64'
+    - '0.64'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - town-reedhaven-landing-pier-v1
     - '0'
     - '0'
@@ -3726,6 +3932,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.29'
+    - null
   - - town-reedhaven-reed-flower-clump-v1
     - '-0.04'
     - '-0.31'
@@ -3736,14 +3943,15 @@ rows:
     - null
     - tile-intersection
     - '-0.04'
-    - '-0.07'
-    - '0.96'
-    - '0.91'
+    - '-0.03'
+    - '0.88'
+    - '0.88'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - town-reedhaven-reed-silver-v1
     - '-0.02'
     - '-0.29'
@@ -3753,15 +3961,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '-0.11'
-    - '-0.12'
-    - '0.79'
-    - '0.78'
+    - '0.04'
+    - '0.08'
+    - '0.62'
+    - '0.62'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - town-reedhaven-reed-tall-v1
     - '0.03'
     - '-0.3'
@@ -3771,15 +3980,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '-0.11'
-    - '-0.13'
-    - '0.83'
-    - '0.75'
+    - '0.08'
+    - '0.02'
+    - '0.62'
+    - '0.62'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - town-reedhaven-reed-windswept-v1
     - '-0.04'
     - '-0.4'
@@ -3789,15 +3999,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '-0.21'
-    - '-0.13'
-    - '0.57'
-    - '0.78'
+    - '-0.14'
+    - '0.04'
+    - '0.53'
+    - '0.66'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - town-reedhaven-reed-young-v1
     - '0'
     - '-0.46'
@@ -3807,15 +4018,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '-0.15'
-    - '-0.16'
-    - '0.69'
-    - '0.67'
+    - '-0.14'
+    - '-0.14'
+    - '0.71'
+    - '0.71'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - town-reedhaven-river-sedge-tuft-v1
     - '-0.03'
     - '-0.38'
@@ -3825,15 +4037,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '-0.12'
-    - '-0.14'
-    - '0.78'
-    - '0.74'
+    - '-0.06'
+    - '-0.05'
+    - '0.72'
+    - '0.72'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - town-reedhaven-rowboat-v1
     - '0'
     - '0'
@@ -3852,6 +4065,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - town-reedhaven-water-mint-bush-v1
     - '0'
     - '-0.3'
@@ -3863,13 +4077,14 @@ rows:
     - tile-intersection
     - '0'
     - '0'
-    - '0.87'
-    - '0.87'
+    - '0.88'
+    - '0.88'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - town-reedhaven-water-record-v1
     - '0'
     - '-0.2'
@@ -3888,6 +4103,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.3'
+    - null
   - - town-reedhaven-willow-leaf-shrub-v1
     - '0.01'
     - '-0.4'
@@ -3906,6 +4122,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.31'
+    - null
   - - town-repair-rack-v1
     - '0'
     - '0'
@@ -3915,15 +4132,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '0'
-    - '0'
-    - '0.91'
-    - '0.71'
+    - '0.1'
+    - '0.1'
+    - '0.58'
+    - '0.63'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - rectangle
   - - town-rope-crates-v1
     - '0'
     - '-0.1'
@@ -3942,6 +4160,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.34'
+    - null
   - - town-salt-barrels-v1
     - '0'
     - '-0.1'
@@ -3960,6 +4179,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - town-saltford-cargo-weighing-v1
     - '0'
     - '0'
@@ -3978,6 +4198,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - town-saltford-coastal-silver-shrub-v1
     - '0'
     - '-0.3'
@@ -3996,6 +4217,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.31'
+    - null
   - - town-saltford-grand-balance-v1
     - '0'
     - '0.45'
@@ -4005,15 +4227,16 @@ rows:
     - true
     - null
     - tile-intersection
+    - '0.64'
     - '0.71'
-    - '0.71'
-    - '0.47'
-    - '0.74'
+    - '0.56'
+    - '1.11'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - town-saltford-harvest-tools-v1
     - '0'
     - '0.45'
@@ -4032,6 +4255,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - town-saltford-packing-canopy-v1
     - '0'
     - '0.45'
@@ -4050,6 +4274,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - town-saltford-pale-coastal-heather-v1
     - '0'
     - '-0.3'
@@ -4068,6 +4293,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.31'
+    - null
   - - town-saltford-salt-marsh-grass-v1
     - '0.03'
     - '-0.51'
@@ -4077,15 +4303,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '-0.14'
-    - '-0.2'
-    - '0.73'
-    - '0.6'
+    - '-0.13'
+    - '-0.19'
+    - '0.67'
+    - '0.67'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - town-saltford-sea-lavender-clump-v1
     - '-0.01'
     - '-0.57'
@@ -4095,15 +4322,16 @@ rows:
     - false
     - null
     - tile-intersection
+    - '-0.23'
     - '-0.21'
-    - '-0.21'
-    - '0.57'
-    - '0.58'
+    - '0.62'
+    - '0.62'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - town-saltford-shallow-drying-bed-v1
     - '0'
     - '0'
@@ -4122,6 +4350,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.28'
+    - null
   - - town-saltford-thick-leaf-bush-v1
     - '0'
     - '-0.3'
@@ -4131,15 +4360,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '0'
-    - '0'
-    - '0.83'
-    - '0.83'
+    - '0.03'
+    - '0.03'
+    - '0.85'
+    - '0.85'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - town-saltford-wet-cargo-drying-v1
     - '0'
     - '0'
@@ -4149,15 +4379,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '0.08'
-    - '0.24'
-    - '0.55'
-    - '0.6'
+    - '0.04'
+    - '0.16'
+    - '0.74'
+    - '0.74'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - town-saltford-wind-bent-sedge-v1
     - '0'
     - '-0.48'
@@ -4167,15 +4398,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '-0.2'
-    - '-0.2'
+    - '-0.15'
+    - '-0.1'
     - '0.6'
-    - '0.61'
+    - '0.6'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - town-stonewarm-copper-leaf-bush-v1
     - '0'
     - '-0.3'
@@ -4187,13 +4419,14 @@ rows:
     - tile-intersection
     - '0'
     - '0'
-    - '0.93'
-    - '0.93'
+    - '0.9'
+    - '0.9'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - town-stonewarm-dry-golden-grass-v1
     - '-0.01'
     - '-0.57'
@@ -4203,15 +4436,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '-0.22'
-    - '-0.2'
-    - '0.54'
+    - '-0.23'
+    - '-0.21'
+    - '0.6'
     - '0.6'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - town-stonewarm-repair-handover-v1
     - '0'
     - '0'
@@ -4221,15 +4455,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '0.12'
-    - '0.09'
-    - '0.76'
-    - '0.58'
+    - '0.03'
+    - '0.03'
+    - '0.68'
+    - '0.46'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - rectangle
   - - town-stonewarm-rust-heather-bush-v1
     - '0'
     - '-0.4'
@@ -4248,6 +4483,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.3'
+    - null
   - - town-stonewarm-silver-sage-shrub-v1
     - '0'
     - '-0.4'
@@ -4266,6 +4502,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.3'
+    - null
   - - town-stonewarm-stone-thyme-cushion-v1
     - '0'
     - '-0.66'
@@ -4284,6 +4521,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - town-stonewarm-sturdy-juniper-shrub-v1
     - '0'
     - '-0.3'
@@ -4293,15 +4531,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '0'
-    - '0'
-    - '0.85'
-    - '0.85'
+    - '0.03'
+    - '0.03'
+    - '0.83'
+    - '0.83'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - town-straw-sheaves-v1
     - '0'
     - '-0.2'
@@ -4311,15 +4550,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '-0.02'
-    - '0.01'
-    - '0.71'
-    - '0.65'
+    - '0.07'
+    - '0.07'
+    - '0.94'
+    - '0.94'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - town-threshing-bench-v1
     - '0'
     - '-0.2'
@@ -4338,6 +4578,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - town-wood-bench-v1
     - '0'
     - '-0.2'
@@ -4347,15 +4588,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '0.03'
-    - '0.02'
-    - '1.31'
-    - '0.41'
+    - '0.05'
+    - '0.05'
+    - '0.87'
+    - '0.4'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - rectangle
   - - white-daisies-v1
     - '0.02'
     - '-0.71'
@@ -4374,6 +4616,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - wildflower-clump-v1
     - '0'
     - '-0.65'
@@ -4392,6 +4635,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - wind-hills-low-stone-ridge-v1
     - '-0.25'
     - '0'
@@ -4410,6 +4654,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.4'
+    - null
   - - wind-hills-low-stone-ridge-variant-v1
     - '-0.25'
     - '0'
@@ -4428,6 +4673,7 @@ rows:
     - '0.55'
     - '0.45'
     - '0.28'
+    - null
   - - wind-hills-windswept-grass-v1
     - '0.25'
     - '0'
@@ -4437,15 +4683,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '0.39'
-    - '0.18'
-    - '0.56'
-    - '0.47'
+    - '0.4'
+    - '0.25'
+    - '0.85'
+    - '0.85'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.4'
+    - circle
   - - yellow-dandelions-v1
     - '-0.05'
     - '-0.67'
@@ -4455,15 +4702,16 @@ rows:
     - false
     - null
     - tile-intersection
-    - '-0.29'
-    - '-0.21'
-    - '0.34'
-    - '0.47'
+    - '-0.36'
+    - '-0.23'
+    - '0.42'
+    - '0.42'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.29'
+    - circle
   - - young-sapling-v1
     - '0.01'
     - '-0.5'
@@ -4473,12 +4721,13 @@ rows:
     - false
     - null
     - tile-intersection
-    - '-0.06'
-    - '-0.06'
-    - '0.29'
-    - '0.29'
+    - '-0.05'
+    - '-0.05'
+    - '0.27'
+    - '0.27'
     - 2
     - 2
     - '0.55'
     - '0.45'
     - '0.31'
+    - circle

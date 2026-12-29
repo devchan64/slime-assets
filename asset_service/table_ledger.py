@@ -48,7 +48,7 @@ from asset_service.ledger_yaml import (
     table_rows,
 )
 
-from asset_service.content_asset_contracts import BILLBOARD_PROPERTY_COLUMN_NAMES
+from asset_service.content_asset_contracts import BILLBOARD_PROPERTY_COLUMN_NAMES, BILLBOARD_SHAPE_COLUMN
 from asset_service.content_map_documents import validate_public_map_path
 from asset_service.content_snapshots import PUBLIC_ASSET_METADATA_FIELDS
 
@@ -223,8 +223,10 @@ def read_public_table(current_database_connection, current_table_name):
     return current_table_records
 
 
-def encode_table_rows(current_table_name, current_table_records, include_table_yaml=True):
+def encode_table_rows(current_table_name, current_table_records, include_table_yaml=True, *, legacy_billboard_layout=False):
     current_key_length, current_column_text = PUBLIC_TABLE_LAYOUTS[current_table_name]
+    if legacy_billboard_layout and current_table_name == BILLBOARD_PROPERTIES_TABLE:
+        current_column_text = current_column_text.removesuffix(' ' + BILLBOARD_SHAPE_COLUMN)
     current_encoded_rows = []
     current_content_digest = sha256()
     for current_record_key in sorted(current_table_records):
@@ -514,6 +516,24 @@ def load_actor_tables(current_ledger_root, current_descriptors):
     return current_actor_rows
 
 
+def load_legacy_billboard_properties(current_table_body, previous_column_names, current_table_descriptor):
+    """파일 해시 확인 후 구형 행의 순서·개수·내용 해시까지 검증한다."""
+    previous_table_rows = {}
+    for previous_row_values in table_rows(current_table_body, previous_column_names):
+        current_asset_key = (previous_row_values[0],)
+        if current_asset_key in previous_table_rows:
+            raise ValueError('빌보드 원장 기본키 중복')
+        previous_table_rows[current_asset_key] = previous_row_values
+    previous_table_descriptor, previous_table_body = encode_table_rows(
+        BILLBOARD_PROPERTIES_TABLE, previous_table_rows, legacy_billboard_layout=True
+    )
+    previous_table_descriptor['files'] = {BILLBOARD_PROPERTIES_TABLE + '.yaml': hash_ledger_bytes(previous_table_body)}
+    if previous_table_descriptor != current_table_descriptor:
+        raise ValueError('이전 빌보드 원장 행 수·해시·직렬화 불일치')
+    return {current_asset_key: [*previous_row_values, None]
+            for current_asset_key, previous_row_values in previous_table_rows.items()}
+
+
 def load_ledger_table(current_ledger_root, current_table_name, current_table_descriptor):
     if current_table_name == TABLE:
         descriptors = read_ledger_manifest(current_ledger_root)
@@ -535,13 +555,20 @@ def load_ledger_table(current_ledger_root, current_table_name, current_table_des
         return load_actor_tables(current_ledger_root, current_descriptors)[current_table_name]
     current_key_length = PUBLIC_TABLE_LAYOUTS[current_table_name][0]
     current_table_records = {}
+    current_column_names = PUBLIC_TABLE_LAYOUTS[current_table_name][1].split()
     for current_file_name, expected_file_hash in current_table_descriptor['files'].items():
         current_file_bytes = read_verified_ledger_bytes(current_ledger_root, current_file_name, expected_file_hash)
         body = split_file(current_file_bytes)[0]
         current_table_descriptor = dict(
             current_table_descriptor, files={current_file_name: hash_ledger_bytes(body)}
         )
-        for current_row_values in table_rows(body, PUBLIC_TABLE_LAYOUTS[current_table_name][1].split()):
+        if current_table_name == BILLBOARD_PROPERTIES_TABLE:
+            # 016 이전 원장만 구형 열 순서로 검증한 뒤 끝에 미지정 형태를 붙인다.
+            previous_column_names = current_column_names[:-1]
+            previous_table_header = table_yaml(previous_column_names, []).removesuffix(b' []\n')
+            if body.startswith(previous_table_header):
+                return load_legacy_billboard_properties(body, previous_column_names, current_table_descriptor)
+        for current_row_values in table_rows(body, current_column_names):
             current_primary_key = tuple(current_row_values[:current_key_length])
             if current_primary_key in current_table_records:
                 raise ValueError('원장 기본키 중복 ' + current_file_name)
