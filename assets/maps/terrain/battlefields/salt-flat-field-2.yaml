@@ -1,36 +1,4 @@
-managementId: config.terrain.battlefields.salt-flat-field-2
 data:
-  columns: 12
-  rows: 12
-  terrainMovementVersion: 2
-  elevations:
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  name: 흰소금벌 · 염생 관목 지대 2
-  description: 드문 은빛 관목 사이로 길이 열려 있는 소금벌이다.
-  terrain:
-  - vvvvvvvvvuuu
-  - vvvvvvvvvvuu
-  - vvvvtvvvvvvv
-  - vvvvvvvvvvvv
-  - vvvvvvvvvvvv
-  - vvvvvvvvvvvv
-  - vvvvvvvvvvvv
-  - vvvvvvvvvvvv
-  - vvvvvvvvvvvv
-  - vvvvvvvvvvvv
-  - vvvvvvvvvvvv
-  - vvvvvvvvvvvv
   allySpawns:
   - - 1
     - 3
@@ -48,6 +16,21 @@ data:
     - 5
   - - 2
     - 6
+  columns: 12
+  description: 드문 은빛 관목 사이로 길이 열려 있는 소금벌이다.
+  elevations:
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
   enemySpawns:
   - - 10
     - 8
@@ -65,48 +48,6 @@ data:
     - 6
   - - 9
     - 5
-  obstacleLayout: explicit
-  objects:
-  - id: salt-flat-obstacle-1
-    kind: decoration
-    position:
-      column: 4
-      row: 2
-    textureKey: town-saltford-coastal-silver-shrub-v1
-    role: obstacle
-    blockedCells:
-    - - 4
-      - 2
-  - id: salt-flat-scenery-5
-    kind: decoration
-    position:
-      column: 7
-      row: 7
-    textureKey: dry-grass-v1
-  - id: salt-flat-scenery-1
-    kind: decoration
-    position:
-      column: 0
-      row: 1
-    textureKey: dry-grass-v1
-  - id: salt-flat-scenery-2
-    kind: decoration
-    position:
-      column: 8
-      row: 0
-    textureKey: town-saltford-wind-bent-sedge-v1
-  - id: salt-flat-scenery-3
-    kind: decoration
-    position:
-      column: 11
-      row: 5
-    textureKey: pebble-shore-pebble-scatter-v1
-  - id: salt-flat-scenery-4
-    kind: decoration
-    position:
-      column: 1
-      row: 10
-    textureKey: dry-branches-v1
   groundOverrides:
   - position:
       column: 0
@@ -223,7 +164,7 @@ data:
   - position:
       column: 4
       row: 2
-    textureKey: salt-flat-crust-v2
+    textureKey: salt-flat-mixed-soil-v1
   - position:
       column: 5
       row: 2
@@ -369,10 +310,6 @@ data:
       row: 5
     textureKey: salt-flat-mixed-soil-v1
   - position:
-      column: 5
-      row: 5
-    textureKey: salt-flat-mixed-soil-v1
-  - position:
       column: 6
       row: 5
     textureKey: dry-creek-eroded-sand-v1
@@ -684,3 +621,86 @@ data:
       column: 11
       row: 11
     textureKey: dry-creek-eroded-sand-v1
+  name: 흰소금벌 · 염생 관목 지대 2
+  objects:
+  - blockedCells:
+    - - 5
+      - 5
+    id: salt-flat-obstacle-1
+    kind: decoration
+    position:
+      column: 5
+      row: 5
+    role: obstacle
+    textureKey: town-saltford-coastal-silver-shrub-v1
+  - id: salt-flat-scenery-5
+    kind: decoration
+    position:
+      column: 7
+      row: 7
+    textureKey: dry-grass-v1
+  - id: salt-flat-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 1
+    textureKey: dry-grass-v1
+  - id: salt-flat-scenery-2
+    kind: decoration
+    position:
+      column: 8
+      row: 0
+    textureKey: town-saltford-wind-bent-sedge-v1
+  - id: salt-flat-scenery-3
+    kind: decoration
+    position:
+      column: 11
+      row: 5
+    textureKey: pebble-shore-pebble-scatter-v1
+  - id: salt-flat-scenery-4
+    kind: decoration
+    position:
+      column: 1
+      row: 10
+    textureKey: dry-branches-v1
+  - id: salt-edge-0
+    kind: decoration
+    position:
+      column: 4
+      row: 4
+    textureKey: dry-grass-v1
+  - id: salt-edge-1
+    kind: decoration
+    position:
+      column: 4
+      row: 3
+    textureKey: brine-bank-salt-crust-v1
+  - id: salt-edge-2
+    kind: decoration
+    position:
+      column: 7
+      row: 8
+    textureKey: dry-branches-v1
+  - id: salt-edge-3
+    kind: decoration
+    position:
+      column: 6
+      row: 8
+    textureKey: pebble-shore-pebble-scatter-v1
+  obstacleLayout: explicit
+  rows: 12
+  terrain:
+  - vvvvvvvvvuuu
+  - vvvvvvvvvvuu
+  - vvvvvvvvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvtvvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvvvvvvvv
+  terrainMovementVersion: 2
+managementId: config.terrain.battlefields.salt-flat-field-2

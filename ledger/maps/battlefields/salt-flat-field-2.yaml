@@ -165,7 +165,7 @@ terrain/battlefields/salt-flat-field-2.yaml:
     - position:
         column: 4
         row: 2
-      textureKey: salt-flat-crust-v2
+      textureKey: salt-flat-mixed-soil-v1
     - position:
         column: 5
         row: 2
@@ -308,10 +308,6 @@ terrain/battlefields/salt-flat-field-2.yaml:
       textureKey: salt-flat-mixed-soil-v1
     - position:
         column: 4
-        row: 5
-      textureKey: salt-flat-mixed-soil-v1
-    - position:
-        column: 5
         row: 5
       textureKey: salt-flat-mixed-soil-v1
     - position:
@@ -629,13 +625,13 @@ terrain/battlefields/salt-flat-field-2.yaml:
     name: 흰소금벌 · 염생 관목 지대 2
     objects:
     - blockedCells:
-      - - 4
-        - 2
+      - - 5
+        - 5
       id: salt-flat-obstacle-1
       kind: decoration
       position:
-        column: 4
-        row: 2
+        column: 5
+        row: 5
       role: obstacle
       textureKey: town-saltford-coastal-silver-shrub-v1
     - id: salt-flat-scenery-5
@@ -668,15 +664,39 @@ terrain/battlefields/salt-flat-field-2.yaml:
         column: 1
         row: 10
       textureKey: dry-branches-v1
+    - id: salt-edge-0
+      kind: decoration
+      position:
+        column: 4
+        row: 4
+      textureKey: dry-grass-v1
+    - id: salt-edge-1
+      kind: decoration
+      position:
+        column: 4
+        row: 3
+      textureKey: brine-bank-salt-crust-v1
+    - id: salt-edge-2
+      kind: decoration
+      position:
+        column: 7
+        row: 8
+      textureKey: dry-branches-v1
+    - id: salt-edge-3
+      kind: decoration
+      position:
+        column: 6
+        row: 8
+      textureKey: pebble-shore-pebble-scatter-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
     - vvvvvvvvvuuu
     - vvvvvvvvvvuu
-    - vvvvtvvvvvvv
     - vvvvvvvvvvvv
     - vvvvvvvvvvvv
     - vvvvvvvvvvvv
+    - vvvvvtvvvvvv
     - vvvvvvvvvvvv
     - vvvvvvvvvvvv
     - vvvvvvvvvvvv
@@ -685,11 +705,11 @@ terrain/battlefields/salt-flat-field-2.yaml:
     - vvvvvvvvvvvv
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.salt-flat-field-2
-  revision: 6
+  revision: 7
 registrations:
 - managementId: config.terrain.battlefields.salt-flat-field-2
   path: assets/maps/terrain/battlefields/salt-flat-field-2.yaml
-  sha256: 4c4f685180a845b36e1d1cfe5ceba2d4c5d11bc7964ad23488d9d24e482f52fc
+  sha256: 2e22fd07802873796f8a056549b6268d0c9e4c4a08ddbafb2da302dfd94b6dbe
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/salt-flat-field-2.yaml

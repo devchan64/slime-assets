@@ -1,36 +1,4 @@
-managementId: config.terrain.battlefields.salt-flat-field-3
 data:
-  columns: 12
-  rows: 12
-  terrainMovementVersion: 2
-  elevations:
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  name: 흰소금벌 · 마른 가지와 소금통 3
-  description: 마른 가지와 작업용 소금통이 놓인 땅이다.
-  terrain:
-  - vvvvvvvvvvvv
-  - vvvvvvvvvvvv
-  - vvvvvtvvvvvv
-  - vvvvvvvvvvvv
-  - vvvvvvvvvvvv
-  - vvvvvvvvvvvv
-  - vvvvvvvvvvvv
-  - vvvvvvvvvvvv
-  - vvvvvvvvvvvv
-  - vvvvvvvvvvvv
-  - uuvvvvvtvvvv
-  - uuuvvvvvvvvv
   allySpawns:
   - - 1
     - 3
@@ -48,6 +16,21 @@ data:
     - 5
   - - 2
     - 6
+  columns: 12
+  description: 마른 가지와 작업용 소금통이 놓인 땅이다.
+  elevations:
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
   enemySpawns:
   - - 10
     - 8
@@ -65,52 +48,6 @@ data:
     - 6
   - - 9
     - 5
-  obstacleLayout: explicit
-  objects:
-  - id: salt-flat-obstacle-1
-    kind: decoration
-    position:
-      column: 5
-      row: 2
-    textureKey: field-salt-flat-brine-barrel-1-v1
-    role: obstacle
-    blockedCells:
-    - - 5
-      - 2
-  - id: salt-flat-obstacle-3
-    kind: decoration
-    position:
-      column: 7
-      row: 10
-    textureKey: town-saltford-coastal-silver-shrub-v1
-    role: obstacle
-    blockedCells:
-    - - 7
-      - 10
-  - id: salt-flat-scenery-1
-    kind: decoration
-    position:
-      column: 0
-      row: 0
-    textureKey: dry-branches-v1
-  - id: salt-flat-scenery-2
-    kind: decoration
-    position:
-      column: 10
-      row: 1
-    textureKey: dry-grass-v1
-  - id: salt-flat-scenery-3
-    kind: decoration
-    position:
-      column: 11
-      row: 5
-    textureKey: pebble-shore-pebble-scatter-v1
-  - id: salt-flat-scenery-4
-    kind: decoration
-    position:
-      column: 2
-      row: 10
-    textureKey: town-saltford-wind-bent-sedge-v1
   groundOverrides:
   - position:
       column: 0
@@ -325,10 +262,6 @@ data:
       row: 4
     textureKey: dry-creek-eroded-sand-v1
   - position:
-      column: 5
-      row: 4
-    textureKey: dry-creek-eroded-sand-v1
-  - position:
       column: 6
       row: 4
     textureKey: dry-creek-eroded-sand-v1
@@ -343,19 +276,19 @@ data:
   - position:
       column: 9
       row: 4
-    textureKey: dry-creek-eroded-sand-v1
+    textureKey: dirt-road
   - position:
       column: 10
       row: 4
-    textureKey: dry-creek-eroded-sand-v1
+    textureKey: dirt-road
   - position:
       column: 11
       row: 4
-    textureKey: dry-creek-eroded-sand-v1
+    textureKey: dirt-road
   - position:
       column: 0
       row: 5
-    textureKey: dry-creek-eroded-sand-v1
+    textureKey: dirt-road
   - position:
       column: 1
       row: 5
@@ -383,35 +316,35 @@ data:
   - position:
       column: 7
       row: 5
-    textureKey: salt-flat-mixed-soil-v1
+    textureKey: dirt-road
   - position:
       column: 8
       row: 5
-    textureKey: salt-flat-mixed-soil-v1
+    textureKey: dirt-road
   - position:
       column: 9
       row: 5
-    textureKey: salt-flat-mixed-soil-v1
+    textureKey: dirt-road
   - position:
       column: 10
       row: 5
-    textureKey: salt-flat-mixed-soil-v1
+    textureKey: dirt-road
   - position:
       column: 11
       row: 5
-    textureKey: salt-flat-mixed-soil-v1
+    textureKey: dirt-road
   - position:
       column: 0
       row: 6
-    textureKey: dry-creek-eroded-sand-v1
+    textureKey: dirt-road
   - position:
       column: 1
       row: 6
-    textureKey: dry-creek-eroded-sand-v1
+    textureKey: dirt-road
   - position:
       column: 2
       row: 6
-    textureKey: dry-creek-eroded-sand-v1
+    textureKey: dirt-road
   - position:
       column: 3
       row: 6
@@ -423,15 +356,15 @@ data:
   - position:
       column: 5
       row: 6
-    textureKey: dry-creek-eroded-sand-v1
+    textureKey: dirt-road
   - position:
       column: 6
       row: 6
-    textureKey: salt-flat-mixed-soil-v1
+    textureKey: dirt-road
   - position:
       column: 7
       row: 6
-    textureKey: salt-flat-mixed-soil-v1
+    textureKey: dirt-road
   - position:
       column: 8
       row: 6
@@ -455,23 +388,23 @@ data:
   - position:
       column: 1
       row: 7
-    textureKey: dry-creek-eroded-sand-v1
+    textureKey: dirt-road
   - position:
       column: 2
       row: 7
-    textureKey: dry-creek-eroded-sand-v1
+    textureKey: dirt-road
   - position:
       column: 3
       row: 7
-    textureKey: dry-creek-eroded-sand-v1
+    textureKey: dirt-road
   - position:
       column: 4
       row: 7
-    textureKey: salt-flat-mixed-soil-v1
+    textureKey: dirt-road
   - position:
       column: 5
       row: 7
-    textureKey: salt-flat-mixed-soil-v1
+    textureKey: dirt-road
   - position:
       column: 6
       row: 7
@@ -522,10 +455,6 @@ data:
     textureKey: salt-flat-mixed-soil-v1
   - position:
       column: 6
-      row: 8
-    textureKey: salt-flat-mixed-soil-v1
-  - position:
-      column: 7
       row: 8
     textureKey: salt-flat-mixed-soil-v1
   - position:
@@ -688,3 +617,90 @@ data:
       column: 11
       row: 11
     textureKey: salt-flat-mixed-soil-v1
+  name: 흰소금벌 · 마른 가지와 소금통 3
+  objects:
+  - blockedCells:
+    - - 5
+      - 4
+    id: salt-flat-obstacle-1
+    kind: decoration
+    position:
+      column: 5
+      row: 4
+    role: obstacle
+    textureKey: field-salt-flat-brine-barrel-1-v1
+  - blockedCells:
+    - - 7
+      - 8
+    id: salt-flat-obstacle-3
+    kind: decoration
+    position:
+      column: 7
+      row: 8
+    role: obstacle
+    textureKey: town-saltford-coastal-silver-shrub-v1
+  - id: salt-flat-scenery-1
+    kind: decoration
+    position:
+      column: 0
+      row: 0
+    textureKey: dry-branches-v1
+  - id: salt-flat-scenery-2
+    kind: decoration
+    position:
+      column: 10
+      row: 1
+    textureKey: dry-grass-v1
+  - id: salt-flat-scenery-3
+    kind: decoration
+    position:
+      column: 11
+      row: 5
+    textureKey: pebble-shore-pebble-scatter-v1
+  - id: salt-flat-scenery-4
+    kind: decoration
+    position:
+      column: 2
+      row: 10
+    textureKey: town-saltford-wind-bent-sedge-v1
+  - id: salt-edge-0
+    kind: decoration
+    position:
+      column: 4
+      row: 3
+    textureKey: pebble-shore-pebble-scatter-v1
+  - id: salt-edge-1
+    kind: decoration
+    position:
+      column: 4
+      row: 2
+    textureKey: dry-grass-v1
+  - id: salt-edge-2
+    kind: decoration
+    position:
+      column: 8
+      row: 9
+    textureKey: dry-branches-v1
+  - id: salt-edge-3
+    kind: decoration
+    position:
+      column: 7
+      row: 9
+    textureKey: dry-grass-v1
+  obstacleLayout: explicit
+  rows: 12
+  terrain:
+  - vvvvvvvvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvtvvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvvvvvvvv
+  - vvvvvvvtvvvv
+  - vvvvvvvvvvvv
+  - uuvvvvvvvvvv
+  - uuuvvvvvvvvv
+  terrainMovementVersion: 2
+managementId: config.terrain.battlefields.salt-flat-field-3

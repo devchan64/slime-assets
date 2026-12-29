@@ -263,10 +263,6 @@ terrain/battlefields/salt-flat-field-3.yaml:
         row: 4
       textureKey: dry-creek-eroded-sand-v1
     - position:
-        column: 5
-        row: 4
-      textureKey: dry-creek-eroded-sand-v1
-    - position:
         column: 6
         row: 4
       textureKey: dry-creek-eroded-sand-v1
@@ -281,19 +277,19 @@ terrain/battlefields/salt-flat-field-3.yaml:
     - position:
         column: 9
         row: 4
-      textureKey: dry-creek-eroded-sand-v1
+      textureKey: dirt-road
     - position:
         column: 10
         row: 4
-      textureKey: dry-creek-eroded-sand-v1
+      textureKey: dirt-road
     - position:
         column: 11
         row: 4
-      textureKey: dry-creek-eroded-sand-v1
+      textureKey: dirt-road
     - position:
         column: 0
         row: 5
-      textureKey: dry-creek-eroded-sand-v1
+      textureKey: dirt-road
     - position:
         column: 1
         row: 5
@@ -321,35 +317,35 @@ terrain/battlefields/salt-flat-field-3.yaml:
     - position:
         column: 7
         row: 5
-      textureKey: salt-flat-mixed-soil-v1
+      textureKey: dirt-road
     - position:
         column: 8
         row: 5
-      textureKey: salt-flat-mixed-soil-v1
+      textureKey: dirt-road
     - position:
         column: 9
         row: 5
-      textureKey: salt-flat-mixed-soil-v1
+      textureKey: dirt-road
     - position:
         column: 10
         row: 5
-      textureKey: salt-flat-mixed-soil-v1
+      textureKey: dirt-road
     - position:
         column: 11
         row: 5
-      textureKey: salt-flat-mixed-soil-v1
+      textureKey: dirt-road
     - position:
         column: 0
         row: 6
-      textureKey: dry-creek-eroded-sand-v1
+      textureKey: dirt-road
     - position:
         column: 1
         row: 6
-      textureKey: dry-creek-eroded-sand-v1
+      textureKey: dirt-road
     - position:
         column: 2
         row: 6
-      textureKey: dry-creek-eroded-sand-v1
+      textureKey: dirt-road
     - position:
         column: 3
         row: 6
@@ -361,15 +357,15 @@ terrain/battlefields/salt-flat-field-3.yaml:
     - position:
         column: 5
         row: 6
-      textureKey: dry-creek-eroded-sand-v1
+      textureKey: dirt-road
     - position:
         column: 6
         row: 6
-      textureKey: salt-flat-mixed-soil-v1
+      textureKey: dirt-road
     - position:
         column: 7
         row: 6
-      textureKey: salt-flat-mixed-soil-v1
+      textureKey: dirt-road
     - position:
         column: 8
         row: 6
@@ -393,23 +389,23 @@ terrain/battlefields/salt-flat-field-3.yaml:
     - position:
         column: 1
         row: 7
-      textureKey: dry-creek-eroded-sand-v1
+      textureKey: dirt-road
     - position:
         column: 2
         row: 7
-      textureKey: dry-creek-eroded-sand-v1
+      textureKey: dirt-road
     - position:
         column: 3
         row: 7
-      textureKey: dry-creek-eroded-sand-v1
+      textureKey: dirt-road
     - position:
         column: 4
         row: 7
-      textureKey: salt-flat-mixed-soil-v1
+      textureKey: dirt-road
     - position:
         column: 5
         row: 7
-      textureKey: salt-flat-mixed-soil-v1
+      textureKey: dirt-road
     - position:
         column: 6
         row: 7
@@ -460,10 +456,6 @@ terrain/battlefields/salt-flat-field-3.yaml:
       textureKey: salt-flat-mixed-soil-v1
     - position:
         column: 6
-        row: 8
-      textureKey: salt-flat-mixed-soil-v1
-    - position:
-        column: 7
         row: 8
       textureKey: salt-flat-mixed-soil-v1
     - position:
@@ -630,22 +622,22 @@ terrain/battlefields/salt-flat-field-3.yaml:
     objects:
     - blockedCells:
       - - 5
-        - 2
+        - 4
       id: salt-flat-obstacle-1
       kind: decoration
       position:
         column: 5
-        row: 2
+        row: 4
       role: obstacle
       textureKey: field-salt-flat-brine-barrel-1-v1
     - blockedCells:
       - - 7
-        - 10
+        - 8
       id: salt-flat-obstacle-3
       kind: decoration
       position:
         column: 7
-        row: 10
+        row: 8
       role: obstacle
       textureKey: town-saltford-coastal-silver-shrub-v1
     - id: salt-flat-scenery-1
@@ -672,28 +664,52 @@ terrain/battlefields/salt-flat-field-3.yaml:
         column: 2
         row: 10
       textureKey: town-saltford-wind-bent-sedge-v1
+    - id: salt-edge-0
+      kind: decoration
+      position:
+        column: 4
+        row: 3
+      textureKey: pebble-shore-pebble-scatter-v1
+    - id: salt-edge-1
+      kind: decoration
+      position:
+        column: 4
+        row: 2
+      textureKey: dry-grass-v1
+    - id: salt-edge-2
+      kind: decoration
+      position:
+        column: 8
+        row: 9
+      textureKey: dry-branches-v1
+    - id: salt-edge-3
+      kind: decoration
+      position:
+        column: 7
+        row: 9
+      textureKey: dry-grass-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
+    - vvvvvvvvvvvv
+    - vvvvvvvvvvvv
     - vvvvvvvvvvvv
     - vvvvvvvvvvvv
     - vvvvvtvvvvvv
     - vvvvvvvvvvvv
     - vvvvvvvvvvvv
     - vvvvvvvvvvvv
+    - vvvvvvvtvvvv
     - vvvvvvvvvvvv
-    - vvvvvvvvvvvv
-    - vvvvvvvvvvvv
-    - vvvvvvvvvvvv
-    - uuvvvvvtvvvv
+    - uuvvvvvvvvvv
     - uuuvvvvvvvvv
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.salt-flat-field-3
-  revision: 6
+  revision: 7
 registrations:
 - managementId: config.terrain.battlefields.salt-flat-field-3
   path: assets/maps/terrain/battlefields/salt-flat-field-3.yaml
-  sha256: 07b9e8ea760f14a2baba7a9c0e98b03de23cf5fcb7662d7bc4f728e8d637a4be
+  sha256: b8217046db66eac889f3c70db5c2c23363f26a7cecba3d1092d655d63a415f88
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/salt-flat-field-3.yaml

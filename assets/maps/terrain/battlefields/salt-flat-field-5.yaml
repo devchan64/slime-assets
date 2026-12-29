@@ -196,7 +196,7 @@ data:
   - position:
       column: 0
       row: 3
-    textureKey: dry-creek-eroded-sand-v1
+    textureKey: dirt-road
   - position:
       column: 1
       row: 3
@@ -244,19 +244,19 @@ data:
   - position:
       column: 0
       row: 4
-    textureKey: dry-creek-eroded-sand-v1
+    textureKey: dirt-road
   - position:
       column: 1
       row: 4
-    textureKey: dry-creek-eroded-sand-v1
+    textureKey: dirt-road
   - position:
       column: 2
       row: 4
-    textureKey: dry-creek-eroded-sand-v1
+    textureKey: dirt-road
   - position:
       column: 3
       row: 4
-    textureKey: dry-creek-eroded-sand-v1
+    textureKey: dirt-road
   - position:
       column: 4
       row: 4
@@ -300,23 +300,19 @@ data:
   - position:
       column: 2
       row: 5
-    textureKey: salt-flat-mixed-soil-v1
+    textureKey: dirt-road
   - position:
       column: 3
       row: 5
-    textureKey: salt-flat-mixed-soil-v1
-  - position:
-      column: 4
-      row: 5
-    textureKey: dry-creek-eroded-sand-v1
+    textureKey: dirt-road
   - position:
       column: 5
       row: 5
-    textureKey: dry-creek-eroded-sand-v1
+    textureKey: dirt-road
   - position:
       column: 6
       row: 5
-    textureKey: dry-creek-eroded-sand-v1
+    textureKey: dirt-road
   - position:
       column: 7
       row: 5
@@ -360,23 +356,23 @@ data:
   - position:
       column: 5
       row: 6
-    textureKey: dry-creek-eroded-sand-v1
+    textureKey: dirt-road
   - position:
       column: 6
       row: 6
-    textureKey: dry-creek-eroded-sand-v1
+    textureKey: dirt-road
   - position:
       column: 7
       row: 6
-    textureKey: dry-creek-eroded-sand-v1
+    textureKey: dirt-road
   - position:
       column: 8
       row: 6
-    textureKey: dry-creek-eroded-sand-v1
+    textureKey: dirt-road
   - position:
       column: 9
       row: 6
-    textureKey: dry-creek-eroded-sand-v1
+    textureKey: dirt-road
   - position:
       column: 10
       row: 6
@@ -420,19 +416,19 @@ data:
   - position:
       column: 8
       row: 7
-    textureKey: dry-creek-eroded-sand-v1
+    textureKey: dirt-road
   - position:
       column: 9
       row: 7
-    textureKey: dry-creek-eroded-sand-v1
+    textureKey: dirt-road
   - position:
       column: 10
       row: 7
-    textureKey: dry-creek-eroded-sand-v1
+    textureKey: dirt-road
   - position:
       column: 11
       row: 7
-    textureKey: dry-creek-eroded-sand-v1
+    textureKey: dirt-road
   - position:
       column: 0
       row: 8
@@ -480,7 +476,7 @@ data:
   - position:
       column: 11
       row: 8
-    textureKey: dry-creek-eroded-sand-v1
+    textureKey: dirt-road
   - position:
       column: 0
       row: 9
@@ -628,13 +624,13 @@ data:
   name: 흰소금벌 · 소금벌 운반 자리 5
   objects:
   - blockedCells:
-    - - 3
-      - 2
+    - - 4
+      - 5
     id: salt-flat-obstacle-1
     kind: decoration
     position:
-      column: 3
-      row: 2
+      column: 4
+      row: 5
     role: obstacle
     textureKey: field-salt-flat-brine-barrel-1-v1
   - blockedCells:
@@ -677,15 +673,33 @@ data:
       column: 9
       row: 11
     textureKey: town-saltford-wind-bent-sedge-v1
+  - id: salt-edge-0
+    kind: decoration
+    position:
+      column: 4
+      row: 6
+    textureKey: pebble-shore-pebble-scatter-v1
+  - id: salt-edge-1
+    kind: decoration
+    position:
+      column: 4
+      row: 7
+    textureKey: town-saltford-wind-bent-sedge-v1
+  - id: salt-edge-2
+    kind: decoration
+    position:
+      column: 7
+      row: 3
+    textureKey: dry-grass-v1
   obstacleLayout: explicit
   rows: 12
   terrain:
   - uuuuvvvvvvvv
   - uuvvvvvvvvvv
-  - vvvtvvvvvvvv
+  - vvvvvvvvvvvv
   - vvvvvvvvvvvv
   - vvvvvvvtvvvv
-  - vvvvvvvvvvvv
+  - vvvvtvvvvvvv
   - vvvvvvvvvvvv
   - vvvvvvvvvvvv
   - vvvvvvvvvvvv
