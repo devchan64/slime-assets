@@ -20,18 +20,18 @@ terrain/battlefields/old-orchard-field-3.yaml:
     columns: 12
     description: 이끼 지면에 자란 마른 수풀과 관목을 지난다.
     elevations:
-    - '111111111000'
-    - '111111111000'
-    - '111111111000'
-    - '111111111000'
-    - '111111110000'
-    - '111111110000'
-    - '111111110000'
-    - '111111111000'
-    - '111111111000'
-    - '111111111000'
-    - '111111111000'
-    - '000111100000'
+    - '000011111111'
+    - '000111111111'
+    - '001110111111'
+    - '011111111111'
+    - '011111111111'
+    - '001111011111'
+    - '000111111110'
+    - '000111111000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
     enemySpawns:
     - - 10
       - 8
@@ -52,71 +52,71 @@ terrain/battlefields/old-orchard-field-3.yaml:
     name: 묵은 과수원 · 이끼와 묵은 수풀 3
     objects:
     - blockedCells:
-      - - 3
+      - - 5
         - 2
       id: orchard-obstacle-1
       kind: decoration
       position:
-        column: 3
+        column: 5
         row: 2
       role: obstacle
       textureKey: orchard-chunky-dryshrub-v1
     - blockedCells:
-      - - 7
+      - - 6
         - 5
       id: orchard-obstacle-2
       kind: decoration
       position:
-        column: 7
+        column: 6
         row: 5
       role: obstacle
       textureKey: orchard-chunky-shrub-v1
     - id: orchard-scenery-1
       kind: decoration
       position:
-        column: 0
+        column: 4
         row: 2
       textureKey: ivy-clump-v1
     - id: orchard-scenery-2
       kind: decoration
       position:
-        column: 9
-        row: 10
+        column: 5
+        row: 3
       textureKey: fallen-apples-v1
     - id: orchard-scenery-3
       kind: decoration
       position:
-        column: 10
-        row: 2
+        column: 6
+        row: 8
       textureKey: orchard-chunky-flower-v1
     - id: orchard-scenery-4
       kind: decoration
       position:
-        column: 3
-        row: 10
+        column: 7
+        row: 8
       textureKey: clover-clump-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
-    - mmmmmmmmmmmm
-    - mlmmmmmmmmmm
-    - llltmmmmmmmm
-    - llmlmmmmmmmm
+    - gllmmmmmmmmm
+    - glmmmmmmmmmm
+    - lmmmmtmmmmmm
     - lmmmmmmmmmmm
-    - mmmmmmmtmmmm
     - mmmmmmmmmmmm
-    - mmmmmmmmlmmm
-    - mmmmmmmllmml
-    - mmmmmmmmlllm
-    - mmmmmmmmmlmm
-    - mmmmmmmmmmmm
+    - lmmmmmtmmmmm
+    - lmmmmmmmmmmm
+    - glmmmmmmmmml
+    - gllmmmmmllll
+    - ggllllllllgg
+    - gggggggggggg
+    - gggggggggggg
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.old-orchard-field-3
-  revision: 7
+  revision: 8
 registrations:
 - managementId: config.terrain.battlefields.old-orchard-field-3
   path: assets/maps/terrain/battlefields/old-orchard-field-3.yaml
-  sha256: 91364f83e51cc0d938e015807c71d95b3b265c7f6f8031429b0f10a3c4698e98
+  sha256: 3fb8717c2f348333bb339b6fa728c5dd9f498172a8a67eb4e5a51584dcd903df
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/old-orchard-field-3.yaml

@@ -20,12 +20,12 @@ terrain/battlefields/old-orchard-field-5.yaml:
     columns: 12
     description: 풀밭에 자란 과수원 수풀 주변으로 꽃과 사과가 보인다.
     elevations:
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
+    - '000001111111'
+    - '000010111111'
+    - '000011111111'
+    - '000011111111'
+    - '000011111111'
+    - '000000111100'
     - '000000000000'
     - '000000000000'
     - '000000000000'
@@ -63,60 +63,60 @@ terrain/battlefields/old-orchard-field-5.yaml:
       textureKey: orchard-chunky-shrub-v1
     - blockedCells:
       - - 5
-        - 7
+        - 5
       id: orchard-obstacle-2
       kind: decoration
       position:
         column: 5
-        row: 7
+        row: 5
       role: obstacle
       textureKey: orchard-chunky-dryshrub-v1
     - id: orchard-scenery-1
       kind: decoration
       position:
-        column: 1
+        column: 5
         row: 2
       textureKey: fallen-apples-v1
     - id: orchard-scenery-2
       kind: decoration
       position:
-        column: 10
-        row: 2
+        column: 4
+        row: 3
       textureKey: clover-clump-v1
     - id: orchard-scenery-3
       kind: decoration
       position:
-        column: 7
-        row: 0
+        column: 6
+        row: 8
       textureKey: orchard-chunky-flower-v1
     - id: orchard-scenery-4
       kind: decoration
       position:
-        column: 3
-        row: 10
+        column: 7
+        row: 8
       textureKey: ivy-clump-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
-    - mggggggggggg
-    - glgggtgggggg
-    - lllmgggggggg
-    - lgmlggggglgg
-    - llgllggglllg
-    - lggggggglgmg
-    - ggggggglllgl
-    - gggggtgglggg
-    - ggmggggggggg
-    - gmggggmggggm
-    - gggggmgggggg
+    - ggggmmlllllm
+    - ggggmtllllll
+    - gggmmlllllll
+    - gggmmlllllll
+    - gggmmmlllllm
+    - ggggmtmmmmmg
+    - gggggmmmmggg
+    - gggggggggggg
+    - gggggggggggg
+    - gggggggggggg
+    - gggggggggggg
     - gggggggggggg
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.old-orchard-field-5
-  revision: 6
+  revision: 7
 registrations:
 - managementId: config.terrain.battlefields.old-orchard-field-5
   path: assets/maps/terrain/battlefields/old-orchard-field-5.yaml
-  sha256: 695359b2840261d046618a80933dd65092bce04d53a7b5e445ba3904ad239a71
+  sha256: f63bab4308b026a93710b848809392f60c74c5b37f6f0947c1f9cc5dc9817a7d
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/old-orchard-field-5.yaml

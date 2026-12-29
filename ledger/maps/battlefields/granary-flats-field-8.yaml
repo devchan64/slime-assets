@@ -49,95 +49,62 @@ terrain/battlefields/granary-flats-field-8.yaml:
       - 6
     - - 9
       - 5
-    groundOverrides:
-    - position:
-        column: 6
-        row: 2
-      textureKey: dirt-road
-    - position:
-        column: 4
-        row: 3
-      textureKey: dirt-road
-    - position:
-        column: 5
-        row: 5
-      textureKey: dirt-road
-    - position:
-        column: 8
-        row: 6
-      textureKey: dirt-road
-    - position:
-        column: 6
-        row: 7
-      textureKey: dirt-road
-    - position:
-        column: 8
-        row: 9
-      textureKey: dirt-road
-    - position:
-        column: 7
-        row: 10
-      textureKey: dirt-road
-    - position:
-        column: 6
-        row: 11
-      textureKey: dirt-road
     name: 곡창들 · 열린 밭길 8
     objects:
     - id: granary-scenery-1
       kind: decoration
       position:
-        column: 0
-        row: 0
+        column: 3
+        row: 2
       textureKey: dry-grass-variant-1-v1
     - id: granary-scenery-2
       kind: decoration
       position:
-        column: 6
-        row: 1
+        column: 3
+        row: 3
       textureKey: town-grainstead-white-field-daisy-v1
     - id: granary-scenery-3
       kind: decoration
       position:
-        column: 10
+        column: 7
         row: 2
       textureKey: granary-flats-ripe-wheat-v1
     - id: granary-scenery-4
       kind: decoration
       position:
-        column: 0
-        row: 8
+        column: 4
+        row: 9
       textureKey: dry-grass-variant-3-v1
     - id: granary-scenery-5
       kind: decoration
       position:
         column: 5
-        row: 10
+        row: 9
       textureKey: town-grainstead-field-clover-cushion-v1
     - id: granary-scenery-6
       kind: decoration
       position:
-        column: 10
-        row: 11
+        column: 8
+        row: 9
       textureKey: granary-flats-ripe-wheat-v1
     - id: granary-field-8-extra-1
       kind: decoration
       position:
-        column: 11
-        row: 2
+        column: 7
+        row: 3
       textureKey: granary-flats-ripe-wheat-v1
     - id: granary-field-8-extra-2
       kind: decoration
       position:
-        column: 1
-        row: 9
+        column: 8
+        row: 10
       textureKey: granary-flats-ripe-wheat-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
-    - FFFFHHDDDDDD
-    - FFFFHHDDDDDD
-    - FFFFHHDDDDDD
+    - FFFFHHFFDDDD
+    - FFFFHHFFDDDD
+    - FFFFHHFFDDDD
     - FFFFFHHDDDDD
     - FFFFFHHDDDDD
     - FFFFFFHHDDDD
@@ -145,15 +112,15 @@ terrain/battlefields/granary-flats-field-8.yaml:
     - FFFFFFFHHDDD
     - FFFFFFFHHDDD
     - FFFFFFHHDDDD
-    - FFFFFHHDDDDD
-    - FFFFHHDDDDDD
+    - FFFFFHHFDDDD
+    - FFFFHHFFDDDD
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.granary-flats-field-8
-  revision: 8
+  revision: 9
 registrations:
 - managementId: config.terrain.battlefields.granary-flats-field-8
   path: assets/maps/terrain/battlefields/granary-flats-field-8.yaml
-  sha256: 6b938c9bc959fc24b7285358a7f8ccfa649703c24593cad70f81c495781607f5
+  sha256: 63867f3d03f49e1d53070001992c9fbe1349f60ea75c3885c8362b836584dc76
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/granary-flats-field-8.yaml

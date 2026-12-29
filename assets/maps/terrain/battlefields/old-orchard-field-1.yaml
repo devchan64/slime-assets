@@ -19,16 +19,16 @@ data:
   columns: 12
   description: 낙엽과 떨어진 사과 사이에 수풀이 자란다.
   elevations:
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
+  - '000011111100'
+  - '001111111110'
+  - '011111111111'
+  - '111111111111'
+  - '111111111110'
+  - '111110111110'
+  - '111111111100'
+  - '111111111000'
+  - '011111100000'
+  - '001000000000'
   - '000000000000'
   - '000000000000'
   enemySpawns:
@@ -52,12 +52,12 @@ data:
   objects:
   - blockedCells:
     - - 5
-      - 2
+      - 5
     id: orchard-obstacle-1
     kind: decoration
     position:
       column: 5
-      row: 2
+      row: 5
     role: obstacle
     textureKey: orchard-chunky-shrub-v1
   - blockedCells:
@@ -73,41 +73,41 @@ data:
   - id: orchard-scenery-1
     kind: decoration
     position:
-      column: 1
-      row: 0
+      column: 5
+      row: 3
     textureKey: fallen-apples-v1
   - id: orchard-scenery-2
     kind: decoration
     position:
-      column: 9
-      row: 1
+      column: 4
+      row: 3
     textureKey: orchard-chunky-flower-v1
   - id: orchard-scenery-3
     kind: decoration
     position:
-      column: 8
-      row: 0
+      column: 6
+      row: 9
     textureKey: clover-clump-v1
   - id: orchard-scenery-4
     kind: decoration
     position:
-      column: 2
-      row: 10
+      column: 6
+      row: 8
     textureKey: fallen-leaves-v1
   obstacleLayout: explicit
   rows: 12
   terrain:
-  - lllmmmlllllm
-  - llllmmmmmmmm
-  - mlllltmmmmml
-  - mmmlllllllll
-  - lmmmllllllll
-  - llmmmllllmmm
-  - llllmmmmmmmm
-  - mlllmmmmmlll
-  - mmllllllllll
-  - mmmlltllllll
-  - lmmmlllmmmmm
-  - llmmmmmmmmmm
+  - gmmllllllllm
+  - mlllllllllll
+  - llllllllllll
+  - llllllllllll
+  - llllllllllll
+  - llllltlllllm
+  - lllllllllllm
+  - llllllllllmg
+  - llllllllmmgg
+  - mlllltmmmggg
+  - mmmmmmgggggg
+  - gggggggggggg
   terrainMovementVersion: 2
 managementId: config.terrain.battlefields.old-orchard-field-1

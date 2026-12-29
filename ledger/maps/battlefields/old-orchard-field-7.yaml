@@ -20,18 +20,18 @@ terrain/battlefields/old-orchard-field-7.yaml:
     columns: 12
     description: 과수원 길에 인접한 마른 관목을 돌아간다.
     elevations:
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
+    - '110000000011'
+    - '110000000011'
+    - '110000000011'
+    - '111000000111'
+    - '111000000111'
+    - '111000000111'
+    - '111000000111'
+    - '110000000011'
+    - '100000000111'
+    - '100000000111'
+    - '100000000111'
+    - '110000001111'
     enemySpawns:
     - - 10
       - 8
@@ -52,67 +52,67 @@ terrain/battlefields/old-orchard-field-7.yaml:
     name: 묵은 과수원 · 과수원 길가 수풀 7
     objects:
     - blockedCells:
-      - - 2
-        - 2
+      - - 5
+        - 5
       id: orchard-obstacle-1
       kind: decoration
       position:
-        column: 2
-        row: 2
+        column: 5
+        row: 5
       role: obstacle
       textureKey: orchard-chunky-dryshrub-v1
     - id: orchard-scenery-1
       kind: decoration
       position:
-        column: 1
+        column: 4
         row: 2
       textureKey: fallen-leaves-v1
     - id: orchard-scenery-2
       kind: decoration
       position:
-        column: 9
-        row: 2
+        column: 4
+        row: 3
       textureKey: fallen-apples-v1
     - id: orchard-scenery-3
       kind: decoration
       position:
-        column: 10
-        row: 1
+        column: 7
+        row: 9
       textureKey: orchard-chunky-flower-v1
     - id: orchard-scenery-4
       kind: decoration
       position:
-        column: 1
-        row: 9
+        column: 7
+        row: 8
       textureKey: ivy-clump-v1
     - id: orchard-scenery-5
       kind: decoration
       position:
-        column: 8
-        row: 10
+        column: 3
+        row: 2
       textureKey: clover-clump-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
-    - llmmmHHmlllm
-    - mmmmlHHlllll
-    - mltllHHlllll
-    - lllllHHllmml
-    - llmmlHHlllmm
-    - mmmmmmHHlllm
-    - mlllllHHmlll
-    - llllllHHmmll
-    - llmmllHHlmmm
-    - mmmmmmHHllmm
-    - mllllHHlllll
-    - lllllHHmllll
+    - lllggHHggmmm
+    - llgggHHgggmm
+    - lllggHHggmmm
+    - lllggHHggmmm
+    - lllggHHggmmm
+    - lllggtHggmmm
+    - lllggHHggmmm
+    - lllggHHggmmm
+    - llggHHggmmmm
+    - lgggHHgggmmm
+    - llggHHggmmmm
+    - llggHHggmmmm
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.old-orchard-field-7
-  revision: 7
+  revision: 8
 registrations:
 - managementId: config.terrain.battlefields.old-orchard-field-7
   path: assets/maps/terrain/battlefields/old-orchard-field-7.yaml
-  sha256: cc7bbdfe8c65c998eae30cd6dc468bbf1a6e5b14b76570730d36d473ca905efa
+  sha256: 8f460ca14af82fcd09658669172bff729a269cd06271bbf2e1296e70f222066d
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/old-orchard-field-7.yaml

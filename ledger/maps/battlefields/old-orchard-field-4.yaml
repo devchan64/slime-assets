@@ -20,18 +20,18 @@ terrain/battlefields/old-orchard-field-4.yaml:
     columns: 12
     description: 이끼와 덩굴 사이에 사과가 떨어진 열린 공터다.
     elevations:
-    - '111111111100'
-    - '111111111100'
-    - '111111111000'
-    - '111111111000'
-    - '111111111000'
-    - '111111111100'
-    - '111111111100'
-    - '111111111100'
-    - '111111111100'
-    - '100011110000'
     - '000000000000'
     - '000000000000'
+    - '000100000000'
+    - '111111000000'
+    - '111111100000'
+    - '111111111000'
+    - '111111111000'
+    - '111111111000'
+    - '111111111000'
+    - '011111111100'
+    - '011111111100'
+    - '000011111000'
     enemySpawns:
     - - 10
       - 8
@@ -54,61 +54,61 @@ terrain/battlefields/old-orchard-field-4.yaml:
     - id: orchard-scenery-1
       kind: decoration
       position:
-        column: 0
-        row: 0
+        column: 5
+        row: 3
       textureKey: ivy-clump-v1
     - id: orchard-scenery-2
       kind: decoration
       position:
-        column: 6
-        row: 1
+        column: 4
+        row: 3
       textureKey: fallen-apples-v1
     - id: orchard-scenery-3
       kind: decoration
       position:
-        column: 8
-        row: 0
+        column: 4
+        row: 2
       textureKey: clover-clump-v1
     - id: orchard-scenery-4
       kind: decoration
       position:
-        column: 0
+        column: 7
         row: 8
       textureKey: orchard-chunky-flower-v1
     - id: orchard-scenery-5
       kind: decoration
       position:
-        column: 5
-        row: 10
+        column: 6
+        row: 9
       textureKey: fallen-leaves-v1
     - id: orchard-scenery-6
       kind: decoration
       position:
-        column: 10
-        row: 11
+        column: 7
+        row: 9
       textureKey: ivy-clump-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
-    - mlmmmmmmmmmm
-    - mlmmmmmmmmmm
-    - lllmmmmmmmmm
-    - llmlmmmmmmmm
-    - lmmmmmmmmmlm
+    - gggggggggggg
+    - llllllgggggg
+    - lmmmmllggggg
+    - mmmmmmmlgggg
+    - mmmmmmmmllgg
+    - mmmmmmmmmlgg
+    - mmmmmmmmmmgg
+    - mmmmmmmmmmlg
+    - mmmmmmmmmmll
     - mmmmmmmmmmml
-    - mmmmmmmmlmll
-    - mmmmmmmmmmml
-    - mmmmmmmmmmmm
-    - mmmmmmmmmmmm
-    - mmmmmmmmmmmm
-    - mmmmmmmmmmmm
+    - lmmmmmmmmmlg
+    - glmmmmmmmmlg
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.old-orchard-field-4
-  revision: 7
+  revision: 8
 registrations:
 - managementId: config.terrain.battlefields.old-orchard-field-4
   path: assets/maps/terrain/battlefields/old-orchard-field-4.yaml
-  sha256: 6d79fda7b4665236b6e124c1d962a05301ca60ebf2c8097a83c053634288e524
+  sha256: 2b55a242a146757ab68c4fbcdf705f869c3a5c91679e16a5bd5c9aefe12b6db8
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/old-orchard-field-4.yaml

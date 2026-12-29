@@ -20,18 +20,18 @@ terrain/battlefields/old-orchard-field-8.yaml:
     columns: 12
     description: 길가에 낙엽과 사과가 놓여 있다.
     elevations:
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
+    - '111000000001'
+    - '111000000001'
+    - '111000000111'
+    - '111000000111'
+    - '000000000111'
+    - '000000000111'
+    - '000000000011'
+    - '000000000011'
+    - '110000000011'
+    - '111000000001'
+    - '111100000011'
+    - '111100000011'
     enemySpawns:
     - - 10
       - 8
@@ -54,61 +54,61 @@ terrain/battlefields/old-orchard-field-8.yaml:
     - id: orchard-scenery-1
       kind: decoration
       position:
-        column: 0
-        row: 0
+        column: 3
+        row: 2
       textureKey: fallen-leaves-v1
     - id: orchard-scenery-2
       kind: decoration
       position:
-        column: 6
-        row: 1
+        column: 4
+        row: 3
       textureKey: fallen-apples-v1
     - id: orchard-scenery-3
       kind: decoration
       position:
-        column: 7
+        column: 4
         row: 2
       textureKey: clover-clump-v1
     - id: orchard-scenery-4
       kind: decoration
       position:
-        column: 0
+        column: 7
         row: 8
       textureKey: ivy-clump-v1
     - id: orchard-scenery-5
       kind: decoration
       position:
-        column: 5
+        column: 8
         row: 10
       textureKey: orchard-chunky-flower-v1
     - id: orchard-scenery-6
       kind: decoration
       position:
-        column: 10
-        row: 11
+        column: 8
+        row: 9
       textureKey: fallen-apples-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
-    - mllllHHmmmmm
-    - mmlllHHlllll
-    - mmmllHHlllll
-    - lmmllHHlllll
-    - lmmllHHlmmmm
-    - llmlllHHmmmm
-    - llllllHHmmmm
-    - llllllHHllll
-    - llllllHHllll
-    - mlllllHHllll
-    - mllllHHmmmll
-    - mmmllHHmmmml
+    - lllgggHHgggm
+    - llllggHHggmm
+    - lllggHHggmmm
+    - lllggHHggmmm
+    - lllggHHggmmm
+    - HHHHHHHggmmm
+    - HHHHHHHggmmm
+    - llgggHHgggmm
+    - llgggHHgggmm
+    - llllggHHggmm
+    - llllggHHggmm
+    - llllggHHggmm
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.old-orchard-field-8
-  revision: 7
+  revision: 8
 registrations:
 - managementId: config.terrain.battlefields.old-orchard-field-8
   path: assets/maps/terrain/battlefields/old-orchard-field-8.yaml
-  sha256: 5566961babb518eb32f04ef1a32b8cf76fb19cae8a12351710f900cf518549f6
+  sha256: c36e65a01e608e101eb7100f871a2655c0b4bdc237e34b63c3b080760ba6686c
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/old-orchard-field-8.yaml
