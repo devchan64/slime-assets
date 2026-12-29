@@ -1,5 +1,150 @@
 field_tiles/boar-ridge.yaml:
   data:
+    cliffOverrides:
+    - position:
+        column: 7
+        row: 3
+      textureKey: quarry-limestone-wall-v1
+    - position:
+        column: 8
+        row: 3
+      textureKey: quarry-limestone-wall-v1
+    - position:
+        column: 9
+        row: 3
+      textureKey: quarry-limestone-wall-v1
+    - position:
+        column: 10
+        row: 3
+      textureKey: quarry-limestone-wall-v1
+    - position:
+        column: 24
+        row: 3
+      textureKey: quarry-limestone-wall-v1
+    - position:
+        column: 25
+        row: 3
+      textureKey: quarry-limestone-wall-v1
+    - position:
+        column: 27
+        row: 3
+      textureKey: quarry-limestone-wall-v1
+    - position:
+        column: 10
+        row: 4
+      textureKey: quarry-limestone-wall-v1
+    - position:
+        column: 25
+        row: 4
+      textureKey: quarry-limestone-wall-v1
+    - position:
+        column: 10
+        row: 5
+      textureKey: quarry-limestone-wall-v1
+    - position:
+        column: 25
+        row: 5
+      textureKey: quarry-limestone-wall-v1
+    - position:
+        column: 10
+        row: 6
+      textureKey: quarry-limestone-wall-v1
+    - position:
+        column: 9
+        row: 7
+      textureKey: quarry-limestone-wall-v1
+    - position:
+        column: 9
+        row: 8
+      textureKey: quarry-limestone-wall-v1
+    - position:
+        column: 8
+        row: 9
+      textureKey: quarry-limestone-wall-v1
+    - position:
+        column: 8
+        row: 10
+      textureKey: quarry-limestone-wall-v1
+    - position:
+        column: 6
+        row: 11
+      textureKey: quarry-limestone-wall-v1
+    - position:
+        column: 7
+        row: 11
+      textureKey: quarry-limestone-wall-v1
+    - position:
+        column: 8
+        row: 11
+      textureKey: quarry-limestone-wall-v1
+    - position:
+        column: 23
+        row: 11
+      textureKey: quarry-limestone-wall-v1
+    - position:
+        column: 24
+        row: 11
+      textureKey: quarry-limestone-wall-v1
+    - position:
+        column: 8
+        row: 21
+      textureKey: quarry-limestone-wall-v1
+    - position:
+        column: 9
+        row: 21
+      textureKey: quarry-limestone-wall-v1
+    - position:
+        column: 23
+        row: 21
+      textureKey: quarry-limestone-wall-v1
+    - position:
+        column: 24
+        row: 21
+      textureKey: quarry-limestone-wall-v1
+    - position:
+        column: 9
+        row: 22
+      textureKey: quarry-limestone-wall-v1
+    - position:
+        column: 24
+        row: 22
+      textureKey: quarry-limestone-wall-v1
+    - position:
+        column: 9
+        row: 23
+      textureKey: quarry-limestone-wall-v1
+    - position:
+        column: 9
+        row: 24
+      textureKey: quarry-limestone-wall-v1
+    - position:
+        column: 6
+        row: 28
+      textureKey: quarry-limestone-wall-v1
+    - position:
+        column: 7
+        row: 28
+      textureKey: quarry-limestone-wall-v1
+    - position:
+        column: 8
+        row: 28
+      textureKey: quarry-limestone-wall-v1
+    - position:
+        column: 9
+        row: 28
+      textureKey: quarry-limestone-wall-v1
+    - position:
+        column: 10
+        row: 28
+      textureKey: quarry-limestone-wall-v1
+    - position:
+        column: 25
+        row: 28
+      textureKey: quarry-limestone-wall-v1
+    - position:
+        column: 26
+        row: 28
+      textureKey: quarry-limestone-wall-v1
     groundDecals:
     - id: boar-ridge-hoof-1
       offsetX: 0.5
@@ -2523,7 +2668,7 @@ field_tiles/boar-ridge.yaml:
     - ggleeeeeeeeegggggggggeeeeeeeeegl
     - ggleeeeeeeeegggggggggeeeeeeeeegg
   managementId: config.field-tiles.boar-ridge
-  revision: 9
+  revision: 10
 field_waypoints/boar-ridge.yaml:
   data:
     connections:
@@ -2569,14 +2714,14 @@ terrain/maps/boar-ridge.yaml:
     - '00000000000000000000000000000000'
     - '00000000000000000000000000000000'
     - '00000000000000000000000000000000'
-    - '00000112333211000000000123221000'
-    - '00000012333221000000000123210000'
-    - '00000012333211000000000123210000'
-    - '00000012233210000000000122110000'
-    - '00000012232210000000000122100000'
-    - '00000012232100000000000122100000'
-    - '00000012321000000000001121000000'
-    - '00000012321000000000001221000000'
+    - '00000112333111000000000123121000'
+    - '00000012333121000000000123110000'
+    - '00000012333111000000000123110000'
+    - '00000012233110000000000122110000'
+    - '00000012231210000000000122100000'
+    - '00000012231100000000000122100000'
+    - '00000012311000000000001121000000'
+    - '00000012311000000000001221000000'
     - '00000123211000000000001221000000'
     - '00000000000000000000000000000000'
     - '00000000000000000000000000000000'
@@ -2587,10 +2732,10 @@ terrain/maps/boar-ridge.yaml:
     - '00000000000000000000000000000000'
     - '00000000000000000000000000000000'
     - '00000000000000000000000000000000'
-    - '00000011232100000000011232100000'
-    - '00000001232100000000001232100000'
-    - '00000001232100000000001122100000'
-    - '00000001232110000000000122100000'
+    - '00000011231100000000011231100000'
+    - '00000001231100000000001231100000'
+    - '00000001231100000000001122100000'
+    - '00000001231110000000000122100000'
     - '00000001232210000000000122100000'
     - '00000012232210000000000112100000'
     - '00000112332210000000000112210000'
@@ -2601,11 +2746,11 @@ terrain/maps/boar-ridge.yaml:
     rows: 32
     terrainMovementVersion: 2
   managementId: config.terrain.maps.boar-ridge
-  revision: 2
+  revision: 3
 registrations:
 - managementId: config.field-tiles.boar-ridge
   path: assets/maps/field_tiles/boar-ridge.yaml
-  sha256: 9e06eb3a71c9f2cfef77638fbca69eea2eb1a00664ab6d3065fa50e3fc1476aa
+  sha256: 4fb01067b2b025298c7fdd71a7d708798d63d6c39b5400e5c78acef74fd9b14d
   source:
     operation: 맵 배치·통행 원본 이전
     path: config/field_tiles/boar-ridge.yaml
@@ -2637,7 +2782,7 @@ registrations:
   version: v1
 - managementId: config.terrain.maps.boar-ridge
   path: assets/maps/terrain/maps/boar-ridge.yaml
-  sha256: a912bebbd4274924e453035040ff611420f4c2041dfc464aea937127910f1720
+  sha256: bc40f6ed106012223f27905eb9edf6da5e2915ea425150c60bbd9a295f6f0d73
   source:
     operation: 맵 배치·통행 원본 이전
     path: config/terrain/maps/boar-ridge.yaml
