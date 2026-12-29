@@ -144560,18 +144560,18 @@ rows:
           columns: 12
           description: 바람에 눕는 풀과 바위가 있는 구릉이다.
           elevations:
-          - '000001110000'
-          - '000111111100'
-          - '001111211110'
-          - '001122222110'
-          - '001122222110'
-          - '011222222211'
-          - '011222222211'
-          - '011222222211'
-          - '011222222211'
-          - '011222222211'
-          - '001122222110'
-          - '001122222110'
+          - '000001111110'
+          - '000111111111'
+          - '001111221111'
+          - '001112222111'
+          - '011122222111'
+          - '011222222111'
+          - '111222222111'
+          - '111222222110'
+          - '111222221110'
+          - '111222211100'
+          - '111111111000'
+          - '111111110000'
           enemySpawns:
           - - 10
             - 8
@@ -144589,29 +144589,170 @@ rows:
             - 6
           - - 9
             - 5
+          groundOverrides:
+          - entryRef: tile.ground-grass
+            position:
+              column: 6
+              row: 2
+          - entryRef: tile.ground-grass
+            position:
+              column: 7
+              row: 2
+          - entryRef: tile.ground-grass
+            position:
+              column: 5
+              row: 3
+          - entryRef: tile.ground-grass
+            position:
+              column: 6
+              row: 3
+          - entryRef: tile.ground-grass
+            position:
+              column: 7
+              row: 3
+          - entryRef: tile.ground-grass
+            position:
+              column: 8
+              row: 3
+          - entryRef: tile.ground-grass
+            position:
+              column: 4
+              row: 4
+          - entryRef: tile.ground-grass
+            position:
+              column: 6
+              row: 4
+          - entryRef: tile.ground-grass
+            position:
+              column: 7
+              row: 4
+          - entryRef: tile.ground-grass
+            position:
+              column: 8
+              row: 4
+          - entryRef: tile.ground-grass
+            position:
+              column: 3
+              row: 5
+          - entryRef: tile.ground-grass
+            position:
+              column: 4
+              row: 5
+          - entryRef: tile.ground-grass
+            position:
+              column: 5
+              row: 5
+          - entryRef: tile.ground-grass
+            position:
+              column: 6
+              row: 5
+          - entryRef: tile.ground-grass
+            position:
+              column: 7
+              row: 5
+          - entryRef: tile.ground-grass
+            position:
+              column: 8
+              row: 5
+          - entryRef: tile.ground-grass
+            position:
+              column: 3
+              row: 6
+          - entryRef: tile.ground-grass
+            position:
+              column: 4
+              row: 6
+          - entryRef: tile.ground-grass
+            position:
+              column: 5
+              row: 6
+          - entryRef: tile.ground-grass
+            position:
+              column: 6
+              row: 6
+          - entryRef: tile.ground-grass
+            position:
+              column: 7
+              row: 6
+          - entryRef: tile.ground-grass
+            position:
+              column: 8
+              row: 6
+          - entryRef: tile.ground-grass
+            position:
+              column: 3
+              row: 7
+          - entryRef: tile.ground-grass
+            position:
+              column: 4
+              row: 7
+          - entryRef: tile.ground-grass
+            position:
+              column: 7
+              row: 7
+          - entryRef: tile.ground-grass
+            position:
+              column: 8
+              row: 7
+          - entryRef: tile.ground-grass
+            position:
+              column: 3
+              row: 8
+          - entryRef: tile.ground-grass
+            position:
+              column: 4
+              row: 8
+          - entryRef: tile.ground-grass
+            position:
+              column: 5
+              row: 8
+          - entryRef: tile.ground-grass
+            position:
+              column: 6
+              row: 8
+          - entryRef: tile.ground-grass
+            position:
+              column: 7
+              row: 8
+          - entryRef: tile.ground-grass
+            position:
+              column: 3
+              row: 9
+          - entryRef: tile.ground-grass
+            position:
+              column: 4
+              row: 9
+          - entryRef: tile.ground-grass
+            position:
+              column: 5
+              row: 9
+          - entryRef: tile.ground-grass
+            position:
+              column: 6
+              row: 9
           name: 바람 구릉 · 바람 부는 바위 구릉 1
           objects:
           - blockedCells:
             - - 5
-              - 2
+              - 4
             entryRef: billboard.billboard-field-mill-ridge-weathered-stones-4-v1
             id: wind-obstacle-1
             kind: decoration
             position:
               column: 5
-              row: 2
+              row: 4
             role: obstacle
           - blockedCells:
-            - - 8
-              - 9
-            - - 9
-              - 9
+            - - 5
+              - 7
+            - - 6
+              - 7
             entryRef: billboard.billboard-mill-ridge-weathered-rock-v1
             id: wind-obstacle-2
             kind: decoration
             position:
-              column: 8
-              row: 9
+              column: 5
+              row: 7
             role: obstacle
           - entryRef: billboard.billboard-wind-hills-windswept-grass-v1
             id: wind-scenery-1
@@ -144637,19 +144778,49 @@ rows:
             position:
               column: 2
               row: 10
+          - entryRef: billboard.billboard-town-saltford-wind-bent-sedge-v1
+            id: wind-margin-0
+            kind: decoration
+            position:
+              column: 3
+              row: 3
+          - entryRef: billboard.billboard-wind-hills-windswept-grass-v1
+            id: wind-margin-1
+            kind: decoration
+            position:
+              column: 4
+              row: 3
+          - entryRef: billboard.billboard-seed-grass-v1
+            id: wind-margin-2
+            kind: decoration
+            position:
+              column: 7
+              row: 7
+          - entryRef: billboard.billboard-town-saltford-wind-bent-sedge-v1
+            id: wind-margin-3
+            kind: decoration
+            position:
+              column: 8
+              row: 7
+          - entryRef: billboard.billboard-seed-grass-variant-2-v1
+            id: wind-margin-4
+            kind: decoration
+            position:
+              column: 5
+              row: 8
           obstacleLayout: explicit
           rows: 12
           terrain:
           - AAAAAAAAAAAA
           - AAAAAAAAAAAA
+          - AAAAAAAAAAAA
+          - AAAAAAAAAAAA
           - AAAAAbAAAAAA
           - AAAAAAAAAAAA
           - AAAAAAAAAAAA
+          - AAAAAbbAAAAA
           - AAAAAAAAAAAA
           - AAAAAAAAAAAA
-          - AAAAAAAAAAAA
-          - AAAAAAAAAAAA
-          - AAAAAAAAbbAA
           - AAAAAAAAAAAA
           - AAAAAAAAAAAA
           terrainMovementVersion: 2
@@ -144688,18 +144859,18 @@ rows:
           columns: 12
           description: 바람에 눕는 풀이 자라는 열린 구릉이다.
           elevations:
-          - '000011100000'
-          - '001111111000'
-          - '011112111100'
-          - '011222221100'
-          - '011222221100'
-          - '112222222110'
-          - '112222222110'
-          - '112222222110'
-          - '112222222110'
-          - '112222222110'
-          - '011222221100'
-          - '011222221100'
+          - '111000000000'
+          - '111110000000'
+          - '111111000000'
+          - '112111100000'
+          - '122221110000'
+          - '122222111000'
+          - '122222211100'
+          - '122222221100'
+          - '112222221110'
+          - '111222221110'
+          - '011122221110'
+          - '001111211110'
           enemySpawns:
           - - 10
             - 8
@@ -144717,6 +144888,163 @@ rows:
             - 6
           - - 9
             - 5
+          groundOverrides:
+          - entryRef: tile.ground-grass
+            position:
+              column: 2
+              row: 3
+          - entryRef: tile.ground-grass
+            position:
+              column: 1
+              row: 4
+          - entryRef: tile.ground-grass
+            position:
+              column: 2
+              row: 4
+          - entryRef: tile.ground-grass
+            position:
+              column: 3
+              row: 4
+          - entryRef: tile.ground-grass
+            position:
+              column: 4
+              row: 4
+          - entryRef: tile.ground-grass
+            position:
+              column: 1
+              row: 5
+          - entryRef: tile.ground-grass
+            position:
+              column: 2
+              row: 5
+          - entryRef: tile.ground-grass
+            position:
+              column: 3
+              row: 5
+          - entryRef: tile.ground-grass
+            position:
+              column: 4
+              row: 5
+          - entryRef: tile.ground-grass
+            position:
+              column: 5
+              row: 5
+          - entryRef: tile.ground-grass
+            position:
+              column: 1
+              row: 6
+          - entryRef: tile.ground-grass
+            position:
+              column: 2
+              row: 6
+          - entryRef: tile.ground-grass
+            position:
+              column: 3
+              row: 6
+          - entryRef: tile.ground-grass
+            position:
+              column: 4
+              row: 6
+          - entryRef: tile.ground-grass
+            position:
+              column: 5
+              row: 6
+          - entryRef: tile.ground-grass
+            position:
+              column: 6
+              row: 6
+          - entryRef: tile.ground-grass
+            position:
+              column: 1
+              row: 7
+          - entryRef: tile.ground-grass
+            position:
+              column: 2
+              row: 7
+          - entryRef: tile.ground-grass
+            position:
+              column: 3
+              row: 7
+          - entryRef: tile.ground-grass
+            position:
+              column: 4
+              row: 7
+          - entryRef: tile.ground-grass
+            position:
+              column: 5
+              row: 7
+          - entryRef: tile.ground-grass
+            position:
+              column: 6
+              row: 7
+          - entryRef: tile.ground-grass
+            position:
+              column: 7
+              row: 7
+          - entryRef: tile.ground-grass
+            position:
+              column: 2
+              row: 8
+          - entryRef: tile.ground-grass
+            position:
+              column: 3
+              row: 8
+          - entryRef: tile.ground-grass
+            position:
+              column: 4
+              row: 8
+          - entryRef: tile.ground-grass
+            position:
+              column: 5
+              row: 8
+          - entryRef: tile.ground-grass
+            position:
+              column: 6
+              row: 8
+          - entryRef: tile.ground-grass
+            position:
+              column: 7
+              row: 8
+          - entryRef: tile.ground-grass
+            position:
+              column: 3
+              row: 9
+          - entryRef: tile.ground-grass
+            position:
+              column: 4
+              row: 9
+          - entryRef: tile.ground-grass
+            position:
+              column: 5
+              row: 9
+          - entryRef: tile.ground-grass
+            position:
+              column: 6
+              row: 9
+          - entryRef: tile.ground-grass
+            position:
+              column: 7
+              row: 9
+          - entryRef: tile.ground-grass
+            position:
+              column: 4
+              row: 10
+          - entryRef: tile.ground-grass
+            position:
+              column: 5
+              row: 10
+          - entryRef: tile.ground-grass
+            position:
+              column: 6
+              row: 10
+          - entryRef: tile.ground-grass
+            position:
+              column: 7
+              row: 10
+          - entryRef: tile.ground-grass
+            position:
+              column: 6
+              row: 11
           name: 바람 구릉 · 열린 바람 구릉 2
           objects:
           - entryRef: billboard.billboard-wind-hills-windswept-grass-v1
@@ -144755,6 +145083,42 @@ rows:
             position:
               column: 10
               row: 11
+          - entryRef: billboard.billboard-wind-hills-windswept-grass-v1
+            id: wind-margin-0
+            kind: decoration
+            position:
+              column: 3
+              row: 2
+          - entryRef: billboard.billboard-town-saltford-wind-bent-sedge-v1
+            id: wind-margin-1
+            kind: decoration
+            position:
+              column: 4
+              row: 3
+          - entryRef: billboard.billboard-seed-grass-v1
+            id: wind-margin-2
+            kind: decoration
+            position:
+              column: 5
+              row: 3
+          - entryRef: billboard.billboard-town-saltford-wind-bent-sedge-v1
+            id: wind-margin-3
+            kind: decoration
+            position:
+              column: 6
+              row: 8
+          - entryRef: billboard.billboard-wind-hills-windswept-grass-v1
+            id: wind-margin-4
+            kind: decoration
+            position:
+              column: 7
+              row: 8
+          - entryRef: billboard.billboard-seed-grass-variant-2-v1
+            id: wind-margin-5
+            kind: decoration
+            position:
+              column: 8
+              row: 9
           obstacleLayout: explicit
           rows: 12
           terrain:
@@ -144805,17 +145169,17 @@ rows:
           columns: 12
           description: 구릉길 곁의 바위와 바람에 눕는 풀을 지난다.
           elevations:
-          - '222110000011'
-          - '222211000011'
-          - '222211000001'
-          - '222211000001'
-          - '222211000001'
+          - '111111100000'
+          - '222211100000'
+          - '222211100000'
+          - '222211100000'
+          - '222211100000'
           - '222211000000'
-          - '222110000000'
-          - '222110000000'
-          - '211110000000'
+          - '222111000000'
+          - '221110000000'
           - '111100000000'
-          - '110000000000'
+          - '111000000000'
+          - '100000000000'
           - '000000000000'
           enemySpawns:
           - - 10
@@ -144834,17 +145198,118 @@ rows:
             - 6
           - - 9
             - 5
+          groundOverrides:
+          - entryRef: tile.ground-grass
+            position:
+              column: 0
+              row: 1
+          - entryRef: tile.ground-grass
+            position:
+              column: 1
+              row: 1
+          - entryRef: tile.ground-grass
+            position:
+              column: 2
+              row: 1
+          - entryRef: tile.ground-grass
+            position:
+              column: 3
+              row: 1
+          - entryRef: tile.ground-grass
+            position:
+              column: 0
+              row: 2
+          - entryRef: tile.ground-grass
+            position:
+              column: 1
+              row: 2
+          - entryRef: tile.ground-grass
+            position:
+              column: 2
+              row: 2
+          - entryRef: tile.ground-grass
+            position:
+              column: 3
+              row: 2
+          - entryRef: tile.ground-grass
+            position:
+              column: 0
+              row: 3
+          - entryRef: tile.ground-grass
+            position:
+              column: 1
+              row: 3
+          - entryRef: tile.ground-grass
+            position:
+              column: 2
+              row: 3
+          - entryRef: tile.ground-grass
+            position:
+              column: 3
+              row: 3
+          - entryRef: tile.ground-grass
+            position:
+              column: 0
+              row: 4
+          - entryRef: tile.ground-grass
+            position:
+              column: 1
+              row: 4
+          - entryRef: tile.ground-grass
+            position:
+              column: 2
+              row: 4
+          - entryRef: tile.ground-grass
+            position:
+              column: 3
+              row: 4
+          - entryRef: tile.ground-grass
+            position:
+              column: 0
+              row: 5
+          - entryRef: tile.ground-grass
+            position:
+              column: 1
+              row: 5
+          - entryRef: tile.ground-grass
+            position:
+              column: 2
+              row: 5
+          - entryRef: tile.ground-grass
+            position:
+              column: 3
+              row: 5
+          - entryRef: tile.ground-grass
+            position:
+              column: 0
+              row: 6
+          - entryRef: tile.ground-grass
+            position:
+              column: 1
+              row: 6
+          - entryRef: tile.ground-grass
+            position:
+              column: 2
+              row: 6
+          - entryRef: tile.ground-grass
+            position:
+              column: 0
+              row: 7
+          - entryRef: tile.ground-grass
+            position:
+              column: 1
+              row: 7
           name: 바람 구릉 · 바위 곁 구릉길 3
           objects:
           - blockedCells:
             - - 5
-              - 2
+              - 5
             entryRef: billboard.billboard-field-mill-ridge-weathered-stones-4-v1
             id: wind-obstacle-1
             kind: decoration
             position:
               column: 5
-              row: 2
+              row: 5
             role: obstacle
           - entryRef: billboard.billboard-seed-grass-v1
             id: wind-scenery-1
@@ -144863,7 +145328,7 @@ rows:
             kind: decoration
             position:
               column: 11
-              row: 8
+              row: 3
           - entryRef: billboard.billboard-town-saltford-wind-bent-sedge-v1
             id: wind-scenery-4
             kind: decoration
@@ -144876,15 +145341,45 @@ rows:
             position:
               column: 8
               row: 10
+          - entryRef: billboard.billboard-seed-grass-variant-2-v1
+            id: wind-margin-0
+            kind: decoration
+            position:
+              column: 4
+              row: 4
+          - entryRef: billboard.billboard-town-saltford-wind-bent-sedge-v1
+            id: wind-margin-1
+            kind: decoration
+            position:
+              column: 4
+              row: 5
+          - entryRef: billboard.billboard-wind-hills-windswept-grass-v1
+            id: wind-margin-2
+            kind: decoration
+            position:
+              column: 6
+              row: 7
+          - entryRef: billboard.billboard-town-saltford-wind-bent-sedge-v1
+            id: wind-margin-3
+            kind: decoration
+            position:
+              column: 6
+              row: 8
+          - entryRef: billboard.billboard-seed-grass-v1
+            id: wind-margin-4
+            kind: decoration
+            position:
+              column: 9
+              row: 3
           obstacleLayout: explicit
           rows: 12
           terrain:
           - AAAAAAHAAAAA
           - AAAAAAHAAAAA
-          - AAAAAbHAAAAA
+          - AAAAAAHAAAAA
           - AAAAAAHHHAAA
           - AAAAAAAAHAAA
-          - AAAAAAAAHAAA
+          - AAAAAbAAHAAA
           - AAAAAAAAHAAA
           - AAAAAAAAHAAA
           - AAAAAAAAHAAA
@@ -144928,18 +145423,18 @@ rows:
           columns: 12
           description: 넓은 구릉길 가장자리에서 풀이 바람에 눕는다.
           elevations:
-          - '000000000001'
-          - '000000000011'
-          - '000000000011'
-          - '000000000011'
-          - '000000000112'
-          - '000000000112'
-          - '000000000112'
-          - '000000000112'
-          - '000000000112'
-          - '000000000011'
-          - '000000000011'
-          - '000000000011'
+          - '000000000000'
+          - '000000000000'
+          - '000000001111'
+          - '000000011111'
+          - '000000011111'
+          - '000000011222'
+          - '000000011222'
+          - '000000011222'
+          - '000000011122'
+          - '000000001122'
+          - '000000001111'
+          - '000000000111'
           enemySpawns:
           - - 10
             - 8
@@ -144957,6 +145452,59 @@ rows:
             - 6
           - - 9
             - 5
+          groundOverrides:
+          - entryRef: tile.ground-grass
+            position:
+              column: 9
+              row: 5
+          - entryRef: tile.ground-grass
+            position:
+              column: 10
+              row: 5
+          - entryRef: tile.ground-grass
+            position:
+              column: 11
+              row: 5
+          - entryRef: tile.ground-grass
+            position:
+              column: 9
+              row: 6
+          - entryRef: tile.ground-grass
+            position:
+              column: 10
+              row: 6
+          - entryRef: tile.ground-grass
+            position:
+              column: 11
+              row: 6
+          - entryRef: tile.ground-grass
+            position:
+              column: 9
+              row: 7
+          - entryRef: tile.ground-grass
+            position:
+              column: 10
+              row: 7
+          - entryRef: tile.ground-grass
+            position:
+              column: 11
+              row: 7
+          - entryRef: tile.ground-grass
+            position:
+              column: 10
+              row: 8
+          - entryRef: tile.ground-grass
+            position:
+              column: 11
+              row: 8
+          - entryRef: tile.ground-grass
+            position:
+              column: 10
+              row: 9
+          - entryRef: tile.ground-grass
+            position:
+              column: 11
+              row: 9
           name: 바람 구릉 · 열린 바람길 4
           objects:
           - entryRef: billboard.billboard-town-saltford-wind-bent-sedge-v1
@@ -144995,6 +145543,42 @@ rows:
             position:
               column: 10
               row: 11
+          - entryRef: billboard.billboard-town-saltford-wind-bent-sedge-v1
+            id: wind-margin-0
+            kind: decoration
+            position:
+              column: 3
+              row: 3
+          - entryRef: billboard.billboard-wind-hills-windswept-grass-v1
+            id: wind-margin-1
+            kind: decoration
+            position:
+              column: 4
+              row: 3
+          - entryRef: billboard.billboard-seed-grass-variant-3-v1
+            id: wind-margin-2
+            kind: decoration
+            position:
+              column: 5
+              row: 4
+          - entryRef: billboard.billboard-town-saltford-wind-bent-sedge-v1
+            id: wind-margin-3
+            kind: decoration
+            position:
+              column: 7
+              row: 7
+          - entryRef: billboard.billboard-wind-hills-windswept-grass-v1
+            id: wind-margin-4
+            kind: decoration
+            position:
+              column: 8
+              row: 8
+          - entryRef: billboard.billboard-seed-grass-variant-2-v1
+            id: wind-margin-5
+            kind: decoration
+            position:
+              column: 8
+              row: 9
           obstacleLayout: explicit
           rows: 12
           terrain:

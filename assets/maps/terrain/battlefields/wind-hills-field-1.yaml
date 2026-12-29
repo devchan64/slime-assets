@@ -19,18 +19,18 @@ data:
   columns: 12
   description: 바람에 눕는 풀과 바위가 있는 구릉이다.
   elevations:
-  - '000001110000'
-  - '000111111100'
-  - '001111211110'
-  - '001122222110'
-  - '001122222110'
-  - '011222222211'
-  - '011222222211'
-  - '011222222211'
-  - '011222222211'
-  - '011222222211'
-  - '001122222110'
-  - '001122222110'
+  - '000001111110'
+  - '000111111111'
+  - '001111221111'
+  - '001112222111'
+  - '011122222111'
+  - '011222222111'
+  - '111222222111'
+  - '111222222110'
+  - '111222221110'
+  - '111222211100'
+  - '111111111000'
+  - '111111110000'
   enemySpawns:
   - - 10
     - 8
@@ -48,28 +48,169 @@ data:
     - 6
   - - 9
     - 5
+  groundOverrides:
+  - position:
+      column: 6
+      row: 2
+    textureKey: grass
+  - position:
+      column: 7
+      row: 2
+    textureKey: grass
+  - position:
+      column: 5
+      row: 3
+    textureKey: grass
+  - position:
+      column: 6
+      row: 3
+    textureKey: grass
+  - position:
+      column: 7
+      row: 3
+    textureKey: grass
+  - position:
+      column: 8
+      row: 3
+    textureKey: grass
+  - position:
+      column: 4
+      row: 4
+    textureKey: grass
+  - position:
+      column: 6
+      row: 4
+    textureKey: grass
+  - position:
+      column: 7
+      row: 4
+    textureKey: grass
+  - position:
+      column: 8
+      row: 4
+    textureKey: grass
+  - position:
+      column: 3
+      row: 5
+    textureKey: grass
+  - position:
+      column: 4
+      row: 5
+    textureKey: grass
+  - position:
+      column: 5
+      row: 5
+    textureKey: grass
+  - position:
+      column: 6
+      row: 5
+    textureKey: grass
+  - position:
+      column: 7
+      row: 5
+    textureKey: grass
+  - position:
+      column: 8
+      row: 5
+    textureKey: grass
+  - position:
+      column: 3
+      row: 6
+    textureKey: grass
+  - position:
+      column: 4
+      row: 6
+    textureKey: grass
+  - position:
+      column: 5
+      row: 6
+    textureKey: grass
+  - position:
+      column: 6
+      row: 6
+    textureKey: grass
+  - position:
+      column: 7
+      row: 6
+    textureKey: grass
+  - position:
+      column: 8
+      row: 6
+    textureKey: grass
+  - position:
+      column: 3
+      row: 7
+    textureKey: grass
+  - position:
+      column: 4
+      row: 7
+    textureKey: grass
+  - position:
+      column: 7
+      row: 7
+    textureKey: grass
+  - position:
+      column: 8
+      row: 7
+    textureKey: grass
+  - position:
+      column: 3
+      row: 8
+    textureKey: grass
+  - position:
+      column: 4
+      row: 8
+    textureKey: grass
+  - position:
+      column: 5
+      row: 8
+    textureKey: grass
+  - position:
+      column: 6
+      row: 8
+    textureKey: grass
+  - position:
+      column: 7
+      row: 8
+    textureKey: grass
+  - position:
+      column: 3
+      row: 9
+    textureKey: grass
+  - position:
+      column: 4
+      row: 9
+    textureKey: grass
+  - position:
+      column: 5
+      row: 9
+    textureKey: grass
+  - position:
+      column: 6
+      row: 9
+    textureKey: grass
   name: 바람 구릉 · 바람 부는 바위 구릉 1
   objects:
   - blockedCells:
     - - 5
-      - 2
+      - 4
     id: wind-obstacle-1
     kind: decoration
     position:
       column: 5
-      row: 2
+      row: 4
     role: obstacle
     textureKey: field-mill-ridge-weathered-stones-4-v1
   - blockedCells:
-    - - 8
-      - 9
-    - - 9
-      - 9
+    - - 5
+      - 7
+    - - 6
+      - 7
     id: wind-obstacle-2
     kind: decoration
     position:
-      column: 8
-      row: 9
+      column: 5
+      row: 7
     role: obstacle
     textureKey: mill-ridge-weathered-rock-v1
   - id: wind-scenery-1
@@ -96,19 +237,49 @@ data:
       column: 2
       row: 10
     textureKey: seed-grass-v1
+  - id: wind-margin-0
+    kind: decoration
+    position:
+      column: 3
+      row: 3
+    textureKey: town-saltford-wind-bent-sedge-v1
+  - id: wind-margin-1
+    kind: decoration
+    position:
+      column: 4
+      row: 3
+    textureKey: wind-hills-windswept-grass-v1
+  - id: wind-margin-2
+    kind: decoration
+    position:
+      column: 7
+      row: 7
+    textureKey: seed-grass-v1
+  - id: wind-margin-3
+    kind: decoration
+    position:
+      column: 8
+      row: 7
+    textureKey: town-saltford-wind-bent-sedge-v1
+  - id: wind-margin-4
+    kind: decoration
+    position:
+      column: 5
+      row: 8
+    textureKey: seed-grass-variant-2-v1
   obstacleLayout: explicit
   rows: 12
   terrain:
   - AAAAAAAAAAAA
   - AAAAAAAAAAAA
+  - AAAAAAAAAAAA
+  - AAAAAAAAAAAA
   - AAAAAbAAAAAA
   - AAAAAAAAAAAA
   - AAAAAAAAAAAA
+  - AAAAAbbAAAAA
   - AAAAAAAAAAAA
   - AAAAAAAAAAAA
-  - AAAAAAAAAAAA
-  - AAAAAAAAAAAA
-  - AAAAAAAAbbAA
   - AAAAAAAAAAAA
   - AAAAAAAAAAAA
   terrainMovementVersion: 2

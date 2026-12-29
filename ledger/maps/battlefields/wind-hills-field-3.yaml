@@ -20,17 +20,17 @@ terrain/battlefields/wind-hills-field-3.yaml:
     columns: 12
     description: 구릉길 곁의 바위와 바람에 눕는 풀을 지난다.
     elevations:
-    - '222110000011'
-    - '222211000011'
-    - '222211000001'
-    - '222211000001'
-    - '222211000001'
+    - '111111100000'
+    - '222211100000'
+    - '222211100000'
+    - '222211100000'
+    - '222211100000'
     - '222211000000'
-    - '222110000000'
-    - '222110000000'
-    - '211110000000'
+    - '222111000000'
+    - '221110000000'
     - '111100000000'
-    - '110000000000'
+    - '111000000000'
+    - '100000000000'
     - '000000000000'
     enemySpawns:
     - - 10
@@ -49,16 +49,117 @@ terrain/battlefields/wind-hills-field-3.yaml:
       - 6
     - - 9
       - 5
+    groundOverrides:
+    - position:
+        column: 0
+        row: 1
+      textureKey: grass
+    - position:
+        column: 1
+        row: 1
+      textureKey: grass
+    - position:
+        column: 2
+        row: 1
+      textureKey: grass
+    - position:
+        column: 3
+        row: 1
+      textureKey: grass
+    - position:
+        column: 0
+        row: 2
+      textureKey: grass
+    - position:
+        column: 1
+        row: 2
+      textureKey: grass
+    - position:
+        column: 2
+        row: 2
+      textureKey: grass
+    - position:
+        column: 3
+        row: 2
+      textureKey: grass
+    - position:
+        column: 0
+        row: 3
+      textureKey: grass
+    - position:
+        column: 1
+        row: 3
+      textureKey: grass
+    - position:
+        column: 2
+        row: 3
+      textureKey: grass
+    - position:
+        column: 3
+        row: 3
+      textureKey: grass
+    - position:
+        column: 0
+        row: 4
+      textureKey: grass
+    - position:
+        column: 1
+        row: 4
+      textureKey: grass
+    - position:
+        column: 2
+        row: 4
+      textureKey: grass
+    - position:
+        column: 3
+        row: 4
+      textureKey: grass
+    - position:
+        column: 0
+        row: 5
+      textureKey: grass
+    - position:
+        column: 1
+        row: 5
+      textureKey: grass
+    - position:
+        column: 2
+        row: 5
+      textureKey: grass
+    - position:
+        column: 3
+        row: 5
+      textureKey: grass
+    - position:
+        column: 0
+        row: 6
+      textureKey: grass
+    - position:
+        column: 1
+        row: 6
+      textureKey: grass
+    - position:
+        column: 2
+        row: 6
+      textureKey: grass
+    - position:
+        column: 0
+        row: 7
+      textureKey: grass
+    - position:
+        column: 1
+        row: 7
+      textureKey: grass
     name: 바람 구릉 · 바위 곁 구릉길 3
     objects:
     - blockedCells:
       - - 5
-        - 2
+        - 5
       id: wind-obstacle-1
       kind: decoration
       position:
         column: 5
-        row: 2
+        row: 5
       role: obstacle
       textureKey: field-mill-ridge-weathered-stones-4-v1
     - id: wind-scenery-1
@@ -77,7 +178,7 @@ terrain/battlefields/wind-hills-field-3.yaml:
       kind: decoration
       position:
         column: 11
-        row: 8
+        row: 3
       textureKey: seed-grass-variant-3-v1
     - id: wind-scenery-4
       kind: decoration
@@ -91,15 +192,45 @@ terrain/battlefields/wind-hills-field-3.yaml:
         column: 8
         row: 10
       textureKey: seed-grass-variant-2-v1
+    - id: wind-margin-0
+      kind: decoration
+      position:
+        column: 4
+        row: 4
+      textureKey: seed-grass-variant-2-v1
+    - id: wind-margin-1
+      kind: decoration
+      position:
+        column: 4
+        row: 5
+      textureKey: town-saltford-wind-bent-sedge-v1
+    - id: wind-margin-2
+      kind: decoration
+      position:
+        column: 6
+        row: 7
+      textureKey: wind-hills-windswept-grass-v1
+    - id: wind-margin-3
+      kind: decoration
+      position:
+        column: 6
+        row: 8
+      textureKey: town-saltford-wind-bent-sedge-v1
+    - id: wind-margin-4
+      kind: decoration
+      position:
+        column: 9
+        row: 3
+      textureKey: seed-grass-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
     - AAAAAAHAAAAA
     - AAAAAAHAAAAA
-    - AAAAAbHAAAAA
+    - AAAAAAHAAAAA
     - AAAAAAHHHAAA
     - AAAAAAAAHAAA
-    - AAAAAAAAHAAA
+    - AAAAAbAAHAAA
     - AAAAAAAAHAAA
     - AAAAAAAAHAAA
     - AAAAAAAAHAAA
@@ -108,11 +239,11 @@ terrain/battlefields/wind-hills-field-3.yaml:
     - AAAAAAAAHAAA
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.wind-hills-field-3
-  revision: 7
+  revision: 8
 registrations:
 - managementId: config.terrain.battlefields.wind-hills-field-3
   path: assets/maps/terrain/battlefields/wind-hills-field-3.yaml
-  sha256: 7cf7bb5285bc868a343fb90a53f1f93c337edc72e17f5b9f843873163e506f51
+  sha256: c2d4bba77530baf7d1dc8afa376ef5f2480a5bebbeded8faa690e43c4171e716
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/wind-hills-field-3.yaml

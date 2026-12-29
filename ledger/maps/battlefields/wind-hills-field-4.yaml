@@ -20,18 +20,18 @@ terrain/battlefields/wind-hills-field-4.yaml:
     columns: 12
     description: 넓은 구릉길 가장자리에서 풀이 바람에 눕는다.
     elevations:
-    - '000000000001'
-    - '000000000011'
-    - '000000000011'
-    - '000000000011'
-    - '000000000112'
-    - '000000000112'
-    - '000000000112'
-    - '000000000112'
-    - '000000000112'
-    - '000000000011'
-    - '000000000011'
-    - '000000000011'
+    - '000000000000'
+    - '000000000000'
+    - '000000001111'
+    - '000000011111'
+    - '000000011111'
+    - '000000011222'
+    - '000000011222'
+    - '000000011222'
+    - '000000011122'
+    - '000000001122'
+    - '000000001111'
+    - '000000000111'
     enemySpawns:
     - - 10
       - 8
@@ -49,6 +49,59 @@ terrain/battlefields/wind-hills-field-4.yaml:
       - 6
     - - 9
       - 5
+    groundOverrides:
+    - position:
+        column: 9
+        row: 5
+      textureKey: grass
+    - position:
+        column: 10
+        row: 5
+      textureKey: grass
+    - position:
+        column: 11
+        row: 5
+      textureKey: grass
+    - position:
+        column: 9
+        row: 6
+      textureKey: grass
+    - position:
+        column: 10
+        row: 6
+      textureKey: grass
+    - position:
+        column: 11
+        row: 6
+      textureKey: grass
+    - position:
+        column: 9
+        row: 7
+      textureKey: grass
+    - position:
+        column: 10
+        row: 7
+      textureKey: grass
+    - position:
+        column: 11
+        row: 7
+      textureKey: grass
+    - position:
+        column: 10
+        row: 8
+      textureKey: grass
+    - position:
+        column: 11
+        row: 8
+      textureKey: grass
+    - position:
+        column: 10
+        row: 9
+      textureKey: grass
+    - position:
+        column: 11
+        row: 9
+      textureKey: grass
     name: 바람 구릉 · 열린 바람길 4
     objects:
     - id: wind-scenery-1
@@ -87,6 +140,42 @@ terrain/battlefields/wind-hills-field-4.yaml:
         column: 10
         row: 11
       textureKey: town-saltford-wind-bent-sedge-v1
+    - id: wind-margin-0
+      kind: decoration
+      position:
+        column: 3
+        row: 3
+      textureKey: town-saltford-wind-bent-sedge-v1
+    - id: wind-margin-1
+      kind: decoration
+      position:
+        column: 4
+        row: 3
+      textureKey: wind-hills-windswept-grass-v1
+    - id: wind-margin-2
+      kind: decoration
+      position:
+        column: 5
+        row: 4
+      textureKey: seed-grass-variant-3-v1
+    - id: wind-margin-3
+      kind: decoration
+      position:
+        column: 7
+        row: 7
+      textureKey: town-saltford-wind-bent-sedge-v1
+    - id: wind-margin-4
+      kind: decoration
+      position:
+        column: 8
+        row: 8
+      textureKey: wind-hills-windswept-grass-v1
+    - id: wind-margin-5
+      kind: decoration
+      position:
+        column: 8
+        row: 9
+      textureKey: seed-grass-variant-2-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
@@ -104,11 +193,11 @@ terrain/battlefields/wind-hills-field-4.yaml:
     - AAAAAAHAAAAA
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.wind-hills-field-4
-  revision: 7
+  revision: 8
 registrations:
 - managementId: config.terrain.battlefields.wind-hills-field-4
   path: assets/maps/terrain/battlefields/wind-hills-field-4.yaml
-  sha256: 6fae4839c60bc95169d4af62de0c383828886b2803195a7ddf293f8a270822e1
+  sha256: cf8d004700b8ae8d19435815f2eab82b00489797662d39fe2bf7858c1875f5fb
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/wind-hills-field-4.yaml
