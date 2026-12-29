@@ -15,8 +15,22 @@ image_versions:
       - 640
       - 256
       - /registered-assets/assets/sprites/monsters/registered/salt-penguin/attack-main/sheet.png
+    - - sprite.monster.salt-penguin.attack.main.image
+      - main-edit-2026-12-30_00-15-13-a03c8fc5
+      - assets/sprites/monsters/registered/salt-penguin/attack-main/sheet.png
+      - 53f4044597a2a180222642d9bf8d4f1383d0ca82d65fb8b9b8cb458a603c8357
+      - 640
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/salt-penguin/attack-main/sheet.png
     - - sprite.monster.salt-penguin.hurt.main.image
       - main
+      - assets/sprites/monsters/registered/salt-penguin/hurt-main/sheet.png
+      - f45ee743d826e42735edabb03527f3c498e9afa76fbe35181dce9a1e93f70cdf
+      - 640
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/salt-penguin/hurt-main/sheet.png
+    - - sprite.monster.salt-penguin.hurt.main.image
+      - main-edit-2026-12-30_00-15-13-7690ae1a
       - assets/sprites/monsters/registered/salt-penguin/hurt-main/sheet.png
       - f45ee743d826e42735edabb03527f3c498e9afa76fbe35181dce9a1e93f70cdf
       - 640
@@ -31,6 +45,13 @@ image_versions:
       - /registered-assets/assets/sprites/monsters/registered/salt-penguin/idle-main/sheet.png
     - - sprite.monster.salt-penguin.ready.main.image
       - main
+      - assets/sprites/monsters/registered/salt-penguin/ready-main/sheet.png
+      - a05ff584fde46b865ea688cfd798ca7ff5c6d81b193acebc08ba638b583d983e
+      - 800
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/salt-penguin/ready-main/sheet.png
+    - - sprite.monster.salt-penguin.ready.main.image
+      - main-edit-2026-12-30_00-15-13-bb26a132
       - assets/sprites/monsters/registered/salt-penguin/ready-main/sheet.png
       - a05ff584fde46b865ea688cfd798ca7ff5c6d81b193acebc08ba638b583d983e
       - 800
@@ -53,7 +74,7 @@ sprite_action_bindings:
       - battle
       - attack
       - monster.salt-penguin.attack
-      - main
+      - main.edit-2026-12-30_00-15-13-a03c8fc5
       - attack.down_left
       - null
       - '96'
@@ -63,7 +84,7 @@ sprite_action_bindings:
       - battle
       - hurt
       - monster.salt-penguin.hurt
-      - main
+      - main.edit-2026-12-30_00-15-13-7690ae1a
       - hurt.down_left
       - null
       - '96'
@@ -73,7 +94,7 @@ sprite_action_bindings:
       - battle
       - ready
       - monster.salt-penguin.ready
-      - main
+      - main.edit-2026-12-30_00-15-13-bb26a132
       - ready.down_left
       - null
       - '96'
@@ -146,6 +167,54 @@ sprite_clip_frames:
       - 7
       - frame.7
       - 166
+    - - monster.salt-penguin.attack
+      - main.edit-2026-12-30_00-15-13-a03c8fc5
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.salt-penguin.attack
+      - main.edit-2026-12-30_00-15-13-a03c8fc5
+      - attack.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.salt-penguin.attack
+      - main.edit-2026-12-30_00-15-13-a03c8fc5
+      - attack.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.salt-penguin.attack
+      - main.edit-2026-12-30_00-15-13-a03c8fc5
+      - attack.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.salt-penguin.attack
+      - main.edit-2026-12-30_00-15-13-a03c8fc5
+      - attack.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.salt-penguin.attack
+      - main.edit-2026-12-30_00-15-13-a03c8fc5
+      - attack.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.salt-penguin.attack
+      - main.edit-2026-12-30_00-15-13-a03c8fc5
+      - attack.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.salt-penguin.attack
+      - main.edit-2026-12-30_00-15-13-a03c8fc5
+      - attack.down_left
+      - 7
+      - frame.7
+      - 166
     - - monster.salt-penguin.hurt
       - main
       - hurt.down_left
@@ -190,6 +259,54 @@ sprite_clip_frames:
       - 167
     - - monster.salt-penguin.hurt
       - main
+      - hurt.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.salt-penguin.hurt
+      - main.edit-2026-12-30_00-15-13-7690ae1a
+      - hurt.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.salt-penguin.hurt
+      - main.edit-2026-12-30_00-15-13-7690ae1a
+      - hurt.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.salt-penguin.hurt
+      - main.edit-2026-12-30_00-15-13-7690ae1a
+      - hurt.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.salt-penguin.hurt
+      - main.edit-2026-12-30_00-15-13-7690ae1a
+      - hurt.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.salt-penguin.hurt
+      - main.edit-2026-12-30_00-15-13-7690ae1a
+      - hurt.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.salt-penguin.hurt
+      - main.edit-2026-12-30_00-15-13-7690ae1a
+      - hurt.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.salt-penguin.hurt
+      - main.edit-2026-12-30_00-15-13-7690ae1a
+      - hurt.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.salt-penguin.hurt
+      - main.edit-2026-12-30_00-15-13-7690ae1a
       - hurt.down_left
       - 7
       - frame.7
@@ -284,6 +401,66 @@ sprite_clip_frames:
       - 9
       - frame.9
       - 167
+    - - monster.salt-penguin.ready
+      - main.edit-2026-12-30_00-15-13-bb26a132
+      - ready.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.salt-penguin.ready
+      - main.edit-2026-12-30_00-15-13-bb26a132
+      - ready.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.salt-penguin.ready
+      - main.edit-2026-12-30_00-15-13-bb26a132
+      - ready.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.salt-penguin.ready
+      - main.edit-2026-12-30_00-15-13-bb26a132
+      - ready.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.salt-penguin.ready
+      - main.edit-2026-12-30_00-15-13-bb26a132
+      - ready.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.salt-penguin.ready
+      - main.edit-2026-12-30_00-15-13-bb26a132
+      - ready.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.salt-penguin.ready
+      - main.edit-2026-12-30_00-15-13-bb26a132
+      - ready.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.salt-penguin.ready
+      - main.edit-2026-12-30_00-15-13-bb26a132
+      - ready.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.salt-penguin.ready
+      - main.edit-2026-12-30_00-15-13-bb26a132
+      - ready.down_left
+      - 8
+      - frame.8
+      - 167
+    - - monster.salt-penguin.ready
+      - main.edit-2026-12-30_00-15-13-bb26a132
+      - ready.down_left
+      - 9
+      - frame.9
+      - 167
 sprite_clips:
   columns:
     - animation_id
@@ -303,8 +480,24 @@ sprite_clips:
       - down_left
       - false
       - null
+    - - monster.salt-penguin.attack
+      - main.edit-2026-12-30_00-15-13-a03c8fc5
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
     - - monster.salt-penguin.hurt
       - main
+      - hurt.down_left
+      - 0
+      - hurt
+      - down_left
+      - false
+      - null
+    - - monster.salt-penguin.hurt
+      - main.edit-2026-12-30_00-15-13-7690ae1a
       - hurt.down_left
       - 0
       - hurt
@@ -321,6 +514,14 @@ sprite_clips:
       - null
     - - monster.salt-penguin.ready
       - main
+      - ready.down_left
+      - 0
+      - ready
+      - down_left
+      - true
+      - null
+    - - monster.salt-penguin.ready
+      - main.edit-2026-12-30_00-15-13-bb26a132
       - ready.down_left
       - 0
       - ready
@@ -420,6 +621,86 @@ sprite_frames:
       - 128
       - '82'
       - '126'
+    - - monster.salt-penguin.attack
+      - main.edit-2026-12-30_00-15-13-a03c8fc5
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 160
+      - 128
+      - '82'
+      - '126'
+    - - monster.salt-penguin.attack
+      - main.edit-2026-12-30_00-15-13-a03c8fc5
+      - frame.1
+      - 1
+      - 160
+      - 0
+      - 160
+      - 128
+      - '82'
+      - '126'
+    - - monster.salt-penguin.attack
+      - main.edit-2026-12-30_00-15-13-a03c8fc5
+      - frame.2
+      - 2
+      - 320
+      - 0
+      - 160
+      - 128
+      - '82'
+      - '126'
+    - - monster.salt-penguin.attack
+      - main.edit-2026-12-30_00-15-13-a03c8fc5
+      - frame.3
+      - 3
+      - 480
+      - 0
+      - 160
+      - 128
+      - '82'
+      - '126'
+    - - monster.salt-penguin.attack
+      - main.edit-2026-12-30_00-15-13-a03c8fc5
+      - frame.4
+      - 4
+      - 0
+      - 128
+      - 160
+      - 128
+      - '82'
+      - '126'
+    - - monster.salt-penguin.attack
+      - main.edit-2026-12-30_00-15-13-a03c8fc5
+      - frame.5
+      - 5
+      - 160
+      - 128
+      - 160
+      - 128
+      - '82'
+      - '126'
+    - - monster.salt-penguin.attack
+      - main.edit-2026-12-30_00-15-13-a03c8fc5
+      - frame.6
+      - 6
+      - 320
+      - 128
+      - 160
+      - 128
+      - '82'
+      - '126'
+    - - monster.salt-penguin.attack
+      - main.edit-2026-12-30_00-15-13-a03c8fc5
+      - frame.7
+      - 7
+      - 480
+      - 128
+      - 160
+      - 128
+      - '82'
+      - '126'
     - - monster.salt-penguin.hurt
       - main
       - frame.0
@@ -492,6 +773,86 @@ sprite_frames:
       - '126'
     - - monster.salt-penguin.hurt
       - main
+      - frame.7
+      - 7
+      - 480
+      - 128
+      - 160
+      - 128
+      - '71'
+      - '126'
+    - - monster.salt-penguin.hurt
+      - main.edit-2026-12-30_00-15-13-7690ae1a
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 160
+      - 128
+      - '71'
+      - '126'
+    - - monster.salt-penguin.hurt
+      - main.edit-2026-12-30_00-15-13-7690ae1a
+      - frame.1
+      - 1
+      - 160
+      - 0
+      - 160
+      - 128
+      - '71'
+      - '126'
+    - - monster.salt-penguin.hurt
+      - main.edit-2026-12-30_00-15-13-7690ae1a
+      - frame.2
+      - 2
+      - 320
+      - 0
+      - 160
+      - 128
+      - '71'
+      - '126'
+    - - monster.salt-penguin.hurt
+      - main.edit-2026-12-30_00-15-13-7690ae1a
+      - frame.3
+      - 3
+      - 480
+      - 0
+      - 160
+      - 128
+      - '71'
+      - '126'
+    - - monster.salt-penguin.hurt
+      - main.edit-2026-12-30_00-15-13-7690ae1a
+      - frame.4
+      - 4
+      - 0
+      - 128
+      - 160
+      - 128
+      - '71'
+      - '126'
+    - - monster.salt-penguin.hurt
+      - main.edit-2026-12-30_00-15-13-7690ae1a
+      - frame.5
+      - 5
+      - 160
+      - 128
+      - 160
+      - 128
+      - '71'
+      - '126'
+    - - monster.salt-penguin.hurt
+      - main.edit-2026-12-30_00-15-13-7690ae1a
+      - frame.6
+      - 6
+      - 320
+      - 128
+      - 160
+      - 128
+      - '71'
+      - '126'
+    - - monster.salt-penguin.hurt
+      - main.edit-2026-12-30_00-15-13-7690ae1a
       - frame.7
       - 7
       - 480
@@ -650,6 +1011,106 @@ sprite_frames:
       - 128
       - '83'
       - '126'
+    - - monster.salt-penguin.ready
+      - main.edit-2026-12-30_00-15-13-bb26a132
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 160
+      - 128
+      - '83'
+      - '126'
+    - - monster.salt-penguin.ready
+      - main.edit-2026-12-30_00-15-13-bb26a132
+      - frame.1
+      - 1
+      - 160
+      - 0
+      - 160
+      - 128
+      - '83'
+      - '126'
+    - - monster.salt-penguin.ready
+      - main.edit-2026-12-30_00-15-13-bb26a132
+      - frame.2
+      - 2
+      - 320
+      - 0
+      - 160
+      - 128
+      - '83'
+      - '126'
+    - - monster.salt-penguin.ready
+      - main.edit-2026-12-30_00-15-13-bb26a132
+      - frame.3
+      - 3
+      - 480
+      - 0
+      - 160
+      - 128
+      - '83'
+      - '126'
+    - - monster.salt-penguin.ready
+      - main.edit-2026-12-30_00-15-13-bb26a132
+      - frame.4
+      - 4
+      - 640
+      - 0
+      - 160
+      - 128
+      - '83'
+      - '126'
+    - - monster.salt-penguin.ready
+      - main.edit-2026-12-30_00-15-13-bb26a132
+      - frame.5
+      - 5
+      - 0
+      - 128
+      - 160
+      - 128
+      - '83'
+      - '126'
+    - - monster.salt-penguin.ready
+      - main.edit-2026-12-30_00-15-13-bb26a132
+      - frame.6
+      - 6
+      - 160
+      - 128
+      - 160
+      - 128
+      - '83'
+      - '126'
+    - - monster.salt-penguin.ready
+      - main.edit-2026-12-30_00-15-13-bb26a132
+      - frame.7
+      - 7
+      - 320
+      - 128
+      - 160
+      - 128
+      - '83'
+      - '126'
+    - - monster.salt-penguin.ready
+      - main.edit-2026-12-30_00-15-13-bb26a132
+      - frame.8
+      - 8
+      - 480
+      - 128
+      - 160
+      - 128
+      - '83'
+      - '126'
+    - - monster.salt-penguin.ready
+      - main.edit-2026-12-30_00-15-13-bb26a132
+      - frame.9
+      - 9
+      - 640
+      - 128
+      - 160
+      - 128
+      - '83'
+      - '126'
 sprite_markers:
   columns:
     - animation_id
@@ -699,6 +1160,35 @@ sprite_sheet_versions:
       - b716783a90ffefbddce6e86ad2f6f1f139308a1e6bd1b9be07f92e696633ec04
       - 6
       - false
+    - - monster.salt-penguin.attack
+      - main.edit-2026-12-30_00-15-13-a03c8fc5
+      - sprite.monster.salt-penguin.attack.main.image
+      - main-edit-2026-12-30_00-15-13-a03c8fc5
+      - assets/sprites/monsters/registered/salt-penguin/attack-main/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 21.0
+        confirmedRevision: r1
+        mirroredFrames: false
+        previousRegistrations:
+        - managementId: sprite.monster.salt-penguin.attack.main.image
+          path: assets/sprites/monsters/registered/salt-penguin/attack-main/sheet.png
+          sha256: 53f4044597a2a180222642d9bf8d4f1383d0ca82d65fb8b9b8cb458a603c8357
+          source:
+            repository: palette-2026-12-28_09-30-30-5afa908c
+          version: main
+        - managementId: sprite.monster.salt-penguin.attack.main.animation
+          path: assets/sprites/monsters/registered/salt-penguin/attack-main/sheet.animation.json
+          sha256: 8d189a3f99bce84f840ee4b9169a4674572b9e5a22102957ad4ff9b09e1b6b19
+          source:
+            repository: palette-2026-12-28_09-30-30-5afa908c
+          version: main
+        sheetHistoryId: 2026-12-30_00-15-13-a03c8fc5
+        source: palette-2026-12-28_09-30-30-5afa908c
+      - 51e502809a07ac7aa476919093af083ab7cdc33e02476fc851d5aec63cffb214
+      - f7890e7d9d5934e85fefd7b528b1842150a5eb12e6ddd101cc4d50d0b977d6c0
+      - 6
+      - false
     - - monster.salt-penguin.hurt
       - main
       - sprite.monster.salt-penguin.hurt.main.image
@@ -709,6 +1199,35 @@ sprite_sheet_versions:
         source: palette-2026-12-28_09-31-00-e3a0f2e7
       - 69c94c17a66bfc05118af9fb3e262834665bed040504b7c20438a6caefca37cf
       - 32c286959d950b80917bd96754b51f4f8a0cb25b64733d1cc1e9a7e6f49cfb30
+      - 6
+      - false
+    - - monster.salt-penguin.hurt
+      - main.edit-2026-12-30_00-15-13-7690ae1a
+      - sprite.monster.salt-penguin.hurt.main.image
+      - main-edit-2026-12-30_00-15-13-7690ae1a
+      - assets/sprites/monsters/registered/salt-penguin/hurt-main/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 21.0
+        confirmedRevision: r1
+        mirroredFrames: false
+        previousRegistrations:
+        - managementId: sprite.monster.salt-penguin.hurt.main.image
+          path: assets/sprites/monsters/registered/salt-penguin/hurt-main/sheet.png
+          sha256: f45ee743d826e42735edabb03527f3c498e9afa76fbe35181dce9a1e93f70cdf
+          source:
+            repository: palette-2026-12-28_09-31-00-e3a0f2e7
+          version: main
+        - managementId: sprite.monster.salt-penguin.hurt.main.animation
+          path: assets/sprites/monsters/registered/salt-penguin/hurt-main/sheet.animation.json
+          sha256: 69c94c17a66bfc05118af9fb3e262834665bed040504b7c20438a6caefca37cf
+          source:
+            repository: palette-2026-12-28_09-31-00-e3a0f2e7
+          version: main
+        sheetHistoryId: 2026-12-30_00-15-13-7690ae1a
+        source: palette-2026-12-28_09-31-00-e3a0f2e7
+      - 234dbde6446839b0b71fd7e8bf0189ae20cd5f93393666c5b82373fc4d57fef0
+      - 73e02c02e462a7006e713f12660474bd01c3213d4f43b04818e370fda0056f96
       - 6
       - false
     - - monster.salt-penguin.idle
@@ -735,30 +1254,63 @@ sprite_sheet_versions:
       - 07d16fbce5bebf0b19a24df2289fbe4cfd694937577569838ee8f2ddf38ec9dc
       - 6
       - false
+    - - monster.salt-penguin.ready
+      - main.edit-2026-12-30_00-15-13-bb26a132
+      - sprite.monster.salt-penguin.ready.main.image
+      - main-edit-2026-12-30_00-15-13-bb26a132
+      - assets/sprites/monsters/registered/salt-penguin/ready-main/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 21.0
+        confirmedRevision: r1
+        mirroredFrames: false
+        previousRegistrations:
+        - managementId: sprite.monster.salt-penguin.ready.main.image
+          path: assets/sprites/monsters/registered/salt-penguin/ready-main/sheet.png
+          sha256: a05ff584fde46b865ea688cfd798ca7ff5c6d81b193acebc08ba638b583d983e
+          source:
+            repository: palette-2026-12-28_09-29-58-8e03e70d
+          version: main
+        - managementId: sprite.monster.salt-penguin.ready.main.animation
+          path: assets/sprites/monsters/registered/salt-penguin/ready-main/sheet.animation.json
+          sha256: 4dfd605dc298994dd72400b7a341fa04fc331ace8ec077603ce97a2393ca3708
+          source:
+            repository: palette-2026-12-28_09-29-58-8e03e70d
+          version: main
+        sheetHistoryId: 2026-12-30_00-15-13-bb26a132
+        source: palette-2026-12-28_09-29-58-8e03e70d
+      - ab31f6f2d16f5cb2f9dcb307a8a9efd5fd02b67e2ec9f8e96f22e75f6958626a
+      - 48ed2d5ea37a835af1ffb388d4068bec6fc20d75bbfd6c350a40c91a835e9d1d
+      - 6
+      - false
 registrations:
 - managementId: sprite.monster.salt-penguin.attack.main.animation
   sheet:
   - monster.salt-penguin.attack
-  - main
+  - main.edit-2026-12-30_00-15-13-a03c8fc5
   source:
     repository: palette-2026-12-28_09-30-30-5afa908c
+    sheetHistoryId: 2026-12-30_00-15-13-a03c8fc5
   version: main
 - image: original
   managementId: sprite.monster.salt-penguin.attack.main.image
   source:
     repository: palette-2026-12-28_09-30-30-5afa908c
+    sheetHistoryId: 2026-12-30_00-15-13-a03c8fc5
   version: main
 - managementId: sprite.monster.salt-penguin.hurt.main.animation
   sheet:
   - monster.salt-penguin.hurt
-  - main
+  - main.edit-2026-12-30_00-15-13-7690ae1a
   source:
     repository: palette-2026-12-28_09-31-00-e3a0f2e7
+    sheetHistoryId: 2026-12-30_00-15-13-7690ae1a
   version: main
 - image: original
   managementId: sprite.monster.salt-penguin.hurt.main.image
   source:
     repository: palette-2026-12-28_09-31-00-e3a0f2e7
+    sheetHistoryId: 2026-12-30_00-15-13-7690ae1a
   version: main
 - managementId: sprite.monster.salt-penguin.idle.main.animation
   sheet:
@@ -775,12 +1327,14 @@ registrations:
 - managementId: sprite.monster.salt-penguin.ready.main.animation
   sheet:
   - monster.salt-penguin.ready
-  - main
+  - main.edit-2026-12-30_00-15-13-bb26a132
   source:
     repository: palette-2026-12-28_09-29-58-8e03e70d
+    sheetHistoryId: 2026-12-30_00-15-13-bb26a132
   version: main
 - image: original
   managementId: sprite.monster.salt-penguin.ready.main.image
   source:
     repository: palette-2026-12-28_09-29-58-8e03e70d
+    sheetHistoryId: 2026-12-30_00-15-13-bb26a132
   version: main

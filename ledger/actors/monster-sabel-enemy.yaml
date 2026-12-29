@@ -15,6 +15,13 @@ image_versions:
       - 256
       - 256
       - /registered-assets/assets/sprites/monsters/registered/sabel-enemy/attack-main/sheet.png
+    - - sprite.monster.sabel-enemy.attack.main.image
+      - main-edit-2026-12-30_00-15-12-bba229e3
+      - assets/sprites/monsters/registered/sabel-enemy/attack-main/sheet.png
+      - 7cdb688170dfd5642905431c61213b3f8cd0f00f31e67fd4ef6deb4642f01ccf
+      - 256
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/sabel-enemy/attack-main/sheet.png
     - - sprite.monster.sabel-enemy.hurt.main.image
       - main
       - assets/sprites/monsters/registered/sabel-enemy/hurt-main/sheet.png
@@ -22,8 +29,22 @@ image_versions:
       - 256
       - 256
       - /registered-assets/assets/sprites/monsters/registered/sabel-enemy/hurt-main/sheet.png
+    - - sprite.monster.sabel-enemy.hurt.main.image
+      - main-edit-2026-12-30_00-15-12-0b38aa54
+      - assets/sprites/monsters/registered/sabel-enemy/hurt-main/sheet.png
+      - d32b614d7fa9b29ffffbe43faafa738678d18b7bde22d11fafd97edb9c960297
+      - 256
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/sabel-enemy/hurt-main/sheet.png
     - - sprite.monster.sabel-enemy.ready.main.image
       - main
+      - assets/sprites/monsters/registered/sabel-enemy/ready-main/sheet.png
+      - 910d1598d045be9c9e4bf9623cfdc008ffe6b3137ff35220601f10278022211d
+      - 256
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/sabel-enemy/ready-main/sheet.png
+    - - sprite.monster.sabel-enemy.ready.main.image
+      - main-edit-2026-12-30_00-15-13-dfd7c811
       - assets/sprites/monsters/registered/sabel-enemy/ready-main/sheet.png
       - 910d1598d045be9c9e4bf9623cfdc008ffe6b3137ff35220601f10278022211d
       - 256
@@ -46,7 +67,7 @@ sprite_action_bindings:
       - battle
       - attack
       - monster.sabel-enemy.attack
-      - main
+      - main.edit-2026-12-30_00-15-12-bba229e3
       - attack.down_left
       - null
       - '192'
@@ -56,7 +77,7 @@ sprite_action_bindings:
       - battle
       - hurt
       - monster.sabel-enemy.hurt
-      - main
+      - main.edit-2026-12-30_00-15-12-0b38aa54
       - hurt.down_left
       - null
       - '192'
@@ -66,7 +87,7 @@ sprite_action_bindings:
       - battle
       - ready
       - monster.sabel-enemy.ready
-      - main
+      - main.edit-2026-12-30_00-15-13-dfd7c811
       - ready.down_left
       - null
       - '192'
@@ -87,14 +108,32 @@ sprite_clip_frames:
       - 0
       - frame.0
       - 167
+    - - monster.sabel-enemy.attack
+      - main.edit-2026-12-30_00-15-12-bba229e3
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
     - - monster.sabel-enemy.hurt
       - main
       - hurt.down_left
       - 0
       - frame.0
       - 167
+    - - monster.sabel-enemy.hurt
+      - main.edit-2026-12-30_00-15-12-0b38aa54
+      - hurt.down_left
+      - 0
+      - frame.0
+      - 167
     - - monster.sabel-enemy.ready
       - main
+      - ready.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.sabel-enemy.ready
+      - main.edit-2026-12-30_00-15-13-dfd7c811
       - ready.down_left
       - 0
       - frame.0
@@ -118,6 +157,14 @@ sprite_clips:
       - down_left
       - false
       - null
+    - - monster.sabel-enemy.attack
+      - main.edit-2026-12-30_00-15-12-bba229e3
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
     - - monster.sabel-enemy.hurt
       - main
       - hurt.down_left
@@ -126,8 +173,24 @@ sprite_clips:
       - down_left
       - false
       - null
+    - - monster.sabel-enemy.hurt
+      - main.edit-2026-12-30_00-15-12-0b38aa54
+      - hurt.down_left
+      - 0
+      - hurt
+      - down_left
+      - false
+      - null
     - - monster.sabel-enemy.ready
       - main
+      - ready.down_left
+      - 0
+      - ready
+      - down_left
+      - true
+      - null
+    - - monster.sabel-enemy.ready
+      - main.edit-2026-12-30_00-15-13-dfd7c811
       - ready.down_left
       - 0
       - ready
@@ -157,6 +220,16 @@ sprite_frames:
       - 256
       - '128'
       - '253'
+    - - monster.sabel-enemy.attack
+      - main.edit-2026-12-30_00-15-12-bba229e3
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '253'
     - - monster.sabel-enemy.hurt
       - main
       - frame.0
@@ -167,8 +240,28 @@ sprite_frames:
       - 256
       - '128'
       - '253'
+    - - monster.sabel-enemy.hurt
+      - main.edit-2026-12-30_00-15-12-0b38aa54
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '253'
     - - monster.sabel-enemy.ready
       - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '253'
+    - - monster.sabel-enemy.ready
+      - main.edit-2026-12-30_00-15-13-dfd7c811
       - frame.0
       - 0
       - 0
@@ -226,6 +319,35 @@ sprite_sheet_versions:
       - 0dd8d15a866ea65f792f4553fde29748fea5316649775fc8d44d649cbc971b36
       - 6
       - false
+    - - monster.sabel-enemy.attack
+      - main.edit-2026-12-30_00-15-12-bba229e3
+      - sprite.monster.sabel-enemy.attack.main.image
+      - main-edit-2026-12-30_00-15-12-bba229e3
+      - assets/sprites/monsters/registered/sabel-enemy/attack-main/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 3.0
+        confirmedRevision: r1
+        mirroredFrames: false
+        previousRegistrations:
+        - managementId: sprite.monster.sabel-enemy.attack.main.image
+          path: assets/sprites/monsters/registered/sabel-enemy/attack-main/sheet.png
+          sha256: 7cdb688170dfd5642905431c61213b3f8cd0f00f31e67fd4ef6deb4642f01ccf
+          source:
+            repository: imagegen
+          version: main
+        - managementId: sprite.monster.sabel-enemy.attack.main.animation
+          path: assets/sprites/monsters/registered/sabel-enemy/attack-main/sheet.animation.json
+          sha256: 4f2c582bb808e6fc48af8a8b5d22b1775c74ef2d0eb858c84ac7cd6f24a2c4a7
+          source:
+            repository: imagegen
+          version: main
+        sheetHistoryId: 2026-12-30_00-15-12-bba229e3
+        source: imagegen
+      - 613febe9c6631def149df5ab9a9b9512d4477bde3f4031ac97c2bdf0602a1fa2
+      - 098151bd9a70109d942dfbb1077a000a3345f696029392ddce63092b9b424ca3
+      - 6
+      - false
     - - monster.sabel-enemy.hurt
       - main
       - sprite.monster.sabel-enemy.hurt.main.image
@@ -236,6 +358,35 @@ sprite_sheet_versions:
         source: imagegen
       - c6226f41a4e98fcb8af0103a79854b75aa97c05c6e3969b11b833f605a01e2d6
       - 0dd8d15a866ea65f792f4553fde29748fea5316649775fc8d44d649cbc971b36
+      - 6
+      - false
+    - - monster.sabel-enemy.hurt
+      - main.edit-2026-12-30_00-15-12-0b38aa54
+      - sprite.monster.sabel-enemy.hurt.main.image
+      - main-edit-2026-12-30_00-15-12-0b38aa54
+      - assets/sprites/monsters/registered/sabel-enemy/hurt-main/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 3.0
+        confirmedRevision: r1
+        mirroredFrames: false
+        previousRegistrations:
+        - managementId: sprite.monster.sabel-enemy.hurt.main.image
+          path: assets/sprites/monsters/registered/sabel-enemy/hurt-main/sheet.png
+          sha256: d32b614d7fa9b29ffffbe43faafa738678d18b7bde22d11fafd97edb9c960297
+          source:
+            repository: imagegen
+          version: main
+        - managementId: sprite.monster.sabel-enemy.hurt.main.animation
+          path: assets/sprites/monsters/registered/sabel-enemy/hurt-main/sheet.animation.json
+          sha256: c6226f41a4e98fcb8af0103a79854b75aa97c05c6e3969b11b833f605a01e2d6
+          source:
+            repository: imagegen
+          version: main
+        sheetHistoryId: 2026-12-30_00-15-12-0b38aa54
+        source: imagegen
+      - a1708fe755eff0ae272f24e9c83a4bcb5bcfdd5be22f3050c869e989b0bd83b5
+      - ec8d954557575d6396f58c4d8a06b62b082992f61d3f273ffc0f922708b8dd9c
       - 6
       - false
     - - monster.sabel-enemy.ready
@@ -250,40 +401,75 @@ sprite_sheet_versions:
       - 0dd8d15a866ea65f792f4553fde29748fea5316649775fc8d44d649cbc971b36
       - 6
       - false
+    - - monster.sabel-enemy.ready
+      - main.edit-2026-12-30_00-15-13-dfd7c811
+      - sprite.monster.sabel-enemy.ready.main.image
+      - main-edit-2026-12-30_00-15-13-dfd7c811
+      - assets/sprites/monsters/registered/sabel-enemy/ready-main/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 3.0
+        confirmedRevision: r1
+        mirroredFrames: false
+        previousRegistrations:
+        - managementId: sprite.monster.sabel-enemy.ready.main.image
+          path: assets/sprites/monsters/registered/sabel-enemy/ready-main/sheet.png
+          sha256: 910d1598d045be9c9e4bf9623cfdc008ffe6b3137ff35220601f10278022211d
+          source:
+            repository: imagegen
+          version: main
+        - managementId: sprite.monster.sabel-enemy.ready.main.animation
+          path: assets/sprites/monsters/registered/sabel-enemy/ready-main/sheet.animation.json
+          sha256: 055fc729be99e1dd61c08513339e7e8dd9b29d05858a1d988ee39da4c39eb58c
+          source:
+            repository: imagegen
+          version: main
+        sheetHistoryId: 2026-12-30_00-15-13-dfd7c811
+        source: imagegen
+      - 463dd6ebe2f0cfa236b9cc37b345eddb57951e70115223e525268557f68d5794
+      - d48bc768c9bac471c9a6c657695b06a78e018ee1353767600e8cf28eb9033b82
+      - 6
+      - false
 registrations:
 - managementId: sprite.monster.sabel-enemy.attack.main.animation
   sheet:
   - monster.sabel-enemy.attack
-  - main
+  - main.edit-2026-12-30_00-15-12-bba229e3
   source:
     repository: imagegen
+    sheetHistoryId: 2026-12-30_00-15-12-bba229e3
   version: main
 - image: original
   managementId: sprite.monster.sabel-enemy.attack.main.image
   source:
     repository: imagegen
+    sheetHistoryId: 2026-12-30_00-15-12-bba229e3
   version: main
 - managementId: sprite.monster.sabel-enemy.hurt.main.animation
   sheet:
   - monster.sabel-enemy.hurt
-  - main
+  - main.edit-2026-12-30_00-15-12-0b38aa54
   source:
     repository: imagegen
+    sheetHistoryId: 2026-12-30_00-15-12-0b38aa54
   version: main
 - image: original
   managementId: sprite.monster.sabel-enemy.hurt.main.image
   source:
     repository: imagegen
+    sheetHistoryId: 2026-12-30_00-15-12-0b38aa54
   version: main
 - managementId: sprite.monster.sabel-enemy.ready.main.animation
   sheet:
   - monster.sabel-enemy.ready
-  - main
+  - main.edit-2026-12-30_00-15-13-dfd7c811
   source:
     repository: imagegen
+    sheetHistoryId: 2026-12-30_00-15-13-dfd7c811
   version: main
 - image: original
   managementId: sprite.monster.sabel-enemy.ready.main.image
   source:
     repository: imagegen
+    sheetHistoryId: 2026-12-30_00-15-13-dfd7c811
   version: main

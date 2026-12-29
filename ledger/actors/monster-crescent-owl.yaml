@@ -15,8 +15,22 @@ image_versions:
       - 640
       - 256
       - /registered-assets/assets/sprites/monsters/registered/crescent-owl/attack-main/sheet.png
+    - - sprite.monster.crescent-owl.attack.main.image
+      - main-edit-2026-12-30_00-15-04-04398889
+      - assets/sprites/monsters/registered/crescent-owl/attack-main/sheet.png
+      - da151ec189930ccc4a28d67e3df05ecdb9f76ba8bccf99258a5120caee6df724
+      - 640
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/crescent-owl/attack-main/sheet.png
     - - sprite.monster.crescent-owl.hurt.main.image
       - main
+      - assets/sprites/monsters/registered/crescent-owl/hurt-main/sheet.png
+      - 919cbe1cc2e7ad18d2a4c4dafedd81e4ad9d9bc9d940e00b08068d72ae3969fe
+      - 640
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/crescent-owl/hurt-main/sheet.png
+    - - sprite.monster.crescent-owl.hurt.main.image
+      - main-edit-2026-12-30_00-15-05-ffeac662
       - assets/sprites/monsters/registered/crescent-owl/hurt-main/sheet.png
       - 919cbe1cc2e7ad18d2a4c4dafedd81e4ad9d9bc9d940e00b08068d72ae3969fe
       - 640
@@ -31,6 +45,13 @@ image_versions:
       - /registered-assets/assets/sprites/monsters/registered/crescent-owl/idle-main/sheet.png
     - - sprite.monster.crescent-owl.ready.main.image
       - main
+      - assets/sprites/monsters/registered/crescent-owl/ready-main/sheet.png
+      - f811287990099243c0f6903d8cbdcfb261908c645c3a67a36328c875a1edadfe
+      - 1120
+      - 128
+      - /registered-assets/assets/sprites/monsters/registered/crescent-owl/ready-main/sheet.png
+    - - sprite.monster.crescent-owl.ready.main.image
+      - main-edit-2026-12-30_00-15-05-3948e8b9
       - assets/sprites/monsters/registered/crescent-owl/ready-main/sheet.png
       - f811287990099243c0f6903d8cbdcfb261908c645c3a67a36328c875a1edadfe
       - 1120
@@ -53,7 +74,7 @@ sprite_action_bindings:
       - battle
       - attack
       - monster.crescent-owl.attack
-      - main
+      - main.edit-2026-12-30_00-15-04-04398889
       - attack.down_left
       - null
       - '96'
@@ -63,7 +84,7 @@ sprite_action_bindings:
       - battle
       - hurt
       - monster.crescent-owl.hurt
-      - main
+      - main.edit-2026-12-30_00-15-05-ffeac662
       - hurt.down_left
       - null
       - '96'
@@ -73,7 +94,7 @@ sprite_action_bindings:
       - battle
       - ready
       - monster.crescent-owl.ready
-      - main
+      - main.edit-2026-12-30_00-15-05-3948e8b9
       - ready.down_left
       - null
       - '96'
@@ -146,6 +167,54 @@ sprite_clip_frames:
       - 7
       - frame.7
       - 166
+    - - monster.crescent-owl.attack
+      - main.edit-2026-12-30_00-15-04-04398889
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.crescent-owl.attack
+      - main.edit-2026-12-30_00-15-04-04398889
+      - attack.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.crescent-owl.attack
+      - main.edit-2026-12-30_00-15-04-04398889
+      - attack.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.crescent-owl.attack
+      - main.edit-2026-12-30_00-15-04-04398889
+      - attack.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.crescent-owl.attack
+      - main.edit-2026-12-30_00-15-04-04398889
+      - attack.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.crescent-owl.attack
+      - main.edit-2026-12-30_00-15-04-04398889
+      - attack.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.crescent-owl.attack
+      - main.edit-2026-12-30_00-15-04-04398889
+      - attack.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.crescent-owl.attack
+      - main.edit-2026-12-30_00-15-04-04398889
+      - attack.down_left
+      - 7
+      - frame.7
+      - 166
     - - monster.crescent-owl.hurt
       - main
       - hurt.down_left
@@ -190,6 +259,54 @@ sprite_clip_frames:
       - 167
     - - monster.crescent-owl.hurt
       - main
+      - hurt.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.crescent-owl.hurt
+      - main.edit-2026-12-30_00-15-05-ffeac662
+      - hurt.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.crescent-owl.hurt
+      - main.edit-2026-12-30_00-15-05-ffeac662
+      - hurt.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.crescent-owl.hurt
+      - main.edit-2026-12-30_00-15-05-ffeac662
+      - hurt.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.crescent-owl.hurt
+      - main.edit-2026-12-30_00-15-05-ffeac662
+      - hurt.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.crescent-owl.hurt
+      - main.edit-2026-12-30_00-15-05-ffeac662
+      - hurt.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.crescent-owl.hurt
+      - main.edit-2026-12-30_00-15-05-ffeac662
+      - hurt.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.crescent-owl.hurt
+      - main.edit-2026-12-30_00-15-05-ffeac662
+      - hurt.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.crescent-owl.hurt
+      - main.edit-2026-12-30_00-15-05-ffeac662
       - hurt.down_left
       - 7
       - frame.7
@@ -296,6 +413,48 @@ sprite_clip_frames:
       - 6
       - frame.6
       - 167
+    - - monster.crescent-owl.ready
+      - main.edit-2026-12-30_00-15-05-3948e8b9
+      - ready.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.crescent-owl.ready
+      - main.edit-2026-12-30_00-15-05-3948e8b9
+      - ready.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.crescent-owl.ready
+      - main.edit-2026-12-30_00-15-05-3948e8b9
+      - ready.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.crescent-owl.ready
+      - main.edit-2026-12-30_00-15-05-3948e8b9
+      - ready.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.crescent-owl.ready
+      - main.edit-2026-12-30_00-15-05-3948e8b9
+      - ready.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.crescent-owl.ready
+      - main.edit-2026-12-30_00-15-05-3948e8b9
+      - ready.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.crescent-owl.ready
+      - main.edit-2026-12-30_00-15-05-3948e8b9
+      - ready.down_left
+      - 6
+      - frame.6
+      - 167
 sprite_clips:
   columns:
     - animation_id
@@ -315,8 +474,24 @@ sprite_clips:
       - down_left
       - false
       - null
+    - - monster.crescent-owl.attack
+      - main.edit-2026-12-30_00-15-04-04398889
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
     - - monster.crescent-owl.hurt
       - main
+      - hurt.down_left
+      - 0
+      - hurt
+      - down_left
+      - false
+      - null
+    - - monster.crescent-owl.hurt
+      - main.edit-2026-12-30_00-15-05-ffeac662
       - hurt.down_left
       - 0
       - hurt
@@ -333,6 +508,14 @@ sprite_clips:
       - null
     - - monster.crescent-owl.ready
       - main
+      - ready.down_left
+      - 0
+      - ready
+      - down_left
+      - true
+      - null
+    - - monster.crescent-owl.ready
+      - main.edit-2026-12-30_00-15-05-3948e8b9
       - ready.down_left
       - 0
       - ready
@@ -432,6 +615,86 @@ sprite_frames:
       - 128
       - '81'
       - '126'
+    - - monster.crescent-owl.attack
+      - main.edit-2026-12-30_00-15-04-04398889
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 160
+      - 128
+      - '81'
+      - '126'
+    - - monster.crescent-owl.attack
+      - main.edit-2026-12-30_00-15-04-04398889
+      - frame.1
+      - 1
+      - 160
+      - 0
+      - 160
+      - 128
+      - '81'
+      - '126'
+    - - monster.crescent-owl.attack
+      - main.edit-2026-12-30_00-15-04-04398889
+      - frame.2
+      - 2
+      - 320
+      - 0
+      - 160
+      - 128
+      - '81'
+      - '126'
+    - - monster.crescent-owl.attack
+      - main.edit-2026-12-30_00-15-04-04398889
+      - frame.3
+      - 3
+      - 480
+      - 0
+      - 160
+      - 128
+      - '81'
+      - '126'
+    - - monster.crescent-owl.attack
+      - main.edit-2026-12-30_00-15-04-04398889
+      - frame.4
+      - 4
+      - 0
+      - 128
+      - 160
+      - 128
+      - '81'
+      - '126'
+    - - monster.crescent-owl.attack
+      - main.edit-2026-12-30_00-15-04-04398889
+      - frame.5
+      - 5
+      - 160
+      - 128
+      - 160
+      - 128
+      - '81'
+      - '126'
+    - - monster.crescent-owl.attack
+      - main.edit-2026-12-30_00-15-04-04398889
+      - frame.6
+      - 6
+      - 320
+      - 128
+      - 160
+      - 128
+      - '81'
+      - '126'
+    - - monster.crescent-owl.attack
+      - main.edit-2026-12-30_00-15-04-04398889
+      - frame.7
+      - 7
+      - 480
+      - 128
+      - 160
+      - 128
+      - '81'
+      - '126'
     - - monster.crescent-owl.hurt
       - main
       - frame.0
@@ -504,6 +767,86 @@ sprite_frames:
       - '126'
     - - monster.crescent-owl.hurt
       - main
+      - frame.7
+      - 7
+      - 480
+      - 128
+      - 160
+      - 128
+      - '54'
+      - '126'
+    - - monster.crescent-owl.hurt
+      - main.edit-2026-12-30_00-15-05-ffeac662
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 160
+      - 128
+      - '54'
+      - '126'
+    - - monster.crescent-owl.hurt
+      - main.edit-2026-12-30_00-15-05-ffeac662
+      - frame.1
+      - 1
+      - 160
+      - 0
+      - 160
+      - 128
+      - '54'
+      - '126'
+    - - monster.crescent-owl.hurt
+      - main.edit-2026-12-30_00-15-05-ffeac662
+      - frame.2
+      - 2
+      - 320
+      - 0
+      - 160
+      - 128
+      - '54'
+      - '126'
+    - - monster.crescent-owl.hurt
+      - main.edit-2026-12-30_00-15-05-ffeac662
+      - frame.3
+      - 3
+      - 480
+      - 0
+      - 160
+      - 128
+      - '54'
+      - '126'
+    - - monster.crescent-owl.hurt
+      - main.edit-2026-12-30_00-15-05-ffeac662
+      - frame.4
+      - 4
+      - 0
+      - 128
+      - 160
+      - 128
+      - '54'
+      - '126'
+    - - monster.crescent-owl.hurt
+      - main.edit-2026-12-30_00-15-05-ffeac662
+      - frame.5
+      - 5
+      - 160
+      - 128
+      - 160
+      - 128
+      - '54'
+      - '126'
+    - - monster.crescent-owl.hurt
+      - main.edit-2026-12-30_00-15-05-ffeac662
+      - frame.6
+      - 6
+      - 320
+      - 128
+      - 160
+      - 128
+      - '54'
+      - '126'
+    - - monster.crescent-owl.hurt
+      - main.edit-2026-12-30_00-15-05-ffeac662
       - frame.7
       - 7
       - 480
@@ -682,6 +1025,76 @@ sprite_frames:
       - 128
       - '79'
       - '126'
+    - - monster.crescent-owl.ready
+      - main.edit-2026-12-30_00-15-05-3948e8b9
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 160
+      - 128
+      - '79'
+      - '126'
+    - - monster.crescent-owl.ready
+      - main.edit-2026-12-30_00-15-05-3948e8b9
+      - frame.1
+      - 1
+      - 160
+      - 0
+      - 160
+      - 128
+      - '79'
+      - '126'
+    - - monster.crescent-owl.ready
+      - main.edit-2026-12-30_00-15-05-3948e8b9
+      - frame.2
+      - 2
+      - 320
+      - 0
+      - 160
+      - 128
+      - '79'
+      - '126'
+    - - monster.crescent-owl.ready
+      - main.edit-2026-12-30_00-15-05-3948e8b9
+      - frame.3
+      - 3
+      - 480
+      - 0
+      - 160
+      - 128
+      - '79'
+      - '126'
+    - - monster.crescent-owl.ready
+      - main.edit-2026-12-30_00-15-05-3948e8b9
+      - frame.4
+      - 4
+      - 640
+      - 0
+      - 160
+      - 128
+      - '79'
+      - '126'
+    - - monster.crescent-owl.ready
+      - main.edit-2026-12-30_00-15-05-3948e8b9
+      - frame.5
+      - 5
+      - 800
+      - 0
+      - 160
+      - 128
+      - '79'
+      - '126'
+    - - monster.crescent-owl.ready
+      - main.edit-2026-12-30_00-15-05-3948e8b9
+      - frame.6
+      - 6
+      - 960
+      - 0
+      - 160
+      - 128
+      - '79'
+      - '126'
 sprite_markers:
   columns:
     - animation_id
@@ -731,6 +1144,35 @@ sprite_sheet_versions:
       - 292c256992273c956db0d83a0aa0e75401b725ab0b559246bbc88881aa054a8b
       - 6
       - false
+    - - monster.crescent-owl.attack
+      - main.edit-2026-12-30_00-15-04-04398889
+      - sprite.monster.crescent-owl.attack.main.image
+      - main-edit-2026-12-30_00-15-04-04398889
+      - assets/sprites/monsters/registered/crescent-owl/attack-main/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 20.0
+        confirmedRevision: r1
+        mirroredFrames: false
+        previousRegistrations:
+        - managementId: sprite.monster.crescent-owl.attack.main.image
+          path: assets/sprites/monsters/registered/crescent-owl/attack-main/sheet.png
+          sha256: da151ec189930ccc4a28d67e3df05ecdb9f76ba8bccf99258a5120caee6df724
+          source:
+            repository: palette-2026-12-28_09-35-03-f1248390
+          version: main
+        - managementId: sprite.monster.crescent-owl.attack.main.animation
+          path: assets/sprites/monsters/registered/crescent-owl/attack-main/sheet.animation.json
+          sha256: 7ae4a57a71043da22ab251acf6dcaa05d8f4f329a087473511dca58dd0afde33
+          source:
+            repository: palette-2026-12-28_09-35-03-f1248390
+          version: main
+        sheetHistoryId: 2026-12-30_00-15-04-04398889
+        source: palette-2026-12-28_09-35-03-f1248390
+      - 5cf638a55e6a8ad900a4a21f1ca8834252fd340a66f9dd8a5cd68dd460722e01
+      - e9b9b9bbc9abf3463231126bbfea05cdbe600c790567be9ec06f6b5455eb2e39
+      - 6
+      - false
     - - monster.crescent-owl.hurt
       - main
       - sprite.monster.crescent-owl.hurt.main.image
@@ -741,6 +1183,35 @@ sprite_sheet_versions:
         source: palette-2026-12-28_09-35-33-5cd45252
       - cd950f986088057bd10c8fa74092217f4976787056fe859b74022d1457b51a4c
       - 368df285d6e8a2acc4155697a4902285bf1e7681e4f6dc43e5dcf4ece2713a39
+      - 6
+      - false
+    - - monster.crescent-owl.hurt
+      - main.edit-2026-12-30_00-15-05-ffeac662
+      - sprite.monster.crescent-owl.hurt.main.image
+      - main-edit-2026-12-30_00-15-05-ffeac662
+      - assets/sprites/monsters/registered/crescent-owl/hurt-main/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 20.0
+        confirmedRevision: r1
+        mirroredFrames: false
+        previousRegistrations:
+        - managementId: sprite.monster.crescent-owl.hurt.main.image
+          path: assets/sprites/monsters/registered/crescent-owl/hurt-main/sheet.png
+          sha256: 919cbe1cc2e7ad18d2a4c4dafedd81e4ad9d9bc9d940e00b08068d72ae3969fe
+          source:
+            repository: palette-2026-12-28_09-35-33-5cd45252
+          version: main
+        - managementId: sprite.monster.crescent-owl.hurt.main.animation
+          path: assets/sprites/monsters/registered/crescent-owl/hurt-main/sheet.animation.json
+          sha256: cd950f986088057bd10c8fa74092217f4976787056fe859b74022d1457b51a4c
+          source:
+            repository: palette-2026-12-28_09-35-33-5cd45252
+          version: main
+        sheetHistoryId: 2026-12-30_00-15-05-ffeac662
+        source: palette-2026-12-28_09-35-33-5cd45252
+      - 4851f0ea5de6cd3eb3a9c7644543da384c1720701ac2d2f76400cefeebda225c
+      - 7984bd4902ceed13645e1fbc30c31fe0abc6f540b2962dd28d3cd07cb07670dc
       - 6
       - false
     - - monster.crescent-owl.idle
@@ -767,30 +1238,63 @@ sprite_sheet_versions:
       - 0a94b6f915636a5f071c76a2348febf29342b983bd9e87424037773ee62613aa
       - 6
       - false
+    - - monster.crescent-owl.ready
+      - main.edit-2026-12-30_00-15-05-3948e8b9
+      - sprite.monster.crescent-owl.ready.main.image
+      - main-edit-2026-12-30_00-15-05-3948e8b9
+      - assets/sprites/monsters/registered/crescent-owl/ready-main/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 20.0
+        confirmedRevision: r1
+        mirroredFrames: false
+        previousRegistrations:
+        - managementId: sprite.monster.crescent-owl.ready.main.image
+          path: assets/sprites/monsters/registered/crescent-owl/ready-main/sheet.png
+          sha256: f811287990099243c0f6903d8cbdcfb261908c645c3a67a36328c875a1edadfe
+          source:
+            repository: palette-2026-12-28_09-34-34-94e29a68
+          version: main
+        - managementId: sprite.monster.crescent-owl.ready.main.animation
+          path: assets/sprites/monsters/registered/crescent-owl/ready-main/sheet.animation.json
+          sha256: 2c00768cb5315bf10e76216695df29d7c4872da30ac1580d0749839a5f276517
+          source:
+            repository: palette-2026-12-28_09-34-34-94e29a68
+          version: main
+        sheetHistoryId: 2026-12-30_00-15-05-3948e8b9
+        source: palette-2026-12-28_09-34-34-94e29a68
+      - 597ed34df20b21a7ffe53bba05240cc276c267b57f32374f9b31c64f9e94380e
+      - 4bbbda8f87a1e1824320dd754f4e5726ce04ca5dbaf85abae8ab4bf4e901ca88
+      - 6
+      - false
 registrations:
 - managementId: sprite.monster.crescent-owl.attack.main.animation
   sheet:
   - monster.crescent-owl.attack
-  - main
+  - main.edit-2026-12-30_00-15-04-04398889
   source:
     repository: palette-2026-12-28_09-35-03-f1248390
+    sheetHistoryId: 2026-12-30_00-15-04-04398889
   version: main
 - image: original
   managementId: sprite.monster.crescent-owl.attack.main.image
   source:
     repository: palette-2026-12-28_09-35-03-f1248390
+    sheetHistoryId: 2026-12-30_00-15-04-04398889
   version: main
 - managementId: sprite.monster.crescent-owl.hurt.main.animation
   sheet:
   - monster.crescent-owl.hurt
-  - main
+  - main.edit-2026-12-30_00-15-05-ffeac662
   source:
     repository: palette-2026-12-28_09-35-33-5cd45252
+    sheetHistoryId: 2026-12-30_00-15-05-ffeac662
   version: main
 - image: original
   managementId: sprite.monster.crescent-owl.hurt.main.image
   source:
     repository: palette-2026-12-28_09-35-33-5cd45252
+    sheetHistoryId: 2026-12-30_00-15-05-ffeac662
   version: main
 - managementId: sprite.monster.crescent-owl.idle.main.animation
   sheet:
@@ -807,12 +1311,14 @@ registrations:
 - managementId: sprite.monster.crescent-owl.ready.main.animation
   sheet:
   - monster.crescent-owl.ready
-  - main
+  - main.edit-2026-12-30_00-15-05-3948e8b9
   source:
     repository: palette-2026-12-28_09-34-34-94e29a68
+    sheetHistoryId: 2026-12-30_00-15-05-3948e8b9
   version: main
 - image: original
   managementId: sprite.monster.crescent-owl.ready.main.image
   source:
     repository: palette-2026-12-28_09-34-34-94e29a68
+    sheetHistoryId: 2026-12-30_00-15-05-3948e8b9
   version: main

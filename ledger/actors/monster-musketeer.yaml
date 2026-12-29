@@ -15,8 +15,22 @@ image_versions:
       - 256
       - 256
       - /registered-assets/assets/sprites/monsters/registered/musketeer/attack-main/sheet.png
+    - - sprite.monster.musketeer.attack.main.image
+      - main-edit-2026-12-30_00-15-10-3d0f1a10
+      - assets/sprites/monsters/registered/musketeer/attack-main/sheet.png
+      - a4f784f0dcb76a949d62496201b66394156e433ff09994a500aead6cb32d9e07
+      - 256
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/musketeer/attack-main/sheet.png
     - - sprite.monster.musketeer.hurt.main.image
       - main
+      - assets/sprites/monsters/registered/musketeer/hurt-main/sheet.png
+      - a1aa67e4a87eb5bac7ab39afdfbaa54f615b14878c2e0fe1854666f1bc1f181e
+      - 256
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/musketeer/hurt-main/sheet.png
+    - - sprite.monster.musketeer.hurt.main.image
+      - main-edit-2026-12-30_00-15-10-7c39c45e
       - assets/sprites/monsters/registered/musketeer/hurt-main/sheet.png
       - a1aa67e4a87eb5bac7ab39afdfbaa54f615b14878c2e0fe1854666f1bc1f181e
       - 256
@@ -38,6 +52,13 @@ image_versions:
       - /registered-assets/assets/sprites/monsters/registered/musketeer/idle-main/sheet.png
     - - sprite.monster.musketeer.ready.main.image
       - main
+      - assets/sprites/monsters/registered/musketeer/ready-main/sheet.png
+      - d615bdb5595ca19ec5ace7c5fa44777c9d3bac50c058772441465e3659802a9c
+      - 256
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/musketeer/ready-main/sheet.png
+    - - sprite.monster.musketeer.ready.main.image
+      - main-edit-2026-12-30_00-15-10-02246dfe
       - assets/sprites/monsters/registered/musketeer/ready-main/sheet.png
       - d615bdb5595ca19ec5ace7c5fa44777c9d3bac50c058772441465e3659802a9c
       - 256
@@ -74,7 +95,7 @@ sprite_action_bindings:
       - battle
       - attack
       - monster.musketeer.attack
-      - main
+      - main.edit-2026-12-30_00-15-10-3d0f1a10
       - attack.down_left
       - null
       - '192'
@@ -84,7 +105,7 @@ sprite_action_bindings:
       - battle
       - hurt
       - monster.musketeer.hurt
-      - main
+      - main.edit-2026-12-30_00-15-10-7c39c45e
       - hurt.down_left
       - null
       - '192'
@@ -94,7 +115,7 @@ sprite_action_bindings:
       - battle
       - ready
       - monster.musketeer.ready
-      - main
+      - main.edit-2026-12-30_00-15-10-02246dfe
       - ready.down_left
       - null
       - '192'
@@ -135,8 +156,20 @@ sprite_clip_frames:
       - 0
       - frame.0
       - 167
+    - - monster.musketeer.attack
+      - main.edit-2026-12-30_00-15-10-3d0f1a10
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
     - - monster.musketeer.hurt
       - main
+      - hurt.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.musketeer.hurt
+      - main.edit-2026-12-30_00-15-10-7c39c45e
       - hurt.down_left
       - 0
       - frame.0
@@ -155,6 +188,12 @@ sprite_clip_frames:
       - 167
     - - monster.musketeer.ready
       - main
+      - ready.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.musketeer.ready
+      - main.edit-2026-12-30_00-15-10-02246dfe
       - ready.down_left
       - 0
       - frame.0
@@ -190,8 +229,24 @@ sprite_clips:
       - down_left
       - false
       - null
+    - - monster.musketeer.attack
+      - main.edit-2026-12-30_00-15-10-3d0f1a10
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
     - - monster.musketeer.hurt
       - main
+      - hurt.down_left
+      - 0
+      - hurt
+      - down_left
+      - false
+      - null
+    - - monster.musketeer.hurt
+      - main.edit-2026-12-30_00-15-10-7c39c45e
       - hurt.down_left
       - 0
       - hurt
@@ -216,6 +271,14 @@ sprite_clips:
       - null
     - - monster.musketeer.ready
       - main
+      - ready.down_left
+      - 0
+      - ready
+      - down_left
+      - true
+      - null
+    - - monster.musketeer.ready
+      - main.edit-2026-12-30_00-15-10-02246dfe
       - ready.down_left
       - 0
       - ready
@@ -261,8 +324,28 @@ sprite_frames:
       - 256
       - '128'
       - '253'
+    - - monster.musketeer.attack
+      - main.edit-2026-12-30_00-15-10-3d0f1a10
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '253'
     - - monster.musketeer.hurt
       - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '253'
+    - - monster.musketeer.hurt
+      - main.edit-2026-12-30_00-15-10-7c39c45e
       - frame.0
       - 0
       - 0
@@ -293,6 +376,16 @@ sprite_frames:
       - '254'
     - - monster.musketeer.ready
       - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '253'
+    - - monster.musketeer.ready
+      - main.edit-2026-12-30_00-15-10-02246dfe
       - frame.0
       - 0
       - 0
@@ -370,6 +463,35 @@ sprite_sheet_versions:
       - 786e47c62a277b136b655972f15f12b4c05452032bfdc2038d6c95f14fc4d8a9
       - 6
       - false
+    - - monster.musketeer.attack
+      - main.edit-2026-12-30_00-15-10-3d0f1a10
+      - sprite.monster.musketeer.attack.main.image
+      - main-edit-2026-12-30_00-15-10-3d0f1a10
+      - assets/sprites/monsters/registered/musketeer/attack-main/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 48.0
+        confirmedRevision: r1
+        mirroredFrames: true
+        previousRegistrations:
+        - managementId: sprite.monster.musketeer.attack.main.image
+          path: assets/sprites/monsters/registered/musketeer/attack-main/sheet.png
+          sha256: a4f784f0dcb76a949d62496201b66394156e433ff09994a500aead6cb32d9e07
+          source:
+            repository: imagegen
+          version: main
+        - managementId: sprite.monster.musketeer.attack.main.animation
+          path: assets/sprites/monsters/registered/musketeer/attack-main/sheet.animation.json
+          sha256: 25ed10d278a7f3efbc951e220ee9d28f5ce57f443b59c4dbe9a0c45699a121bb
+          source:
+            repository: imagegen
+          version: main
+        sheetHistoryId: 2026-12-30_00-15-10-3d0f1a10
+        source: imagegen
+      - 5af831199422bc51aad0b9dd727cd9b0a6d4dc9bb417ecd43fc8ed9cf96801bb
+      - 715a3b9de96fa4d3f6251bc41259c308e8807375937a841665cd0cc5b8895ac4
+      - 6
+      - false
     - - monster.musketeer.hurt
       - main
       - sprite.monster.musketeer.hurt.main.image
@@ -380,6 +502,35 @@ sprite_sheet_versions:
         source: imagegen
       - 39725cf8965c2c9d44fc47d2912fb0099dae6090798fd7386b19dabcbfbb9175
       - 786e47c62a277b136b655972f15f12b4c05452032bfdc2038d6c95f14fc4d8a9
+      - 6
+      - false
+    - - monster.musketeer.hurt
+      - main.edit-2026-12-30_00-15-10-7c39c45e
+      - sprite.monster.musketeer.hurt.main.image
+      - main-edit-2026-12-30_00-15-10-7c39c45e
+      - assets/sprites/monsters/registered/musketeer/hurt-main/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 48.0
+        confirmedRevision: r1
+        mirroredFrames: true
+        previousRegistrations:
+        - managementId: sprite.monster.musketeer.hurt.main.image
+          path: assets/sprites/monsters/registered/musketeer/hurt-main/sheet.png
+          sha256: a1aa67e4a87eb5bac7ab39afdfbaa54f615b14878c2e0fe1854666f1bc1f181e
+          source:
+            repository: imagegen
+          version: main
+        - managementId: sprite.monster.musketeer.hurt.main.animation
+          path: assets/sprites/monsters/registered/musketeer/hurt-main/sheet.animation.json
+          sha256: 39725cf8965c2c9d44fc47d2912fb0099dae6090798fd7386b19dabcbfbb9175
+          source:
+            repository: imagegen
+          version: main
+        sheetHistoryId: 2026-12-30_00-15-10-7c39c45e
+        source: imagegen
+      - beccf31a3e792e53b419a058e4b1bb2dc55512a9436d5471faf8c588d746581c
+      - 1a86bd9b3e27d25256326578a20040f5fdd6ad3785daec32bb52c81a1baa4f4b
       - 6
       - false
     - - monster.musketeer.idle
@@ -438,6 +589,35 @@ sprite_sheet_versions:
       - 786e47c62a277b136b655972f15f12b4c05452032bfdc2038d6c95f14fc4d8a9
       - 6
       - false
+    - - monster.musketeer.ready
+      - main.edit-2026-12-30_00-15-10-02246dfe
+      - sprite.monster.musketeer.ready.main.image
+      - main-edit-2026-12-30_00-15-10-02246dfe
+      - assets/sprites/monsters/registered/musketeer/ready-main/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 48.0
+        confirmedRevision: r1
+        mirroredFrames: true
+        previousRegistrations:
+        - managementId: sprite.monster.musketeer.ready.main.image
+          path: assets/sprites/monsters/registered/musketeer/ready-main/sheet.png
+          sha256: d615bdb5595ca19ec5ace7c5fa44777c9d3bac50c058772441465e3659802a9c
+          source:
+            repository: imagegen
+          version: main
+        - managementId: sprite.monster.musketeer.ready.main.animation
+          path: assets/sprites/monsters/registered/musketeer/ready-main/sheet.animation.json
+          sha256: c47b7355ae5471cc6ba9103c8f900f0a4890bd12cb19e1f50c19fc74283308b2
+          source:
+            repository: imagegen
+          version: main
+        sheetHistoryId: 2026-12-30_00-15-10-02246dfe
+        source: imagegen
+      - 2e07173ed827a962978bab0c3c1fd8dc1972357273a03aee69e6a5a8152858f4
+      - 0b3489d24be5c83cfed5cd14c085213a77235c238bca39998d3471f5b5b0749b
+      - 6
+      - false
     - - monster.musketeer.walk
       - main
       - sprite.monster.musketeer.walk.main.image
@@ -486,26 +666,30 @@ registrations:
 - managementId: sprite.monster.musketeer.attack.main.animation
   sheet:
   - monster.musketeer.attack
-  - main
+  - main.edit-2026-12-30_00-15-10-3d0f1a10
   source:
     repository: imagegen
+    sheetHistoryId: 2026-12-30_00-15-10-3d0f1a10
   version: main
 - image: original
   managementId: sprite.monster.musketeer.attack.main.image
   source:
     repository: imagegen
+    sheetHistoryId: 2026-12-30_00-15-10-3d0f1a10
   version: main
 - managementId: sprite.monster.musketeer.hurt.main.animation
   sheet:
   - monster.musketeer.hurt
-  - main
+  - main.edit-2026-12-30_00-15-10-7c39c45e
   source:
     repository: imagegen
+    sheetHistoryId: 2026-12-30_00-15-10-7c39c45e
   version: main
 - image: original
   managementId: sprite.monster.musketeer.hurt.main.image
   source:
     repository: imagegen
+    sheetHistoryId: 2026-12-30_00-15-10-7c39c45e
   version: main
 - managementId: sprite.monster.musketeer.idle.main.animation
   sheet:
@@ -524,14 +708,16 @@ registrations:
 - managementId: sprite.monster.musketeer.ready.main.animation
   sheet:
   - monster.musketeer.ready
-  - main
+  - main.edit-2026-12-30_00-15-10-02246dfe
   source:
     repository: imagegen
+    sheetHistoryId: 2026-12-30_00-15-10-02246dfe
   version: main
 - image: original
   managementId: sprite.monster.musketeer.ready.main.image
   source:
     repository: imagegen
+    sheetHistoryId: 2026-12-30_00-15-10-02246dfe
   version: main
 - managementId: sprite.monster.musketeer.walk.main.animation
   sheet:

@@ -22,6 +22,13 @@ image_versions:
       - 752
       - 256
       - /registered-assets/assets/sprites/monsters/registered/reed-weasel/ready-main/sheet.png
+    - - sprite.monster.reed-weasel.ready.main.image
+      - main-edit-2026-12-30_00-15-12-2672c878
+      - assets/sprites/monsters/registered/reed-weasel/ready-main/sheet.png
+      - e7c786a5b07f21da3e5ef69a5b4f0d983a9fc3079b611b159589076c4bac0057
+      - 752
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/reed-weasel/ready-main/sheet.png
 sprite_action_bindings:
   columns:
     - profile_id
@@ -39,7 +46,7 @@ sprite_action_bindings:
       - battle
       - ready
       - monster.reed-weasel.ready
-      - main
+      - main.edit-2026-12-30_00-15-12-2672c878
       - ready.down_left
       - null
       - '192'
@@ -76,6 +83,12 @@ sprite_clip_frames:
       - 0
       - frame.0
       - 167
+    - - monster.reed-weasel.ready
+      - main.edit-2026-12-30_00-15-12-2672c878
+      - ready.down_left
+      - 0
+      - frame.0
+      - 167
 sprite_clips:
   columns:
     - animation_id
@@ -97,6 +110,14 @@ sprite_clips:
       - null
     - - monster.reed-weasel.ready
       - main
+      - ready.down_left
+      - 0
+      - ready
+      - down_left
+      - true
+      - null
+    - - monster.reed-weasel.ready
+      - main.edit-2026-12-30_00-15-12-2672c878
       - ready.down_left
       - 0
       - ready
@@ -128,6 +149,16 @@ sprite_frames:
       - '254'
     - - monster.reed-weasel.ready
       - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 752
+      - 256
+      - '376'
+      - '254'
+    - - monster.reed-weasel.ready
+      - main.edit-2026-12-30_00-15-12-2672c878
       - frame.0
       - 0
       - 0
@@ -197,6 +228,35 @@ sprite_sheet_versions:
       - 275a82d794842a7e721cd5cc050c00546734f9fa4bd81f0c5e19ce4d55ce2031
       - 6
       - false
+    - - monster.reed-weasel.ready
+      - main.edit-2026-12-30_00-15-12-2672c878
+      - sprite.monster.reed-weasel.ready.main.image
+      - main-edit-2026-12-30_00-15-12-2672c878
+      - assets/sprites/monsters/registered/reed-weasel/ready-main/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 168.0
+        confirmedRevision: r1
+        mirroredFrames: false
+        previousRegistrations:
+        - managementId: sprite.monster.reed-weasel.ready.main.image
+          path: assets/sprites/monsters/registered/reed-weasel/ready-main/sheet.png
+          sha256: e7c786a5b07f21da3e5ef69a5b4f0d983a9fc3079b611b159589076c4bac0057
+          source:
+            repository: imagegen-59278b2f-bfb7-456e-a829-328c1bfa6a3c
+          version: main
+        - managementId: sprite.monster.reed-weasel.ready.main.animation
+          path: assets/sprites/monsters/registered/reed-weasel/ready-main/sheet.animation.json
+          sha256: 57876199e4734ed104138bd8eccf6eab1c6b04a70b5007d36cb37b4a87928422
+          source:
+            repository: imagegen-59278b2f-bfb7-456e-a829-328c1bfa6a3c
+          version: main
+        sheetHistoryId: 2026-12-30_00-15-12-2672c878
+        source: imagegen-59278b2f-bfb7-456e-a829-328c1bfa6a3c
+      - d6eb497383e794940ff873943e474ae291cf46c974500818977a3674dff5af53
+      - 9ae00904028872f13004180f16310b69dc0d2670339951936cb6b2c74a54f70c
+      - 6
+      - false
 registrations:
 - managementId: sprite.monster.reed-weasel.idle.main.animation
   sheet:
@@ -213,12 +273,14 @@ registrations:
 - managementId: sprite.monster.reed-weasel.ready.main.animation
   sheet:
   - monster.reed-weasel.ready
-  - main
+  - main.edit-2026-12-30_00-15-12-2672c878
   source:
     repository: imagegen-59278b2f-bfb7-456e-a829-328c1bfa6a3c
+    sheetHistoryId: 2026-12-30_00-15-12-2672c878
   version: main
 - image: original
   managementId: sprite.monster.reed-weasel.ready.main.image
   source:
     repository: imagegen-59278b2f-bfb7-456e-a829-328c1bfa6a3c
+    sheetHistoryId: 2026-12-30_00-15-12-2672c878
   version: main

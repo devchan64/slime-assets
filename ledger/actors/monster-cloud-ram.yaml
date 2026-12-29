@@ -15,8 +15,22 @@ image_versions:
       - 1280
       - 512
       - /registered-assets/assets/sprites/monsters/registered/cloud-ram/attack-main/sheet.png
+    - - sprite.monster.cloud-ram.attack.main.image
+      - main-edit-2026-12-30_00-15-04-65314feb
+      - assets/sprites/monsters/registered/cloud-ram/attack-main/sheet.png
+      - 6c6d43aa4dcce020b4eaff61ce1eb0d865df3f7357c90b220af95014b3f4ee6d
+      - 1280
+      - 512
+      - /registered-assets/assets/sprites/monsters/registered/cloud-ram/attack-main/sheet.png
     - - sprite.monster.cloud-ram.hurt.main.image
       - main
+      - assets/sprites/monsters/registered/cloud-ram/hurt-main/sheet.png
+      - f0c0cf18d1ccb103266d1090a6c896e3400dbd39c1a7a2a725e81b5a73f5686d
+      - 1280
+      - 512
+      - /registered-assets/assets/sprites/monsters/registered/cloud-ram/hurt-main/sheet.png
+    - - sprite.monster.cloud-ram.hurt.main.image
+      - main-edit-2026-12-30_00-15-04-0f6d7e0e
       - assets/sprites/monsters/registered/cloud-ram/hurt-main/sheet.png
       - f0c0cf18d1ccb103266d1090a6c896e3400dbd39c1a7a2a725e81b5a73f5686d
       - 1280
@@ -31,6 +45,13 @@ image_versions:
       - /registered-assets/assets/sprites/monsters/registered/cloud-ram/idle-main/sheet.png
     - - sprite.monster.cloud-ram.ready.main.image
       - main
+      - assets/sprites/monsters/registered/cloud-ram/ready-main/sheet.png
+      - 66044e01cb17b807da1fe5397fcaac838dbf6ef7972183c6acd3252eaa007deb
+      - 2560
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/cloud-ram/ready-main/sheet.png
+    - - sprite.monster.cloud-ram.ready.main.image
+      - main-edit-2026-12-30_00-15-04-eb6cda4b
       - assets/sprites/monsters/registered/cloud-ram/ready-main/sheet.png
       - 66044e01cb17b807da1fe5397fcaac838dbf6ef7972183c6acd3252eaa007deb
       - 2560
@@ -53,7 +74,7 @@ sprite_action_bindings:
       - battle
       - attack
       - monster.cloud-ram.attack
-      - main
+      - main.edit-2026-12-30_00-15-04-65314feb
       - attack.down_left
       - null
       - '192'
@@ -63,7 +84,7 @@ sprite_action_bindings:
       - battle
       - hurt
       - monster.cloud-ram.hurt
-      - main
+      - main.edit-2026-12-30_00-15-04-0f6d7e0e
       - hurt.down_left
       - null
       - '192'
@@ -73,7 +94,7 @@ sprite_action_bindings:
       - battle
       - ready
       - monster.cloud-ram.ready
-      - main
+      - main.edit-2026-12-30_00-15-04-eb6cda4b
       - ready.down_left
       - null
       - '192'
@@ -146,6 +167,54 @@ sprite_clip_frames:
       - 7
       - frame.7
       - 166
+    - - monster.cloud-ram.attack
+      - main.edit-2026-12-30_00-15-04-65314feb
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.cloud-ram.attack
+      - main.edit-2026-12-30_00-15-04-65314feb
+      - attack.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.cloud-ram.attack
+      - main.edit-2026-12-30_00-15-04-65314feb
+      - attack.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.cloud-ram.attack
+      - main.edit-2026-12-30_00-15-04-65314feb
+      - attack.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.cloud-ram.attack
+      - main.edit-2026-12-30_00-15-04-65314feb
+      - attack.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.cloud-ram.attack
+      - main.edit-2026-12-30_00-15-04-65314feb
+      - attack.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.cloud-ram.attack
+      - main.edit-2026-12-30_00-15-04-65314feb
+      - attack.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.cloud-ram.attack
+      - main.edit-2026-12-30_00-15-04-65314feb
+      - attack.down_left
+      - 7
+      - frame.7
+      - 166
     - - monster.cloud-ram.hurt
       - main
       - hurt.down_left
@@ -190,6 +259,54 @@ sprite_clip_frames:
       - 167
     - - monster.cloud-ram.hurt
       - main
+      - hurt.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.cloud-ram.hurt
+      - main.edit-2026-12-30_00-15-04-0f6d7e0e
+      - hurt.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.cloud-ram.hurt
+      - main.edit-2026-12-30_00-15-04-0f6d7e0e
+      - hurt.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.cloud-ram.hurt
+      - main.edit-2026-12-30_00-15-04-0f6d7e0e
+      - hurt.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.cloud-ram.hurt
+      - main.edit-2026-12-30_00-15-04-0f6d7e0e
+      - hurt.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.cloud-ram.hurt
+      - main.edit-2026-12-30_00-15-04-0f6d7e0e
+      - hurt.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.cloud-ram.hurt
+      - main.edit-2026-12-30_00-15-04-0f6d7e0e
+      - hurt.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.cloud-ram.hurt
+      - main.edit-2026-12-30_00-15-04-0f6d7e0e
+      - hurt.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.cloud-ram.hurt
+      - main.edit-2026-12-30_00-15-04-0f6d7e0e
       - hurt.down_left
       - 7
       - frame.7
@@ -268,6 +385,54 @@ sprite_clip_frames:
       - 167
     - - monster.cloud-ram.ready
       - main
+      - ready.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.cloud-ram.ready
+      - main.edit-2026-12-30_00-15-04-eb6cda4b
+      - ready.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.cloud-ram.ready
+      - main.edit-2026-12-30_00-15-04-eb6cda4b
+      - ready.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.cloud-ram.ready
+      - main.edit-2026-12-30_00-15-04-eb6cda4b
+      - ready.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.cloud-ram.ready
+      - main.edit-2026-12-30_00-15-04-eb6cda4b
+      - ready.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.cloud-ram.ready
+      - main.edit-2026-12-30_00-15-04-eb6cda4b
+      - ready.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.cloud-ram.ready
+      - main.edit-2026-12-30_00-15-04-eb6cda4b
+      - ready.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.cloud-ram.ready
+      - main.edit-2026-12-30_00-15-04-eb6cda4b
+      - ready.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.cloud-ram.ready
+      - main.edit-2026-12-30_00-15-04-eb6cda4b
       - ready.down_left
       - 7
       - frame.7
@@ -291,8 +456,24 @@ sprite_clips:
       - down_left
       - false
       - null
+    - - monster.cloud-ram.attack
+      - main.edit-2026-12-30_00-15-04-65314feb
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
     - - monster.cloud-ram.hurt
       - main
+      - hurt.down_left
+      - 0
+      - hurt
+      - down_left
+      - false
+      - null
+    - - monster.cloud-ram.hurt
+      - main.edit-2026-12-30_00-15-04-0f6d7e0e
       - hurt.down_left
       - 0
       - hurt
@@ -309,6 +490,14 @@ sprite_clips:
       - null
     - - monster.cloud-ram.ready
       - main
+      - ready.down_left
+      - 0
+      - ready
+      - down_left
+      - true
+      - null
+    - - monster.cloud-ram.ready
+      - main.edit-2026-12-30_00-15-04-eb6cda4b
       - ready.down_left
       - 0
       - ready
@@ -408,6 +597,86 @@ sprite_frames:
       - 256
       - '178'
       - '254'
+    - - monster.cloud-ram.attack
+      - main.edit-2026-12-30_00-15-04-65314feb
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 320
+      - 256
+      - '178'
+      - '254'
+    - - monster.cloud-ram.attack
+      - main.edit-2026-12-30_00-15-04-65314feb
+      - frame.1
+      - 1
+      - 320
+      - 0
+      - 320
+      - 256
+      - '178'
+      - '254'
+    - - monster.cloud-ram.attack
+      - main.edit-2026-12-30_00-15-04-65314feb
+      - frame.2
+      - 2
+      - 640
+      - 0
+      - 320
+      - 256
+      - '178'
+      - '254'
+    - - monster.cloud-ram.attack
+      - main.edit-2026-12-30_00-15-04-65314feb
+      - frame.3
+      - 3
+      - 960
+      - 0
+      - 320
+      - 256
+      - '178'
+      - '254'
+    - - monster.cloud-ram.attack
+      - main.edit-2026-12-30_00-15-04-65314feb
+      - frame.4
+      - 4
+      - 0
+      - 256
+      - 320
+      - 256
+      - '178'
+      - '254'
+    - - monster.cloud-ram.attack
+      - main.edit-2026-12-30_00-15-04-65314feb
+      - frame.5
+      - 5
+      - 320
+      - 256
+      - 320
+      - 256
+      - '178'
+      - '254'
+    - - monster.cloud-ram.attack
+      - main.edit-2026-12-30_00-15-04-65314feb
+      - frame.6
+      - 6
+      - 640
+      - 256
+      - 320
+      - 256
+      - '178'
+      - '254'
+    - - monster.cloud-ram.attack
+      - main.edit-2026-12-30_00-15-04-65314feb
+      - frame.7
+      - 7
+      - 960
+      - 256
+      - 320
+      - 256
+      - '178'
+      - '254'
     - - monster.cloud-ram.hurt
       - main
       - frame.0
@@ -480,6 +749,86 @@ sprite_frames:
       - '254'
     - - monster.cloud-ram.hurt
       - main
+      - frame.7
+      - 7
+      - 960
+      - 256
+      - 320
+      - 256
+      - '150'
+      - '254'
+    - - monster.cloud-ram.hurt
+      - main.edit-2026-12-30_00-15-04-0f6d7e0e
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 320
+      - 256
+      - '150'
+      - '254'
+    - - monster.cloud-ram.hurt
+      - main.edit-2026-12-30_00-15-04-0f6d7e0e
+      - frame.1
+      - 1
+      - 320
+      - 0
+      - 320
+      - 256
+      - '150'
+      - '254'
+    - - monster.cloud-ram.hurt
+      - main.edit-2026-12-30_00-15-04-0f6d7e0e
+      - frame.2
+      - 2
+      - 640
+      - 0
+      - 320
+      - 256
+      - '150'
+      - '254'
+    - - monster.cloud-ram.hurt
+      - main.edit-2026-12-30_00-15-04-0f6d7e0e
+      - frame.3
+      - 3
+      - 960
+      - 0
+      - 320
+      - 256
+      - '150'
+      - '254'
+    - - monster.cloud-ram.hurt
+      - main.edit-2026-12-30_00-15-04-0f6d7e0e
+      - frame.4
+      - 4
+      - 0
+      - 256
+      - 320
+      - 256
+      - '150'
+      - '254'
+    - - monster.cloud-ram.hurt
+      - main.edit-2026-12-30_00-15-04-0f6d7e0e
+      - frame.5
+      - 5
+      - 320
+      - 256
+      - 320
+      - 256
+      - '150'
+      - '254'
+    - - monster.cloud-ram.hurt
+      - main.edit-2026-12-30_00-15-04-0f6d7e0e
+      - frame.6
+      - 6
+      - 640
+      - 256
+      - 320
+      - 256
+      - '150'
+      - '254'
+    - - monster.cloud-ram.hurt
+      - main.edit-2026-12-30_00-15-04-0f6d7e0e
       - frame.7
       - 7
       - 960
@@ -618,6 +967,86 @@ sprite_frames:
       - 256
       - '170'
       - '254'
+    - - monster.cloud-ram.ready
+      - main.edit-2026-12-30_00-15-04-eb6cda4b
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 320
+      - 256
+      - '170'
+      - '254'
+    - - monster.cloud-ram.ready
+      - main.edit-2026-12-30_00-15-04-eb6cda4b
+      - frame.1
+      - 1
+      - 320
+      - 0
+      - 320
+      - 256
+      - '170'
+      - '254'
+    - - monster.cloud-ram.ready
+      - main.edit-2026-12-30_00-15-04-eb6cda4b
+      - frame.2
+      - 2
+      - 640
+      - 0
+      - 320
+      - 256
+      - '170'
+      - '254'
+    - - monster.cloud-ram.ready
+      - main.edit-2026-12-30_00-15-04-eb6cda4b
+      - frame.3
+      - 3
+      - 960
+      - 0
+      - 320
+      - 256
+      - '170'
+      - '254'
+    - - monster.cloud-ram.ready
+      - main.edit-2026-12-30_00-15-04-eb6cda4b
+      - frame.4
+      - 4
+      - 1280
+      - 0
+      - 320
+      - 256
+      - '170'
+      - '254'
+    - - monster.cloud-ram.ready
+      - main.edit-2026-12-30_00-15-04-eb6cda4b
+      - frame.5
+      - 5
+      - 1600
+      - 0
+      - 320
+      - 256
+      - '170'
+      - '254'
+    - - monster.cloud-ram.ready
+      - main.edit-2026-12-30_00-15-04-eb6cda4b
+      - frame.6
+      - 6
+      - 1920
+      - 0
+      - 320
+      - 256
+      - '170'
+      - '254'
+    - - monster.cloud-ram.ready
+      - main.edit-2026-12-30_00-15-04-eb6cda4b
+      - frame.7
+      - 7
+      - 2240
+      - 0
+      - 320
+      - 256
+      - '170'
+      - '254'
 sprite_markers:
   columns:
     - animation_id
@@ -667,6 +1096,35 @@ sprite_sheet_versions:
       - 16080240a3c707861facc3eb57060e40c21a13d9826e8bf8e48091d266f6f5bf
       - 6
       - false
+    - - monster.cloud-ram.attack
+      - main.edit-2026-12-30_00-15-04-65314feb
+      - sprite.monster.cloud-ram.attack.main.image
+      - main-edit-2026-12-30_00-15-04-65314feb
+      - assets/sprites/monsters/registered/cloud-ram/attack-main/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 66.0
+        confirmedRevision: r1
+        mirroredFrames: false
+        previousRegistrations:
+        - managementId: sprite.monster.cloud-ram.attack.main.image
+          path: assets/sprites/monsters/registered/cloud-ram/attack-main/sheet.png
+          sha256: 6c6d43aa4dcce020b4eaff61ce1eb0d865df3f7357c90b220af95014b3f4ee6d
+          source:
+            repository: palette-2026-12-28_09-37-06-272786f0
+          version: main
+        - managementId: sprite.monster.cloud-ram.attack.main.animation
+          path: assets/sprites/monsters/registered/cloud-ram/attack-main/sheet.animation.json
+          sha256: bc5c72d23c897b048b5377f2c1c4db0ddf5c73ac743cdde0ed3bd02ea5dd8ee7
+          source:
+            repository: palette-2026-12-28_09-37-06-272786f0
+          version: main
+        sheetHistoryId: 2026-12-30_00-15-04-65314feb
+        source: palette-2026-12-28_09-37-06-272786f0
+      - 7d1a876ab4237cdcc57655509321e1e1b2de77fb6ed7504d9fc73f01ee220a91
+      - efa05b383f0bc96ae7bf0b3bb53efb05af5211b14c49da391eda55566b7bf4a2
+      - 6
+      - false
     - - monster.cloud-ram.hurt
       - main
       - sprite.monster.cloud-ram.hurt.main.image
@@ -677,6 +1135,35 @@ sprite_sheet_versions:
         source: palette-2026-12-28_09-37-36-0e70c988
       - df1d7b6f816c7ca4040d98f6f80be0ca28de038d2ee1c0cfd2a4606c866f4109
       - 451cb0da7ed6145e9af3126e3342d57b224fa882304c7c5a75acb23e77cb38ff
+      - 6
+      - false
+    - - monster.cloud-ram.hurt
+      - main.edit-2026-12-30_00-15-04-0f6d7e0e
+      - sprite.monster.cloud-ram.hurt.main.image
+      - main-edit-2026-12-30_00-15-04-0f6d7e0e
+      - assets/sprites/monsters/registered/cloud-ram/hurt-main/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 66.0
+        confirmedRevision: r1
+        mirroredFrames: false
+        previousRegistrations:
+        - managementId: sprite.monster.cloud-ram.hurt.main.image
+          path: assets/sprites/monsters/registered/cloud-ram/hurt-main/sheet.png
+          sha256: f0c0cf18d1ccb103266d1090a6c896e3400dbd39c1a7a2a725e81b5a73f5686d
+          source:
+            repository: palette-2026-12-28_09-37-36-0e70c988
+          version: main
+        - managementId: sprite.monster.cloud-ram.hurt.main.animation
+          path: assets/sprites/monsters/registered/cloud-ram/hurt-main/sheet.animation.json
+          sha256: df1d7b6f816c7ca4040d98f6f80be0ca28de038d2ee1c0cfd2a4606c866f4109
+          source:
+            repository: palette-2026-12-28_09-37-36-0e70c988
+          version: main
+        sheetHistoryId: 2026-12-30_00-15-04-0f6d7e0e
+        source: palette-2026-12-28_09-37-36-0e70c988
+      - b63382c0a6e5c280578d8b90b79b5ba97f7dcf2dbf308dbce93b88c549585c47
+      - 51da2fa079a809fb509a5b0dc738ea6f4f5f733b08c3cc036ae8ba2804b023bf
       - 6
       - false
     - - monster.cloud-ram.idle
@@ -703,30 +1190,63 @@ sprite_sheet_versions:
       - 053ba13fe5a7b2f557f0e84ea8bf82c499c44ee9e5f8a33c266281f845cc452b
       - 6
       - false
+    - - monster.cloud-ram.ready
+      - main.edit-2026-12-30_00-15-04-eb6cda4b
+      - sprite.monster.cloud-ram.ready.main.image
+      - main-edit-2026-12-30_00-15-04-eb6cda4b
+      - assets/sprites/monsters/registered/cloud-ram/ready-main/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 66.0
+        confirmedRevision: r1
+        mirroredFrames: false
+        previousRegistrations:
+        - managementId: sprite.monster.cloud-ram.ready.main.image
+          path: assets/sprites/monsters/registered/cloud-ram/ready-main/sheet.png
+          sha256: 66044e01cb17b807da1fe5397fcaac838dbf6ef7972183c6acd3252eaa007deb
+          source:
+            repository: palette-2026-12-28_09-36-35-4b8139eb
+          version: main
+        - managementId: sprite.monster.cloud-ram.ready.main.animation
+          path: assets/sprites/monsters/registered/cloud-ram/ready-main/sheet.animation.json
+          sha256: 6869176aa93f29a4ebf50706cddaa9249d85d13ea1c3263d8da5f31ae4fa86da
+          source:
+            repository: palette-2026-12-28_09-36-35-4b8139eb
+          version: main
+        sheetHistoryId: 2026-12-30_00-15-04-eb6cda4b
+        source: palette-2026-12-28_09-36-35-4b8139eb
+      - 90cd84e2227ec45b2739e3376105308cc89c9117b194e712bd33b398e41c4822
+      - bd52b7986fecb0cd4b95b38c23bba298919aaef6e0f849a10195404fc2bdbdd5
+      - 6
+      - false
 registrations:
 - managementId: sprite.monster.cloud-ram.attack.main.animation
   sheet:
   - monster.cloud-ram.attack
-  - main
+  - main.edit-2026-12-30_00-15-04-65314feb
   source:
     repository: palette-2026-12-28_09-37-06-272786f0
+    sheetHistoryId: 2026-12-30_00-15-04-65314feb
   version: main
 - image: original
   managementId: sprite.monster.cloud-ram.attack.main.image
   source:
     repository: palette-2026-12-28_09-37-06-272786f0
+    sheetHistoryId: 2026-12-30_00-15-04-65314feb
   version: main
 - managementId: sprite.monster.cloud-ram.hurt.main.animation
   sheet:
   - monster.cloud-ram.hurt
-  - main
+  - main.edit-2026-12-30_00-15-04-0f6d7e0e
   source:
     repository: palette-2026-12-28_09-37-36-0e70c988
+    sheetHistoryId: 2026-12-30_00-15-04-0f6d7e0e
   version: main
 - image: original
   managementId: sprite.monster.cloud-ram.hurt.main.image
   source:
     repository: palette-2026-12-28_09-37-36-0e70c988
+    sheetHistoryId: 2026-12-30_00-15-04-0f6d7e0e
   version: main
 - managementId: sprite.monster.cloud-ram.idle.main.animation
   sheet:
@@ -743,12 +1263,14 @@ registrations:
 - managementId: sprite.monster.cloud-ram.ready.main.animation
   sheet:
   - monster.cloud-ram.ready
-  - main
+  - main.edit-2026-12-30_00-15-04-eb6cda4b
   source:
     repository: palette-2026-12-28_09-36-35-4b8139eb
+    sheetHistoryId: 2026-12-30_00-15-04-eb6cda4b
   version: main
 - image: original
   managementId: sprite.monster.cloud-ram.ready.main.image
   source:
     repository: palette-2026-12-28_09-36-35-4b8139eb
+    sheetHistoryId: 2026-12-30_00-15-04-eb6cda4b
   version: main

@@ -15,8 +15,22 @@ image_versions:
       - 640
       - 256
       - /registered-assets/assets/sprites/monsters/registered/lotus-duck/attack-main/sheet.png
+    - - sprite.monster.lotus-duck.attack.main.image
+      - main-edit-2026-12-30_00-15-09-89b1318b
+      - assets/sprites/monsters/registered/lotus-duck/attack-main/sheet.png
+      - 8af47cda2e9f76302309abb7254d612dd5d809b3eb421c22cedd83f7c03c3b13
+      - 640
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/lotus-duck/attack-main/sheet.png
     - - sprite.monster.lotus-duck.hurt.main.image
       - main
+      - assets/sprites/monsters/registered/lotus-duck/hurt-main/sheet.png
+      - c77b3f5a1cf73449191bd2ea7ef8a5c91c72c11211364aaada711994762b0f3a
+      - 640
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/lotus-duck/hurt-main/sheet.png
+    - - sprite.monster.lotus-duck.hurt.main.image
+      - main-edit-2026-12-30_00-15-09-aefabf86
       - assets/sprites/monsters/registered/lotus-duck/hurt-main/sheet.png
       - c77b3f5a1cf73449191bd2ea7ef8a5c91c72c11211364aaada711994762b0f3a
       - 640
@@ -31,6 +45,13 @@ image_versions:
       - /registered-assets/assets/sprites/monsters/registered/lotus-duck/idle-main/sheet.png
     - - sprite.monster.lotus-duck.ready.main.image
       - main
+      - assets/sprites/monsters/registered/lotus-duck/ready-main/sheet.png
+      - b378f49a71d693dbf27befede5f9218cc946a1f7f519ad52615c0daec8908cd4
+      - 1440
+      - 128
+      - /registered-assets/assets/sprites/monsters/registered/lotus-duck/ready-main/sheet.png
+    - - sprite.monster.lotus-duck.ready.main.image
+      - main-edit-2026-12-30_00-15-09-ae73463d
       - assets/sprites/monsters/registered/lotus-duck/ready-main/sheet.png
       - b378f49a71d693dbf27befede5f9218cc946a1f7f519ad52615c0daec8908cd4
       - 1440
@@ -53,7 +74,7 @@ sprite_action_bindings:
       - battle
       - attack
       - monster.lotus-duck.attack
-      - main
+      - main.edit-2026-12-30_00-15-09-89b1318b
       - attack.down_left
       - null
       - '96'
@@ -63,7 +84,7 @@ sprite_action_bindings:
       - battle
       - hurt
       - monster.lotus-duck.hurt
-      - main
+      - main.edit-2026-12-30_00-15-09-aefabf86
       - hurt.down_left
       - null
       - '96'
@@ -73,7 +94,7 @@ sprite_action_bindings:
       - battle
       - ready
       - monster.lotus-duck.ready
-      - main
+      - main.edit-2026-12-30_00-15-09-ae73463d
       - ready.down_left
       - null
       - '96'
@@ -146,6 +167,54 @@ sprite_clip_frames:
       - 7
       - frame.7
       - 166
+    - - monster.lotus-duck.attack
+      - main.edit-2026-12-30_00-15-09-89b1318b
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.lotus-duck.attack
+      - main.edit-2026-12-30_00-15-09-89b1318b
+      - attack.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.lotus-duck.attack
+      - main.edit-2026-12-30_00-15-09-89b1318b
+      - attack.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.lotus-duck.attack
+      - main.edit-2026-12-30_00-15-09-89b1318b
+      - attack.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.lotus-duck.attack
+      - main.edit-2026-12-30_00-15-09-89b1318b
+      - attack.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.lotus-duck.attack
+      - main.edit-2026-12-30_00-15-09-89b1318b
+      - attack.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.lotus-duck.attack
+      - main.edit-2026-12-30_00-15-09-89b1318b
+      - attack.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.lotus-duck.attack
+      - main.edit-2026-12-30_00-15-09-89b1318b
+      - attack.down_left
+      - 7
+      - frame.7
+      - 166
     - - monster.lotus-duck.hurt
       - main
       - hurt.down_left
@@ -190,6 +259,54 @@ sprite_clip_frames:
       - 167
     - - monster.lotus-duck.hurt
       - main
+      - hurt.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.lotus-duck.hurt
+      - main.edit-2026-12-30_00-15-09-aefabf86
+      - hurt.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.lotus-duck.hurt
+      - main.edit-2026-12-30_00-15-09-aefabf86
+      - hurt.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.lotus-duck.hurt
+      - main.edit-2026-12-30_00-15-09-aefabf86
+      - hurt.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.lotus-duck.hurt
+      - main.edit-2026-12-30_00-15-09-aefabf86
+      - hurt.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.lotus-duck.hurt
+      - main.edit-2026-12-30_00-15-09-aefabf86
+      - hurt.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.lotus-duck.hurt
+      - main.edit-2026-12-30_00-15-09-aefabf86
+      - hurt.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.lotus-duck.hurt
+      - main.edit-2026-12-30_00-15-09-aefabf86
+      - hurt.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.lotus-duck.hurt
+      - main.edit-2026-12-30_00-15-09-aefabf86
       - hurt.down_left
       - 7
       - frame.7
@@ -296,6 +413,60 @@ sprite_clip_frames:
       - 8
       - frame.8
       - 167
+    - - monster.lotus-duck.ready
+      - main.edit-2026-12-30_00-15-09-ae73463d
+      - ready.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.lotus-duck.ready
+      - main.edit-2026-12-30_00-15-09-ae73463d
+      - ready.down_left
+      - 1
+      - frame.1
+      - 166
+    - - monster.lotus-duck.ready
+      - main.edit-2026-12-30_00-15-09-ae73463d
+      - ready.down_left
+      - 2
+      - frame.2
+      - 167
+    - - monster.lotus-duck.ready
+      - main.edit-2026-12-30_00-15-09-ae73463d
+      - ready.down_left
+      - 3
+      - frame.3
+      - 167
+    - - monster.lotus-duck.ready
+      - main.edit-2026-12-30_00-15-09-ae73463d
+      - ready.down_left
+      - 4
+      - frame.4
+      - 166
+    - - monster.lotus-duck.ready
+      - main.edit-2026-12-30_00-15-09-ae73463d
+      - ready.down_left
+      - 5
+      - frame.5
+      - 167
+    - - monster.lotus-duck.ready
+      - main.edit-2026-12-30_00-15-09-ae73463d
+      - ready.down_left
+      - 6
+      - frame.6
+      - 167
+    - - monster.lotus-duck.ready
+      - main.edit-2026-12-30_00-15-09-ae73463d
+      - ready.down_left
+      - 7
+      - frame.7
+      - 166
+    - - monster.lotus-duck.ready
+      - main.edit-2026-12-30_00-15-09-ae73463d
+      - ready.down_left
+      - 8
+      - frame.8
+      - 167
 sprite_clips:
   columns:
     - animation_id
@@ -315,8 +486,24 @@ sprite_clips:
       - down_left
       - false
       - null
+    - - monster.lotus-duck.attack
+      - main.edit-2026-12-30_00-15-09-89b1318b
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
     - - monster.lotus-duck.hurt
       - main
+      - hurt.down_left
+      - 0
+      - hurt
+      - down_left
+      - false
+      - null
+    - - monster.lotus-duck.hurt
+      - main.edit-2026-12-30_00-15-09-aefabf86
       - hurt.down_left
       - 0
       - hurt
@@ -333,6 +520,14 @@ sprite_clips:
       - null
     - - monster.lotus-duck.ready
       - main
+      - ready.down_left
+      - 0
+      - ready
+      - down_left
+      - true
+      - null
+    - - monster.lotus-duck.ready
+      - main.edit-2026-12-30_00-15-09-ae73463d
       - ready.down_left
       - 0
       - ready
@@ -432,6 +627,86 @@ sprite_frames:
       - 128
       - '88'
       - '126'
+    - - monster.lotus-duck.attack
+      - main.edit-2026-12-30_00-15-09-89b1318b
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 160
+      - 128
+      - '88'
+      - '126'
+    - - monster.lotus-duck.attack
+      - main.edit-2026-12-30_00-15-09-89b1318b
+      - frame.1
+      - 1
+      - 160
+      - 0
+      - 160
+      - 128
+      - '88'
+      - '126'
+    - - monster.lotus-duck.attack
+      - main.edit-2026-12-30_00-15-09-89b1318b
+      - frame.2
+      - 2
+      - 320
+      - 0
+      - 160
+      - 128
+      - '88'
+      - '126'
+    - - monster.lotus-duck.attack
+      - main.edit-2026-12-30_00-15-09-89b1318b
+      - frame.3
+      - 3
+      - 480
+      - 0
+      - 160
+      - 128
+      - '88'
+      - '126'
+    - - monster.lotus-duck.attack
+      - main.edit-2026-12-30_00-15-09-89b1318b
+      - frame.4
+      - 4
+      - 0
+      - 128
+      - 160
+      - 128
+      - '88'
+      - '126'
+    - - monster.lotus-duck.attack
+      - main.edit-2026-12-30_00-15-09-89b1318b
+      - frame.5
+      - 5
+      - 160
+      - 128
+      - 160
+      - 128
+      - '88'
+      - '126'
+    - - monster.lotus-duck.attack
+      - main.edit-2026-12-30_00-15-09-89b1318b
+      - frame.6
+      - 6
+      - 320
+      - 128
+      - 160
+      - 128
+      - '88'
+      - '126'
+    - - monster.lotus-duck.attack
+      - main.edit-2026-12-30_00-15-09-89b1318b
+      - frame.7
+      - 7
+      - 480
+      - 128
+      - 160
+      - 128
+      - '88'
+      - '126'
     - - monster.lotus-duck.hurt
       - main
       - frame.0
@@ -504,6 +779,86 @@ sprite_frames:
       - '126'
     - - monster.lotus-duck.hurt
       - main
+      - frame.7
+      - 7
+      - 480
+      - 128
+      - 160
+      - 128
+      - '70'
+      - '126'
+    - - monster.lotus-duck.hurt
+      - main.edit-2026-12-30_00-15-09-aefabf86
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 160
+      - 128
+      - '70'
+      - '126'
+    - - monster.lotus-duck.hurt
+      - main.edit-2026-12-30_00-15-09-aefabf86
+      - frame.1
+      - 1
+      - 160
+      - 0
+      - 160
+      - 128
+      - '70'
+      - '126'
+    - - monster.lotus-duck.hurt
+      - main.edit-2026-12-30_00-15-09-aefabf86
+      - frame.2
+      - 2
+      - 320
+      - 0
+      - 160
+      - 128
+      - '70'
+      - '126'
+    - - monster.lotus-duck.hurt
+      - main.edit-2026-12-30_00-15-09-aefabf86
+      - frame.3
+      - 3
+      - 480
+      - 0
+      - 160
+      - 128
+      - '70'
+      - '126'
+    - - monster.lotus-duck.hurt
+      - main.edit-2026-12-30_00-15-09-aefabf86
+      - frame.4
+      - 4
+      - 0
+      - 128
+      - 160
+      - 128
+      - '70'
+      - '126'
+    - - monster.lotus-duck.hurt
+      - main.edit-2026-12-30_00-15-09-aefabf86
+      - frame.5
+      - 5
+      - 160
+      - 128
+      - 160
+      - 128
+      - '70'
+      - '126'
+    - - monster.lotus-duck.hurt
+      - main.edit-2026-12-30_00-15-09-aefabf86
+      - frame.6
+      - 6
+      - 320
+      - 128
+      - 160
+      - 128
+      - '70'
+      - '126'
+    - - monster.lotus-duck.hurt
+      - main.edit-2026-12-30_00-15-09-aefabf86
       - frame.7
       - 7
       - 480
@@ -682,6 +1037,96 @@ sprite_frames:
       - 128
       - '84'
       - '126'
+    - - monster.lotus-duck.ready
+      - main.edit-2026-12-30_00-15-09-ae73463d
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 160
+      - 128
+      - '84'
+      - '126'
+    - - monster.lotus-duck.ready
+      - main.edit-2026-12-30_00-15-09-ae73463d
+      - frame.1
+      - 1
+      - 160
+      - 0
+      - 160
+      - 128
+      - '84'
+      - '126'
+    - - monster.lotus-duck.ready
+      - main.edit-2026-12-30_00-15-09-ae73463d
+      - frame.2
+      - 2
+      - 320
+      - 0
+      - 160
+      - 128
+      - '84'
+      - '126'
+    - - monster.lotus-duck.ready
+      - main.edit-2026-12-30_00-15-09-ae73463d
+      - frame.3
+      - 3
+      - 480
+      - 0
+      - 160
+      - 128
+      - '84'
+      - '126'
+    - - monster.lotus-duck.ready
+      - main.edit-2026-12-30_00-15-09-ae73463d
+      - frame.4
+      - 4
+      - 640
+      - 0
+      - 160
+      - 128
+      - '84'
+      - '126'
+    - - monster.lotus-duck.ready
+      - main.edit-2026-12-30_00-15-09-ae73463d
+      - frame.5
+      - 5
+      - 800
+      - 0
+      - 160
+      - 128
+      - '84'
+      - '126'
+    - - monster.lotus-duck.ready
+      - main.edit-2026-12-30_00-15-09-ae73463d
+      - frame.6
+      - 6
+      - 960
+      - 0
+      - 160
+      - 128
+      - '84'
+      - '126'
+    - - monster.lotus-duck.ready
+      - main.edit-2026-12-30_00-15-09-ae73463d
+      - frame.7
+      - 7
+      - 1120
+      - 0
+      - 160
+      - 128
+      - '84'
+      - '126'
+    - - monster.lotus-duck.ready
+      - main.edit-2026-12-30_00-15-09-ae73463d
+      - frame.8
+      - 8
+      - 1280
+      - 0
+      - 160
+      - 128
+      - '84'
+      - '126'
 sprite_markers:
   columns:
     - animation_id
@@ -731,6 +1176,35 @@ sprite_sheet_versions:
       - 5fa8234aac9b6c2c7c094c7e28a0edcd5479b33f260d4067550c1675aae48ea0
       - 6
       - false
+    - - monster.lotus-duck.attack
+      - main.edit-2026-12-30_00-15-09-89b1318b
+      - sprite.monster.lotus-duck.attack.main.image
+      - main-edit-2026-12-30_00-15-09-89b1318b
+      - assets/sprites/monsters/registered/lotus-duck/attack-main/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 35.0
+        confirmedRevision: r1
+        mirroredFrames: false
+        previousRegistrations:
+        - managementId: sprite.monster.lotus-duck.attack.main.image
+          path: assets/sprites/monsters/registered/lotus-duck/attack-main/sheet.png
+          sha256: 8af47cda2e9f76302309abb7254d612dd5d809b3eb421c22cedd83f7c03c3b13
+          source:
+            repository: palette-2026-12-28_09-25-12-008df515
+          version: main
+        - managementId: sprite.monster.lotus-duck.attack.main.animation
+          path: assets/sprites/monsters/registered/lotus-duck/attack-main/sheet.animation.json
+          sha256: 99c17c5952d55e7fe5e7c80e0aea6812466defb96f60b69ea29255cbcf12d7e2
+          source:
+            repository: palette-2026-12-28_09-25-12-008df515
+          version: main
+        sheetHistoryId: 2026-12-30_00-15-09-89b1318b
+        source: palette-2026-12-28_09-25-12-008df515
+      - ad3b37e2d37fd1b7b28abd404290cd1389d9b9ea848e9b3cb9d150f88c424dac
+      - 56b2c872e70b7b769d17f92b41874395ec882cf47efb06b5b560853077f712fe
+      - 6
+      - false
     - - monster.lotus-duck.hurt
       - main
       - sprite.monster.lotus-duck.hurt.main.image
@@ -741,6 +1215,35 @@ sprite_sheet_versions:
         source: palette-2026-12-28_09-25-42-53783580
       - c5adde507f307b0cf51d17b9986da1abbbd882a66c10732f0a30da383d3e3f39
       - b1c4af98c55d49076793633f6acbae38fb6e44b3a471da2bf9066bef62a80860
+      - 6
+      - false
+    - - monster.lotus-duck.hurt
+      - main.edit-2026-12-30_00-15-09-aefabf86
+      - sprite.monster.lotus-duck.hurt.main.image
+      - main-edit-2026-12-30_00-15-09-aefabf86
+      - assets/sprites/monsters/registered/lotus-duck/hurt-main/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 35.0
+        confirmedRevision: r1
+        mirroredFrames: false
+        previousRegistrations:
+        - managementId: sprite.monster.lotus-duck.hurt.main.image
+          path: assets/sprites/monsters/registered/lotus-duck/hurt-main/sheet.png
+          sha256: c77b3f5a1cf73449191bd2ea7ef8a5c91c72c11211364aaada711994762b0f3a
+          source:
+            repository: palette-2026-12-28_09-25-42-53783580
+          version: main
+        - managementId: sprite.monster.lotus-duck.hurt.main.animation
+          path: assets/sprites/monsters/registered/lotus-duck/hurt-main/sheet.animation.json
+          sha256: c5adde507f307b0cf51d17b9986da1abbbd882a66c10732f0a30da383d3e3f39
+          source:
+            repository: palette-2026-12-28_09-25-42-53783580
+          version: main
+        sheetHistoryId: 2026-12-30_00-15-09-aefabf86
+        source: palette-2026-12-28_09-25-42-53783580
+      - 502d0f44463e3efdcfdd7874fabf3ee10728539faf3e42525b792ff92efb66e9
+      - c7f9f269c0950a72a5ae2641527e3dbdb4c5801ee66aceb43f920a13a8490b3c
       - 6
       - false
     - - monster.lotus-duck.idle
@@ -767,30 +1270,63 @@ sprite_sheet_versions:
       - 312a765af309c7723deef99797ac9a30fa6266656fab7a611098d1e8f8025c49
       - 6
       - false
+    - - monster.lotus-duck.ready
+      - main.edit-2026-12-30_00-15-09-ae73463d
+      - sprite.monster.lotus-duck.ready.main.image
+      - main-edit-2026-12-30_00-15-09-ae73463d
+      - assets/sprites/monsters/registered/lotus-duck/ready-main/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 35.0
+        confirmedRevision: r1
+        mirroredFrames: false
+        previousRegistrations:
+        - managementId: sprite.monster.lotus-duck.ready.main.image
+          path: assets/sprites/monsters/registered/lotus-duck/ready-main/sheet.png
+          sha256: b378f49a71d693dbf27befede5f9218cc946a1f7f519ad52615c0daec8908cd4
+          source:
+            repository: palette-2026-12-28_09-24-41-cddc606d
+          version: main
+        - managementId: sprite.monster.lotus-duck.ready.main.animation
+          path: assets/sprites/monsters/registered/lotus-duck/ready-main/sheet.animation.json
+          sha256: 766b36e9b5a153c57a0c145cc2e04b916927565f297e10f1e7ce906180464ae0
+          source:
+            repository: palette-2026-12-28_09-24-41-cddc606d
+          version: main
+        sheetHistoryId: 2026-12-30_00-15-09-ae73463d
+        source: palette-2026-12-28_09-24-41-cddc606d
+      - 7fb02042bd4e84012c542a1492dbb5cc174051d29ad782d50e61fcd96cf3da57
+      - 63755b9f68d9e1c8550f4db10482b293352ea0399609645a0f5c4ba13d0ad4ac
+      - 6
+      - false
 registrations:
 - managementId: sprite.monster.lotus-duck.attack.main.animation
   sheet:
   - monster.lotus-duck.attack
-  - main
+  - main.edit-2026-12-30_00-15-09-89b1318b
   source:
     repository: palette-2026-12-28_09-25-12-008df515
+    sheetHistoryId: 2026-12-30_00-15-09-89b1318b
   version: main
 - image: original
   managementId: sprite.monster.lotus-duck.attack.main.image
   source:
     repository: palette-2026-12-28_09-25-12-008df515
+    sheetHistoryId: 2026-12-30_00-15-09-89b1318b
   version: main
 - managementId: sprite.monster.lotus-duck.hurt.main.animation
   sheet:
   - monster.lotus-duck.hurt
-  - main
+  - main.edit-2026-12-30_00-15-09-aefabf86
   source:
     repository: palette-2026-12-28_09-25-42-53783580
+    sheetHistoryId: 2026-12-30_00-15-09-aefabf86
   version: main
 - image: original
   managementId: sprite.monster.lotus-duck.hurt.main.image
   source:
     repository: palette-2026-12-28_09-25-42-53783580
+    sheetHistoryId: 2026-12-30_00-15-09-aefabf86
   version: main
 - managementId: sprite.monster.lotus-duck.idle.main.animation
   sheet:
@@ -807,12 +1343,14 @@ registrations:
 - managementId: sprite.monster.lotus-duck.ready.main.animation
   sheet:
   - monster.lotus-duck.ready
-  - main
+  - main.edit-2026-12-30_00-15-09-ae73463d
   source:
     repository: palette-2026-12-28_09-24-41-cddc606d
+    sheetHistoryId: 2026-12-30_00-15-09-ae73463d
   version: main
 - image: original
   managementId: sprite.monster.lotus-duck.ready.main.image
   source:
     repository: palette-2026-12-28_09-24-41-cddc606d
+    sheetHistoryId: 2026-12-30_00-15-09-ae73463d
   version: main

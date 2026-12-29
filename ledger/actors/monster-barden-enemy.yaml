@@ -15,6 +15,13 @@ image_versions:
       - 256
       - 256
       - /registered-assets/assets/sprites/monsters/registered/barden-enemy/attack-main/sheet.png
+    - - sprite.monster.barden-enemy.attack.main.image
+      - main-edit-2026-12-30_00-15-02-87ea043f
+      - assets/sprites/monsters/registered/barden-enemy/attack-main/sheet.png
+      - e7fb4e5306171e95f85a5f10dd56d31e012fbad8541a99e41fa641d5520a8d0b
+      - 256
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/barden-enemy/attack-main/sheet.png
     - - sprite.monster.barden-enemy.hurt.main.image
       - main
       - assets/sprites/monsters/registered/barden-enemy/hurt-main/sheet.png
@@ -22,8 +29,22 @@ image_versions:
       - 256
       - 256
       - /registered-assets/assets/sprites/monsters/registered/barden-enemy/hurt-main/sheet.png
+    - - sprite.monster.barden-enemy.hurt.main.image
+      - main-edit-2026-12-30_00-15-02-924e56f8
+      - assets/sprites/monsters/registered/barden-enemy/hurt-main/sheet.png
+      - 47941e70a89d709a121bca5be27b2c3c0392a97ff06d5431a4afbf088ec1a1cb
+      - 256
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/barden-enemy/hurt-main/sheet.png
     - - sprite.monster.barden-enemy.ready.main.image
       - main
+      - assets/sprites/monsters/registered/barden-enemy/ready-main/sheet.png
+      - 6ab23df36e79efa088f2bea0c0cf81407d5db022a3c88e8bfea711f112c93acb
+      - 256
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/barden-enemy/ready-main/sheet.png
+    - - sprite.monster.barden-enemy.ready.main.image
+      - main-edit-2026-12-30_00-15-02-dd54473a
       - assets/sprites/monsters/registered/barden-enemy/ready-main/sheet.png
       - 6ab23df36e79efa088f2bea0c0cf81407d5db022a3c88e8bfea711f112c93acb
       - 256
@@ -46,7 +67,7 @@ sprite_action_bindings:
       - battle
       - attack
       - monster.barden-enemy.attack
-      - main
+      - main.edit-2026-12-30_00-15-02-87ea043f
       - attack.down_left
       - null
       - '192'
@@ -56,7 +77,7 @@ sprite_action_bindings:
       - battle
       - hurt
       - monster.barden-enemy.hurt
-      - main
+      - main.edit-2026-12-30_00-15-02-924e56f8
       - hurt.down_left
       - null
       - '192'
@@ -66,7 +87,7 @@ sprite_action_bindings:
       - battle
       - ready
       - monster.barden-enemy.ready
-      - main
+      - main.edit-2026-12-30_00-15-02-dd54473a
       - ready.down_left
       - null
       - '192'
@@ -87,14 +108,32 @@ sprite_clip_frames:
       - 0
       - frame.0
       - 167
+    - - monster.barden-enemy.attack
+      - main.edit-2026-12-30_00-15-02-87ea043f
+      - attack.down_left
+      - 0
+      - frame.0
+      - 167
     - - monster.barden-enemy.hurt
       - main
       - hurt.down_left
       - 0
       - frame.0
       - 167
+    - - monster.barden-enemy.hurt
+      - main.edit-2026-12-30_00-15-02-924e56f8
+      - hurt.down_left
+      - 0
+      - frame.0
+      - 167
     - - monster.barden-enemy.ready
       - main
+      - ready.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.barden-enemy.ready
+      - main.edit-2026-12-30_00-15-02-dd54473a
       - ready.down_left
       - 0
       - frame.0
@@ -118,6 +157,14 @@ sprite_clips:
       - down_left
       - false
       - null
+    - - monster.barden-enemy.attack
+      - main.edit-2026-12-30_00-15-02-87ea043f
+      - attack.down_left
+      - 0
+      - attack
+      - down_left
+      - false
+      - null
     - - monster.barden-enemy.hurt
       - main
       - hurt.down_left
@@ -126,8 +173,24 @@ sprite_clips:
       - down_left
       - false
       - null
+    - - monster.barden-enemy.hurt
+      - main.edit-2026-12-30_00-15-02-924e56f8
+      - hurt.down_left
+      - 0
+      - hurt
+      - down_left
+      - false
+      - null
     - - monster.barden-enemy.ready
       - main
+      - ready.down_left
+      - 0
+      - ready
+      - down_left
+      - true
+      - null
+    - - monster.barden-enemy.ready
+      - main.edit-2026-12-30_00-15-02-dd54473a
       - ready.down_left
       - 0
       - ready
@@ -157,6 +220,16 @@ sprite_frames:
       - 256
       - '128'
       - '253'
+    - - monster.barden-enemy.attack
+      - main.edit-2026-12-30_00-15-02-87ea043f
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '253'
     - - monster.barden-enemy.hurt
       - main
       - frame.0
@@ -167,8 +240,28 @@ sprite_frames:
       - 256
       - '128'
       - '253'
+    - - monster.barden-enemy.hurt
+      - main.edit-2026-12-30_00-15-02-924e56f8
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '253'
     - - monster.barden-enemy.ready
       - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '253'
+    - - monster.barden-enemy.ready
+      - main.edit-2026-12-30_00-15-02-dd54473a
       - frame.0
       - 0
       - 0
@@ -226,6 +319,35 @@ sprite_sheet_versions:
       - 0dd8d15a866ea65f792f4553fde29748fea5316649775fc8d44d649cbc971b36
       - 6
       - false
+    - - monster.barden-enemy.attack
+      - main.edit-2026-12-30_00-15-02-87ea043f
+      - sprite.monster.barden-enemy.attack.main.image
+      - main-edit-2026-12-30_00-15-02-87ea043f
+      - assets/sprites/monsters/registered/barden-enemy/attack-main/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 4.0
+        confirmedRevision: r1
+        mirroredFrames: false
+        previousRegistrations:
+        - managementId: sprite.monster.barden-enemy.attack.main.image
+          path: assets/sprites/monsters/registered/barden-enemy/attack-main/sheet.png
+          sha256: e7fb4e5306171e95f85a5f10dd56d31e012fbad8541a99e41fa641d5520a8d0b
+          source:
+            repository: imagegen
+          version: main
+        - managementId: sprite.monster.barden-enemy.attack.main.animation
+          path: assets/sprites/monsters/registered/barden-enemy/attack-main/sheet.animation.json
+          sha256: 95b7e3647e8b3adf1b6b167b38f7e05d4725168c510b714b76d83196547bbc7b
+          source:
+            repository: imagegen
+          version: main
+        sheetHistoryId: 2026-12-30_00-15-02-87ea043f
+        source: imagegen
+      - f6d2e9a62e4f9107d9c216cf2e7fafde396c31ee7101eb651ee1caf2b4923a68
+      - 35123869d5725214cad5a57ee23e8aaff6069157964d4928821121efdf38b890
+      - 6
+      - false
     - - monster.barden-enemy.hurt
       - main
       - sprite.monster.barden-enemy.hurt.main.image
@@ -236,6 +358,35 @@ sprite_sheet_versions:
         source: imagegen
       - f2658b86f9bbb74802d50c5a95e1e81b5dc5e8ffd767d66a1a855d6c77be948b
       - 0dd8d15a866ea65f792f4553fde29748fea5316649775fc8d44d649cbc971b36
+      - 6
+      - false
+    - - monster.barden-enemy.hurt
+      - main.edit-2026-12-30_00-15-02-924e56f8
+      - sprite.monster.barden-enemy.hurt.main.image
+      - main-edit-2026-12-30_00-15-02-924e56f8
+      - assets/sprites/monsters/registered/barden-enemy/hurt-main/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 4.0
+        confirmedRevision: r1
+        mirroredFrames: false
+        previousRegistrations:
+        - managementId: sprite.monster.barden-enemy.hurt.main.image
+          path: assets/sprites/monsters/registered/barden-enemy/hurt-main/sheet.png
+          sha256: 47941e70a89d709a121bca5be27b2c3c0392a97ff06d5431a4afbf088ec1a1cb
+          source:
+            repository: imagegen
+          version: main
+        - managementId: sprite.monster.barden-enemy.hurt.main.animation
+          path: assets/sprites/monsters/registered/barden-enemy/hurt-main/sheet.animation.json
+          sha256: f2658b86f9bbb74802d50c5a95e1e81b5dc5e8ffd767d66a1a855d6c77be948b
+          source:
+            repository: imagegen
+          version: main
+        sheetHistoryId: 2026-12-30_00-15-02-924e56f8
+        source: imagegen
+      - 4c4391168c7d72c61ade3a5854dbc97e311741f5b5174ac3bc42cbc691e5662f
+      - bb8d88951627aaef2dbd1a0cf281134e4274463a4a5be65af8edbb755dd5376d
       - 6
       - false
     - - monster.barden-enemy.ready
@@ -250,40 +401,75 @@ sprite_sheet_versions:
       - 0dd8d15a866ea65f792f4553fde29748fea5316649775fc8d44d649cbc971b36
       - 6
       - false
+    - - monster.barden-enemy.ready
+      - main.edit-2026-12-30_00-15-02-dd54473a
+      - sprite.monster.barden-enemy.ready.main.image
+      - main-edit-2026-12-30_00-15-02-dd54473a
+      - assets/sprites/monsters/registered/barden-enemy/ready-main/sheet.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 4.0
+        confirmedRevision: r1
+        mirroredFrames: false
+        previousRegistrations:
+        - managementId: sprite.monster.barden-enemy.ready.main.image
+          path: assets/sprites/monsters/registered/barden-enemy/ready-main/sheet.png
+          sha256: 6ab23df36e79efa088f2bea0c0cf81407d5db022a3c88e8bfea711f112c93acb
+          source:
+            repository: imagegen
+          version: main
+        - managementId: sprite.monster.barden-enemy.ready.main.animation
+          path: assets/sprites/monsters/registered/barden-enemy/ready-main/sheet.animation.json
+          sha256: 8b34dfdac0f67ea9bb25aee7dfaa61b83271db65a157188a9e76636c32977d7a
+          source:
+            repository: imagegen
+          version: main
+        sheetHistoryId: 2026-12-30_00-15-02-dd54473a
+        source: imagegen
+      - acabeaa0f634f60074db843431e241c9be926853fa77827013f3eaf50aa3d025
+      - d1c817575ed7d602f68db692e61f53590768556ac86db5be413c7d8fb0ed8e91
+      - 6
+      - false
 registrations:
 - managementId: sprite.monster.barden-enemy.attack.main.animation
   sheet:
   - monster.barden-enemy.attack
-  - main
+  - main.edit-2026-12-30_00-15-02-87ea043f
   source:
     repository: imagegen
+    sheetHistoryId: 2026-12-30_00-15-02-87ea043f
   version: main
 - image: original
   managementId: sprite.monster.barden-enemy.attack.main.image
   source:
     repository: imagegen
+    sheetHistoryId: 2026-12-30_00-15-02-87ea043f
   version: main
 - managementId: sprite.monster.barden-enemy.hurt.main.animation
   sheet:
   - monster.barden-enemy.hurt
-  - main
+  - main.edit-2026-12-30_00-15-02-924e56f8
   source:
     repository: imagegen
+    sheetHistoryId: 2026-12-30_00-15-02-924e56f8
   version: main
 - image: original
   managementId: sprite.monster.barden-enemy.hurt.main.image
   source:
     repository: imagegen
+    sheetHistoryId: 2026-12-30_00-15-02-924e56f8
   version: main
 - managementId: sprite.monster.barden-enemy.ready.main.animation
   sheet:
   - monster.barden-enemy.ready
-  - main
+  - main.edit-2026-12-30_00-15-02-dd54473a
   source:
     repository: imagegen
+    sheetHistoryId: 2026-12-30_00-15-02-dd54473a
   version: main
 - image: original
   managementId: sprite.monster.barden-enemy.ready.main.image
   source:
     repository: imagegen
+    sheetHistoryId: 2026-12-30_00-15-02-dd54473a
   version: main
