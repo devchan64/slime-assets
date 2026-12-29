@@ -277,7 +277,7 @@ terrain/battlefields/silver-marsh-field-5.yaml:
     - position:
         column: 5
         row: 5
-      textureKey: grass
+      textureKey: silver-marsh-muddy-grass-v1
     - position:
         column: 8
         row: 5
@@ -538,12 +538,12 @@ terrain/battlefields/silver-marsh-field-5.yaml:
     objects:
     - blockedCells:
       - - 5
-        - 4
+        - 5
       id: silver-marsh-obstacle-1
       kind: decoration
       position:
         column: 5
-        row: 4
+        row: 5
       role: obstacle
       textureKey: town-reedhaven-willow-leaf-shrub-v1
     - id: silver-marsh-scenery-1
@@ -576,6 +576,48 @@ terrain/battlefields/silver-marsh-field-5.yaml:
         column: 8
         row: 10
       textureKey: town-reedhaven-broad-marsh-fern-v1
+    - id: bank-reeds-0
+      kind: decoration
+      position:
+        column: 8
+        row: 3
+      textureKey: silver-marsh-silver-reed-v1
+    - id: bank-reeds-1
+      kind: decoration
+      position:
+        column: 9
+        row: 3
+      textureKey: silver-marsh-silver-reed-v1
+    - id: bank-reeds-2
+      kind: decoration
+      position:
+        column: 8
+        row: 4
+      textureKey: town-reedhaven-river-sedge-tuft-v1
+    - id: bank-reeds-3
+      kind: decoration
+      position:
+        column: 4
+        row: 8
+      textureKey: town-low-reeds-v1
+    - id: bank-reeds-4
+      kind: decoration
+      position:
+        column: 3
+        row: 8
+      textureKey: town-reedhaven-blue-marsh-iris-v1
+    - id: bank-reeds-5
+      kind: decoration
+      position:
+        column: 4
+        row: 9
+      textureKey: town-reedhaven-broad-marsh-fern-v1
+    - id: bank-reeds-6
+      kind: decoration
+      position:
+        column: 3
+        row: 9
+      textureKey: silver-marsh-silver-reed-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
@@ -583,8 +625,8 @@ terrain/battlefields/silver-marsh-field-5.yaml:
     - eeeeeeHeeeee
     - eeeeeHHeeeee
     - eeeeeHHeeeee
-    - eeeeetHeeeee
-    - eeeeeeHHeeeu
+    - eeeeeHHeeeee
+    - eeeeetHHeeeu
     - eeeeeeHHeeeu
     - eeeeeeHHeeeu
     - eeeeeeHHeeee
@@ -593,11 +635,11 @@ terrain/battlefields/silver-marsh-field-5.yaml:
     - uuuueHHeeeee
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.silver-marsh-field-5
-  revision: 7
+  revision: 8
 registrations:
 - managementId: config.terrain.battlefields.silver-marsh-field-5
   path: assets/maps/terrain/battlefields/silver-marsh-field-5.yaml
-  sha256: 6e2018b771098a6fef819cc0f94b267bb527a342462171e74684eeef9a9bd1e1
+  sha256: 9e4522bb94797011231a47f3caa5a9141d142e0101974834a1b79217d29f4ee1
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/silver-marsh-field-5.yaml

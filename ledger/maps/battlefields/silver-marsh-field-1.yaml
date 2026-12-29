@@ -167,6 +167,10 @@ terrain/battlefields/silver-marsh-field-1.yaml:
         row: 2
       textureKey: grass
     - position:
+        column: 5
+        row: 2
+      textureKey: grass
+    - position:
         column: 6
         row: 2
       textureKey: grass
@@ -309,7 +313,7 @@ terrain/battlefields/silver-marsh-field-1.yaml:
     - position:
         column: 5
         row: 5
-      textureKey: grass
+      textureKey: silver-marsh-muddy-grass-v1
     - position:
         column: 6
         row: 5
@@ -409,7 +413,7 @@ terrain/battlefields/silver-marsh-field-1.yaml:
     - position:
         column: 6
         row: 7
-      textureKey: grass
+      textureKey: silver-marsh-muddy-grass-v1
     - position:
         column: 7
         row: 7
@@ -548,6 +552,10 @@ terrain/battlefields/silver-marsh-field-1.yaml:
       textureKey: grass
     - position:
         column: 5
+        row: 10
+      textureKey: grass
+    - position:
+        column: 6
         row: 10
       textureKey: grass
     - position:
@@ -622,22 +630,22 @@ terrain/battlefields/silver-marsh-field-1.yaml:
     objects:
     - blockedCells:
       - - 5
-        - 2
+        - 5
       id: silver-marsh-obstacle-1
       kind: decoration
       position:
         column: 5
-        row: 2
+        row: 5
       role: obstacle
       textureKey: town-reedhaven-water-mint-bush-v1
     - blockedCells:
       - - 6
-        - 10
+        - 7
       id: silver-marsh-obstacle-2
       kind: decoration
       position:
         column: 6
-        row: 10
+        row: 7
       role: obstacle
       textureKey: town-reedhaven-willow-leaf-shrub-v1
     - id: silver-marsh-scenery-1
@@ -664,28 +672,70 @@ terrain/battlefields/silver-marsh-field-1.yaml:
         column: 2
         row: 10
       textureKey: town-reedhaven-blue-marsh-iris-v1
+    - id: bank-reeds-0
+      kind: decoration
+      position:
+        column: 6
+        row: 3
+      textureKey: silver-marsh-silver-reed-v1
+    - id: bank-reeds-1
+      kind: decoration
+      position:
+        column: 7
+        row: 3
+      textureKey: silver-marsh-silver-reed-v1
+    - id: bank-reeds-2
+      kind: decoration
+      position:
+        column: 6
+        row: 4
+      textureKey: town-reedhaven-river-sedge-tuft-v1
+    - id: bank-reeds-3
+      kind: decoration
+      position:
+        column: 4
+        row: 8
+      textureKey: town-low-reeds-v1
+    - id: bank-reeds-4
+      kind: decoration
+      position:
+        column: 3
+        row: 8
+      textureKey: town-reedhaven-blue-marsh-iris-v1
+    - id: bank-reeds-5
+      kind: decoration
+      position:
+        column: 4
+        row: 9
+      textureKey: town-reedhaven-broad-marsh-fern-v1
+    - id: bank-reeds-6
+      kind: decoration
+      position:
+        column: 3
+        row: 9
+      textureKey: silver-marsh-silver-reed-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
     - eeeeeeeeeeee
     - eeeeeeeeeeee
-    - eeeeeteeeeee
+    - eeeeeeeeeeee
     - eeeeeeeeeuuu
     - eeeeeeeeuuuu
-    - ueeeeeeuuuuu
+    - ueeeeteuuuuu
     - uueeeeeuuuuu
-    - uueeeeeuuuuu
+    - uueeeetuuuuu
     - uueeeeeeuuuu
     - ueeeeeeeeuuu
-    - eeeeeeteeeee
+    - eeeeeeeeeeee
     - eeeeeeeeeeee
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.silver-marsh-field-1
-  revision: 7
+  revision: 8
 registrations:
 - managementId: config.terrain.battlefields.silver-marsh-field-1
   path: assets/maps/terrain/battlefields/silver-marsh-field-1.yaml
-  sha256: db0b8fb210a4e78fce8c5789fb836b1d1da4fcc38e1e8d5ac036e2e9683370b8
+  sha256: e9e34d12e8f71d772085ec2fd1d807f6df3a197c763c291a4308b98b0e780b4d
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/silver-marsh-field-1.yaml

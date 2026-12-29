@@ -629,13 +629,13 @@ terrain/battlefields/silver-marsh-field-3.yaml:
     name: 은빛 습지 · 진흙 지면의 관목 3
     objects:
     - blockedCells:
-      - - 4
-        - 1
+      - - 6
+        - 5
       id: silver-marsh-obstacle-1
       kind: decoration
       position:
-        column: 4
-        row: 1
+        column: 6
+        row: 5
       role: obstacle
       textureKey: town-reedhaven-water-mint-bush-v1
     - id: silver-marsh-scenery-1
@@ -668,15 +668,57 @@ terrain/battlefields/silver-marsh-field-3.yaml:
         column: 8
         row: 10
       textureKey: town-low-reeds-v1
+    - id: bank-reeds-0
+      kind: decoration
+      position:
+        column: 8
+        row: 3
+      textureKey: silver-marsh-silver-reed-v1
+    - id: bank-reeds-1
+      kind: decoration
+      position:
+        column: 9
+        row: 3
+      textureKey: silver-marsh-silver-reed-v1
+    - id: bank-reeds-2
+      kind: decoration
+      position:
+        column: 8
+        row: 4
+      textureKey: town-reedhaven-river-sedge-tuft-v1
+    - id: bank-reeds-3
+      kind: decoration
+      position:
+        column: 4
+        row: 8
+      textureKey: town-low-reeds-v1
+    - id: bank-reeds-4
+      kind: decoration
+      position:
+        column: 3
+        row: 8
+      textureKey: town-reedhaven-blue-marsh-iris-v1
+    - id: bank-reeds-5
+      kind: decoration
+      position:
+        column: 4
+        row: 9
+      textureKey: town-reedhaven-broad-marsh-fern-v1
+    - id: bank-reeds-6
+      kind: decoration
+      position:
+        column: 3
+        row: 9
+      textureKey: silver-marsh-silver-reed-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
     - eeeeeeuuueee
-    - eeeutuuuuuuu
+    - eeeuuuuuuuuu
     - eeuuuuuuuuuu
     - eeuuuuuuuuuu
     - euuuuuuuuuuu
-    - euuuuuuuuuuu
+    - euuuuutuuuuu
     - euuuuuuuuuuu
     - eeuuuuuuuuuu
     - eeuuuuuuuuuu
@@ -685,11 +727,11 @@ terrain/battlefields/silver-marsh-field-3.yaml:
     - eeeeeeeeeeee
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.silver-marsh-field-3
-  revision: 10
+  revision: 11
 registrations:
 - managementId: config.terrain.battlefields.silver-marsh-field-3
   path: assets/maps/terrain/battlefields/silver-marsh-field-3.yaml
-  sha256: 47c0ec9becaae275e41e5024723d721bd2b97cfd1ae32f289b76bc2924d14527
+  sha256: 4801f60ad592be8e9d9744f02908a472be1049e80f3ba3e5b636122e7d85d2d1
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/silver-marsh-field-3.yaml
