@@ -1,0 +1,29 @@
+schema_version: 1
+map_id: white-ledge
+title: 마른 어깨 위에서
+status: main
+source:
+  repository: slime-workflow
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-28_17-19-34-b6a068e3
+  attempt: 2b106a24826a4b6dba3e326ce5906e08
+  duration_seconds: 106.092
+  revision: r2
+settings:
+  seed: 5310
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: true
+  separate_mr: true
+termination_reason: audio_end_token
+tracks:
+  vocal:
+    file: white-ledge-vocal-main.mp3
+    management_id: audio.bgm.white-ledge.vocal.mp3
+    version: v1
+    sha256: a4af5e4f33fed5b3ed4085f896774f7d2811109bcc58b62bbbfc0f2ec93580b7
+  instrumental:
+    file: white-ledge-instrumental-main.mp3
+    management_id: audio.bgm.white-ledge.instrumental.mp3
+    version: v1
+    sha256: 44771bb2a1bb1b445af072765667477ed7146615b6d7a599c462c0d77bd2003a
