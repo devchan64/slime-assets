@@ -1,36 +1,4 @@
-managementId: config.terrain.battlefields.root-trail-field-3
 data:
-  columns: 12
-  rows: 12
-  terrainMovementVersion: 2
-  elevations:
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  name: 뿌리 오솔길 · 낙엽과 쓰러진 나무 3
-  description: 낙엽 위에 쓰러진 나무와 그루터기가 남아 있다.
-  terrain:
-  - mmmlllllllll
-  - mmllllllllll
-  - mmlltlllllll
-  - mllltlllllll
-  - llllllllllll
-  - lllllllyllll
-  - llllllllllll
-  - llllllllllmm
-  - llllltlllmmm
-  - lllllllllmmm
-  - llllllllllmm
-  - llllllllllmm
   allySpawns:
   - - 1
     - 3
@@ -48,6 +16,21 @@ data:
     - 5
   - - 2
     - 6
+  columns: 12
+  description: 낙엽 위에 쓰러진 나무와 그루터기가 남아 있다.
+  elevations:
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
   enemySpawns:
   - - 10
     - 8
@@ -65,61 +48,79 @@ data:
     - 6
   - - 9
     - 5
-  obstacleLayout: explicit
+  groundOverrides: []
+  name: 뿌리 오솔길 · 낙엽과 쓰러진 나무 3
   objects:
-  - id: root-trail-obstacle-1
+  - blockedCells:
+    - - 5
+      - 4
+    - - 5
+      - 5
+    id: root-trail-obstacle-1
     kind: decoration
     position:
-      column: 4
-      row: 2
-    textureKey: log-variant-1-v1
+      column: 5
+      row: 4
     role: obstacle
-    blockedCells:
-    - - 4
-      - 2
-    - - 4
+    textureKey: log-variant-1-v1
+  - blockedCells:
+    - - 7
       - 3
-  - id: root-trail-obstacle-2
+    id: root-trail-obstacle-2
     kind: decoration
     position:
       column: 7
-      row: 5
-    textureKey: stump-variant-2-v1
+      row: 3
     role: obstacle
-    blockedCells:
-    - - 7
-      - 5
-  - id: root-trail-obstacle-3
+    textureKey: stump-variant-2-v1
+  - blockedCells:
+    - - 5
+      - 8
+    id: root-trail-obstacle-3
     kind: decoration
     position:
       column: 5
       row: 8
-    textureKey: orchard-chunky-shrub-v1
     role: obstacle
-    blockedCells:
-    - - 5
-      - 8
+    textureKey: orchard-chunky-shrub-v1
   - id: root-trail-scenery-1
     kind: decoration
     position:
-      column: 0
-      row: 2
+      column: 4
+      row: 3
     textureKey: fern-variant-2-v1
   - id: root-trail-scenery-2
     kind: decoration
     position:
-      column: 8
-      row: 0
+      column: 6
+      row: 3
     textureKey: broadleaf-weed-v1
   - id: root-trail-scenery-3
     kind: decoration
     position:
-      column: 11
-      row: 2
+      column: 4
+      row: 8
     textureKey: fern-variant-3-v1
   - id: root-trail-scenery-4
     kind: decoration
     position:
-      column: 3
-      row: 10
+      column: 5
+      row: 9
     textureKey: wildflower-clump-v1
+  obstacleLayout: explicit
+  rows: 12
+  terrain:
+  - ggggmmmmmmmm
+  - ggmmmllllmmm
+  - gmmlllllllll
+  - mmlllllyllll
+  - mlllltllllll
+  - mlllltlllllm
+  - mllllllllllm
+  - mlllllllllmm
+  - mlllltlllmmm
+  - mmllllmmmmmg
+  - mmmmmmmmmmgg
+  - ggmmmmmggggg
+  terrainMovementVersion: 2
+managementId: config.terrain.battlefields.root-trail-field-3

@@ -49,66 +49,195 @@ terrain/battlefields/moss-clearing-field-2.yaml:
       - 6
     - - 9
       - 5
+    groundOverrides:
+    - position:
+        column: 0
+        row: 0
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 1
+        row: 0
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 9
+        row: 0
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 10
+        row: 0
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 0
+        row: 1
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 1
+        row: 1
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 10
+        row: 1
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 0
+        row: 2
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 1
+        row: 2
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 0
+        row: 3
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 5
+        row: 7
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 6
+        row: 7
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 4
+        row: 8
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 5
+        row: 8
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 6
+        row: 8
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 2
+        row: 9
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 3
+        row: 9
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 4
+        row: 9
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 5
+        row: 9
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 6
+        row: 9
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 1
+        row: 10
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 2
+        row: 10
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 3
+        row: 10
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 4
+        row: 10
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 5
+        row: 10
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 6
+        row: 10
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 1
+        row: 11
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 2
+        row: 11
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 3
+        row: 11
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 4
+        row: 11
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 5
+        row: 11
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 6
+        row: 11
+      textureKey: silver-marsh-muddy-grass-v1
     name: 이끼 공터 · 이끼 고사리 공터 2
     objects:
     - id: moss-scenery-1
       kind: decoration
       position:
-        column: 1
-        row: 0
+        column: 4
+        row: 2
       textureKey: fern-clump-v1
     - id: moss-scenery-2
       kind: decoration
       position:
-        column: 6
-        row: 1
+        column: 5
+        row: 2
       textureKey: town-iseulon-soft-fern-cluster-v1
     - id: moss-scenery-3
       kind: decoration
       position:
-        column: 9
-        row: 0
+        column: 4
+        row: 3
       textureKey: mushroom-variant-2-v1
     - id: moss-scenery-4
       kind: decoration
       position:
-        column: 0
+        column: 6
         row: 8
       textureKey: fern-variant-2-v1
     - id: moss-scenery-5
       kind: decoration
       position:
-        column: 5
-        row: 10
+        column: 7
+        row: 9
       textureKey: ivy-clump-v1
     - id: moss-scenery-6
       kind: decoration
       position:
-        column: 10
-        row: 11
+        column: 7
+        row: 8
       textureKey: young-sapling-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
+    - mmmmmmggmmmm
+    - mmmmggggggmm
+    - mmmmgggggggg
+    - mmmmgggggggg
+    - mmmmmggggggg
+    - mmmmmggggggg
+    - mmmmmggggggg
+    - mmmmmmmggggg
+    - mmmmmmmmmggg
     - mmmmmmmmmmmm
     - mmmmmmmmmmmm
     - mmmmmmmmmmmm
-    - mmmmmmmmmmmm
-    - mmmmmmmmmmmm
-    - mmmmmmmmmmmm
-    - mmmmmmmmmmmm
-    - mmmmmmmmmmmm
-    - mmmmmmmmmmmm
-    - ggmmmmmmmmmm
-    - ggggmmmmmmmm
-    - gggggmmmmmmm
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.moss-clearing-field-2
-  revision: 7
+  revision: 8
 registrations:
 - managementId: config.terrain.battlefields.moss-clearing-field-2
   path: assets/maps/terrain/battlefields/moss-clearing-field-2.yaml
-  sha256: 3712296ba6738df4f43b487e1001a3969600724f15544e6345d5971450821846
+  sha256: d65addabd1b5304802ad0f42b9d56576355d6f7b719ab2df38b7978e5c33db02
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/moss-clearing-field-2.yaml
