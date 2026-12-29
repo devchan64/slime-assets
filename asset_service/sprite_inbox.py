@@ -333,6 +333,13 @@ def prepare_player_binding(sprite_binding_edit, player_battle_action):
     ]
 
 
+def valid_new_profile_name(name: object) -> bool:
+    """첫 시트에서 한국어 동작 라벨을 만들 수 있는 표시명만 허용한다."""
+    return (isinstance(name, str) and 1 <= len(name) <= 64
+            and name.isprintable() and name.strip() == name
+            and any('가' <= char <= '힣' for char in name))
+
+
 def prepare_first_player_idle(edit: SpriteBindingEdit):
     """첫 야외 대기 시트에 한해 별도 플레이어를 만든다. 기존 프로필은 재사용하지 않는다."""
     source = edit.current_source_data
@@ -345,7 +352,7 @@ def prepare_first_player_idle(edit: SpriteBindingEdit):
     sheet = edit.current_sheet_data
     (clip,) = sheet['clips']
     if (
-        not isinstance(name, str) or not name.isprintable() or not 1 <= len(name) <= 64 or name.strip() != name
+        not valid_new_profile_name(name)
         or type(height) is not int or not 0 < height <= 2147483647
         or source.get(REPLACEMENT_BINDING_FIELD) != list(key)
         or source.get(EXPECTED_BINDING_FIELD, False) is not None
@@ -395,10 +402,7 @@ def prepare_companion_profile(
         if (
             requested_action_name != IDLE_ACTION_NAME
             or sprite_binding_edit.current_source_data.get(EXPECTED_BINDING_FIELD) is not None
-            or not isinstance(companion_display_name, str)
-            or not 1 <= len(companion_display_name) <= 64
-            or not companion_display_name.isprintable()
-            or companion_display_name.strip() != companion_display_name
+            or not valid_new_profile_name(companion_display_name)
         ):
             raise ValueError('최초 동료 대기 프로필 오류')
         # 첫 대기 원화가 왼쪽을 향하는 경우에도 등록본을 반전하지 않는다.

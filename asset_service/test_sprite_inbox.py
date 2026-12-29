@@ -197,6 +197,12 @@ class FirstPlayerIdleTests(TestCase):
             tables, ('character.sample.idle', 'main'),
         )
 
+    def test_untranslated_name_leaves_profile_and_binding_empty(self):
+        self.edit.current_source_data['newProfileName'] = 'sample'
+        with self.assertRaisesRegex(ValueError, '프로필'):
+            sprite_inbox.prepare_first_player_idle(self.edit)
+        self.assertFalse(any(self.edit.current_table_rows.values()))
+
     def test_separate_player_and_field_binding(self):
         sprite_inbox.prepare_first_player_idle(self.edit)
         rows = self.edit.current_table_rows
