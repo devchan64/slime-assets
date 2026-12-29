@@ -20,10 +20,6 @@ terrain/battlefields/cinder-path-field-6.yaml:
     columns: 12
     description: 자갈 사이에 새싹과 재에 묻힌 고사목이 남은 열린 공터다.
     elevations:
-    - '000111111100'
-    - '000000110000'
-    - '000000110000'
-    - '000000110000'
     - '000000000000'
     - '000000000000'
     - '000000000000'
@@ -31,7 +27,11 @@ terrain/battlefields/cinder-path-field-6.yaml:
     - '000000000000'
     - '000000000000'
     - '000000000000'
-    - '000000000011'
+    - '000000010000'
+    - '000001111111'
+    - '000001111111'
+    - '000001111111'
+    - '000001111111'
     enemySpawns:
     - - 10
       - 8
@@ -51,301 +51,581 @@ terrain/battlefields/cinder-path-field-6.yaml:
       - 5
     groundOverrides:
     - position:
+        column: 0
+        row: 0
+      textureKey: ash
+    - position:
+        column: 1
+        row: 0
+      textureKey: ash
+    - position:
+        column: 2
+        row: 0
+      textureKey: ash
+    - position:
+        column: 3
+        row: 0
+      textureKey: quartz-dust-road-v1
+    - position:
+        column: 4
+        row: 0
+      textureKey: quartz-dust-road-v1
+    - position:
+        column: 5
+        row: 0
+      textureKey: quartz-dust-road-v1
+    - position:
         column: 6
+        row: 0
+      textureKey: quartz-dust-road-v1
+    - position:
+        column: 7
+        row: 0
+      textureKey: quartz-dust-road-v1
+    - position:
+        column: 8
+        row: 0
+      textureKey: quartz-dust-road-v1
+    - position:
+        column: 9
+        row: 0
+      textureKey: quartz-dust-road-v1
+    - position:
+        column: 10
+        row: 0
+      textureKey: ash
+    - position:
+        column: 11
+        row: 0
+      textureKey: ash
+    - position:
+        column: 0
         row: 1
       textureKey: ash
     - position:
-        column: 7
+        column: 1
+        row: 1
+      textureKey: ash
+    - position:
+        column: 2
+        row: 1
+      textureKey: ash
+    - position:
+        column: 3
         row: 1
       textureKey: ash
     - position:
         column: 4
-        row: 2
+        row: 1
       textureKey: ash
     - position:
         column: 5
-        row: 2
+        row: 1
       textureKey: ash
     - position:
         column: 6
-        row: 2
-      textureKey: ash
+        row: 1
+      textureKey: pebble-coarse-1-v1
     - position:
         column: 7
-        row: 2
-      textureKey: ash
+        row: 1
+      textureKey: pebble-coarse-1-v1
     - position:
         column: 8
-        row: 2
+        row: 1
       textureKey: ash
     - position:
         column: 9
+        row: 1
+      textureKey: ash
+    - position:
+        column: 10
+        row: 1
+      textureKey: ash
+    - position:
+        column: 11
+        row: 1
+      textureKey: ash
+    - position:
+        column: 0
+        row: 2
+      textureKey: ash
+    - position:
+        column: 1
+        row: 2
+      textureKey: ash
+    - position:
+        column: 2
         row: 2
       textureKey: ash
     - position:
         column: 3
-        row: 3
+        row: 2
       textureKey: ash
+    - position:
+        column: 4
+        row: 2
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 5
+        row: 2
+      textureKey: pebble-coarse-1-v1
     - position:
         column: 6
-        row: 3
-      textureKey: ash
+        row: 2
+      textureKey: pebble-coarse-1-v1
     - position:
         column: 7
-        row: 3
-      textureKey: ash
+        row: 2
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 8
+        row: 2
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 9
+        row: 2
+      textureKey: pebble-coarse-1-v1
     - position:
         column: 10
+        row: 2
+      textureKey: ash
+    - position:
+        column: 11
+        row: 2
+      textureKey: ash
+    - position:
+        column: 0
         row: 3
       textureKey: ash
     - position:
         column: 1
-        row: 4
+        row: 3
       textureKey: ash
     - position:
         column: 2
+        row: 3
+      textureKey: ash
+    - position:
+        column: 3
+        row: 3
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 4
+        row: 3
+      textureKey: cinder-ash-trail-v1
+    - position:
+        column: 5
+        row: 3
+      textureKey: cinder-ash-trail-v1
+    - position:
+        column: 6
+        row: 3
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 7
+        row: 3
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 8
+        row: 3
+      textureKey: cinder-ash-trail-v1
+    - position:
+        column: 9
+        row: 3
+      textureKey: cinder-ash-trail-v1
+    - position:
+        column: 10
+        row: 3
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 11
+        row: 3
+      textureKey: ash
+    - position:
+        column: 0
         row: 4
       textureKey: ash
     - position:
+        column: 1
+        row: 4
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 2
+        row: 4
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 3
+        row: 4
+      textureKey: cinder-ash-trail-v1
+    - position:
+        column: 4
+        row: 4
+      textureKey: cinder-ash-trail-v1
+    - position:
+        column: 5
+        row: 4
+      textureKey: cinder-ash-trail-v1
+    - position:
+        column: 6
+        row: 4
+      textureKey: cinder-ash-trail-v1
+    - position:
+        column: 7
+        row: 4
+      textureKey: cinder-ash-trail-v1
+    - position:
+        column: 8
+        row: 4
+      textureKey: cinder-ash-trail-v1
+    - position:
+        column: 9
+        row: 4
+      textureKey: cinder-ash-trail-v1
+    - position:
+        column: 10
+        row: 4
+      textureKey: cinder-ash-trail-v1
+    - position:
         column: 11
         row: 4
-      textureKey: ash
+      textureKey: pebble-coarse-1-v1
     - position:
         column: 0
         row: 5
-      textureKey: ash
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 1
+        row: 5
+      textureKey: cinder-ash-trail-v1
+    - position:
+        column: 2
+        row: 5
+      textureKey: cinder-ash-trail-v1
+    - position:
+        column: 3
+        row: 5
+      textureKey: cinder-ash-trail-v1
+    - position:
+        column: 4
+        row: 5
+      textureKey: cinder-ash-trail-v1
+    - position:
+        column: 5
+        row: 5
+      textureKey: cinder-ash-trail-v1
+    - position:
+        column: 6
+        row: 5
+      textureKey: cinder-ash-trail-v1
+    - position:
+        column: 7
+        row: 5
+      textureKey: cinder-ash-trail-v1
+    - position:
+        column: 8
+        row: 5
+      textureKey: cinder-ash-trail-v1
+    - position:
+        column: 9
+        row: 5
+      textureKey: cinder-ash-trail-v1
+    - position:
+        column: 10
+        row: 5
+      textureKey: cinder-ash-trail-v1
+    - position:
+        column: 11
+        row: 5
+      textureKey: cinder-ash-trail-v1
+    - position:
+        column: 0
+        row: 6
+      textureKey: cinder-ash-trail-v1
+    - position:
+        column: 1
+        row: 6
+      textureKey: cinder-ash-trail-v1
+    - position:
+        column: 2
+        row: 6
+      textureKey: cinder-ash-trail-v1
+    - position:
+        column: 3
+        row: 6
+      textureKey: cinder-ash-trail-v1
+    - position:
+        column: 4
+        row: 6
+      textureKey: cinder-ash-trail-v1
+    - position:
+        column: 5
+        row: 6
+      textureKey: cinder-ash-trail-v1
     - position:
         column: 6
         row: 6
-      textureKey: ash
+      textureKey: pebble-coarse-1-v1
     - position:
         column: 7
         row: 6
-      textureKey: ash
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 8
+        row: 6
+      textureKey: cinder-ash-trail-v1
+    - position:
+        column: 9
+        row: 6
+      textureKey: cinder-ash-trail-v1
+    - position:
+        column: 10
+        row: 6
+      textureKey: cinder-ash-trail-v1
+    - position:
+        column: 11
+        row: 6
+      textureKey: cinder-ash-trail-v1
     - position:
         column: 0
         row: 7
-      textureKey: ash
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 1
+        row: 7
+      textureKey: cinder-ash-trail-v1
+    - position:
+        column: 2
+        row: 7
+      textureKey: cinder-ash-trail-v1
+    - position:
+        column: 3
+        row: 7
+      textureKey: cinder-ash-trail-v1
+    - position:
+        column: 4
+        row: 7
+      textureKey: cinder-ash-trail-v1
+    - position:
+        column: 5
+        row: 7
+      textureKey: cinder-ash-trail-v1
     - position:
         column: 6
         row: 7
-      textureKey: ash
+      textureKey: pebble-coarse-1-v1
     - position:
         column: 7
         row: 7
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 8
+        row: 7
+      textureKey: cinder-ash-trail-v1
+    - position:
+        column: 9
+        row: 7
+      textureKey: cinder-ash-trail-v1
+    - position:
+        column: 10
+        row: 7
+      textureKey: cinder-ash-trail-v1
+    - position:
+        column: 11
+        row: 7
+      textureKey: cinder-ash-trail-v1
+    - position:
+        column: 0
+        row: 8
       textureKey: ash
     - position:
         column: 1
         row: 8
-      textureKey: ash
+      textureKey: pebble-coarse-1-v1
     - position:
         column: 2
         row: 8
-      textureKey: ash
+      textureKey: pebble-coarse-1-v1
     - position:
         column: 3
         row: 8
-      textureKey: ash
+      textureKey: pebble-coarse-1-v1
     - position:
         column: 4
         row: 8
-      textureKey: ash
+      textureKey: pebble-coarse-1-v1
     - position:
         column: 5
+        row: 8
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 6
+        row: 8
+      textureKey: ash
+    - position:
+        column: 7
         row: 8
       textureKey: ash
     - position:
         column: 8
         row: 8
-      textureKey: ash
+      textureKey: pebble-coarse-1-v1
     - position:
         column: 9
         row: 8
-      textureKey: ash
+      textureKey: pebble-coarse-1-v1
     - position:
         column: 10
         row: 8
-      textureKey: ash
+      textureKey: pebble-coarse-1-v1
     - position:
         column: 11
         row: 8
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 0
+        row: 9
+      textureKey: ash
+    - position:
+        column: 1
+        row: 9
+      textureKey: ash
+    - position:
+        column: 2
+        row: 9
+      textureKey: ash
+    - position:
+        column: 3
+        row: 9
+      textureKey: ash
+    - position:
+        column: 4
+        row: 9
+      textureKey: ash
+    - position:
+        column: 5
+        row: 9
+      textureKey: ash
+    - position:
+        column: 6
+        row: 9
+      textureKey: ash
+    - position:
+        column: 7
+        row: 9
+      textureKey: ash
+    - position:
+        column: 8
+        row: 9
+      textureKey: ash
+    - position:
+        column: 9
+        row: 9
+      textureKey: ash
+    - position:
+        column: 10
+        row: 9
+      textureKey: ash
+    - position:
+        column: 11
+        row: 9
+      textureKey: ash
+    - position:
+        column: 0
+        row: 10
+      textureKey: ash
+    - position:
+        column: 1
+        row: 10
+      textureKey: ash
+    - position:
+        column: 2
+        row: 10
+      textureKey: ash
+    - position:
+        column: 3
+        row: 10
+      textureKey: ash
+    - position:
+        column: 4
+        row: 10
+      textureKey: ash
+    - position:
+        column: 5
+        row: 10
+      textureKey: ash
+    - position:
+        column: 6
+        row: 10
+      textureKey: ash
+    - position:
+        column: 7
+        row: 10
+      textureKey: ash
+    - position:
+        column: 8
+        row: 10
+      textureKey: ash
+    - position:
+        column: 9
+        row: 10
+      textureKey: ash
+    - position:
+        column: 10
+        row: 10
+      textureKey: ash
+    - position:
+        column: 11
+        row: 10
+      textureKey: ash
+    - position:
+        column: 0
+        row: 11
+      textureKey: ash
+    - position:
+        column: 1
+        row: 11
+      textureKey: ash
+    - position:
+        column: 2
+        row: 11
+      textureKey: ash
+    - position:
+        column: 3
+        row: 11
+      textureKey: ash
+    - position:
+        column: 4
+        row: 11
+      textureKey: ash
+    - position:
+        column: 5
+        row: 11
+      textureKey: ash
+    - position:
+        column: 6
+        row: 11
+      textureKey: ash
+    - position:
+        column: 7
+        row: 11
+      textureKey: ash
+    - position:
+        column: 8
+        row: 11
+      textureKey: ash
+    - position:
+        column: 9
+        row: 11
       textureKey: ash
     - position:
         column: 10
         row: 11
-      textureKey: ash
+      textureKey: pebble-coarse-1-v1
     - position:
         column: 11
         row: 11
-      textureKey: ash
-    - position:
-        column: 4
-        row: 3
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 5
-        row: 3
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 8
-        row: 3
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 9
-        row: 3
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 3
-        row: 4
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 4
-        row: 4
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 5
-        row: 4
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 6
-        row: 4
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 7
-        row: 4
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 8
-        row: 4
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 9
-        row: 4
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 10
-        row: 4
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 1
-        row: 5
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 2
-        row: 5
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 3
-        row: 5
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 4
-        row: 5
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 5
-        row: 5
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 6
-        row: 5
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 7
-        row: 5
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 8
-        row: 5
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 9
-        row: 5
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 10
-        row: 5
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 11
-        row: 5
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 0
-        row: 6
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 1
-        row: 6
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 2
-        row: 6
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 3
-        row: 6
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 4
-        row: 6
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 5
-        row: 6
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 8
-        row: 6
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 9
-        row: 6
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 10
-        row: 6
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 11
-        row: 6
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 1
-        row: 7
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 2
-        row: 7
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 3
-        row: 7
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 4
-        row: 7
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 5
-        row: 7
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 8
-        row: 7
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 9
-        row: 7
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 10
-        row: 7
-      textureKey: quartz-dust-road-v1
-    - position:
-        column: 11
-        row: 7
-      textureKey: quartz-dust-road-v1
+      textureKey: pebble-coarse-1-v1
     name: 식은 잿길 · 자갈 공터의 새싹 6
     objects:
     - id: cinder-scenery-1
@@ -378,6 +658,42 @@ terrain/battlefields/cinder-path-field-6.yaml:
         column: 3
         row: 9
       textureKey: cinder-path-gray-green-shoots-v1
+    - id: ash-edge-0
+      kind: decoration
+      position:
+        column: 7
+        row: 2
+      textureKey: cinder-path-gray-green-shoots-v1
+    - id: ash-edge-1
+      kind: decoration
+      position:
+        column: 6
+        row: 2
+      textureKey: dry-branches-v1
+    - id: ash-edge-2
+      kind: decoration
+      position:
+        column: 7
+        row: 3
+      textureKey: cinder-path-gray-green-shoots-v1
+    - id: ash-edge-3
+      kind: decoration
+      position:
+        column: 8
+        row: 9
+      textureKey: cinder-path-gray-green-shoots-v1
+    - id: ash-edge-4
+      kind: decoration
+      position:
+        column: 9
+        row: 9
+      textureKey: cinder-path-buried-deadwood-v1
+    - id: ash-edge-5
+      kind: decoration
+      position:
+        column: 8
+        row: 10
+      textureKey: cinder-path-gray-green-shoots-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
@@ -395,11 +711,11 @@ terrain/battlefields/cinder-path-field-6.yaml:
     - aaaaaaaaaavv
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.cinder-path-field-6
-  revision: 6
+  revision: 7
 registrations:
 - managementId: config.terrain.battlefields.cinder-path-field-6
   path: assets/maps/terrain/battlefields/cinder-path-field-6.yaml
-  sha256: 15a9153b0cd980d9b940cdec8ae96831540b7e600f4fd81ce2dbcfb03d3af58f
+  sha256: 99ff37a6b0cf512b3735a08bba927dadea6d14844a1f7a4561c8b0192ffc6229
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/cinder-path-field-6.yaml
