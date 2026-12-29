@@ -26,12 +26,12 @@ terrain/battlefields/ash-edge-field-4.yaml:
     - '000000000000'
     - '000000000000'
     - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
+    - '010000000000'
+    - '111100000000'
+    - '111110000000'
+    - '111110000000'
+    - '111111000000'
+    - '111111000000'
     enemySpawns:
     - - 10
       - 8
@@ -87,6 +87,30 @@ terrain/battlefields/ash-edge-field-4.yaml:
         column: 10
         row: 11
       textureKey: orchard-chunky-grass-v1
+    - id: fringe-0-0
+      kind: decoration
+      position:
+        column: 7
+        row: 3
+      textureKey: cinder-path-gray-green-shoots-v1
+    - id: fringe-0-1
+      kind: decoration
+      position:
+        column: 6
+        row: 3
+      textureKey: fern-variant-1-v1
+    - id: fringe-1-0
+      kind: decoration
+      position:
+        column: 5
+        row: 8
+      textureKey: cinder-path-gray-green-shoots-v1
+    - id: fringe-1-1
+      kind: decoration
+      position:
+        column: 6
+        row: 8
+      textureKey: fern-variant-3-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
@@ -104,11 +128,11 @@ terrain/battlefields/ash-edge-field-4.yaml:
     - aaaaaagggggg
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.ash-edge-field-4
-  revision: 7
+  revision: 8
 registrations:
 - managementId: config.terrain.battlefields.ash-edge-field-4
   path: assets/maps/terrain/battlefields/ash-edge-field-4.yaml
-  sha256: 3f9764795ae659978daacc82d4c107645124b7fe73e13b176dfbb904e60b8d7d
+  sha256: b14cc11149027ac06820b4a0c03f318b1e29340ed64514a49c79bb5e9cdc71d5
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/ash-edge-field-4.yaml

@@ -28,10 +28,10 @@ terrain/battlefields/ash-edge-field-6.yaml:
     - '000000000000'
     - '000000000000'
     - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
+    - '000000011111'
+    - '000000111111'
+    - '000001111111'
+    - '000001111111'
     enemySpawns:
     - - 10
       - 8
@@ -184,6 +184,30 @@ terrain/battlefields/ash-edge-field-6.yaml:
         column: 10
         row: 11
       textureKey: fern-variant-1-v1
+    - id: fringe-0-0
+      kind: decoration
+      position:
+        column: 3
+        row: 2
+      textureKey: cinder-path-gray-green-shoots-v1
+    - id: fringe-0-1
+      kind: decoration
+      position:
+        column: 4
+        row: 2
+      textureKey: fern-variant-1-v1
+    - id: fringe-1-0
+      kind: decoration
+      position:
+        column: 8
+        row: 9
+      textureKey: cinder-path-gray-green-shoots-v1
+    - id: fringe-1-1
+      kind: decoration
+      position:
+        column: 7
+        row: 9
+      textureKey: fern-variant-3-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
@@ -201,11 +225,11 @@ terrain/battlefields/ash-edge-field-6.yaml:
     - aaaaaaaaaaaa
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.ash-edge-field-6
-  revision: 6
+  revision: 7
 registrations:
 - managementId: config.terrain.battlefields.ash-edge-field-6
   path: assets/maps/terrain/battlefields/ash-edge-field-6.yaml
-  sha256: 687fae8769fbb96b8d517c588c515a15bdad97156bd37f0dbcbf08199e0aea4c
+  sha256: 3411367c79f46359672ff3e89af931231f349851df3fa552ae16f928ee964f87
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/ash-edge-field-6.yaml

@@ -21,17 +21,17 @@ terrain/battlefields/ash-edge-field-1.yaml:
     description: 그을린 나무 밑동과 식생이 남은 숲이다.
     elevations:
     - '000000000000'
+    - '001111110000'
+    - '011111111000'
+    - '111111111000'
+    - '111111110000'
+    - '011111100000'
+    - '001100000000'
     - '000000000000'
-    - '000110000000'
-    - '001111100000'
-    - '011111110000'
-    - '011111110000'
-    - '011111110011'
-    - '001111100011'
-    - '000011000111'
-    - '000000000111'
-    - '000000000111'
-    - '000000000111'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
+    - '000000000000'
     enemySpawns:
     - - 10
       - 8
@@ -53,22 +53,22 @@ terrain/battlefields/ash-edge-field-1.yaml:
     objects:
     - blockedCells:
       - - 5
-        - 2
+        - 4
       id: ash-obstacle-1
       kind: decoration
       position:
         column: 5
-        row: 2
+        row: 4
       role: obstacle
       textureKey: ash-edge-charred-regrowth-v1
     - blockedCells:
       - - 7
-        - 9
+        - 7
       id: ash-obstacle-2
       kind: decoration
       position:
         column: 7
-        row: 9
+        row: 7
       role: obstacle
       textureKey: cinder-path-cooled-rocks-v1
     - id: ash-scenery-1
@@ -95,28 +95,52 @@ terrain/battlefields/ash-edge-field-1.yaml:
         column: 1
         row: 10
       textureKey: cinder-path-gray-green-shoots-v1
+    - id: fringe-0-0
+      kind: decoration
+      position:
+        column: 4
+        row: 3
+      textureKey: cinder-path-gray-green-shoots-v1
+    - id: fringe-0-1
+      kind: decoration
+      position:
+        column: 5
+        row: 3
+      textureKey: fern-variant-3-v1
+    - id: fringe-1-0
+      kind: decoration
+      position:
+        column: 7
+        row: 8
+      textureKey: cinder-path-gray-green-shoots-v1
+    - id: fringe-1-1
+      kind: decoration
+      position:
+        column: 6
+        row: 8
+      textureKey: fern-variant-1-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
     - aaaaaaaaaaaa
     - aaaaaaaaaaaa
+    - aaaaaaaaaaaa
+    - aaaaaaaaaaaa
     - aaaaabaaaaaa
-    - aaaaaaaaaaaa
-    - aaaaaaaaaaaa
-    - aaaaaaaaaaaa
-    - aaaaaaaaaaaa
     - aaaaaaaaaaaa
     - aaaaaaaaaaaa
     - aaaaaaabaaaa
     - aaaaaaaaaaaa
     - aaaaaaaaaaaa
+    - aaaaaaaaaaaa
+    - aaaaaaaaaaaa
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.ash-edge-field-1
-  revision: 6
+  revision: 7
 registrations:
 - managementId: config.terrain.battlefields.ash-edge-field-1
   path: assets/maps/terrain/battlefields/ash-edge-field-1.yaml
-  sha256: adcd535a3ccdc7202d4286449b42dc2868b2f1b698741d8e02da92ade37cc447
+  sha256: 404d2b6dd26b5c82beae4af452d92128a59d34f847bc2f311b99e67e7f4332ca
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/ash-edge-field-1.yaml

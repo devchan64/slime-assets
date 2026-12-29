@@ -20,13 +20,13 @@ terrain/battlefields/ash-edge-field-3.yaml:
     columns: 12
     description: 새싹과 고사리 사이로 그을린 밑동이 남아 있다.
     elevations:
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
+    - '111111100000'
+    - '111111100000'
+    - '111111000000'
+    - '111111000000'
+    - '111110000000'
+    - '111100000000'
+    - '010000000000'
     - '000000000000'
     - '000000000000'
     - '000000000000'
@@ -52,13 +52,13 @@ terrain/battlefields/ash-edge-field-3.yaml:
     name: 잿빛 숲가 · 식생이 돌아온 숲가 3
     objects:
     - blockedCells:
-      - - 3
-        - 2
+      - - 5
+        - 5
       id: ash-obstacle-1
       kind: decoration
       position:
-        column: 3
-        row: 2
+        column: 5
+        row: 5
       role: obstacle
       textureKey: ash-edge-charred-regrowth-v1
     - id: ash-scenery-1
@@ -91,15 +91,39 @@ terrain/battlefields/ash-edge-field-3.yaml:
         column: 7
         row: 10
       textureKey: orchard-chunky-grass-v1
+    - id: fringe-0-0
+      kind: decoration
+      position:
+        column: 4
+        row: 4
+      textureKey: cinder-path-gray-green-shoots-v1
+    - id: fringe-0-1
+      kind: decoration
+      position:
+        column: 5
+        row: 4
+      textureKey: fern-variant-3-v1
+    - id: fringe-1-0
+      kind: decoration
+      position:
+        column: 7
+        row: 7
+      textureKey: cinder-path-gray-green-shoots-v1
+    - id: fringe-1-1
+      kind: decoration
+      position:
+        column: 6
+        row: 7
+      textureKey: fern-variant-1-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
     - aaaaaaaagggg
     - aaaaaaaaaggg
-    - aaabaaaagggg
+    - aaaaaaaagggg
     - aaaaaaaggggg
     - aaaaaaaggggg
-    - aaaaaagggggg
+    - aaaaabgggggg
     - aaaaaaaggggg
     - aaaaaagggggg
     - aaaaaagggggg
@@ -108,11 +132,11 @@ terrain/battlefields/ash-edge-field-3.yaml:
     - aaaaaggggggg
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.ash-edge-field-3
-  revision: 6
+  revision: 7
 registrations:
 - managementId: config.terrain.battlefields.ash-edge-field-3
   path: assets/maps/terrain/battlefields/ash-edge-field-3.yaml
-  sha256: f56ae2933d108496c56b92030d9911ee856f3f92893d7f27027a82de9dff7c47
+  sha256: 2bf15d1967bbea00f9fbff00e8ee741963be4ba7ec9209432eb8484cab30a2c5
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/ash-edge-field-3.yaml

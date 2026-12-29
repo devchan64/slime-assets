@@ -624,46 +624,70 @@ terrain/battlefields/pebble-shore-field-1.yaml:
       textureKey: town-reedhaven-river-sedge-tuft-v1
     - blockedCells:
       - - 4
-        - 2
+        - 3
       id: shore-thicket-1
       kind: decoration
       position:
         column: 4
-        row: 2
+        row: 3
       role: obstacle
       textureKey: town-grainstead-hazel-leaf-shrub-v1
     - blockedCells:
       - - 6
-        - 7
+        - 6
       id: shore-thicket-2
       kind: decoration
       position:
         column: 6
-        row: 7
+        row: 6
       role: obstacle
       textureKey: town-reedhaven-willow-leaf-shrub-v1
+    - id: fringe-0-0
+      kind: decoration
+      position:
+        column: 4
+        row: 2
+      textureKey: pebble-shore-pebble-scatter-v1
+    - id: fringe-0-1
+      kind: decoration
+      position:
+        column: 5
+        row: 2
+      textureKey: town-reedhaven-river-sedge-tuft-v1
+    - id: fringe-1-0
+      kind: decoration
+      position:
+        column: 6
+        row: 7
+      textureKey: pebble-shore-pebble-scatter-v1
+    - id: fringe-1-1
+      kind: decoration
+      position:
+        column: 5
+        row: 7
+      textureKey: town-reedhaven-river-sedge-tuft-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
     - gggvvvvvvvvv
     - ggvvvvvvvvvv
+    - vvvvvvvvvvvv
     - vvvvtvvvvvvv
-    - vvvvvvvvvvvv
-    - vvvvvvvvvvvv
     - vvvvvvvvvvvv
     - vvvvvvvvvvvv
     - vvvvvvtvvvvv
     - vvvvvvvvvvvv
     - vvvvvvvvvvvv
     - vvvvvvvvvvvv
+    - vvvvvvvvvvvv
     - ggvvvvvvvvvv
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.pebble-shore-field-1
-  revision: 6
+  revision: 7
 registrations:
 - managementId: config.terrain.battlefields.pebble-shore-field-1
   path: assets/maps/terrain/battlefields/pebble-shore-field-1.yaml
-  sha256: 92a83fa1a36163248d1dc7b30e42f7043ffdf69a97e4b4a9ba26eceed15fc10b
+  sha256: e01f69a7b6a8d71d27338a419b5765cf4a408fdf24431d2d922edba4f5cf5c8c
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/pebble-shore-field-1.yaml
