@@ -3413,6 +3413,90 @@ rows:
           scope: 형태·색상·구성·화면상 방향. 정밀 알파 경계와 게임 접지 판정은 별도 검수.
           source_sha256: af0317d06b55a2c1f3742e8b82487953b2ce4766e903e80f19d898d5bbc08908
           status: 원본 이미지 육안 확인
+  - - field-basket-road-basket-rack-v1
+    - props
+    - 광주릿길 · 광주리 건조대
+    - image.scenery.field-basket-road-basket-rack-v1
+    - v1
+    - 1
+    - false
+    - family: field-basket-road-basket-rack-v1
+      familyDefinition:
+        category: prop
+        features:
+        - 광주리와 나무 건조대
+        name: 광주릿길 · 광주리 건조대
+        review_category: props
+        uses:
+        - 광주릿길 · 광주리 건조대 현장 소품
+      mapReferences: []
+      metadataReferences: []
+      modeling:
+        avoid:
+        - 단차가 있는 점유 영역
+        - 다른 소품과 겹치는 배치
+        basis: 원본과 밝고 어두운 배경의 투명 PNG 대조
+        composition: 길과 출입구를 비우고 평평한 지면에 놓는다.
+        purpose: 광주릿길 · 광주리 건조대
+        recommended_uses:
+        - 광주릿길 · 광주리 건조대 현장 소품
+        visual_description: 광주리와 나무 건조대
+  - - field-first-hearth-cold-pot-v1
+    - props
+    - 첫솥터 · 식은 솥
+    - image.scenery.field-first-hearth-cold-pot-v1
+    - v1
+    - 1
+    - false
+    - family: field-first-hearth-cold-pot-v1
+      familyDefinition:
+        category: prop
+        features:
+        - 검은 솥과 고리 손잡이, 불 꺼진 돌 화덕
+        name: 첫솥터 · 식은 솥
+        review_category: props
+        uses:
+        - 첫솥터 · 식은 솥 현장 소품
+      mapReferences: []
+      metadataReferences: []
+      modeling:
+        avoid:
+        - 단차가 있는 점유 영역
+        - 다른 소품과 겹치는 배치
+        basis: 원본과 밝고 어두운 배경의 투명 PNG 대조
+        composition: 길과 출입구를 비우고 평평한 지면에 놓는다.
+        purpose: 첫솥터 · 식은 솥
+        recommended_uses:
+        - 첫솥터 · 식은 솥 현장 소품
+        visual_description: 검은 솥과 고리 손잡이, 불 꺼진 돌 화덕
+  - - field-first-hearth-hemp-net-v1
+    - props
+    - 첫솥터 · 낮은 그물
+    - image.scenery.field-first-hearth-hemp-net-v1
+    - v1
+    - 1
+    - false
+    - family: field-first-hearth-hemp-net-v1
+      familyDefinition:
+        category: prop
+        features:
+        - 나무 기둥 네 개와 처진 삼베 그물
+        name: 첫솥터 · 낮은 그물
+        review_category: props
+        uses:
+        - 첫솥터 · 낮은 그물 현장 소품
+      mapReferences: []
+      metadataReferences: []
+      modeling:
+        avoid:
+        - 단차가 있는 점유 영역
+        - 다른 소품과 겹치는 배치
+        basis: 원본과 밝고 어두운 배경의 투명 PNG 대조
+        composition: 길과 출입구를 비우고 평평한 지면에 놓는다.
+        purpose: 첫솥터 · 낮은 그물
+        recommended_uses:
+        - 첫솥터 · 낮은 그물 현장 소품
+        visual_description: 나무 기둥 네 개와 처진 삼베 그물
   - - field-grove-cargo-crate-4-v1
     - props
     - 푸른 숲 · 운송 상자 · 변형 4/5
@@ -11795,6 +11879,69 @@ registrations:
     repository: codex-imagegen
   version: v1
 - image: dimensions
+  managementId: image.scenery.field-basket-road-basket-rack-v1
+  name: 광주릿길 · 광주리 건조대
+  source:
+    generationId: 2026-12-30_03-25-18-efe3269d
+    original_sha256: 245f1697a5db719041bcfbfedf714748ce53a2bec10d097a8f941c9d6e0686cc
+    paletteId: 2026-12-30_03-31-59-78e65c6c
+    repository: slime-workflow
+  version: v1
+- height: 256
+  managementId: image.scenery.field-basket-road-chestnut-v1
+  name: 광주릿길 · 밤나무
+  path: assets/billboards/field-basket-road-chestnut-v1.png
+  sha256: 40d22d3e21d2710ec545b72eae8da53f7e6af8dab4e795ed3fd3de5c86090047
+  source:
+    generationId: 2026-12-30_04-39-37-9baf8438
+    original_sha256: d6c8d567c145e258cb47ccd6649517258410c52ef8ba68ce129e5161db47f4b3
+    paletteId: 2026-12-30_04-45-53-db3d931f
+    repository: slime-workflow
+  version: v1
+  width: 256
+- height: 256
+  managementId: image.scenery.field-basket-road-silver-grass-v1
+  name: 광주릿길 · 황금 억새
+  path: assets/billboards/field-basket-road-silver-grass-v1.png
+  sha256: 0d87a20a7f899dc66b48b97776e1236b9aa09f7d2166cc4085dd4c258aad105b
+  source:
+    generationId: 2026-12-30_04-49-59-75dfd3cc
+    original_sha256: 64f067ad98f7ab30e235b3ce4d8b21e7fa1043a34ee1c63b7b4430e1dc36ba67
+    paletteId: 2026-12-30_04-54-47-ed686cb3
+    repository: slime-workflow
+  version: v1
+  width: 256
+- height: 256
+  managementId: image.scenery.field-dry-wall-v1
+  name: 첫솥터 · 윗골 · 낮은 돌담
+  path: assets/billboards/field-dry-wall-v1.png
+  sha256: 36acdaf210651750aa9e409135b6ab667ed4080d478ddfcf923557107750a625
+  source:
+    generationId: 2026-12-30_04-24-53-902806de
+    original_sha256: 549984c845c034065bcee8be7c1a84dc9b56cdfe06d704c7820187fdd264c38a
+    paletteId: 2026-12-30_04-30-20-dff6c869
+    repository: slime-workflow
+  version: v1
+  width: 256
+- image: dimensions
+  managementId: image.scenery.field-first-hearth-cold-pot-v1
+  name: 첫솥터 · 식은 솥
+  source:
+    generationId: 2026-12-30_02-59-50-841b1b87
+    original_sha256: 877ded0d2ba20d41c912f0424f6632d733bec0ab4d3d5fe0db71aa0fcea6b894
+    paletteId: 2026-12-30_03-20-42-43082382
+    repository: slime-workflow
+  version: v1
+- image: dimensions
+  managementId: image.scenery.field-first-hearth-hemp-net-v1
+  name: 첫솥터 · 낮은 그물
+  source:
+    generationId: 2026-12-30_02-59-50-41e2a7af
+    original_sha256: aa605228b6814e1d54caa503cb98f1ce54fee848f8a17c65cb763c57fd1baed2
+    paletteId: 2026-12-30_03-21-52-47b53db5
+    repository: slime-workflow
+  version: v1
+- image: dimensions
   managementId: image.scenery.field-grove-cargo-crate-4-v1
   name: 푸른 숲 · 운송 상자 · 변형 4/5
   source:
@@ -11950,6 +12097,18 @@ registrations:
     repository: slime-workflow
   version: source-sha256-f52618c4efbaf12fc656fc38b45cce9adf08af5b007b84b613000698ada33a7b
   width: 141
+- height: 256
+  managementId: image.scenery.field-rope-bank-rope-posts-v1
+  name: 줄둑 · 줄말뚝
+  path: assets/billboards/field-rope-bank-rope-posts-v1.png
+  sha256: adafe4071d2abfb2512ec43b1e4a3ef2f668e586586d69ff65f4347be3dbcb36
+  source:
+    generationId: 2026-12-30_03-28-38-9982ec26
+    original_sha256: 9e25fea5a90fae8fecadaa8ef8bd70cd7e12372eb41eafcd31335f645a6daf55
+    paletteId: 2026-12-30_03-35-06-0fa3ee11
+    repository: slime-workflow
+  version: v1
+  width: 256
 - height: 226
   managementId: image.scenery.field-salt-causeway-repair-stakes-1-v1
   name: 소금둑길 · 보수 말뚝 · 변형 1/5
@@ -11978,6 +12137,30 @@ registrations:
     processing: RGBA 비율·알파 유지 256×256 축소. 미세 배경 잔여물 허용 기준 재검수.
     repository: slime-workflow
   version: v1
+- height: 256
+  managementId: image.scenery.field-sluice-v1
+  name: 풀무릎 · 물문
+  path: assets/billboards/field-sluice-v1.png
+  sha256: 464d40cfcfd4a3a504634c123a1857829bddadc3812f4ee41f3afbbb7f266a32
+  source:
+    generationId: 2026-12-30_04-24-54-58608c39
+    original_sha256: c76a82f1d7a83453c70fb38e15148296388ccff345521cb531d774b5a2d6375a
+    paletteId: 2026-12-30_04-36-09-c54461e5
+    repository: slime-workflow
+  version: v1
+  width: 256
+- height: 256
+  managementId: image.scenery.field-valley-net-v1
+  name: 윗골 · 골짜기 그물
+  path: assets/billboards/field-valley-net-v1.png
+  sha256: d30f2ded3511ed05636d200e996f95b4f77b9d4c112479a9019e59e2cc3233bf
+  source:
+    generationId: 2026-12-30_04-24-54-eb32a20d
+    original_sha256: d1b3b6c445c9aaefd173d142db1dc9c4df4d0dea8b9a8ec25fe22f04cf6e246f
+    paletteId: 2026-12-30_04-34-21-28e108ea
+    repository: slime-workflow
+  version: v1
+  width: 256
 - height: 236
   managementId: image.scenery.field-wind-hills-rope-waymark-4-v1
   name: 바람 구릉 · 보강 길표식 · 변형 4/5
