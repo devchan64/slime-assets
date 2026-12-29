@@ -20,15 +20,15 @@ terrain/battlefields/dawn-overlook-field-6.yaml:
     columns: 12
     description: 전망대로 이어지는 길가에 풀과 작은 돌이 놓여 있다.
     elevations:
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
+    - '222222221111'
+    - '222222222111'
+    - '222222222111'
+    - '222222222111'
+    - '222222222111'
+    - '122222221111'
+    - '111111111110'
+    - '111111111100'
+    - '011111110000'
     - '000000000000'
     - '000000000000'
     - '000000000000'
@@ -49,37 +49,110 @@ terrain/battlefields/dawn-overlook-field-6.yaml:
       - 6
     - - 9
       - 5
+    groundOverrides:
+    - position:
+        column: 2
+        row: 0
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 3
+        row: 0
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 4
+        row: 0
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 1
+        row: 1
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 2
+        row: 1
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 3
+        row: 1
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 4
+        row: 1
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 1
+        row: 2
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 2
+        row: 2
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 3
+        row: 2
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 4
+        row: 2
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 1
+        row: 3
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 2
+        row: 3
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 3
+        row: 3
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 4
+        row: 3
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 2
+        row: 4
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 3
+        row: 4
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 4
+        row: 4
+      textureKey: pebble-coarse-1-v1
     name: 새벽 전망대 · 열린 전망대 길 6
     objects:
     - id: dawn-scenery-1
       kind: decoration
       position:
-        column: 0
-        row: 0
+        column: 3
+        row: 2
       textureKey: town-stonewarm-dry-golden-grass-v1
     - id: dawn-scenery-2
       kind: decoration
       position:
-        column: 6
-        row: 1
+        column: 4
+        row: 2
       textureKey: dry-grass-variant-1-v1
     - id: dawn-scenery-4
       kind: decoration
       position:
-        column: 0
+        column: 4
         row: 8
       textureKey: town-reedhaven-river-sedge-tuft-v1
     - id: dawn-scenery-5
       kind: decoration
       position:
         column: 5
-        row: 10
+        row: 8
       textureKey: dry-grass-variant-2-v1
     - id: dawn-scenery-6
       kind: decoration
       position:
-        column: 10
-        row: 11
+        column: 5
+        row: 9
       textureKey: town-stonewarm-dry-golden-grass-v1
     obstacleLayout: explicit
     rows: 12
@@ -88,21 +161,21 @@ terrain/battlefields/dawn-overlook-field-6.yaml:
     - JJJJJHHJJJJJ
     - JJJJJHHJJJJJ
     - JJJJJHHJJJJJ
-    - JJJJJHHJJJJJ
-    - JJJJJJHHJJJJ
-    - JJJJJJHHJJJJ
-    - AJJJJJHHJJJA
-    - AAJJJJHHJJAA
-    - AAJJJJHHJJAA
-    - AAAJJHHJJAAA
-    - AAAAJHHJJAAA
+    - JJJJJHHJJJJA
+    - JJJJJJHHJJJA
+    - JJJJJJHHJJAA
+    - JJJJJJHHJAAA
+    - AAAAJJHHAAAA
+    - AAAAAAHHAAAA
+    - AAAAAHHAAAAA
+    - AAAAAHHAAAAA
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.dawn-overlook-field-6
-  revision: 6
+  revision: 7
 registrations:
 - managementId: config.terrain.battlefields.dawn-overlook-field-6
   path: assets/maps/terrain/battlefields/dawn-overlook-field-6.yaml
-  sha256: 60df26e017f8aca102751f8915931fe2cee3e83e67a3bd89621700be9232bb39
+  sha256: 0a23699d1ea7b24d88527e314b9fad7122591774e94776fac94c1637e1d8e0de
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/dawn-overlook-field-6.yaml

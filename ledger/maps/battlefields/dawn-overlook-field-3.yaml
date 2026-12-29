@@ -20,17 +20,17 @@ terrain/battlefields/dawn-overlook-field-3.yaml:
     columns: 12
     description: 갈라진 암반 위에 떨어진 돌과 은빛 관목이 있다.
     elevations:
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
+    - '001111111111'
+    - '011122222221'
+    - '111222222222'
+    - '112222222221'
+    - '122222222221'
+    - '122222222221'
+    - '122222222211'
+    - '112222221111'
+    - '111122211110'
+    - '111111111000'
+    - '011111100000'
     - '000000000000'
     enemySpawns:
     - - 10
@@ -52,12 +52,84 @@ terrain/battlefields/dawn-overlook-field-3.yaml:
     groundOverrides:
     - position:
         column: 3
-        row: 2
-      textureKey: pebble-natural-rounded-v1
+        row: 1
+      textureKey: pebble-coarse-1-v1
     - position:
         column: 4
+        row: 1
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 5
+        row: 1
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 2
         row: 2
-      textureKey: pebble-natural-rounded-v1
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 3
+        row: 2
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 5
+        row: 2
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 6
+        row: 2
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 2
+        row: 3
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 3
+        row: 3
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 4
+        row: 3
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 5
+        row: 3
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 6
+        row: 3
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 2
+        row: 4
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 3
+        row: 4
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 4
+        row: 4
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 5
+        row: 4
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 6
+        row: 4
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 3
+        row: 5
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 4
+        row: 5
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 5
+        row: 5
+      textureKey: pebble-coarse-1-v1
     - position:
         column: 6
         row: 5
@@ -67,11 +139,7 @@ terrain/battlefields/dawn-overlook-field-3.yaml:
         row: 5
       textureKey: grass
     - position:
-        column: 7
-        row: 6
-      textureKey: grass
-    - position:
-        column: 8
+        column: 6
         row: 6
       textureKey: grass
     name: 새벽 전망대 · 암반과 떨어진 돌 3
@@ -87,12 +155,12 @@ terrain/battlefields/dawn-overlook-field-3.yaml:
       role: obstacle
       textureKey: quarry-collapse-fan-v1
     - blockedCells:
-      - - 7
+      - - 6
         - 5
       id: dawn-obstacle-2
       kind: decoration
       position:
-        column: 7
+        column: 6
         row: 5
       role: obstacle
       textureKey: town-stonewarm-silver-sage-shrub-v1
@@ -109,43 +177,43 @@ terrain/battlefields/dawn-overlook-field-3.yaml:
     - id: dawn-scenery-2
       kind: decoration
       position:
-        column: 9
-        row: 1
+        column: 5
+        row: 2
       textureKey: dry-grass-variant-2-v1
     - id: dawn-scenery-3
       kind: decoration
       position:
-        column: 11
-        row: 2
+        column: 6
+        row: 6
       textureKey: town-stonewarm-dry-golden-grass-v1
     - id: dawn-scenery-4
       kind: decoration
       position:
-        column: 2
-        row: 10
+        column: 4
+        row: 9
       textureKey: town-reedhaven-river-sedge-tuft-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
-    - JJJJJJJJJJJA
-    - JJJJJJJJJJJA
-    - JJJJbJJJJJJA
-    - JJJJJJJJJJJA
-    - JJJJJJJJJJJA
-    - AJJJJJJbJJJJ
     - AAAJJJJJJJJJ
-    - AAAAJJJJJJJJ
-    - AAAAAJJJJJJJ
-    - AAAAAAJJJJJJ
-    - AAAAbAAJJJJJ
-    - AAAAAAAJJJJJ
+    - AAJJJJJJJJJJ
+    - AJJJbJJJJJJJ
+    - JJJJJJJJJJJJ
+    - JJJJJJJJJJJJ
+    - JJJJJJbJJJJJ
+    - JJJJJJJJJJJJ
+    - JJJJJJJJJJJA
+    - JJJJJJJJJJAA
+    - JJJJJJJJAAAA
+    - AAAJbJAAAAAA
+    - AAAAAAAAAAAA
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.dawn-overlook-field-3
-  revision: 9
+  revision: 10
 registrations:
 - managementId: config.terrain.battlefields.dawn-overlook-field-3
   path: assets/maps/terrain/battlefields/dawn-overlook-field-3.yaml
-  sha256: fad0d01bc146d9e07815ab0957f533b3cff74df3ef8bff208a2bcf38a7cea691
+  sha256: ccee84e62b7a24f7e5082797c14ec265da3aeb10d3477468fc0aab170eca8551
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/dawn-overlook-field-3.yaml

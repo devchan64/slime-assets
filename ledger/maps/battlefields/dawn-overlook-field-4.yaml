@@ -20,18 +20,18 @@ terrain/battlefields/dawn-overlook-field-4.yaml:
     columns: 12
     description: 갈라진 암반과 틈새 식물이 보이는 공터다.
     elevations:
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
+    - '011111000000'
+    - '111111110000'
+    - '111221111100'
+    - '112222211110'
+    - '122222222110'
+    - '122222222111'
+    - '122222222211'
+    - '112222222211'
+    - '111222222211'
+    - '011122222111'
+    - '001112211111'
+    - '000111111111'
     enemySpawns:
     - - 10
       - 8
@@ -49,54 +49,139 @@ terrain/battlefields/dawn-overlook-field-4.yaml:
       - 6
     - - 9
       - 5
+    groundOverrides:
+    - position:
+        column: 4
+        row: 4
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 5
+        row: 4
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 6
+        row: 4
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 3
+        row: 5
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 4
+        row: 5
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 5
+        row: 5
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 6
+        row: 5
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 7
+        row: 5
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 3
+        row: 6
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 4
+        row: 6
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 5
+        row: 6
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 6
+        row: 6
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 7
+        row: 6
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 3
+        row: 7
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 4
+        row: 7
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 5
+        row: 7
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 6
+        row: 7
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 7
+        row: 7
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 4
+        row: 8
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 5
+        row: 8
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 6
+        row: 8
+      textureKey: pebble-coarse-1-v1
     name: 새벽 전망대 · 열린 암반 공터 4
     objects:
     - id: dawn-scenery-1
       kind: decoration
       position:
-        column: 0
-        row: 0
+        column: 4
+        row: 2
       textureKey: dry-grass-variant-1-v1
     - id: dawn-scenery-3
       kind: decoration
       position:
-        column: 10
+        column: 5
         row: 2
       textureKey: town-stonewarm-dry-golden-grass-v1
     - id: dawn-scenery-4
       kind: decoration
       position:
-        column: 0
-        row: 8
+        column: 7
+        row: 9
       textureKey: dry-grass-variant-2-v1
     - id: dawn-scenery-5
       kind: decoration
       position:
-        column: 5
-        row: 10
+        column: 8
+        row: 9
       textureKey: town-reedhaven-river-sedge-tuft-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
-    - JJJJAAAAJJJJ
-    - JJJJJAAJJJJJ
-    - JJJJJJJJJJJJ
-    - JJJJJJJJJJJJ
-    - JJJJJJJJJJJJ
-    - JJJJJJJJJJJJ
-    - JJJJJJJJJJJA
+    - AAAJJAAAAAAA
+    - AJJJJJJAAAAA
+    - JJJJJJJJJAAA
     - JJJJJJJJJJAA
-    - AJJJJJJJJAAA
-    - AJJJJJJJJAAA
-    - AAJJJJJJAAAA
-    - AAAJJJJJAAAA
+    - JJJJJJJJJJJA
+    - JJJJJJJJJJJA
+    - JJJJJJJJJJJJ
+    - JJJJJJJJJJJJ
+    - JJJJJJJJJJJJ
+    - AJJJJJJJJJJJ
+    - AAJJJJJJJJJJ
+    - AAAJJJJJJJJA
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.dawn-overlook-field-4
-  revision: 7
+  revision: 8
 registrations:
 - managementId: config.terrain.battlefields.dawn-overlook-field-4
   path: assets/maps/terrain/battlefields/dawn-overlook-field-4.yaml
-  sha256: 861426075ef8c52341335de61b6fb77400654e1836ed1fe985b314576d80aae8
+  sha256: 4e560026b66f0430ec7a11a676ba27187e51f9b75cd1dbcd3def3d50527c4ce6
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/dawn-overlook-field-4.yaml

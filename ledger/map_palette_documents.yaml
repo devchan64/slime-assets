@@ -130594,13 +130594,13 @@ rows:
           columns: 12
           description: 전망대 풀밭에 은빛 관목과 돌이 놓여 있다.
           elevations:
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
+          - '000011222222'
+          - '000011222222'
+          - '000011222222'
+          - '000011222222'
+          - '000011122211'
+          - '000001111111'
+          - '000000111100'
           - '000000000000'
           - '000000000000'
           - '000000000000'
@@ -130623,6 +130623,7 @@ rows:
             - 6
           - - 9
             - 5
+          groundOverrides: []
           name: 새벽 전망대 · 풀과 은빛 관목 1
           objects:
           - blockedCells:
@@ -130636,51 +130637,51 @@ rows:
               row: 2
             role: obstacle
           - blockedCells:
-            - - 3
-              - 8
+            - - 5
+              - 5
             entryRef: billboard.billboard-field-mill-ridge-weathered-stones-4-v1
             id: dawn-obstacle-2
             kind: decoration
             position:
-              column: 3
-              row: 8
+              column: 5
+              row: 5
             role: obstacle
           - entryRef: billboard.billboard-town-stonewarm-dry-golden-grass-v1
             id: dawn-scenery-1
             kind: decoration
             position:
-              column: 0
-              row: 1
+              column: 4
+              row: 2
           - entryRef: billboard.billboard-dry-grass-variant-2-v1
             id: dawn-scenery-2
             kind: decoration
             position:
-              column: 9
-              row: 1
+              column: 5
+              row: 3
           - entryRef: billboard.billboard-town-reedhaven-river-sedge-tuft-v1
             id: dawn-scenery-3
             kind: decoration
             position:
-              column: 0
-              row: 9
+              column: 4
+              row: 8
           - entryRef: billboard.billboard-town-stonewarm-dry-golden-grass-v1
             id: dawn-scenery-4
             kind: decoration
             position:
-              column: 2
-              row: 10
+              column: 5
+              row: 8
           obstacleLayout: explicit
           rows: 12
           terrain:
-          - AAAAAAAAJJJJ
-          - AAAAAAAAAJJJ
-          - AAAAAbAAAAJJ
-          - AAAAAAAAAAAJ
+          - AAAAAAJJJJJJ
+          - AAAAAAJJJJJJ
+          - AAAAAbJJJJJJ
+          - AAAAAAJJJJJJ
+          - AAAAAAAJJJAA
+          - AAAAAbAAAAAA
           - AAAAAAAAAAAA
           - AAAAAAAAAAAA
           - AAAAAAAAAAAA
-          - AAAAAAAAAAAA
-          - AAAbAAAAAAAA
           - AAAAAAAAAAAA
           - AAAAAAAAAAAA
           - AAAAAAAAAAAA
@@ -130721,13 +130722,13 @@ rows:
           columns: 12
           description: 바람에 눕는 풀과 틈새 식물이 자라는 열린 풀밭이다.
           elevations:
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
+          - '222221110000'
+          - '222222111000'
+          - '222222111000'
+          - '222222111000'
+          - '222221111000'
+          - '111111110000'
+          - '111111100000'
           - '000000000000'
           - '000000000000'
           - '000000000000'
@@ -130750,52 +130751,53 @@ rows:
             - 6
           - - 9
             - 5
+          groundOverrides: []
           name: 새벽 전망대 · 열린 전망대 풀밭 2
           objects:
           - entryRef: billboard.billboard-town-stonewarm-dry-golden-grass-v1
             id: dawn-scenery-1
             kind: decoration
             position:
-              column: 1
-              row: 0
+              column: 3
+              row: 2
           - entryRef: billboard.billboard-dry-grass-variant-1-v1
             id: dawn-scenery-2
             kind: decoration
             position:
-              column: 7
-              row: 0
+              column: 4
+              row: 2
           - entryRef: billboard.billboard-town-reedhaven-river-sedge-tuft-v1
             id: dawn-scenery-3
             kind: decoration
             position:
-              column: 10
-              row: 2
+              column: 4
+              row: 3
           - entryRef: billboard.billboard-town-stonewarm-dry-golden-grass-v1
             id: dawn-scenery-4
             kind: decoration
             position:
-              column: 0
+              column: 7
               row: 8
           - entryRef: billboard.billboard-dry-grass-variant-2-v1
             id: dawn-scenery-5
             kind: decoration
             position:
-              column: 5
-              row: 10
+              column: 6
+              row: 9
           - entryRef: billboard.billboard-town-reedhaven-river-sedge-tuft-v1
             id: dawn-scenery-6
             kind: decoration
             position:
-              column: 10
-              row: 11
+              column: 7
+              row: 9
           obstacleLayout: explicit
           rows: 12
           terrain:
-          - JJJAACAAAAAA
-          - JJAAACAAAAAA
-          - JAAACCAAAAAA
-          - AAAAACAAAAAA
-          - AAAAAAAAAAAA
+          - JJJJJAAAAAAA
+          - JJJJJJAAAAAA
+          - JJJJJJJAAAAA
+          - JJJJJJAAAAAA
+          - JJJJJJAAAAAA
           - AAAAAAAAAAAA
           - AAAAAAAAAAAA
           - AAAAAAAAAAAA
@@ -130808,7 +130810,6 @@ rows:
       schemaVersion: 2
       terrainLegend:
         A: tile.terrain-wind-swept-grass
-        C: tile.terrain-upland-rock-grass
         J: tile.terrain-fractured-bedrock
   - - terrain/battlefields/dawn-overlook-field-3.yaml
     - bindings:
@@ -130840,17 +130841,17 @@ rows:
           columns: 12
           description: 갈라진 암반 위에 떨어진 돌과 은빛 관목이 있다.
           elevations:
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
+          - '001111111111'
+          - '011122222221'
+          - '111222222222'
+          - '112222222221'
+          - '122222222221'
+          - '122222222221'
+          - '122222222211'
+          - '112222221111'
+          - '111122211110'
+          - '111111111000'
+          - '011111100000'
           - '000000000000'
           enemySpawns:
           - - 10
@@ -130870,14 +130871,86 @@ rows:
           - - 9
             - 5
           groundOverrides:
-          - entryRef: tile.ground-pebble-natural-rounded-v1
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 3
+              row: 1
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 4
+              row: 1
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 5
+              row: 1
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 2
+              row: 2
+          - entryRef: tile.ground-pebble-coarse-1-v1
             position:
               column: 3
               row: 2
-          - entryRef: tile.ground-pebble-natural-rounded-v1
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 5
+              row: 2
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 6
+              row: 2
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 2
+              row: 3
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 3
+              row: 3
+          - entryRef: tile.ground-pebble-coarse-1-v1
             position:
               column: 4
-              row: 2
+              row: 3
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 5
+              row: 3
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 6
+              row: 3
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 2
+              row: 4
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 3
+              row: 4
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 4
+              row: 4
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 5
+              row: 4
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 6
+              row: 4
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 3
+              row: 5
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 4
+              row: 5
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 5
+              row: 5
           - entryRef: tile.ground-grass
             position:
               column: 6
@@ -130888,11 +130961,7 @@ rows:
               row: 5
           - entryRef: tile.ground-grass
             position:
-              column: 7
-              row: 6
-          - entryRef: tile.ground-grass
-            position:
-              column: 8
+              column: 6
               row: 6
           name: 새벽 전망대 · 암반과 떨어진 돌 3
           objects:
@@ -130907,13 +130976,13 @@ rows:
               row: 2
             role: obstacle
           - blockedCells:
-            - - 7
+            - - 6
               - 5
             entryRef: billboard.billboard-town-stonewarm-silver-sage-shrub-v1
             id: dawn-obstacle-2
             kind: decoration
             position:
-              column: 7
+              column: 6
               row: 5
             role: obstacle
           - blockedCells:
@@ -130930,35 +130999,35 @@ rows:
             id: dawn-scenery-2
             kind: decoration
             position:
-              column: 9
-              row: 1
+              column: 5
+              row: 2
           - entryRef: billboard.billboard-town-stonewarm-dry-golden-grass-v1
             id: dawn-scenery-3
             kind: decoration
             position:
-              column: 11
-              row: 2
+              column: 6
+              row: 6
           - entryRef: billboard.billboard-town-reedhaven-river-sedge-tuft-v1
             id: dawn-scenery-4
             kind: decoration
             position:
-              column: 2
-              row: 10
+              column: 4
+              row: 9
           obstacleLayout: explicit
           rows: 12
           terrain:
-          - JJJJJJJJJJJA
-          - JJJJJJJJJJJA
-          - JJJJbJJJJJJA
-          - JJJJJJJJJJJA
-          - JJJJJJJJJJJA
-          - AJJJJJJbJJJJ
           - AAAJJJJJJJJJ
-          - AAAAJJJJJJJJ
-          - AAAAAJJJJJJJ
-          - AAAAAAJJJJJJ
-          - AAAAbAAJJJJJ
-          - AAAAAAAJJJJJ
+          - AAJJJJJJJJJJ
+          - AJJJbJJJJJJJ
+          - JJJJJJJJJJJJ
+          - JJJJJJJJJJJJ
+          - JJJJJJbJJJJJ
+          - JJJJJJJJJJJJ
+          - JJJJJJJJJJJA
+          - JJJJJJJJJJAA
+          - JJJJJJJJAAAA
+          - AAAJbJAAAAAA
+          - AAAAAAAAAAAA
           terrainMovementVersion: 2
         managementId: config.terrain.battlefields.dawn-overlook-field-3
       schemaVersion: 2
@@ -130996,18 +131065,18 @@ rows:
           columns: 12
           description: 갈라진 암반과 틈새 식물이 보이는 공터다.
           elevations:
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
+          - '011111000000'
+          - '111111110000'
+          - '111221111100'
+          - '112222211110'
+          - '122222222110'
+          - '122222222111'
+          - '122222222211'
+          - '112222222211'
+          - '111222222211'
+          - '011122222111'
+          - '001112211111'
+          - '000111111111'
           enemySpawns:
           - - 10
             - 8
@@ -131025,47 +131094,132 @@ rows:
             - 6
           - - 9
             - 5
+          groundOverrides:
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 4
+              row: 4
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 5
+              row: 4
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 6
+              row: 4
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 3
+              row: 5
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 4
+              row: 5
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 5
+              row: 5
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 6
+              row: 5
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 7
+              row: 5
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 3
+              row: 6
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 4
+              row: 6
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 5
+              row: 6
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 6
+              row: 6
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 7
+              row: 6
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 3
+              row: 7
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 4
+              row: 7
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 5
+              row: 7
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 6
+              row: 7
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 7
+              row: 7
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 4
+              row: 8
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 5
+              row: 8
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 6
+              row: 8
           name: 새벽 전망대 · 열린 암반 공터 4
           objects:
           - entryRef: billboard.billboard-dry-grass-variant-1-v1
             id: dawn-scenery-1
             kind: decoration
             position:
-              column: 0
-              row: 0
+              column: 4
+              row: 2
           - entryRef: billboard.billboard-town-stonewarm-dry-golden-grass-v1
             id: dawn-scenery-3
             kind: decoration
             position:
-              column: 10
+              column: 5
               row: 2
           - entryRef: billboard.billboard-dry-grass-variant-2-v1
             id: dawn-scenery-4
             kind: decoration
             position:
-              column: 0
-              row: 8
+              column: 7
+              row: 9
           - entryRef: billboard.billboard-town-reedhaven-river-sedge-tuft-v1
             id: dawn-scenery-5
             kind: decoration
             position:
-              column: 5
-              row: 10
+              column: 8
+              row: 9
           obstacleLayout: explicit
           rows: 12
           terrain:
-          - JJJJAAAAJJJJ
-          - JJJJJAAJJJJJ
-          - JJJJJJJJJJJJ
-          - JJJJJJJJJJJJ
-          - JJJJJJJJJJJJ
-          - JJJJJJJJJJJJ
-          - JJJJJJJJJJJA
+          - AAAJJAAAAAAA
+          - AJJJJJJAAAAA
+          - JJJJJJJJJAAA
           - JJJJJJJJJJAA
-          - AJJJJJJJJAAA
-          - AJJJJJJJJAAA
-          - AAJJJJJJAAAA
-          - AAAJJJJJAAAA
+          - JJJJJJJJJJJA
+          - JJJJJJJJJJJA
+          - JJJJJJJJJJJJ
+          - JJJJJJJJJJJJ
+          - JJJJJJJJJJJJ
+          - AJJJJJJJJJJJ
+          - AAJJJJJJJJJJ
+          - AAAJJJJJJJJA
           terrainMovementVersion: 2
         managementId: config.terrain.battlefields.dawn-overlook-field-4
       schemaVersion: 2
@@ -131106,14 +131260,14 @@ rows:
           - '000000000000'
           - '000000000000'
           - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
+          - '000000111111'
+          - '000111111111'
+          - '001111222222'
+          - '011112222222'
+          - '111122222222'
+          - '111222222222'
+          - '111222222222'
+          - '111222222222'
           enemySpawns:
           - - 10
             - 8
@@ -131131,32 +131285,93 @@ rows:
             - 6
           - - 9
             - 5
+          groundOverrides:
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 8
+              row: 7
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 9
+              row: 7
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 8
+              row: 8
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 9
+              row: 8
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 10
+              row: 8
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 8
+              row: 9
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 9
+              row: 9
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 10
+              row: 9
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 7
+              row: 10
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 8
+              row: 10
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 9
+              row: 10
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 10
+              row: 10
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 7
+              row: 11
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 8
+              row: 11
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 9
+              row: 11
           name: 새벽 전망대 · 전망대 길의 풀 5
           objects:
           - entryRef: billboard.billboard-dry-grass-variant-2-v1
             id: dawn-scenery-1
             kind: decoration
             position:
-              column: 0
-              row: 1
+              column: 4
+              row: 2
           - entryRef: billboard.billboard-town-stonewarm-dry-golden-grass-v1
             id: dawn-scenery-2
             kind: decoration
             position:
-              column: 9
-              row: 1
+              column: 4
+              row: 3
           - entryRef: billboard.billboard-town-reedhaven-river-sedge-tuft-v1
             id: dawn-scenery-4
             kind: decoration
             position:
-              column: 2
-              row: 10
+              column: 8
+              row: 8
           - entryRef: billboard.billboard-dry-grass-variant-1-v1
             id: dawn-scenery-5
             kind: decoration
             position:
               column: 8
-              row: 10
+              row: 9
           obstacleLayout: explicit
           rows: 12
           terrain:
@@ -131164,14 +131379,14 @@ rows:
           - AAAAAHHAAAAA
           - AAAAAHHAAAAA
           - AAAAAHHAAAAA
-          - AAAAAHHAAAAA
-          - JJJJJJHHJJJJ
-          - JJJJJJHHJJJJ
-          - JJJJJJHHJJJJ
-          - JJJJJJHHJJJJ
+          - AAAAAHHAJJJA
+          - AAAAAJHHJJJJ
+          - AAAJJJHHJJJJ
+          - AJJJJJHHJJJJ
+          - AJJJJJHHJJJJ
           - JJJJJJHHJJJJ
           - JJJJJHHJJJJJ
-          - JJJJJHHJJJJJ
+          - AJJJJHHJJJJJ
           terrainMovementVersion: 2
         managementId: config.terrain.battlefields.dawn-overlook-field-5
       schemaVersion: 2
@@ -131209,15 +131424,15 @@ rows:
           columns: 12
           description: 전망대로 이어지는 길가에 풀과 작은 돌이 놓여 있다.
           elevations:
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
+          - '222222221111'
+          - '222222222111'
+          - '222222222111'
+          - '222222222111'
+          - '222222222111'
+          - '122222221111'
+          - '111111111110'
+          - '111111111100'
+          - '011111110000'
           - '000000000000'
           - '000000000000'
           - '000000000000'
@@ -131238,38 +131453,111 @@ rows:
             - 6
           - - 9
             - 5
+          groundOverrides:
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 2
+              row: 0
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 3
+              row: 0
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 4
+              row: 0
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 1
+              row: 1
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 2
+              row: 1
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 3
+              row: 1
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 4
+              row: 1
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 1
+              row: 2
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 2
+              row: 2
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 3
+              row: 2
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 4
+              row: 2
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 1
+              row: 3
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 2
+              row: 3
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 3
+              row: 3
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 4
+              row: 3
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 2
+              row: 4
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 3
+              row: 4
+          - entryRef: tile.ground-pebble-coarse-1-v1
+            position:
+              column: 4
+              row: 4
           name: 새벽 전망대 · 열린 전망대 길 6
           objects:
           - entryRef: billboard.billboard-town-stonewarm-dry-golden-grass-v1
             id: dawn-scenery-1
             kind: decoration
             position:
-              column: 0
-              row: 0
+              column: 3
+              row: 2
           - entryRef: billboard.billboard-dry-grass-variant-1-v1
             id: dawn-scenery-2
             kind: decoration
             position:
-              column: 6
-              row: 1
+              column: 4
+              row: 2
           - entryRef: billboard.billboard-town-reedhaven-river-sedge-tuft-v1
             id: dawn-scenery-4
             kind: decoration
             position:
-              column: 0
+              column: 4
               row: 8
           - entryRef: billboard.billboard-dry-grass-variant-2-v1
             id: dawn-scenery-5
             kind: decoration
             position:
               column: 5
-              row: 10
+              row: 8
           - entryRef: billboard.billboard-town-stonewarm-dry-golden-grass-v1
             id: dawn-scenery-6
             kind: decoration
             position:
-              column: 10
-              row: 11
+              column: 5
+              row: 9
           obstacleLayout: explicit
           rows: 12
           terrain:
@@ -131277,14 +131565,14 @@ rows:
           - JJJJJHHJJJJJ
           - JJJJJHHJJJJJ
           - JJJJJHHJJJJJ
-          - JJJJJHHJJJJJ
-          - JJJJJJHHJJJJ
-          - JJJJJJHHJJJJ
-          - AJJJJJHHJJJA
-          - AAJJJJHHJJAA
-          - AAJJJJHHJJAA
-          - AAAJJHHJJAAA
-          - AAAAJHHJJAAA
+          - JJJJJHHJJJJA
+          - JJJJJJHHJJJA
+          - JJJJJJHHJJAA
+          - JJJJJJHHJAAA
+          - AAAAJJHHAAAA
+          - AAAAAAHHAAAA
+          - AAAAAHHAAAAA
+          - AAAAAHHAAAAA
           terrainMovementVersion: 2
         managementId: config.terrain.battlefields.dawn-overlook-field-6
       schemaVersion: 2

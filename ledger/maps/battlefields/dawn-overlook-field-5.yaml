@@ -24,14 +24,14 @@ terrain/battlefields/dawn-overlook-field-5.yaml:
     - '000000000000'
     - '000000000000'
     - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
+    - '000000111111'
+    - '000111111111'
+    - '001111222222'
+    - '011112222222'
+    - '111122222222'
+    - '111222222222'
+    - '111222222222'
+    - '111222222222'
     enemySpawns:
     - - 10
       - 8
@@ -49,31 +49,92 @@ terrain/battlefields/dawn-overlook-field-5.yaml:
       - 6
     - - 9
       - 5
+    groundOverrides:
+    - position:
+        column: 8
+        row: 7
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 9
+        row: 7
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 8
+        row: 8
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 9
+        row: 8
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 10
+        row: 8
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 8
+        row: 9
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 9
+        row: 9
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 10
+        row: 9
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 7
+        row: 10
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 8
+        row: 10
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 9
+        row: 10
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 10
+        row: 10
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 7
+        row: 11
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 8
+        row: 11
+      textureKey: pebble-coarse-1-v1
+    - position:
+        column: 9
+        row: 11
+      textureKey: pebble-coarse-1-v1
     name: 새벽 전망대 · 전망대 길의 풀 5
     objects:
     - id: dawn-scenery-1
       kind: decoration
       position:
-        column: 0
-        row: 1
+        column: 4
+        row: 2
       textureKey: dry-grass-variant-2-v1
     - id: dawn-scenery-2
       kind: decoration
       position:
-        column: 9
-        row: 1
+        column: 4
+        row: 3
       textureKey: town-stonewarm-dry-golden-grass-v1
     - id: dawn-scenery-4
       kind: decoration
       position:
-        column: 2
-        row: 10
+        column: 8
+        row: 8
       textureKey: town-reedhaven-river-sedge-tuft-v1
     - id: dawn-scenery-5
       kind: decoration
       position:
         column: 8
-        row: 10
+        row: 9
       textureKey: dry-grass-variant-1-v1
     obstacleLayout: explicit
     rows: 12
@@ -82,21 +143,21 @@ terrain/battlefields/dawn-overlook-field-5.yaml:
     - AAAAAHHAAAAA
     - AAAAAHHAAAAA
     - AAAAAHHAAAAA
-    - AAAAAHHAAAAA
-    - JJJJJJHHJJJJ
-    - JJJJJJHHJJJJ
-    - JJJJJJHHJJJJ
-    - JJJJJJHHJJJJ
+    - AAAAAHHAJJJA
+    - AAAAAJHHJJJJ
+    - AAAJJJHHJJJJ
+    - AJJJJJHHJJJJ
+    - AJJJJJHHJJJJ
     - JJJJJJHHJJJJ
     - JJJJJHHJJJJJ
-    - JJJJJHHJJJJJ
+    - AJJJJHHJJJJJ
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.dawn-overlook-field-5
-  revision: 6
+  revision: 7
 registrations:
 - managementId: config.terrain.battlefields.dawn-overlook-field-5
   path: assets/maps/terrain/battlefields/dawn-overlook-field-5.yaml
-  sha256: 2d5ddfd9fb045d86225717bf43de10039639c41ecb4432325ac6b3e203821338
+  sha256: 08108c5d282e977e17c119e27f38308cb34d6265187e593729659e202766d133
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/dawn-overlook-field-5.yaml

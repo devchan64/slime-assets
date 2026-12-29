@@ -20,13 +20,13 @@ terrain/battlefields/dawn-overlook-field-2.yaml:
     columns: 12
     description: 바람에 눕는 풀과 틈새 식물이 자라는 열린 풀밭이다.
     elevations:
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
+    - '222221110000'
+    - '222222111000'
+    - '222222111000'
+    - '222222111000'
+    - '222221111000'
+    - '111111110000'
+    - '111111100000'
     - '000000000000'
     - '000000000000'
     - '000000000000'
@@ -49,52 +49,53 @@ terrain/battlefields/dawn-overlook-field-2.yaml:
       - 6
     - - 9
       - 5
+    groundOverrides: []
     name: 새벽 전망대 · 열린 전망대 풀밭 2
     objects:
     - id: dawn-scenery-1
       kind: decoration
       position:
-        column: 1
-        row: 0
+        column: 3
+        row: 2
       textureKey: town-stonewarm-dry-golden-grass-v1
     - id: dawn-scenery-2
       kind: decoration
       position:
-        column: 7
-        row: 0
+        column: 4
+        row: 2
       textureKey: dry-grass-variant-1-v1
     - id: dawn-scenery-3
       kind: decoration
       position:
-        column: 10
-        row: 2
+        column: 4
+        row: 3
       textureKey: town-reedhaven-river-sedge-tuft-v1
     - id: dawn-scenery-4
       kind: decoration
       position:
-        column: 0
+        column: 7
         row: 8
       textureKey: town-stonewarm-dry-golden-grass-v1
     - id: dawn-scenery-5
       kind: decoration
       position:
-        column: 5
-        row: 10
+        column: 6
+        row: 9
       textureKey: dry-grass-variant-2-v1
     - id: dawn-scenery-6
       kind: decoration
       position:
-        column: 10
-        row: 11
+        column: 7
+        row: 9
       textureKey: town-reedhaven-river-sedge-tuft-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
-    - JJJAACAAAAAA
-    - JJAAACAAAAAA
-    - JAAACCAAAAAA
-    - AAAAACAAAAAA
-    - AAAAAAAAAAAA
+    - JJJJJAAAAAAA
+    - JJJJJJAAAAAA
+    - JJJJJJJAAAAA
+    - JJJJJJAAAAAA
+    - JJJJJJAAAAAA
     - AAAAAAAAAAAA
     - AAAAAAAAAAAA
     - AAAAAAAAAAAA
@@ -104,11 +105,11 @@ terrain/battlefields/dawn-overlook-field-2.yaml:
     - AAAAAAAAAAAA
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.dawn-overlook-field-2
-  revision: 10
+  revision: 11
 registrations:
 - managementId: config.terrain.battlefields.dawn-overlook-field-2
   path: assets/maps/terrain/battlefields/dawn-overlook-field-2.yaml
-  sha256: ee3a9acfba974da5cc4632413f625770fe4a8b92a7ae17f9a33ac642b1bc7ea6
+  sha256: adf2799eba92357d327dda57cc468ea7ca376166277fc14fc0b0e5b481f86df4
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/dawn-overlook-field-2.yaml
