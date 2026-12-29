@@ -20,14 +20,14 @@ terrain/battlefields/lantern-wood-field-1.yaml:
     columns: 12
     description: 낙엽 숲의 그루터기 곁에 버섯과 고사리가 자란다.
     elevations:
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
+    - '000001111111'
+    - '000011111111'
+    - '000111111111'
+    - '000111111111'
+    - '001111111111'
+    - '001111111111'
+    - '000111111110'
+    - '000001111000'
     - '000000000000'
     - '000000000000'
     - '000000000000'
@@ -63,60 +63,60 @@ terrain/battlefields/lantern-wood-field-1.yaml:
       textureKey: old-stump-v1
     - blockedCells:
       - - 6
-        - 6
+        - 5
       id: lantern-wood-obstacle-2
       kind: decoration
       position:
         column: 6
-        row: 6
+        row: 5
       role: obstacle
       textureKey: stump-variant-2-v1
     - id: lantern-wood-scenery-1
       kind: decoration
       position:
-        column: 0
-        row: 1
+        column: 5
+        row: 3
       textureKey: mushroom-cluster-v1
     - id: lantern-wood-scenery-2
       kind: decoration
       position:
-        column: 9
-        row: 1
+        column: 4
+        row: 3
       textureKey: fern-variant-1-v1
     - id: lantern-wood-scenery-3
       kind: decoration
       position:
-        column: 10
-        row: 0
+        column: 6
+        row: 7
       textureKey: ivy-clump-v1
     - id: lantern-wood-scenery-4
       kind: decoration
       position:
-        column: 2
-        row: 10
+        column: 5
+        row: 7
       textureKey: fern-clump-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
-    - llllllllllll
-    - llllllllllll
-    - lllllyllllll
-    - llllllllllll
-    - llllllllllll
-    - llllllllllll
-    - llllllylllll
-    - llllllllllll
-    - llllllllllll
-    - llllllllllll
-    - llllllllllll
-    - llllllllllll
+    - gggglllggggg
+    - gggllggggggg
+    - ggllgygggggg
+    - gglggggggggg
+    - gglggggggggg
+    - glllggyggggl
+    - gglllgggglll
+    - ggglllllllgg
+    - gggggllggggg
+    - gggggggggggg
+    - gggggggggggg
+    - gggggggggggg
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.lantern-wood-field-1
-  revision: 7
+  revision: 8
 registrations:
 - managementId: config.terrain.battlefields.lantern-wood-field-1
   path: assets/maps/terrain/battlefields/lantern-wood-field-1.yaml
-  sha256: f0c519a5e950b59838648df36e9580a3211fead0abe07fe2881b38ccaa9566f9
+  sha256: 8e8d2404223aa02008fd5131186f4ca6d292e306ff1a338134ddefda290d9188
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/lantern-wood-field-1.yaml

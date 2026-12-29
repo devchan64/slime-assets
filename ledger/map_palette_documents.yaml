@@ -136561,14 +136561,14 @@ rows:
           columns: 12
           description: 낙엽 숲의 그루터기 곁에 버섯과 고사리가 자란다.
           elevations:
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
+          - '000001111111'
+          - '000011111111'
+          - '000111111111'
+          - '000111111111'
+          - '001111111111'
+          - '001111111111'
+          - '000111111110'
+          - '000001111000'
           - '000000000000'
           - '000000000000'
           - '000000000000'
@@ -136604,57 +136604,58 @@ rows:
             role: obstacle
           - blockedCells:
             - - 6
-              - 6
+              - 5
             entryRef: billboard.billboard-stump-variant-2-v1
             id: lantern-wood-obstacle-2
             kind: decoration
             position:
               column: 6
-              row: 6
+              row: 5
             role: obstacle
           - entryRef: billboard.billboard-mushroom-cluster-v1
             id: lantern-wood-scenery-1
             kind: decoration
             position:
-              column: 0
-              row: 1
+              column: 5
+              row: 3
           - entryRef: billboard.billboard-fern-variant-1-v1
             id: lantern-wood-scenery-2
             kind: decoration
             position:
-              column: 9
-              row: 1
+              column: 4
+              row: 3
           - entryRef: billboard.billboard-ivy-clump-v1
             id: lantern-wood-scenery-3
             kind: decoration
             position:
-              column: 10
-              row: 0
+              column: 6
+              row: 7
           - entryRef: billboard.billboard-fern-clump-v1
             id: lantern-wood-scenery-4
             kind: decoration
             position:
-              column: 2
-              row: 10
+              column: 5
+              row: 7
           obstacleLayout: explicit
           rows: 12
           terrain:
-          - llllllllllll
-          - llllllllllll
-          - lllllyllllll
-          - llllllllllll
-          - llllllllllll
-          - llllllllllll
-          - llllllylllll
-          - llllllllllll
-          - llllllllllll
-          - llllllllllll
-          - llllllllllll
-          - llllllllllll
+          - gggglllggggg
+          - gggllggggggg
+          - ggllgygggggg
+          - gglggggggggg
+          - gglggggggggg
+          - glllggyggggl
+          - gglllgggglll
+          - ggglllllllgg
+          - gggggllggggg
+          - gggggggggggg
+          - gggggggggggg
+          - gggggggggggg
           terrainMovementVersion: 2
         managementId: config.terrain.battlefields.lantern-wood-field-1
       schemaVersion: 2
       terrainLegend:
+        g: tile.terrain-grass
         l: tile.terrain-leaf-litter
         y: tile.terrain-tree-base
   - - terrain/battlefields/lantern-wood-field-2.yaml
@@ -136691,14 +136692,14 @@ rows:
           - '000000000000'
           - '000000000000'
           - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
+          - '011110000000'
+          - '111111110000'
+          - '111111110000'
+          - '111111110000'
+          - '111111110000'
+          - '111111100000'
+          - '111111100000'
+          - '111110000000'
           enemySpawns:
           - - 10
             - 8
@@ -136722,57 +136723,58 @@ rows:
             id: lantern-wood-scenery-1
             kind: decoration
             position:
-              column: 1
-              row: 0
+              column: 4
+              row: 2
           - entryRef: billboard.billboard-fern-variant-1-v1
             id: lantern-wood-scenery-2
             kind: decoration
             position:
-              column: 8
-              row: 0
+              column: 5
+              row: 2
           - entryRef: billboard.billboard-mushroom-variant-3-v1
             id: lantern-wood-scenery-3
             kind: decoration
             position:
-              column: 10
-              row: 2
+              column: 4
+              row: 3
           - entryRef: billboard.billboard-fern-clump-v1
             id: lantern-wood-scenery-4
             kind: decoration
             position:
-              column: 0
+              column: 6
               row: 8
           - entryRef: billboard.billboard-mushroom-cluster-v1
             id: lantern-wood-scenery-5
             kind: decoration
             position:
-              column: 5
-              row: 10
+              column: 7
+              row: 8
           - entryRef: billboard.billboard-fern-variant-2-v1
             id: lantern-wood-scenery-6
             kind: decoration
             position:
-              column: 10
-              row: 11
+              column: 7
+              row: 9
           obstacleLayout: explicit
           rows: 12
           terrain:
-          - llllllllllll
-          - llllllllllll
-          - llllllllllll
-          - llllllllllll
-          - llllllllllll
-          - llllllllllll
-          - llllllllllll
-          - llllllllllll
-          - llllllllllll
-          - llllllllllll
-          - llllllllllll
-          - llllllllllll
+          - gggggggggggg
+          - gggggggggggg
+          - gggggggggggg
+          - gglllggggggg
+          - llllllllgggg
+          - lggggllllggg
+          - gggggggllggg
+          - gggggggllggg
+          - gggggggllggg
+          - ggggggglgggg
+          - gggggglggggg
+          - ggggllgggggg
           terrainMovementVersion: 2
         managementId: config.terrain.battlefields.lantern-wood-field-2
       schemaVersion: 2
       terrainLegend:
+        g: tile.terrain-grass
         l: tile.terrain-leaf-litter
   - - terrain/battlefields/lantern-wood-field-3.yaml
     - bindings:
@@ -136804,18 +136806,18 @@ rows:
           columns: 12
           description: 버섯이 자라는 숲길 곁에 그루터기가 남아 있다.
           elevations:
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
+          - '110000000011'
+          - '111000000011'
+          - '111000000001'
+          - '110000000001'
+          - '110000000011'
+          - '100000000011'
+          - '100000000111'
+          - '110000000111'
+          - '110000000011'
+          - '111000000011'
+          - '110000000011'
+          - '100000000011'
           enemySpawns:
           - - 10
             - 8
@@ -136837,64 +136839,65 @@ rows:
           objects:
           - blockedCells:
             - - 5
-              - 1
+              - 5
             entryRef: billboard.billboard-old-stump-v1
             id: lantern-wood-obstacle-1
             kind: decoration
             position:
               column: 5
-              row: 1
+              row: 5
             role: obstacle
           - entryRef: billboard.billboard-fern-variant-2-v1
             id: lantern-wood-scenery-1
             kind: decoration
             position:
-              column: 0
-              row: 1
+              column: 4
+              row: 3
           - entryRef: billboard.billboard-mushroom-variant-3-v1
             id: lantern-wood-scenery-2
             kind: decoration
             position:
-              column: 9
-              row: 1
+              column: 3
+              row: 3
           - entryRef: billboard.billboard-fern-clump-v1
             id: lantern-wood-scenery-3
             kind: decoration
             position:
-              column: 11
+              column: 7
               row: 8
           - entryRef: billboard.billboard-mushroom-variant-2-v1
             id: lantern-wood-scenery-4
             kind: decoration
             position:
-              column: 2
-              row: 10
+              column: 8
+              row: 8
           - entryRef: billboard.billboard-fern-variant-1-v1
             id: lantern-wood-scenery-5
             kind: decoration
             position:
               column: 8
-              row: 10
+              row: 9
           obstacleLayout: explicit
           rows: 12
           terrain:
-          - lllllHHlllll
-          - lllllyHlllll
-          - lllllHHlllll
-          - lllllHHlllll
-          - lllllHHlllll
-          - llllllHHllll
-          - llllllHHllll
-          - llllllHHllll
-          - llllllHHllll
-          - llllllHHllll
-          - lllllHHlllll
-          - lllllHHlllll
+          - llgggHHgggll
+          - llgggHHgglll
+          - llgggHHgglll
+          - lllggHHgglll
+          - lllggHHgggll
+          - lllggyHgggll
+          - llgggHHgggll
+          - llgggHHgglll
+          - llgggHHgglll
+          - lllggHHgglll
+          - llggHHggllll
+          - llggHHggglll
           terrainMovementVersion: 2
         managementId: config.terrain.battlefields.lantern-wood-field-3
       schemaVersion: 2
       terrainLegend:
         H: tile.terrain-dirt-road
+        g: tile.terrain-grass
         l: tile.terrain-leaf-litter
         y: tile.terrain-tree-base
   - - terrain/battlefields/lantern-wood-field-4.yaml
@@ -136927,18 +136930,18 @@ rows:
           columns: 12
           description: 길가에 버섯과 고사리가 흩어져 있다.
           elevations:
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
-          - '000000000000'
+          - '111110000000'
+          - '111100000000'
+          - '111000000001'
+          - '111000000001'
+          - '100000000011'
+          - '100000000111'
+          - '100000001111'
+          - '100000000111'
+          - '110000000111'
+          - '110000000011'
+          - '110000000011'
+          - '110000000011'
           enemySpawns:
           - - 10
             - 8
@@ -136962,58 +136965,59 @@ rows:
             id: lantern-wood-scenery-1
             kind: decoration
             position:
-              column: 0
-              row: 0
+              column: 4
+              row: 2
           - entryRef: billboard.billboard-fern-variant-2-v1
             id: lantern-wood-scenery-2
             kind: decoration
             position:
-              column: 6
-              row: 1
+              column: 4
+              row: 3
           - entryRef: billboard.billboard-mushroom-variant-2-v1
             id: lantern-wood-scenery-3
             kind: decoration
             position:
-              column: 9
-              row: 1
+              column: 3
+              row: 2
           - entryRef: billboard.billboard-fern-variant-1-v1
             id: lantern-wood-scenery-4
             kind: decoration
             position:
-              column: 0
+              column: 6
               row: 8
           - entryRef: billboard.billboard-mushroom-variant-3-v1
             id: lantern-wood-scenery-5
             kind: decoration
             position:
-              column: 5
-              row: 10
+              column: 7
+              row: 8
           - entryRef: billboard.billboard-fern-clump-v1
             id: lantern-wood-scenery-6
             kind: decoration
             position:
-              column: 10
-              row: 11
+              column: 7
+              row: 9
           obstacleLayout: explicit
           rows: 12
           terrain:
-          - lllllHHlllll
-          - lllllHHlllll
-          - lllllHHlllll
-          - lllllHHlllll
-          - lllllHHlllll
-          - llllllHHllll
-          - llllllHHllll
-          - llllllHHllll
-          - llllllHHllll
-          - llllllHHllll
-          - lllllHHlllll
-          - lllllHHlllll
+          - llllgggHHggl
+          - llllgggHHggl
+          - lllgggHHggll
+          - llllggHHggll
+          - lllggHHgggll
+          - lllggHHgggll
+          - lgggHHggglll
+          - lgggHHggglll
+          - lgggHHggllll
+          - lgggHHggllll
+          - lllggHHgggll
+          - lllggHHgggll
           terrainMovementVersion: 2
         managementId: config.terrain.battlefields.lantern-wood-field-4
       schemaVersion: 2
       terrainLegend:
         H: tile.terrain-dirt-road
+        g: tile.terrain-grass
         l: tile.terrain-leaf-litter
   - - terrain/battlefields/meadow-field-1.yaml
     - bindings:
