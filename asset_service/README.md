@@ -52,6 +52,7 @@ token 모드에서는 모든 경로에 `Authorization: Bearer <서비스 토큰>
 |---|---|
 | GET `/status` | DB 세대·원장 출력 완료 세대·대기 상태 |
 | GET `/types` | 에셋 분류 |
+| POST `/billboards` | 등록부와 일치하는 신규 빌보드 한 건과 공용 속성 등록. 요청 ID와 예상 세대 필수 |
 | GET `/billboards?type=...` | 분류별 커서 조회 |
 | GET `/billboards/{id}` | 속성·이미지 참조 조회 |
 | PATCH `/billboards/{id}` | expectedRevision·requestId 기반 속성 편집 |

@@ -3,6 +3,7 @@
 from collections import deque
 from contextlib import asynccontextmanager, nullcontext
 from pathlib import Path as FileSystemPath
+from asset_service.billboard_registration import BILLBOARD_REGISTRATION_ROUTE, BillboardRegistrationRequest, register_billboard_asset
 from asset_service.asset_edit_contracts import MANAGEMENT_GATEWAY_EDITOR, PENDING_SNAPSHOT_STATE
 from asset_service.consumer_delivery import ConsumerDeliveryWorker
 from asset_service.ledger_json import load_ledger_json
@@ -640,6 +641,11 @@ def register_effect_editor_routes(current_service_application, current_connectio
 
 
 def register_billboard_change_routes(current_service_application, current_connection_factory):
+    @current_service_application.post(BILLBOARD_REGISTRATION_ROUTE)
+    def register_new_billboard(current_registration_request: BillboardRegistrationRequest):
+        with current_connection_factory() as current_database_connection:
+            return register_billboard_asset(current_database_connection, current_registration_request)
+
     @current_service_application.post('/internal/v1/content/billboard-changes')
     def save_asset_billboard_batch(current_batch_request: AssetBillboardBatchRequest):
         # 한 건이라도 실패하면 앞서 저장한 변경과 영수증을 함께 롤백한다.

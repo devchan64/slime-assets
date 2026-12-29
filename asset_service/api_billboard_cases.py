@@ -4,6 +4,43 @@ from unittest.mock import patch
 
 
 class BillboardApiCases:
+    def test_register_new_billboard(current_test_case):
+        from psycopg.types.json import Jsonb
+        current_image_record = dict(imageId='image.scenery.test-pot', version='v1',
+            path='assets/billboards/test-pot.png', sha256='b'*64, width=256, height=256,
+            publishedPath='/registered-assets/assets/billboards/test-pot.png')
+        current_base_generation = current_test_case.current_database_connection.execute(
+            'SELECT current_generation FROM content.generations WHERE singleton').fetchone()[0]
+        current_request_payload = dict(requestId='register-test-pot', expectedGeneration=current_base_generation, asset=dict(
+            assetId='test-pot', assetType='vegetation', name='검증 소품', image=current_image_record,
+            properties=current_test_case.current_property_values, metadata={}))
+        current_api_path = '/internal/v1/content/billboards'
+        with current_test_case.open_asset_test_client() as current_api_client:
+            current_missing_response = current_api_client.post(current_api_path, json=current_request_payload)
+            current_test_case.assertEqual(current_missing_response.status_code, 422, current_missing_response.text)
+            with current_test_case.open_runtime_connection() as current_database_connection:
+                current_registration_document = {current_field_name: current_image_record[current_field_name] for current_field_name in ('path','sha256','width','height')}
+                current_registration_document['source'] = {'operation':'test'}
+                current_database_connection.execute(
+                    'INSERT INTO content.asset_registrations VALUES (%s,%s,%s,%s)',
+                    (current_image_record['imageId'], 'v1', 'billboard_assets.yaml', Jsonb(current_registration_document)))
+            current_invalid_asset = current_request_payload['asset'] | {'image': current_image_record | {'width': 127}}
+            current_test_case.assertEqual(current_api_client.post(
+                current_api_path, json=current_request_payload | {'asset': current_invalid_asset}).status_code, 422)
+            current_first_response = current_api_client.post(current_api_path, json=current_request_payload)
+            current_test_case.assertEqual(current_first_response.status_code, 200, current_first_response.text)
+            current_test_case.assertEqual(current_first_response.json()['generation'], current_base_generation + 1)
+            current_test_case.assertEqual(current_api_client.post(
+                current_api_path, json=current_request_payload).json(), current_first_response.json())
+            current_duplicate_request = current_request_payload | {'requestId':'second-pot'}
+            for current_expected_generation in (current_base_generation, current_base_generation + 1):
+                current_test_case.assertEqual(current_api_client.post(current_api_path, json=current_duplicate_request |
+                    {'expectedGeneration':current_expected_generation}).status_code, 409)
+            current_saved_asset = current_api_client.get(current_api_path + '/test-pot').json()
+            current_test_case.assertEqual(current_saved_asset['image'], current_image_record)
+            for current_property_name, current_property_value in current_test_case.current_property_values.items():
+                current_test_case.assertEqual(current_saved_asset['properties'][current_property_name], current_property_value)
+
     def test_billboard_retry_across_single_and_batch_routes(self):
         request = dict(requestId='shared-edit', expectedRevision=1, properties=self.current_property_values)
         path = '/internal/v1/content/billboards/test-grass'
