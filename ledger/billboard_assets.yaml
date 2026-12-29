@@ -3773,6 +3773,34 @@ rows:
           scope: 형태·색상·구성·화면상 방향. 정밀 알파 경계와 게임 접지 판정은 별도 검수.
           source_sha256: 5fa30ddeac325912a58888abee173c09acf4bb438b5dc0e0f011a4b3d6d82005
           status: 원본 이미지 육안 확인
+  - - field-rope-bank-rope-posts-v1
+    - props
+    - 줄둑 · 줄말뚝
+    - image.scenery.field-rope-bank-rope-posts-v1
+    - v1
+    - 1
+    - false
+    - family: field-rope-bank-rope-posts-v1
+      familyDefinition:
+        category: prop
+        features:
+        - 밧줄을 매단 말뚝
+        name: 줄둑 · 줄말뚝
+        review_category: props
+        uses:
+        - 줄둑 · 줄말뚝 현장 소품
+      mapReferences: []
+      metadataReferences: []
+      modeling:
+        avoid:
+        - 단차가 있는 점유 영역
+        - 다른 소품과 겹치는 배치
+        basis: 원본과 밝고 어두운 배경의 투명 PNG 대조
+        composition: 길과 출입구를 비우고 평평한 지면에 놓는다.
+        purpose: 줄둑 · 줄말뚝
+        recommended_uses:
+        - 줄둑 · 줄말뚝 현장 소품
+        visual_description: 밧줄을 매단 말뚝
   - - field-salt-causeway-repair-stakes-2-v1
     - props
     - 소금둑길 · 보수 말뚝 · 변형 2/5
@@ -12097,18 +12125,15 @@ registrations:
     repository: slime-workflow
   version: source-sha256-f52618c4efbaf12fc656fc38b45cce9adf08af5b007b84b613000698ada33a7b
   width: 141
-- height: 256
+- image: dimensions
   managementId: image.scenery.field-rope-bank-rope-posts-v1
   name: 줄둑 · 줄말뚝
-  path: assets/billboards/field-rope-bank-rope-posts-v1.png
-  sha256: adafe4071d2abfb2512ec43b1e4a3ef2f668e586586d69ff65f4347be3dbcb36
   source:
     generationId: 2026-12-30_03-28-38-9982ec26
     original_sha256: 9e25fea5a90fae8fecadaa8ef8bd70cd7e12372eb41eafcd31335f645a6daf55
     paletteId: 2026-12-30_03-35-06-0fa3ee11
     repository: slime-workflow
   version: v1
-  width: 256
 - height: 226
   managementId: image.scenery.field-salt-causeway-repair-stakes-1-v1
   name: 소금둑길 · 보수 말뚝 · 변형 1/5
