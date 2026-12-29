@@ -2993,6 +2993,90 @@ field_tiles/reed-knee.yaml:
         column: 26
         row: 31
       textureKey: grass
+    - position:
+        column: 16
+        row: 0
+      textureKey: pebble-coarse-0-v1
+    - position:
+        column: 16
+        row: 1
+      textureKey: pebble-coarse-0-v1
+    - position:
+        column: 16
+        row: 2
+      textureKey: pebble-coarse-0-v1
+    - position:
+        column: 16
+        row: 3
+      textureKey: pebble-coarse-0-v1
+    - position:
+        column: 16
+        row: 4
+      textureKey: pebble-coarse-0-v1
+    - position:
+        column: 16
+        row: 5
+      textureKey: pebble-coarse-0-v1
+    - position:
+        column: 16
+        row: 6
+      textureKey: pebble-coarse-0-v1
+    - position:
+        column: 16
+        row: 7
+      textureKey: pebble-coarse-0-v1
+    - position:
+        column: 16
+        row: 19
+      textureKey: pebble-coarse-0-v1
+    - position:
+        column: 16
+        row: 20
+      textureKey: pebble-coarse-0-v1
+    - position:
+        column: 16
+        row: 21
+      textureKey: pebble-coarse-0-v1
+    - position:
+        column: 16
+        row: 22
+      textureKey: pebble-coarse-0-v1
+    - position:
+        column: 16
+        row: 23
+      textureKey: pebble-coarse-0-v1
+    - position:
+        column: 16
+        row: 24
+      textureKey: pebble-coarse-0-v1
+    - position:
+        column: 16
+        row: 25
+      textureKey: pebble-coarse-0-v1
+    - position:
+        column: 16
+        row: 26
+      textureKey: stone
+    - position:
+        column: 16
+        row: 27
+      textureKey: stone
+    - position:
+        column: 16
+        row: 28
+      textureKey: stone
+    - position:
+        column: 16
+        row: 29
+      textureKey: pebble-coarse-0-v1
+    - position:
+        column: 16
+        row: 30
+      textureKey: pebble-coarse-0-v1
+    - position:
+        column: 16
+        row: 31
+      textureKey: pebble-coarse-0-v1
     objects:
     - id: ward-tower
       kind: ward-tower
@@ -3908,7 +3992,7 @@ field_tiles/reed-knee.yaml:
     - ggggggghhhhuuuuuHhhhhhhhhuuurrrr
     - gggggghhhhuuuuuuHhhhhhhhuuurrrrr
   managementId: config.field-tiles.reed-knee
-  revision: 5
+  revision: 6
 field_waypoints/reed-knee.yaml:
   data:
     connections:
@@ -3948,7 +4032,23 @@ map_spawns/reed-knee.yaml:
   revision: 1
 terrain/maps/reed-knee.yaml:
   data:
-    blocked: []
+    blocked:
+    - - 16
+      - 26
+    - - 16
+      - 27
+    - - 16
+      - 28
+    bridges:
+    - elevation: 1
+      end:
+        column: 16
+        row: 29
+      id: reed-knee-south
+      material: stone
+      start:
+        column: 16
+        row: 25
     columns: 32
     elevations:
     - - 0
@@ -3999,7 +4099,7 @@ terrain/maps/reed-knee.yaml:
       - 0
       - 0
       - 0
-      - 0
+      - 1
       - 0
       - 0
       - 0
@@ -4030,9 +4130,9 @@ terrain/maps/reed-knee.yaml:
       - 0
       - 0
       - 0
-      - 0
-      - 0
-      - 0
+      - 1
+      - 2
+      - 1
       - 0
       - 0
       - 0
@@ -4063,7 +4163,7 @@ terrain/maps/reed-knee.yaml:
       - 0
       - 0
       - 0
-      - 0
+      - 1
       - 0
       - 0
       - 0
@@ -4095,7 +4195,7 @@ terrain/maps/reed-knee.yaml:
       - 0
       - 0
       - 0
-      - 0
+      - 1
       - 0
       - 0
       - 0
@@ -4978,11 +5078,11 @@ terrain/maps/reed-knee.yaml:
     rows: 32
     terrainMovementVersion: 2
   managementId: config.terrain.maps.reed-knee
-  revision: 3
+  revision: 4
 registrations:
 - managementId: config.field-tiles.reed-knee
   path: assets/maps/field_tiles/reed-knee.yaml
-  sha256: b60bb7f8e4c98440aa904938b17f912c26a5a4310532bf7b9ebbf29c1c2bf56f
+  sha256: b020b45ade62631720b91f600f4cdc0e127d59ba49c20f343f30270e43c369a5
   source:
     operation: 트레이스편 지역 추가
     path: assets/maps/field_tiles/reed-knee.yaml
@@ -5014,7 +5114,7 @@ registrations:
   version: main
 - managementId: config.terrain.maps.reed-knee
   path: assets/maps/terrain/maps/reed-knee.yaml
-  sha256: e42588eb8534b0a7527ba91414a0eaca89186c006f8707fd84a3bf15a255df54
+  sha256: 2b2f297d4bbc251ede8fc94396c1f41da772fd27c787504f6df940ee9d02a2bd
   source:
     operation: 트레이스편 지역 추가
     path: assets/maps/terrain/maps/reed-knee.yaml
