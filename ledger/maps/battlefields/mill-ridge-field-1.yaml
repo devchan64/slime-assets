@@ -27,11 +27,11 @@ terrain/battlefields/mill-ridge-field-1.yaml:
     - '000000000000'
     - '000000111111'
     - '000011111111'
-    - '000011111111'
-    - '000011111111'
-    - '000011111111'
-    - '000011111111'
-    - '000000111111'
+    - '000111111111'
+    - '000111111111'
+    - '001111111111'
+    - '001111111111'
+    - '000111111110'
     enemySpawns:
     - - 10
       - 8
@@ -347,17 +347,9 @@ terrain/battlefields/mill-ridge-field-1.yaml:
         row: 6
       textureKey: ash
     - position:
-        column: 6
-        row: 6
-      textureKey: ash
-    - position:
-        column: 7
-        row: 6
-      textureKey: grass
-    - position:
         column: 8
         row: 6
-      textureKey: grass
+      textureKey: ash
     - position:
         column: 9
         row: 6
@@ -481,15 +473,15 @@ terrain/battlefields/mill-ridge-field-1.yaml:
     - position:
         column: 3
         row: 9
-      textureKey: ash
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 4
         row: 9
-      textureKey: ash
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 5
         row: 9
-      textureKey: ash
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 6
         row: 9
@@ -509,107 +501,107 @@ terrain/battlefields/mill-ridge-field-1.yaml:
     - position:
         column: 10
         row: 9
-      textureKey: ash
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 11
         row: 9
-      textureKey: ash
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 0
         row: 10
-      textureKey: grass
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 1
         row: 10
-      textureKey: grass
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 2
         row: 10
-      textureKey: grass
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 3
         row: 10
-      textureKey: ash
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 4
         row: 10
-      textureKey: ash
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 5
         row: 10
-      textureKey: ash
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 6
         row: 10
-      textureKey: ash
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 7
         row: 10
-      textureKey: ash
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 8
         row: 10
-      textureKey: ash
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 9
         row: 10
-      textureKey: ash
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 10
         row: 10
-      textureKey: ash
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 11
         row: 10
-      textureKey: ash
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 0
         row: 11
-      textureKey: grass
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 1
         row: 11
-      textureKey: grass
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 2
         row: 11
-      textureKey: grass
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 3
         row: 11
-      textureKey: grass
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 4
         row: 11
-      textureKey: ash
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 5
         row: 11
-      textureKey: ash
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 6
         row: 11
-      textureKey: ash
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 7
         row: 11
-      textureKey: ash
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 8
         row: 11
-      textureKey: ash
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 9
         row: 11
-      textureKey: ash
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 10
         row: 11
-      textureKey: ash
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 11
         row: 11
-      textureKey: ash
+      textureKey: dry-creek-eroded-sand-v1
     name: 맷돌등성이 · 풀 능선의 바위 1
     objects:
     - blockedCells:
@@ -625,14 +617,14 @@ terrain/battlefields/mill-ridge-field-1.yaml:
       role: obstacle
       textureKey: mill-ridge-weathered-rock-v1
     - blockedCells:
-      - - 7
+      - - 6
         - 6
-      - - 8
+      - - 7
         - 6
       id: mill-ridge-obstacle-2
       kind: decoration
       position:
-        column: 7
+        column: 6
         row: 6
       role: obstacle
       textureKey: mill-ridge-weathered-rock-v1
@@ -660,6 +652,30 @@ terrain/battlefields/mill-ridge-field-1.yaml:
         column: 2
         row: 10
       textureKey: mill-ridge-rooted-grass-v1
+    - id: edge-group-0
+      kind: decoration
+      position:
+        column: 4
+        row: 3
+      textureKey: town-grainstead-golden-meadow-tuft-v1
+    - id: edge-group-1
+      kind: decoration
+      position:
+        column: 5
+        row: 3
+      textureKey: seed-grass-v1
+    - id: edge-group-2
+      kind: decoration
+      position:
+        column: 7
+        row: 8
+      textureKey: town-stonewarm-dry-golden-grass-v1
+    - id: edge-group-3
+      kind: decoration
+      position:
+        column: 6
+        row: 8
+      textureKey: mill-ridge-rooted-grass-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
@@ -669,7 +685,7 @@ terrain/battlefields/mill-ridge-field-1.yaml:
     - BBBBBBBBBBBB
     - BBBBBBCCCCCC
     - BBBBCCCCCCHH
-    - BBBCCCCbbCCC
+    - BBBCCCbbCCCC
     - BBBCCCCCCCCC
     - BBBCCCCCCCCC
     - BBBCCCCCCCCC
@@ -677,11 +693,11 @@ terrain/battlefields/mill-ridge-field-1.yaml:
     - BBBBCCCCCCCC
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.mill-ridge-field-1
-  revision: 10
+  revision: 11
 registrations:
 - managementId: config.terrain.battlefields.mill-ridge-field-1
   path: assets/maps/terrain/battlefields/mill-ridge-field-1.yaml
-  sha256: b45a8098865e9829e87ab4800b0dacd43723c2ae72ba0e61447840f84c1e207b
+  sha256: cb957acc612c8c2060e28cfe6c7aea1327789f809b8556be7f41771bf9c00167
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/mill-ridge-field-1.yaml

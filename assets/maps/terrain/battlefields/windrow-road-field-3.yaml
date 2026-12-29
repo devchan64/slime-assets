@@ -51,12 +51,12 @@ data:
   name: 이삭바람길 · 곡식 포대 곁의 길 3
   objects:
   - blockedCells:
-    - - 0
+    - - 6
       - 5
     id: windrow-obstacle-1
     kind: decoration
     position:
-      column: 0
+      column: 6
       row: 5
     role: obstacle
     textureKey: town-grain-sacks-v1
@@ -93,8 +93,8 @@ data:
   - id: windrow-extra-3-1
     kind: decoration
     position:
-      column: 1
-      row: 1
+      column: 4
+      row: 2
     textureKey: granary-flats-ripe-wheat-v1
   - id: windrow-extra-3-2
     kind: decoration
@@ -114,6 +114,30 @@ data:
       column: 4
       row: 10
     textureKey: town-grainstead-golden-meadow-tuft-v1
+  - id: edge-group-0
+    kind: decoration
+    position:
+      column: 4
+      row: 4
+    textureKey: granary-flats-ripe-wheat-v1
+  - id: edge-group-1
+    kind: decoration
+    position:
+      column: 4
+      row: 5
+    textureKey: town-grainstead-golden-meadow-tuft-v1
+  - id: edge-group-2
+    kind: decoration
+    position:
+      column: 8
+      row: 3
+    textureKey: seed-grass-v1
+  - id: edge-group-3
+    kind: decoration
+    position:
+      column: 8
+      row: 4
+    textureKey: town-grainstead-golden-meadow-tuft-v1
   obstacleLayout: explicit
   rows: 12
   terrain:
@@ -122,7 +146,7 @@ data:
   - DDDDgHHggDDD
   - DDDDDHHggDDD
   - DDDDDHHgDDDD
-  - bDDDDDHHDDDD
+  - DDDDDDbHDDDD
   - DDDDDDHHDDDD
   - DDDDDDHHDDDD
   - DDDDDgHHgDDD

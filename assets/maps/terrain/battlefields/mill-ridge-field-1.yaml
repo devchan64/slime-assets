@@ -26,11 +26,11 @@ data:
   - '000000000000'
   - '000000111111'
   - '000011111111'
-  - '000011111111'
-  - '000011111111'
-  - '000011111111'
-  - '000011111111'
-  - '000000111111'
+  - '000111111111'
+  - '000111111111'
+  - '001111111111'
+  - '001111111111'
+  - '000111111110'
   enemySpawns:
   - - 10
     - 8
@@ -346,17 +346,9 @@ data:
       row: 6
     textureKey: ash
   - position:
-      column: 6
-      row: 6
-    textureKey: ash
-  - position:
-      column: 7
-      row: 6
-    textureKey: grass
-  - position:
       column: 8
       row: 6
-    textureKey: grass
+    textureKey: ash
   - position:
       column: 9
       row: 6
@@ -480,15 +472,15 @@ data:
   - position:
       column: 3
       row: 9
-    textureKey: ash
+    textureKey: dry-creek-eroded-sand-v1
   - position:
       column: 4
       row: 9
-    textureKey: ash
+    textureKey: dry-creek-eroded-sand-v1
   - position:
       column: 5
       row: 9
-    textureKey: ash
+    textureKey: dry-creek-eroded-sand-v1
   - position:
       column: 6
       row: 9
@@ -508,107 +500,107 @@ data:
   - position:
       column: 10
       row: 9
-    textureKey: ash
+    textureKey: dry-creek-eroded-sand-v1
   - position:
       column: 11
       row: 9
-    textureKey: ash
+    textureKey: dry-creek-eroded-sand-v1
   - position:
       column: 0
       row: 10
-    textureKey: grass
+    textureKey: dry-creek-eroded-sand-v1
   - position:
       column: 1
       row: 10
-    textureKey: grass
+    textureKey: dry-creek-eroded-sand-v1
   - position:
       column: 2
       row: 10
-    textureKey: grass
+    textureKey: dry-creek-eroded-sand-v1
   - position:
       column: 3
       row: 10
-    textureKey: ash
+    textureKey: dry-creek-eroded-sand-v1
   - position:
       column: 4
       row: 10
-    textureKey: ash
+    textureKey: dry-creek-eroded-sand-v1
   - position:
       column: 5
       row: 10
-    textureKey: ash
+    textureKey: dry-creek-eroded-sand-v1
   - position:
       column: 6
       row: 10
-    textureKey: ash
+    textureKey: dry-creek-eroded-sand-v1
   - position:
       column: 7
       row: 10
-    textureKey: ash
+    textureKey: dry-creek-eroded-sand-v1
   - position:
       column: 8
       row: 10
-    textureKey: ash
+    textureKey: dry-creek-eroded-sand-v1
   - position:
       column: 9
       row: 10
-    textureKey: ash
+    textureKey: dry-creek-eroded-sand-v1
   - position:
       column: 10
       row: 10
-    textureKey: ash
+    textureKey: dry-creek-eroded-sand-v1
   - position:
       column: 11
       row: 10
-    textureKey: ash
+    textureKey: dry-creek-eroded-sand-v1
   - position:
       column: 0
       row: 11
-    textureKey: grass
+    textureKey: dry-creek-eroded-sand-v1
   - position:
       column: 1
       row: 11
-    textureKey: grass
+    textureKey: dry-creek-eroded-sand-v1
   - position:
       column: 2
       row: 11
-    textureKey: grass
+    textureKey: dry-creek-eroded-sand-v1
   - position:
       column: 3
       row: 11
-    textureKey: grass
+    textureKey: dry-creek-eroded-sand-v1
   - position:
       column: 4
       row: 11
-    textureKey: ash
+    textureKey: dry-creek-eroded-sand-v1
   - position:
       column: 5
       row: 11
-    textureKey: ash
+    textureKey: dry-creek-eroded-sand-v1
   - position:
       column: 6
       row: 11
-    textureKey: ash
+    textureKey: dry-creek-eroded-sand-v1
   - position:
       column: 7
       row: 11
-    textureKey: ash
+    textureKey: dry-creek-eroded-sand-v1
   - position:
       column: 8
       row: 11
-    textureKey: ash
+    textureKey: dry-creek-eroded-sand-v1
   - position:
       column: 9
       row: 11
-    textureKey: ash
+    textureKey: dry-creek-eroded-sand-v1
   - position:
       column: 10
       row: 11
-    textureKey: ash
+    textureKey: dry-creek-eroded-sand-v1
   - position:
       column: 11
       row: 11
-    textureKey: ash
+    textureKey: dry-creek-eroded-sand-v1
   name: 맷돌등성이 · 풀 능선의 바위 1
   objects:
   - blockedCells:
@@ -624,14 +616,14 @@ data:
     role: obstacle
     textureKey: mill-ridge-weathered-rock-v1
   - blockedCells:
-    - - 7
+    - - 6
       - 6
-    - - 8
+    - - 7
       - 6
     id: mill-ridge-obstacle-2
     kind: decoration
     position:
-      column: 7
+      column: 6
       row: 6
     role: obstacle
     textureKey: mill-ridge-weathered-rock-v1
@@ -659,6 +651,30 @@ data:
       column: 2
       row: 10
     textureKey: mill-ridge-rooted-grass-v1
+  - id: edge-group-0
+    kind: decoration
+    position:
+      column: 4
+      row: 3
+    textureKey: town-grainstead-golden-meadow-tuft-v1
+  - id: edge-group-1
+    kind: decoration
+    position:
+      column: 5
+      row: 3
+    textureKey: seed-grass-v1
+  - id: edge-group-2
+    kind: decoration
+    position:
+      column: 7
+      row: 8
+    textureKey: town-stonewarm-dry-golden-grass-v1
+  - id: edge-group-3
+    kind: decoration
+    position:
+      column: 6
+      row: 8
+    textureKey: mill-ridge-rooted-grass-v1
   obstacleLayout: explicit
   rows: 12
   terrain:
@@ -668,7 +684,7 @@ data:
   - BBBBBBBBBBBB
   - BBBBBBCCCCCC
   - BBBBCCCCCCHH
-  - BBBCCCCbbCCC
+  - BBBCCCbbCCCC
   - BBBCCCCCCCCC
   - BBBCCCCCCCCC
   - BBBCCCCCCCCC

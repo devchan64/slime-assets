@@ -20,12 +20,12 @@ terrain/battlefields/mill-ridge-field-2.yaml:
     columns: 12
     description: 바람에 눕는 풀이 자라는 통행 가능한 능선이다.
     elevations:
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
+    - '111111111000'
+    - '111111111000'
+    - '111111111100'
+    - '111111111100'
+    - '111111111000'
+    - '000011000000'
     - '000000000000'
     - '000000000000'
     - '000000000000'
@@ -493,15 +493,15 @@ terrain/battlefields/mill-ridge-field-2.yaml:
     - position:
         column: 2
         row: 9
-      textureKey: grass
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 3
         row: 9
-      textureKey: grass
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 4
         row: 9
-      textureKey: grass
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 5
         row: 9
@@ -521,111 +521,111 @@ terrain/battlefields/mill-ridge-field-2.yaml:
     - position:
         column: 9
         row: 9
-      textureKey: grass
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 10
         row: 9
-      textureKey: grass
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 11
         row: 9
-      textureKey: grass
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 0
         row: 10
-      textureKey: grass
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 1
         row: 10
-      textureKey: grass
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 2
         row: 10
-      textureKey: grass
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 3
         row: 10
-      textureKey: grass
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 4
         row: 10
-      textureKey: grass
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 5
         row: 10
-      textureKey: grass
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 6
         row: 10
-      textureKey: grass
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 7
         row: 10
-      textureKey: grass
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 8
         row: 10
-      textureKey: grass
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 9
         row: 10
-      textureKey: grass
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 10
         row: 10
-      textureKey: grass
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 11
         row: 10
-      textureKey: grass
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 0
         row: 11
-      textureKey: grass
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 1
         row: 11
-      textureKey: grass
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 2
         row: 11
-      textureKey: grass
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 3
         row: 11
-      textureKey: grass
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 4
         row: 11
-      textureKey: grass
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 5
         row: 11
-      textureKey: grass
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 6
         row: 11
-      textureKey: grass
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 7
         row: 11
-      textureKey: grass
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 8
         row: 11
-      textureKey: grass
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 9
         row: 11
-      textureKey: grass
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 10
         row: 11
-      textureKey: grass
+      textureKey: dry-creek-eroded-sand-v1
     - position:
         column: 11
         row: 11
-      textureKey: grass
+      textureKey: dry-creek-eroded-sand-v1
     name: 맷돌등성이 · 열린 풀 능선 2
     objects:
     - id: mill-ridge-scenery-1
@@ -664,6 +664,30 @@ terrain/battlefields/mill-ridge-field-2.yaml:
         column: 10
         row: 11
       textureKey: mill-ridge-rooted-grass-v1
+    - id: edge-group-0
+      kind: decoration
+      position:
+        column: 4
+        row: 2
+      textureKey: mill-ridge-rooted-grass-v1
+    - id: edge-group-1
+      kind: decoration
+      position:
+        column: 5
+        row: 2
+      textureKey: town-grainstead-golden-meadow-tuft-v1
+    - id: edge-group-2
+      kind: decoration
+      position:
+        column: 7
+        row: 8
+      textureKey: seed-grass-v1
+    - id: edge-group-3
+      kind: decoration
+      position:
+        column: 7
+        row: 9
+      textureKey: town-stonewarm-dry-golden-grass-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
@@ -681,11 +705,11 @@ terrain/battlefields/mill-ridge-field-2.yaml:
     - BBBBBBBBBBBB
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.mill-ridge-field-2
-  revision: 7
+  revision: 8
 registrations:
 - managementId: config.terrain.battlefields.mill-ridge-field-2
   path: assets/maps/terrain/battlefields/mill-ridge-field-2.yaml
-  sha256: 32f0d7e75f493e318cb5d7f1ed5a4b2a79cbd7bb9fa3340ff55a3e4a7df6085a
+  sha256: 39ff1b12eb0e8f635b81c71e72247f70c0708c671641ff96f85ee9b6d755025c
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/mill-ridge-field-2.yaml

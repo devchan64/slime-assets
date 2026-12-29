@@ -66,8 +66,8 @@ terrain/battlefields/windrow-road-field-4.yaml:
     - id: windrow-scenery-3
       kind: decoration
       position:
-        column: 10
-        row: 2
+        column: 8
+        row: 1
       textureKey: granary-flats-ripe-wheat-v1
     - id: windrow-scenery-4
       kind: decoration
@@ -90,7 +90,7 @@ terrain/battlefields/windrow-road-field-4.yaml:
     - id: windrow-extra-4-1
       kind: decoration
       position:
-        column: 2
+        column: 4
         row: 1
       textureKey: granary-flats-ripe-wheat-v1
     - id: windrow-extra-4-2
@@ -111,6 +111,30 @@ terrain/battlefields/windrow-road-field-4.yaml:
         column: 4
         row: 11
       textureKey: granary-flats-ripe-wheat-v1
+    - id: edge-group-0
+      kind: decoration
+      position:
+        column: 4
+        row: 3
+      textureKey: town-grainstead-golden-meadow-tuft-v1
+    - id: edge-group-1
+      kind: decoration
+      position:
+        column: 5
+        row: 3
+      textureKey: granary-flats-ripe-wheat-v1
+    - id: edge-group-2
+      kind: decoration
+      position:
+        column: 8
+        row: 8
+      textureKey: seed-grass-v1
+    - id: edge-group-3
+      kind: decoration
+      position:
+        column: 7
+        row: 9
+      textureKey: town-grainstead-golden-meadow-tuft-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
@@ -128,11 +152,11 @@ terrain/battlefields/windrow-road-field-4.yaml:
     - DDDDDHHggDDD
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.windrow-road-field-4
-  revision: 6
+  revision: 7
 registrations:
 - managementId: config.terrain.battlefields.windrow-road-field-4
   path: assets/maps/terrain/battlefields/windrow-road-field-4.yaml
-  sha256: 71654addaaf14d96af0c268c79295386fb857f5cacd2ea069876b90e7db998dc
+  sha256: 7031abae8f4277028bce3144142ea32fc110c9af2aaa0df784e7025d8731b9be
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/windrow-road-field-4.yaml
