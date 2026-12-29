@@ -2184,7 +2184,7 @@ field_tiles/first-hearth.yaml:
       position:
         column: 5
         row: 8
-      textureKey: field-mill-ridge-worn-millstone-1-v1
+      textureKey: field-first-hearth-cold-pot-v1
       tileAnchor: center
     - id: first-hearth-scenery-10
       kind: decoration
@@ -2224,9 +2224,9 @@ field_tiles/first-hearth.yaml:
     - id: first-hearth-scenery-15
       kind: decoration
       position:
-        column: 10
+        column: 14
         row: 9
-      textureKey: field-mill-ridge-worn-millstone-1-v1
+      textureKey: field-first-hearth-hemp-net-v1
       tileAnchor: center
     - id: first-hearth-scenery-16
       kind: decoration
@@ -3243,6 +3243,34 @@ field_tiles/first-hearth.yaml:
         row: 4
       textureKey: town-stonewarm-dry-golden-grass-v1
       tileAnchor: center
+    - id: first-hearth-dry-wall-1
+      kind: decoration
+      position:
+        column: 8
+        row: 14
+      textureKey: field-dry-wall-v1
+      tileAnchor: center
+    - id: first-hearth-dry-wall-2
+      kind: decoration
+      position:
+        column: 12
+        row: 13
+      textureKey: field-dry-wall-v1
+      tileAnchor: center
+    - id: first-hearth-dry-wall-3
+      kind: decoration
+      position:
+        column: 21
+        row: 19
+      textureKey: field-dry-wall-v1
+      tileAnchor: center
+    - id: first-hearth-dry-wall-4
+      kind: decoration
+      position:
+        column: 24
+        row: 19
+      textureKey: field-dry-wall-v1
+      tileAnchor: center
     rows:
     - aaaggggaaaaeeevvvveeeeeeeaeeeeee
     - aaagggaaaaeeevvvvveeeeeeaaeeeeee
@@ -3277,7 +3305,7 @@ field_tiles/first-hearth.yaml:
     - eeeeeeeeaaaeeeeeHvvvveeeeaaaagaa
     - eeeeeeeeaaeeeeeeHvvveeeeaaagggga
   managementId: config.field-tiles.first-hearth
-  revision: 4
+  revision: 5
 field_waypoints/first-hearth.yaml:
   data:
     connections:
@@ -4351,7 +4379,7 @@ terrain/maps/first-hearth.yaml:
 registrations:
 - managementId: config.field-tiles.first-hearth
   path: assets/maps/field_tiles/first-hearth.yaml
-  sha256: 535c73f8cf59fc758600b5ee6647183594cf0f4ab5e497e29e90c5bb693d8352
+  sha256: 1326b9f0aebe61b33b950aef37b7e774e61f404239ececab69e9814a20ed0a25
   source:
     operation: 트레이스편 지역 추가
     path: assets/maps/field_tiles/first-hearth.yaml
