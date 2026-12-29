@@ -1,37 +1,4 @@
-managementId: config.terrain.battlefields.mist-lake-field-2
 data:
-  columns: 12
-  rows: 12
-  terrainMovementVersion: 2
-  elevations:
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  - '000000000000'
-  name: 안개 호수 · 호숫가 갈대 지대 2
-  description: 갈대와 고사리가 자라는 열린 호숫가 육지에서 이동한다.
-  obstacleLayout: explicit
-  terrain:
-  - gggggggggggg
-  - gggggggggggg
-  - gggggggggggg
-  - gggggggggggg
-  - gggggggggggg
-  - gggggggggggg
-  - gggggggggggg
-  - gggggggggggg
-  - gggggggggggg
-  - gggggggggggg
-  - gggggggggggg
-  - gggggggggggg
   allySpawns:
   - - 1
     - 3
@@ -49,6 +16,21 @@ data:
     - 5
   - - 2
     - 6
+  columns: 12
+  description: 갈대와 고사리가 자라는 열린 호숫가 육지에서 이동한다.
+  elevations:
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
+  - '000000000000'
   enemySpawns:
   - - 9
     - 5
@@ -66,6 +48,136 @@ data:
     - 7
   - - 10
     - 8
+  groundOverrides:
+  - position:
+      column: 0
+      row: 0
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 1
+      row: 0
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 2
+      row: 0
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 3
+      row: 0
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 4
+      row: 0
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 5
+      row: 0
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 6
+      row: 0
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 7
+      row: 0
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 8
+      row: 0
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 9
+      row: 0
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 10
+      row: 0
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 11
+      row: 0
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 1
+      row: 1
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 2
+      row: 1
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 3
+      row: 1
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 4
+      row: 1
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 5
+      row: 1
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 6
+      row: 1
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 7
+      row: 1
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 8
+      row: 1
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 9
+      row: 1
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 10
+      row: 1
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 2
+      row: 2
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 3
+      row: 2
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 4
+      row: 2
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 5
+      row: 2
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 6
+      row: 2
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 7
+      row: 2
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 8
+      row: 2
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 4
+      row: 3
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 5
+      row: 3
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 6
+      row: 3
+    textureKey: silver-marsh-muddy-grass-v1
+  name: 안개 호수 · 호숫가 갈대 지대 2
   objects:
   - id: lake-reed-1
     kind: decoration
@@ -115,3 +227,50 @@ data:
       column: 6
       row: 10
     textureKey: grass-clump-v1
+  - id: lake-bank-0
+    kind: decoration
+    position:
+      column: 4
+      row: 2
+    textureKey: town-reedhaven-reed-young-v1
+  - id: lake-bank-1
+    kind: decoration
+    position:
+      column: 5
+      row: 3
+    textureKey: town-reedhaven-water-mint-bush-v1
+  - id: lake-bank-2
+    kind: decoration
+    position:
+      column: 6
+      row: 3
+    textureKey: town-reedhaven-river-sedge-tuft-v1
+  - id: lake-bank-3
+    kind: decoration
+    position:
+      column: 7
+      row: 8
+    textureKey: town-low-reeds-v1
+  - id: lake-bank-4
+    kind: decoration
+    position:
+      column: 8
+      row: 8
+    textureKey: town-reedhaven-river-sedge-tuft-v1
+  obstacleLayout: explicit
+  rows: 12
+  terrain:
+  - gggggggggggg
+  - gggggggggggg
+  - gggggggggggg
+  - gggggggggggg
+  - gggggggggggg
+  - gggggggggggg
+  - gggggggggggg
+  - gggggggggggg
+  - gggggggggggg
+  - gggggggggggg
+  - gggggggggggg
+  - gggggggggggg
+  terrainMovementVersion: 2
+managementId: config.terrain.battlefields.mist-lake-field-2

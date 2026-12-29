@@ -48,6 +48,47 @@ data:
     - 7
   - - 10
     - 8
+  groundOverrides:
+  - position:
+      column: 4
+      row: 3
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 5
+      row: 3
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 6
+      row: 3
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 3
+      row: 4
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 4
+      row: 4
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 6
+      row: 4
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 7
+      row: 4
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 4
+      row: 5
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 5
+      row: 5
+    textureKey: silver-marsh-muddy-grass-v1
+  - position:
+      column: 6
+      row: 5
+    textureKey: silver-marsh-muddy-grass-v1
   name: 안개 호수 · 서쪽 수목 지대 3
   objects:
   - id: mist-landscape-1
@@ -69,23 +110,23 @@ data:
       row: 10
     textureKey: town-reedhaven-river-sedge-tuft-v1
   - blockedCells:
-    - - 2
-      - 1
+    - - 5
+      - 4
     id: natural-obstacle-2-1
     kind: decoration
     position:
-      column: 2
-      row: 1
+      column: 5
+      row: 4
     role: obstacle
     textureKey: old-stump-v1
   - blockedCells:
     - - 6
-      - 3
+      - 7
     id: natural-obstacle-6-3
     kind: decoration
     position:
       column: 6
-      row: 3
+      row: 7
     role: obstacle
     textureKey: stump-variant-1-v1
   - id: mist-landscape-water-mint
@@ -94,17 +135,41 @@ data:
       column: 6
       row: 8
     textureKey: fern-variant-2-v1
+  - id: lake-bank-0
+    kind: decoration
+    position:
+      column: 4
+      row: 4
+    textureKey: fern-clump-v1
+  - id: lake-bank-1
+    kind: decoration
+    position:
+      column: 5
+      row: 3
+    textureKey: grass-clump-v1
+  - id: lake-bank-2
+    kind: decoration
+    position:
+      column: 7
+      row: 7
+    textureKey: fern-variant-2-v1
+  - id: lake-bank-3
+    kind: decoration
+    position:
+      column: 8
+      row: 7
+    textureKey: pebble-shore-pebble-scatter-v1
   obstacleLayout: explicit
   rows: 12
   terrain:
   - gggggggggggg
-  - ggyggggggggg
+  - gggggggggggg
+  - gggggggggggg
+  - gggggggggggg
+  - gggggygggggg
+  - gggggggggggg
   - gggggggggggg
   - ggggggyggggg
-  - gggggggggggg
-  - gggggggggggg
-  - gggggggggggg
-  - gggggggggggg
   - gggggggggggg
   - gggggggggggg
   - gggggggggggg

@@ -49,6 +49,47 @@ terrain/battlefields/mist-lake-field-8.yaml:
       - 7
     - - 10
       - 8
+    groundOverrides:
+    - position:
+        column: 3
+        row: 5
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 4
+        row: 5
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 5
+        row: 5
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 2
+        row: 6
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 3
+        row: 6
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 5
+        row: 6
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 6
+        row: 6
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 3
+        row: 7
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 4
+        row: 7
+      textureKey: silver-marsh-muddy-grass-v1
+    - position:
+        column: 5
+        row: 7
+      textureKey: silver-marsh-muddy-grass-v1
     name: 안개 호수 · 서쪽 수목 지대 8
     objects:
     - id: mist-landscape-1
@@ -76,47 +117,71 @@ terrain/battlefields/mist-lake-field-8.yaml:
         row: 0
       textureKey: grass-clump-v1
     - blockedCells:
-      - - 9
-        - 10
+      - - 4
+        - 6
       id: natural-obstacle-9-10
       kind: decoration
       position:
-        column: 9
-        row: 10
+        column: 4
+        row: 6
       role: obstacle
       textureKey: stump-variant-2-v1
     - blockedCells:
       - - 7
-        - 3
+        - 5
       id: natural-obstacle-7-3
       kind: decoration
       position:
         column: 7
-        row: 3
+        row: 5
       role: obstacle
       textureKey: town-reedhaven-willow-leaf-shrub-v1
+    - id: lake-bank-0
+      kind: decoration
+      position:
+        column: 3
+        row: 7
+      textureKey: fern-variant-2-v1
+    - id: lake-bank-1
+      kind: decoration
+      position:
+        column: 4
+        row: 8
+      textureKey: fern-clump-v1
+    - id: lake-bank-2
+      kind: decoration
+      position:
+        column: 7
+        row: 4
+      textureKey: grass-clump-v1
+    - id: lake-bank-3
+      kind: decoration
+      position:
+        column: 8
+        row: 3
+      textureKey: fern-variant-2-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
     - gggggggggggg
     - gggggggggggg
     - gggggggggggg
+    - gggggggggggg
+    - gggggggggggg
     - gggggggtgggg
+    - ggggyggggggg
     - gggggggggggg
     - gggggggggggg
     - gggggggggggg
     - gggggggggggg
-    - gggggggggggg
-    - gggggggggggg
-    - gggggggggygg
     - gggggggggggg
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.mist-lake-field-8
-  revision: 7
+  revision: 8
 registrations:
 - managementId: config.terrain.battlefields.mist-lake-field-8
   path: assets/maps/terrain/battlefields/mist-lake-field-8.yaml
-  sha256: d45fa6df9baeb451b4c30f7d9c939af5bdfac06be6a36933430f52d9241596ce
+  sha256: cb3e8973c69d06058c4e9c9d24a544e36d1dfbe1286b3671d8ef53c7bd7e6e45
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/mist-lake-field-8.yaml

@@ -52,34 +52,94 @@ terrain/battlefields/mist-lake-field-5.yaml:
     groundOverrides:
     - position:
         column: 0
+        row: 2
+      textureKey: dirt-road
+    - position:
+        column: 1
+        row: 2
+      textureKey: dirt-road
+    - position:
+        column: 2
+        row: 2
+      textureKey: dirt-road
+    - position:
+        column: 1
         row: 3
       textureKey: dirt-road
     - position:
         column: 2
+        row: 3
+      textureKey: dirt-road
+    - position:
+        column: 3
+        row: 3
+      textureKey: dirt-road
+    - position:
+        column: 4
+        row: 3
+      textureKey: dirt-road
+    - position:
+        column: 3
         row: 4
       textureKey: dirt-road
     - position:
         column: 4
-        row: 5
+        row: 4
       textureKey: dirt-road
     - position:
         column: 5
-        row: 6
+        row: 4
       textureKey: dirt-road
     - position:
         column: 6
+        row: 4
+      textureKey: dirt-road
+    - position:
+        column: 5
+        row: 5
+      textureKey: dirt-road
+    - position:
+        column: 6
+        row: 5
+      textureKey: dirt-road
+    - position:
+        column: 7
+        row: 5
+      textureKey: dirt-road
+    - position:
+        column: 8
+        row: 5
+      textureKey: dirt-road
+    - position:
+        column: 7
         row: 6
       textureKey: dirt-road
     - position:
         column: 8
-        row: 7
+        row: 6
       textureKey: dirt-road
     - position:
         column: 9
-        row: 8
+        row: 6
       textureKey: dirt-road
     - position:
         column: 10
+        row: 6
+      textureKey: dirt-road
+    - position:
+        column: 9
+        row: 7
+      textureKey: dirt-road
+    - position:
+        column: 10
+        row: 7
+      textureKey: dirt-road
+    - position:
+        column: 11
+        row: 7
+      textureKey: dirt-road
+    - position:
+        column: 11
         row: 8
       textureKey: dirt-road
     name: 안개 호수 · 육지 공터와 길 5
@@ -108,6 +168,30 @@ terrain/battlefields/mist-lake-field-5.yaml:
         column: 11
         row: 9
       textureKey: town-reedhaven-reed-young-v1
+    - id: lake-bank-0
+      kind: decoration
+      position:
+        column: 3
+        row: 6
+      textureKey: pebble-shore-pebble-scatter-v1
+    - id: lake-bank-1
+      kind: decoration
+      position:
+        column: 4
+        row: 7
+      textureKey: grass-clump-v1
+    - id: lake-bank-2
+      kind: decoration
+      position:
+        column: 7
+        row: 3
+      textureKey: town-reedhaven-river-sedge-tuft-v1
+    - id: lake-bank-3
+      kind: decoration
+      position:
+        column: 8
+        row: 3
+      textureKey: town-reedhaven-reed-young-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
@@ -125,11 +209,11 @@ terrain/battlefields/mist-lake-field-5.yaml:
     - gggggggggggg
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.mist-lake-field-5
-  revision: 8
+  revision: 9
 registrations:
 - managementId: config.terrain.battlefields.mist-lake-field-5
   path: assets/maps/terrain/battlefields/mist-lake-field-5.yaml
-  sha256: 28ada79df64e61158481e464320b71fd5fa70bc423a5f270ee47be0982327e08
+  sha256: 53a69979a3dc8bb015dc344bf38bce9687375165f4e4f6998aaca0d1d902b594
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/mist-lake-field-5.yaml
