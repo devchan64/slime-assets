@@ -8,6 +8,20 @@ image_versions:
     - image_height
     - published_path
   rows:
+    - - sprite.image.characters.tesa.attack.main
+      - main
+      - assets/characters/tesa/animations/attack/attack-main.png
+      - 7f2e02d796ed4c9773e84e5cd69546d2625e08ea9c19cbdfca2764b997fc9bef
+      - 170
+      - 254
+      - /registered-assets/assets/characters/tesa/animations/attack/attack-main.png
+    - - sprite.image.characters.tesa.hurt.main
+      - main
+      - assets/characters/tesa/animations/hurt/hurt-main.png
+      - 07d96a3cbdffd9cf57380caf4cca4e227a6819aa0c6349633a4bbf9e90043935
+      - 94
+      - 254
+      - /registered-assets/assets/characters/tesa/animations/hurt/hurt-main.png
     - - sprite.image.characters.tesa.idle.v1
       - v1
       - assets/characters/tesa/animations/idle/idle-v1.png
@@ -43,6 +57,13 @@ image_versions:
       - 408
       - 1024
       - /registered-assets/assets/characters/tesa/animations/idle/idle-v1.png
+    - - sprite.image.characters.tesa.ready.main
+      - main
+      - assets/characters/tesa/animations/ready/ready-main.png
+      - 33f5fa0e04cbcb1b5c33b9de8ee68bf8b4d25bf768956a54ecbee1192625f584
+      - 114
+      - 254
+      - /registered-assets/assets/characters/tesa/animations/ready/ready-main.png
     - - sprite.image.characters.tesa.walk.v1
       - v1
       - assets/characters/tesa/animations/walk/walk-v1.png
@@ -92,6 +113,36 @@ sprite_action_bindings:
     - fixed_frame_index
   rows:
     - - tesa
+      - battle
+      - attack
+      - character.tesa.attack
+      - main
+      - attack.down_right
+      - 6
+      - '178'
+      - '1'
+      - null
+    - - tesa
+      - battle
+      - hurt
+      - character.tesa.hurt
+      - main
+      - hurt.down_right
+      - 6
+      - '178'
+      - '1'
+      - null
+    - - tesa
+      - battle
+      - ready
+      - character.tesa.ready
+      - main
+      - ready.down_right
+      - 6
+      - '178'
+      - '1'
+      - null
+    - - tesa
       - story
       - idle
       - character.tesa.idle
@@ -120,6 +171,18 @@ sprite_clip_frames:
     - frame_id
     - duration_ms
   rows:
+    - - character.tesa.attack
+      - main
+      - attack.down_right
+      - 0
+      - frame.0
+      - 167
+    - - character.tesa.hurt
+      - main
+      - hurt.down_right
+      - 0
+      - frame.0
+      - 167
     - - character.tesa.idle
       - v1
       - idle.down_right
@@ -599,6 +662,12 @@ sprite_clip_frames:
       - idle.down_right
       - 15
       - frame.15
+      - 167
+    - - character.tesa.ready
+      - main
+      - ready.down_right
+      - 0
+      - frame.0
       - 167
     - - character.tesa.walk
       - v1
@@ -971,6 +1040,22 @@ sprite_clips:
     - loop
     - next_clip_id
   rows:
+    - - character.tesa.attack
+      - main
+      - attack.down_right
+      - 0
+      - attack
+      - down_right
+      - false
+      - null
+    - - character.tesa.hurt
+      - main
+      - hurt.down_right
+      - 0
+      - hurt
+      - down_right
+      - false
+      - null
     - - character.tesa.idle
       - v1
       - idle.down_right
@@ -1008,6 +1093,14 @@ sprite_clips:
       - idle.down_right
       - 0
       - idle
+      - down_right
+      - true
+      - null
+    - - character.tesa.ready
+      - main
+      - ready.down_right
+      - 0
+      - ready
       - down_right
       - true
       - null
@@ -1064,6 +1157,26 @@ sprite_frames:
     - anchor_x
     - anchor_y
   rows:
+    - - character.tesa.attack
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 170
+      - 254
+      - '68'
+      - '248'
+    - - character.tesa.hurt
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 94
+      - 254
+      - '54'
+      - '248'
     - - character.tesa.idle
       - v1
       - frame.0
@@ -1864,6 +1977,16 @@ sprite_frames:
       - 256
       - '51'
       - '254'
+    - - character.tesa.ready
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 114
+      - 254
+      - '43'
+      - '248'
     - - character.tesa.walk
       - v1
       - frame.0
@@ -2472,7 +2595,19 @@ sprite_markers:
     - frame_index
     - marker_type
     - marker_order
-  rows: []
+  rows:
+    - - character.tesa.attack
+      - main
+      - attack.down_right
+      - 0
+      - hit
+      - 0
+    - - character.tesa.hurt
+      - main
+      - hurt.down_right
+      - 0
+      - hurtStart
+      - 0
 sprite_profiles:
   columns:
     - profile_id
@@ -2501,6 +2636,38 @@ sprite_sheet_versions:
     - fps
     - has_markers
   rows:
+    - - character.tesa.attack
+      - main
+      - sprite.image.characters.tesa.attack.main
+      - main
+      - assets/characters/tesa/animations/attack/attack-main.animation.json
+      - expectedBinding: null
+        referenceBodyHeight: 178
+        replaceBinding:
+        - tesa
+        - battle
+        - attack
+        source: imagegen-41107e14-3358-4b8a-9b4c-b2b178a08a66
+      - c1e387a054f67d59ead46263af9ca36ffb73fd6f9e31dff1b359e39e88f14601
+      - c65dcf11e55e4e04a3753960b2a0c4bc36f23ffff36992a5e8fee26b0b8508d7
+      - 6
+      - true
+    - - character.tesa.hurt
+      - main
+      - sprite.image.characters.tesa.hurt.main
+      - main
+      - assets/characters/tesa/animations/hurt/hurt-main.animation.json
+      - expectedBinding: null
+        referenceBodyHeight: 178
+        replaceBinding:
+        - tesa
+        - battle
+        - hurt
+        source: imagegen-41107e14-3358-4b8a-9b4c-b2b178a08a66
+      - 26bf36cd02a647e8b233a8f2996029993d6d3dd513802f511caf20624ca67c49
+      - 1fdd3affa045d1af2e6e684f4526548579c9a497e75c5b570dc34a97c793bfd3
+      - 6
+      - true
     - - character.tesa.idle
       - v1
       - sprite.image.characters.tesa.idle.v1
@@ -2654,6 +2821,22 @@ sprite_sheet_versions:
         source: slime-workflow-2026-12-20_20-33-59-4b44959a
       - 28bd44983d3d4526276e03d885dcb3b1f7193912c10a8de0ce8739ff6cdb5971
       - 0cab2c02d74b319b9f041921be7dbae43bc836c682bb33146c3bb60c62655548
+      - 6
+      - false
+    - - character.tesa.ready
+      - main
+      - sprite.image.characters.tesa.ready.main
+      - main
+      - assets/characters/tesa/animations/ready/ready-main.animation.json
+      - expectedBinding: null
+        referenceBodyHeight: 178
+        replaceBinding:
+        - tesa
+        - battle
+        - ready
+        source: imagegen-41107e14-3358-4b8a-9b4c-b2b178a08a66
+      - 27ea8f3b318d75dbc1859c3e84beae992118f3d6fbf3ec49bcb0e3a13cc904a4
+      - f67a8e0c44bc5d4c7588b885ce1200dc82346139b8d239613921549ed87da5a5
       - 6
       - false
     - - character.tesa.walk
@@ -2810,6 +2993,20 @@ sprite_sheet_versions:
       - 6
       - false
 registrations:
+- managementId: sprite.animation.characters.tesa.attack.main
+  sheet:
+  - character.tesa.attack
+  - main
+  source:
+    repository: imagegen-41107e14-3358-4b8a-9b4c-b2b178a08a66
+  version: main
+- managementId: sprite.animation.characters.tesa.hurt.main
+  sheet:
+  - character.tesa.hurt
+  - main
+  source:
+    repository: imagegen-41107e14-3358-4b8a-9b4c-b2b178a08a66
+  version: main
 - managementId: sprite.animation.characters.tesa.idle.v1
   sheet:
   - character.tesa.idle
@@ -2818,6 +3015,13 @@ registrations:
     repository: slime-workflow-2026-12-20_20-33-59-4b44959a
     sheetHistoryId: 2026-12-20_22-58-26-e7ccd0be
   version: v1
+- managementId: sprite.animation.characters.tesa.ready.main
+  sheet:
+  - character.tesa.ready
+  - main
+  source:
+    repository: imagegen-41107e14-3358-4b8a-9b4c-b2b178a08a66
+  version: main
 - managementId: sprite.animation.characters.tesa.walk.v1
   sheet:
   - character.tesa.walk
@@ -2827,11 +3031,26 @@ registrations:
     sheetHistoryId: 2026-12-20_22-58-26-80146d51
   version: v1
 - image: original
+  managementId: sprite.image.characters.tesa.attack.main
+  source:
+    repository: imagegen-41107e14-3358-4b8a-9b4c-b2b178a08a66
+  version: main
+- image: original
+  managementId: sprite.image.characters.tesa.hurt.main
+  source:
+    repository: imagegen-41107e14-3358-4b8a-9b4c-b2b178a08a66
+  version: main
+- image: original
   managementId: sprite.image.characters.tesa.idle.v1
   source:
     repository: slime-workflow-2026-12-20_20-33-59-4b44959a
     sheetHistoryId: 2026-12-20_22-58-26-e7ccd0be
   version: v1
+- image: original
+  managementId: sprite.image.characters.tesa.ready.main
+  source:
+    repository: imagegen-41107e14-3358-4b8a-9b4c-b2b178a08a66
+  version: main
 - image: original
   managementId: sprite.image.characters.tesa.walk.v1
   source:
