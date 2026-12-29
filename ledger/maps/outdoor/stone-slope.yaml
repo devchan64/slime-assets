@@ -1737,6 +1737,22 @@ field_tiles/stone-slope.yaml:
         column: 23
         row: 31
       textureKey: orchard-soil-v1
+    - position:
+        column: 6
+        row: 16
+      textureKey: stone
+    - position:
+        column: 7
+        row: 16
+      textureKey: stone
+    - position:
+        column: 8
+        row: 16
+      textureKey: stone
+    - position:
+        column: 9
+        row: 16
+      textureKey: stone
     objects:
     - id: ward-tower
       kind: ward-tower
@@ -2862,7 +2878,7 @@ field_tiles/stone-slope.yaml:
     - JKKKKKKJJJJvvvvvvJJJJJJJJvvvCCCC
     - KKKKKKJJJJvvvvvvvvJJJJJJvvvvCCCC
   managementId: config.field-tiles.stone-slope
-  revision: 4
+  revision: 5
 field_waypoints/stone-slope.yaml:
   data:
     connections:
@@ -2896,7 +2912,25 @@ map_spawns/stone-slope.yaml:
   revision: 1
 terrain/maps/stone-slope.yaml:
   data:
-    blocked: []
+    blocked:
+    - - 6
+      - 16
+    - - 7
+      - 16
+    - - 8
+      - 16
+    - - 9
+      - 16
+    bridges:
+    - elevation: 1
+      end:
+        column: 10
+        row: 16
+      id: stone-slope-west
+      material: stone
+      start:
+        column: 5
+        row: 16
     columns: 32
     elevations:
     - - 0
@@ -3926,11 +3960,11 @@ terrain/maps/stone-slope.yaml:
     rows: 32
     terrainMovementVersion: 2
   managementId: config.terrain.maps.stone-slope
-  revision: 2
+  revision: 3
 registrations:
 - managementId: config.field-tiles.stone-slope
   path: assets/maps/field_tiles/stone-slope.yaml
-  sha256: 51c8645b0b6c424f04baf0bbc06e18baf7c5e1d5824bdd228abe8f7698cf0fc9
+  sha256: 3ef0a0ead2e067b7ee2ee8b8431b20cd3e9f0703514681bf3f3af419859dd4c3
   source:
     operation: 트레이스편 지역 추가
     path: assets/maps/field_tiles/stone-slope.yaml
@@ -3962,7 +3996,7 @@ registrations:
   version: main
 - managementId: config.terrain.maps.stone-slope
   path: assets/maps/terrain/maps/stone-slope.yaml
-  sha256: 7ca0f3ddb239ce1fb9f60738f689d45909fd8147765d898b66a4d4426c65edb3
+  sha256: 860756285b7f885b039b0eb1638c66c7841453912539cc9725296dc4ba43623c
   source:
     operation: 트레이스편 지역 추가
     path: assets/maps/terrain/maps/stone-slope.yaml
