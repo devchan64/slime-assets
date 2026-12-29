@@ -1530,13 +1530,16 @@ registrations:
     upstream_version: 1.3.9
   version: v1
 - managementId: ui.guard-centers
-  path: assets/ui/guard-centers.yaml
+  path: assets/ui/history/guard-centers-v1.yaml
   sha256: d2d2c393988c4215d91418b63d876944d8bcc62d34e286bb82d654647073122c
   source:
+    lifecycle_status: retired
     operation: 물매듭과 솥고개 경비센터 외형 연결
+    original_path: assets/ui/guard-centers.yaml
     path: assets/ui/guard-centers.yaml
     previous_sha256: 7152f4b23fbd4bef7ebebeb34e70618c251b7d9e5a73247a28215af88456552c
     repository: slime-assets
+    retirement_reason: 도시별 경비센터 외형 적용
   version: v1
 - managementId: ui.guard-centers
   path: assets/ui/history/guard-centers.yaml
@@ -1548,3 +1551,12 @@ registrations:
     repository: slime-assets
     retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
   version: v2
+- managementId: ui.guard-centers
+  path: assets/ui/guard-centers.yaml
+  sha256: 40f779aa49b0b54a205a19d0e5a5213456812814de3a85dd077dec3bd85a2d68
+  source:
+    operation: 도시별 경비센터 건물 7종 연결
+    path: assets/ui/guard-centers.yaml
+    previous_sha256: d2d2c393988c4215d91418b63d876944d8bcc62d34e286bb82d654647073122c
+    repository: slime-assets
+  version: v3

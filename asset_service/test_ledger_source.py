@@ -71,6 +71,36 @@ class RepositoryLedgerTests(unittest.TestCase):
         load_actor_tables(current_ledger_root, current_table_descriptors)
         read_catalog(current_repository_root)
 
+    def test_city_guard_centers_preserve_both_shared_catalog_versions(self):
+        from hashlib import sha256
+        from asset_service.registrations import read_catalog
+
+        root = Path(__file__).resolve().parents[1]
+        assets = {row['path']: row for row in read_catalog(root)['assets']}
+        path = 'assets/ui/guard-centers.yaml'
+        active = assets[path]
+        self.assertEqual(active['version'], 'v3')
+        self.assertNotEqual(active['source'].get('lifecycle_status'), 'retired')
+        history = {row['version']: row for row in assets.values()
+                   if row['managementId'] == active['managementId'] and row['path'] != path}
+        self.assertEqual(set(history), {'v1', 'v2'})
+        for row in history.values():
+            self.assertEqual(row['source']['lifecycle_status'], 'retired')
+            self.assertEqual(row['source']['original_path'], path)
+        self.assertEqual(active['source']['previous_sha256'], history['v1']['sha256'])
+        catalog = yaml.safe_load((root / path).read_text())
+        self.assertEqual(set(catalog['cities']), set(catalog['styles']))
+        self.assertEqual(len(catalog['cities']), 7)
+        images = []
+        for city, style in catalog['cities'].items():
+            self.assertEqual(city, style)
+            image = assets[catalog['styles'][style]['path']]
+            self.assertEqual((image['width'], image['height']), (256, 256))
+            images.append(image)
+        self.assertEqual(len({row['sha256'] for row in images}), len(images))
+        for row in (active, *history.values(), *images):
+            self.assertEqual(sha256((root / row['path']).read_bytes()).hexdigest(), row['sha256'])
+
     def test_confirmed_assets_keep_previous_registration_and_recoverable_bytes(self):
         from hashlib import sha256
         from asset_service.registrations import read_catalog
@@ -83,7 +113,6 @@ class RepositoryLedgerTests(unittest.TestCase):
             'assets/ui/fonts/noto-serif-kr-korean-600-5.3.2.woff': '5.3.2',
             'assets/ui/web-public/licenses/fonts/noto-serif-kr.txt': '5.3.2',
             'assets/ui/animation-labels.yaml': '30.pursuer-attack',
-            'assets/ui/guard-centers.yaml': 'v2',
             'assets/ui/web-public/favicon.ico': 'v2',
             'assets/tiles/terrain/blocked/cliff-rock-face-v1.png': 'v3-user-edit-20261019',
             'assets/buildings/ward-tower-v1.png': '4ff4bd45163ad19c06169603757b108aa25a5302',
