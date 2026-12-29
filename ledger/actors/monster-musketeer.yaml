@@ -22,6 +22,13 @@ image_versions:
       - 256
       - 256
       - /registered-assets/assets/sprites/monsters/registered/musketeer/hurt-main/sheet.png
+    - - sprite.monster.musketeer.idle.main.image
+      - main
+      - assets/sprites/monsters/registered/musketeer/idle-main/sheet.png
+      - a230333cf44a2c836062d747fe00ecfad68b753405e6e9aacf79bbc21c3ab059
+      - 68
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/musketeer/idle-main/sheet.png
     - - sprite.monster.musketeer.ready.main.image
       - main
       - assets/sprites/monsters/registered/musketeer/ready-main/sheet.png
@@ -29,6 +36,13 @@ image_versions:
       - 256
       - 256
       - /registered-assets/assets/sprites/monsters/registered/musketeer/ready-main/sheet.png
+    - - sprite.monster.musketeer.walk.main.image
+      - main
+      - assets/sprites/monsters/registered/musketeer/walk-main/sheet.png
+      - a230333cf44a2c836062d747fe00ecfad68b753405e6e9aacf79bbc21c3ab059
+      - 68
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/musketeer/walk-main/sheet.png
 sprite_action_bindings:
   columns:
     - profile_id
@@ -72,6 +86,26 @@ sprite_action_bindings:
       - '192'
       - '1'
       - null
+    - - musketeer
+      - field
+      - idle
+      - monster.musketeer.idle
+      - main
+      - idle.down_left
+      - 6
+      - '192'
+      - '1'
+      - null
+    - - musketeer
+      - field
+      - walk
+      - monster.musketeer.walk
+      - main
+      - walk.down_left
+      - 6
+      - '192'
+      - '1'
+      - null
 sprite_clip_frames:
   columns:
     - animation_id
@@ -93,9 +127,21 @@ sprite_clip_frames:
       - 0
       - frame.0
       - 167
+    - - monster.musketeer.idle
+      - main
+      - idle.down_left
+      - 0
+      - frame.0
+      - 167
     - - monster.musketeer.ready
       - main
       - ready.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.musketeer.walk
+      - main
+      - walk.down_left
       - 0
       - frame.0
       - 167
@@ -126,11 +172,27 @@ sprite_clips:
       - down_left
       - false
       - null
+    - - monster.musketeer.idle
+      - main
+      - idle.down_left
+      - 0
+      - idle
+      - down_left
+      - true
+      - null
     - - monster.musketeer.ready
       - main
       - ready.down_left
       - 0
       - ready
+      - down_left
+      - true
+      - null
+    - - monster.musketeer.walk
+      - main
+      - walk.down_left
+      - 0
+      - walk
       - down_left
       - true
       - null
@@ -167,6 +229,16 @@ sprite_frames:
       - 256
       - '128'
       - '253'
+    - - monster.musketeer.idle
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 68
+      - 256
+      - '34'
+      - '254'
     - - monster.musketeer.ready
       - main
       - frame.0
@@ -177,6 +249,16 @@ sprite_frames:
       - 256
       - '128'
       - '253'
+    - - monster.musketeer.walk
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 68
+      - 256
+      - '34'
+      - '254'
 sprite_markers:
   columns:
     - animation_id
@@ -238,6 +320,17 @@ sprite_sheet_versions:
       - 786e47c62a277b136b655972f15f12b4c05452032bfdc2038d6c95f14fc4d8a9
       - 6
       - false
+    - - monster.musketeer.idle
+      - main
+      - sprite.monster.musketeer.idle.main.image
+      - main
+      - assets/sprites/monsters/registered/musketeer/idle-main/sheet.animation.json
+      - mirroredFrames: true
+        source: musketeer-field-temporary-r1
+      - 18e932a92450905bedd1873df1d44f097d6dfde403d15084dee3b2fbf2d030d1
+      - ecb213ef2621a2f7013eddfe0be03d316c59bca2b0e90c01cd7bd08e01ac25fa
+      - 6
+      - false
     - - monster.musketeer.ready
       - main
       - sprite.monster.musketeer.ready.main.image
@@ -248,6 +341,17 @@ sprite_sheet_versions:
         source: imagegen
       - c47b7355ae5471cc6ba9103c8f900f0a4890bd12cb19e1f50c19fc74283308b2
       - 786e47c62a277b136b655972f15f12b4c05452032bfdc2038d6c95f14fc4d8a9
+      - 6
+      - false
+    - - monster.musketeer.walk
+      - main
+      - sprite.monster.musketeer.walk.main.image
+      - main
+      - assets/sprites/monsters/registered/musketeer/walk-main/sheet.animation.json
+      - mirroredFrames: true
+        source: musketeer-field-temporary-r1
+      - 75f5223226ab7bd0637d3984185dc724fd15eb3fbbe5481b6996e40c4edc8980
+      - ecb213ef2621a2f7013eddfe0be03d316c59bca2b0e90c01cd7bd08e01ac25fa
       - 6
       - false
 registrations:
@@ -275,6 +379,18 @@ registrations:
   source:
     repository: imagegen
   version: main
+- managementId: sprite.monster.musketeer.idle.main.animation
+  sheet:
+  - monster.musketeer.idle
+  - main
+  source:
+    repository: musketeer-field-temporary-r1
+  version: main
+- image: original
+  managementId: sprite.monster.musketeer.idle.main.image
+  source:
+    repository: musketeer-field-temporary-r1
+  version: main
 - managementId: sprite.monster.musketeer.ready.main.animation
   sheet:
   - monster.musketeer.ready
@@ -286,4 +402,16 @@ registrations:
   managementId: sprite.monster.musketeer.ready.main.image
   source:
     repository: imagegen
+  version: main
+- managementId: sprite.monster.musketeer.walk.main.animation
+  sheet:
+  - monster.musketeer.walk
+  - main
+  source:
+    repository: musketeer-field-temporary-r1
+  version: main
+- image: original
+  managementId: sprite.monster.musketeer.walk.main.image
+  source:
+    repository: musketeer-field-temporary-r1
   version: main

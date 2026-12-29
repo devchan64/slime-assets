@@ -65,13 +65,13 @@ actors:
   actors/monster-field-rabbit.yaml: 50935df44d6f96be63dd5e591176869f5e37ed4ab1dd98fdf747631e62d4a6e9
   actors/monster-giant.yaml: d530cd784411734f46bc2afea5344b2e0629b67dad486cfac1d03b51c1f97145
   actors/monster-guard.yaml: 1bc84fbf7354ff5f8ba4bd628ba47cca891cc658793d9839639685843a0e449b
-  actors/monster-heavy-escort.yaml: 79a195f0eb489d915d7a47517997603389e93039e7185fbf5cc7399eb90101bb
+  actors/monster-heavy-escort.yaml: 9d75f3bf5f504c36380f825a5b85bc8254dbb7675e15430e3237dc33bd75bd28
   actors/monster-jade-beetle.yaml: 5df2cfdeecb558067a3de6de38196e410df69cd654138f18f9ce10f17213a450
   actors/monster-lantern-moth.yaml: 02245ce0b2e947eef959e1d5a9b151e671cd8dd043164e07b4aaea51cf3d9c36
   actors/monster-lotus-duck.yaml: e96ce00aef681677006031a3516ab172a391b1d0d3fde0e2060ebc8ffeb9bbba
   actors/monster-mist-frog.yaml: e86c1ee113718f1169053d176186e551ae8b2e736a59adba43d8f76254f2acae
   actors/monster-moss-turtle.yaml: cdf33f1d34cb7aecf4b197804925caead6ed4ef4f5d4dfca444e0eb4ae1bfb82
-  actors/monster-musketeer.yaml: 8010c8430677070dc8bf2f4558c5777471a9ac24e10916b34f1ad79488becc80
+  actors/monster-musketeer.yaml: 9d74093c74258452219acae3815375c9915291de9801ef305e0b23a4257ab03a
   actors/monster-orchard-moss-turtle.yaml: 5aa9bf0ed4c8f9ee54810cd47ef1091f8a71834483193f0e8fa582258fd045a8
   actors/monster-orsen-enemy.yaml: c5a86ef28d7cfdd1eacd8a3f32e09a9d59f77761d064cd69b74de95c66811ce0
   actors/monster-pursuer.yaml: 8f61537bda0f714bb14938e0d775eeb40a403a57427bc135632e551ac981b727
@@ -90,7 +90,7 @@ actors:
   actors/monster-turnip-sprout.yaml: df5d9d1ad1864ccaf3635368fce00c44ba4a0616a2d5f92d25bb3bddcf92a491
   actors/player-garam.yaml: 0d19cbe138ffee18075954ff9dac667447b342fe8871d23edbebf7455f9fbe01
   actors/player-saenyeok.yaml: f04d2e12baf4357a592c2e72a837cf043892d3bafa23dadf596c201719233773
-generation: dc022102653036edf1f112d53cc89f5475b9f9e7231fe7d5ceea791bfbd1fc0f
+generation: 8b042ba46068c11b1a83b0c66a9754dbfc687f0e950798b7c41addcbbfdf2170
 schemaVersion: 3
 tables:
   asset_registrations:
@@ -147,10 +147,10 @@ tables:
       effect_assets.yaml: 2c5e8ee1536d9bfb7ac444ef220eb05b43310520206380bb5586d461f98d3e46
     sha256: d8d7117958b784dd67d41e2bfc1fb74d1a650a991c6dca9f8f3f0ddd822877cd
   image_versions:
-    count: 1147
+    count: 1151
     files:
       image_versions.yaml: 3ebae957b82c7b8f92962b2c6683c375b766871c7d5169966e92be7389c36d07
-    sha256: 1c45f9ac71aab76776ea416d8b0d3b9efe3bbb8235f9d66dabf21f73eae59068
+    sha256: b8ee97b76a35d5e479819f3d79138e962b791411d6162334bf51d5d456a1d9a7
   map_documents:
     count: 331
     files:
@@ -399,21 +399,21 @@ tables:
       palette_versions.yaml: f19407600f7a7a1ed4cc2c64b0491a72996213160a6790b2e33eae912fced63c
     sha256: 9caddc3485d01a4b4ff1b648c4c56f0b27bf04622b4adf6cfa73f1f89801f20d
   sprite_action_bindings:
-    count: 281
+    count: 285
     files: {}
-    sha256: f42d7ed958c046d7ebd76198840ba1721485eacae234ed6275f316ecfe604f49
+    sha256: 6f971cd80dafe2fbc8c45e71e781387b8d1eb6f724d095b7fa916bfb57ce4d44
   sprite_clip_frames:
-    count: 9729
+    count: 9733
     files: {}
-    sha256: 721072d4c2692a8f1eaf9b7dc170d736b238c0aa794ce2ef83c0aff890f4e4c1
+    sha256: 82807d1e9096b80ba0d5c0e7434b902490f121fdbed1aaf341dd15ac6daecae1
   sprite_clips:
-    count: 889
+    count: 893
     files: {}
-    sha256: 934cfc030ba247dcbf512b226bdb4f63f8c6a7d45e0a7aaeca1982e2dde84edb
+    sha256: 4a9d5cdc881b23d9b2adfc1d70a420fff1a411107e3d413de56272fa09208bbb
   sprite_frames:
-    count: 9711
+    count: 9715
     files: {}
-    sha256: b49815ac58522ecc94a9ac64688ed76fc300f6a1fc609038a685b8c7cbd5400b
+    sha256: a241c8b3333c45704d79d71b9625f82d2d13139b4b064242ca1e64f5cb8fbfc7
   sprite_markers:
     count: 122
     files: {}
@@ -423,6 +423,6 @@ tables:
     files: {}
     sha256: 0ce7d39dbe2999ea4c7195380858e8038256965b9a1ba797ae309ea9ce0312bd
   sprite_sheet_versions:
-    count: 873
+    count: 877
     files: {}
-    sha256: f0cbc5bdd510fcc72b94e67c4d407c0b5e2894ed5b0d0619b1ff01a200593ab5
+    sha256: 1a1b17e7e1eb3756582a5d43ddd2578cef1de83bcce8de98fc82ed201f6dfb08

@@ -22,6 +22,13 @@ image_versions:
       - 272
       - 256
       - /registered-assets/assets/sprites/monsters/registered/heavy-escort/hurt-main/sheet.png
+    - - sprite.monster.heavy-escort.idle.main.image
+      - main
+      - assets/sprites/monsters/registered/heavy-escort/idle-main/sheet.png
+      - 64385fee2300e7747313966c952e437471f4921a0e2bdb275c04adca0c0c4487
+      - 82
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/heavy-escort/idle-main/sheet.png
     - - sprite.monster.heavy-escort.ready.main.image
       - main
       - assets/sprites/monsters/registered/heavy-escort/ready-main/sheet.png
@@ -29,6 +36,13 @@ image_versions:
       - 272
       - 256
       - /registered-assets/assets/sprites/monsters/registered/heavy-escort/ready-main/sheet.png
+    - - sprite.monster.heavy-escort.walk.main.image
+      - main
+      - assets/sprites/monsters/registered/heavy-escort/walk-main/sheet.png
+      - 64385fee2300e7747313966c952e437471f4921a0e2bdb275c04adca0c0c4487
+      - 82
+      - 256
+      - /registered-assets/assets/sprites/monsters/registered/heavy-escort/walk-main/sheet.png
 sprite_action_bindings:
   columns:
     - profile_id
@@ -72,6 +86,26 @@ sprite_action_bindings:
       - '192'
       - '1'
       - null
+    - - heavy-escort
+      - field
+      - idle
+      - monster.heavy-escort.idle
+      - main
+      - idle.down_left
+      - 6
+      - '192'
+      - '1'
+      - null
+    - - heavy-escort
+      - field
+      - walk
+      - monster.heavy-escort.walk
+      - main
+      - walk.down_left
+      - 6
+      - '192'
+      - '1'
+      - null
 sprite_clip_frames:
   columns:
     - animation_id
@@ -93,9 +127,21 @@ sprite_clip_frames:
       - 0
       - frame.0
       - 167
+    - - monster.heavy-escort.idle
+      - main
+      - idle.down_left
+      - 0
+      - frame.0
+      - 167
     - - monster.heavy-escort.ready
       - main
       - ready.down_left
+      - 0
+      - frame.0
+      - 167
+    - - monster.heavy-escort.walk
+      - main
+      - walk.down_left
       - 0
       - frame.0
       - 167
@@ -126,11 +172,27 @@ sprite_clips:
       - down_left
       - false
       - null
+    - - monster.heavy-escort.idle
+      - main
+      - idle.down_left
+      - 0
+      - idle
+      - down_left
+      - true
+      - null
     - - monster.heavy-escort.ready
       - main
       - ready.down_left
       - 0
       - ready
+      - down_left
+      - true
+      - null
+    - - monster.heavy-escort.walk
+      - main
+      - walk.down_left
+      - 0
+      - walk
       - down_left
       - true
       - null
@@ -167,6 +229,16 @@ sprite_frames:
       - 256
       - '152'
       - '254'
+    - - monster.heavy-escort.idle
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 82
+      - 256
+      - '41'
+      - '254'
     - - monster.heavy-escort.ready
       - main
       - frame.0
@@ -176,6 +248,16 @@ sprite_frames:
       - 272
       - 256
       - '175'
+      - '254'
+    - - monster.heavy-escort.walk
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 82
+      - 256
+      - '41'
       - '254'
 sprite_markers:
   columns:
@@ -238,6 +320,17 @@ sprite_sheet_versions:
       - 0dd8d15a866ea65f792f4553fde29748fea5316649775fc8d44d649cbc971b36
       - 6
       - false
+    - - monster.heavy-escort.idle
+      - main
+      - sprite.monster.heavy-escort.idle.main.image
+      - main
+      - assets/sprites/monsters/registered/heavy-escort/idle-main/sheet.animation.json
+      - mirroredFrames: true
+        source: heavy-escort-field-temporary-r1
+      - 61e5f1c73e5106cbd573328944a6179ff84099f4cdcc1644bbb1af90b20acfa2
+      - c344769100c0403a36305e8c4a91607637bfaccaa5250362e05c379f0cdd72a8
+      - 6
+      - false
     - - monster.heavy-escort.ready
       - main
       - sprite.monster.heavy-escort.ready.main.image
@@ -248,6 +341,17 @@ sprite_sheet_versions:
         source: imagegen
       - 22aeffddfaa9a1e7d92c519ff98df6ad9bc457c6e90a15a94eec8ee4a7c1d21f
       - 0dd8d15a866ea65f792f4553fde29748fea5316649775fc8d44d649cbc971b36
+      - 6
+      - false
+    - - monster.heavy-escort.walk
+      - main
+      - sprite.monster.heavy-escort.walk.main.image
+      - main
+      - assets/sprites/monsters/registered/heavy-escort/walk-main/sheet.animation.json
+      - mirroredFrames: true
+        source: heavy-escort-field-temporary-r1
+      - c40a04c2fa589c20c2e8809651f4e86bb67a74a4bb52ea92baceab181716a05e
+      - c344769100c0403a36305e8c4a91607637bfaccaa5250362e05c379f0cdd72a8
       - 6
       - false
 registrations:
@@ -275,6 +379,18 @@ registrations:
   source:
     repository: imagegen
   version: main
+- managementId: sprite.monster.heavy-escort.idle.main.animation
+  sheet:
+  - monster.heavy-escort.idle
+  - main
+  source:
+    repository: heavy-escort-field-temporary-r1
+  version: main
+- image: original
+  managementId: sprite.monster.heavy-escort.idle.main.image
+  source:
+    repository: heavy-escort-field-temporary-r1
+  version: main
 - managementId: sprite.monster.heavy-escort.ready.main.animation
   sheet:
   - monster.heavy-escort.ready
@@ -286,4 +402,16 @@ registrations:
   managementId: sprite.monster.heavy-escort.ready.main.image
   source:
     repository: imagegen
+  version: main
+- managementId: sprite.monster.heavy-escort.walk.main.animation
+  sheet:
+  - monster.heavy-escort.walk
+  - main
+  source:
+    repository: heavy-escort-field-temporary-r1
+  version: main
+- image: original
+  managementId: sprite.monster.heavy-escort.walk.main.image
+  source:
+    repository: heavy-escort-field-temporary-r1
   version: main
