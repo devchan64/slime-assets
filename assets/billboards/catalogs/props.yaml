@@ -614,6 +614,62 @@ families:
     - 목재 양개 적재문
     - 석재 기단
     review_category: props
+  field-basket-road-basket-rack-v1:
+    name: 광주릿길 · 광주리 건조대
+    uses:
+    - 광주릿길 · 광주리 건조대 현장 소품
+    category: prop
+    features:
+    - 광주리와 나무 건조대
+    review_category: props
+  field-first-hearth-cold-pot-v1:
+    name: 첫솥터 · 식은 솥
+    uses:
+    - 첫솥터 · 식은 솥 현장 소품
+    category: prop
+    features:
+    - 검은 솥과 고리 손잡이, 불 꺼진 돌 화덕
+    review_category: props
+  field-first-hearth-hemp-net-v1:
+    name: 첫솥터 · 낮은 그물
+    uses:
+    - 첫솥터 · 낮은 그물 현장 소품
+    category: prop
+    features:
+    - 나무 기둥 네 개와 처진 삼베 그물
+    review_category: props
+  field-rope-bank-rope-posts-v1:
+    name: 줄둑 · 줄말뚝
+    uses:
+    - 줄둑 · 줄말뚝 현장 소품
+    category: prop
+    features:
+    - 밧줄을 매단 말뚝
+    review_category: props
+  field-dry-wall-v1:
+    name: 첫솥터 · 윗골 · 낮은 돌담
+    uses:
+    - 첫솥터 · 윗골 · 낮은 돌담 현장 소품
+    category: prop
+    features:
+    - 이끼가 붙은 낮은 석회암 돌담
+    review_category: props
+  field-sluice-v1:
+    name: 풀무릎 · 물문
+    uses:
+    - 풀무릎 · 물문 현장 소품
+    category: prop
+    features:
+    - 돌기둥과 나무 물문
+    review_category: props
+  field-valley-net-v1:
+    name: 윗골 · 골짜기 그물
+    uses:
+    - 윗골 · 골짜기 그물 현장 소품
+    category: prop
+    features:
+    - 기둥 사이에 매단 골짜기 그물
+    review_category: props
 billboards:
 - texture_key: brine-bank-carrying-buckets-v1
   family: brine-bank-carrying-buckets-v1
@@ -752,6 +808,230 @@ billboards:
     outdoorDisplayHeight: 50.0
     size_variant: 기본 변형
     occupied_tile_count: 1
+    movement: 통행 가능
+- texture_key: field-basket-road-basket-rack-v1
+  family: field-basket-road-basket-rack-v1
+  asset_ref:
+    management_id: image.scenery.field-basket-road-basket-rack-v1
+    version: v1
+  map_references: []
+  source_file:
+    path: assets/billboards/field-basket-road-basket-rack-v1.png
+    width: 256
+    height: 256
+    sha256: 4befb8d39eb75b87699d93694fa164eacdb34f5fa857339131c18080dd26a656
+  modeling:
+    avoid:
+    - 단차가 있는 점유 영역
+    - 다른 소품과 겹치는 배치
+    basis: 원본과 밝고 어두운 배경의 투명 PNG 대조
+    purpose: 광주릿길 · 광주리 건조대
+    composition: 길과 출입구를 비우고 평평한 지면에 놓는다.
+    recommended_uses:
+    - 광주릿길 · 광주리 건조대 현장 소품
+    visual_description: 광주리와 나무 건조대
+    shadow:
+      runtime_profile: billboard-contact-gradient-v4
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
+      contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
+      baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
+        확정한다.
+      placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
+        않게 검수한다.
+      guidance_only: true
+  placement:
+    status: 공용 속성 등록됨
+    anchor_semantics: 이미지 사각형 아랫변 중앙의 타일 좌표. (.5,.5)는 중앙. 투명 여백 포함.
+    vertical_classification: top
+    source: assets/maps/sprite-display-properties.yaml#data.field-basket-road-basket-rack-v1
+    anchorX: -0.25
+    anchorY: 0.25
+    groundFootprintColumns: 3
+    groundFootprintRows: 1
+    displayHeight: 320.0
+    billboardBlocksMovement: false
+    billboardAnchorMode: tile-intersection
+    shadowOffsetColumn: 0.0
+    shadowOffsetRow: 0.0
+    shadowScaleX: 1.0
+    shadowScaleY: 1.0
+    shadowCoordinateVersion: 2
+    shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
+    outdoorDisplayHeight: 160.0
+    size_variant: 기본 변형
+    occupied_tile_count: 3
+    movement: 통행 가능
+- texture_key: field-dry-wall-v1
+  family: field-dry-wall-v1
+  asset_ref:
+    management_id: image.scenery.field-dry-wall-v1
+    version: v1
+  map_references: []
+  source_file:
+    path: assets/billboards/field-dry-wall-v1.png
+    width: 256
+    height: 256
+    sha256: 36acdaf210651750aa9e409135b6ab667ed4080d478ddfcf923557107750a625
+  modeling:
+    avoid:
+    - 단차가 있는 점유 영역
+    - 다른 소품과 겹치는 배치
+    basis: 원본과 밝고 어두운 배경의 투명 PNG 대조
+    purpose: 첫솥터 · 윗골 · 낮은 돌담
+    composition: 길과 출입구를 비우고 평평한 지면에 놓는다.
+    recommended_uses:
+    - 첫솥터 · 윗골 · 낮은 돌담 현장 소품
+    visual_description: 이끼가 붙은 낮은 석회암 돌담
+    shadow:
+      runtime_profile: billboard-contact-gradient-v4
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
+      contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
+      baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
+        확정한다.
+      placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
+        않게 검수한다.
+      guidance_only: true
+  placement:
+    status: 공용 속성 등록됨
+    anchor_semantics: 이미지 사각형 아랫변 중앙의 타일 좌표. (.5,.5)는 중앙. 투명 여백 포함.
+    vertical_classification: bottom
+    source: assets/maps/sprite-display-properties.yaml#data.field-dry-wall-v1
+    anchorX: -0.25
+    anchorY: 0.6
+    groundFootprintColumns: 3
+    groundFootprintRows: 1
+    displayHeight: 300.0
+    billboardBlocksMovement: false
+    billboardAnchorMode: tile-intersection
+    shadowOffsetColumn: 0.0
+    shadowOffsetRow: 0.0
+    shadowScaleX: 1.0
+    shadowScaleY: 1.0
+    shadowCoordinateVersion: 2
+    shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
+    outdoorDisplayHeight: 150.0
+    size_variant: 기본 변형
+    occupied_tile_count: 3
+    movement: 통행 가능
+- texture_key: field-first-hearth-cold-pot-v1
+  family: field-first-hearth-cold-pot-v1
+  asset_ref:
+    management_id: image.scenery.field-first-hearth-cold-pot-v1
+    version: v1
+  map_references: []
+  source_file:
+    path: assets/billboards/field-first-hearth-cold-pot-v1.png
+    width: 256
+    height: 256
+    sha256: 2904d6436978a36971ae80eea64582baad807644c72a0c07aea44bb37abf2a68
+  modeling:
+    avoid:
+    - 단차가 있는 점유 영역
+    - 다른 소품과 겹치는 배치
+    basis: 원본과 밝고 어두운 배경의 투명 PNG 대조
+    purpose: 첫솥터 · 식은 솥
+    composition: 길과 출입구를 비우고 평평한 지면에 놓는다.
+    recommended_uses:
+    - 첫솥터 · 식은 솥 현장 소품
+    visual_description: 검은 솥과 고리 손잡이, 불 꺼진 돌 화덕
+    shadow:
+      runtime_profile: billboard-contact-gradient-v4
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
+      contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
+      baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
+        확정한다.
+      placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
+        않게 검수한다.
+      guidance_only: true
+  placement:
+    status: 공용 속성 등록됨
+    anchor_semantics: 이미지 사각형 아랫변 중앙의 타일 좌표. (.5,.5)는 중앙. 투명 여백 포함.
+    vertical_classification: top
+    source: assets/maps/sprite-display-properties.yaml#data.field-first-hearth-cold-pot-v1
+    anchorX: 0.0
+    anchorY: -0.22
+    groundFootprintColumns: 1
+    groundFootprintRows: 1
+    displayHeight: 104.0
+    billboardBlocksMovement: false
+    billboardAnchorMode: tile-intersection
+    shadowOffsetColumn: 0.0
+    shadowOffsetRow: 0.0
+    shadowScaleX: 1.0
+    shadowScaleY: 1.0
+    shadowCoordinateVersion: 2
+    shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
+    outdoorDisplayHeight: 52.0
+    size_variant: 기본 변형
+    occupied_tile_count: 1
+    movement: 통행 가능
+- texture_key: field-first-hearth-hemp-net-v1
+  family: field-first-hearth-hemp-net-v1
+  asset_ref:
+    management_id: image.scenery.field-first-hearth-hemp-net-v1
+    version: v1
+  map_references: []
+  source_file:
+    path: assets/billboards/field-first-hearth-hemp-net-v1.png
+    width: 256
+    height: 256
+    sha256: 5550b4a048dc6354d8533e0e79bff063c3e883d8d146f7770b381da6cabfc762
+  modeling:
+    avoid:
+    - 단차가 있는 점유 영역
+    - 다른 소품과 겹치는 배치
+    basis: 원본과 밝고 어두운 배경의 투명 PNG 대조
+    purpose: 첫솥터 · 낮은 그물
+    composition: 길과 출입구를 비우고 평평한 지면에 놓는다.
+    recommended_uses:
+    - 첫솥터 · 낮은 그물 현장 소품
+    visual_description: 나무 기둥 네 개와 처진 삼베 그물
+    shadow:
+      runtime_profile: billboard-contact-gradient-v4
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
+      contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
+      baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
+        확정한다.
+      placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
+        않게 검수한다.
+      guidance_only: true
+  placement:
+    status: 공용 속성 등록됨
+    anchor_semantics: 이미지 사각형 아랫변 중앙의 타일 좌표. (.5,.5)는 중앙. 투명 여백 포함.
+    vertical_classification: bottom
+    source: assets/maps/sprite-display-properties.yaml#data.field-first-hearth-hemp-net-v1
+    anchorX: 0.0
+    anchorY: 0.9
+    groundFootprintColumns: 2
+    groundFootprintRows: 2
+    displayHeight: 288.0
+    billboardBlocksMovement: false
+    billboardAnchorMode: tile-intersection
+    shadowOffsetColumn: 0.0
+    shadowOffsetRow: 0.0
+    shadowScaleX: 1.0
+    shadowScaleY: 1.0
+    shadowCoordinateVersion: 2
+    shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
+    outdoorDisplayHeight: 144.0
+    size_variant: 기본 변형
+    occupied_tile_count: 4
     movement: 통행 가능
 - texture_key: field-grove-cargo-crate-4-v1
   family: field-grove-cargo-crate-4-v1
@@ -1106,6 +1386,62 @@ billboards:
     size_variant: 대형 변형
     occupied_tile_count: 1
     movement: 통행 가능
+- texture_key: field-rope-bank-rope-posts-v1
+  family: field-rope-bank-rope-posts-v1
+  asset_ref:
+    management_id: image.scenery.field-rope-bank-rope-posts-v1
+    version: v1
+  map_references: []
+  source_file:
+    path: assets/billboards/field-rope-bank-rope-posts-v1.png
+    width: 256
+    height: 256
+    sha256: adafe4071d2abfb2512ec43b1e4a3ef2f668e586586d69ff65f4347be3dbcb36
+  modeling:
+    avoid:
+    - 단차가 있는 점유 영역
+    - 다른 소품과 겹치는 배치
+    basis: 원본과 밝고 어두운 배경의 투명 PNG 대조
+    purpose: 줄둑 · 줄말뚝
+    composition: 길과 출입구를 비우고 평평한 지면에 놓는다.
+    recommended_uses:
+    - 줄둑 · 줄말뚝 현장 소품
+    visual_description: 밧줄을 매단 말뚝
+    shadow:
+      runtime_profile: billboard-contact-gradient-v4
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
+      contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
+      baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
+        확정한다.
+      placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
+        않게 검수한다.
+      guidance_only: true
+  placement:
+    status: 공용 속성 등록됨
+    anchor_semantics: 이미지 사각형 아랫변 중앙의 타일 좌표. (.5,.5)는 중앙. 투명 여백 포함.
+    vertical_classification: top
+    source: assets/maps/sprite-display-properties.yaml#data.field-rope-bank-rope-posts-v1
+    anchorX: 0.0
+    anchorY: 0.02
+    groundFootprintColumns: 2
+    groundFootprintRows: 1
+    displayHeight: 144.0
+    billboardBlocksMovement: false
+    billboardAnchorMode: tile-intersection
+    shadowOffsetColumn: 0.0
+    shadowOffsetRow: 0.0
+    shadowScaleX: 1.0
+    shadowScaleY: 1.0
+    shadowCoordinateVersion: 2
+    shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
+    outdoorDisplayHeight: 72.0
+    size_variant: 기본 변형
+    occupied_tile_count: 2
+    movement: 통행 가능
 - texture_key: field-salt-causeway-repair-stakes-2-v1
   family: field-salt-causeway-repair-stakes-2-v1
   asset_ref:
@@ -1243,6 +1579,118 @@ billboards:
     outdoorDisplayHeight: 54.61
     size_variant: 기본 변형
     occupied_tile_count: 1
+    movement: 통행 가능
+- texture_key: field-sluice-v1
+  family: field-sluice-v1
+  asset_ref:
+    management_id: image.scenery.field-sluice-v1
+    version: v1
+  map_references: []
+  source_file:
+    path: assets/billboards/field-sluice-v1.png
+    width: 256
+    height: 256
+    sha256: 464d40cfcfd4a3a504634c123a1857829bddadc3812f4ee41f3afbbb7f266a32
+  modeling:
+    avoid:
+    - 단차가 있는 점유 영역
+    - 다른 소품과 겹치는 배치
+    basis: 원본과 밝고 어두운 배경의 투명 PNG 대조
+    purpose: 풀무릎 · 물문
+    composition: 길과 출입구를 비우고 평평한 지면에 놓는다.
+    recommended_uses:
+    - 풀무릎 · 물문 현장 소품
+    visual_description: 돌기둥과 나무 물문
+    shadow:
+      runtime_profile: billboard-contact-gradient-v4
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
+      contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
+      baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
+        확정한다.
+      placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
+        않게 검수한다.
+      guidance_only: true
+  placement:
+    status: 공용 속성 등록됨
+    anchor_semantics: 이미지 사각형 아랫변 중앙의 타일 좌표. (.5,.5)는 중앙. 투명 여백 포함.
+    vertical_classification: bottom
+    source: assets/maps/sprite-display-properties.yaml#data.field-sluice-v1
+    anchorX: -0.25
+    anchorY: 0.83
+    groundFootprintColumns: 3
+    groundFootprintRows: 1
+    displayHeight: 316.0
+    billboardBlocksMovement: false
+    billboardAnchorMode: tile-intersection
+    shadowOffsetColumn: 0.0
+    shadowOffsetRow: 0.0
+    shadowScaleX: 1.0
+    shadowScaleY: 1.0
+    shadowCoordinateVersion: 2
+    shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
+    outdoorDisplayHeight: 158.0
+    size_variant: 기본 변형
+    occupied_tile_count: 3
+    movement: 통행 가능
+- texture_key: field-valley-net-v1
+  family: field-valley-net-v1
+  asset_ref:
+    management_id: image.scenery.field-valley-net-v1
+    version: v1
+  map_references: []
+  source_file:
+    path: assets/billboards/field-valley-net-v1.png
+    width: 256
+    height: 256
+    sha256: d30f2ded3511ed05636d200e996f95b4f77b9d4c112479a9019e59e2cc3233bf
+  modeling:
+    avoid:
+    - 단차가 있는 점유 영역
+    - 다른 소품과 겹치는 배치
+    basis: 원본과 밝고 어두운 배경의 투명 PNG 대조
+    purpose: 윗골 · 골짜기 그물
+    composition: 길과 출입구를 비우고 평평한 지면에 놓는다.
+    recommended_uses:
+    - 윗골 · 골짜기 그물 현장 소품
+    visual_description: 기둥 사이에 매단 골짜기 그물
+    shadow:
+      runtime_profile: billboard-contact-gradient-v4
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
+      contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
+      baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
+        확정한다.
+      placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
+        않게 검수한다.
+      guidance_only: true
+  placement:
+    status: 공용 속성 등록됨
+    anchor_semantics: 이미지 사각형 아랫변 중앙의 타일 좌표. (.5,.5)는 중앙. 투명 여백 포함.
+    vertical_classification: top
+    source: assets/maps/sprite-display-properties.yaml#data.field-valley-net-v1
+    anchorX: -0.25
+    anchorY: 0.27
+    groundFootprintColumns: 3
+    groundFootprintRows: 1
+    displayHeight: 330.0
+    billboardBlocksMovement: false
+    billboardAnchorMode: tile-intersection
+    shadowOffsetColumn: 0.0
+    shadowOffsetRow: 0.0
+    shadowScaleX: 1.0
+    shadowScaleY: 1.0
+    shadowCoordinateVersion: 2
+    shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
+    outdoorDisplayHeight: 165.0
+    size_variant: 기본 변형
+    occupied_tile_count: 3
     movement: 통행 가능
 - texture_key: meadow-prologue-depot-v1
   family: meadow-prologue-depot-v1
