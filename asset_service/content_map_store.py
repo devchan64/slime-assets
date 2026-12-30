@@ -4,6 +4,8 @@ import hashlib
 import json
 import re
 from psycopg.types.json import Jsonb
+from slime_engine.city import CITY_ID
+from slime_engine.terrain import ELEVATIONS
 from asset_service.asset_edit_contracts import MANAGEMENT_GATEWAY_EDITOR, PENDING_SNAPSHOT_STATE
 from asset_service.palette_store import reconcile_palette_edit, validate_palette_map_change, validate_palette_grid
 from asset_service.edit_receipts import ContentRevisionConflict, lock_generation_edit, record_asset_edit
@@ -20,6 +22,7 @@ from asset_service.content_map_documents import (
 
 from asset_service.content_map_documents import (
     BATTLEFIELD_DOCUMENT_PREFIX,
+    CITY_LAYOUT_INDEX,
     CITY_LAYOUT_PREFIX,
     TERRAIN_DOCUMENT_PREFIX,
     FIELD_TILE_PREFIX,
@@ -70,12 +73,19 @@ def validate_map_field_changes(
     if current_document_path.startswith(TERRAIN_DOCUMENT_PREFIX):
         current_optional_fields.update({'bridges', 'terrainEffects', TERRAIN_AMBIENT_FIELD})
         validate_map_bridges(current_document_record['data'])
-    data = current_document_record['data']
+    current_map_data = current_document_record['data']
     # 교량 밖의 높이도 이동에 쓰인다. 이전 도시의 null은 평지로 유지한다.
     if current_document_path.startswith(TERRAIN_DOCUMENT_PREFIX):
-        validate_field_heights(data)
+        validate_field_heights(current_map_data)
     elif current_document_path.startswith(CITY_LAYOUT_PREFIX):
-        validate_city_surface(data)
+        validate_city_surface(current_map_data)
+        # 평지로 시작한 도시에도 검증된 고도표를 추가할 수 있다. 기존 고도표의 키 누락은 계속 거부한다.
+        if (
+            current_document_path != CITY_LAYOUT_INDEX
+            and CITY_ID in current_map_data
+            and current_map_data.get(ELEVATIONS) is not None
+        ):
+            current_optional_fields.add(ELEVATIONS)
     changed_field_names = set(current_document_record['data']) ^ set(current_before_record['data'])
     if (
         current_document_record['managementId'] != current_old_record['management_id']

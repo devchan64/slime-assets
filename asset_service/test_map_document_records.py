@@ -7,6 +7,43 @@ from asset_service.content_map_documents import split_map_document_records
 
 
 class MapDocumentRecordTests(TestCase):
+    def test_flat_city_accepts_first_valid_elevation_grid_only(self):
+        from asset_service.content_map_store import validate_map_field_changes
+
+        current_city_path = 'city_layouts/sample.yaml'
+        flat_city_document = dict(
+            managementId='sample', data=dict(cityId='sample', columns=2, rows=1, terrainRows=['gp'])
+        )
+        stored_city_record = dict(management_id='sample')
+        raised_city_document = deepcopy(flat_city_document)
+        raised_city_document['data']['elevations'] = [[0, 1]]
+        validate_map_field_changes(
+            current_city_path, raised_city_document, flat_city_document, stored_city_record
+        )
+        _, current_grid_formats, current_grid_cells, _, _ = split_map_document_records(
+            current_city_path, raised_city_document
+        )
+        self.assertEqual(current_grid_formats['elevations'], dict(format='list', columns=2, rows=1))
+        self.assertIn(('elevations', 1, 0, 1), current_grid_cells)
+        for invalid_city_change in (
+            dict(elevations=None), dict(elevations=[[1]]), dict(elevations=[[0, 21]]),
+            dict(elevations=[[0, 1]], unknownField=True),
+        ):
+            with self.subTest(change=invalid_city_change), self.assertRaises(ValueError):
+                validate_map_field_changes(
+                    current_city_path, dict(flat_city_document, data=flat_city_document['data'] | invalid_city_change),
+                    flat_city_document, stored_city_record,
+                )
+        with self.assertRaises(ValueError):
+            validate_map_field_changes(
+                current_city_path, flat_city_document, raised_city_document, stored_city_record
+            )
+        for other_map_path in ('city_layouts/index.yaml', 'field_tiles/sample.yaml'):
+            with self.subTest(path=other_map_path), self.assertRaises(ValueError):
+                validate_map_field_changes(
+                    other_map_path, raised_city_document, flat_city_document, stored_city_record
+                )
+
     def test_city_import_and_edit_require_the_same_registered_grid(self):
         from asset_service.content_map_store import validate_map_field_changes
 
