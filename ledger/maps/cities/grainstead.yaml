@@ -276,7 +276,7 @@ city_layouts/grainstead.yaml:
       id: grainstead-to-granary-flats
       row: 12
       target: granary-flats
-    - column: 12
+    - column: 10
       direction: north
       id: grainstead-to-mill-ridge
       row: 0
@@ -883,22 +883,22 @@ city_layouts/grainstead.yaml:
     - id: grainstead-remodel-prop-07
       kind: decoration
       position:
-        column: 21
-        row: 10
+        column: 19
+        row: 6
       textureKey: town-delivery-crates-v1
       tileAnchor: center
     - id: grainstead-remodel-prop-08
       kind: decoration
       position:
-        column: 18
-        row: 0
+        column: 9
+        row: 6
       textureKey: town-grainstead-milling-dispatch-v1
       tileAnchor: center
     - id: grainstead-remodel-prop-09
       kind: decoration
       position:
-        column: 0
-        row: 5
+        column: 7
+        row: 2
       textureKey: town-straw-sheaves-v1
       tileAnchor: center
     - id: grainstead-remodel-prop-10
@@ -918,8 +918,8 @@ city_layouts/grainstead.yaml:
     - id: grainstead-remodel-prop-14
       kind: decoration
       position:
-        column: 0
-        row: 11
+        column: 8
+        row: 2
       textureKey: town-grainstead-golden-meadow-tuft-v1
       tileAnchor: center
     - id: grainstead-remodel-prop-16
@@ -995,8 +995,8 @@ city_layouts/grainstead.yaml:
     - id: grainstead-drying-16-17
       kind: decoration
       position:
-        column: 16
-        row: 17
+        column: 10
+        row: 15
       textureKey: town-grainstead-grain-drying-v1
       tileAnchor: center
     - id: grainstead-drying-19-15
@@ -1009,7 +1009,7 @@ city_layouts/grainstead.yaml:
     - id: grainstead-drying-19-17
       kind: decoration
       position:
-        column: 19
+        column: 10
         row: 17
       textureKey: town-grainstead-grain-drying-v1
       tileAnchor: center
@@ -1025,7 +1025,7 @@ city_layouts/grainstead.yaml:
     - pppgppggggpppgddddppgddg
     - pppppppppppppgddddppppgg
     - gpppppppppppppppppppppgg
-    - ggdddgddpppppppppppppddg
+    - ggdddgddpgpppppppppgpddg
     - ggdddgddppppppddddgggddg
     - ggdddppgppppppddddggpppp
     - ggppgppgppppppddddggpppp
@@ -1033,10 +1033,10 @@ city_layouts/grainstead.yaml:
     - ggpppppppppppppppppppppp
     - ggdddggggppppppppppppppp
     - ggdddppppppppppppppppppp
-    - ggdddppppppppsssssssgggg
-    - gggppppppgpppsssssssgggg
-    - gddppppppgpppsssssssgggg
-    - gddppddppgpppsssssssgggg
+    - ggdddpppppssssssssssgggg
+    - gggppppppgssssssssssgggg
+    - gddppppppgssssssssssgggg
+    - gddppddppgssssssssssgggg
     - pppppddppgpppppppggggggg
     - pppppgpppgpppppppdddgddg
     - gddgddpppddddppppdddgddg
@@ -1045,7 +1045,7 @@ city_layouts/grainstead.yaml:
     - ppppppppgggggggpppppppgg
     version: 30
   managementId: config.city-layouts.grainstead
-  revision: 25
+  revision: 26
 map_names/grainstead.yaml:
   data:
     en: Grainstead
@@ -1055,7 +1055,7 @@ map_names/grainstead.yaml:
 registrations:
 - managementId: config.city-layouts.grainstead
   path: assets/maps/city_layouts/grainstead.yaml
-  sha256: 1f99fcced09c8d3ac8328f058683cf1c0712918670f4415e5088dd295efe5a3b
+  sha256: c33bb046152a658d75c52665fbc404eeeff33947811dbe622f488c10c27fc5bb
   source:
     operation: 런타임 맵 원본 작성
     path: assets/maps/city_layouts/grainstead.yaml
