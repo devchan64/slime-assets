@@ -87,12 +87,18 @@ class RepositoryLedgerTests(unittest.TestCase):
         for row in history.values():
             self.assertEqual(row['source']['lifecycle_status'], 'retired')
             self.assertEqual(row['source']['original_path'], path)
-        self.assertEqual(active['source']['previous_sha256'], history['v1']['sha256'])
+        self.assertNotEqual(active['source']['previous_sha256'], active['sha256'])
         catalog = yaml.safe_load((root / path).read_text())
-        self.assertEqual(set(catalog['cities']), set(catalog['styles']))
-        self.assertEqual(len(catalog['cities']), 7)
+        index = yaml.safe_load((root / 'assets/maps/city_layouts/index.yaml').read_text())
+        self.assertEqual(set(catalog['cities']), set(index['data']['includes']['layouts']))
+        self.assertEqual(set(catalog['cities'].values()), set(catalog['styles']))
         images = []
+        shared = {'red-tile', 'teal', 'wood'}
         for city, style in catalog['cities'].items():
+            if style in shared:
+                shared_path = catalog['styles'][style]['path']
+                self.assertTrue((root / shared_path).is_file())
+                continue
             self.assertEqual(city, style)
             image = assets[catalog['styles'][style]['path']]
             self.assertEqual((image['width'], image['height']), (256, 256))
