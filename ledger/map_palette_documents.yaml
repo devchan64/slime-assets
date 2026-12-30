@@ -132204,7 +132204,7 @@ rows:
           - - 2
             - 6
           columns: 12
-          description: 전망대 길가에 풀과 작은 돌이 놓여 있다.
+          description: 전망대 길의 서쪽 턱에 드러난 풍화암을 위나 아래로 돌아간다.
           elevations:
           - '000000000000'
           - '000000000000'
@@ -132322,6 +132322,16 @@ rows:
             position:
               column: 8
               row: 9
+          - blockedCells:
+            - - 5
+              - 5
+            entryRef: billboard.billboard-field-mill-ridge-weathered-stones-4-v1
+            id: dawn-overlook-obstacle-5-5
+            kind: decoration
+            position:
+              column: 5
+              row: 5
+            role: obstacle
           obstacleLayout: explicit
           rows: 12
           terrain:
@@ -132330,7 +132340,7 @@ rows:
           - AAAAAHHAAAAA
           - AAAAAHHAAAAA
           - AAAAAHHAJJJA
-          - AAAAAJHHJJJJ
+          - AAAAAbHHJJJJ
           - AAAJJJHHJJJJ
           - AJJJJJHHJJJJ
           - AJJJJJHHJJJJ
@@ -132344,6 +132354,7 @@ rows:
         A: tile.terrain-wind-swept-grass
         H: tile.terrain-dirt-road
         J: tile.terrain-fractured-bedrock
+        b: tile.terrain-boulder
   - - terrain/battlefields/dawn-overlook-field-6.yaml
     - bindings:
         billboard:
