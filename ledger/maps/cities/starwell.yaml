@@ -82,7 +82,7 @@ city_layouts/starwell.yaml:
         textureKey: town-stonewarm-market-guide-v1
       width: 4
     - entrance:
-        column: 5
+        column: 12
         row: 4
       facilityId: null
       facing: south
@@ -92,7 +92,7 @@ city_layouts/starwell.yaml:
       kind: residence
       name: 일반 주택 가
       origin:
-        column: 4
+        column: 11
         row: 2
       sprite:
         contentWidth: 0.83354
@@ -133,7 +133,7 @@ city_layouts/starwell.yaml:
         textureKey: town-stonewarm-residence-small-guide-v1
       width: 2
     - entrance:
-        column: 22
+        column: 26
         row: 16
       facilityId: null
       facing: south
@@ -143,7 +143,7 @@ city_layouts/starwell.yaml:
       kind: residence
       name: 일반 주택 4
       origin:
-        column: 21
+        column: 25
         row: 13
       sprite:
         contentWidth: 0.88936
@@ -1186,8 +1186,8 @@ city_layouts/starwell.yaml:
     - id: starwell-yard-2-4
       kind: decoration
       position:
-        column: 2
-        row: 4
+        column: 3
+        row: 7
       textureKey: town-stonewarm-crag-main
       tileAnchor: center
     - id: starwell-yard-28-6
@@ -1214,8 +1214,8 @@ city_layouts/starwell.yaml:
     - id: starwell-yard-25-12
       kind: decoration
       position:
-        column: 25
-        row: 12
+        column: 28
+        row: 13
       textureKey: town-record-chest-v1
       tileAnchor: center
     - id: starwell-yard-6-12
@@ -1235,15 +1235,15 @@ city_layouts/starwell.yaml:
     - id: starwell-yard-19-13
       kind: decoration
       position:
-        column: 19
-        row: 13
+        column: 20
+        row: 25
       textureKey: town-wood-bench-v1
       tileAnchor: center
     - id: starwell-yard-19-19
       kind: decoration
       position:
-        column: 19
-        row: 19
+        column: 12
+        row: 25
       textureKey: town-wood-bench-v1
       tileAnchor: center
     - id: starwell-yard-14-6
@@ -1257,7 +1257,7 @@ city_layouts/starwell.yaml:
       kind: decoration
       position:
         column: 18
-        row: 6
+        row: 8
       textureKey: town-ground-lantern-v1
       tileAnchor: center
     - id: starwell-yard-14-22
@@ -1284,8 +1284,8 @@ city_layouts/starwell.yaml:
     - id: starwell-yard-4-6
       kind: decoration
       position:
-        column: 4
-        row: 6
+        column: 2
+        row: 12
       textureKey: town-stonewarm-silver-sage-shrub-v1
       tileAnchor: center
     - id: starwell-yard-28-8
@@ -1326,8 +1326,8 @@ city_layouts/starwell.yaml:
     - id: starwell-yard-5-15
       kind: decoration
       position:
-        column: 5
-        row: 15
+        column: 3
+        row: 25
       textureKey: town-stonewarm-silver-sage-shrub-v1
       tileAnchor: center
     rows: 32
@@ -1340,7 +1340,7 @@ city_layouts/starwell.yaml:
     - ssssssssssssssspppssssssssssssss
     - ssssssssssssssspppssssssssssssss
     - ssssssssssssssspppssssssssssssss
-    - ssssspppppppppppppssssssssssssss
+    - ssssssssssssppppppssssssssssssss
     - ssssssssssssssspppppppppppssssss
     - ssssssssssssssspppssssssssssssss
     - ssssssssssssssspppssssssssssssss
@@ -1352,8 +1352,8 @@ city_layouts/starwell.yaml:
     - ssssssssssssssspppssssssssssssss
     - ssssssssssssssspppssssssssssssss
     - ssssssssssspssspppssssssssssssss
-    - ssssssssssspssspppsssspsssssssss
-    - ssssssssssspssspppsssspsssssssss
+    - ssssssssssspssspppsssspppppsssss
+    - ssssssssssspssspppssssssssssssss
     - ssssssssssspssspppsssspsssssssss
     - ssssssssssspssspppsssspsssssssss
     - pppppppppppppppppppppppppppppppp
@@ -1370,7 +1370,7 @@ city_layouts/starwell.yaml:
     - ssssssssssssssspppssssssssssssss
     version: 1
   managementId: config.city-layouts.starwell
-  revision: 1
+  revision: 2
 map_names/starwell.yaml:
   data:
     en: Starwell
@@ -1380,7 +1380,7 @@ map_names/starwell.yaml:
 registrations:
 - managementId: config.city-layouts.starwell
   path: assets/maps/city_layouts/starwell.yaml
-  sha256: e4a94fc5fcd00dbe69522b6080ff1e01423958e493045533ea0dca049bc89229
+  sha256: a25ad874f78a618f133688a1e1f257e523fc2b3dee759cdad2e523302f727cd8
   source:
     operation: 가람편 별우물과 강모 능선 연결
     path: assets/maps/city_layouts/starwell.yaml
