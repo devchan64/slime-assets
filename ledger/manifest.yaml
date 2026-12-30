@@ -90,14 +90,14 @@ actors:
   actors/monster-turnip-sprout.yaml: a80b4393ef1a3067d2142e0a9951b901a1b63a6ca18a28c4a567ee8af10d5fd9
   actors/player-garam.yaml: 0d19cbe138ffee18075954ff9dac667447b342fe8871d23edbebf7455f9fbe01
   actors/player-saenyeok.yaml: f04d2e12baf4357a592c2e72a837cf043892d3bafa23dadf596c201719233773
-generation: e5245e7e0a52d3dd3cda4e7155266a7609da90dab01e6b7154e81a00cb1cbc02
+generation: 892f03f383d046f5240f9f96ed81684f8731f425bb9bfd8c9215927b1160a465
 schemaVersion: 3
 tables:
   asset_registrations:
-    count: 6959
+    count: 6961
     files:
       catalog/audio.yaml: 210f3e650ece8cdb174af4120daa3f37f31e6827e94bf51b4c47ba62f116480b
-      catalog/backgrounds.yaml: 492169eb4ea4145d8acb6da21b909f1078aa4f0a53383a5833d1b374eea242cd
+      catalog/backgrounds.yaml: 7b6a60f205160fc3c8dff0d266bafa6afc82a4ee7283f42325acaab03a962cbd
       catalog/characters.yaml: ac926b60e0df5313187cf0f9f346afa4491473a695383039f3ef1059f2311fdd
       catalog/history.yaml: 4f5a1ed3974c3c2b080916e01736f319576379827501b2e9b9fbe403f7fe6010
       catalog/maps.yaml: 14a7b32b36ffcd530ddd5a80ed0d9f832096bd3196d59994f525573383f16c00
@@ -120,7 +120,7 @@ tables:
       catalog/story-t-z.yaml: 8ad73fb910e1cdb77c8dfe0725bd325f1b116f5e932768baa89419370522b833
       catalog/tiles.yaml: 913ac9918a2240f01793d874bbae244f081d30567cf0d64e05ae7fb64c3c60a3
       catalog/ui.yaml: e1ec19d6a2db04c9b968a6e969d496981f53f529a69a01717ce6c4241ef57dc0
-    sha256: 113e5aa4428c2a263f1e0a60a0b7bf646f6b590dfd944d4a229eca52234c55b7
+    sha256: 5e90826c85368d3732adc0f643b96d8334a6ca50603a21f9c65174ca29f02f1d
   asset_types:
     count: 5
     files:
@@ -152,7 +152,7 @@ tables:
       image_versions.yaml: a9d9a3824e39f04a848d12741347f53ac104b8adb6d2cfb117e19e4e7f7ab7a8
     sha256: 557fd51746e98bd380e861410783c62d119671b13078b380289301d7716eaf59
   map_documents:
-    count: 345
+    count: 346
     files:
       maps/battlefields/ash-edge-field-1.yaml: 2f7a6d910aae66b90406317c14c174b56abc327ad748e0537ef4ec3bfb406761
       maps/battlefields/ash-edge-field-2.yaml: e572c2a4f9828910a5f19928143b256a08964d05ddf93101313cb7a05dac5afb
@@ -206,6 +206,7 @@ tables:
       maps/battlefields/dry-creek-field-2.yaml: 282f2ea4ad2f870864a24bdd99a3971d1cc9b59bd1a2a29d2ce215bd1723dc26
       maps/battlefields/dry-creek-field-3.yaml: 2e726951130fb36a55c9b4db9753f7ebdca0d084cfc0f3c2785fdfa12e72c028
       maps/battlefields/dry-creek-field-4.yaml: 91e3b76f72a6c485054d8886cf576da2b05da7a9a5653a403e729b75df297c00
+      maps/battlefields/dry-creek-field-5.yaml: f2a9d58c05b011efc37568bc6287b7301c8215e2ad419488346cfed430457dc9
       maps/battlefields/granary-flats-field-1.yaml: 91774c21f15dcb982eaf57cd8092705ad9bcfd2b54b4671840e34082ffdf098a
       maps/battlefields/granary-flats-field-2.yaml: 261ef53e5cad79e44cc73c76e05212652be67826ff2d977d453f8415836d856b
       maps/battlefields/granary-flats-field-3.yaml: 12ba3d1f76bf065495a73126a024c5d5ad3c3100cb18dd8e4f7da36fd9881ae0
@@ -383,17 +384,17 @@ tables:
       maps/shared/map_names-index.yaml: 6bfb0c60f5fd67afd35d8137efc2c2acf433fe47fa5d73a402d35281079ebb41
       maps/shared/map_spawns-index.yaml: 91b948c7d4d146aaa8b441713892d4b555271dc11e4f335de22a40eb5e8418c0
       maps/shared/terrain-codes.yaml: a57934fc03221fb364bd65aa0e08aab8e923f523b3b937f13cbfd70c9b122db1
-      maps/shared/terrain-index.yaml: 359459aa91638056a3f729ba8acbf2b8c6f3c7e842195fb91288a45af3a5f2b6
+      maps/shared/terrain-index.yaml: f44c8e2ea35859d0ff26fc160c866f49fbdfd0474b9919d2f6db6fac728615b3
       maps/world/world-map.yaml: cc1a816b25c4f254f09bf31125693e6eca4eefd8ade8ca0b55680c2a4cf8af2c
-    sha256: f05ddb8f746a4d5dd7fc5b4faab5487f59c9d0952b03ca809f258ca56f3e079a
+    sha256: 967062a0b72d39b1b33541538714d7774c09779d95d0c66cc5aa00a61ac69ab1
   map_grid_cells:
-    count: 127864
+    count: 128152
     files: {}
-    sha256: 1c18373ba3049db823181fa19add71c2692331b3a2a92cd20c018947b0c3868c
+    sha256: 9ba7cb1eee700c0ac76a1393aee1371959f9c2a55c10f0b6bd9ca0d29868e049
   map_object_records:
-    count: 8098
+    count: 8102
     files: {}
-    sha256: 9dac7edc7c791414327caa566ca1e777a4b6d2bb205c8af08abd2d32024fa9e5
+    sha256: 11df86f6b72091d0ff5f8fb9d68803fa58d3f602fc7c49673f82afd5b85e4a80
   map_palette_documents:
     count: 173
     files:
