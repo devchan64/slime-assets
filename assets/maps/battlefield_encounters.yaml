@@ -84,6 +84,9 @@ data:
     - grove-field-4
     - grove-field-6
     - grove-field-8
+    jaeul-road:
+    - wind-hills-field-1
+    - wind-hills-field-2
     lantern-wood:
     - lantern-wood-field-1
     - lantern-wood-field-2
@@ -198,9 +201,11 @@ data:
     - windrow-road-field-2
     - windrow-road-field-3
     - windrow-road-field-4
-    jaeul-road:
-    - wind-hills-field-1
-    - wind-hills-field-2
+    jaeul-sluice:
+    - crystal-cut-field-1
+    - crystal-cut-field-2
+    - crystal-cut-field-3
+    - crystal-cut-field-4
   mapRegions:
     ash-edge:
       regions:
@@ -832,6 +837,46 @@ data:
       - ggggggggggggggggeeeeeeeeeeeeeeee
       - gggggggggggggggggeeeeeeeeeeeeeeg
       - ggggggggggggggggggeeeeeeeeeeeeeg
+    jaeul-road:
+      regions:
+        g:
+          battlefields:
+          - wind-hills-field-1
+          - wind-hills-field-2
+          name: 옛 중계로
+      rows:
+      - '................................'
+      - '................................'
+      - '................................'
+      - '................................'
+      - '................................'
+      - '................................'
+      - '.............ggggggg............'
+      - '.........ggggggggggggggg........'
+      - '.....ggggggggggggggggggggggg....'
+      - .ggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - .ggggggggggggggggggggggggggggggg
+      - '.....ggggggggggggggggggggggg....'
+      - '.........ggggggggggggggggg......'
+      - '.............ggggggg...ggg......'
+      - '.......................ggg......'
+      - '.......................ggg......'
+      - '.......................ggg......'
+      - '.......................ggg......'
     lantern-wood:
       regions:
         l:
@@ -1832,42 +1877,47 @@ data:
       - gggggggggggggggggggggggggggggggg
       - gggggggggggggggggggggggggggggggg
       - gggggggggggggggggggggggggggggggg
-    jaeul-road:
+    jaeul-sluice:
       regions:
         g:
           battlefields:
-          - wind-hills-field-1
-          - wind-hills-field-2
-          name: 옛 중계로
+          - crystal-cut-field-1
+          - crystal-cut-field-2
+          name: 선반길
+        s:
+          battlefields:
+          - crystal-cut-field-3
+          - crystal-cut-field-4
+          name: 수문 점검로
       rows:
+      - '.......................ggg......'
+      - '.......................ggg......'
+      - '.......................ggg......'
+      - '.......................ggg......'
+      - '.......................ggg......'
+      - '.......................ggg......'
+      - '.......................ggg......'
+      - '.......................ggg......'
+      - '....gggggggggggggggggggggggg....'
+      - '....gggggggggggggggggggggggg....'
+      - '....gggggggggggggggggggggggg....'
+      - '....gggggggggggggggggggggggg....'
+      - '......sss..........sss..........'
+      - '......sss..sssssss.sss..........'
+      - '......sss..sssssss.sss..........'
+      - '......sss..sssssssssss..........'
+      - '......sss..sssssss.sss..........'
+      - '......sss..sssssss.sss..........'
+      - '......sss..........sss..........'
+      - '......ssssssssssssssssssss......'
+      - '......ssssssssssssssssssss......'
+      - '......ssssssssssssssssssss......'
       - '................................'
       - '................................'
       - '................................'
       - '................................'
       - '................................'
       - '................................'
-      - '.............ggggggg............'
-      - '.........ggggggggggggggg........'
-      - '.....ggggggggggggggggggggggg....'
-      - .ggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      - gggggggggggggggggggggggggggggggg
-      - .ggggggggggggggggggggggggggggggg
-      - '.....ggggggggggggggggggggggg....'
-      - '.........ggggggggggggggg........'
-      - '.............ggggggg............'
       - '................................'
       - '................................'
       - '................................'
@@ -1886,6 +1936,7 @@ data:
     first-hearth: ashland
     granary-flats: farmland
     grove: forest
+    jaeul-road: mountain
     lantern-wood: forest
     meadow: grassland
     mill-ridge: mountain
@@ -1908,7 +1959,7 @@ data:
     wind-hills: mountain
     windknot-road: mountain
     windrow-road: farmland
-    jaeul-road: mountain
+    jaeul-sluice: quarry
   terrains:
     ashland:
       allowedCodes:

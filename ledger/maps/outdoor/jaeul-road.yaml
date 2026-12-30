@@ -21,22 +21,22 @@ field_tiles/jaeul-road.yaml:
     - HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
     - HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
     - HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
-    - JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
-    - JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
-    - JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
-    - JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
-    - JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
-    - JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
-    - JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
-    - JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
-    - JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
-    - JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
-    - JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
-    - JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
-    - JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
-    - JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+    - JJJJJJJJJJJJJJJJJJJJJJJHHHJJJJJJ
+    - JJJJJJJJJJJJJJJJJJJJJJJHHHJJJJJJ
+    - JJJJJJJJJJJJJJJJJJJJJJJHHHJJJJJJ
+    - JJJJJJJJJJJJJJJJJJJJJJJHHHJJJJJJ
+    - JJJJJJJJJJJJJJJJJJJJJJJHHHJJJJJJ
+    - JJJJJJJJJJJJJJJJJJJJJJJHHHJJJJJJ
+    - JJJJJJJJJJJJJJJJJJJJJJJHHHJJJJJJ
+    - JJJJJJJJJJJJJJJJJJJJJJJHHHJJJJJJ
+    - JJJJJJJJJJJJJJJJJJJJJJJHHHJJJJJJ
+    - JJJJJJJJJJJJJJJJJJJJJJJHHHJJJJJJ
+    - JJJJJJJJJJJJJJJJJJJJJJJHHHJJJJJJ
+    - JJJJJJJJJJJJJJJJJJJJJJJHHHJJJJJJ
+    - JJJJJJJJJJJJJJJJJJJJJJJHHHJJJJJJ
+    - JJJJJJJJJJJJJJJJJJJJJJJHHHJJJJJJ
   managementId: config.field-tiles.jaeul-road
-  revision: 1
+  revision: 2
 field_waypoints/jaeul-road.yaml:
   data:
     connections:
@@ -52,8 +52,14 @@ field_waypoints/jaeul-road.yaml:
       name: 동쪽 웨이포인트
       target: jaeul
       targetWaypointId: jaeul-to-jaeul-road
+    - direction: south
+      edgeOffset: 24
+      id: jaeul-road-to-jaeul-sluice
+      name: 남쪽 웨이포인트
+      target: jaeul-sluice
+      targetWaypointId: jaeul-sluice-to-jaeul-road
   managementId: config.field-waypoints.jaeul-road
-  revision: 1
+  revision: 2
 map_names/jaeul-road.yaml:
   data:
     en: Old Relay Road
@@ -669,16 +675,6 @@ terrain/maps/jaeul-road.yaml:
       - 5
     - - 23
       - 6
-    - - 23
-      - 27
-    - - 23
-      - 28
-    - - 23
-      - 29
-    - - 23
-      - 30
-    - - 23
-      - 31
     - - 24
       - 0
     - - 24
@@ -695,18 +691,6 @@ terrain/maps/jaeul-road.yaml:
       - 6
     - - 24
       - 7
-    - - 24
-      - 26
-    - - 24
-      - 27
-    - - 24
-      - 28
-    - - 24
-      - 29
-    - - 24
-      - 30
-    - - 24
-      - 31
     - - 25
       - 0
     - - 25
@@ -723,18 +707,6 @@ terrain/maps/jaeul-road.yaml:
       - 6
     - - 25
       - 7
-    - - 25
-      - 26
-    - - 25
-      - 27
-    - - 25
-      - 28
-    - - 25
-      - 29
-    - - 25
-      - 30
-    - - 25
-      - 31
     - - 26
       - 0
     - - 26
@@ -1949,21 +1921,21 @@ terrain/maps/jaeul-road.yaml:
     terrainEffects: []
     terrainMovementVersion: 2
   managementId: config.terrain.maps.jaeul-road
-  revision: 1
+  revision: 2
 registrations:
 - managementId: config.field-tiles.jaeul-road
   path: assets/maps/field_tiles/jaeul-road.yaml
-  sha256: 87dd60e60e7a512d568f5d18cc3c9ac458b0446e56bf5bd82d015fd306c0a49f
+  sha256: f55aec6131c34e3880d904911ea50c981a8f41ac1fddb28d0f6822c0782af0e9
   source:
-    operation: 가람편 재울과 옛 중계로 연결
+    operation: 재울 지하 수로와 옛 중계로 연결
     path: assets/maps/field_tiles/jaeul-road.yaml
     repository: slime-assets
   version: main
 - managementId: config.field-waypoints.jaeul-road
   path: assets/maps/field_waypoints/jaeul-road.yaml
-  sha256: 61474f372cf597592768b46407a79d3f2819c9845fe81d68d99ef5f0ae582a83
+  sha256: 60d26110e6040fc97bd289bca6ca56a0e1747d84fa7b51af7ea5d29ba3cba4fb
   source:
-    operation: 가람편 재울과 옛 중계로 연결
+    operation: 재울 지하 수로와 옛 중계로 연결
     path: assets/maps/field_waypoints/jaeul-road.yaml
     repository: slime-assets
   version: main
@@ -1985,9 +1957,9 @@ registrations:
   version: main
 - managementId: config.terrain.maps.jaeul-road
   path: assets/maps/terrain/maps/jaeul-road.yaml
-  sha256: 939288e0f5f81a7f796dc1a92c9e3d03727f454b11dd155b413f7ff8e8aec29f
+  sha256: e316ff48915b4b36c21ea80a11b23576fc84d158d49578bbe1f45393ba26377a
   source:
-    operation: 가람편 재울과 옛 중계로 연결
+    operation: 재울 지하 수로와 옛 중계로 연결
     path: assets/maps/terrain/maps/jaeul-road.yaml
     repository: slime-assets
   version: main
