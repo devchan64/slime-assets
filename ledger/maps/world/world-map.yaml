@@ -153,22 +153,39 @@ world-map.yaml:
         column: 4
         row: -4
         thumbnailId: image.ui.world-map.wind-hills
+      whiteridge:
+        column: 5
+        row: -1
+        thumbnailId: image.ui.world-map.stonewarm
+      whiteridge-pass:
+        column: 4
+        row: -1
+        thumbnailId: image.ui.world-map.wind-hills
       wind-hills:
         column: 0
         row: 1
         thumbnailId: image.ui.world-map.wind-hills
+      windknot:
+        column: 3
+        row: 0
+        thumbnailId: image.ui.world-map.reedhaven
+      windknot-road:
+        column: 3
+        row: -1
+        thumbnailId: image.ui.world-map.windrow-road
       windrow-road:
         column: -3
         row: 0
         thumbnailId: image.ui.world-map.windrow-road
     version: 1
   managementId: config.world-map.presentation
-  revision: 3
+  revision: 4
 registrations:
 - managementId: config.world-map.presentation
   path: assets/maps/world-map.yaml
-  sha256: bcf36a623fc346381694dd63e3214f641302e29992b8337cec167bf1b9305c6d
+  sha256: f58e1f5febd7346f50fcd64ae49fc07066fc1716b70396f25d89babede39260b
   source:
-    operation: 기존 월드맵 상대 좌표를 표시 전용 원본으로 분리; 이동 연결은 기존 웨이포인트 원본 유지
-    repository: slime-server-private
-  version: v1
+    operation: 가람편 흰마루와 바람매듭 연결
+    path: assets/maps/world-map.yaml
+    repository: slime-assets
+  version: main

@@ -4791,8 +4791,14 @@ field_waypoints/salt-flat.yaml:
       name: 남쪽 웨이포인트
       target: saltford
       targetWaypointId: saltford-to-salt-flat
+    - direction: north
+      edgeOffset: 16
+      id: salt-flat-to-whiteridge-pass
+      name: 북쪽 웨이포인트
+      target: whiteridge-pass
+      targetWaypointId: whiteridge-pass-to-salt-flat
   managementId: config.field-waypoints.salt-flat
-  revision: 2
+  revision: 3
 map_names/salt-flat.yaml:
   data:
     en: Salt Flat
@@ -6354,12 +6360,12 @@ registrations:
   version: v1
 - managementId: config.field-waypoints.salt-flat
   path: assets/maps/field_waypoints/salt-flat.yaml
-  sha256: d6fe75e5a8295d92b90c266f5c106a05fff0fecca6bb4a96249f2138f92320c8
+  sha256: 831fb26901df06536d0a5edff2337e6d27fc68b5f69d8902a55d46482c8eb6a3
   source:
-    operation: 런타임 맵 원본 작성
+    operation: 가람편 흰마루와 바람매듭 연결
     path: assets/maps/field_waypoints/salt-flat.yaml
     repository: slime-assets
-  version: v1
+  version: main
 - managementId: config.map-names.salt-flat
   path: assets/maps/map_names/salt-flat.yaml
   sha256: 124293cb1ea8021fca97406920af3a8a3e1583be28d2dac27febe84a4fa72785

@@ -1,0 +1,21 @@
+managementId: config.field-waypoints.whiteridge-pass
+data:
+  connections:
+  - id: whiteridge-pass-to-salt-flat
+    target: salt-flat
+    direction: south
+    name: 남쪽 웨이포인트
+    targetWaypointId: salt-flat-to-whiteridge-pass
+    edgeOffset: 16
+  - id: whiteridge-pass-to-whiteridge
+    target: whiteridge
+    direction: east
+    name: 동쪽 웨이포인트
+    targetWaypointId: whiteridge-to-whiteridge-pass
+    edgeOffset: 16
+  - id: whiteridge-pass-to-windknot-road
+    target: windknot-road
+    direction: west
+    name: 서쪽 웨이포인트
+    targetWaypointId: windknot-road-to-whiteridge-pass
+    edgeOffset: 16

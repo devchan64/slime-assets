@@ -90,11 +90,11 @@ actors:
   actors/monster-turnip-sprout.yaml: a80b4393ef1a3067d2142e0a9951b901a1b63a6ca18a28c4a567ee8af10d5fd9
   actors/player-garam.yaml: 0d19cbe138ffee18075954ff9dac667447b342fe8871d23edbebf7455f9fbe01
   actors/player-saenyeok.yaml: f04d2e12baf4357a592c2e72a837cf043892d3bafa23dadf596c201719233773
-generation: 0d7679c1cfb4e2e44366359ef838e32b026f39e48265b98584b596d089468c41
+generation: 9f1c87bf93265f38d719277d517fba70d3d0f79e7fdd8409da1ee0554b2f0133
 schemaVersion: 3
 tables:
   asset_registrations:
-    count: 6595
+    count: 6609
     files:
       catalog/audio.yaml: 210f3e650ece8cdb174af4120daa3f37f31e6827e94bf51b4c47ba62f116480b
       catalog/backgrounds.yaml: 492169eb4ea4145d8acb6da21b909f1078aa4f0a53383a5833d1b374eea242cd
@@ -120,7 +120,7 @@ tables:
       catalog/story-t-z.yaml: 8ad73fb910e1cdb77c8dfe0725bd325f1b116f5e932768baa89419370522b833
       catalog/tiles.yaml: 913ac9918a2240f01793d874bbae244f081d30567cf0d64e05ae7fb64c3c60a3
       catalog/ui.yaml: e1ec19d6a2db04c9b968a6e969d496981f53f529a69a01717ce6c4241ef57dc0
-    sha256: 4e45b09ca0700cfed44bcf5c246956cc1ca73ac92026384a90c24ec185724f2a
+    sha256: f0cc2589335fa00876574b263470bfb8025de61083ab55241c6908a824848508
   asset_types:
     count: 5
     files:
@@ -152,7 +152,7 @@ tables:
       image_versions.yaml: c9a12c6dabaae0c55ed9f9f6211711ef4f690b2a98e8ef158c7809a6bf70a9f3
     sha256: 3b63307164998cbcd079f2faa39fcc3188de62198d1bb2352366d530084bcd50
   map_documents:
-    count: 331
+    count: 345
     files:
       maps/battlefields/ash-edge-field-1.yaml: 2f7a6d910aae66b90406317c14c174b56abc327ad748e0537ef4ec3bfb406761
       maps/battlefields/ash-edge-field-2.yaml: e572c2a4f9828910a5f19928143b256a08964d05ddf93101313cb7a05dac5afb
@@ -304,6 +304,8 @@ tables:
       maps/cities/saltford.yaml: 734194b9e6c4efd548c37ddad9110afffec4adbf2b87b7bb3d7c3c8cb5c293a0
       maps/cities/stonewarm.yaml: 59e1b908aa84f31de49ad09cbf3db1dfe5e27e27fea57063d2ab5ab1a673db61
       maps/cities/waterknot.yaml: 2c2698e6a16ffdb4e7ce018879ecac0cd5911550c25137147a2ce21e3d594d0a
+      maps/cities/whiteridge.yaml: efbe27a1db865e48649c3ac6368394d448794d83ec5cfc9f29aa41fe086e790d
+      maps/cities/windknot.yaml: 99464aa48d139ab1f11a55bba97e4342f0c965bd1aa65968707e00c34c14ea2e
       maps/encounters/ash-edge.yaml: 90ae831e48147676478cc0f33636b12236f26c7648b537843a13db8c3106bd5f
       maps/encounters/basket-road.yaml: 5749fb938c93559ba8691f6508507ed55a9ff24a8d8d8495544faf52d8913b92
       maps/encounters/boar-ridge.yaml: 580398e39f8e9b136844e1e28d1c8097066f83dfe0717cf1e34f5cefcbbefdc2
@@ -335,7 +337,9 @@ tables:
       maps/encounters/stone-slope.yaml: ad8c4ebda45e334e4432f84050601a2d4c224545f3c27ea33d5ec24b4865f4bb
       maps/encounters/upper-valley.yaml: 117ae9ae128e34a352caf821ef029b0b95d94befb2f7c9eb07f21c67ea248b32
       maps/encounters/white-ledge.yaml: 691796c0269a4d626be5f9be25068d8fa7f2b4ca47bfa4c8d0ff6ac69ffa13ab
+      maps/encounters/whiteridge-pass.yaml: f90e17dccb1ce524574d9818b15d2899f52af0b510eb37e6bf30a18a5b8d0f39
       maps/encounters/wind-hills.yaml: 85075aa61c9c8aac38b0ba05ece9a5271782cee9cdc344437a4fb8f165e75e15
+      maps/encounters/windknot-road.yaml: b82e705432ddaa9525b7720b994622e922f2df244f534c6893a07f0f24f0e358
       maps/encounters/windrow-road.yaml: 318fff9f52c8a453c05fbddda538a3458f1f1df5c0b9894f8c194bac451229bb
       maps/outdoor/ash-edge.yaml: 93ef8f6b6a310faed5f90f1768f8764fd4aa7c7c4d007e5fc054eb22ca887ea0
       maps/outdoor/basket-road.yaml: 3b56f8fd000c4fd4c20e9282d593c9bff6efc8be41f445bf39a50efa4bfe3f26
@@ -363,27 +367,29 @@ tables:
       maps/outdoor/reed-knee.yaml: ff545e09762a994ba3188583cf58dd357fc91340be7350bdf11e94c1d741432c
       maps/outdoor/root-trail.yaml: 4bc1b1407a1ff5ad41eb50ee162ba0c6a97b5024deaaf0472e6533892f1be9a5
       maps/outdoor/rope-bank.yaml: fe5a4cd6b10c3a13faa9ef71a6dc1328dd2c287d956a5609aeab4b867a4057bc
-      maps/outdoor/salt-flat.yaml: 8f19a0ded2159ff69ac456ba425c5811b6d126405da74d6630e499dd8f43a9b6
+      maps/outdoor/salt-flat.yaml: 42326bc40092b0c65cea1385aff8b563493ae3166102e7eb8cc2945467fa0744
       maps/outdoor/silver-marsh.yaml: 4f8c327a80af5f32cc34f8f0bdc379c9e859f54b22fbc59906ebe9708f78b05f
       maps/outdoor/stone-slope.yaml: 8bc1c3b97feb62ed9eb92e99ee5d55530bd2ce3853b06de07cf02a1ce4340143
       maps/outdoor/upper-valley.yaml: 7c8428c8356e7dfbc6d9aabdca09fd2c73e95e44171f638b1e420196be6c7894
       maps/outdoor/white-ledge.yaml: 5f1455e700bb9959f70dc84f5bf9fd87803d77166d0d34acd8bb302e154600ba
+      maps/outdoor/whiteridge-pass.yaml: b2f1728070d06ca86901bea4cb76cf73c0bfcd486de438bc6fe2c3e41a86c825
       maps/outdoor/wind-hills.yaml: ee05f4b493807a8f32aaf339584106ed9c88be971dae30777f2bd5279b29357c
+      maps/outdoor/windknot-road.yaml: 227e9953996eb4f454c446ff963a835205a942fb89b1de0b25d9e8d6c1fd7b7a
       maps/outdoor/windrow-road.yaml: 9422cb62255278570b5aefe32cac998dc8de45d8f3a7e36b81f629c7e269f495
-      maps/shared/city_layouts-index.yaml: 3b566449fbcf9aca5c3fee26dcc65eb4d10ef7e5ea80c11e50da9aebbef86d7f
-      maps/shared/encounters.yaml: 5c573741bf5389912de8de9bcdb292042e97ab4b387822703bb8d090194a8d8c
-      maps/shared/field_tiles-index.yaml: 39aa8976bf6a3f08d2c0f81119e4c89eb923799c5d8e92021a971976d79e7406
-      maps/shared/field_waypoints-index.yaml: fd319417bb5f99306c9d9ed4683ba4e58f931c9cd664369cfc263fb4eca667f0
-      maps/shared/map_names-index.yaml: 4b6490cbae42422c156f69722c44f41685453ce89e06677dea5171dfd6ebe912
-      maps/shared/map_spawns-index.yaml: 65bfd482db7e33cdc2ab01c334037cb44ff7639e014ea8bccafc8b6a0effa9d7
+      maps/shared/city_layouts-index.yaml: 1529a88ac60b849d71d25eac5b39f01800d6730dd84bb87641f1c38e8f87e961
+      maps/shared/encounters.yaml: fa49112db54f960ce5d8291f78f21a3d9590276b23a1e1e1a0178b993f8b2f18
+      maps/shared/field_tiles-index.yaml: ee7e3e4f97a4c1a68809e6c0336f97cc64059ac0ee0fed5891249a16c0fc5df1
+      maps/shared/field_waypoints-index.yaml: bac8b4b84d934299c0af571f632805c58584ca93c5f5bbbb5cf1b8c7358706f0
+      maps/shared/map_names-index.yaml: 6bfb0c60f5fd67afd35d8137efc2c2acf433fe47fa5d73a402d35281079ebb41
+      maps/shared/map_spawns-index.yaml: 91b948c7d4d146aaa8b441713892d4b555271dc11e4f335de22a40eb5e8418c0
       maps/shared/terrain-codes.yaml: a57934fc03221fb364bd65aa0e08aab8e923f523b3b937f13cbfd70c9b122db1
-      maps/shared/terrain-index.yaml: 9ce47133500b3550f04fdf92b0761bde96512a8b5aafc280bbd546bb2f07e7fb
-      maps/world/world-map.yaml: 6b0de0c71723d808bfbbf6654730ce5759da1d18b40a45284d560e1756ae1312
-    sha256: 482ab9c66dedcfd3753f73ec22a92cb5866879290cbe3f042abec20565b4b717
+      maps/shared/terrain-index.yaml: 359459aa91638056a3f729ba8acbf2b8c6f3c7e842195fb91288a45af3a5f2b6
+      maps/world/world-map.yaml: cc1a816b25c4f254f09bf31125693e6eca4eefd8ade8ca0b55680c2a4cf8af2c
+    sha256: 1f8147e9c7a7f0c4648bd198fb26c510e62e5194c2988e7094a37ebc8e02ee92
   map_grid_cells:
-    count: 118772
+    count: 126964
     files: {}
-    sha256: d8a40f605291f19c4bed3091a45a930179f8e8086ad710b9f5da62f4cff2d6bc
+    sha256: 28baa36498f2d1a3758b7350ccfffde2f1e1c4842d55b8a1dfe64c9ba1fef84c
   map_object_records:
     count: 7922
     files: {}

@@ -1,3 +1,4 @@
+managementId: config.battlefield-encounters
 data:
   mapBattlefields:
     ash-edge:
@@ -191,6 +192,12 @@ data:
     - windrow-road-field-2
     - windrow-road-field-3
     - windrow-road-field-4
+    whiteridge-pass:
+    - wind-hills-field-1
+    - wind-hills-field-2
+    windknot-road:
+    - wind-hills-field-1
+    - wind-hills-field-2
   mapRegions:
     ash-edge:
       regions:
@@ -1742,6 +1749,86 @@ data:
       - gggggggggggggggggggggggggggggggg
       - gggggggggggggggggggggggggggggggg
       - gggggggggggggggggggggggggggggggg
+    whiteridge-pass:
+      regions:
+        g:
+          battlefields:
+          - wind-hills-field-1
+          - wind-hills-field-2
+          name: 흰마루 고갯길
+      rows:
+      - '................................'
+      - '................................'
+      - '................................'
+      - '................................'
+      - '................................'
+      - '................................'
+      - '................................'
+      - '................................'
+      - '................................'
+      - '................................'
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - '.......ggggggggggggggggggggggggg'
+      - '.......ggggggggggggggggggggggggg'
+      - '.......ggggggggggggggggggggggggg'
+      - '.......ggggggggggggggggggggggggg'
+      - '.......ggggggggggggggggggggggggg'
+      - '.......ggggggggggggggggggggggggg'
+      - '.......ggggggggggggggggggggggggg'
+      - '.......ggggggggggggggggggggggggg'
+      - '.......ggggggggggggggggggggggggg'
+      - '.......ggggggggggggggggggggggggg'
+      - '.......ggggggggggggggggggggggggg'
+    windknot-road:
+      regions:
+        g:
+          battlefields:
+          - wind-hills-field-1
+          - wind-hills-field-2
+          name: 바람매듭 갈림길
+      rows:
+      - '................................'
+      - '................................'
+      - '................................'
+      - '................................'
+      - '................................'
+      - '................................'
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - gggggggggggggggggggggggggggggggg
+      - '......gggggggggggggggggggggggggg'
+      - '......gggggggggggggggggggggggggg'
+      - '......gggggggggggggggggggggggggg'
+      - '......gggggggggggggggggggggggggg'
+      - '......gggggggggggggggggggggggggg'
+      - '......gggggggggggggggggggggggggg'
+      - '......gggggggggggggggggggggggggg'
+      - '......gggggggggggggggggggggggggg'
+      - '......gggggggggggggggggggggggggg'
   maps:
     ash-edge: ashland
     basket-road: mountain
@@ -1776,6 +1863,8 @@ data:
     white-ledge: mountain
     wind-hills: mountain
     windrow-road: farmland
+    whiteridge-pass: mountain
+    windknot-road: mountain
   terrains:
     ashland:
       allowedCodes:
@@ -1917,4 +2006,3 @@ data:
       maximumElevation: 0
       name: 습지
   version: 1
-managementId: config.battlefield-encounters
