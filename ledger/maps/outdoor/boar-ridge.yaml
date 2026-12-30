@@ -2690,8 +2690,14 @@ field_waypoints/boar-ridge.yaml:
       name: 서쪽 웨이포인트
       target: ash-edge
       targetWaypointId: ash-edge-to-boar-ridge
+    - direction: south
+      edgeOffset: 16
+      id: boar-ridge-to-starwell
+      name: 남쪽 웨이포인트
+      target: starwell
+      targetWaypointId: starwell-to-boar-ridge
   managementId: config.field-waypoints.boar-ridge
-  revision: 2
+  revision: 3
 map_names/boar-ridge.yaml:
   data:
     en: Boar Ridge
@@ -2758,12 +2764,12 @@ registrations:
   version: v1
 - managementId: config.field-waypoints.boar-ridge
   path: assets/maps/field_waypoints/boar-ridge.yaml
-  sha256: 9f26c3725420f0e82e54f608c481c8c67146ad67e25db9521daef628a3c03263
+  sha256: f3bc6b44e821a10ce96ec5f78793d7903c545c30ea2b3c95aecda95a7d685e5a
   source:
-    operation: 맵 배치·통행 원본 이전
-    path: config/field_waypoints/boar-ridge.yaml
-    repository: slime-server-private
-  version: v1
+    operation: 가람편 별우물과 강모 능선 연결
+    path: assets/maps/field_waypoints/boar-ridge.yaml
+    repository: slime-assets
+  version: main
 - managementId: config.map-names.boar-ridge
   path: assets/maps/map_names/boar-ridge.yaml
   sha256: b7023519afe7e9bc6322f8c98283b072bd42a43480d52ea54c846282424f067b
