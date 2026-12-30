@@ -2,7 +2,7 @@ city_layouts/windknot.yaml:
   data:
     buildings:
     - entrance:
-        column: 22
+        column: 20
         row: 10
       facilityId: windknot-guild
       facing: south
@@ -11,7 +11,7 @@ city_layouts/windknot.yaml:
       id: windknot-guild
       name: 길드 회관
       origin:
-        column: 20
+        column: 18
         row: 6
       sprite:
         contentWidth: 0.82729
@@ -51,7 +51,7 @@ city_layouts/windknot.yaml:
       width: 4
     - entrance:
         column: 26
-        row: 16
+        row: 18
       facilityId: windknot-workshop
       facing: east
       floors: 1
@@ -60,13 +60,13 @@ city_layouts/windknot.yaml:
       name: 대장간·공방
       origin:
         column: 22
-        row: 14
+        row: 16
       sprite:
         contentWidth: 0.89733
         textureKey: town-stonewarm-workshop-guide-v1
       width: 4
     - entrance:
-        column: 11
+        column: 13
         row: 20
       facilityId: windknot-market
       facing: south
@@ -75,7 +75,7 @@ city_layouts/windknot.yaml:
       id: windknot-market
       name: 시장
       origin:
-        column: 9
+        column: 11
         row: 16
       sprite:
         contentWidth: 0.93746
@@ -1221,7 +1221,7 @@ city_layouts/windknot.yaml:
     - id: windknot-yard-13-3
       kind: decoration
       position:
-        column: 13
+        column: 12
         row: 3
       textureKey: town-ground-lantern-v1
       tileAnchor: center
@@ -1242,14 +1242,14 @@ city_layouts/windknot.yaml:
     - id: windknot-yard-20-17
       kind: decoration
       position:
-        column: 20
-        row: 17
+        column: 18
+        row: 16
       textureKey: town-ground-lantern-v1
       tileAnchor: center
     - id: windknot-yard-13-5
       kind: decoration
       position:
-        column: 13
+        column: 12
         row: 5
       textureKey: town-notice-board-v1
       tileAnchor: center
@@ -1326,7 +1326,7 @@ city_layouts/windknot.yaml:
     - id: windknot-yard-11-13
       kind: decoration
       position:
-        column: 11
+        column: 7
         row: 13
       textureKey: town-handcart-v1
       tileAnchor: center
@@ -1375,7 +1375,7 @@ city_layouts/windknot.yaml:
     - id: windknot-yard-14-6
       kind: decoration
       position:
-        column: 14
+        column: 13
         row: 6
       textureKey: town-rope-crates-v1
       tileAnchor: center
@@ -1571,7 +1571,7 @@ city_layouts/windknot.yaml:
     - id: windknot-yard-14-2
       kind: decoration
       position:
-        column: 14
+        column: 12
         row: 2
       textureKey: town-stonewarm-dry-golden-grass-v1
       tileAnchor: center
@@ -1734,7 +1734,7 @@ city_layouts/windknot.yaml:
     - gggggggggggggggpppgggggggggggggg
     version: 2
   managementId: config.city-layouts.windknot
-  revision: 6
+  revision: 7
 map_names/windknot.yaml:
   data:
     en: Windknot
@@ -1744,7 +1744,7 @@ map_names/windknot.yaml:
 registrations:
 - managementId: config.city-layouts.windknot
   path: assets/maps/city_layouts/windknot.yaml
-  sha256: 25ab418d0463fec7958386262a9bfb22579be894058540dd0a287d792881272f
+  sha256: 2363e72bdd1e1e508766dd4aa57877f584c290cba5689095bed1e56f854adcb0
   source:
     operation: 가람편 흰마루와 바람매듭 연결
     path: assets/maps/city_layouts/windknot.yaml
