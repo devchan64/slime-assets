@@ -32,11 +32,26 @@ ARCHIVED_EFFECT_DIGEST = "f8c25710ae592de42ecc06b423444e36297ac1a3d23da604957b32
 IMMUTABLE_IMAGE_PATHS = (
     'assets/billboards/orchard-young-tree-variant-1-v3.png',
     'assets/characters/garam/animations/light-leather/idle/idle-v6.png',
-    'assets/sprites/monsters/standing-v1/down-left-v1/slime-idle-v2.png',
 )
 
 
+RETIRED_SLIME_PATH = 'assets/sprites/monsters/standing-v1/down-left-v1/slime-idle-v2.png'
+RETIRED_SLIME_VERSION = ('sprite.monster.slime.idle.archive.v2.image', 'v2')
+RETIRED_SLIME_HASH = 'e1f502d736925c3230bcc17c692753a1ed569f50ce17264df3d71d1906451aa9'
+
+
 class PreservedSourceTests(unittest.TestCase):
+    def test_retired_slime_keeps_only_archived_metadata(self):
+        actor = load_yaml((ASSET_REPOSITORY_ROOT / 'ledger/actors/monster-slime.yaml').read_bytes())
+        self.assertFalse((ASSET_REPOSITORY_ROOT / RETIRED_SLIME_PATH).exists())
+        self.assertNotIn(RETIRED_SLIME_VERSION, {(entry['managementId'], entry['version'])
+                                                 for entry in actor['registrations']})
+        images = {tuple(row[:2]): row for row in actor['image_versions']['rows']}
+        self.assertEqual(images[RETIRED_SLIME_VERSION][2:4], [RETIRED_SLIME_PATH, RETIRED_SLIME_HASH])
+        sheets = [row for row in actor['sprite_sheet_versions']['rows']
+                  if tuple(row[2:4]) == RETIRED_SLIME_VERSION]
+        self.assertEqual([row[5]['status'] for row in sheets], ['archived'])
+
     def test_archived_source_bytes(current_test_case):
         for archived_source_path, expected_source_digest in ARCHIVED_SOURCE_DIGESTS.items():
             with current_test_case.subTest(path=archived_source_path):
