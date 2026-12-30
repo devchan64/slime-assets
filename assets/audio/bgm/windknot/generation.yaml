@@ -1,0 +1,30 @@
+schema_version: 1
+map_id: windknot
+title: 천막 끝의 아침
+status: main
+source:
+  repository: slime-workflow
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-30_13-17-57-d552d804
+  attempt: 654fee77ecbb431b95a6e89b37a625a6
+  duration_seconds: 96.119
+  revision: r1
+settings:
+  seed: 5314
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: true
+  separate_mr: true
+termination_reason: audio_end_token
+tracks:
+  vocal:
+    file: windknot-vocal-main.mp3
+    management_id: audio.bgm.windknot.vocal.mp3
+    version: v1
+    sha256: 5e3db2a229f8b52fc28aa398dd9ce968c67fdceac625189cef01884661e3e451
+  instrumental:
+    file: windknot-instrumental-main.mp3
+    management_id: audio.bgm.windknot.instrumental.mp3
+    version: v1
+    sha256: f9513c98a8d4a80b20e060eca29e434d8829b1e1fb7048cae36baa992a3466d0
+duration_exception: 사용자 승인 · 원본 전체 길이 유지

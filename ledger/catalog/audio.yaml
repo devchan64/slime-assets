@@ -1690,6 +1690,51 @@ registrations:
     revision: r2
     title: 마른 어깨 위에서
   version: v1
+- managementId: audio.bgm.whiteridge-pass-battle.instrumental.mp3
+  path: assets/audio/bgm/whiteridge-pass-battle/whiteridge-pass-battle-instrumental-main.mp3
+  sha256: 0aa6310a792ae3f2dc86f5be612c869bc0ffd67764e2f51f8f5e3f4a4c488f53
+  source:
+    attempt: 6ddf360381144f8d88cbc446c8831367
+    duration_seconds: 109.053
+    filename: mr.mp3
+    generation_id: 2026-12-30_13-16-42-c185f5be
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 흰마루 고갯길 전투 r1 채택 · main
+    previous_mp3_sha256: 2b7358c8345c555c1b2c7b1c4caea21c0de8269e380105781723f1ec0458c20f
+    repository: slime-workflow
+    revision: r1
+    title: 능선을 딛는 발
+  version: v1
+- managementId: audio.bgm.whiteridge-pass.instrumental.mp3
+  path: assets/audio/bgm/whiteridge-pass/whiteridge-pass-instrumental-main.mp3
+  sha256: 8970af9842236bead9d94423d63c8b75e8596614dce6d1130a98252f0a8c268d
+  source:
+    attempt: d6afe64f86c442669c7dd48f4eb4de24
+    duration_seconds: 107.172
+    filename: mr.mp3
+    generation_id: 2026-12-30_13-16-42-30b08fce
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 흰마루 고갯길 r1 채택 · main
+    previous_mp3_sha256: f6f35d946972678b1d737ea6a61ef13a690b68cd58d8533da8dbf4497b09363d
+    repository: slime-workflow
+    revision: r1
+    title: 한 굽이 너머
+  version: v1
+- managementId: audio.bgm.whiteridge-pass.vocal.mp3
+  path: assets/audio/bgm/whiteridge-pass/whiteridge-pass-vocal-main.mp3
+  sha256: 51b358c664aaac3a0d9f8f6f46a9f86d110cccd87423cad0bd77d2d5cab2d7e8
+  source:
+    attempt: d6afe64f86c442669c7dd48f4eb4de24
+    duration_seconds: 107.172
+    filename: music.mp3
+    generation_id: 2026-12-30_13-16-42-30b08fce
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 흰마루 고갯길 r1 채택 · main
+    previous_mp3_sha256: 0d55969658fe3747973d882715ef99a4b672661698c121c9ac79e16f19a1e1fd
+    repository: slime-workflow
+    revision: r1
+    title: 한 굽이 너머
+  version: v1
 - managementId: audio.bgm.wind-hills-battle.instrumental.mp3
   path: assets/audio/bgm/wind-hills-battle/wind-hills-battle-instrumental-main.mp3
   sha256: 6dcdf390363fdd4ec5db0323de50bb0679887de7e82b246c218bf09749aa6cd6
@@ -1735,6 +1780,36 @@ registrations:
     revision: r6
     title: 바람 아래 쉼터
   version: v3
+- managementId: audio.bgm.windknot.instrumental.mp3
+  path: assets/audio/bgm/windknot/windknot-instrumental-main.mp3
+  sha256: f9513c98a8d4a80b20e060eca29e434d8829b1e1fb7048cae36baa992a3466d0
+  source:
+    attempt: 654fee77ecbb431b95a6e89b37a625a6
+    duration_seconds: 96.119
+    filename: mr.mp3
+    generation_id: 2026-12-30_13-17-57-d552d804
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 바람매듭 r1 채택 · main
+    previous_mp3_sha256: 76bfc082d338199ace8c7e5079cab0884293d0c5b64c5ea6159c89702740dcbd
+    repository: slime-workflow
+    revision: r1
+    title: 천막 끝의 아침
+  version: v1
+- managementId: audio.bgm.windknot.vocal.mp3
+  path: assets/audio/bgm/windknot/windknot-vocal-main.mp3
+  sha256: 5e3db2a229f8b52fc28aa398dd9ce968c67fdceac625189cef01884661e3e451
+  source:
+    attempt: 654fee77ecbb431b95a6e89b37a625a6
+    duration_seconds: 96.119
+    filename: music.mp3
+    generation_id: 2026-12-30_13-17-57-d552d804
+    model: MiniMaxAI/MiniMax-Music3
+    operation: 바람매듭 r1 채택 · main
+    previous_mp3_sha256: 7f2e8b0f189e858b96346b6b31dc8f517ed711c830fccefb385de8481d5804e5
+    repository: slime-workflow
+    revision: r1
+    title: 천막 끝의 아침
+  version: v1
 - managementId: audio.bgm.windrow-road-battle.instrumental.mp3
   path: assets/audio/bgm/windrow-road-battle/windrow-road-battle-instrumental-main.mp3
   sha256: ce0f7b1e743ef2a0b438b82698118b2a18a18aa7dfb6ef4a286df682fc0ec45c
@@ -1782,10 +1857,10 @@ registrations:
   version: v2
 - managementId: audio.map-bgm.catalog
   path: assets/audio/map-bgm.yaml
-  sha256: 1244a94cc9c3e758b89cd9cdab9a610d5abfcb7fe9a656c0e124d9836c87c07b
+  sha256: 34f05f1e3c517cd8903c1de666a96833cae402878ff2b4237f990ed614081282
   source:
-    operation: 돌비탈·광주릿길 전투 r4 BGM 신규 등록
-    previous_catalog_sha256: b4141db95bec123ba4b277b65346e31f1e234bb7c0e4aaef8337af45e5a0595e
+    operation: 흰마루 고갯길 기본·전투 및 바람매듭 도시 r1 BGM 신규 등록
+    previous_catalog_sha256: 1244a94cc9c3e758b89cd9cdab9a610d5abfcb7fe9a656c0e124d9836c87c07b
     repository: slime-assets
   version: v1
 - managementId: audio.map-bgm.catalog

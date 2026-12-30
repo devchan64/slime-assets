@@ -1,0 +1,29 @@
+schema_version: 1
+map_id: whiteridge-pass
+title: 한 굽이 너머
+status: main
+source:
+  repository: slime-workflow
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-30_13-16-42-30b08fce
+  attempt: d6afe64f86c442669c7dd48f4eb4de24
+  duration_seconds: 107.172
+  revision: r1
+settings:
+  seed: 5311
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: true
+  separate_mr: true
+termination_reason: audio_end_token
+tracks:
+  vocal:
+    file: whiteridge-pass-vocal-main.mp3
+    management_id: audio.bgm.whiteridge-pass.vocal.mp3
+    version: v1
+    sha256: 51b358c664aaac3a0d9f8f6f46a9f86d110cccd87423cad0bd77d2d5cab2d7e8
+  instrumental:
+    file: whiteridge-pass-instrumental-main.mp3
+    management_id: audio.bgm.whiteridge-pass.instrumental.mp3
+    version: v1
+    sha256: 8970af9842236bead9d94423d63c8b75e8596614dce6d1130a98252f0a8c268d
