@@ -8882,6 +8882,62 @@ rows:
           scope: 형태·색상·구성·화면상 방향. 정밀 알파 경계와 게임 접지 판정은 별도 검수.
           source_sha256: 6015061ac5b3d3e3505ed62a71f86b756b15d5c98d5b5249101dd00ea7128bf4
           status: 원본 이미지 육안 확인
+  - - town-potpass-bowls-main
+    - props
+    - 솥고개 · 그릇 반납대
+    - image.scenery.town-potpass-bowls-main
+    - v1
+    - 1
+    - false
+    - family: town-potpass-bowls-main
+      familyDefinition:
+        category: prop
+        features:
+        - 흰 사발과 붉은 수건, 아래칸의 광주리
+        name: 솥고개 · 그릇 반납대
+        review_category: props
+        uses:
+        - 시장 동쪽 공동 마당
+      mapReferences: []
+      metadataReferences: []
+      modeling:
+        avoid:
+        - 단차가 있는 점유 영역
+        - 출입구와 주동선
+        basis: 채택 이글아이뷰와 투명 PNG 검수본 대조
+        composition: 시장 동쪽 공동 마당의 평지에 놓고 통행로를 비운다.
+        purpose: 솥고개 · 그릇 반납대
+        recommended_uses:
+        - 시장 동쪽 공동 마당
+        visual_description: 흰 사발과 붉은 수건, 아래칸의 광주리
+  - - town-potpass-gallery-main
+    - props
+    - 솥고개 · 광주리 건조행랑
+    - image.scenery.town-potpass-gallery-main
+    - v1
+    - 1
+    - false
+    - family: town-potpass-gallery-main
+      familyDefinition:
+        category: prop
+        features:
+        - 채반 세 개와 짚단이 걸린 황토색 지붕의 행랑
+        name: 솥고개 · 광주리 건조행랑
+        review_category: props
+        uses:
+        - 서문에서 광주리 시장으로 이어지는 길 북쪽
+      mapReferences: []
+      metadataReferences: []
+      modeling:
+        avoid:
+        - 단차가 있는 점유 영역
+        - 출입구와 주동선
+        basis: 채택 이글아이뷰와 투명 PNG 검수본 대조
+        composition: 서문에서 광주리 시장으로 이어지는 길 북쪽의 평지에 놓고 통행로를 비운다.
+        purpose: 솥고개 · 광주리 건조행랑
+        recommended_uses:
+        - 서문에서 광주리 시장으로 이어지는 길 북쪽
+        visual_description: 채반 세 개와 짚단이 걸린 황토색 지붕의 행랑
   - - town-record-chest-v1
     - props
     - 기록 보관 상자
@@ -10676,6 +10732,34 @@ rows:
           scope: 형태·색상·구성·화면상 방향. 정밀 알파 경계와 게임 접지 판정은 별도 검수.
           source_sha256: 01b5b51cc114ece7fd00076cbc624a815befbdce9c097c05b6ed5365e8ad1768
           status: 원본 이미지 육안 확인
+  - - town-waterknot-linen-main
+    - props
+    - 물매듭 · 천 건조대
+    - image.scenery.town-waterknot-linen-main
+    - v1
+    - 1
+    - false
+    - family: town-waterknot-linen-main
+      familyDefinition:
+        category: prop
+        features:
+        - 청록과 흰 천 두 장을 널어 둔 목제 건조대
+        name: 물매듭 · 천 건조대
+        review_category: props
+        uses:
+        - 장터 동쪽 수변 작업장
+      mapReferences: []
+      metadataReferences: []
+      modeling:
+        avoid:
+        - 단차가 있는 점유 영역
+        - 출입구와 주동선
+        basis: 채택 이글아이뷰와 투명 PNG 검수본 대조
+        composition: 장터 동쪽 수변 작업장의 평지에 놓고 통행로를 비운다.
+        purpose: 물매듭 · 천 건조대
+        recommended_uses:
+        - 장터 동쪽 수변 작업장
+        visual_description: 청록과 흰 천 두 장을 널어 둔 목제 건조대
   - - town-wood-bench-v1
     - props
     - 목재 벤치
@@ -13541,6 +13625,18 @@ registrations:
     repository: codex-imagegen
   version: v1
 - image: dimensions
+  managementId: image.scenery.town-potpass-bowls-main
+  source:
+    operation: MiniMax 2026-12-30_08-48-16-d4b0acb3 · 솥고개 · 그릇 반납대 main
+    repository: slime-workflow
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-potpass-gallery-main
+  source:
+    operation: MiniMax 2026-12-30_08-48-15-81cd7fd2 · 솥고개 · 광주리 건조행랑 main
+    repository: slime-workflow
+  version: v1
+- image: dimensions
   managementId: image.scenery.town-record-chest-v1
   name: 기록 보관 상자
   source:
@@ -13992,6 +14088,12 @@ registrations:
     repository: codex-imagegen
   version: v1
   width: 110
+- image: dimensions
+  managementId: image.scenery.town-waterknot-linen-main
+  source:
+    operation: MiniMax 2026-12-30_08-48-15-8528bff3 · 물매듭 · 천 건조대 main
+    repository: slime-workflow
+  version: v1
 - image: dimensions
   managementId: image.scenery.town-wood-bench-v1
   name: 목재 벤치

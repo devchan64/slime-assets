@@ -718,6 +718,30 @@ families:
     features:
     - 창 다섯 자루를 거치대 안에 세워 도장 입구를 비운다.
     review_category: props
+  town-waterknot-linen-main:
+    name: 물매듭 · 천 건조대
+    uses:
+    - 장터 동쪽 수변 작업장
+    category: prop
+    features:
+    - 청록과 흰 천 두 장을 널어 둔 목제 건조대
+    review_category: props
+  town-potpass-gallery-main:
+    name: 솥고개 · 광주리 건조행랑
+    uses:
+    - 서문에서 광주리 시장으로 이어지는 길 북쪽
+    category: prop
+    features:
+    - 채반 세 개와 짚단이 걸린 황토색 지붕의 행랑
+    review_category: props
+  town-potpass-bowls-main:
+    name: 솥고개 · 그릇 반납대
+    uses:
+    - 시장 동쪽 공동 마당
+    category: prop
+    features:
+    - 흰 사발과 붉은 수건, 아래칸의 광주리
+    review_category: props
 billboards:
 - texture_key: brine-bank-carrying-buckets-v1
   family: brine-bank-carrying-buckets-v1
@@ -922,6 +946,8 @@ billboards:
     management_id: image.scenery.field-dry-wall-v1
     version: v1
   map_references:
+  - path: assets/maps/city_layouts/potpass.yaml
+    texture_key_occurrences: 14
   - path: assets/maps/field_tiles/first-hearth.yaml
     texture_key_occurrences: 4
   - path: assets/maps/field_tiles/upper-valley.yaml
@@ -2974,6 +3000,8 @@ billboards:
     texture_key_occurrences: 1
   - path: assets/maps/city_layouts/iseulon.yaml
     texture_key_occurrences: 8
+  - path: assets/maps/city_layouts/potpass.yaml
+    texture_key_occurrences: 2
   - path: assets/maps/city_layouts/reedhaven.yaml
     texture_key_occurrences: 2
   - path: assets/maps/field_tiles/brine-bank.yaml
@@ -3197,9 +3225,15 @@ billboards:
     texture_key_occurrences: 1
   - path: assets/maps/terrain/battlefields/granary-flats-field-5.yaml
     texture_key_occurrences: 1
+  - path: assets/maps/terrain/battlefields/granary-flats-field-8.yaml
+    texture_key_occurrences: 2
   - path: assets/maps/terrain/battlefields/windrow-road-field-1.yaml
     texture_key_occurrences: 1
+  - path: assets/maps/terrain/battlefields/windrow-road-field-2.yaml
+    texture_key_occurrences: 1
   - path: assets/maps/terrain/battlefields/windrow-road-field-3.yaml
+    texture_key_occurrences: 1
+  - path: assets/maps/terrain/battlefields/windrow-road-field-4.yaml
     texture_key_occurrences: 1
   source_file:
     path: assets/billboards/town-grain-sacks-v1.png
@@ -3463,6 +3497,8 @@ billboards:
   map_references:
   - path: assets/maps/city_layouts/iseulon.yaml
     texture_key_occurrences: 4
+  - path: assets/maps/city_layouts/potpass.yaml
+    texture_key_occurrences: 2
   - path: assets/maps/city_layouts/stonewarm.yaml
     texture_key_occurrences: 2
   source_file:
@@ -3537,6 +3573,8 @@ billboards:
     texture_key_occurrences: 1
   - path: assets/maps/city_layouts/stonewarm.yaml
     texture_key_occurrences: 1
+  - path: assets/maps/city_layouts/waterknot.yaml
+    texture_key_occurrences: 1
   - path: assets/maps/field_tiles/brine-bank.yaml
     texture_key_occurrences: 1
   - path: assets/maps/field_tiles/cinder-path.yaml
@@ -3544,6 +3582,12 @@ billboards:
   - path: assets/maps/field_tiles/mill-ridge.yaml
     texture_key_occurrences: 1
   - path: assets/maps/field_tiles/windrow-road.yaml
+    texture_key_occurrences: 1
+  - path: assets/maps/terrain/battlefields/windrow-road-field-2.yaml
+    texture_key_occurrences: 1
+  - path: assets/maps/terrain/battlefields/windrow-road-field-3.yaml
+    texture_key_occurrences: 1
+  - path: assets/maps/terrain/battlefields/windrow-road-field-4.yaml
     texture_key_occurrences: 1
   source_file:
     path: assets/billboards/town-handcart-v1.png
@@ -3874,6 +3918,8 @@ billboards:
     texture_key_occurrences: 8
   - path: assets/maps/city_layouts/reedhaven.yaml
     texture_key_occurrences: 3
+  - path: assets/maps/city_layouts/waterknot.yaml
+    texture_key_occurrences: 7
   - path: assets/maps/field_tiles/clover-bank.yaml
     texture_key_occurrences: 5
   source_file:
@@ -4130,6 +4176,124 @@ billboards:
     size_variant: 기본 변형
     occupied_tile_count: 1
     movement: 통행 가능
+- texture_key: town-potpass-bowls-main
+  family: town-potpass-bowls-main
+  asset_ref:
+    management_id: image.scenery.town-potpass-bowls-main
+    version: v1
+  map_references:
+  - path: assets/maps/city_layouts/potpass.yaml
+    texture_key_occurrences: 1
+  source_file:
+    path: assets/billboards/town-potpass-bowls-main.png
+    width: 256
+    height: 256
+    sha256: 23405c887269ff4dd7df085b40c645f89d7684ed10aa3ff62ebb887882ee8bfd
+  modeling:
+    avoid:
+    - 단차가 있는 점유 영역
+    - 출입구와 주동선
+    basis: 채택 이글아이뷰와 투명 PNG 검수본 대조
+    purpose: 솥고개 · 그릇 반납대
+    composition: 시장 동쪽 공동 마당의 평지에 놓고 통행로를 비운다.
+    recommended_uses:
+    - 시장 동쪽 공동 마당
+    visual_description: 흰 사발과 붉은 수건, 아래칸의 광주리
+    shadow:
+      runtime_profile: billboard-contact-gradient-v4
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
+      contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
+      baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
+        확정한다.
+      placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
+        않게 검수한다.
+      guidance_only: true
+  metadata_references: []
+  placement:
+    status: 공용 속성 등록됨
+    anchor_semantics: 이미지 사각형 아랫변 중앙의 타일 좌표. (.5,.5)는 중앙. 투명 여백 포함.
+    vertical_classification: bottom
+    source: assets/maps/sprite-display-properties.yaml#data.town-potpass-bowls-main
+    anchorX: -0.02
+    anchorY: 1.07
+    groundFootprintColumns: 2
+    groundFootprintRows: 1
+    displayHeight: 308.0
+    billboardBlocksMovement: false
+    billboardAnchorMode: tile-intersection
+    shadowOffsetColumn: 0.0
+    shadowOffsetRow: 0.0
+    shadowScaleX: 1.0
+    shadowScaleY: 1.0
+    shadowCoordinateVersion: 2
+    shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
+    outdoorDisplayHeight: 154.0
+    size_variant: 기본 변형
+    occupied_tile_count: 2
+    movement: 통행 가능
+- texture_key: town-potpass-gallery-main
+  family: town-potpass-gallery-main
+  asset_ref:
+    management_id: image.scenery.town-potpass-gallery-main
+    version: v1
+  map_references:
+  - path: assets/maps/city_layouts/potpass.yaml
+    texture_key_occurrences: 1
+  source_file:
+    path: assets/billboards/town-potpass-gallery-main.png
+    width: 256
+    height: 256
+    sha256: 5a699d27cf4fe22f55e971fd462c831ccb0c3b608be191417c0871d23d950522
+  modeling:
+    avoid:
+    - 단차가 있는 점유 영역
+    - 출입구와 주동선
+    basis: 채택 이글아이뷰와 투명 PNG 검수본 대조
+    purpose: 솥고개 · 광주리 건조행랑
+    composition: 서문에서 광주리 시장으로 이어지는 길 북쪽의 평지에 놓고 통행로를 비운다.
+    recommended_uses:
+    - 서문에서 광주리 시장으로 이어지는 길 북쪽
+    visual_description: 채반 세 개와 짚단이 걸린 황토색 지붕의 행랑
+    shadow:
+      runtime_profile: billboard-contact-gradient-v4
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
+      contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
+      baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
+        확정한다.
+      placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
+        않게 검수한다.
+      guidance_only: true
+  metadata_references: []
+  placement:
+    status: 공용 속성 등록됨
+    anchor_semantics: 이미지 사각형 아랫변 중앙의 타일 좌표. (.5,.5)는 중앙. 투명 여백 포함.
+    vertical_classification: bottom
+    source: assets/maps/sprite-display-properties.yaml#data.town-potpass-gallery-main
+    anchorX: -0.25
+    anchorY: 0.68
+    groundFootprintColumns: 3
+    groundFootprintRows: 1
+    displayHeight: 432.0
+    billboardBlocksMovement: false
+    billboardAnchorMode: tile-intersection
+    shadowOffsetColumn: 0.0
+    shadowOffsetRow: 0.0
+    shadowScaleX: 1.0
+    shadowScaleY: 1.0
+    shadowCoordinateVersion: 2
+    shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
+    outdoorDisplayHeight: 216.0
+    size_variant: 기본 변형
+    occupied_tile_count: 3
+    movement: 통행 가능
 - texture_key: town-record-chest-v1
   family: town-record-chest
   asset_ref:
@@ -4208,6 +4372,8 @@ billboards:
     version: v1
   map_references:
   - path: assets/maps/city_layouts/reedhaven.yaml
+    texture_key_occurrences: 2
+  - path: assets/maps/city_layouts/waterknot.yaml
     texture_key_occurrences: 2
   - path: assets/maps/field_tiles/mist-lake.yaml
     texture_key_occurrences: 1
@@ -4515,6 +4681,8 @@ billboards:
   map_references:
   - path: assets/maps/city_layouts/saltford.yaml
     texture_key_occurrences: 1
+  - path: assets/maps/city_layouts/waterknot.yaml
+    texture_key_occurrences: 1
   - path: assets/maps/field_tiles/brine-bank.yaml
     texture_key_occurrences: 1
   - path: assets/maps/field_tiles/broken-quarry.yaml
@@ -4592,8 +4760,12 @@ billboards:
     management_id: image.scenery.town-salt-barrels-v1
     version: v1
   map_references:
+  - path: assets/maps/city_layouts/potpass.yaml
+    texture_key_occurrences: 1
   - path: assets/maps/city_layouts/saltford.yaml
     texture_key_occurrences: 1
+  - path: assets/maps/city_layouts/waterknot.yaml
+    texture_key_occurrences: 2
   - path: assets/maps/field_tiles/brine-bank.yaml
     texture_key_occurrences: 1
   - path: assets/maps/terrain/battlefields/brine-bank-field-2.yaml
@@ -4729,6 +4901,8 @@ billboards:
     version: v1
   map_references:
   - path: assets/maps/city_layouts/saltford.yaml
+    texture_key_occurrences: 1
+  - path: assets/maps/city_layouts/waterknot.yaml
     texture_key_occurrences: 1
   source_file:
     path: assets/billboards/town-saltford-grand-balance-v1.png
@@ -5097,6 +5271,8 @@ billboards:
   map_references:
   - path: assets/maps/city_layouts/grainstead.yaml
     texture_key_occurrences: 1
+  - path: assets/maps/city_layouts/potpass.yaml
+    texture_key_occurrences: 1
   - path: assets/maps/field_tiles/granary-flats.yaml
     texture_key_occurrences: 9
   - path: assets/maps/terrain/battlefields/granary-flats-field-1.yaml
@@ -5232,6 +5408,65 @@ billboards:
     size_variant: 기본 변형
     occupied_tile_count: 1
     movement: 통행 가능
+- texture_key: town-waterknot-linen-main
+  family: town-waterknot-linen-main
+  asset_ref:
+    management_id: image.scenery.town-waterknot-linen-main
+    version: v1
+  map_references:
+  - path: assets/maps/city_layouts/waterknot.yaml
+    texture_key_occurrences: 1
+  source_file:
+    path: assets/billboards/town-waterknot-linen-main.png
+    width: 256
+    height: 256
+    sha256: 1ebda4d46eed1fb76ee766ecb9d04e608a94c3053787f7b460f84a4de3a87a46
+  modeling:
+    avoid:
+    - 단차가 있는 점유 영역
+    - 출입구와 주동선
+    basis: 채택 이글아이뷰와 투명 PNG 검수본 대조
+    purpose: 물매듭 · 천 건조대
+    composition: 장터 동쪽 수변 작업장의 평지에 놓고 통행로를 비운다.
+    recommended_uses:
+    - 장터 동쪽 수변 작업장
+    visual_description: 청록과 흰 천 두 장을 널어 둔 목제 건조대
+    shadow:
+      runtime_profile: billboard-contact-gradient-v4
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
+      contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
+      baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
+        확정한다.
+      placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
+        않게 검수한다.
+      guidance_only: true
+  metadata_references: []
+  placement:
+    status: 공용 속성 등록됨
+    anchor_semantics: 이미지 사각형 아랫변 중앙의 타일 좌표. (.5,.5)는 중앙. 투명 여백 포함.
+    vertical_classification: bottom
+    source: assets/maps/sprite-display-properties.yaml#data.town-waterknot-linen-main
+    anchorX: 0.0
+    anchorY: 0.87
+    groundFootprintColumns: 2
+    groundFootprintRows: 1
+    displayHeight: 296.0
+    billboardBlocksMovement: false
+    billboardAnchorMode: tile-intersection
+    shadowOffsetColumn: 0.0
+    shadowOffsetRow: 0.0
+    shadowScaleX: 1.0
+    shadowScaleY: 1.0
+    shadowCoordinateVersion: 2
+    shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
+    outdoorDisplayHeight: 148.0
+    size_variant: 기본 변형
+    occupied_tile_count: 2
+    movement: 통행 가능
 - texture_key: town-wood-bench-v1
   family: town-wood-bench
   asset_ref:
@@ -5240,6 +5475,8 @@ billboards:
   map_references:
   - path: assets/maps/city_layouts/iseulon.yaml
     texture_key_occurrences: 16
+  - path: assets/maps/city_layouts/potpass.yaml
+    texture_key_occurrences: 3
   - path: assets/maps/city_layouts/reedhaven.yaml
     texture_key_occurrences: 3
   - path: assets/maps/city_layouts/saltford.yaml
