@@ -10608,6 +10608,34 @@ rows:
           scope: 형태·색상·구성·화면상 방향. 정밀 알파 경계와 게임 접지 판정은 별도 검수.
           source_sha256: a0328a3275064bcaa37c47294732ac9aea3db5108701ee7713874b224b555674
           status: 원본 이미지 육안 확인
+  - - town-stonewarm-shelf-main
+    - props
+    - 돌온재 · 낮고 넓은 층상 암반
+    - image.scenery.town-stonewarm-shelf-main
+    - v1
+    - 1
+    - false
+    - family: town-stonewarm-shelf-main
+      familyDefinition:
+        category: prop
+        features:
+        - 회갈색 석회암 층과 이끼, 작은 구릿빛 관목
+        name: 돌온재 · 낮고 넓은 층상 암반
+        review_category: props
+        uses:
+        - 북쪽 주택 뒤 암봉 사이
+      mapReferences: []
+      metadataReferences: []
+      modeling:
+        avoid:
+        - 단차가 있는 점유 영역
+        - 출입구와 주동선
+        basis: 채택 이글아이뷰와 투명 PNG 검수본 대조
+        composition: 북쪽 주택 뒤 암봉 사이의 평지에 놓고 통행로를 비운다.
+        purpose: 돌온재 · 낮고 넓은 층상 암반
+        recommended_uses:
+        - 북쪽 주택 뒤 암봉 사이
+        visual_description: 회갈색 석회암 층과 이끼, 작은 구릿빛 관목
   - - town-stonewarm-silver-sage-shrub-v1
     - vegetation
     - 은빛 세이지
@@ -14199,6 +14227,12 @@ registrations:
     artifact: exec-578b65b3-0297-4929-996e-913180afa86a.png
     operation: 마을 식생·관목 투명 스프라이트 생성
     repository: codex-imagegen
+  version: v1
+- image: dimensions
+  managementId: image.scenery.town-stonewarm-shelf-main
+  source:
+    operation: MiniMax 2026-12-30_16-40-13-ddb677db · 돌온재 · 낮고 넓은 층상 암반 main
+    repository: slime-workflow
   version: v1
 - image: dimensions
   managementId: image.scenery.town-stonewarm-silver-sage-shrub-v1

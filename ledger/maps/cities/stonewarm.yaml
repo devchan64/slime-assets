@@ -1956,27 +1956,6 @@ city_layouts/stonewarm.yaml:
         row: 26
       textureKey: town-stonewarm-crag-main
       tileAnchor: center
-    - id: stonewarm-ridge-6-0
-      kind: decoration
-      position:
-        column: 6
-        row: 0
-      textureKey: town-stonewarm-crag-main
-      tileAnchor: center
-    - id: stonewarm-ridge-12-0
-      kind: decoration
-      position:
-        column: 12
-        row: 0
-      textureKey: town-stonewarm-crag-main
-      tileAnchor: center
-    - id: stonewarm-ridge-22-0
-      kind: decoration
-      position:
-        column: 22
-        row: 0
-      textureKey: town-stonewarm-crag-main
-      tileAnchor: center
     - id: stonewarm-ridge-29-0
       kind: decoration
       position:
@@ -2047,6 +2026,27 @@ city_layouts/stonewarm.yaml:
         row: 10
       textureKey: quarry-fallen-limestone-v1
       tileAnchor: center
+    - id: stonewarm-shelf-6-0
+      kind: decoration
+      position:
+        column: 6
+        row: 0
+      textureKey: town-stonewarm-shelf-main
+      tileAnchor: center
+    - id: stonewarm-shelf-12-0
+      kind: decoration
+      position:
+        column: 12
+        row: 0
+      textureKey: town-stonewarm-shelf-main
+      tileAnchor: center
+    - id: stonewarm-shelf-21-0
+      kind: decoration
+      position:
+        column: 21
+        row: 0
+      textureKey: town-stonewarm-shelf-main
+      tileAnchor: center
     rows: 32
     safeTown: true
     startPoint:
@@ -2085,9 +2085,9 @@ city_layouts/stonewarm.yaml:
     - ssssssssssssssssspppppppsppsssss
     - ssssssssssssssssssssspssssssssss
     - ssssssssssssssssssppppppssssssss
-    version: 33
+    version: 34
   managementId: config.city-layouts.stonewarm
-  revision: 25
+  revision: 26
 map_names/stonewarm.yaml:
   data:
     en: Stonewarm
@@ -2097,7 +2097,7 @@ map_names/stonewarm.yaml:
 registrations:
 - managementId: config.city-layouts.stonewarm
   path: assets/maps/city_layouts/stonewarm.yaml
-  sha256: cf05bddf3a88336e8bfcb1ba0bf877e47774fb35e6b6608886013804be7f1796
+  sha256: 079c2705dca651d7f986fef741fc973ab334db116d9248638ea4b0f67d79985c
   source:
     operation: 맵 배치·통행 원본 이전
     path: config/city_layouts/stonewarm.yaml
