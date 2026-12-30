@@ -1425,7 +1425,7 @@ city_layouts/jaeul.yaml:
       kind: decoration
       position:
         column: 21
-        row: 4
+        row: 3
       textureKey: town-stonewarm-sturdy-juniper-shrub-v1
       tileAnchor: center
     - id: jaeul-yard-30-15
@@ -1487,8 +1487,8 @@ city_layouts/jaeul.yaml:
     - id: jaeul-yard-11-3
       kind: decoration
       position:
-        column: 11
-        row: 3
+        column: 9
+        row: 4
       textureKey: town-stonewarm-silver-sage-shrub-v1
       tileAnchor: center
     - id: jaeul-yard-19-5
@@ -1571,8 +1571,8 @@ city_layouts/jaeul.yaml:
     - id: jaeul-yard-6-13
       kind: decoration
       position:
-        column: 6
-        row: 13
+        column: 4
+        row: 14
       textureKey: town-stonewarm-dry-golden-grass-v1
       tileAnchor: center
     - id: jaeul-yard-6-27
@@ -1613,9 +1613,72 @@ city_layouts/jaeul.yaml:
     - id: jaeul-yard-21-16
       kind: decoration
       position:
-        column: 21
-        row: 16
+        column: 20
+        row: 17
       textureKey: town-stonewarm-dry-golden-grass-v1
+      tileAnchor: center
+    - id: jaeul-border-limestone-5-28
+      kind: decoration
+      position:
+        column: 6
+        row: 29
+      textureKey: stonewarm-limestone-outcrop-v1
+      tileAnchor: center
+    - id: jaeul-border-limestone-24-29
+      kind: decoration
+      position:
+        column: 23
+        row: 29
+      textureKey: stonewarm-limestone-outcrop-v1
+      tileAnchor: center
+    - id: jaeul-border-limestone-29-7
+      kind: decoration
+      position:
+        column: 29
+        row: 6
+      textureKey: stonewarm-limestone-outcrop-v1
+      tileAnchor: center
+    - id: jaeul-border-silver-sage-6-28
+      kind: decoration
+      position:
+        column: 6
+        row: 28
+      textureKey: town-stonewarm-silver-sage-shrub-v1
+      tileAnchor: center
+    - id: jaeul-border-silver-sage-24-28
+      kind: decoration
+      position:
+        column: 25
+        row: 27
+      textureKey: town-stonewarm-silver-sage-shrub-v1
+      tileAnchor: center
+    - id: jaeul-border-silver-sage-29-8
+      kind: decoration
+      position:
+        column: 29
+        row: 8
+      textureKey: town-stonewarm-silver-sage-shrub-v1
+      tileAnchor: center
+    - id: jaeul-border-juniper-7-28
+      kind: decoration
+      position:
+        column: 7
+        row: 26
+      textureKey: town-stonewarm-sturdy-juniper-shrub-v1
+      tileAnchor: center
+    - id: jaeul-border-juniper-25-28
+      kind: decoration
+      position:
+        column: 26
+        row: 29
+      textureKey: town-stonewarm-sturdy-juniper-shrub-v1
+      tileAnchor: center
+    - id: jaeul-border-juniper-28-8
+      kind: decoration
+      position:
+        column: 26
+        row: 8
+      textureKey: town-stonewarm-sturdy-juniper-shrub-v1
       tileAnchor: center
     rows: 32
     safeTown: true
@@ -1655,9 +1718,9 @@ city_layouts/jaeul.yaml:
     - gggggggggggggggpppgggggggggggggg
     - gggggggggggggggpppgggggggggggggg
     - gggggggggggggggpppgggggggggggggg
-    version: 1
+    version: 2
   managementId: config.city-layouts.jaeul
-  revision: 5
+  revision: 6
 map_names/jaeul.yaml:
   data:
     en: Jaeul
@@ -1667,7 +1730,7 @@ map_names/jaeul.yaml:
 registrations:
 - managementId: config.city-layouts.jaeul
   path: assets/maps/city_layouts/jaeul.yaml
-  sha256: 1b5542f0ecadb3de5e52eeac160bf38445bd2575022ef5add6132d98aee517d0
+  sha256: 8e79e7f4ce16cbe8de64516f9b36f57b7f88c9782f1e9dd94eec5b0255e7ae9c
   source:
     operation: 가람편 재울과 옛 중계로 연결
     path: assets/maps/city_layouts/jaeul.yaml
