@@ -670,6 +670,54 @@ families:
     features:
     - 기둥 사이에 매단 골짜기 그물
     review_category: props
+  field-feinn-court-dye-stand-main:
+    name: 페인편 · 염색집 · 물들인 천 건조대
+    uses:
+    - 페인편 · 염색집 · 물들인 천 건조대 · 01.08
+    category: prop
+    features:
+    - 세 폭의 천을 계단참 북쪽에 걸어 이동로와 분리한다.
+    review_category: props
+  field-feinn-court-knot-stand-main:
+    name: 페인편 · 둘째 결승 · 중립 매듭 세 개
+    uses:
+    - 페인편 · 둘째 결승 · 중립 매듭 세 개 · 02.05
+    category: prop
+    features:
+    - 회상 시작 시점의 세 매듭을 가운데에 모았다. 득점 후와 현재 시점에는 이 상태를 쓰지 않는다.
+    review_category: props
+  field-feinn-court-oil-lamp-main:
+    name: 페인편 · 도장 · 고리 손잡이 등잔
+    uses:
+    - 페인편 · 도장 · 고리 손잡이 등잔 · 01.01
+    category: prop
+    features:
+    - 한 등잔을 세 번 놓는다. 그림자는 어느 불이 정답인지 알려 주므로 그리지 않았다.
+    review_category: props
+  field-feinn-court-record-desk-main:
+    name: 페인편 · 기록대 · 두 장의 종이
+    uses:
+    - 페인편 · 기록대 · 두 장의 종이 · 02.12
+    category: prop
+    features:
+    - 심판이 본 일과 페인이 말할 일을 나눠 쓰도록 같은 크기의 빈 종이 두 장을 놓았다.
+    review_category: props
+  field-feinn-court-shoe-shelf-main:
+    name: 페인편 · 대관 마루 · 나무 신발장
+    uses:
+    - 페인편 · 대관 마루 · 나무 신발장 · 02.08
+    category: prop
+    features:
+    - 대관 마루 서쪽 여섯 칸 신발장. 한 켤레만 남기고 신코를 재는 끈은 장면에서 공개한다.
+    review_category: props
+  field-feinn-court-spear-rack-main:
+    name: 페인편 · 도장 · 수련창 거치대
+    uses:
+    - 페인편 · 도장 · 수련창 거치대 · 01.01
+    category: prop
+    features:
+    - 창 다섯 자루를 거치대 안에 세워 도장 입구를 비운다.
+    review_category: props
 billboards:
 - texture_key: brine-bank-carrying-buckets-v1
   family: brine-bank-carrying-buckets-v1
@@ -927,6 +975,342 @@ billboards:
     outdoorDisplayHeight: 150.0
     size_variant: 기본 변형
     occupied_tile_count: 3
+    movement: 통행 가능
+- texture_key: field-feinn-court-dye-stand-main
+  family: field-feinn-court-dye-stand-main
+  asset_ref:
+    management_id: image.scenery.field-feinn-court-dye-stand-main
+    version: v1
+  map_references: []
+  source_file:
+    path: assets/billboards/versions/314f3e2d7b44d2a6cfbbf3f3d87bdf5a45f9177ad1a1688834726b3d44721d8f.png
+    width: 256
+    height: 256
+    sha256: 314f3e2d7b44d2a6cfbbf3f3d87bdf5a45f9177ad1a1688834726b3d44721d8f
+  modeling:
+    avoid:
+    - 장면 도착 칸
+    - 기존 소품과 겹치는 배치
+    basis: 채택 PNG와 밝고 어두운 바탕의 축소 검수본 대조
+    purpose: 페인편 · 염색집 · 물들인 천 건조대
+    composition: 세 폭의 천을 계단참 북쪽에 걸어 이동로와 분리한다.
+    recommended_uses:
+    - 페인편 · 염색집 · 물들인 천 건조대 · 01.08
+    visual_description: 염색집 · 물들인 천 건조대
+    shadow:
+      runtime_profile: billboard-contact-gradient-v4
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
+      contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
+      baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
+        확정한다.
+      placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
+        않게 검수한다.
+      guidance_only: true
+  placement:
+    status: 공용 속성 등록됨
+    anchor_semantics: 이미지 사각형 아랫변 중앙의 타일 좌표. (.5,.5)는 중앙. 투명 여백 포함.
+    vertical_classification: top
+    source: assets/maps/sprite-display-properties.yaml#data.field-feinn-court-dye-stand-main
+    anchorX: 0.0
+    anchorY: 0.37
+    groundFootprintColumns: 2
+    groundFootprintRows: 1
+    displayHeight: 280.0
+    billboardBlocksMovement: false
+    billboardAnchorMode: tile-intersection
+    shadowOffsetColumn: 0.0
+    shadowOffsetRow: 0.0
+    shadowScaleX: 0.8
+    shadowScaleY: 0.6
+    shadowCoordinateVersion: 2
+    shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
+    outdoorDisplayHeight: 140.0
+    size_variant: 기본 변형
+    occupied_tile_count: 2
+    movement: 통행 가능
+- texture_key: field-feinn-court-knot-stand-main
+  family: field-feinn-court-knot-stand-main
+  asset_ref:
+    management_id: image.scenery.field-feinn-court-knot-stand-main
+    version: v1
+  map_references: []
+  source_file:
+    path: assets/billboards/versions/e1fd197bc2d2c24f9cf2f12bb52698193b729e04b8b15674d2dad58f0abc598f.png
+    width: 256
+    height: 256
+    sha256: e1fd197bc2d2c24f9cf2f12bb52698193b729e04b8b15674d2dad58f0abc598f
+  modeling:
+    avoid:
+    - 장면 도착 칸
+    - 기존 소품과 겹치는 배치
+    basis: 채택 PNG와 밝고 어두운 바탕의 축소 검수본 대조
+    purpose: 페인편 · 둘째 결승 · 중립 매듭 세 개
+    composition: 회상 시작 시점의 세 매듭을 가운데에 모았다. 득점 후와 현재 시점에는 이 상태를 쓰지 않는다.
+    recommended_uses:
+    - 페인편 · 둘째 결승 · 중립 매듭 세 개 · 02.05
+    visual_description: 둘째 결승 · 중립 매듭 세 개
+    shadow:
+      runtime_profile: billboard-contact-gradient-v4
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
+      contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
+      baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
+        확정한다.
+      placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
+        않게 검수한다.
+      guidance_only: true
+  placement:
+    status: 공용 속성 등록됨
+    anchor_semantics: 이미지 사각형 아랫변 중앙의 타일 좌표. (.5,.5)는 중앙. 투명 여백 포함.
+    vertical_classification: top
+    source: assets/maps/sprite-display-properties.yaml#data.field-feinn-court-knot-stand-main
+    anchorX: 0.0
+    anchorY: 0.28
+    groundFootprintColumns: 2
+    groundFootprintRows: 1
+    displayHeight: 276.0
+    billboardBlocksMovement: false
+    billboardAnchorMode: tile-intersection
+    shadowOffsetColumn: 0.0
+    shadowOffsetRow: 0.0
+    shadowScaleX: 0.8
+    shadowScaleY: 0.6
+    shadowCoordinateVersion: 2
+    shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
+    outdoorDisplayHeight: 138.0
+    size_variant: 기본 변형
+    occupied_tile_count: 2
+    movement: 통행 가능
+- texture_key: field-feinn-court-oil-lamp-main
+  family: field-feinn-court-oil-lamp-main
+  asset_ref:
+    management_id: image.scenery.field-feinn-court-oil-lamp-main
+    version: v1
+  map_references: []
+  source_file:
+    path: assets/billboards/versions/ce54e61d578e81f717141091bc545840caa2116557c57cfc2bcd919519ec89e9.png
+    width: 256
+    height: 256
+    sha256: ce54e61d578e81f717141091bc545840caa2116557c57cfc2bcd919519ec89e9
+  modeling:
+    avoid:
+    - 장면 도착 칸
+    - 기존 소품과 겹치는 배치
+    basis: 채택 PNG와 밝고 어두운 바탕의 축소 검수본 대조
+    purpose: 페인편 · 도장 · 고리 손잡이 등잔
+    composition: 한 등잔을 세 번 놓는다. 그림자는 어느 불이 정답인지 알려 주므로 그리지 않았다.
+    recommended_uses:
+    - 페인편 · 도장 · 고리 손잡이 등잔 · 01.01
+    visual_description: 도장 · 고리 손잡이 등잔
+    shadow:
+      runtime_profile: billboard-contact-gradient-v4
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
+      contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
+      baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
+        확정한다.
+      placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
+        않게 검수한다.
+      guidance_only: true
+  placement:
+    status: 공용 속성 등록됨
+    anchor_semantics: 이미지 사각형 아랫변 중앙의 타일 좌표. (.5,.5)는 중앙. 투명 여백 포함.
+    vertical_classification: top
+    source: assets/maps/sprite-display-properties.yaml#data.field-feinn-court-oil-lamp-main
+    anchorX: 0.02
+    anchorY: -0.08
+    groundFootprintColumns: 1
+    groundFootprintRows: 1
+    displayHeight: 130.0
+    billboardBlocksMovement: false
+    billboardAnchorMode: tile-intersection
+    shadowOffsetColumn: 0.0
+    shadowOffsetRow: 0.0
+    shadowScaleX: 0.8
+    shadowScaleY: 0.6
+    shadowCoordinateVersion: 2
+    shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
+    outdoorDisplayHeight: 65.0
+    size_variant: 기본 변형
+    occupied_tile_count: 1
+    movement: 통행 가능
+- texture_key: field-feinn-court-record-desk-main
+  family: field-feinn-court-record-desk-main
+  asset_ref:
+    management_id: image.scenery.field-feinn-court-record-desk-main
+    version: v1
+  map_references: []
+  source_file:
+    path: assets/billboards/versions/b91a4a9b179ca6d1e405e560e3ce86f8f0de98ad3a3981c0a317f4b50bfa07f3.png
+    width: 256
+    height: 256
+    sha256: b91a4a9b179ca6d1e405e560e3ce86f8f0de98ad3a3981c0a317f4b50bfa07f3
+  modeling:
+    avoid:
+    - 장면 도착 칸
+    - 기존 소품과 겹치는 배치
+    basis: 채택 PNG와 밝고 어두운 바탕의 축소 검수본 대조
+    purpose: 페인편 · 기록대 · 두 장의 종이
+    composition: 심판이 본 일과 페인이 말할 일을 나눠 쓰도록 같은 크기의 빈 종이 두 장을 놓았다.
+    recommended_uses:
+    - 페인편 · 기록대 · 두 장의 종이 · 02.12
+    visual_description: 기록대 · 두 장의 종이
+    shadow:
+      runtime_profile: billboard-contact-gradient-v4
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
+      contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
+      baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
+        확정한다.
+      placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
+        않게 검수한다.
+      guidance_only: true
+  placement:
+    status: 공용 속성 등록됨
+    anchor_semantics: 이미지 사각형 아랫변 중앙의 타일 좌표. (.5,.5)는 중앙. 투명 여백 포함.
+    vertical_classification: top
+    source: assets/maps/sprite-display-properties.yaml#data.field-feinn-court-record-desk-main
+    anchorX: 0.0
+    anchorY: 0.17
+    groundFootprintColumns: 2
+    groundFootprintRows: 1
+    displayHeight: 252.0
+    billboardBlocksMovement: false
+    billboardAnchorMode: tile-intersection
+    shadowOffsetColumn: 0.0
+    shadowOffsetRow: 0.0
+    shadowScaleX: 0.8
+    shadowScaleY: 0.6
+    shadowCoordinateVersion: 2
+    shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
+    outdoorDisplayHeight: 126.0
+    size_variant: 기본 변형
+    occupied_tile_count: 2
+    movement: 통행 가능
+- texture_key: field-feinn-court-shoe-shelf-main
+  family: field-feinn-court-shoe-shelf-main
+  asset_ref:
+    management_id: image.scenery.field-feinn-court-shoe-shelf-main
+    version: v1
+  map_references: []
+  source_file:
+    path: assets/billboards/versions/9f347cd42e81139adde47a3b475f0695b2fdb0bd0fe88f242524184bc04d2858.png
+    width: 256
+    height: 256
+    sha256: 9f347cd42e81139adde47a3b475f0695b2fdb0bd0fe88f242524184bc04d2858
+  modeling:
+    avoid:
+    - 장면 도착 칸
+    - 기존 소품과 겹치는 배치
+    basis: 채택 PNG와 밝고 어두운 바탕의 축소 검수본 대조
+    purpose: 페인편 · 대관 마루 · 나무 신발장
+    composition: 대관 마루 서쪽 여섯 칸 신발장. 한 켤레만 남기고 신코를 재는 끈은 장면에서 공개한다.
+    recommended_uses:
+    - 페인편 · 대관 마루 · 나무 신발장 · 02.08
+    visual_description: 대관 마루 · 나무 신발장
+    shadow:
+      runtime_profile: billboard-contact-gradient-v4
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
+      contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
+      baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
+        확정한다.
+      placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
+        않게 검수한다.
+      guidance_only: true
+  placement:
+    status: 공용 속성 등록됨
+    anchor_semantics: 이미지 사각형 아랫변 중앙의 타일 좌표. (.5,.5)는 중앙. 투명 여백 포함.
+    vertical_classification: top
+    source: assets/maps/sprite-display-properties.yaml#data.field-feinn-court-shoe-shelf-main
+    anchorX: 0.0
+    anchorY: 0.26
+    groundFootprintColumns: 2
+    groundFootprintRows: 1
+    displayHeight: 260.0
+    billboardBlocksMovement: false
+    billboardAnchorMode: tile-intersection
+    shadowOffsetColumn: 0.0
+    shadowOffsetRow: 0.0
+    shadowScaleX: 0.8
+    shadowScaleY: 0.6
+    shadowCoordinateVersion: 2
+    shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
+    outdoorDisplayHeight: 130.0
+    size_variant: 기본 변형
+    occupied_tile_count: 2
+    movement: 통행 가능
+- texture_key: field-feinn-court-spear-rack-main
+  family: field-feinn-court-spear-rack-main
+  asset_ref:
+    management_id: image.scenery.field-feinn-court-spear-rack-main
+    version: v1
+  map_references: []
+  source_file:
+    path: assets/billboards/versions/8d0921ff1db7d327ff31e4d895b130e522a42355409541775a45aed3d7f1743b.png
+    width: 256
+    height: 256
+    sha256: 8d0921ff1db7d327ff31e4d895b130e522a42355409541775a45aed3d7f1743b
+  modeling:
+    avoid:
+    - 장면 도착 칸
+    - 기존 소품과 겹치는 배치
+    basis: 채택 PNG와 밝고 어두운 바탕의 축소 검수본 대조
+    purpose: 페인편 · 도장 · 수련창 거치대
+    composition: 창 다섯 자루를 거치대 안에 세워 도장 입구를 비운다.
+    recommended_uses:
+    - 페인편 · 도장 · 수련창 거치대 · 01.01
+    visual_description: 도장 · 수련창 거치대
+    shadow:
+      runtime_profile: billboard-contact-gradient-v4
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
+      contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
+      baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
+        확정한다.
+      placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
+        않게 검수한다.
+      guidance_only: true
+  placement:
+    status: 공용 속성 등록됨
+    anchor_semantics: 이미지 사각형 아랫변 중앙의 타일 좌표. (.5,.5)는 중앙. 투명 여백 포함.
+    vertical_classification: top
+    source: assets/maps/sprite-display-properties.yaml#data.field-feinn-court-spear-rack-main
+    anchorX: 0.01
+    anchorY: 0.1
+    groundFootprintColumns: 2
+    groundFootprintRows: 1
+    displayHeight: 288.0
+    billboardBlocksMovement: false
+    billboardAnchorMode: tile-intersection
+    shadowOffsetColumn: 0.0
+    shadowOffsetRow: 0.0
+    shadowScaleX: 0.8
+    shadowScaleY: 0.6
+    shadowCoordinateVersion: 2
+    shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
+    outdoorDisplayHeight: 144.0
+    size_variant: 기본 변형
+    occupied_tile_count: 2
     movement: 통행 가능
 - texture_key: field-first-hearth-cold-pot-v1
   family: field-first-hearth-cold-pot-v1
