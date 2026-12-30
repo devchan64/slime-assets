@@ -814,6 +814,13 @@ def recover_worktree_base(
         return recovered_row_hashes
     if story_changes_only:
         raise LedgerMergeConflict('스토리 외 원장 변경이 있습니다. 작업 원장과 DB를 검토하세요.')
+    from asset_service.map_import_base import matches_published_region_base
+
+    if matches_published_region_base(
+        current_import_source.ledger, current_import_source.descriptors,
+        current_import_source.tables, current_database_tables, current_published_hash,
+    ):
+        return calculate_table_hashes(current_database_tables)
     return recover_ui_base(
         current_import_source.ledger,
         current_import_source.descriptors,
