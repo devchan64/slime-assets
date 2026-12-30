@@ -742,6 +742,46 @@ families:
     features:
     - 흰 사발과 붉은 수건, 아래칸의 광주리
     review_category: props
+  town-stonewarm-wall-main:
+    name: 돌온재 · 산악 석축
+    uses:
+    - 북쪽 주택가 경계
+    category: prop
+    features:
+    - 밝은 석회암과 이끼, 붉은 꽃이 낀 세 단 석축
+    review_category: props
+  town-stonewarm-crag-main:
+    name: 돌온재 · 암벽 군락
+    uses:
+    - 북쪽 산악 외곽
+    category: prop
+    features:
+    - 각진 회색 암봉과 붉은 관목
+    review_category: props
+  town-saltford-pans-main:
+    name: 소금여울 · 연속 염전
+    uses:
+    - 장터 아래 해안 작업장
+    category: prop
+    features:
+    - 낮은 석재 테두리와 소금 결정이 있는 세 칸의 증발지
+    review_category: props
+  town-saltford-reef-main:
+    name: 소금여울 · 해안 암초 군락
+    uses:
+    - 해안 수면 경계
+    category: prop
+    features:
+    - 젖은 암반과 따개비, 청록색 해초
+    review_category: props
+  town-saltford-flowers-main:
+    name: 소금여울 · 해안 꽃과 관목
+    uses:
+    - 주택가와 장터 가장자리
+    category: prop
+    features:
+    - 은빛 잎과 보라색 라벤더, 분홍 꽃송이
+    review_category: props
 billboards:
 - texture_key: brine-bank-carrying-buckets-v1
   family: brine-bank-carrying-buckets-v1
@@ -4910,6 +4950,65 @@ billboards:
     size_variant: 기본 변형
     occupied_tile_count: 2
     movement: 통행 가능
+- texture_key: town-saltford-flowers-main
+  family: town-saltford-flowers-main
+  asset_ref:
+    management_id: image.scenery.town-saltford-flowers-main
+    version: v1
+  map_references:
+  - path: assets/maps/city_layouts/saltford.yaml
+    texture_key_occurrences: 12
+  source_file:
+    path: assets/billboards/town-saltford-flowers-main.png
+    width: 512
+    height: 512
+    sha256: 5cbbd086226fd1cd9f6a3212164979d9a6f75079f2240797409574785377d382
+  modeling:
+    avoid:
+    - 단차가 있는 점유 영역
+    - 출입구와 주동선
+    basis: 채택 이글아이뷰와 투명 PNG 검수본 대조
+    purpose: 소금여울 · 해안 꽃과 관목
+    composition: 주택가와 장터 가장자리의 평지에 놓고 통행로를 비운다.
+    recommended_uses:
+    - 주택가와 장터 가장자리
+    visual_description: 은빛 잎과 보라색 라벤더, 분홍 꽃송이
+    shadow:
+      runtime_profile: billboard-contact-gradient-v4
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
+      contact_guidance: 줄기 군락 밑에 작고 옅은 접지 그림자를 둔다. 잎 전체를 검은 원으로 채우지 않는다.
+      baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
+        확정한다.
+      placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
+        않게 검수한다.
+      guidance_only: true
+  metadata_references: []
+  placement:
+    status: 공용 속성 등록됨
+    anchor_semantics: 이미지 사각형 아랫변 중앙의 타일 좌표. (.5,.5)는 중앙. 투명 여백 포함.
+    vertical_classification: top
+    source: assets/maps/sprite-display-properties.yaml#data.town-saltford-flowers-main
+    anchorX: 0.0
+    anchorY: 0.38
+    groundFootprintColumns: 2
+    groundFootprintRows: 1
+    displayHeight: 210.0
+    billboardBlocksMovement: false
+    billboardAnchorMode: tile-intersection
+    shadowOffsetColumn: 0.0
+    shadowOffsetRow: 0.0
+    shadowScaleX: 1.0
+    shadowScaleY: 1.0
+    shadowCoordinateVersion: 2
+    shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
+    outdoorDisplayHeight: 105.0
+    size_variant: 기본 변형
+    occupied_tile_count: 2
+    movement: 통행 가능
 - texture_key: town-saltford-grand-balance-v1
   family: town-saltford-grand-balance
   asset_ref:
@@ -5090,14 +5189,130 @@ billboards:
     occupied_tile_count: 4
     movement: 내부 타일 통행 불가
   metadata_references: []
+- texture_key: town-saltford-pans-main
+  family: town-saltford-pans-main
+  asset_ref:
+    management_id: image.scenery.town-saltford-pans-main
+    version: v1
+  map_references:
+  - path: assets/maps/city_layouts/saltford.yaml
+    texture_key_occurrences: 2
+  source_file:
+    path: assets/billboards/town-saltford-pans-main.png
+    width: 512
+    height: 512
+    sha256: 312e998cd2e5ef50f8043a350141ac92a837f96b639d9cedcf4942b5ef5b1c29
+  modeling:
+    avoid:
+    - 단차가 있는 점유 영역
+    - 출입구와 주동선
+    basis: 채택 이글아이뷰와 투명 PNG 검수본 대조
+    purpose: 소금여울 · 연속 염전
+    composition: 장터 아래 해안 작업장의 평지에 놓고 통행로를 비운다.
+    recommended_uses:
+    - 장터 아래 해안 작업장
+    visual_description: 낮은 석재 테두리와 소금 결정이 있는 세 칸의 증발지
+    shadow:
+      runtime_profile: billboard-contact-gradient-v4
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
+      contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
+      baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
+        확정한다.
+      placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
+        않게 검수한다.
+      guidance_only: true
+  metadata_references: []
+  placement:
+    status: 공용 속성 등록됨
+    anchor_semantics: 이미지 사각형 아랫변 중앙의 타일 좌표. (.5,.5)는 중앙. 투명 여백 포함.
+    vertical_classification: bottom
+    source: assets/maps/sprite-display-properties.yaml#data.town-saltford-pans-main
+    anchorX: -1.0
+    anchorY: 2.375
+    groundFootprintColumns: 6
+    groundFootprintRows: 2
+    displayHeight: 620.0
+    billboardBlocksMovement: true
+    billboardAnchorMode: tile-intersection
+    shadowOffsetColumn: 0.0
+    shadowOffsetRow: 0.0
+    shadowScaleX: 1.0
+    shadowScaleY: 1.0
+    shadowCoordinateVersion: 2
+    shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
+    outdoorDisplayHeight: 310.0
+    size_variant: 기본 변형
+    occupied_tile_count: 12
+    movement: 내부 타일 통행 불가
+- texture_key: town-saltford-reef-main
+  family: town-saltford-reef-main
+  asset_ref:
+    management_id: image.scenery.town-saltford-reef-main
+    version: v1
+  map_references:
+  - path: assets/maps/city_layouts/saltford.yaml
+    texture_key_occurrences: 4
+  source_file:
+    path: assets/billboards/town-saltford-reef-main.png
+    width: 512
+    height: 512
+    sha256: 582cbab2a5767772d351620a410315667d74daadd994af85b9c4ecae4d5f9132
+  modeling:
+    avoid:
+    - 단차가 있는 점유 영역
+    - 출입구와 주동선
+    basis: 채택 이글아이뷰와 투명 PNG 검수본 대조
+    purpose: 소금여울 · 해안 암초 군락
+    composition: 해안 수면 경계의 평지에 놓고 통행로를 비운다.
+    recommended_uses:
+    - 해안 수면 경계
+    visual_description: 젖은 암반과 따개비, 청록색 해초
+    shadow:
+      runtime_profile: billboard-contact-gradient-v4
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
+      contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
+      baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
+        확정한다.
+      placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
+        않게 검수한다.
+      guidance_only: true
+  metadata_references: []
+  placement:
+    status: 공용 속성 등록됨
+    anchor_semantics: 이미지 사각형 아랫변 중앙의 타일 좌표. (.5,.5)는 중앙. 투명 여백 포함.
+    vertical_classification: bottom
+    source: assets/maps/sprite-display-properties.yaml#data.town-saltford-reef-main
+    anchorX: 0.0
+    anchorY: 0.59
+    groundFootprintColumns: 2
+    groundFootprintRows: 2
+    displayHeight: 296.0
+    billboardBlocksMovement: true
+    billboardAnchorMode: tile-intersection
+    shadowOffsetColumn: 0.0
+    shadowOffsetRow: 0.0
+    shadowScaleX: 1.0
+    shadowScaleY: 1.0
+    shadowCoordinateVersion: 2
+    shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
+    outdoorDisplayHeight: 148.0
+    size_variant: 기본 변형
+    occupied_tile_count: 4
+    movement: 내부 타일 통행 불가
 - texture_key: town-saltford-shallow-drying-bed-v1
   family: town-saltford-shallow-drying-bed
   asset_ref:
     management_id: image.scenery.town-saltford-shallow-drying-bed-v1
     version: v1
-  map_references:
-  - path: assets/maps/city_layouts/saltford.yaml
-    texture_key_occurrences: 6
+  map_references: []
   source_file:
     path: assets/billboards/versions/22fa534935b97546792d12a2f57242e7046bcd9f6f82962a79433672dad5aa1b.png
     width: 422
@@ -5215,6 +5430,65 @@ billboards:
     size_variant: 기본 변형
     occupied_tile_count: 4
     movement: 통행 가능
+- texture_key: town-stonewarm-crag-main
+  family: town-stonewarm-crag-main
+  asset_ref:
+    management_id: image.scenery.town-stonewarm-crag-main
+    version: v1
+  map_references:
+  - path: assets/maps/city_layouts/stonewarm.yaml
+    texture_key_occurrences: 12
+  source_file:
+    path: assets/billboards/town-stonewarm-crag-main.png
+    width: 512
+    height: 512
+    sha256: 36f7f8af94180413c56da3452ae257b3b8d301f6e86dcd0a856b763fa1e4fbfd
+  modeling:
+    avoid:
+    - 단차가 있는 점유 영역
+    - 출입구와 주동선
+    basis: 채택 이글아이뷰와 투명 PNG 검수본 대조
+    purpose: 돌온재 · 암벽 군락
+    composition: 북쪽 산악 외곽의 평지에 놓고 통행로를 비운다.
+    recommended_uses:
+    - 북쪽 산악 외곽
+    visual_description: 각진 회색 암봉과 붉은 관목
+    shadow:
+      runtime_profile: billboard-contact-gradient-v4
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
+      contact_guidance: 단단한 밑면 아래 중심은 조금 진하고 가장자리는 부드럽게 표현한다.
+      baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
+        확정한다.
+      placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
+        않게 검수한다.
+      guidance_only: true
+  metadata_references: []
+  placement:
+    status: 공용 속성 등록됨
+    anchor_semantics: 이미지 사각형 아랫변 중앙의 타일 좌표. (.5,.5)는 중앙. 투명 여백 포함.
+    vertical_classification: top
+    source: assets/maps/sprite-display-properties.yaml#data.town-stonewarm-crag-main
+    anchorX: 0.0
+    anchorY: 0.48
+    groundFootprintColumns: 2
+    groundFootprintRows: 2
+    displayHeight: 362.0
+    billboardBlocksMovement: true
+    billboardAnchorMode: tile-intersection
+    shadowOffsetColumn: 0.0
+    shadowOffsetRow: 0.0
+    shadowScaleX: 1.0
+    shadowScaleY: 1.0
+    shadowCoordinateVersion: 2
+    shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
+    outdoorDisplayHeight: 181.0
+    size_variant: 기본 변형
+    occupied_tile_count: 4
+    movement: 내부 타일 통행 불가
 - texture_key: town-stonewarm-repair-handover-v1
   family: town-stonewarm-repair-handover
   asset_ref:
@@ -5279,6 +5553,65 @@ billboards:
     size_variant: 기본 변형
     occupied_tile_count: 4
     movement: 통행 가능
+- texture_key: town-stonewarm-wall-main
+  family: town-stonewarm-wall-main
+  asset_ref:
+    management_id: image.scenery.town-stonewarm-wall-main
+    version: v1
+  map_references:
+  - path: assets/maps/city_layouts/stonewarm.yaml
+    texture_key_occurrences: 5
+  source_file:
+    path: assets/billboards/town-stonewarm-wall-main.png
+    width: 512
+    height: 512
+    sha256: b1dbf01ea520cc90bd5b1165b51c75523bb511d8082df8036b19a03ce196b8aa
+  modeling:
+    avoid:
+    - 단차가 있는 점유 영역
+    - 출입구와 주동선
+    basis: 채택 이글아이뷰와 투명 PNG 검수본 대조
+    purpose: 돌온재 · 산악 석축
+    composition: 북쪽 주택가 경계의 평지에 놓고 통행로를 비운다.
+    recommended_uses:
+    - 북쪽 주택가 경계
+    visual_description: 밝은 석회암과 이끼, 붉은 꽃이 낀 세 단 석축
+    shadow:
+      runtime_profile: billboard-contact-gradient-v4
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
+      contact_guidance: 단단한 밑면 아래 중심은 조금 진하고 가장자리는 부드럽게 표현한다.
+      baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
+        확정한다.
+      placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
+        않게 검수한다.
+      guidance_only: true
+  metadata_references: []
+  placement:
+    status: 공용 속성 등록됨
+    anchor_semantics: 이미지 사각형 아랫변 중앙의 타일 좌표. (.5,.5)는 중앙. 투명 여백 포함.
+    vertical_classification: top
+    source: assets/maps/sprite-display-properties.yaml#data.town-stonewarm-wall-main
+    anchorX: -0.25
+    anchorY: 0.38
+    groundFootprintColumns: 3
+    groundFootprintRows: 1
+    displayHeight: 320.0
+    billboardBlocksMovement: true
+    billboardAnchorMode: tile-intersection
+    shadowOffsetColumn: 0.0
+    shadowOffsetRow: 0.0
+    shadowScaleX: 1.0
+    shadowScaleY: 1.0
+    shadowCoordinateVersion: 2
+    shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
+    outdoorDisplayHeight: 160.0
+    size_variant: 기본 변형
+    occupied_tile_count: 3
+    movement: 내부 타일 통행 불가
 - texture_key: town-straw-sheaves-v1
   family: town-straw-sheaves
   asset_ref:
