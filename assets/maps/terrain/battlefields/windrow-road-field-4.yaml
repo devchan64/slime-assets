@@ -17,7 +17,7 @@ data:
   - - 2
     - 6
   columns: 12
-  description: 길 양옆에 익은 밀과 풀이 자란다.
+  description: 곡식 포대와 손수레 사이로 경비가 지키는 통로가 나뉜다.
   elevations:
   - '000000000000'
   - '000000000000'
@@ -134,6 +134,32 @@ data:
       column: 7
       row: 9
     textureKey: town-grainstead-golden-meadow-tuft-v1
+  - blockedCells:
+    - - 6
+      - 6
+    - - 6
+      - 7
+    - - 7
+      - 6
+    - - 7
+      - 7
+    id: windrow-road-obstacle-6-6
+    kind: decoration
+    position:
+      column: 6
+      row: 6
+    role: obstacle
+    textureKey: town-handcart-v1
+  - blockedCells:
+    - - 4
+      - 4
+    id: windrow-road-obstacle-4-4
+    kind: decoration
+    position:
+      column: 4
+      row: 4
+    role: obstacle
+    textureKey: town-grain-sacks-v1
   obstacleLayout: explicit
   rows: 12
   terrain:
@@ -141,10 +167,10 @@ data:
   - DDDDDHHggDDD
   - DDDDDHHggDDD
   - DDDDDHHggDDD
-  - DDDDDHHgDDDD
+  - DDDDbHHgDDDD
   - DDDDDDHHDDDD
-  - DDDDDDHHDDDD
-  - DDDDDDHHDDDD
+  - DDDDDDbbDDDD
+  - DDDDDDbbDDDD
   - DDDDDgHHgDDD
   - DDDDDgHHgDDD
   - DDDDDHHggDDD

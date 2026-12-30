@@ -17,7 +17,7 @@ data:
   - - 2
     - 6
   columns: 12
-  description: 길가의 곡식 포대를 돌아 익은 밀밭을 지난다.
+  description: 곡식 포대와 손수레 사이로 경비가 지키는 통로가 나뉜다.
   elevations:
   - '000000000000'
   - '000000000000'
@@ -138,6 +138,22 @@ data:
       column: 8
       row: 4
     textureKey: town-grainstead-golden-meadow-tuft-v1
+  - blockedCells:
+    - - 5
+      - 7
+    - - 5
+      - 8
+    - - 6
+      - 7
+    - - 6
+      - 8
+    id: windrow-road-obstacle-5-7
+    kind: decoration
+    position:
+      column: 5
+      row: 7
+    role: obstacle
+    textureKey: town-handcart-v1
   obstacleLayout: explicit
   rows: 12
   terrain:
@@ -148,8 +164,8 @@ data:
   - DDDDDHHgDDDD
   - DDDDDDbHDDDD
   - DDDDDDHHDDDD
-  - DDDDDDHHDDDD
-  - DDDDDgHHgDDD
+  - DDDDDbbHDDDD
+  - DDDDDbbHgDDD
   - DDDDDgHHgDDD
   - DDDDDHHggDDD
   - DDDDDHHggDDD

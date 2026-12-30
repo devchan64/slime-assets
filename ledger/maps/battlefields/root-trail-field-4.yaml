@@ -18,20 +18,20 @@ terrain/battlefields/root-trail-field-4.yaml:
     - - 2
       - 6
     columns: 12
-    description: 낙엽과 고사리 사이로 자유롭게 이동할 수 있다.
+    description: 두 그루터기 사이로 흙계단이 오르고 남쪽 낙엽 비탈이 뒤로 이어진다.
     elevations:
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
-    - '000000000000'
+    - '000000001111'
+    - '000000001111'
+    - '000000011111'
+    - '000000011111'
+    - '000000111111'
+    - '000000111111'
+    - '000000111111'
+    - '000000011111'
+    - '000000001111'
+    - '000000000111'
+    - '000000000111'
+    - '000000000011'
     enemySpawns:
     - - 10
       - 8
@@ -88,16 +88,36 @@ terrain/battlefields/root-trail-field-4.yaml:
         column: 7
         row: 9
       textureKey: fern-variant-2-v1
+    - blockedCells:
+      - - 6
+        - 3
+      id: root-trail-obstacle-6-3
+      kind: decoration
+      position:
+        column: 6
+        row: 3
+      role: obstacle
+      textureKey: stump-variant-2-v1
+    - blockedCells:
+      - - 6
+        - 6
+      id: root-trail-obstacle-6-6
+      kind: decoration
+      position:
+        column: 6
+        row: 6
+      role: obstacle
+      textureKey: stump-variant-2-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
     - mmmmmmmmgggg
     - mmmlllmmgggg
     - mllllllmmggg
-    - mlllllllmmmg
-    - lllllllllmmg
-    - mlllllllllmg
-    - mlllllllllmm
+    - mlllllylmmmg
+    - lllHHHHHHmmg
+    - mllHHHHHHlmg
+    - mlllllylllmm
     - mmllllllllmm
     - mmlllllllllm
     - mmmllllllllm
@@ -105,11 +125,11 @@ terrain/battlefields/root-trail-field-4.yaml:
     - gggmmllllmmm
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.root-trail-field-4
-  revision: 8
+  revision: 9
 registrations:
 - managementId: config.terrain.battlefields.root-trail-field-4
   path: assets/maps/terrain/battlefields/root-trail-field-4.yaml
-  sha256: 75ce614c87c0e88f1846fbdfbee9afa2b5f2a51ed6fcc1722bad8fdded845d14
+  sha256: b9d792097c56bf4845f0a21e5623fb77b2b083c27fdd47f6f93129d957376ce3
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/root-trail-field-4.yaml

@@ -18,7 +18,7 @@ terrain/battlefields/windrow-road-field-3.yaml:
     - - 2
       - 6
     columns: 12
-    description: 길가의 곡식 포대를 돌아 익은 밀밭을 지난다.
+    description: 곡식 포대와 손수레 사이로 경비가 지키는 통로가 나뉜다.
     elevations:
     - '000000000000'
     - '000000000000'
@@ -139,6 +139,22 @@ terrain/battlefields/windrow-road-field-3.yaml:
         column: 8
         row: 4
       textureKey: town-grainstead-golden-meadow-tuft-v1
+    - blockedCells:
+      - - 5
+        - 7
+      - - 5
+        - 8
+      - - 6
+        - 7
+      - - 6
+        - 8
+      id: windrow-road-obstacle-5-7
+      kind: decoration
+      position:
+        column: 5
+        row: 7
+      role: obstacle
+      textureKey: town-handcart-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
@@ -149,18 +165,18 @@ terrain/battlefields/windrow-road-field-3.yaml:
     - DDDDDHHgDDDD
     - DDDDDDbHDDDD
     - DDDDDDHHDDDD
-    - DDDDDDHHDDDD
-    - DDDDDgHHgDDD
+    - DDDDDbbHDDDD
+    - DDDDDbbHgDDD
     - DDDDDgHHgDDD
     - DDDDDHHggDDD
     - DDDDDHHggDDD
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.windrow-road-field-3
-  revision: 9
+  revision: 10
 registrations:
 - managementId: config.terrain.battlefields.windrow-road-field-3
   path: assets/maps/terrain/battlefields/windrow-road-field-3.yaml
-  sha256: d94274026f898e8277fc534cb0de89b3f1a86d10b49b6172334e81141f5b9287
+  sha256: 65cdaa0de939509e0036ec7b2abfdb3eb00ddaaba312ca5d6415d21e618d4fb2
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/windrow-road-field-3.yaml

@@ -17,7 +17,7 @@ data:
   - - 2
     - 6
   columns: 12
-  description: 익은 밀과 풀 사이로 이동할 수 있는 밭이다.
+  description: 곡식 포대와 손수레 사이로 경비가 지키는 통로가 나뉜다.
   elevations:
   - '000000000000'
   - '000000000000'
@@ -134,6 +134,32 @@ data:
       column: 8
       row: 3
     textureKey: seed-grass-v1
+  - blockedCells:
+    - - 6
+      - 4
+    - - 6
+      - 5
+    - - 7
+      - 4
+    - - 7
+      - 5
+    id: windrow-road-obstacle-6-4
+    kind: decoration
+    position:
+      column: 6
+      row: 4
+    role: obstacle
+    textureKey: town-handcart-v1
+  - blockedCells:
+    - - 4
+      - 6
+    id: windrow-road-obstacle-4-6
+    kind: decoration
+    position:
+      column: 4
+      row: 6
+    role: obstacle
+    textureKey: town-grain-sacks-v1
   obstacleLayout: explicit
   rows: 12
   terrain:
@@ -141,9 +167,9 @@ data:
   - DDDDDggggDDD
   - DDDDDggggDDD
   - DDDDDggggDDD
-  - DDDDDDggDDDD
-  - DDDDDDggDDDD
-  - DDDDDDggDDDD
+  - DDDDDDbbDDDD
+  - DDDDDDbbDDDD
+  - DDDDbDggDDDD
   - DDDDDDggDDDD
   - DDDDDggggDDD
   - DDDDDggggDDD

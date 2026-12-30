@@ -18,7 +18,7 @@ terrain/battlefields/salt-flat-field-2.yaml:
     - - 2
       - 6
     columns: 12
-    description: 드문 은빛 관목 사이로 길이 열려 있는 소금벌이다.
+    description: 두 염생 관목 사이의 좁은 진흙길 동쪽에 넓은 자갈 쉼터가 펼쳐진다.
     elevations:
     - '000000000000'
     - '000000000000'
@@ -688,6 +688,16 @@ terrain/battlefields/salt-flat-field-2.yaml:
         column: 6
         row: 8
       textureKey: pebble-shore-pebble-scatter-v1
+    - blockedCells:
+      - - 5
+        - 8
+      id: salt-flat-obstacle-5-8
+      kind: decoration
+      position:
+        column: 5
+        row: 8
+      role: obstacle
+      textureKey: town-saltford-coastal-silver-shrub-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
@@ -697,19 +707,19 @@ terrain/battlefields/salt-flat-field-2.yaml:
     - vvvvvvvvvvvv
     - vvvvvvvvvvvv
     - vvvvvtvvvvvv
-    - vvvvvvvvvvvv
-    - vvvvvvvvvvvv
-    - vvvvvvvvvvvv
+    - vvvuuuuvvvvv
+    - vvvuuuuvvvvv
+    - vvvvvtvvvvvv
     - vvvvvvvvvvvv
     - vvvvvvvvvvvv
     - vvvvvvvvvvvv
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.salt-flat-field-2
-  revision: 7
+  revision: 8
 registrations:
 - managementId: config.terrain.battlefields.salt-flat-field-2
   path: assets/maps/terrain/battlefields/salt-flat-field-2.yaml
-  sha256: 2e22fd07802873796f8a056549b6268d0c9e4c4a08ddbafb2da302dfd94b6dbe
+  sha256: 9f4927af2107ecbfc8d595f435ea6b4fdea745992e91496b2c11b5812a5bea51
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/salt-flat-field-2.yaml

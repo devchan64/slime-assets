@@ -17,7 +17,7 @@ data:
   - - 2
     - 6
   columns: 12
-  description: 드문 은빛 관목 사이로 길이 열려 있는 소금벌이다.
+  description: 두 염생 관목 사이의 좁은 진흙길 동쪽에 넓은 자갈 쉼터가 펼쳐진다.
   elevations:
   - '000000000000'
   - '000000000000'
@@ -687,6 +687,16 @@ data:
       column: 6
       row: 8
     textureKey: pebble-shore-pebble-scatter-v1
+  - blockedCells:
+    - - 5
+      - 8
+    id: salt-flat-obstacle-5-8
+    kind: decoration
+    position:
+      column: 5
+      row: 8
+    role: obstacle
+    textureKey: town-saltford-coastal-silver-shrub-v1
   obstacleLayout: explicit
   rows: 12
   terrain:
@@ -696,9 +706,9 @@ data:
   - vvvvvvvvvvvv
   - vvvvvvvvvvvv
   - vvvvvtvvvvvv
-  - vvvvvvvvvvvv
-  - vvvvvvvvvvvv
-  - vvvvvvvvvvvv
+  - vvvuuuuvvvvv
+  - vvvuuuuvvvvv
+  - vvvvvtvvvvvv
   - vvvvvvvvvvvv
   - vvvvvvvvvvvv
   - vvvvvvvvvvvv

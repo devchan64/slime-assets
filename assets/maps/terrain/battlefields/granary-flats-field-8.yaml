@@ -17,7 +17,7 @@ data:
   - - 2
     - 6
   columns: 12
-  description: 굽은 흙길 양옆으로 익은 밭과 풀이 이어진다.
+  description: 두렁의 곡식 포대를 북쪽으로 짧게 돌거나 남쪽 밭을 가로지른다.
   elevations:
   - '000000000000'
   - '000000000000'
@@ -48,7 +48,7 @@ data:
     - 6
   - - 9
     - 5
-  name: 곡창들 · 열린 밭길 8
+  name: 곡창들 · 포대를 쌓은 두렁길 8
   objects:
   - id: granary-scenery-1
     kind: decoration
@@ -98,16 +98,36 @@ data:
       column: 8
       row: 10
     textureKey: granary-flats-ripe-wheat-v1
+  - blockedCells:
+    - - 6
+      - 5
+    id: granary-flats-obstacle-6-5
+    kind: decoration
+    position:
+      column: 6
+      row: 5
+    role: obstacle
+    textureKey: town-grain-sacks-v1
+  - blockedCells:
+    - - 6
+      - 6
+    id: granary-flats-obstacle-6-6
+    kind: decoration
+    position:
+      column: 6
+      row: 6
+    role: obstacle
+    textureKey: town-grain-sacks-v1
   obstacleLayout: explicit
   rows: 12
   terrain:
   - FFFFHHFFDDDD
   - FFFFHHFFDDDD
   - FFFFHHFFDDDD
-  - FFFFFHHDDDDD
-  - FFFFFHHDDDDD
-  - FFFFFFHHDDDD
-  - FFFFFFHHDDDD
+  - FFFFFHFDDDDD
+  - FFFFFHFDDDDD
+  - FFFFFFbHDDDD
+  - FFFFFFbHDDDD
   - FFFFFFFHHDDD
   - FFFFFFFHHDDD
   - FFFFFFHHDDDD

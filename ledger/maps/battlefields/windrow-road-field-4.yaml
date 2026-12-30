@@ -18,7 +18,7 @@ terrain/battlefields/windrow-road-field-4.yaml:
     - - 2
       - 6
     columns: 12
-    description: 길 양옆에 익은 밀과 풀이 자란다.
+    description: 곡식 포대와 손수레 사이로 경비가 지키는 통로가 나뉜다.
     elevations:
     - '000000000000'
     - '000000000000'
@@ -135,6 +135,32 @@ terrain/battlefields/windrow-road-field-4.yaml:
         column: 7
         row: 9
       textureKey: town-grainstead-golden-meadow-tuft-v1
+    - blockedCells:
+      - - 6
+        - 6
+      - - 6
+        - 7
+      - - 7
+        - 6
+      - - 7
+        - 7
+      id: windrow-road-obstacle-6-6
+      kind: decoration
+      position:
+        column: 6
+        row: 6
+      role: obstacle
+      textureKey: town-handcart-v1
+    - blockedCells:
+      - - 4
+        - 4
+      id: windrow-road-obstacle-4-4
+      kind: decoration
+      position:
+        column: 4
+        row: 4
+      role: obstacle
+      textureKey: town-grain-sacks-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
@@ -142,21 +168,21 @@ terrain/battlefields/windrow-road-field-4.yaml:
     - DDDDDHHggDDD
     - DDDDDHHggDDD
     - DDDDDHHggDDD
-    - DDDDDHHgDDDD
+    - DDDDbHHgDDDD
     - DDDDDDHHDDDD
-    - DDDDDDHHDDDD
-    - DDDDDDHHDDDD
+    - DDDDDDbbDDDD
+    - DDDDDDbbDDDD
     - DDDDDgHHgDDD
     - DDDDDgHHgDDD
     - DDDDDHHggDDD
     - DDDDDHHggDDD
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.windrow-road-field-4
-  revision: 7
+  revision: 8
 registrations:
 - managementId: config.terrain.battlefields.windrow-road-field-4
   path: assets/maps/terrain/battlefields/windrow-road-field-4.yaml
-  sha256: 7031abae8f4277028bce3144142ea32fc110c9af2aaa0df784e7025d8731b9be
+  sha256: b4acc61a7652ab9056ad341eb9b56be28c6424a168911ac310f419a3600b356a
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/windrow-road-field-4.yaml

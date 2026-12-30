@@ -18,7 +18,7 @@ terrain/battlefields/windrow-road-field-2.yaml:
     - - 2
       - 6
     columns: 12
-    description: 익은 밀과 풀 사이로 이동할 수 있는 밭이다.
+    description: 곡식 포대와 손수레 사이로 경비가 지키는 통로가 나뉜다.
     elevations:
     - '000000000000'
     - '000000000000'
@@ -135,6 +135,32 @@ terrain/battlefields/windrow-road-field-2.yaml:
         column: 8
         row: 3
       textureKey: seed-grass-v1
+    - blockedCells:
+      - - 6
+        - 4
+      - - 6
+        - 5
+      - - 7
+        - 4
+      - - 7
+        - 5
+      id: windrow-road-obstacle-6-4
+      kind: decoration
+      position:
+        column: 6
+        row: 4
+      role: obstacle
+      textureKey: town-handcart-v1
+    - blockedCells:
+      - - 4
+        - 6
+      id: windrow-road-obstacle-4-6
+      kind: decoration
+      position:
+        column: 4
+        row: 6
+      role: obstacle
+      textureKey: town-grain-sacks-v1
     obstacleLayout: explicit
     rows: 12
     terrain:
@@ -142,9 +168,9 @@ terrain/battlefields/windrow-road-field-2.yaml:
     - DDDDDggggDDD
     - DDDDDggggDDD
     - DDDDDggggDDD
-    - DDDDDDggDDDD
-    - DDDDDDggDDDD
-    - DDDDDDggDDDD
+    - DDDDDDbbDDDD
+    - DDDDDDbbDDDD
+    - DDDDbDggDDDD
     - DDDDDDggDDDD
     - DDDDDggggDDD
     - DDDDDggggDDD
@@ -152,11 +178,11 @@ terrain/battlefields/windrow-road-field-2.yaml:
     - DDDDDggggDDD
     terrainMovementVersion: 2
   managementId: config.terrain.battlefields.windrow-road-field-2
-  revision: 7
+  revision: 8
 registrations:
 - managementId: config.terrain.battlefields.windrow-road-field-2
   path: assets/maps/terrain/battlefields/windrow-road-field-2.yaml
-  sha256: a9d8776dd2c208b182b1e07ddd016ed7f195bbc0529ce2c96b58b0fb0a6b7784
+  sha256: 6a2b729d0e922150b7ec14d1f68bc749f64bfc7bf90a85bf685865a36fe316ce
   source:
     operation: 맵 전용 일반 조우 전장 제작
     path: assets/maps/terrain/battlefields/windrow-road-field-2.yaml
