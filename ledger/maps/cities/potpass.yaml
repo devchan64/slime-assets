@@ -1468,7 +1468,7 @@ city_layouts/potpass.yaml:
     - id: potpass-town-stonewarm-copper-leaf-bush-13-19
       kind: decoration
       position:
-        column: 13
+        column: 11
         row: 19
       textureKey: town-stonewarm-copper-leaf-bush-v1
       tileAnchor: center
@@ -1545,8 +1545,8 @@ city_layouts/potpass.yaml:
     - id: potpass-town-stonewarm-rust-heather-bush-3-26
       kind: decoration
       position:
-        column: 3
-        row: 26
+        column: 2
+        row: 27
       textureKey: town-stonewarm-rust-heather-bush-v1
       tileAnchor: center
     - id: potpass-town-stonewarm-rust-heather-bush-22-26
@@ -1601,8 +1601,8 @@ city_layouts/potpass.yaml:
     - id: potpass-town-stonewarm-dry-golden-grass-12-17
       kind: decoration
       position:
-        column: 12
-        row: 17
+        column: 14
+        row: 15
       textureKey: town-stonewarm-dry-golden-grass-v1
       tileAnchor: center
     - id: potpass-town-stonewarm-dry-golden-grass-6-23
@@ -1622,14 +1622,14 @@ city_layouts/potpass.yaml:
     - id: potpass-town-stonewarm-dry-golden-grass-16-24
       kind: decoration
       position:
-        column: 16
-        row: 24
+        column: 15
+        row: 26
       textureKey: town-stonewarm-dry-golden-grass-v1
       tileAnchor: center
     - id: potpass-town-stonewarm-dry-golden-grass-23-24
       kind: decoration
       position:
-        column: 23
+        column: 26
         row: 24
       textureKey: town-stonewarm-dry-golden-grass-v1
       tileAnchor: center
@@ -1643,8 +1643,8 @@ city_layouts/potpass.yaml:
     - id: potpass-town-stonewarm-stone-thyme-cushion-9-1
       kind: decoration
       position:
-        column: 9
-        row: 1
+        column: 7
+        row: 2
       textureKey: town-stonewarm-stone-thyme-cushion-v1
       tileAnchor: center
     - id: potpass-town-stonewarm-stone-thyme-cushion-2-7
@@ -1780,6 +1780,34 @@ city_layouts/potpass.yaml:
         row: 18
       textureKey: field-dry-wall-v1
       tileAnchor: center
+    - id: potpass-border-copper-leaf-2-18
+      kind: decoration
+      position:
+        column: 2
+        row: 18
+      textureKey: town-stonewarm-copper-leaf-bush-v1
+      tileAnchor: center
+    - id: potpass-border-copper-leaf-26-9
+      kind: decoration
+      position:
+        column: 26
+        row: 11
+      textureKey: town-stonewarm-copper-leaf-bush-v1
+      tileAnchor: center
+    - id: potpass-border-stone-thyme-3-18
+      kind: decoration
+      position:
+        column: 3
+        row: 19
+      textureKey: town-stonewarm-stone-thyme-cushion-v1
+      tileAnchor: center
+    - id: potpass-border-stone-thyme-26-10
+      kind: decoration
+      position:
+        column: 27
+        row: 10
+      textureKey: town-stonewarm-stone-thyme-cushion-v1
+      tileAnchor: center
     rows: 30
     safeTown: true
     startPoint:
@@ -1816,9 +1844,9 @@ city_layouts/potpass.yaml:
     - bbddddddvvvpvdsssspvvvvvvpddbb
     - bbssspvvvsssssssssssssssssssbb
     - bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
-    version: 3
+    version: 4
   managementId: config.city-layouts.potpass
-  revision: 3
+  revision: 4
 map_names/potpass.yaml:
   data:
     en: Potpass
@@ -1828,7 +1856,7 @@ map_names/potpass.yaml:
 registrations:
 - managementId: config.city-layouts.potpass
   path: assets/maps/city_layouts/potpass.yaml
-  sha256: fe5fd4870717f29db2b70a7fe91117fc602fbc7b61d352ea45d35606fe217d41
+  sha256: 3ea4ef42778163d6f2d2db9e060bd45cf2b91382a0652a8124255353c6f8156b
   source:
     operation: 트레이스편 지역 추가
     path: assets/maps/city_layouts/potpass.yaml

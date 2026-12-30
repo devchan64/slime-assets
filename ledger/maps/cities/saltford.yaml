@@ -1488,7 +1488,7 @@ city_layouts/saltford.yaml:
     - id: saltford-rework-18
       kind: decoration
       position:
-        column: 6
+        column: 8
         row: 10
       textureKey: town-saltford-thick-leaf-bush-v1
       tileAnchor: center
@@ -1649,7 +1649,7 @@ city_layouts/saltford.yaml:
     - id: saltford-flowers-6-4
       kind: decoration
       position:
-        column: 6
+        column: 9
         row: 5
       textureKey: town-saltford-flowers-main
       tileAnchor: center
@@ -1685,7 +1685,7 @@ city_layouts/saltford.yaml:
       kind: decoration
       position:
         column: 24
-        row: 12
+        row: 11
       textureKey: town-saltford-flowers-main
       tileAnchor: center
     - id: saltford-flowers-3-18
@@ -1758,6 +1758,13 @@ city_layouts/saltford.yaml:
         row: 29
       textureKey: town-saltford-reef-main
       tileAnchor: center
+    - id: saltford-border-coastal-silver-3-9
+      kind: decoration
+      position:
+        column: 1
+        row: 8
+      textureKey: town-saltford-coastal-silver-shrub-v1
+      tileAnchor: center
     rows: 36
     safeTown: true
     startPoint:
@@ -1800,9 +1807,9 @@ city_layouts/saltford.yaml:
     - qqqwwwwwwqqqwwwhhhhhhwwwwqqwwwqq
     - qqqqwwwwwqqqqwwwwwwwwwwwwqqqwqqq
     - qqqqqqqqqqqqqqqwwwwwwqqqqqqqqqqq
-    version: 37
+    version: 38
   managementId: config.city-layouts.saltford
-  revision: 25
+  revision: 26
 map_names/saltford.yaml:
   data:
     en: Saltford
@@ -1812,7 +1819,7 @@ map_names/saltford.yaml:
 registrations:
 - managementId: config.city-layouts.saltford
   path: assets/maps/city_layouts/saltford.yaml
-  sha256: 1b8bfa91efac9280abb7c2036bab955f7b70c336c2a2e49e191ea8895970fbed
+  sha256: 4058150af459caddd4423c4252d721063c993f3828fa3c51012424e37fc8c428
   source:
     operation: 런타임 맵 원본 작성
     path: assets/maps/city_layouts/saltford.yaml

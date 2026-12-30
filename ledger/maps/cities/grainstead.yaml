@@ -968,7 +968,7 @@ city_layouts/grainstead.yaml:
       kind: decoration
       position:
         column: 20
-        row: 20
+        row: 16
       textureKey: town-grainstead-white-field-daisy-v1
       tileAnchor: center
     - id: grainstead-drying-13-15
@@ -1013,6 +1013,48 @@ city_layouts/grainstead.yaml:
         row: 17
       textureKey: town-grainstead-grain-drying-v1
       tileAnchor: center
+    - id: grainstead-border-golden-meadow-18-10
+      kind: decoration
+      position:
+        column: 19
+        row: 9
+      textureKey: town-grainstead-golden-meadow-tuft-v1
+      tileAnchor: center
+    - id: grainstead-border-golden-meadow-20-10
+      kind: decoration
+      position:
+        column: 21
+        row: 10
+      textureKey: town-grainstead-golden-meadow-tuft-v1
+      tileAnchor: center
+    - id: grainstead-border-golden-meadow-14-22
+      kind: decoration
+      position:
+        column: 14
+        row: 22
+      textureKey: town-grainstead-golden-meadow-tuft-v1
+      tileAnchor: center
+    - id: grainstead-border-golden-meadow-1-10
+      kind: decoration
+      position:
+        column: 1
+        row: 9
+      textureKey: town-grainstead-golden-meadow-tuft-v1
+      tileAnchor: center
+    - id: grainstead-border-white-field-4-14
+      kind: decoration
+      position:
+        column: 6
+        row: 12
+      textureKey: town-grainstead-white-field-daisy-v1
+      tileAnchor: center
+    - id: grainstead-border-white-field-19-10
+      kind: decoration
+      position:
+        column: 20
+        row: 10
+      textureKey: town-grainstead-white-field-daisy-v1
+      tileAnchor: center
     rows: 24
     safeTown: true
     startPoint:
@@ -1043,9 +1085,9 @@ city_layouts/grainstead.yaml:
     - gddgddppgddddppppdddppgg
     - ppppppppgddddggpppppppgg
     - ppppppppgggggggpppppppgg
-    version: 30
+    version: 31
   managementId: config.city-layouts.grainstead
-  revision: 26
+  revision: 27
 map_names/grainstead.yaml:
   data:
     en: Grainstead
@@ -1055,7 +1097,7 @@ map_names/grainstead.yaml:
 registrations:
 - managementId: config.city-layouts.grainstead
   path: assets/maps/city_layouts/grainstead.yaml
-  sha256: c33bb046152a658d75c52665fbc404eeeff33947811dbe622f488c10c27fc5bb
+  sha256: f19c9e63d7363d336995639cd08f97d7598dd0a91c2c07ba3d0aad70e0cba5b7
   source:
     operation: 런타임 맵 원본 작성
     path: assets/maps/city_layouts/grainstead.yaml

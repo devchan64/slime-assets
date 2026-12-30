@@ -1501,8 +1501,8 @@ city_layouts/windknot.yaml:
     - id: windknot-yard-24-2
       kind: decoration
       position:
-        column: 24
-        row: 2
+        column: 25
+        row: 1
       textureKey: town-grainstead-hazel-leaf-shrub-v1
       tileAnchor: center
     - id: windknot-yard-30-6
@@ -1564,8 +1564,8 @@ city_layouts/windknot.yaml:
     - id: windknot-yard-4-5
       kind: decoration
       position:
-        column: 4
-        row: 5
+        column: 3
+        row: 7
       textureKey: town-stonewarm-dry-golden-grass-v1
       tileAnchor: center
     - id: windknot-yard-14-2
@@ -1638,6 +1638,62 @@ city_layouts/windknot.yaml:
         row: 15
       textureKey: town-stonewarm-dry-golden-grass-v1
       tileAnchor: center
+    - id: windknot-border-conifer-1-4
+      kind: decoration
+      position:
+        column: 1
+        row: 4
+      textureKey: conifer-tree-compact-v1
+      tileAnchor: center
+    - id: windknot-border-conifer-28-26
+      kind: decoration
+      position:
+        column: 29
+        row: 26
+      textureKey: conifer-tree-compact-v1
+      tileAnchor: center
+    - id: windknot-border-hazel-3-4
+      kind: decoration
+      position:
+        column: 2
+        row: 4
+      textureKey: town-grainstead-hazel-leaf-shrub-v1
+      tileAnchor: center
+    - id: windknot-border-hazel-27-26
+      kind: decoration
+      position:
+        column: 27
+        row: 27
+      textureKey: town-grainstead-hazel-leaf-shrub-v1
+      tileAnchor: center
+    - id: windknot-border-hazel-3-25
+      kind: decoration
+      position:
+        column: 3
+        row: 25
+      textureKey: town-grainstead-hazel-leaf-shrub-v1
+      tileAnchor: center
+    - id: windknot-border-hazel-27-6
+      kind: decoration
+      position:
+        column: 28
+        row: 6
+      textureKey: town-grainstead-hazel-leaf-shrub-v1
+      tileAnchor: center
+    - id: windknot-border-golden-grass-2-5
+      kind: decoration
+      position:
+        column: 2
+        row: 5
+      textureKey: town-stonewarm-dry-golden-grass-v1
+      tileAnchor: center
+    - id: windknot-border-golden-grass-26-26
+      kind: decoration
+      position:
+        column: 26
+        row: 26
+      textureKey: town-stonewarm-dry-golden-grass-v1
+      tileAnchor: center
     rows: 32
     safeTown: true
     startPoint:
@@ -1676,9 +1732,9 @@ city_layouts/windknot.yaml:
     - gggggggggggggggpppgggggggggggggg
     - gggggggggggggggpppgggggggggggggg
     - gggggggggggggggpppgggggggggggggg
-    version: 1
+    version: 2
   managementId: config.city-layouts.windknot
-  revision: 4
+  revision: 5
 map_names/windknot.yaml:
   data:
     en: Windknot
@@ -1688,7 +1744,7 @@ map_names/windknot.yaml:
 registrations:
 - managementId: config.city-layouts.windknot
   path: assets/maps/city_layouts/windknot.yaml
-  sha256: b5411318e9b3da00c80de6acc4a4b04cf9c55908b96d8a684878a190183ed2c6
+  sha256: 7e20bc44ede6aa404665ce53053d1831a7095709e7cebc9b851b90d8a28c5d47
   source:
     operation: 가람편 흰마루와 바람매듭 연결
     path: assets/maps/city_layouts/windknot.yaml
