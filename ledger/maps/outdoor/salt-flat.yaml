@@ -4751,9 +4751,9 @@ field_tiles/salt-flat.yaml:
     - vvvvvvvvvvvvvvvvvvvvvvvvhhhhhhhh
     - vvvvvvvvvvvvvvvvvvvvvvvvvhhhhhhh
     - vvvvvvvvvvvvvvvvvvvvvvvvvvhhhhhh
-    - vvvvvvvvvvvvvvvvvvvvvvvvvvvhhhhh
-    - vvvvvvvvvvvvvvvvvvvvvvvvvvhhhhhh
-    - vvvvvvvvvvvvvvvvvvvvvvvvvvhhhhhh
+    - vvvvvvvvvvvvvvvvvvvvvvvvHHHHHHHH
+    - vvvvvvvvvvvvvvvvvvvvvvvvHHHHHHHH
+    - vvvvvvvvvvvvvvvvvvvvvvvvHHHHHHHH
     - vvvvvvvvvvvvvvvvvvvvvvvvvhhhhhhh
     - vvvvvvvvvvvvvvvvvvvvvvvvvhhhhhhh
     - vvvvvvvvvvvvvvvvvvvvvvvvhhhhhhhh
@@ -4781,7 +4781,7 @@ field_tiles/salt-flat.yaml:
     - vvvvHvvvvvvvvvvvvvvvvvvvvhhhhhhh
     - vvvvHvvvvvvvvvvvvvvvvvvvhhhhhhhh
   managementId: config.field-tiles.salt-flat
-  revision: 8
+  revision: 9
 field_waypoints/salt-flat.yaml:
   data:
     connections:
@@ -4797,8 +4797,14 @@ field_waypoints/salt-flat.yaml:
       name: 북쪽 웨이포인트
       target: whiteridge-pass
       targetWaypointId: whiteridge-pass-to-salt-flat
+    - direction: east
+      edgeOffset: 4
+      id: salt-flat-to-jaeul-road
+      name: 동쪽 웨이포인트
+      target: jaeul-road
+      targetWaypointId: jaeul-road-to-salt-flat
   managementId: config.field-waypoints.salt-flat
-  revision: 3
+  revision: 4
 map_names/salt-flat.yaml:
   data:
     en: Salt Flat
@@ -4858,40 +4864,6 @@ terrain/maps/salt-flat.yaml:
       - 2
     - - 31
       - 2
-    - - 27
-      - 3
-    - - 28
-      - 3
-    - - 29
-      - 3
-    - - 30
-      - 3
-    - - 31
-      - 3
-    - - 26
-      - 4
-    - - 27
-      - 4
-    - - 28
-      - 4
-    - - 29
-      - 4
-    - - 30
-      - 4
-    - - 31
-      - 4
-    - - 26
-      - 5
-    - - 27
-      - 5
-    - - 28
-      - 5
-    - - 29
-      - 5
-    - - 30
-      - 5
-    - - 31
-      - 5
     - - 25
       - 6
     - - 26
@@ -6348,21 +6320,21 @@ terrain/maps/salt-flat.yaml:
     terrainEffects: []
     terrainMovementVersion: 2
   managementId: config.terrain.maps.salt-flat
-  revision: 2
+  revision: 3
 registrations:
 - managementId: config.field-tiles.salt-flat
   path: assets/maps/field_tiles/salt-flat.yaml
-  sha256: fa3169f372e60a89d6bb7ebe06e5fa4321628ec5808d058df2526be5098a7412
+  sha256: 69bc78e9a979298bb478819ad85a010903f01e7b6ca3731b980733f86d3cba70
   source:
-    operation: 런타임 맵 원본 작성
+    operation: 가람편 재울과 옛 중계로 연결
     path: assets/maps/field_tiles/salt-flat.yaml
     repository: slime-assets
-  version: v1
+  version: main
 - managementId: config.field-waypoints.salt-flat
   path: assets/maps/field_waypoints/salt-flat.yaml
-  sha256: 831fb26901df06536d0a5edff2337e6d27fc68b5f69d8902a55d46482c8eb6a3
+  sha256: 76ffb1bb17319c5b994bb70972e857b2734a9ef2b41fcf7eedf44c40147f0d6e
   source:
-    operation: 가람편 흰마루와 바람매듭 연결
+    operation: 가람편 재울과 옛 중계로 연결
     path: assets/maps/field_waypoints/salt-flat.yaml
     repository: slime-assets
   version: main
@@ -6384,9 +6356,9 @@ registrations:
   version: v1
 - managementId: config.terrain.maps.salt-flat
   path: assets/maps/terrain/maps/salt-flat.yaml
-  sha256: 2aba7af77acc6ff829ea103fec62c6bf5331719d7fc19feb0894796a9f9fbce7
+  sha256: fd004263d18d696e8c14e5e53019aeea93b8dcb0c6963666fabbd367ae857a6c
   source:
-    operation: 런타임 맵 원본 작성
+    operation: 가람편 재울과 옛 중계로 연결
     path: assets/maps/terrain/maps/salt-flat.yaml
     repository: slime-assets
-  version: v1
+  version: main
