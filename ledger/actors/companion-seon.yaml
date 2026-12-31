@@ -36,6 +36,20 @@ image_versions:
       - 328
       - 1024
       - /registered-assets/assets/characters/seon/animations/idle/idle-v1.png
+    - - sprite.image.characters.seon.ready.main
+      - main
+      - assets/characters/seon/animations/ready/ready-main.png
+      - d94c0ad1a2e613e8b024cfc7e2ea9421b5b74a5ff95d958917244432cec31c4b
+      - 1536
+      - 512
+      - /registered-assets/assets/characters/seon/animations/ready/ready-main.png
+    - - sprite.image.characters.seon.ready.main
+      - main-edit-2027-01-01_07-38-15-e24ede2f
+      - assets/characters/seon/animations/ready/ready-main.png
+      - d94c0ad1a2e613e8b024cfc7e2ea9421b5b74a5ff95d958917244432cec31c4b
+      - 1536
+      - 512
+      - /registered-assets/assets/characters/seon/animations/ready/ready-main.png
     - - sprite.image.characters.seon.walk.v1
       - v1
       - assets/characters/seon/animations/walk/walk-v1.png
@@ -77,6 +91,16 @@ sprite_action_bindings:
     - scale_ratio
     - fixed_frame_index
   rows:
+    - - seon
+      - battle
+      - ready
+      - character.seon.ready
+      - main.edit-2027-01-01_07-38-15-e24ede2f
+      - ready.down_right
+      - 6
+      - '218'
+      - '1'
+      - null
     - - seon
       - story
       - idle
@@ -490,6 +514,150 @@ sprite_clip_frames:
       - 15
       - frame.15
       - 167
+    - - character.seon.ready
+      - main
+      - ready.down_right
+      - 0
+      - frame.0
+      - 167
+    - - character.seon.ready
+      - main
+      - ready.down_right
+      - 1
+      - frame.1
+      - 166
+    - - character.seon.ready
+      - main
+      - ready.down_right
+      - 2
+      - frame.2
+      - 167
+    - - character.seon.ready
+      - main
+      - ready.down_right
+      - 3
+      - frame.3
+      - 167
+    - - character.seon.ready
+      - main
+      - ready.down_right
+      - 4
+      - frame.4
+      - 166
+    - - character.seon.ready
+      - main
+      - ready.down_right
+      - 5
+      - frame.5
+      - 167
+    - - character.seon.ready
+      - main
+      - ready.down_right
+      - 6
+      - frame.6
+      - 167
+    - - character.seon.ready
+      - main
+      - ready.down_right
+      - 7
+      - frame.7
+      - 166
+    - - character.seon.ready
+      - main
+      - ready.down_right
+      - 8
+      - frame.8
+      - 167
+    - - character.seon.ready
+      - main
+      - ready.down_right
+      - 9
+      - frame.9
+      - 167
+    - - character.seon.ready
+      - main
+      - ready.down_right
+      - 10
+      - frame.10
+      - 166
+    - - character.seon.ready
+      - main
+      - ready.down_right
+      - 11
+      - frame.11
+      - 167
+    - - character.seon.ready
+      - main.edit-2027-01-01_07-38-15-e24ede2f
+      - ready.down_right
+      - 0
+      - frame.0
+      - 167
+    - - character.seon.ready
+      - main.edit-2027-01-01_07-38-15-e24ede2f
+      - ready.down_right
+      - 1
+      - frame.1
+      - 166
+    - - character.seon.ready
+      - main.edit-2027-01-01_07-38-15-e24ede2f
+      - ready.down_right
+      - 2
+      - frame.2
+      - 167
+    - - character.seon.ready
+      - main.edit-2027-01-01_07-38-15-e24ede2f
+      - ready.down_right
+      - 3
+      - frame.3
+      - 167
+    - - character.seon.ready
+      - main.edit-2027-01-01_07-38-15-e24ede2f
+      - ready.down_right
+      - 4
+      - frame.4
+      - 166
+    - - character.seon.ready
+      - main.edit-2027-01-01_07-38-15-e24ede2f
+      - ready.down_right
+      - 5
+      - frame.5
+      - 167
+    - - character.seon.ready
+      - main.edit-2027-01-01_07-38-15-e24ede2f
+      - ready.down_right
+      - 6
+      - frame.6
+      - 167
+    - - character.seon.ready
+      - main.edit-2027-01-01_07-38-15-e24ede2f
+      - ready.down_right
+      - 7
+      - frame.7
+      - 166
+    - - character.seon.ready
+      - main.edit-2027-01-01_07-38-15-e24ede2f
+      - ready.down_right
+      - 8
+      - frame.8
+      - 167
+    - - character.seon.ready
+      - main.edit-2027-01-01_07-38-15-e24ede2f
+      - ready.down_right
+      - 9
+      - frame.9
+      - 167
+    - - character.seon.ready
+      - main.edit-2027-01-01_07-38-15-e24ede2f
+      - ready.down_right
+      - 10
+      - frame.10
+      - 166
+    - - character.seon.ready
+      - main.edit-2027-01-01_07-38-15-e24ede2f
+      - ready.down_right
+      - 11
+      - frame.11
+      - 167
     - - character.seon.walk
       - v1
       - walk.down_right
@@ -818,6 +986,22 @@ sprite_clips:
       - idle.down_right
       - 0
       - idle
+      - down_right
+      - true
+      - null
+    - - character.seon.ready
+      - main
+      - ready.down_right
+      - 0
+      - ready
+      - down_right
+      - true
+      - null
+    - - character.seon.ready
+      - main.edit-2027-01-01_07-38-15-e24ede2f
+      - ready.down_right
+      - 0
+      - ready
       - down_right
       - true
       - null
@@ -1506,6 +1690,246 @@ sprite_frames:
       - 256
       - '41'
       - '254'
+    - - character.seon.ready
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '124'
+      - '253'
+    - - character.seon.ready
+      - main
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '124'
+      - '253'
+    - - character.seon.ready
+      - main
+      - frame.10
+      - 10
+      - 1024
+      - 256
+      - 256
+      - 256
+      - '124'
+      - '253'
+    - - character.seon.ready
+      - main
+      - frame.11
+      - 11
+      - 1280
+      - 256
+      - 256
+      - 256
+      - '124'
+      - '253'
+    - - character.seon.ready
+      - main
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '124'
+      - '253'
+    - - character.seon.ready
+      - main
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '124'
+      - '253'
+    - - character.seon.ready
+      - main
+      - frame.4
+      - 4
+      - 1024
+      - 0
+      - 256
+      - 256
+      - '124'
+      - '253'
+    - - character.seon.ready
+      - main
+      - frame.5
+      - 5
+      - 1280
+      - 0
+      - 256
+      - 256
+      - '124'
+      - '253'
+    - - character.seon.ready
+      - main
+      - frame.6
+      - 6
+      - 0
+      - 256
+      - 256
+      - 256
+      - '124'
+      - '253'
+    - - character.seon.ready
+      - main
+      - frame.7
+      - 7
+      - 256
+      - 256
+      - 256
+      - 256
+      - '124'
+      - '253'
+    - - character.seon.ready
+      - main
+      - frame.8
+      - 8
+      - 512
+      - 256
+      - 256
+      - 256
+      - '124'
+      - '253'
+    - - character.seon.ready
+      - main
+      - frame.9
+      - 9
+      - 768
+      - 256
+      - 256
+      - 256
+      - '124'
+      - '253'
+    - - character.seon.ready
+      - main.edit-2027-01-01_07-38-15-e24ede2f
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '124'
+      - '253'
+    - - character.seon.ready
+      - main.edit-2027-01-01_07-38-15-e24ede2f
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '124'
+      - '253'
+    - - character.seon.ready
+      - main.edit-2027-01-01_07-38-15-e24ede2f
+      - frame.10
+      - 10
+      - 1024
+      - 256
+      - 256
+      - 256
+      - '124'
+      - '253'
+    - - character.seon.ready
+      - main.edit-2027-01-01_07-38-15-e24ede2f
+      - frame.11
+      - 11
+      - 1280
+      - 256
+      - 256
+      - 256
+      - '124'
+      - '253'
+    - - character.seon.ready
+      - main.edit-2027-01-01_07-38-15-e24ede2f
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '124'
+      - '253'
+    - - character.seon.ready
+      - main.edit-2027-01-01_07-38-15-e24ede2f
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '124'
+      - '253'
+    - - character.seon.ready
+      - main.edit-2027-01-01_07-38-15-e24ede2f
+      - frame.4
+      - 4
+      - 1024
+      - 0
+      - 256
+      - 256
+      - '124'
+      - '253'
+    - - character.seon.ready
+      - main.edit-2027-01-01_07-38-15-e24ede2f
+      - frame.5
+      - 5
+      - 1280
+      - 0
+      - 256
+      - 256
+      - '124'
+      - '253'
+    - - character.seon.ready
+      - main.edit-2027-01-01_07-38-15-e24ede2f
+      - frame.6
+      - 6
+      - 0
+      - 256
+      - 256
+      - 256
+      - '124'
+      - '253'
+    - - character.seon.ready
+      - main.edit-2027-01-01_07-38-15-e24ede2f
+      - frame.7
+      - 7
+      - 256
+      - 256
+      - 256
+      - 256
+      - '124'
+      - '253'
+    - - character.seon.ready
+      - main.edit-2027-01-01_07-38-15-e24ede2f
+      - frame.8
+      - 8
+      - 512
+      - 256
+      - 256
+      - 256
+      - '124'
+      - '253'
+    - - character.seon.ready
+      - main.edit-2027-01-01_07-38-15-e24ede2f
+      - frame.9
+      - 9
+      - 768
+      - 256
+      - 256
+      - 256
+      - '124'
+      - '253'
     - - character.seon.walk
       - v1
       - frame.0
@@ -2114,6 +2538,57 @@ sprite_sheet_versions:
       - 54e6870cb1e4bf97d6b15be06e670789c6da74faa98cb5f606d123043b317f1e
       - 6
       - false
+    - - character.seon.ready
+      - main
+      - sprite.image.characters.seon.ready.main
+      - main
+      - assets/characters/seon/animations/ready/ready-main.animation.json
+      - confirmedRevision: r27.1
+        expectedBinding: null
+        referenceBodyHeight: 218
+        replaceBinding:
+        - seon
+        - battle
+        - ready
+        source: minimax-h3-i2v-2027-01-01_00-31-50-00dec3de-palette-eabdc622-r27.1
+      - 99b2382f55c6f03171cead1511df9fcf92eb781798e2bc799f02a9d14b71aa0f
+      - 5311d4f57fcf59b1a1f1718bf84afb0b91a535d908b60354c46561c047470e0c
+      - 6
+      - false
+    - - character.seon.ready
+      - main.edit-2027-01-01_07-38-15-e24ede2f
+      - sprite.image.characters.seon.ready.main
+      - main-edit-2027-01-01_07-38-15-e24ede2f
+      - assets/characters/seon/animations/ready/ready-main.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 35
+        confirmedRevision: r27.1
+        expectedBinding: null
+        previousRegistrations:
+        - managementId: sprite.animation.characters.seon.ready.main
+          path: assets/characters/seon/animations/ready/ready-main.animation.json
+          sha256: 99b2382f55c6f03171cead1511df9fcf92eb781798e2bc799f02a9d14b71aa0f
+          source:
+            repository: minimax-h3-i2v-2027-01-01_00-31-50-00dec3de-palette-eabdc622-r27.1
+          version: main
+        - managementId: sprite.image.characters.seon.ready.main
+          path: assets/characters/seon/animations/ready/ready-main.png
+          sha256: d94c0ad1a2e613e8b024cfc7e2ea9421b5b74a5ff95d958917244432cec31c4b
+          source:
+            repository: minimax-h3-i2v-2027-01-01_00-31-50-00dec3de-palette-eabdc622-r27.1
+          version: main
+        referenceBodyHeight: 218
+        replaceBinding:
+        - seon
+        - battle
+        - ready
+        sheetHistoryId: 2027-01-01_07-38-15-e24ede2f
+        source: minimax-h3-i2v-2027-01-01_00-31-50-00dec3de-palette-eabdc622-r27.1
+      - 7f96fb4d81b417c905e40687d00369106300abd65b29de731aab58fbfbd7f618
+      - cb1dbef3d0fedeb909e76a9bb38338aae3537d7ad2eedea7ec55ef9b2c5afb60
+      - 6
+      - false
     - - character.seon.walk
       - v1
       - sprite.image.characters.seon.walk.v1
@@ -2210,6 +2685,14 @@ registrations:
     repository: slime-workflow-2026-12-19_23-46-56-ec265ec2
     sheetHistoryId: 2026-12-20_22-58-26-9edb9d1a
   version: v1
+- managementId: sprite.animation.characters.seon.ready.main
+  sheet:
+  - character.seon.ready
+  - main.edit-2027-01-01_07-38-15-e24ede2f
+  source:
+    repository: minimax-h3-i2v-2027-01-01_00-31-50-00dec3de-palette-eabdc622-r27.1
+    sheetHistoryId: 2027-01-01_07-38-15-e24ede2f
+  version: main
 - managementId: sprite.animation.characters.seon.walk.v1
   sheet:
   - character.seon.walk
@@ -2224,6 +2707,12 @@ registrations:
     repository: slime-workflow-2026-12-19_23-46-56-ec265ec2
     sheetHistoryId: 2026-12-20_22-58-26-9edb9d1a
   version: v1
+- image: original
+  managementId: sprite.image.characters.seon.ready.main
+  source:
+    repository: minimax-h3-i2v-2027-01-01_00-31-50-00dec3de-palette-eabdc622-r27.1
+    sheetHistoryId: 2027-01-01_07-38-15-e24ede2f
+  version: main
 - image: original
   managementId: sprite.image.characters.seon.walk.v1
   source:
