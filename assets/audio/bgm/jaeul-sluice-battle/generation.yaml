@@ -1,0 +1,30 @@
+schema_version: 1
+map_id: jaeul-sluice-battle
+title: 수문이 닫히기 전에
+status: main
+source:
+  repository: slime-workflow
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-31_20-47-58-cb4ade12
+  attempt: 5aaac116d3dd44718e8bfc9509cb767a
+  duration_seconds: 115.821
+  revision: r5
+  restored_from_attempt: 72a8f8e490af48cfa30e740afea0d6b2
+settings:
+  seed: 5412
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: true
+  separate_mr: true
+termination_reason: audio_end_token
+tracks:
+  vocal:
+    file: jaeul-sluice-battle-vocal-main.mp3
+    management_id: audio.bgm.jaeul-sluice-battle.vocal.mp3
+    version: v1
+    sha256: 9d6a31bcc3f2e9e097fa37c2d40e1a6cf4e269a8e3fc7f967f93cc0f938c4432
+  instrumental:
+    file: jaeul-sluice-battle-instrumental-main.mp3
+    management_id: audio.bgm.jaeul-sluice-battle.instrumental.mp3
+    version: v1
+    sha256: 8482f8ba9b6452e80d04c8102a647f86b43eaa684e8b8a32ee4bdbf7e5490e93
