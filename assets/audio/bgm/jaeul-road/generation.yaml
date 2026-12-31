@@ -1,0 +1,29 @@
+schema_version: 1
+map_id: jaeul-road
+title: 밧줄에 묶은 소식
+status: main
+source:
+  repository: slime-workflow
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-31_22-24-07-ed61b511
+  attempt: b42711206bc949ecb7c29b862cd75461
+  duration_seconds: 117.11
+  revision: r2
+settings:
+  seed: 5315
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: true
+  separate_mr: true
+termination_reason: audio_end_token
+tracks:
+  vocal:
+    file: jaeul-road-vocal-main.mp3
+    management_id: audio.bgm.jaeul-road.vocal.mp3
+    version: v1
+    sha256: 5c8034057bcb67ae862c97307a47fcc2c15b5d013f37d0f2585f0ac8d9057ea7
+  instrumental:
+    file: jaeul-road-instrumental-main.mp3
+    management_id: audio.bgm.jaeul-road.instrumental.mp3
+    version: v1
+    sha256: 150f9f2d14e2aee07c3b6e3e34638b718c484cccb74c516d62f61872c708cbdf
