@@ -1,0 +1,35 @@
+schema_version: 1
+map_id: reed-knee-battle
+title: 흙탕물 속의 발톱
+status: main
+source:
+  repository: slime-workflow
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-30_09-56-22-3316f956
+  attempt: f267671a9e0c4ac1aa2f635e0e3ed9fb
+  duration_seconds: 125.515
+  revision: r4
+settings:
+  seed: 5404
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: true
+  separate_mr: true
+termination_reason: audio_end_token
+tracks:
+  instrumental:
+    file: reed-knee-battle-instrumental-main.mp3
+    management_id: audio.bgm.reed-knee-battle.instrumental.mp3
+    version: v1
+    sha256: e48d92a943c32698fe35f2cc0f9c916143777eb42c4811e81183e3bf7ffc6016
+mastering:
+  input: mr.wav
+  input_sha256: db2180e88f5a1e2e57c4aa0cbee32a112a9eeb81be55052fe409c2f2454ba6f6
+  gain_db: 4.7
+  limiter_ceiling: 0.79
+  attack_ms: 5
+  release_ms: 60
+  oversampling: 4
+  mp3_kbps: 320
+  integrated_lufs: -15.6
+  true_peak_dbtp: -1.9

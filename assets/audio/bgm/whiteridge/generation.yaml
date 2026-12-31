@@ -1,0 +1,30 @@
+schema_version: 1
+map_id: whiteridge
+title: 창가의 두 자리
+status: main
+source:
+  repository: slime-workflow
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-30_22-39-38-83a06126
+  attempt: 5b6d3ed4d9994fe9a8c4b2d0a0b450d2
+  duration_seconds: 97.245
+  revision: r2
+settings:
+  seed: 5313
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: true
+  separate_mr: true
+termination_reason: audio_end_token
+tracks:
+  vocal:
+    file: whiteridge-vocal-main.mp3
+    management_id: audio.bgm.whiteridge.vocal.mp3
+    version: v1
+    sha256: a12fa067961fc81ea42068cb781af5f83e1e77a865aeda6651d47b573597f6cd
+  instrumental:
+    file: whiteridge-instrumental-main.mp3
+    management_id: audio.bgm.whiteridge.instrumental.mp3
+    version: v1
+    sha256: 6168ee119d5c64e849abf7a3ebb05b29e6a4d834e1a5805a42ebeff8659d8255
+duration_exception: 사용자 승인 · 원본 전체 길이 유지
