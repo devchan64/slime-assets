@@ -1,0 +1,29 @@
+schema_version: 1
+map_id: starwell
+title: 별을 적는 밤
+status: main
+source:
+  repository: slime-workflow
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-31_11-45-12-e7d6ae65
+  attempt: e5ed0e0d599a47c0b8a65c56521e298e
+  duration_seconds: 112.779
+  revision: r1
+settings:
+  seed: 5318
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: true
+  separate_mr: true
+termination_reason: audio_end_token
+tracks:
+  vocal:
+    file: starwell-vocal-main.mp3
+    management_id: audio.bgm.starwell.vocal.mp3
+    version: v1
+    sha256: 6c4669e718a17eff0aac2c724e266443a0145494af5bf7f8829eec8b95266d4c
+  instrumental:
+    file: starwell-instrumental-main.mp3
+    management_id: audio.bgm.starwell.instrumental.mp3
+    version: v1
+    sha256: 67eb7c8e43727fd24a00ab58f6ae140a47478bfed3b8cef3223a2ac859a2db52

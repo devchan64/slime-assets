@@ -1,0 +1,30 @@
+schema_version: 1
+map_id: jaeul
+title: 붉은 골의 저녁장
+status: main
+source:
+  repository: slime-workflow
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-31_11-45-11-afd7ac9f
+  attempt: f81436eb19fa4f0087a8d0709f640013
+  duration_seconds: 146.947
+  revision: r1
+settings:
+  seed: 5317
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: true
+  separate_mr: true
+termination_reason: audio_end_token
+tracks:
+  vocal:
+    file: jaeul-vocal-main.mp3
+    management_id: audio.bgm.jaeul.vocal.mp3
+    version: v1
+    sha256: cf2972e0bac392e962898b7d66bfa96be0158722bf51ec4cd542146677e5455a
+  instrumental:
+    file: jaeul-instrumental-main.mp3
+    management_id: audio.bgm.jaeul.instrumental.mp3
+    version: v1
+    sha256: 502c3524414c67e1fac9bdbbe0f857e13910e1fd692ed40202b59c2142b16569
+duration_exception: 사용자 승인 · 146.947초 원본 전체 길이 유지
