@@ -23,7 +23,11 @@ from asset_service.content_map_documents import (
 
 def read_shared_property_document(current_database_connection):
     current_property_records = current_database_connection.execute(
-        'SELECT * FROM content.billboard_properties ORDER BY asset_id'
+        """SELECT properties.*
+           FROM content.billboard_properties AS properties
+           JOIN content.billboard_assets AS billboard USING (asset_id)
+           WHERE NOT billboard.retired
+           ORDER BY properties.asset_id"""
     ).fetchall()
     current_property_catalog = {
         current_property_record['asset_id']: decode_billboard_property_record(current_property_record)
