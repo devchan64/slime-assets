@@ -1,0 +1,40 @@
+schema_version: 1
+map_id: windknot-road
+title: 두 갈래의 매듭
+status: main
+source:
+  repository: slime-workflow
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-31_09-22-25-735dcbbd
+  attempt: 54498ff5d99c47759ffab91dbee52967
+  duration_seconds: 133.166
+  revision: r3
+settings:
+  seed: 5312
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: true
+  separate_mr: true
+termination_reason: audio_end_token
+tracks:
+  vocal:
+    file: windknot-road-vocal-main.mp3
+    management_id: audio.bgm.windknot-road.vocal.mp3
+    version: v1
+    sha256: 0646b871d9927e320f0f3bc500869cf7987bc6a771182c8c4db427fff8f32960
+  instrumental:
+    file: windknot-road-instrumental-main.mp3
+    management_id: audio.bgm.windknot-road.instrumental.mp3
+    version: v1
+    sha256: 12e5d540368a1370f662507549bc48c8db8e5dd5a22ac15ae8d4aab0ac06dc83
+mastering:
+  input: mr.wav
+  input_sha256: f1e236bc23e8893c450b3f22d8e0e40031f82fc3837e09635060616ab9b790fa
+  gain_db: 3.4
+  limiter_ceiling: 0.79
+  attack_ms: 5
+  release_ms: 60
+  oversampling: 4
+  mp3_kbps: 320
+  integrated_lufs: -16.0
+  true_peak_dbtp: -1.9
