@@ -145,6 +145,10 @@ class BillboardApiCases:
             current_seed_response=current_api_client.post('/internal/v1/content/seed/maps',json={
                 'documents':{'city_layouts/test.yaml':current_map_document},'buildingProperties':{}})
             current_test_case.assertEqual(current_seed_response.status_code,200,current_seed_response.text)
+            property_document_url = '/internal/v1/content/map-document?path=sprite-display-properties.yaml'
+            active_properties = current_api_client.get(property_document_url)
+            current_test_case.assertEqual(active_properties.status_code, 200, active_properties.text)
+            current_test_case.assertIn('test-grass', active_properties.json()['data'])
             current_preview_response=current_api_client.post('/internal/v1/content/retirement-preview',json={'assetId':'test-grass','expectedRevision':1})
             current_test_case.assertEqual(current_preview_response.status_code,200,current_preview_response.text)
             current_test_case.assertEqual(current_preview_response.json()['maps'][0]['removed'],2)
@@ -158,6 +162,11 @@ class BillboardApiCases:
             conflict = current_api_client.post('/internal/v1/content/retirement', json=changed_request)
             current_test_case.assertEqual(conflict.status_code, 409)
             current_test_case.assertEqual(current_api_client.get('/internal/v1/content/map-document',params={'path':'city_layouts/test.yaml'}).json()['data']['objects'],[])
+            remaining_properties = current_api_client.get(property_document_url)
+            current_test_case.assertEqual(remaining_properties.status_code, 200, remaining_properties.text)
+            expected_properties = active_properties.json()['data']
+            del expected_properties['test-grass']
+            current_test_case.assertEqual(remaining_properties.json()['data'], expected_properties)
             current_test_case.assertTrue(current_api_client.get('/internal/v1/content/billboards/test-grass').json()['retired'])
             current_test_case.assertEqual(current_api_client.get('/internal/v1/content/images/'+'a'*64).status_code,200)
             current_export_response=current_api_client.post('/internal/v1/content/snapshots/export',json={})
