@@ -182,26 +182,33 @@ def resolve_version_source(current_repository_root, current_source_path, current
     return current_archive_name
 
 
+ARCHIVED_SHEET_STATUS = "archived"
+
+
 def retired_sprite_images(tables):
-    """이미지와 모든 시트가 폐기되고 동작 연결도 해제된 버전만 원본 검사에서 제외한다."""
+    """폐기 등록 또는 미등록 보관 이력만 남고 동작 연결도 없는 이미지의 원본 검사를 생략한다."""
     bindings = {tuple(row[BINDING_SHEET_COLUMNS]) for row in tables.get(SPRITE_BINDING_TABLE, {}).values()}
     retired_images, retired_sheets = set(), set()
+    active_images, active_sheets = set(), set()
     for key, row in tables.get(TABLE, {}).items():
         data = row[3]
-        if data['source'].get('lifecycle_status') != RETIRED_REGISTRATION_STATUS:
-            continue
+        retired = data['source'].get('lifecycle_status') == RETIRED_REGISTRATION_STATUS
         if 'image' in data:
-            retired_images.add(image_history_key(key, data['source']))
+            images = retired_images if retired else active_images
+            images.add(image_history_key(key, data['source']))
         if 'sheet' in data:
-            retired_sheets.add(tuple(data['sheet']))
+            sheets = retired_sheets if retired else active_sheets
+            sheets.add(tuple(data['sheet']))
     candidates, required = set(), set()
     for key, sheet in tables[SPRITE_SHEET_TABLE].items():
         image = tuple(sheet[SHEET_IMAGE_COLUMNS])
-        if key in retired_sheets and key not in bindings:
+        archived = sheet[SpriteSheetColumn.SOURCE_METADATA].get('status') == ARCHIVED_SHEET_STATUS
+        retired = key in retired_sheets and image in retired_images
+        if (archived or retired) and key not in bindings and key not in active_sheets:
             candidates.add(image)
         else:
             required.add(image)
-    return (candidates & retired_images) - required
+    return candidates - required - active_images
 
 
 ORIGINAL_BILLBOARD_VERSION = 'v1'

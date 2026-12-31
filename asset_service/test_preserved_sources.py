@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import unittest
 
+from asset_service.ledger_import import retired_sprite_images, SPRITE_SHEET_TABLE, SPRITE_BINDING_TABLE, TABLE
 from asset_service.ledger_yaml import load_yaml
 from asset_service.registrations import canonical, read_rows
 
@@ -41,6 +42,23 @@ RETIRED_SLIME_HASH = 'e1f502d736925c3230bcc17c692753a1ed569f50ce17264df3d71d1906
 
 
 class PreservedSourceTests(unittest.TestCase):
+    def test_archived_image_must_have_no_active_consumers(self):
+        key = ('monster.slime.idle', '2.6fps')
+        image = RETIRED_SLIME_VERSION
+        sheet = [*key, *image, RETIRED_SLIME_PATH, {'status': 'archived'}]
+        tables = {SPRITE_SHEET_TABLE: {key: sheet}}
+        self.assertEqual(retired_sprite_images(tables), {image})
+        binding = ('slime', 'field', 'idle')
+        tables[SPRITE_BINDING_TABLE] = {binding: [*binding, *key]}
+        self.assertFalse(retired_sprite_images(tables))
+        tables.pop(SPRITE_BINDING_TABLE)
+        for ref in ({'image': image}, {'sheet': key}):
+            tables[TABLE] = {image: [*image, None, {'source': {}, **ref}]}
+            self.assertFalse(retired_sprite_images(tables))
+        tables.pop(TABLE)
+        tables[SPRITE_SHEET_TABLE][('monster.slime.idle', 'main')] = [*sheet[:5], {}]
+        self.assertFalse(retired_sprite_images(tables))
+
     def test_retired_slime_keeps_only_archived_metadata(self):
         actor = load_yaml((ASSET_REPOSITORY_ROOT / 'ledger/actors/monster-slime.yaml').read_bytes())
         self.assertFalse((ASSET_REPOSITORY_ROOT / RETIRED_SLIME_PATH).exists())
