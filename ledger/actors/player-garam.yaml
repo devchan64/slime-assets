@@ -120,6 +120,13 @@ image_versions:
       - 1024
       - 512
       - /registered-assets/assets/characters/garam/animations/light-leather/hurt/hurt-main.png
+    - - image.character.default.light-leather.parry.main
+      - main-edit-2026-12-31_19-07-39-6d3be86f
+      - assets/characters/garam/animations/light-leather/parry/parry-main.png
+      - a4c738c1c61a142338638bc0386c5c56547f75178486445a1908517d7f7a51f1
+      - 1920
+      - 768
+      - /registered-assets/assets/characters/garam/animations/light-leather/parry/parry-main.png
     - - image.character.default.light-leather.push-kick-main
       - main-edit-2026-12-23_09-08-19-5148fe4f
       - assets/characters/garam/animations/light-leather/push-kick/push-kick-main.png
@@ -511,6 +518,16 @@ sprite_action_bindings:
       - hurt.down_right
       - 6
       - '230'
+      - '1'
+      - null
+    - - garam
+      - battle
+      - parry
+      - character.default.light-leather.parry
+      - main.edit-2026-12-31_19-07-39-6d3be86f
+      - parry.down_right
+      - 6
+      - '220'
       - '1'
       - null
     - - garam
@@ -2680,6 +2697,66 @@ sprite_clip_frames:
       - 7
       - slash.7
       - 166
+    - - character.default.light-leather.parry
+      - main.edit-2026-12-31_19-07-39-6d3be86f
+      - parry.down_right
+      - 0
+      - parry.0
+      - 167
+    - - character.default.light-leather.parry
+      - main.edit-2026-12-31_19-07-39-6d3be86f
+      - parry.down_right
+      - 1
+      - parry.1
+      - 166
+    - - character.default.light-leather.parry
+      - main.edit-2026-12-31_19-07-39-6d3be86f
+      - parry.down_right
+      - 2
+      - parry.2
+      - 167
+    - - character.default.light-leather.parry
+      - main.edit-2026-12-31_19-07-39-6d3be86f
+      - parry.down_right
+      - 3
+      - parry.3
+      - 167
+    - - character.default.light-leather.parry
+      - main.edit-2026-12-31_19-07-39-6d3be86f
+      - parry.down_right
+      - 4
+      - parry.4
+      - 166
+    - - character.default.light-leather.parry
+      - main.edit-2026-12-31_19-07-39-6d3be86f
+      - parry.down_right
+      - 5
+      - parry.5
+      - 167
+    - - character.default.light-leather.parry
+      - main.edit-2026-12-31_19-07-39-6d3be86f
+      - parry.down_right
+      - 6
+      - parry.6
+      - 167
+    - - character.default.light-leather.parry
+      - main.edit-2026-12-31_19-07-39-6d3be86f
+      - parry.down_right
+      - 7
+      - parry.7
+      - 166
+    - - character.default.light-leather.parry
+      - main.edit-2026-12-31_19-07-39-6d3be86f
+      - parry.down_right
+      - 8
+      - parry.8
+      - 167
+    - - character.default.light-leather.parry
+      - main.edit-2026-12-31_19-07-39-6d3be86f
+      - parry.down_right
+      - 9
+      - parry.9
+      - 167
     - - character.default.light-leather.push-kick
       - main.edit-2026-12-23_09-08-19-5148fe4f
       - push-kick.down_right
@@ -5674,6 +5751,14 @@ sprite_clips:
       - slash.down_right
       - 0
       - slash
+      - down_right
+      - false
+      - null
+    - - character.default.light-leather.parry
+      - main.edit-2026-12-31_19-07-39-6d3be86f
+      - parry.down_right
+      - 0
+      - parry
       - down_right
       - false
       - null
@@ -9552,6 +9637,106 @@ sprite_frames:
       - 384
       - '51'
       - '382'
+    - - character.default.light-leather.parry
+      - main.edit-2026-12-31_19-07-39-6d3be86f
+      - parry.0
+      - 0
+      - 0
+      - 0
+      - 384
+      - 384
+      - '104'
+      - '371'
+    - - character.default.light-leather.parry
+      - main.edit-2026-12-31_19-07-39-6d3be86f
+      - parry.1
+      - 1
+      - 384
+      - 0
+      - 384
+      - 384
+      - '104'
+      - '371'
+    - - character.default.light-leather.parry
+      - main.edit-2026-12-31_19-07-39-6d3be86f
+      - parry.2
+      - 2
+      - 768
+      - 0
+      - 384
+      - 384
+      - '104'
+      - '371'
+    - - character.default.light-leather.parry
+      - main.edit-2026-12-31_19-07-39-6d3be86f
+      - parry.3
+      - 3
+      - 1152
+      - 0
+      - 384
+      - 384
+      - '104'
+      - '371'
+    - - character.default.light-leather.parry
+      - main.edit-2026-12-31_19-07-39-6d3be86f
+      - parry.4
+      - 4
+      - 1536
+      - 0
+      - 384
+      - 384
+      - '104'
+      - '371'
+    - - character.default.light-leather.parry
+      - main.edit-2026-12-31_19-07-39-6d3be86f
+      - parry.5
+      - 5
+      - 0
+      - 384
+      - 384
+      - 384
+      - '104'
+      - '371'
+    - - character.default.light-leather.parry
+      - main.edit-2026-12-31_19-07-39-6d3be86f
+      - parry.6
+      - 6
+      - 384
+      - 384
+      - 384
+      - 384
+      - '104'
+      - '371'
+    - - character.default.light-leather.parry
+      - main.edit-2026-12-31_19-07-39-6d3be86f
+      - parry.7
+      - 7
+      - 768
+      - 384
+      - 384
+      - 384
+      - '104'
+      - '371'
+    - - character.default.light-leather.parry
+      - main.edit-2026-12-31_19-07-39-6d3be86f
+      - parry.8
+      - 8
+      - 1152
+      - 384
+      - 384
+      - 384
+      - '104'
+      - '371'
+    - - character.default.light-leather.parry
+      - main.edit-2026-12-31_19-07-39-6d3be86f
+      - parry.9
+      - 9
+      - 1536
+      - 384
+      - 384
+      - 384
+      - '104'
+      - '371'
     - - character.default.light-leather.push-kick
       - main.edit-2026-12-23_09-08-19-5148fe4f
       - push-kick.0
@@ -14209,6 +14394,12 @@ sprite_markers:
       - 5
       - hit
       - 0
+    - - character.default.light-leather.parry
+      - main.edit-2026-12-31_19-07-39-6d3be86f
+      - parry.down_right
+      - 6
+      - hit
+      - 0
     - - character.default.light-leather.push-kick
       - main.edit-2026-12-23_09-08-19-5148fe4f
       - push-kick.down_right
@@ -15411,6 +15602,51 @@ sprite_sheet_versions:
         version: v1
       - 8190dbf1cc597958c380ac113a2058b5fceea3032cb103451ac7c46621595f52
       - 0cd7a581658c9f08505954d43c6c93b5a89f90754c489b1a3c81cc7156fc4281
+      - 6
+      - true
+    - - character.default.light-leather.parry
+      - main.edit-2026-12-31_19-07-39-6d3be86f
+      - image.character.default.light-leather.parry.main
+      - main-edit-2026-12-31_19-07-39-6d3be86f
+      - assets/characters/garam/animations/light-leather/parry/parry-main.animation.json
+      - adopted_from: r2
+        background: transparent
+        bodyReference:
+          frameId: parry.0
+          headY: 151
+        columns: 5
+        description: 가람 라이트아머 롱소드 흘리기 main · r2 10프레임
+        expectedBinding: null
+        flipX: true
+        frame_order: row-major
+        gameBodyHeight: 80
+        loop: false
+        paletteHistoryId: 2026-12-31_18-54-50-3e2bcc82
+        playback_fps: 6
+        referenceBodyHeight: 220
+        replaceBinding:
+        - garam
+        - battle
+        - parry
+        rows: 2
+        schema_version: 1
+        sheetHistoryId: 2026-12-31_19-07-39-6d3be86f
+        source: minimax-h3-ref2va-2026-12-31_13-39-03-d72baca0-6fps-r2-384px
+        sourceAttempt: c91252c39bb54d2d99d17d8805ed2be4
+        sourceFramesOneBased:
+        - 13
+        - 16
+        - 19
+        - 23
+        - 27
+        - 30
+        - 33
+        - 37
+        - 41
+        - 47
+        version: main
+      - 6fb2c37e8faee2904be3dce8d4c219138e82c038b6352d4cf9b9dea7d602b70c
+      - d2b1d8c4f81cd6e50bc9f9bc24fd0c0042f19dac11816b4d03f6b6e8c5e35ef6
       - 6
       - true
     - - character.default.light-leather.push-kick
@@ -17237,6 +17473,14 @@ registrations:
     sheetHistoryId: 2026-12-25_20-01-18-b585e203
   version: main
 - image: original
+  managementId: image.character.default.light-leather.parry.main
+  source:
+    operation: minimax-h3-ref2va-2026-12-31_13-39-03-d72baca0-6fps-r2-384px
+    path: baseline/player/garam/sprite-sheets/garam-longsword-parry-left-28frames-main.png
+    repository: slime-workflow
+    sheetHistoryId: 2026-12-31_19-07-39-6d3be86f
+  version: main
+- image: original
   managementId: image.character.default.light-leather.push-kick-main
   source:
     operation: minimax-h3-ref2va-2026-12-22_21-58-57-0a4b212c-6fps-r5-384px
@@ -17332,6 +17576,16 @@ registrations:
     repository: minimax-h3-ref2va-2026-12-22_13-34-44-ac76fb1a-6fps-r4-384px
     sheetHistoryId: 2026-12-24_21-01-08-f41450b2
   version: v1
+- managementId: sprite.animation.characters.default.light-leather.parry.main
+  sheet:
+  - character.default.light-leather.parry
+  - main.edit-2026-12-31_19-07-39-6d3be86f
+  source:
+    operation: minimax-h3-ref2va-2026-12-31_13-39-03-d72baca0-6fps-r2-384px
+    path: baseline/player/garam/sprite-sheets/garam-longsword-parry-left-28frames-main.png
+    repository: slime-workflow
+    sheetHistoryId: 2026-12-31_19-07-39-6d3be86f
+  version: main
 - managementId: sprite.animation.characters.default.light-leather.push-kick-main
   sheet:
   - character.default.light-leather.push-kick

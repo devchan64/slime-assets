@@ -89,7 +89,7 @@ PLAYER_IDLE_PATH = (
     f'{CHARACTER_ASSET_PREFIX}{{}}/{ACTOR_ANIMATION_DIRECTORY}/{IDLE_ACTION_NAME}/'
     f'{IDLE_ACTION_NAME}-{ADOPTED_SHEET_VERSION}{ANIMATION_DOCUMENT_SUFFIX}'
 )
-PLAYER_BATTLE_ACTIONS = ('push-kick', 'heavy-slash', 'rising-slash', 'thrust', 'strong-strike', HURT_ACTION_NAME)
+PLAYER_BATTLE_ACTIONS = ('push-kick', 'heavy-slash', 'rising-slash', 'thrust', 'strong-strike', 'parry', HURT_ACTION_NAME)
 PLAYER_ACTION_BY_PATH = {
     f'assets/characters/garam/animations/light-leather/{battle_action_name}/{battle_action_name}-main.animation.json': battle_action_name
     for battle_action_name in PLAYER_BATTLE_ACTIONS
