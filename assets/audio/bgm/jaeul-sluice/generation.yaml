@@ -1,0 +1,40 @@
+schema_version: 1
+map_id: jaeul-sluice
+title: 물길의 심지
+status: main
+source:
+  repository: slime-workflow
+  model: MiniMaxAI/MiniMax-Music3
+  generation_id: 2026-12-31_13-48-28-62de31c6
+  attempt: d360d79e92e84d9aaf39e9a8de080939
+  duration_seconds: 111.932
+  revision: r2
+settings:
+  seed: 5316
+  min_duration_seconds: 0
+  max_duration_seconds: 360.0
+  loop_request: true
+  separate_mr: true
+termination_reason: audio_end_token
+tracks:
+  vocal:
+    file: jaeul-sluice-vocal-main.mp3
+    management_id: audio.bgm.jaeul-sluice.vocal.mp3
+    version: v1
+    sha256: aa76fc42ee25d4e53c35934fec0bf7b4513cd54f39a5e99550c3f0493c4f92ef
+  instrumental:
+    file: jaeul-sluice-instrumental-main.mp3
+    management_id: audio.bgm.jaeul-sluice.instrumental.mp3
+    version: v1
+    sha256: 16ffbaeeb60b0c537a69f6a1f3ce80b3614485ae0384f5e5490d4678847b55c8
+mastering:
+  input: mr.wav
+  input_sha256: 30c17e05769632da1a1b246c9bf521d85530a1531b154f09a3492ebbd6298711
+  gain_db: 3.4
+  limiter_ceiling: 0.79
+  attack_ms: 5
+  release_ms: 60
+  oversampling: 4
+  mp3_kbps: 320
+  integrated_lufs: -16.2
+  true_peak_dbtp: -1.8
