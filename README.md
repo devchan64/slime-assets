@@ -12,6 +12,10 @@
 
 소스 수정은 [에셋 서비스 소스 읽기](asset_service/ONBOARDING.md)에서 시작한다. 원장 선택 기준과 작업별 선별 검사, 격리 DB가 필요한 경로를 정리했다.
 
+## 공개 전장 미리보기
+
+[공개 정원과 계단 전장](assets/samples/community-battlefield-main.yaml)은 [에셋 등록부](ledger/catalog/samples.yaml)의 `sample.community-battlefield`로 관리한다. `surface`에는 공통 격자·높이·경사·차단 칸을, `map`에는 정원의 시작점과 연결을, `field`에는 전장 지면과 진영별 시작점을 둔다. 공식 조우 목록에는 넣지 않는다. 등록 내용 변경 시 프론트의 `src/dev/community-battlefield.json`에서 `terrainRef`의 버전과 SHA-256도 대조한다.
+
 ## 원장 확인
 
 Python 3과 LibYAML을 지원하는 PyYAML로 저장소 루트에서 실행한다.

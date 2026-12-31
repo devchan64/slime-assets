@@ -1,0 +1,131 @@
+surface:
+  columns: 5
+  rows: 4
+  terrainMovementVersion: 2
+  elevations:
+  - - 0
+    - 0
+    - 0
+    - 1
+    - 1
+  - - 0
+    - 0
+    - 0
+    - 1
+    - 1
+  - - 0
+    - 0
+    - 0
+    - 1
+    - 1
+  - - 0
+    - 0
+    - 0
+    - 1
+    - 1
+  blocked: []
+  ramps:
+  - start:
+      column: 2
+      row: 1
+    end:
+      column: 3
+      row: 1
+map:
+  id: sample-garden
+  name: 샘플 정원
+  version: 1
+  startPoint:
+    column: 1
+    row: 1
+  connections:
+  - column: 0
+    row: 1
+    id: west
+    target: sample-garden
+  - column: 4
+    row: 1
+    id: east
+    target: sample-garden
+  - column: 2
+    row: 3
+    id: south
+    target: sample-garden
+field:
+  obstacleLayout: explicit
+  id: sample-terrace
+  name: 샘플 계단 정원
+  version: 1
+  selection: event
+  allySpawns:
+  - column: 1
+    row: 1
+  enemySpawns:
+  - column: 3
+    row: 2
+  cells:
+  - column: 0
+    row: 0
+    terrain: grass
+  - column: 1
+    row: 0
+    terrain: grass
+  - column: 2
+    row: 0
+    terrain: grass
+  - column: 3
+    row: 0
+    terrain: grass
+  - column: 4
+    row: 0
+    terrain: grass
+  - column: 0
+    row: 1
+    terrain: grass
+  - column: 1
+    row: 1
+    terrain: grass
+  - column: 2
+    row: 1
+    terrain: grass
+  - column: 3
+    row: 1
+    terrain: grass
+  - column: 4
+    row: 1
+    terrain: grass
+  - column: 0
+    row: 2
+    terrain: grass
+  - column: 1
+    row: 2
+    terrain: grass
+  - column: 2
+    row: 2
+    terrain: grass
+  - column: 3
+    row: 2
+    terrain: grass
+  - column: 4
+    row: 2
+    terrain: grass
+  - column: 0
+    row: 3
+    terrain: grass
+  - column: 1
+    row: 3
+    terrain: grass
+  - column: 2
+    row: 3
+    terrain: grass
+  - column: 3
+    row: 3
+    terrain: grass
+  - column: 4
+    row: 3
+    terrain: grass
+  environment:
+    themeId: meadow
+    backdrop: meadow
+    terrainPalette:
+    - grass
