@@ -3661,8 +3661,6 @@ billboards:
     texture_key_occurrences: 4
   - path: assets/maps/city_layouts/potpass.yaml
     texture_key_occurrences: 2
-  - path: assets/maps/city_layouts/starwell.yaml
-    texture_key_occurrences: 6
   - path: assets/maps/city_layouts/stonewarm.yaml
     texture_key_occurrences: 2
   - path: assets/maps/city_layouts/whiteridge.yaml
@@ -4097,7 +4095,9 @@ billboards:
   asset_ref:
     management_id: image.scenery.town-iseulon-notice-board-v1
     version: v1
-  map_references: []
+  map_references:
+  - path: assets/maps/city_layouts/iseulon.yaml
+    texture_key_occurrences: 1
   source_file:
     path: assets/billboards/town-iseulon-notice-board-v1.png
     width: 202
@@ -4152,7 +4152,9 @@ billboards:
   asset_ref:
     management_id: image.scenery.town-jaeul-notice-board-v1
     version: v1
-  map_references: []
+  map_references:
+  - path: assets/maps/city_layouts/jaeul.yaml
+    texture_key_occurrences: 2
   source_file:
     path: assets/billboards/town-jaeul-notice-board-v1.png
     width: 188
@@ -4345,17 +4347,7 @@ billboards:
   asset_ref:
     management_id: image.scenery.town-notice-board-v1
     version: v1
-  map_references:
-  - path: assets/maps/city_layouts/iseulon.yaml
-    texture_key_occurrences: 1
-  - path: assets/maps/city_layouts/jaeul.yaml
-    texture_key_occurrences: 2
-  - path: assets/maps/city_layouts/stonewarm.yaml
-    texture_key_occurrences: 1
-  - path: assets/maps/city_layouts/whiteridge.yaml
-    texture_key_occurrences: 1
-  - path: assets/maps/city_layouts/windknot.yaml
-    texture_key_occurrences: 2
+  map_references: []
   source_file:
     path: assets/billboards/town-notice-board-v1.png
     width: 90
@@ -5711,7 +5703,9 @@ billboards:
   asset_ref:
     management_id: image.scenery.town-starwell-star-lantern-v1
     version: v1
-  map_references: []
+  map_references:
+  - path: assets/maps/city_layouts/starwell.yaml
+    texture_key_occurrences: 6
   source_file:
     path: assets/billboards/town-starwell-star-lantern-v1.png
     width: 97
@@ -6011,7 +6005,9 @@ billboards:
   asset_ref:
     management_id: image.scenery.town-stonewarm-notice-board-v1
     version: v1
-  map_references: []
+  map_references:
+  - path: assets/maps/city_layouts/stonewarm.yaml
+    texture_key_occurrences: 1
   source_file:
     path: assets/billboards/town-stonewarm-notice-board-v1.png
     width: 196
@@ -6574,7 +6570,9 @@ billboards:
   asset_ref:
     management_id: image.scenery.town-whiteridge-notice-board-v1
     version: v1
-  map_references: []
+  map_references:
+  - path: assets/maps/city_layouts/whiteridge.yaml
+    texture_key_occurrences: 1
   source_file:
     path: assets/billboards/town-whiteridge-notice-board-v1.png
     width: 212
@@ -6629,7 +6627,9 @@ billboards:
   asset_ref:
     management_id: image.scenery.town-windknot-notice-board-v1
     version: v1
-  map_references: []
+  map_references:
+  - path: assets/maps/city_layouts/windknot.yaml
+    texture_key_occurrences: 2
   source_file:
     path: assets/billboards/town-windknot-notice-board-v1.png
     width: 190
