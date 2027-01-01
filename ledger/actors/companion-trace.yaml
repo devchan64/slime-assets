@@ -22,6 +22,13 @@ image_versions:
       - 1536
       - 512
       - /registered-assets/assets/characters/trace/animations/idle/idle-main.png
+    - - sprite.image.characters.trace.walk.main
+      - main
+      - assets/characters/trace/animations/walk/walk-main.png
+      - 9696f9e2bb1a81e05b11b792a4ce7c7da8f74f6d9da261bed71492397e6e98ee
+      - 1280
+      - 512
+      - /registered-assets/assets/characters/trace/animations/walk/walk-main.png
 sprite_action_bindings:
   columns:
     - profile_id
@@ -41,6 +48,16 @@ sprite_action_bindings:
       - character.trace.idle
       - main.edit-2027-01-01_18-48-15-653017ad
       - idle.down_right
+      - 6
+      - '252'
+      - '1'
+      - null
+    - - trace
+      - story
+      - walk
+      - character.trace.walk
+      - main
+      - walk.down_right
       - 6
       - '252'
       - '1'
@@ -132,6 +149,66 @@ sprite_clip_frames:
       - 11
       - frame.11
       - 167
+    - - character.trace.walk
+      - main
+      - walk.down_right
+      - 0
+      - frame.0
+      - 167
+    - - character.trace.walk
+      - main
+      - walk.down_right
+      - 1
+      - frame.1
+      - 166
+    - - character.trace.walk
+      - main
+      - walk.down_right
+      - 2
+      - frame.2
+      - 167
+    - - character.trace.walk
+      - main
+      - walk.down_right
+      - 3
+      - frame.3
+      - 167
+    - - character.trace.walk
+      - main
+      - walk.down_right
+      - 4
+      - frame.4
+      - 166
+    - - character.trace.walk
+      - main
+      - walk.down_right
+      - 5
+      - frame.5
+      - 167
+    - - character.trace.walk
+      - main
+      - walk.down_right
+      - 6
+      - frame.6
+      - 167
+    - - character.trace.walk
+      - main
+      - walk.down_right
+      - 7
+      - frame.7
+      - 166
+    - - character.trace.walk
+      - main
+      - walk.down_right
+      - 8
+      - frame.8
+      - 167
+    - - character.trace.walk
+      - main
+      - walk.down_right
+      - 9
+      - frame.9
+      - 167
 sprite_clips:
   columns:
     - animation_id
@@ -156,6 +233,14 @@ sprite_clips:
       - idle.down_right
       - 0
       - idle
+      - down_right
+      - true
+      - null
+    - - character.trace.walk
+      - main
+      - walk.down_right
+      - 0
+      - walk
       - down_right
       - true
       - null
@@ -302,6 +387,106 @@ sprite_frames:
       - 256
       - '124'
       - '254'
+    - - character.trace.walk
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.trace.walk
+      - main
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.trace.walk
+      - main
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.trace.walk
+      - main
+      - frame.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.trace.walk
+      - main
+      - frame.4
+      - 4
+      - 1024
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.trace.walk
+      - main
+      - frame.5
+      - 5
+      - 0
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.trace.walk
+      - main
+      - frame.6
+      - 6
+      - 256
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.trace.walk
+      - main
+      - frame.7
+      - 7
+      - 512
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.trace.walk
+      - main
+      - frame.8
+      - 8
+      - 768
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.trace.walk
+      - main
+      - frame.9
+      - 9
+      - 1024
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
 sprite_markers:
   columns:
     - animation_id
@@ -397,6 +582,23 @@ sprite_sheet_versions:
       - 4a2393d2321b55ca6b1bd467e7ffda34da102139d74cada5bfde5bcf635765c2
       - 6
       - false
+    - - character.trace.walk
+      - main
+      - sprite.image.characters.trace.walk.main
+      - main
+      - assets/characters/trace/animations/walk/walk-main.animation.json
+      - confirmedRevision: r27.1
+        expectedBinding: null
+        referenceBodyHeight: 252
+        replaceBinding:
+        - trace
+        - story
+        - walk
+        source: minimax-h3-ref2va-2027-01-01_17-28-38-c5eb6193-palette-6d13b427-r27.1
+      - e22293d18faac8fea61c45510bfc8198b53282e2bc4215bc4c4412f75fe91c40
+      - 3d38edb20093c77522d6ec8430583cc15e8e527c00840d247cc8ba96884b4c40
+      - 6
+      - false
 registrations:
 - managementId: sprite.animation.characters.trace.idle.main
   sheet:
@@ -406,9 +608,21 @@ registrations:
     repository: minimax-h3-ref2va-2027-01-01_17-28-37-f8178830-palette-c0234cde-r27.2
     sheetHistoryId: 2027-01-01_18-48-15-653017ad
   version: main
+- managementId: sprite.animation.characters.trace.walk.main
+  sheet:
+  - character.trace.walk
+  - main
+  source:
+    repository: minimax-h3-ref2va-2027-01-01_17-28-38-c5eb6193-palette-6d13b427-r27.1
+  version: main
 - image: original
   managementId: sprite.image.characters.trace.idle.main
   source:
     repository: minimax-h3-ref2va-2027-01-01_17-28-37-f8178830-palette-c0234cde-r27.2
     sheetHistoryId: 2027-01-01_18-48-15-653017ad
+  version: main
+- image: original
+  managementId: sprite.image.characters.trace.walk.main
+  source:
+    repository: minimax-h3-ref2va-2027-01-01_17-28-38-c5eb6193-palette-6d13b427-r27.1
   version: main
