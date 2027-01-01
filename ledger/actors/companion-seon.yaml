@@ -22,6 +22,20 @@ image_versions:
       - 1536
       - 1152
       - /registered-assets/assets/characters/seon/animations/attack/attack-main.png
+    - - sprite.image.characters.seon.hurt.main
+      - main
+      - assets/characters/seon/animations/hurt/hurt-main.png
+      - e65275dbe4de1a01b0311e10a98ab10d69f466b64e3d62208dcb1c8c42e660eb
+      - 768
+      - 512
+      - /registered-assets/assets/characters/seon/animations/hurt/hurt-main.png
+    - - sprite.image.characters.seon.hurt.main
+      - main-edit-2027-01-01_11-26-27-54b99cfa
+      - assets/characters/seon/animations/hurt/hurt-main.png
+      - e65275dbe4de1a01b0311e10a98ab10d69f466b64e3d62208dcb1c8c42e660eb
+      - 768
+      - 512
+      - /registered-assets/assets/characters/seon/animations/hurt/hurt-main.png
     - - sprite.image.characters.seon.idle.v1
       - v1
       - assets/characters/seon/animations/idle/idle-v1.png
@@ -113,6 +127,16 @@ sprite_action_bindings:
       - attack.down_right
       - 6
       - '284'
+      - '1'
+      - null
+    - - seon
+      - battle
+      - hurt
+      - character.seon.hurt
+      - main.edit-2027-01-01_11-26-27-54b99cfa
+      - hurt.down_right
+      - 6
+      - '217'
       - '1'
       - null
     - - seon
@@ -297,6 +321,78 @@ sprite_clip_frames:
       - attack.down_right
       - 11
       - frame.11
+      - 167
+    - - character.seon.hurt
+      - main
+      - hurt.down_right
+      - 0
+      - frame.0
+      - 167
+    - - character.seon.hurt
+      - main
+      - hurt.down_right
+      - 1
+      - frame.1
+      - 166
+    - - character.seon.hurt
+      - main
+      - hurt.down_right
+      - 2
+      - frame.2
+      - 167
+    - - character.seon.hurt
+      - main
+      - hurt.down_right
+      - 3
+      - frame.3
+      - 167
+    - - character.seon.hurt
+      - main
+      - hurt.down_right
+      - 4
+      - frame.4
+      - 166
+    - - character.seon.hurt
+      - main
+      - hurt.down_right
+      - 5
+      - frame.5
+      - 167
+    - - character.seon.hurt
+      - main.edit-2027-01-01_11-26-27-54b99cfa
+      - hurt.down_right
+      - 0
+      - frame.0
+      - 167
+    - - character.seon.hurt
+      - main.edit-2027-01-01_11-26-27-54b99cfa
+      - hurt.down_right
+      - 1
+      - frame.1
+      - 166
+    - - character.seon.hurt
+      - main.edit-2027-01-01_11-26-27-54b99cfa
+      - hurt.down_right
+      - 2
+      - frame.2
+      - 167
+    - - character.seon.hurt
+      - main.edit-2027-01-01_11-26-27-54b99cfa
+      - hurt.down_right
+      - 3
+      - frame.3
+      - 167
+    - - character.seon.hurt
+      - main.edit-2027-01-01_11-26-27-54b99cfa
+      - hurt.down_right
+      - 4
+      - frame.4
+      - 166
+    - - character.seon.hurt
+      - main.edit-2027-01-01_11-26-27-54b99cfa
+      - hurt.down_right
+      - 5
+      - frame.5
       - 167
     - - character.seon.idle
       - v1
@@ -1141,6 +1237,22 @@ sprite_clips:
       - down_right
       - false
       - null
+    - - character.seon.hurt
+      - main
+      - hurt.down_right
+      - 0
+      - hurt
+      - down_right
+      - false
+      - null
+    - - character.seon.hurt
+      - main.edit-2027-01-01_11-26-27-54b99cfa
+      - hurt.down_right
+      - 0
+      - hurt
+      - down_right
+      - false
+      - null
     - - character.seon.idle
       - v1
       - idle.down_right
@@ -1474,6 +1586,126 @@ sprite_frames:
       - 384
       - '94'
       - '366'
+    - - character.seon.hurt
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '124'
+      - '253'
+    - - character.seon.hurt
+      - main
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '124'
+      - '253'
+    - - character.seon.hurt
+      - main
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '124'
+      - '253'
+    - - character.seon.hurt
+      - main
+      - frame.3
+      - 3
+      - 0
+      - 256
+      - 256
+      - 256
+      - '124'
+      - '253'
+    - - character.seon.hurt
+      - main
+      - frame.4
+      - 4
+      - 256
+      - 256
+      - 256
+      - 256
+      - '124'
+      - '253'
+    - - character.seon.hurt
+      - main
+      - frame.5
+      - 5
+      - 512
+      - 256
+      - 256
+      - 256
+      - '124'
+      - '253'
+    - - character.seon.hurt
+      - main.edit-2027-01-01_11-26-27-54b99cfa
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '124'
+      - '253'
+    - - character.seon.hurt
+      - main.edit-2027-01-01_11-26-27-54b99cfa
+      - frame.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '124'
+      - '253'
+    - - character.seon.hurt
+      - main.edit-2027-01-01_11-26-27-54b99cfa
+      - frame.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '124'
+      - '253'
+    - - character.seon.hurt
+      - main.edit-2027-01-01_11-26-27-54b99cfa
+      - frame.3
+      - 3
+      - 0
+      - 256
+      - 256
+      - 256
+      - '124'
+      - '253'
+    - - character.seon.hurt
+      - main.edit-2027-01-01_11-26-27-54b99cfa
+      - frame.4
+      - 4
+      - 256
+      - 256
+      - 256
+      - 256
+      - '124'
+      - '253'
+    - - character.seon.hurt
+      - main.edit-2027-01-01_11-26-27-54b99cfa
+      - frame.5
+      - 5
+      - 512
+      - 256
+      - 256
+      - 256
+      - '124'
+      - '253'
     - - character.seon.idle
       - v1
       - frame.0
@@ -2849,6 +3081,12 @@ sprite_markers:
       - 5
       - hit
       - 0
+    - - character.seon.hurt
+      - main.edit-2027-01-01_11-26-27-54b99cfa
+      - hurt.down_right
+      - 1
+      - hurtStart
+      - 0
 sprite_profiles:
   columns:
     - profile_id
@@ -2926,6 +3164,57 @@ sprite_sheet_versions:
         source: minimax-h3-i2v-2027-01-01_00-36-55-43fd835e-palette-e769ac1f-r27.1
       - 900f9d33515885396d6dc62e6568e691f83500b7609ed0633a89dbadbad112ae
       - 9ec3de8ebc6508892a162e96241e7e95749e3df10de944650a914060f4a17456
+      - 6
+      - true
+    - - character.seon.hurt
+      - main
+      - sprite.image.characters.seon.hurt.main
+      - main
+      - assets/characters/seon/animations/hurt/hurt-main.animation.json
+      - confirmedRevision: r27.1
+        expectedBinding: null
+        referenceBodyHeight: 217
+        replaceBinding:
+        - seon
+        - battle
+        - hurt
+        source: minimax-h3-i2v-2027-01-01_09-59-28-1d538347-palette-cd401f5c-r27.2
+      - 346a207703d1102d8016de852c450fdcf0f6212a348d9e8cbe1ff16cb8346a21
+      - 52546ab625b5bbf6a873beeff1292d5a3dbbffa6fb78a85dd6c81bb113716977
+      - 6
+      - false
+    - - character.seon.hurt
+      - main.edit-2027-01-01_11-26-27-54b99cfa
+      - sprite.image.characters.seon.hurt.main
+      - main-edit-2027-01-01_11-26-27-54b99cfa
+      - assets/characters/seon/animations/hurt/hurt-main.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 36
+        confirmedRevision: r27.1
+        expectedBinding: null
+        previousRegistrations:
+        - managementId: sprite.animation.characters.seon.hurt.main
+          path: assets/characters/seon/animations/hurt/hurt-main.animation.json
+          sha256: 346a207703d1102d8016de852c450fdcf0f6212a348d9e8cbe1ff16cb8346a21
+          source:
+            repository: minimax-h3-i2v-2027-01-01_09-59-28-1d538347-palette-cd401f5c-r27.2
+          version: main
+        - managementId: sprite.image.characters.seon.hurt.main
+          path: assets/characters/seon/animations/hurt/hurt-main.png
+          sha256: e65275dbe4de1a01b0311e10a98ab10d69f466b64e3d62208dcb1c8c42e660eb
+          source:
+            repository: minimax-h3-i2v-2027-01-01_09-59-28-1d538347-palette-cd401f5c-r27.2
+          version: main
+        referenceBodyHeight: 217
+        replaceBinding:
+        - seon
+        - battle
+        - hurt
+        sheetHistoryId: 2027-01-01_11-26-27-54b99cfa
+        source: minimax-h3-i2v-2027-01-01_09-59-28-1d538347-palette-cd401f5c-r27.2
+      - fc881ace59d846eb3e1209dbb67e7eb3900c4e234b9a0e552e90db478ef8a982
+      - 97c6b8f26dd48f6b23a37b256fdbe65864a4a85166e401b2a66398ff8fbba8e6
       - 6
       - true
     - - character.seon.idle
@@ -3166,6 +3455,14 @@ registrations:
     repository: minimax-h3-i2v-2027-01-01_00-36-55-43fd835e-palette-e769ac1f-r27.1
     sheetHistoryId: 2027-01-01_10-38-56-451b68b9
   version: main
+- managementId: sprite.animation.characters.seon.hurt.main
+  sheet:
+  - character.seon.hurt
+  - main.edit-2027-01-01_11-26-27-54b99cfa
+  source:
+    repository: minimax-h3-i2v-2027-01-01_09-59-28-1d538347-palette-cd401f5c-r27.2
+    sheetHistoryId: 2027-01-01_11-26-27-54b99cfa
+  version: main
 - managementId: sprite.animation.characters.seon.idle.v1
   sheet:
   - character.seon.idle
@@ -3195,6 +3492,12 @@ registrations:
   source:
     repository: minimax-h3-i2v-2027-01-01_00-36-55-43fd835e-palette-e769ac1f-r27.1
     sheetHistoryId: 2027-01-01_10-38-56-451b68b9
+  version: main
+- image: original
+  managementId: sprite.image.characters.seon.hurt.main
+  source:
+    repository: minimax-h3-i2v-2027-01-01_09-59-28-1d538347-palette-cd401f5c-r27.2
+    sheetHistoryId: 2027-01-01_11-26-27-54b99cfa
   version: main
 - image: original
   managementId: sprite.image.characters.seon.idle.v1
