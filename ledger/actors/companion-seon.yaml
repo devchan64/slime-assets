@@ -8,6 +8,20 @@ image_versions:
     - image_height
     - published_path
   rows:
+    - - sprite.image.characters.seon.attack.main
+      - main
+      - assets/characters/seon/animations/attack/attack-main.png
+      - 7a242281590d81df35862dd11f2501a37a8a291c1d1eb0215dd4a54aa896defe
+      - 1536
+      - 1152
+      - /registered-assets/assets/characters/seon/animations/attack/attack-main.png
+    - - sprite.image.characters.seon.attack.main
+      - main-edit-2027-01-01_10-38-56-451b68b9
+      - assets/characters/seon/animations/attack/attack-main.png
+      - 7a242281590d81df35862dd11f2501a37a8a291c1d1eb0215dd4a54aa896defe
+      - 1536
+      - 1152
+      - /registered-assets/assets/characters/seon/animations/attack/attack-main.png
     - - sprite.image.characters.seon.idle.v1
       - v1
       - assets/characters/seon/animations/idle/idle-v1.png
@@ -93,6 +107,16 @@ sprite_action_bindings:
   rows:
     - - seon
       - battle
+      - attack
+      - character.seon.attack
+      - main.edit-2027-01-01_10-38-56-451b68b9
+      - attack.down_right
+      - 6
+      - '284'
+      - '1'
+      - null
+    - - seon
+      - battle
       - ready
       - character.seon.ready
       - main.edit-2027-01-01_07-38-15-e24ede2f
@@ -130,6 +154,150 @@ sprite_clip_frames:
     - frame_id
     - duration_ms
   rows:
+    - - character.seon.attack
+      - main
+      - attack.down_right
+      - 0
+      - frame.0
+      - 167
+    - - character.seon.attack
+      - main
+      - attack.down_right
+      - 1
+      - frame.1
+      - 166
+    - - character.seon.attack
+      - main
+      - attack.down_right
+      - 2
+      - frame.2
+      - 167
+    - - character.seon.attack
+      - main
+      - attack.down_right
+      - 3
+      - frame.3
+      - 167
+    - - character.seon.attack
+      - main
+      - attack.down_right
+      - 4
+      - frame.4
+      - 166
+    - - character.seon.attack
+      - main
+      - attack.down_right
+      - 5
+      - frame.5
+      - 167
+    - - character.seon.attack
+      - main
+      - attack.down_right
+      - 6
+      - frame.6
+      - 167
+    - - character.seon.attack
+      - main
+      - attack.down_right
+      - 7
+      - frame.7
+      - 166
+    - - character.seon.attack
+      - main
+      - attack.down_right
+      - 8
+      - frame.8
+      - 167
+    - - character.seon.attack
+      - main
+      - attack.down_right
+      - 9
+      - frame.9
+      - 167
+    - - character.seon.attack
+      - main
+      - attack.down_right
+      - 10
+      - frame.10
+      - 166
+    - - character.seon.attack
+      - main
+      - attack.down_right
+      - 11
+      - frame.11
+      - 167
+    - - character.seon.attack
+      - main.edit-2027-01-01_10-38-56-451b68b9
+      - attack.down_right
+      - 0
+      - frame.0
+      - 167
+    - - character.seon.attack
+      - main.edit-2027-01-01_10-38-56-451b68b9
+      - attack.down_right
+      - 1
+      - frame.1
+      - 166
+    - - character.seon.attack
+      - main.edit-2027-01-01_10-38-56-451b68b9
+      - attack.down_right
+      - 2
+      - frame.2
+      - 167
+    - - character.seon.attack
+      - main.edit-2027-01-01_10-38-56-451b68b9
+      - attack.down_right
+      - 3
+      - frame.3
+      - 167
+    - - character.seon.attack
+      - main.edit-2027-01-01_10-38-56-451b68b9
+      - attack.down_right
+      - 4
+      - frame.4
+      - 166
+    - - character.seon.attack
+      - main.edit-2027-01-01_10-38-56-451b68b9
+      - attack.down_right
+      - 5
+      - frame.5
+      - 167
+    - - character.seon.attack
+      - main.edit-2027-01-01_10-38-56-451b68b9
+      - attack.down_right
+      - 6
+      - frame.6
+      - 167
+    - - character.seon.attack
+      - main.edit-2027-01-01_10-38-56-451b68b9
+      - attack.down_right
+      - 7
+      - frame.7
+      - 166
+    - - character.seon.attack
+      - main.edit-2027-01-01_10-38-56-451b68b9
+      - attack.down_right
+      - 8
+      - frame.8
+      - 167
+    - - character.seon.attack
+      - main.edit-2027-01-01_10-38-56-451b68b9
+      - attack.down_right
+      - 9
+      - frame.9
+      - 167
+    - - character.seon.attack
+      - main.edit-2027-01-01_10-38-56-451b68b9
+      - attack.down_right
+      - 10
+      - frame.10
+      - 166
+    - - character.seon.attack
+      - main.edit-2027-01-01_10-38-56-451b68b9
+      - attack.down_right
+      - 11
+      - frame.11
+      - 167
     - - character.seon.idle
       - v1
       - idle.down_right
@@ -957,6 +1125,22 @@ sprite_clips:
     - loop
     - next_clip_id
   rows:
+    - - character.seon.attack
+      - main
+      - attack.down_right
+      - 0
+      - attack
+      - down_right
+      - false
+      - null
+    - - character.seon.attack
+      - main.edit-2027-01-01_10-38-56-451b68b9
+      - attack.down_right
+      - 0
+      - attack
+      - down_right
+      - false
+      - null
     - - character.seon.idle
       - v1
       - idle.down_right
@@ -1050,6 +1234,246 @@ sprite_frames:
     - anchor_x
     - anchor_y
   rows:
+    - - character.seon.attack
+      - main
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 384
+      - 384
+      - '94'
+      - '366'
+    - - character.seon.attack
+      - main
+      - frame.1
+      - 1
+      - 384
+      - 0
+      - 384
+      - 384
+      - '94'
+      - '366'
+    - - character.seon.attack
+      - main
+      - frame.10
+      - 10
+      - 768
+      - 768
+      - 384
+      - 384
+      - '94'
+      - '366'
+    - - character.seon.attack
+      - main
+      - frame.11
+      - 11
+      - 1152
+      - 768
+      - 384
+      - 384
+      - '94'
+      - '366'
+    - - character.seon.attack
+      - main
+      - frame.2
+      - 2
+      - 768
+      - 0
+      - 384
+      - 384
+      - '94'
+      - '366'
+    - - character.seon.attack
+      - main
+      - frame.3
+      - 3
+      - 1152
+      - 0
+      - 384
+      - 384
+      - '94'
+      - '366'
+    - - character.seon.attack
+      - main
+      - frame.4
+      - 4
+      - 0
+      - 384
+      - 384
+      - 384
+      - '94'
+      - '366'
+    - - character.seon.attack
+      - main
+      - frame.5
+      - 5
+      - 384
+      - 384
+      - 384
+      - 384
+      - '94'
+      - '366'
+    - - character.seon.attack
+      - main
+      - frame.6
+      - 6
+      - 768
+      - 384
+      - 384
+      - 384
+      - '94'
+      - '366'
+    - - character.seon.attack
+      - main
+      - frame.7
+      - 7
+      - 1152
+      - 384
+      - 384
+      - 384
+      - '94'
+      - '366'
+    - - character.seon.attack
+      - main
+      - frame.8
+      - 8
+      - 0
+      - 768
+      - 384
+      - 384
+      - '94'
+      - '366'
+    - - character.seon.attack
+      - main
+      - frame.9
+      - 9
+      - 384
+      - 768
+      - 384
+      - 384
+      - '94'
+      - '366'
+    - - character.seon.attack
+      - main.edit-2027-01-01_10-38-56-451b68b9
+      - frame.0
+      - 0
+      - 0
+      - 0
+      - 384
+      - 384
+      - '94'
+      - '366'
+    - - character.seon.attack
+      - main.edit-2027-01-01_10-38-56-451b68b9
+      - frame.1
+      - 1
+      - 384
+      - 0
+      - 384
+      - 384
+      - '94'
+      - '366'
+    - - character.seon.attack
+      - main.edit-2027-01-01_10-38-56-451b68b9
+      - frame.10
+      - 10
+      - 768
+      - 768
+      - 384
+      - 384
+      - '94'
+      - '366'
+    - - character.seon.attack
+      - main.edit-2027-01-01_10-38-56-451b68b9
+      - frame.11
+      - 11
+      - 1152
+      - 768
+      - 384
+      - 384
+      - '94'
+      - '366'
+    - - character.seon.attack
+      - main.edit-2027-01-01_10-38-56-451b68b9
+      - frame.2
+      - 2
+      - 768
+      - 0
+      - 384
+      - 384
+      - '94'
+      - '366'
+    - - character.seon.attack
+      - main.edit-2027-01-01_10-38-56-451b68b9
+      - frame.3
+      - 3
+      - 1152
+      - 0
+      - 384
+      - 384
+      - '94'
+      - '366'
+    - - character.seon.attack
+      - main.edit-2027-01-01_10-38-56-451b68b9
+      - frame.4
+      - 4
+      - 0
+      - 384
+      - 384
+      - 384
+      - '94'
+      - '366'
+    - - character.seon.attack
+      - main.edit-2027-01-01_10-38-56-451b68b9
+      - frame.5
+      - 5
+      - 384
+      - 384
+      - 384
+      - 384
+      - '94'
+      - '366'
+    - - character.seon.attack
+      - main.edit-2027-01-01_10-38-56-451b68b9
+      - frame.6
+      - 6
+      - 768
+      - 384
+      - 384
+      - 384
+      - '94'
+      - '366'
+    - - character.seon.attack
+      - main.edit-2027-01-01_10-38-56-451b68b9
+      - frame.7
+      - 7
+      - 1152
+      - 384
+      - 384
+      - 384
+      - '94'
+      - '366'
+    - - character.seon.attack
+      - main.edit-2027-01-01_10-38-56-451b68b9
+      - frame.8
+      - 8
+      - 0
+      - 768
+      - 384
+      - 384
+      - '94'
+      - '366'
+    - - character.seon.attack
+      - main.edit-2027-01-01_10-38-56-451b68b9
+      - frame.9
+      - 9
+      - 384
+      - 768
+      - 384
+      - 384
+      - '94'
+      - '366'
     - - character.seon.idle
       - v1
       - frame.0
@@ -2418,7 +2842,13 @@ sprite_markers:
     - frame_index
     - marker_type
     - marker_order
-  rows: []
+  rows:
+    - - character.seon.attack
+      - main.edit-2027-01-01_10-38-56-451b68b9
+      - attack.down_right
+      - 5
+      - hit
+      - 0
 sprite_profiles:
   columns:
     - profile_id
@@ -2447,6 +2877,57 @@ sprite_sheet_versions:
     - fps
     - has_markers
   rows:
+    - - character.seon.attack
+      - main
+      - sprite.image.characters.seon.attack.main
+      - main
+      - assets/characters/seon/animations/attack/attack-main.animation.json
+      - confirmedRevision: r27.1
+        expectedBinding: null
+        referenceBodyHeight: 284
+        replaceBinding:
+        - seon
+        - battle
+        - attack
+        source: minimax-h3-i2v-2027-01-01_00-36-55-43fd835e-palette-e769ac1f-r27.1
+      - 7ba898994f153e1eeb095653a2a21da126963818b5f10fdd75d2cb5018153113
+      - 05d265ca3663bd815a3fcfeeec950d9b5e36374311fdcecce477b53ab4746b24
+      - 6
+      - false
+    - - character.seon.attack
+      - main.edit-2027-01-01_10-38-56-451b68b9
+      - sprite.image.characters.seon.attack.main
+      - main-edit-2027-01-01_10-38-56-451b68b9
+      - assets/characters/seon/animations/attack/attack-main.animation.json
+      - bodyReference:
+          frameId: frame.0
+          headY: 82
+        confirmedRevision: r27.1
+        expectedBinding: null
+        previousRegistrations:
+        - managementId: sprite.animation.characters.seon.attack.main
+          path: assets/characters/seon/animations/attack/attack-main.animation.json
+          sha256: 7ba898994f153e1eeb095653a2a21da126963818b5f10fdd75d2cb5018153113
+          source:
+            repository: minimax-h3-i2v-2027-01-01_00-36-55-43fd835e-palette-e769ac1f-r27.1
+          version: main
+        - managementId: sprite.image.characters.seon.attack.main
+          path: assets/characters/seon/animations/attack/attack-main.png
+          sha256: 7a242281590d81df35862dd11f2501a37a8a291c1d1eb0215dd4a54aa896defe
+          source:
+            repository: minimax-h3-i2v-2027-01-01_00-36-55-43fd835e-palette-e769ac1f-r27.1
+          version: main
+        referenceBodyHeight: 284
+        replaceBinding:
+        - seon
+        - battle
+        - attack
+        sheetHistoryId: 2027-01-01_10-38-56-451b68b9
+        source: minimax-h3-i2v-2027-01-01_00-36-55-43fd835e-palette-e769ac1f-r27.1
+      - 900f9d33515885396d6dc62e6568e691f83500b7609ed0633a89dbadbad112ae
+      - 9ec3de8ebc6508892a162e96241e7e95749e3df10de944650a914060f4a17456
+      - 6
+      - true
     - - character.seon.idle
       - v1
       - sprite.image.characters.seon.idle.v1
@@ -2677,6 +3158,14 @@ sprite_sheet_versions:
       - 6
       - false
 registrations:
+- managementId: sprite.animation.characters.seon.attack.main
+  sheet:
+  - character.seon.attack
+  - main.edit-2027-01-01_10-38-56-451b68b9
+  source:
+    repository: minimax-h3-i2v-2027-01-01_00-36-55-43fd835e-palette-e769ac1f-r27.1
+    sheetHistoryId: 2027-01-01_10-38-56-451b68b9
+  version: main
 - managementId: sprite.animation.characters.seon.idle.v1
   sheet:
   - character.seon.idle
@@ -2701,6 +3190,12 @@ registrations:
     repository: slime-workflow-2026-12-19_23-49-39-1018df7c
     sheetHistoryId: 2026-12-20_22-58-26-c87be5f6
   version: v1
+- image: original
+  managementId: sprite.image.characters.seon.attack.main
+  source:
+    repository: minimax-h3-i2v-2027-01-01_00-36-55-43fd835e-palette-e769ac1f-r27.1
+    sheetHistoryId: 2027-01-01_10-38-56-451b68b9
+  version: main
 - image: original
   managementId: sprite.image.characters.seon.idle.v1
   source:

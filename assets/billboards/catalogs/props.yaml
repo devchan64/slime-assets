@@ -830,6 +830,54 @@ families:
     features:
     - 둥근 두 암반과 금빛 지의류
     review_category: props
+  town-whiteridge-notice-board-v1:
+    name: 흰마루 게시판
+    uses:
+    - 흰마루 게시판
+    category: prop
+    features:
+    - 흰마루 게시판
+    review_category: props
+  town-windknot-notice-board-v1:
+    name: 바람매듭 게시판
+    uses:
+    - 바람매듭 게시판
+    category: prop
+    features:
+    - 바람매듭 게시판
+    review_category: props
+  town-jaeul-notice-board-v1:
+    name: 재울 게시판
+    uses:
+    - 재울 게시판
+    category: prop
+    features:
+    - 재울 게시판
+    review_category: props
+  town-iseulon-notice-board-v1:
+    name: 이슬온 게시판
+    uses:
+    - 이슬온 게시판
+    category: prop
+    features:
+    - 이슬온 게시판
+    review_category: props
+  town-stonewarm-notice-board-v1:
+    name: 돌온재 게시판
+    uses:
+    - 돌온재 게시판
+    category: prop
+    features:
+    - 돌온재 게시판
+    review_category: props
+  town-starwell-star-lantern-v1:
+    name: 별우물 별등
+    uses:
+    - 별우물 별등
+    category: prop
+    features:
+    - 별우물 별등
+    review_category: props
 billboards:
 - texture_key: brine-bank-carrying-buckets-v1
   family: brine-bank-carrying-buckets-v1
@@ -4044,6 +4092,116 @@ billboards:
     size_variant: 기본 변형
     occupied_tile_count: 4
     movement: 통행 가능
+- texture_key: town-iseulon-notice-board-v1
+  family: town-iseulon-notice-board-v1
+  asset_ref:
+    management_id: image.scenery.town-iseulon-notice-board-v1
+    version: v1
+  map_references: []
+  source_file:
+    path: assets/billboards/town-iseulon-notice-board-v1.png
+    width: 202
+    height: 256
+    sha256: 33e02acbc3c5985175400ae2a87ad219cbc5d3c39b8f9e95baa9123ae7294ec6
+  modeling:
+    avoid:
+    - 통행 차단
+    basis: 도시 이글아이뷰
+    purpose: 이슬온 게시판
+    composition: 기존 접지와 표시 높이 유지
+    recommended_uses:
+    - 이슬온 게시판
+    visual_description: 이슬온 게시판
+    shadow:
+      runtime_profile: billboard-contact-gradient-v4
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
+      contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
+      baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
+        확정한다.
+      placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
+        않게 검수한다.
+      guidance_only: true
+  placement:
+    status: 공용 속성 등록됨
+    anchor_semantics: 이미지 사각형 아랫변 중앙의 타일 좌표. (.5,.5)는 중앙. 투명 여백 포함.
+    vertical_classification: top
+    source: assets/maps/sprite-display-properties.yaml#data.town-iseulon-notice-board-v1
+    anchorX: 0.0
+    anchorY: -0.23
+    groundFootprintColumns: 2
+    groundFootprintRows: 1
+    displayHeight: 200.0
+    billboardBlocksMovement: false
+    billboardAnchorMode: tile-intersection
+    shadowOffsetColumn: -0.1
+    shadowOffsetRow: -0.1
+    shadowScaleX: 0.56
+    shadowScaleY: 0.43
+    shadowCoordinateVersion: 2
+    shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.31
+    outdoorDisplayHeight: 100.0
+    size_variant: 기본 변형
+    occupied_tile_count: 2
+    movement: 통행 가능
+- texture_key: town-jaeul-notice-board-v1
+  family: town-jaeul-notice-board-v1
+  asset_ref:
+    management_id: image.scenery.town-jaeul-notice-board-v1
+    version: v1
+  map_references: []
+  source_file:
+    path: assets/billboards/town-jaeul-notice-board-v1.png
+    width: 188
+    height: 256
+    sha256: 1425d3bf74919ac96a5c1ed2538431f3896fcd49c2cf7201ae33f39fb1345ce6
+  modeling:
+    avoid:
+    - 통행 차단
+    basis: 도시 이글아이뷰
+    purpose: 재울 게시판
+    composition: 기존 접지와 표시 높이 유지
+    recommended_uses:
+    - 재울 게시판
+    visual_description: 재울 게시판
+    shadow:
+      runtime_profile: billboard-contact-gradient-v4
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
+      contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
+      baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
+        확정한다.
+      placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
+        않게 검수한다.
+      guidance_only: true
+  placement:
+    status: 공용 속성 등록됨
+    anchor_semantics: 이미지 사각형 아랫변 중앙의 타일 좌표. (.5,.5)는 중앙. 투명 여백 포함.
+    vertical_classification: top
+    source: assets/maps/sprite-display-properties.yaml#data.town-jaeul-notice-board-v1
+    anchorX: 0.0
+    anchorY: -0.23
+    groundFootprintColumns: 2
+    groundFootprintRows: 1
+    displayHeight: 200.0
+    billboardBlocksMovement: false
+    billboardAnchorMode: tile-intersection
+    shadowOffsetColumn: -0.1
+    shadowOffsetRow: -0.1
+    shadowScaleX: 0.56
+    shadowScaleY: 0.43
+    shadowCoordinateVersion: 2
+    shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.31
+    outdoorDisplayHeight: 100.0
+    size_variant: 기본 변형
+    occupied_tile_count: 2
+    movement: 통행 가능
 - texture_key: town-low-fence-v1
   family: town-low-fence
   asset_ref:
@@ -5548,6 +5706,62 @@ billboards:
     size_variant: 기본 변형
     occupied_tile_count: 4
     movement: 통행 가능
+- texture_key: town-starwell-star-lantern-v1
+  family: town-starwell-star-lantern-v1
+  asset_ref:
+    management_id: image.scenery.town-starwell-star-lantern-v1
+    version: v1
+  map_references: []
+  source_file:
+    path: assets/billboards/town-starwell-star-lantern-v1.png
+    width: 97
+    height: 256
+    sha256: 248910303b14f4bcac64e47b3e62c5ab37aef18a65df2b1acc2dc8bcbafb86df
+  modeling:
+    avoid:
+    - 통행 차단
+    basis: 도시 이글아이뷰
+    purpose: 별우물 별등
+    composition: 기존 접지와 표시 높이 유지
+    recommended_uses:
+    - 별우물 별등
+    visual_description: 별우물 별등
+    shadow:
+      runtime_profile: billboard-contact-gradient-v4
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
+      contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
+      baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
+        확정한다.
+      placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
+        않게 검수한다.
+      guidance_only: true
+  placement:
+    status: 공용 속성 등록됨
+    anchor_semantics: 이미지 사각형 아랫변 중앙의 타일 좌표. (.5,.5)는 중앙. 투명 여백 포함.
+    vertical_classification: top
+    source: assets/maps/sprite-display-properties.yaml#data.town-starwell-star-lantern-v1
+    anchorX: -0.1
+    anchorY: -0.3
+    groundFootprintColumns: 1
+    groundFootprintRows: 1
+    displayHeight: 170.0
+    billboardBlocksMovement: false
+    billboardAnchorMode: tile-intersection
+    shadowShape: circle
+    shadowOffsetColumn: 0.06
+    shadowOffsetRow: 0.04
+    shadowScaleX: 0.6
+    shadowScaleY: 0.6
+    shadowCoordinateVersion: 2
+    shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.4
+    outdoorDisplayHeight: 85.0
+    size_variant: 기본 변형
+    occupied_tile_count: 1
+    movement: 통행 가능
 - texture_key: town-stonewarm-crag-main
   family: town-stonewarm-crag-main
   asset_ref:
@@ -5792,6 +6006,61 @@ billboards:
     size_variant: 기본 변형
     occupied_tile_count: 1
     movement: 내부 타일 통행 불가
+- texture_key: town-stonewarm-notice-board-v1
+  family: town-stonewarm-notice-board-v1
+  asset_ref:
+    management_id: image.scenery.town-stonewarm-notice-board-v1
+    version: v1
+  map_references: []
+  source_file:
+    path: assets/billboards/town-stonewarm-notice-board-v1.png
+    width: 196
+    height: 256
+    sha256: 053dd5148e1120e66a5a7a98d19bca8e1bfe1818ec0e44230ba14a5f25a3ff5e
+  modeling:
+    avoid:
+    - 통행 차단
+    basis: 도시 이글아이뷰
+    purpose: 돌온재 게시판
+    composition: 기존 접지와 표시 높이 유지
+    recommended_uses:
+    - 돌온재 게시판
+    visual_description: 돌온재 게시판
+    shadow:
+      runtime_profile: billboard-contact-gradient-v4
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
+      contact_guidance: 단단한 밑면 아래 중심은 조금 진하고 가장자리는 부드럽게 표현한다.
+      baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
+        확정한다.
+      placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
+        않게 검수한다.
+      guidance_only: true
+  placement:
+    status: 공용 속성 등록됨
+    anchor_semantics: 이미지 사각형 아랫변 중앙의 타일 좌표. (.5,.5)는 중앙. 투명 여백 포함.
+    vertical_classification: top
+    source: assets/maps/sprite-display-properties.yaml#data.town-stonewarm-notice-board-v1
+    anchorX: 0.0
+    anchorY: -0.23
+    groundFootprintColumns: 2
+    groundFootprintRows: 1
+    displayHeight: 200.0
+    billboardBlocksMovement: false
+    billboardAnchorMode: tile-intersection
+    shadowOffsetColumn: -0.1
+    shadowOffsetRow: -0.1
+    shadowScaleX: 0.56
+    shadowScaleY: 0.43
+    shadowCoordinateVersion: 2
+    shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.31
+    outdoorDisplayHeight: 100.0
+    size_variant: 기본 변형
+    occupied_tile_count: 2
+    movement: 통행 가능
 - texture_key: town-stonewarm-red-flower-stone-planter-main
   family: town-stonewarm-red-flower-stone-planter-main
   asset_ref:
@@ -6297,6 +6566,116 @@ billboards:
     shadowLengthRatio: 0.45
     shadowOpacity: 0.4
     outdoorDisplayHeight: 148.0
+    size_variant: 기본 변형
+    occupied_tile_count: 2
+    movement: 통행 가능
+- texture_key: town-whiteridge-notice-board-v1
+  family: town-whiteridge-notice-board-v1
+  asset_ref:
+    management_id: image.scenery.town-whiteridge-notice-board-v1
+    version: v1
+  map_references: []
+  source_file:
+    path: assets/billboards/town-whiteridge-notice-board-v1.png
+    width: 212
+    height: 256
+    sha256: 4a23911b9f0534c96236be401d421f373fdb40490dddb451149551883c3d09e8
+  modeling:
+    avoid:
+    - 통행 차단
+    basis: 도시 이글아이뷰
+    purpose: 흰마루 게시판
+    composition: 기존 접지와 표시 높이 유지
+    recommended_uses:
+    - 흰마루 게시판
+    visual_description: 흰마루 게시판
+    shadow:
+      runtime_profile: billboard-contact-gradient-v4
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
+      contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
+      baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
+        확정한다.
+      placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
+        않게 검수한다.
+      guidance_only: true
+  placement:
+    status: 공용 속성 등록됨
+    anchor_semantics: 이미지 사각형 아랫변 중앙의 타일 좌표. (.5,.5)는 중앙. 투명 여백 포함.
+    vertical_classification: top
+    source: assets/maps/sprite-display-properties.yaml#data.town-whiteridge-notice-board-v1
+    anchorX: 0.0
+    anchorY: -0.23
+    groundFootprintColumns: 2
+    groundFootprintRows: 1
+    displayHeight: 200.0
+    billboardBlocksMovement: false
+    billboardAnchorMode: tile-intersection
+    shadowOffsetColumn: -0.1
+    shadowOffsetRow: -0.1
+    shadowScaleX: 0.56
+    shadowScaleY: 0.43
+    shadowCoordinateVersion: 2
+    shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.31
+    outdoorDisplayHeight: 100.0
+    size_variant: 기본 변형
+    occupied_tile_count: 2
+    movement: 통행 가능
+- texture_key: town-windknot-notice-board-v1
+  family: town-windknot-notice-board-v1
+  asset_ref:
+    management_id: image.scenery.town-windknot-notice-board-v1
+    version: v1
+  map_references: []
+  source_file:
+    path: assets/billboards/town-windknot-notice-board-v1.png
+    width: 190
+    height: 256
+    sha256: 0343db6b1bded45f2286ba4a3a8239f256215cecb7ed7c0affe805b346c22854
+  modeling:
+    avoid:
+    - 통행 차단
+    basis: 도시 이글아이뷰
+    purpose: 바람매듭 게시판
+    composition: 기존 접지와 표시 높이 유지
+    recommended_uses:
+    - 바람매듭 게시판
+    visual_description: 바람매듭 게시판
+    shadow:
+      runtime_profile: billboard-contact-gradient-v4
+      current_rendering: 둥근 접지 윤곽에 크기별 6~12단계 그라데이션을 적용한다. 시작 배율·반경 대비 길이·최대 농도는 에셋별로
+        조절한다.
+      contact_guidance: 밑면 접촉부에 짧고 부드러운 타원 그림자를 둔다.
+      baked_shadow_review: 원본에 진한 그림자·지면 받침이 있으면 중복 음영을 확인한다. 원본별 그림자 포함 여부는 이미지 검수로
+        확정한다.
+      placement_review: 타일 고도·상하 앵커·회전에 맞는 접지 위치를 확인하고 절벽 밖이나 다른 오브젝트 위로 그림자가 번지지
+        않게 검수한다.
+      guidance_only: true
+  placement:
+    status: 공용 속성 등록됨
+    anchor_semantics: 이미지 사각형 아랫변 중앙의 타일 좌표. (.5,.5)는 중앙. 투명 여백 포함.
+    vertical_classification: top
+    source: assets/maps/sprite-display-properties.yaml#data.town-windknot-notice-board-v1
+    anchorX: 0.0
+    anchorY: -0.23
+    groundFootprintColumns: 2
+    groundFootprintRows: 1
+    displayHeight: 200.0
+    billboardBlocksMovement: false
+    billboardAnchorMode: tile-intersection
+    shadowOffsetColumn: -0.1
+    shadowOffsetRow: -0.1
+    shadowScaleX: 0.56
+    shadowScaleY: 0.43
+    shadowCoordinateVersion: 2
+    shadowSizeVersion: 2
+    shadowGradientStart: 0.55
+    shadowLengthRatio: 0.45
+    shadowOpacity: 0.31
+    outdoorDisplayHeight: 100.0
     size_variant: 기본 변형
     occupied_tile_count: 2
     movement: 통행 가능
