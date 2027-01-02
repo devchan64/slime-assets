@@ -6,6 +6,13 @@ registrations:
     operation: 몬스터 도감 외형 32종 등록, main
     repository: slime-assets
   version: v1
+- managementId: config.ui.player.knowledge-actions
+  path: assets/ui/player/knowledge-actions.yaml
+  sha256: 6a90fe9854940b8527c860f46862093a3ff0aa65262749929d6ab71161357248
+  source:
+    operation: 지식 32종과 카드의 아이콘 통합, main
+    repository: slime-assets
+  version: v2
 - managementId: config.ui.world-map.thumbnails
   path: assets/ui/history/world-map/thumbnails.yaml
   sha256: 427fe541a41b75fbcfccbee7dab5fdcff1e199dd578f6162dbaed6bdd1cabd14
@@ -285,6 +292,486 @@ registrations:
     retirement_reason: 채택 원본과 관리 ID를 유지하고 등록 버전을 v1으로 통일
   version: v2
 - height: 128
+  managementId: image.ui.action.body-check
+  name: 몸통박치기 액션 아이콘
+  path: assets/ui/player/icons/action-body-check-main.png
+  sha256: f26d899158c0995a108ba84e11d0b7a689f6459e15c005b3bf6915444e1cadbf
+  source:
+    frame_rect:
+    - 0
+    - 631
+    - 254
+    - 201
+    generatedSha256: e5d68edb4487c9e93d7cf4929021ab1d6169b9ca1b7ceff942a742385c028ec7
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.action.crouch
+  name: 웅크리기 액션 아이콘
+  path: assets/ui/player/icons/action-crouch-main.png
+  sha256: 65892ba454c6b886f654303853137fe688c55fdc2c9d04163a2fe2b43bfb91b8
+  source:
+    frame_rect:
+    - 503
+    - 631
+    - 246
+    - 201
+    generatedSha256: e5d68edb4487c9e93d7cf4929021ab1d6169b9ca1b7ceff942a742385c028ec7
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.action.enhancement-magic-1
+  name: 보호막 엮기 액션 아이콘
+  path: assets/ui/player/icons/action-enhancement-magic-1-main.png
+  sha256: 62065b15b5132ff9283dad7372d824c7768b0a16efecf89719c57574bec8787a
+  source:
+    frame_rect:
+    - 1003
+    - 631
+    - 251
+    - 201
+    generatedSha256: e5d68edb4487c9e93d7cf4929021ab1d6169b9ca1b7ceff942a742385c028ec7
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.action.enhancement-magic-2
+  name: 보호막 두르기 액션 아이콘
+  path: assets/ui/player/icons/action-enhancement-magic-2-main.png
+  sha256: 9c964a3e19ba7acb2c2ce28d5e864d776bdc1f5af7541b3e848c6d0ccd97e15b
+  source:
+    frame_rect:
+    - 0
+    - 832
+    - 254
+    - 209
+    generatedSha256: e5d68edb4487c9e93d7cf4929021ab1d6169b9ca1b7ceff942a742385c028ec7
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.action.enhancement-magic-3
+  name: 보호막 굳히기 액션 아이콘
+  path: assets/ui/player/icons/action-enhancement-magic-3-main.png
+  sha256: d1a75d4a02464498f8409fe57cb7dc4070882a6c127b6be8481754233e5e7bd3
+  source:
+    frame_rect:
+    - 254
+    - 832
+    - 249
+    - 209
+    generatedSha256: e5d68edb4487c9e93d7cf4929021ab1d6169b9ca1b7ceff942a742385c028ec7
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.action.escort-protect
+  name: 보호 액션 아이콘
+  path: assets/ui/player/icons/action-escort-protect-main.png
+  sha256: 052b5c94a3368126e9c09a9311cfe9567ff80ea2a3300090098442522564730a
+  source:
+    frame_rect:
+    - 503
+    - 415
+    - 246
+    - 216
+    generatedSha256: e5d68edb4487c9e93d7cf4929021ab1d6169b9ca1b7ceff942a742385c028ec7
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.action.escort-rally-guard
+  name: 방어 지휘 액션 아이콘
+  path: assets/ui/player/icons/action-escort-rally-guard-main.png
+  sha256: 076cc8de0ba21e318e34c7d813ae9cc4f4922c54dcfada7037128a72d06db8fe
+  source:
+    frame_rect:
+    - 749
+    - 415
+    - 254
+    - 216
+    generatedSha256: e5d68edb4487c9e93d7cf4929021ab1d6169b9ca1b7ceff942a742385c028ec7
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.action.escort-swap-positions
+  name: 자리 교대 액션 아이콘
+  path: assets/ui/player/icons/action-escort-swap-positions-main.png
+  sha256: 89d06fd2277fd76b4a19c5ff1eb41a6a49b0f00813e93c0172c3b0cf2ec72ceb
+  source:
+    frame_rect:
+    - 1003
+    - 415
+    - 251
+    - 216
+    generatedSha256: e5d68edb4487c9e93d7cf4929021ab1d6169b9ca1b7ceff942a742385c028ec7
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.action.fire-bolt
+  name: 불씨 탄 액션 아이콘
+  path: assets/ui/player/icons/action-fire-bolt-main.png
+  sha256: f31715fc8ce14c277059731a87431df0bca3a1acb15f5bb6a2d1abd9a5fe86af
+  source:
+    frame_rect:
+    - 749
+    - 0
+    - 254
+    - 210
+    generatedSha256: e5d68edb4487c9e93d7cf4929021ab1d6169b9ca1b7ceff942a742385c028ec7
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.action.fire-burst
+  name: 집중 화염 액션 아이콘
+  path: assets/ui/player/icons/action-fire-burst-main.png
+  sha256: d5c0eaecf8e245a44c6bf6d18215d0e2181e28ad89d2c94a2defd63506640a3c
+  source:
+    frame_rect:
+    - 0
+    - 210
+    - 254
+    - 205
+    generatedSha256: e5d68edb4487c9e93d7cf4929021ab1d6169b9ca1b7ceff942a742385c028ec7
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.action.fire-lance
+  name: 화염 창 액션 아이콘
+  path: assets/ui/player/icons/action-fire-lance-main.png
+  sha256: 3e7f0a2787457b043374c38180f874c60f8d3fcb704270b43422f3da157e84c8
+  source:
+    frame_rect:
+    - 1003
+    - 0
+    - 251
+    - 210
+    generatedSha256: e5d68edb4487c9e93d7cf4929021ab1d6169b9ca1b7ceff942a742385c028ec7
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.action.healing-mend
+  name: 상처 봉합 액션 아이콘
+  path: assets/ui/player/icons/action-healing-mend-main.png
+  sha256: 8a19c63c53a289ec8af5641227b34bde19c9407ea9e58d081eb9c961efdf6435
+  source:
+    frame_rect:
+    - 0
+    - 415
+    - 254
+    - 216
+    generatedSha256: e5d68edb4487c9e93d7cf4929021ab1d6169b9ca1b7ceff942a742385c028ec7
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.action.healing-restore
+  name: 생명 회복 액션 아이콘
+  path: assets/ui/player/icons/action-healing-restore-main.png
+  sha256: 43248947cce04fd74051d03aed034980ad0cbcbde194100dcae4250301152543
+  source:
+    frame_rect:
+    - 254
+    - 415
+    - 249
+    - 216
+    generatedSha256: e5d68edb4487c9e93d7cf4929021ab1d6169b9ca1b7ceff942a742385c028ec7
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.action.healing-weave
+  name: 상처 엮기 액션 아이콘
+  path: assets/ui/player/icons/action-healing-weave-main.png
+  sha256: dede0767bdee87be4400e20e8bc633ec5327d9beb383864f503af0e4e851ac48
+  source:
+    frame_rect:
+    - 1003
+    - 210
+    - 251
+    - 205
+    generatedSha256: e5d68edb4487c9e93d7cf4929021ab1d6169b9ca1b7ceff942a742385c028ec7
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.action.hunting-ambush
+  name: 매복 급습 액션 아이콘
+  path: assets/ui/player/icons/action-hunting-ambush-main.png
+  sha256: 21b61fc5d7dad214e19307ef7cf859254cb0858c470c4fca1267387fd2a32928
+  source:
+    frame_rect:
+    - 254
+    - 0
+    - 249
+    - 210
+    generatedSha256: e5d68edb4487c9e93d7cf4929021ab1d6169b9ca1b7ceff942a742385c028ec7
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.action.hunting-draining-bite
+  name: 포식의 일격 액션 아이콘
+  path: assets/ui/player/icons/action-hunting-draining-bite-main.png
+  sha256: 05c8cee4137c5b5370298fed8fb209bc4ccccab9d4c9297192512064faa98b28
+  source:
+    frame_rect:
+    - 503
+    - 0
+    - 246
+    - 210
+    generatedSha256: e5d68edb4487c9e93d7cf4929021ab1d6169b9ca1b7ceff942a742385c028ec7
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.action.hunting-strike
+  name: 먹이 제압 액션 아이콘
+  path: assets/ui/player/icons/action-hunting-strike-main.png
+  sha256: 6c436bcd2e217ca3f39091c74dd20ee848c6c75ef0697be7513fd708279c134c
+  source:
+    frame_rect:
+    - 0
+    - 0
+    - 254
+    - 210
+    generatedSha256: e5d68edb4487c9e93d7cf4929021ab1d6169b9ca1b7ceff942a742385c028ec7
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.action.ice-lance
+  name: 빙결 창 액션 아이콘
+  path: assets/ui/player/icons/action-ice-lance-main.png
+  sha256: 319070637621a2931a2629e0f4b7379a8562fbfa64e8c8a12fecb92415c94c8a
+  source:
+    frame_rect:
+    - 503
+    - 210
+    - 246
+    - 205
+    generatedSha256: e5d68edb4487c9e93d7cf4929021ab1d6169b9ca1b7ceff942a742385c028ec7
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.action.ice-piercer
+  name: 관통 고드름 액션 아이콘
+  path: assets/ui/player/icons/action-ice-piercer-main.png
+  sha256: d1812734d18b1f2edca35fb8fe3f9307911d60398d31fed9aa5e1de9a9be9a26
+  source:
+    frame_rect:
+    - 749
+    - 210
+    - 254
+    - 205
+    generatedSha256: e5d68edb4487c9e93d7cf4929021ab1d6169b9ca1b7ceff942a742385c028ec7
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.action.ice-shard
+  name: 얼음 파편 액션 아이콘
+  path: assets/ui/player/icons/action-ice-shard-main.png
+  sha256: c01da2dfe774fa5298e17313802b35e35dd821a8ebde383a3db52e27d3c4e027
+  source:
+    frame_rect:
+    - 254
+    - 210
+    - 249
+    - 205
+    generatedSha256: e5d68edb4487c9e93d7cf4929021ab1d6169b9ca1b7ceff942a742385c028ec7
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.action.longsword-cut
+  name: 베기 액션 아이콘
+  path: assets/ui/player/icons/action-longsword-cut-main.png
+  sha256: c82037f702e1f0812335751743efe1485020d597b197b9d79ab9f2e53430648b
+  source:
+    frame_rect:
+    - 0
+    - 1041
+    - 254
+    - 213
+    generatedSha256: e5d68edb4487c9e93d7cf4929021ab1d6169b9ca1b7ceff942a742385c028ec7
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.action.longsword-guard
+  name: 롱소드 방어 액션 아이콘
+  path: assets/ui/player/icons/action-longsword-guard-main.png
+  sha256: 7373a65bb240a745b7692e073b2a6b01bb52997ddb0ca4b706b6989bcb4495c6
+  source:
+    frame_rect:
+    - 503
+    - 1041
+    - 246
+    - 213
+    generatedSha256: e5d68edb4487c9e93d7cf4929021ab1d6169b9ca1b7ceff942a742385c028ec7
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.action.longsword-return-wind
+  name: 되바람 액션 아이콘
+  path: assets/ui/player/icons/action-longsword-return-wind-main.png
+  sha256: f45a50b7aa32470f80010c4f10b2a10b85abb9cd4bd7de6fcc1dd04ae80212ab
+  source:
+    frame_rect:
+    - 1003
+    - 1041
+    - 251
+    - 213
+    generatedSha256: e5d68edb4487c9e93d7cf4929021ab1d6169b9ca1b7ceff942a742385c028ec7
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.action.longsword-wind-path
+  name: 바람길 액션 아이콘
+  path: assets/ui/player/icons/action-longsword-wind-path-main.png
+  sha256: d997baed6ba706ad848935a8654fd9a82d2aa6b81d73b6626d619f32b46960be
+  source:
+    frame_rect:
+    - 749
+    - 1041
+    - 254
+    - 213
+    generatedSha256: e5d68edb4487c9e93d7cf4929021ab1d6169b9ca1b7ceff942a742385c028ec7
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.action.physical-guard
+  name: 신체활동 방어 액션 아이콘
+  path: assets/ui/player/icons/action-physical-guard-main.png
+  sha256: 4515f66a3f097ce47a193a204682823e1431dc1c3aeda2fdd0c05f388a7fefe0
+  source:
+    frame_rect:
+    - 254
+    - 1041
+    - 249
+    - 213
+    generatedSha256: e5d68edb4487c9e93d7cf4929021ab1d6169b9ca1b7ceff942a742385c028ec7
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.action.retreat
+  name: 이탈 액션 아이콘
+  path: assets/ui/player/icons/action-retreat-main.png
+  sha256: cc4004216b8082ddf0dd3a332a08df534c30f91c820a2e2fe685bef5e9d17393
+  source:
+    frame_rect:
+    - 749
+    - 631
+    - 254
+    - 201
+    generatedSha256: e5d68edb4487c9e93d7cf4929021ab1d6169b9ca1b7ceff942a742385c028ec7
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.action.short-charge
+  name: 돌진 액션 아이콘
+  path: assets/ui/player/icons/action-short-charge-main.png
+  sha256: a4bdff0f3856149f919f6258b244125892ced0b702eceaf15ef354128e42abb5
+  source:
+    frame_rect:
+    - 254
+    - 631
+    - 249
+    - 201
+    generatedSha256: e5d68edb4487c9e93d7cf4929021ab1d6169b9ca1b7ceff942a742385c028ec7
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.action.weakening-magic-1
+  name: 기력 흐리기 액션 아이콘
+  path: assets/ui/player/icons/action-weakening-magic-1-main.png
+  sha256: 799d1673323e87a42b8a6e7009e5739947bbad9eff3c9615ac8c993d1fbea951
+  source:
+    frame_rect:
+    - 503
+    - 832
+    - 246
+    - 209
+    generatedSha256: e5d68edb4487c9e93d7cf4929021ab1d6169b9ca1b7ceff942a742385c028ec7
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.action.weakening-magic-2
+  name: 기력 누르기 액션 아이콘
+  path: assets/ui/player/icons/action-weakening-magic-2-main.png
+  sha256: b9b39196bb92382847f57218c0a2601de983fce59ff95a802d4aecab22ad781a
+  source:
+    frame_rect:
+    - 749
+    - 832
+    - 254
+    - 209
+    generatedSha256: e5d68edb4487c9e93d7cf4929021ab1d6169b9ca1b7ceff942a742385c028ec7
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.action.weakening-magic-3
+  name: 기력 봉하기 액션 아이콘
+  path: assets/ui/player/icons/action-weakening-magic-3-main.png
+  sha256: 31fe278bee8f8e1305f2a9620378ef2bec6ca5fb641171b51de33714f4f23841
+  source:
+    frame_rect:
+    - 1003
+    - 832
+    - 251
+    - 209
+    generatedSha256: e5d68edb4487c9e93d7cf4929021ab1d6169b9ca1b7ceff942a742385c028ec7
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
   managementId: image.ui.bag.ash-pigment
   path: assets/ui/bag-icons/active/ash-pigment-v1.png
   sha256: 09f335edc5171bb478b7a9a74a38aa7b834323740bfaabc7f2ee2decf2221eb6
@@ -321,6 +808,22 @@ registrations:
   source:
     cell: 10
     generatedSha256: 72f82bcb552d9262fa29e08b3c68ba7917a6c66e006ff45601d67c3971c83fb4
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.bag.byeorakgaji-card
+  path: assets/ui/bag-icons/active/byeorakgaji-card-main.png
+  sha256: a6af1b0253f23c1ee8f386842060fbbaa230ac5e555467042d4084bb6a795b78
+  source:
+    frame_rect:
+    - 602
+    - 296
+    - 280
+    - 290
+    generatedSha256: 4f59d81e9451fa15dbea0c03bb9b8394a3a4f474eb2228b17f9a35ee45fa8cdf
+    itemId: byeorakgaji-card
+    processing: 지식 카드 원화 분리, main
     repository: codex-imagegen
   version: v1
   width: 128
@@ -423,6 +926,22 @@ registrations:
   version: v1
   width: 128
 - height: 128
+  managementId: image.ui.bag.commerce-card
+  path: assets/ui/bag-icons/active/commerce-card-main.png
+  sha256: 8ae6d831438730d4525e2f7d7891ac9f416073c03a1ee975d42a75f94702a2b2
+  source:
+    frame_rect:
+    - 886
+    - 0
+    - 280
+    - 296
+    generatedSha256: 4f59d81e9451fa15dbea0c03bb9b8394a3a4f474eb2228b17f9a35ee45fa8cdf
+    itemId: commerce-card
+    processing: 지식 카드 원화 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
   managementId: image.ui.bag.cooling-wrap
   path: assets/ui/bag-icons/active/cooling-wrap-v1.png
   sha256: 0f09d97c104ece0b4f4ebade2ded8bd96a6ef315b04d812dcb826c86c592ffe8
@@ -493,6 +1012,22 @@ registrations:
   version: v1
   width: 128
 - height: 128
+  managementId: image.ui.bag.dalmaji-card
+  path: assets/ui/bag-icons/active/dalmaji-card-main.png
+  sha256: 347d39f866e51c4f305c8c51c2c61af885ea3ecc0a60b7fde631bd93f5eca794
+  source:
+    frame_rect:
+    - 1454
+    - 296
+    - 280
+    - 290
+    generatedSha256: 4f59d81e9451fa15dbea0c03bb9b8394a3a4f474eb2228b17f9a35ee45fa8cdf
+    itemId: dalmaji-card
+    processing: 지식 카드 원화 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
   managementId: image.ui.bag.default-adventurer-outfit
   path: assets/ui/bag-icons/active/default-adventurer-outfit-main.png
   sha256: 926734660b0b20e1857793cb5c811c8c2bda604e278086543480a0e797662b09
@@ -505,6 +1040,22 @@ registrations:
   version: v1
   width: 128
 - height: 128
+  managementId: image.ui.bag.defense-technique-card
+  path: assets/ui/bag-icons/active/defense-technique-card-main.png
+  sha256: e61fbec9e1d67e695ed57b5b2dab6ffef6ffb8a6ad1fc950cf3fdd0e402ec3cb
+  source:
+    frame_rect:
+    - 1170
+    - 0
+    - 280
+    - 296
+    generatedSha256: 4f59d81e9451fa15dbea0c03bb9b8394a3a4f474eb2228b17f9a35ee45fa8cdf
+    itemId: defense-technique-card
+    processing: 지식 카드 원화 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
   managementId: image.ui.bag.dissection-knife
   path: assets/ui/bag-icons/active/dissection-knife-main.png
   sha256: 488b471e5bfee8b4a72b491b8a53749c7e65ead78c1ec98e3421d7dd4ec5d00b
@@ -512,6 +1063,22 @@ registrations:
     generatedSha256: 00e0ba466ff9ddad34329c284d6c89dfcde0ba9e328185f723fdad3f5079c296
     repository: codex-imagegen
   version: main
+  width: 128
+- height: 128
+  managementId: image.ui.bag.dream-studies-card
+  path: assets/ui/bag-icons/active/dream-studies-card-main.png
+  sha256: a1213d1e4acf70e75ea51f0e52857c7de46b1844f66db08defa2a949d4f93851
+  source:
+    frame_rect:
+    - 1454
+    - 586
+    - 280
+    - 301
+    generatedSha256: 4f59d81e9451fa15dbea0c03bb9b8394a3a4f474eb2228b17f9a35ee45fa8cdf
+    itemId: dream-studies-card
+    processing: 지식 카드 원화 분리, main
+    repository: codex-imagegen
+  version: v1
   width: 128
 - height: 128
   managementId: image.ui.bag.ember-ash
@@ -672,6 +1239,38 @@ registrations:
   version: v1
   width: 128
 - height: 128
+  managementId: image.ui.bag.flow-studies-card
+  path: assets/ui/bag-icons/active/flow-studies-card-main.png
+  sha256: 4d1a4d01dc4c50838913899b2cb96a9b361b67f3000e655046f166b0332d92a6
+  source:
+    frame_rect:
+    - 318
+    - 586
+    - 280
+    - 301
+    generatedSha256: 4f59d81e9451fa15dbea0c03bb9b8394a3a4f474eb2228b17f9a35ee45fa8cdf
+    itemId: flow-studies-card
+    processing: 지식 카드 원화 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.bag.galdaechum-card
+  path: assets/ui/bag-icons/active/galdaechum-card-main.png
+  sha256: 8ad282914427a68be4169562e65170b5d2dab401d8012c1ff18f85f5ebdfdb21
+  source:
+    frame_rect:
+    - 34
+    - 296
+    - 280
+    - 290
+    generatedSha256: 4f59d81e9451fa15dbea0c03bb9b8394a3a4f474eb2228b17f9a35ee45fa8cdf
+    itemId: galdaechum-card
+    processing: 지식 카드 원화 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
   managementId: image.ui.bag.gel-ration
   path: assets/ui/bag-icons/active/gel-ration-v1.png
   sha256: bd7c7049c726711e8a659d7b5169220e62caea9eba01970c8bb904253ee479f0
@@ -708,6 +1307,22 @@ registrations:
   source:
     cell: 7
     generatedSha256: b44c0db419574af6ac04542462881530ed1c557801c54336e64e15b5a621e6b4
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.bag.hanjulgi-card
+  path: assets/ui/bag-icons/active/hanjulgi-card-main.png
+  sha256: 62b2ffc4fe44c843711e6f735d7df0c3e899e01f1aff11fc79ea5edb93fcaa84
+  source:
+    frame_rect:
+    - 1170
+    - 296
+    - 280
+    - 290
+    generatedSha256: 4f59d81e9451fa15dbea0c03bb9b8394a3a4f474eb2228b17f9a35ee45fa8cdf
+    itemId: hanjulgi-card
+    processing: 지식 카드 원화 분리, main
     repository: codex-imagegen
   version: v1
   width: 128
@@ -920,6 +1535,22 @@ registrations:
   version: v1
   width: 128
 - height: 128
+  managementId: image.ui.bag.literacy-card
+  path: assets/ui/bag-icons/active/literacy-card-main.png
+  sha256: ffa46b53afde298085a959c1b192630047d3084daf95bfff44fd9640bba4653b
+  source:
+    frame_rect:
+    - 318
+    - 0
+    - 280
+    - 296
+    generatedSha256: 4f59d81e9451fa15dbea0c03bb9b8394a3a4f474eb2228b17f9a35ee45fa8cdf
+    itemId: literacy-card
+    processing: 지식 카드 원화 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
   managementId: image.ui.bag.longsword-card
   path: assets/ui/bag-icons/active/longsword-card-main.png
   sha256: c6786ccdd93744eedbcc950319feb2a5bc58536207fa8dd058a4c42b855d96c1
@@ -938,6 +1569,22 @@ registrations:
   source:
     cell: 10
     generatedSha256: 5bad6047d433f26ce41617968f3578c06163873bf95330cae7821e9adbce5bb8
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.bag.memory-studies-card
+  path: assets/ui/bag-icons/active/memory-studies-card-main.png
+  sha256: ed1320d64a10caf9999eb3b58270ca6f73e0e4c8619458015500f8e1e8a2eb5f
+  source:
+    frame_rect:
+    - 1170
+    - 586
+    - 280
+    - 301
+    generatedSha256: 4f59d81e9451fa15dbea0c03bb9b8394a3a4f474eb2228b17f9a35ee45fa8cdf
+    itemId: memory-studies-card
+    processing: 지식 카드 원화 분리, main
     repository: codex-imagegen
   version: v1
   width: 128
@@ -970,6 +1617,22 @@ registrations:
   source:
     cell: 14
     generatedSha256: 80e5290993ee12767a4b7dc6dbef0f5d8920bffa58898fa618103e5c52c42292
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.bag.mobility-technique-card
+  path: assets/ui/bag-icons/active/mobility-technique-card-main.png
+  sha256: a87400f003fe8baa1d4528d50812a45dfcf8d1328ef8303d5aaf4bb09df841a7
+  source:
+    frame_rect:
+    - 1454
+    - 0
+    - 280
+    - 296
+    generatedSha256: 4f59d81e9451fa15dbea0c03bb9b8394a3a4f474eb2228b17f9a35ee45fa8cdf
+    itemId: mobility-technique-card
+    processing: 지식 카드 원화 분리, main
     repository: codex-imagegen
   version: v1
   width: 128
@@ -1053,6 +1716,22 @@ registrations:
   source:
     cell: 9
     generatedSha256: 72f82bcb552d9262fa29e08b3c68ba7917a6c66e006ff45601d67c3971c83fb4
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.bag.physical-activity-card
+  path: assets/ui/bag-icons/active/physical-activity-card-main.png
+  sha256: ccc0f3a1cdbcc8dd3e68c2ec4609a8556f4a57bf426e1daaada2bf9f0902e4ed
+  source:
+    frame_rect:
+    - 34
+    - 0
+    - 280
+    - 296
+    generatedSha256: 4f59d81e9451fa15dbea0c03bb9b8394a3a4f474eb2228b17f9a35ee45fa8cdf
+    itemId: physical-activity-card
+    processing: 지식 카드 원화 분리, main
     repository: codex-imagegen
   version: v1
   width: 128
@@ -1178,6 +1857,22 @@ registrations:
   version: v1
   width: 128
 - height: 128
+  managementId: image.ui.bag.resonance-studies-card
+  path: assets/ui/bag-icons/active/resonance-studies-card-main.png
+  sha256: 20e7a92bca3c10abf4ed70457d34113b037d4fc0776abdf88cc22300a44fa46a
+  source:
+    frame_rect:
+    - 886
+    - 586
+    - 280
+    - 301
+    generatedSha256: 4f59d81e9451fa15dbea0c03bb9b8394a3a4f474eb2228b17f9a35ee45fa8cdf
+    itemId: resonance-studies-card
+    processing: 지식 카드 원화 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
   managementId: image.ui.bag.rock-salt
   path: assets/ui/bag-icons/candidate/rock-salt-v1.png
   sha256: ac5ac2b43c74333d9aad46b9af6d510f380981091bc4d1aaed20d55f66508ca7
@@ -1250,6 +1945,22 @@ registrations:
   version: v1
   width: 128
 - height: 128
+  managementId: image.ui.bag.seongmunjigi-card
+  path: assets/ui/bag-icons/active/seongmunjigi-card-main.png
+  sha256: 3ec8a141e56a3e4374a92957a515e5df62888665f9da4f4e2b84430eaa5d3116
+  source:
+    frame_rect:
+    - 34
+    - 586
+    - 280
+    - 301
+    generatedSha256: 4f59d81e9451fa15dbea0c03bb9b8394a3a4f474eb2228b17f9a35ee45fa8cdf
+    itemId: seongmunjigi-card
+    processing: 지식 카드 원화 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
   managementId: image.ui.bag.shell-plate
   path: assets/ui/bag-icons/active/shell-plate-v1.png
   sha256: 45fa814b2656dc1cb4205ef2faa467026b3ac0b5a6b5c293ebe88ea863794678
@@ -1310,6 +2021,22 @@ registrations:
     processing: SVG 128×128 PNG 변환, main
     repository: slime-frontend
     svgSha256: 31935c32a4bc6cb4a724f200c0e9d5c2a5cc6c4ca2cecb939fcd2db35743cbed
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.bag.speaking-card
+  path: assets/ui/bag-icons/active/speaking-card-main.png
+  sha256: cc635b39a365d67a7e3db7696475ea9dab66d70342b3e8074d868aaba2b49a97
+  source:
+    frame_rect:
+    - 602
+    - 0
+    - 280
+    - 296
+    generatedSha256: 4f59d81e9451fa15dbea0c03bb9b8394a3a4f474eb2228b17f9a35ee45fa8cdf
+    itemId: speaking-card
+    processing: 지식 카드 원화 분리, main
+    repository: codex-imagegen
   version: v1
   width: 128
 - height: 128
@@ -1456,6 +2183,38 @@ registrations:
   version: v1
   width: 128
 - height: 128
+  managementId: image.ui.bag.ttangullim-card
+  path: assets/ui/bag-icons/active/ttangullim-card-main.png
+  sha256: edf8f833a25f1de81fa496591f1bed7a217df2092684672403d31c061ea36760
+  source:
+    frame_rect:
+    - 318
+    - 296
+    - 280
+    - 290
+    generatedSha256: 4f59d81e9451fa15dbea0c03bb9b8394a3a4f474eb2228b17f9a35ee45fa8cdf
+    itemId: ttangullim-card
+    processing: 지식 카드 원화 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.bag.vital-studies-card
+  path: assets/ui/bag-icons/active/vital-studies-card-main.png
+  sha256: 440a8b7b48eded1aa13108d14ae3375a48a5f6f5cd18a7d737f7d8333710a4ff
+  source:
+    frame_rect:
+    - 602
+    - 586
+    - 280
+    - 301
+    generatedSha256: 4f59d81e9451fa15dbea0c03bb9b8394a3a4f474eb2228b17f9a35ee45fa8cdf
+    itemId: vital-studies-card
+    processing: 지식 카드 원화 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
   managementId: image.ui.bag.water-essence
   path: assets/ui/bag-icons/active/water-essence-v1.png
   sha256: 93f916cb64846d3af2bff03c0b86fbcb2eb589569f619e2a8f88f2828d3dbaf3
@@ -1485,6 +2244,332 @@ registrations:
     cell: 10
     generatedSha256: b44c0db419574af6ac04542462881530ed1c557801c54336e64e15b5a621e6b4
     repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.bag.yeoul-card
+  path: assets/ui/bag-icons/active/yeoul-card-main.png
+  sha256: a7270816a7d0041640b8c3cebf629377d158d3cc77e518d6319747b6865f7eaf
+  source:
+    frame_rect:
+    - 886
+    - 296
+    - 280
+    - 290
+    generatedSha256: 4f59d81e9451fa15dbea0c03bb9b8394a3a4f474eb2228b17f9a35ee45fa8cdf
+    itemId: yeoul-card
+    processing: 지식 카드 원화 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.knowledge.byeorakgaji
+  name: 벼락가지 지식 아이콘
+  path: assets/ui/player/icons/knowledge-byeorakgaji-main.png
+  sha256: 161b3a7e9776779d662fec293eb924a458f57ee8c6a0d8fa25e64cf27355b75e
+  source:
+    frame_rect:
+    - 753
+    - 750
+    - 242
+    - 237
+    path: assets/ui/player/skills-main.png
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: slime-assets
+    sheet_sha256: 6901ff5645f516f2a3c06e4f280da01ea8be0bac4bc58e3dcd7e6faef4456b8a
+    sheet_version: main
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.knowledge.commerce
+  name: 상업 지식 아이콘
+  path: assets/ui/player/icons/knowledge-commerce-main.png
+  sha256: 4f7ca8c95bbc6cb745d09d640526f779935f2503853e1e9693d4eb1190db068a
+  source:
+    frame_rect:
+    - 995
+    - 0
+    - 259
+    - 259
+    path: assets/ui/player/skills-main.png
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: slime-assets
+    sheet_sha256: 6901ff5645f516f2a3c06e4f280da01ea8be0bac4bc58e3dcd7e6faef4456b8a
+    sheet_version: main
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.knowledge.dalmaji
+  name: 달맞이 지식 아이콘
+  path: assets/ui/player/icons/knowledge-dalmaji-main.png
+  sha256: b518abe92f5c0448d289d7b341c103d7f90973edf6ae59238ffb681e0d0a597e
+  source:
+    frame_rect:
+    - 995
+    - 750
+    - 259
+    - 237
+    path: assets/ui/player/skills-main.png
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: slime-assets
+    sheet_sha256: 6901ff5645f516f2a3c06e4f280da01ea8be0bac4bc58e3dcd7e6faef4456b8a
+    sheet_version: main
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.knowledge.defense-technique
+  name: 방어기술 지식 아이콘
+  path: assets/ui/player/icons/knowledge-defense-technique-main.png
+  sha256: 5c007715e6d277143d7c7d667557fc9956950f09046dbfe8c7c5b6a671874b8c
+  source:
+    frame_rect:
+    - 0
+    - 0
+    - 418
+    - 418
+    generatedSha256: 31077a9a3347b4d70e1cf5addc146c8afd57d9c7b8ed31763c3a0ae8a68e6b0d
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.knowledge.dream-studies
+  name: 꿈 지식 아이콘
+  path: assets/ui/player/icons/knowledge-dream-studies-main.png
+  sha256: 31937111d2acb8b7b7b3e512b91d7044eee5652994dc4093183ffa34ba8cac8c
+  source:
+    frame_rect:
+    - 0
+    - 836
+    - 418
+    - 418
+    generatedSha256: 31077a9a3347b4d70e1cf5addc146c8afd57d9c7b8ed31763c3a0ae8a68e6b0d
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.knowledge.flow-studies
+  name: 물결 지식 아이콘
+  path: assets/ui/player/icons/knowledge-flow-studies-main.png
+  sha256: f97ad895576878f52174ba9f2aea3a01c415947175a36e230f3fab3a72fce0b0
+  source:
+    frame_rect:
+    - 836
+    - 0
+    - 418
+    - 418
+    generatedSha256: 31077a9a3347b4d70e1cf5addc146c8afd57d9c7b8ed31763c3a0ae8a68e6b0d
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.knowledge.galdaechum
+  name: 갈대춤 지식 아이콘
+  path: assets/ui/player/icons/knowledge-galdaechum-main.png
+  sha256: 55a02f5b2cca9a04e4b22b361503727570f59db28709d2cce208e5db48606047
+  source:
+    frame_rect:
+    - 0
+    - 987
+    - 258
+    - 267
+    path: assets/ui/player/skills-main.png
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: slime-assets
+    sheet_sha256: 6901ff5645f516f2a3c06e4f280da01ea8be0bac4bc58e3dcd7e6faef4456b8a
+    sheet_version: main
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.knowledge.hanjulgi
+  name: 한줄기 지식 아이콘
+  path: assets/ui/player/icons/knowledge-hanjulgi-main.png
+  sha256: c88a475a88b287b1942627659bb096765a644a37e061becfca47dbb97d651433
+  source:
+    frame_rect:
+    - 258
+    - 987
+    - 241
+    - 267
+    path: assets/ui/player/skills-main.png
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: slime-assets
+    sheet_sha256: 6901ff5645f516f2a3c06e4f280da01ea8be0bac4bc58e3dcd7e6faef4456b8a
+    sheet_version: main
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.knowledge.literacy
+  name: 문해 지식 아이콘
+  path: assets/ui/player/icons/knowledge-literacy-main.png
+  sha256: d5afb2dd3cc2739169db60e45884594ae942753f6e95de442e7de2537c0721d6
+  source:
+    frame_rect:
+    - 0
+    - 0
+    - 258
+    - 259
+    path: assets/ui/player/skills-main.png
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: slime-assets
+    sheet_sha256: 6901ff5645f516f2a3c06e4f280da01ea8be0bac4bc58e3dcd7e6faef4456b8a
+    sheet_version: main
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.knowledge.memory-studies
+  name: 기억 지식 아이콘
+  path: assets/ui/player/icons/knowledge-memory-studies-main.png
+  sha256: 36fa460b75ca59dbd8548f1fe69a7e514ce609d4fd167a99796c9df84b21904c
+  source:
+    frame_rect:
+    - 836
+    - 418
+    - 418
+    - 418
+    generatedSha256: 31077a9a3347b4d70e1cf5addc146c8afd57d9c7b8ed31763c3a0ae8a68e6b0d
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.knowledge.mobility-technique
+  name: 기동기술 지식 아이콘
+  path: assets/ui/player/icons/knowledge-mobility-technique-main.png
+  sha256: d6dcc98c6daf0c958a072dd38caceeb0c9f02a0c4846e5492f8294f09c13ecc1
+  source:
+    frame_rect:
+    - 418
+    - 0
+    - 418
+    - 418
+    generatedSha256: 31077a9a3347b4d70e1cf5addc146c8afd57d9c7b8ed31763c3a0ae8a68e6b0d
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.knowledge.physical-activity
+  name: 신체활동 지식 아이콘
+  path: assets/ui/player/icons/knowledge-physical-activity-main.png
+  sha256: 476d65a6f78168d338cc5b95f1ca316ef98837e9dfa366e25f6ba794ff53b344
+  source:
+    frame_rect:
+    - 0
+    - 259
+    - 258
+    - 246
+    path: assets/ui/player/skills-main.png
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: slime-assets
+    sheet_sha256: 6901ff5645f516f2a3c06e4f280da01ea8be0bac4bc58e3dcd7e6faef4456b8a
+    sheet_version: main
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.knowledge.resonance-studies
+  name: 울림 지식 아이콘
+  path: assets/ui/player/icons/knowledge-resonance-studies-main.png
+  sha256: c3a4184ea4edd0ae79cd33ee2134de86018420acffe27d4e49395f69bb0ab2ee
+  source:
+    frame_rect:
+    - 418
+    - 418
+    - 418
+    - 418
+    generatedSha256: 31077a9a3347b4d70e1cf5addc146c8afd57d9c7b8ed31763c3a0ae8a68e6b0d
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.knowledge.seongmunjigi
+  name: 성문지기 지식 아이콘
+  path: assets/ui/player/icons/knowledge-seongmunjigi-main.png
+  sha256: 0a01f57a6bfe7cb8cd1565609665d526a0aaf6709193414a1d7b04597f7cadf9
+  source:
+    frame_rect:
+    - 499
+    - 987
+    - 254
+    - 267
+    path: assets/ui/player/skills-main.png
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: slime-assets
+    sheet_sha256: 6901ff5645f516f2a3c06e4f280da01ea8be0bac4bc58e3dcd7e6faef4456b8a
+    sheet_version: main
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.knowledge.speaking
+  name: 말하기 지식 아이콘
+  path: assets/ui/player/icons/knowledge-speaking-main.png
+  sha256: aacf2b446944121ee8701f65310f892734e715310e1527c91afeb92f5f0b6030
+  source:
+    frame_rect:
+    - 753
+    - 0
+    - 242
+    - 259
+    path: assets/ui/player/skills-main.png
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: slime-assets
+    sheet_sha256: 6901ff5645f516f2a3c06e4f280da01ea8be0bac4bc58e3dcd7e6faef4456b8a
+    sheet_version: main
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.knowledge.ttangullim
+  name: 땅울림 지식 아이콘
+  path: assets/ui/player/icons/knowledge-ttangullim-main.png
+  sha256: 29c83f2e2fe9d65ecae8c7d397c43e5d640d358dfb42cd0d59f6fdf751524749
+  source:
+    frame_rect:
+    - 753
+    - 987
+    - 242
+    - 267
+    path: assets/ui/player/skills-main.png
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: slime-assets
+    sheet_sha256: 6901ff5645f516f2a3c06e4f280da01ea8be0bac4bc58e3dcd7e6faef4456b8a
+    sheet_version: main
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.knowledge.vital-studies
+  name: 심장 지식 아이콘
+  path: assets/ui/player/icons/knowledge-vital-studies-main.png
+  sha256: 6172af40ed71b556de3cddc65972f6405cf0d97555cfc391b8fd802f58c36491
+  source:
+    frame_rect:
+    - 0
+    - 418
+    - 418
+    - 418
+    generatedSha256: 31077a9a3347b4d70e1cf5addc146c8afd57d9c7b8ed31763c3a0ae8a68e6b0d
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.knowledge.yeoul
+  name: 여울 지식 아이콘
+  path: assets/ui/player/icons/knowledge-yeoul-main.png
+  sha256: 0690ebec8cc085563071da62280f11f2a269cfdfe2761fc3f38a9ec390093dab
+  source:
+    frame_rect:
+    - 995
+    - 987
+    - 259
+    - 267
+    path: assets/ui/player/skills-main.png
+    processing: 투명 여백 포함 128×128 분리, main
+    repository: slime-assets
+    sheet_sha256: 6901ff5645f516f2a3c06e4f280da01ea8be0bac4bc58e3dcd7e6faef4456b8a
+    sheet_version: main
   version: v1
   width: 128
 - height: 256
