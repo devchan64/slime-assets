@@ -1,11 +1,18 @@
 registrations:
-- managementId: config.ui.monster-thumbnails
-  path: assets/ui/monster-thumbnails.yaml
-  sha256: 9e15b56008ec5469357093ad3c970adf70caf2b6139cb67a05c16f8ad956b502
+- managementId: config.ui.adventure-thumbnails
+  path: assets/ui/adventure-thumbnails.yaml
+  sha256: f5f5a75d2a49c4d1ae9f694d8b751758a8d4c16398cd9a4dde537f55f4c5745f
   source:
-    operation: 몬스터 도감 외형 32종 등록, main
+    operation: 모험 생활 7편 썸네일 등록, main
     repository: slime-assets
   version: v1
+- managementId: config.ui.monster-thumbnails
+  path: assets/ui/monster-thumbnails.yaml
+  sha256: 37541d66e1fa0ce2e25ac3799fa76fea304876d633818621559b862fc3e8df68
+  source:
+    operation: 몬스터 도감 보류종 및 변형 14종 썸네일 등록, main
+    repository: slime-assets
+  version: v2
 - managementId: config.ui.player.knowledge-actions
   path: assets/ui/player/knowledge-actions.yaml
   sha256: 6a90fe9854940b8527c860f46862093a3ff0aa65262749929d6ab71161357248
@@ -768,6 +775,86 @@ registrations:
     - 209
     generatedSha256: e5d68edb4487c9e93d7cf4929021ab1d6169b9ca1b7ceff942a742385c028ec7
     processing: 투명 여백 포함 128×128 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.adventure.bag-search
+  name: 가방에서 물건 찾기 썸네일
+  path: assets/ui/adventure/bag-search-main.png
+  sha256: 4d105de27e03fbb4795a194c4df00a04e1917f4181f79bca5997df3bb9864171
+  source:
+    frame_rect:
+    - 512
+    - 0
+    - 512
+    - 512
+    generatedSha256: ced098ef7daa0568ffe0baec29be079bcc522a4033ae30406fe93ec7d2d0921d
+    processing: 매뉴얼 전용 삽화 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.adventure.card-learning
+  name: 지식 카드 구매와 습득 썸네일
+  path: assets/ui/adventure/card-learning-main.png
+  sha256: c34c5be6eb603d7de086f04c16bdbf72ee5d8ef956c9864493ed51e976b8757a
+  source:
+    frame_rect:
+    - 1024
+    - 0
+    - 512
+    - 512
+    generatedSha256: ced098ef7daa0568ffe0baec29be079bcc522a4033ae30406fe93ec7d2d0921d
+    processing: 매뉴얼 전용 삽화 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.adventure.guild-sale
+  name: 길드에 재료 판매 썸네일
+  path: assets/ui/adventure/guild-sale-main.png
+  sha256: 9f547ad17dc9c63f0318cb43bf4357fbdabe2e284e4f6aa3247dfba3bd82b982
+  source:
+    frame_rect:
+    - 0
+    - 0
+    - 512
+    - 512
+    generatedSha256: ced098ef7daa0568ffe0baec29be079bcc522a4033ae30406fe93ec7d2d0921d
+    processing: 매뉴얼 전용 삽화 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.adventure.refining
+  name: 원물 정제와 가공 의뢰 썸네일
+  path: assets/ui/adventure/refining-main.png
+  sha256: 9cd6add8c0f08903635d47a6b09a61213c50b875d1be897bbd0d633c9d71f5db
+  source:
+    frame_rect:
+    - 0
+    - 512
+    - 512
+    - 512
+    generatedSha256: ced098ef7daa0568ffe0baec29be079bcc522a4033ae30406fe93ec7d2d0921d
+    processing: 매뉴얼 전용 삽화 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 128
+- height: 128
+  managementId: image.ui.adventure.repair
+  name: 장비 수리와 내구도 썸네일
+  path: assets/ui/adventure/repair-main.png
+  sha256: b312c074cc54075c8544fd2f09982f0df49957fedd5f59521a975a6b7f956633
+  source:
+    frame_rect:
+    - 512
+    - 512
+    - 512
+    - 512
+    generatedSha256: ced098ef7daa0568ffe0baec29be079bcc522a4033ae30406fe93ec7d2d0921d
+    processing: 매뉴얼 전용 삽화 분리, main
     repository: codex-imagegen
   version: v1
   width: 128
@@ -2627,6 +2714,38 @@ registrations:
   version: v1
   width: 256
 - height: 256
+  managementId: image.ui.monster-thumbnail.ash-tracker
+  name: 잿길 추적여우 썸네일
+  path: assets/ui/monster-thumbnails/ash-tracker-main.png
+  sha256: 2b01c85b382fd55c57d2ea69c59470d9593fea81872b2a8cd928a05d90c4db4e
+  source:
+    frame_rect:
+    - 444
+    - 444
+    - 442
+    - 442
+    generatedSha256: 77464a5fc02bacf864f05aa131c0218b4063bbb383e37fd7d072bb25c67e3849
+    processing: 매뉴얼 전용 삽화 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 256
+- height: 256
+  managementId: image.ui.monster-thumbnail.basalt-crab
+  name: 현무껍질 게 썸네일
+  path: assets/ui/monster-thumbnails/basalt-crab-main.png
+  sha256: 2e2ac171fd1f6572cab3d2514561ed71bba3b0c4a958fe60b2dc2f29776bb7b5
+  source:
+    frame_rect:
+    - 1
+    - 444
+    - 442
+    - 442
+    generatedSha256: 77464a5fc02bacf864f05aa131c0218b4063bbb383e37fd7d072bb25c67e3849
+    processing: 매뉴얼 전용 삽화 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 256
+- height: 256
   managementId: image.ui.monster-thumbnail.beast
   name: 덤불송곳니 도감 썸네일
   path: assets/ui/monster-thumbnails/beast-main.png
@@ -2660,6 +2779,22 @@ registrations:
     repository: slime-assets
     sheet_sha256: 70c68cd2b759e58e0953c39458b6d7fe25f971f54b5f2aa9d53ce3a2f72f64ab
     sheet_version: v1
+  version: v1
+  width: 256
+- height: 256
+  managementId: image.ui.monster-thumbnail.burrow-rabbit
+  name: 뿌리굴 토끼 썸네일
+  path: assets/ui/monster-thumbnails/burrow-rabbit-main.png
+  sha256: 84dc0141a076778457260063b4bd8270e36b6cfef96f8f17b5b61b4fe078a1e4
+  source:
+    frame_rect:
+    - 444
+    - 1
+    - 442
+    - 442
+    generatedSha256: 77464a5fc02bacf864f05aa131c0218b4063bbb383e37fd7d072bb25c67e3849
+    processing: 매뉴얼 전용 삽화 분리, main
+    repository: codex-imagegen
   version: v1
   width: 256
 - height: 256
@@ -2789,6 +2924,22 @@ registrations:
   version: v1
   width: 256
 - height: 256
+  managementId: image.ui.monster-thumbnail.ember-apprentice
+  name: 불씨 배우미 썸네일
+  path: assets/ui/monster-thumbnails/ember-apprentice-main.png
+  sha256: a3846be04f9f220ada3ca965e353b80349cc02582f6f456dc78da410dee0d00b
+  source:
+    frame_rect:
+    - 0
+    - 0
+    - 512
+    - 478
+    generatedSha256: ed1d5004f03ba5f4709b8a347b9e2ad7430cb34e07e17d6a053314e04cfcbef8
+    processing: 매뉴얼 전용 삽화 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 256
+- height: 256
   managementId: image.ui.monster-thumbnail.ember-hedgehog
   name: 불씨고슴도치 도감 썸네일
   path: assets/ui/monster-thumbnails/ember-hedgehog-main.png
@@ -2840,6 +2991,70 @@ registrations:
     repository: slime-assets
     sheet_sha256: 67fedf1c40c84937234d84d2321ff92221c345db49cf941c53acda639026baae
     sheet_version: v1.edit-2026-12-21_19-15-27-721bfcda
+  version: v1
+  width: 256
+- height: 256
+  managementId: image.ui.monster-thumbnail.giant-boundary-keeper
+  name: 고목 경계지기 썸네일
+  path: assets/ui/monster-thumbnails/giant-boundary-keeper-main.png
+  sha256: 5a37c070c5740efbd8358a206262e6d506f11c7cbe64de10cc9e661ae36c51f1
+  source:
+    frame_rect:
+    - 0
+    - 478
+    - 512
+    - 546
+    generatedSha256: ed1d5004f03ba5f4709b8a347b9e2ad7430cb34e07e17d6a053314e04cfcbef8
+    processing: 매뉴얼 전용 삽화 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 256
+- height: 256
+  managementId: image.ui.monster-thumbnail.giant-ember-reader
+  name: 잿불 기억꾼 썸네일
+  path: assets/ui/monster-thumbnails/giant-ember-reader-main.png
+  sha256: ff3e81978d994f6d1ecd0ae954122377ae9ce20ec579961f0f0e60acc1675f84
+  source:
+    frame_rect:
+    - 512
+    - 478
+    - 512
+    - 546
+    generatedSha256: ed1d5004f03ba5f4709b8a347b9e2ad7430cb34e07e17d6a053314e04cfcbef8
+    processing: 매뉴얼 전용 삽화 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 256
+- height: 256
+  managementId: image.ui.monster-thumbnail.giant-frost-reader
+  name: 서리 기억꾼 썸네일
+  path: assets/ui/monster-thumbnails/giant-frost-reader-main.png
+  sha256: 3fb922c84f983b0c5b8437f7e721ad08301073874f7467864a5991312cffaa8a
+  source:
+    frame_rect:
+    - 1024
+    - 478
+    - 512
+    - 546
+    generatedSha256: ed1d5004f03ba5f4709b8a347b9e2ad7430cb34e07e17d6a053314e04cfcbef8
+    processing: 매뉴얼 전용 삽화 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 256
+- height: 256
+  managementId: image.ui.monster-thumbnail.giant-sword-keeper
+  name: 고목 검지기 썸네일
+  path: assets/ui/monster-thumbnails/giant-sword-keeper-main.png
+  sha256: fd6fae62944f49f17f27b73cfd2281a290954d86f93ffec87262ef2d631633b1
+  source:
+    frame_rect:
+    - 1024
+    - 0
+    - 512
+    - 478
+    generatedSha256: ed1d5004f03ba5f4709b8a347b9e2ad7430cb34e07e17d6a053314e04cfcbef8
+    processing: 매뉴얼 전용 삽화 분리, main
+    repository: codex-imagegen
   version: v1
   width: 256
 - height: 256
@@ -2933,6 +3148,22 @@ registrations:
   version: v1
   width: 256
 - height: 256
+  managementId: image.ui.monster-thumbnail.old-lantern-moth
+  name: 묵은등불 나방 썸네일
+  path: assets/ui/monster-thumbnails/old-lantern-moth-main.png
+  sha256: 3aa119409ecfdb738e86d4798120480485eb47038b5880e97c1fe8571c935019
+  source:
+    frame_rect:
+    - 887
+    - 1
+    - 442
+    - 442
+    generatedSha256: 77464a5fc02bacf864f05aa131c0218b4063bbb383e37fd7d072bb25c67e3849
+    processing: 매뉴얼 전용 삽화 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 256
+- height: 256
   managementId: image.ui.monster-thumbnail.orchard-moss-turtle
   name: 이끼등거북 중형 도감 썸네일
   path: assets/ui/monster-thumbnails/orchard-moss-turtle-main.png
@@ -2951,6 +3182,22 @@ registrations:
   version: v1
   width: 256
 - height: 256
+  managementId: image.ui.monster-thumbnail.peat-slime
+  name: 이탄 슬라임 썸네일
+  path: assets/ui/monster-thumbnails/peat-slime-main.png
+  sha256: 6bd06abaa960c909abdb58388c3a9d48f742329aac24e192d1300ad400ab471d
+  source:
+    frame_rect:
+    - 1
+    - 1
+    - 442
+    - 442
+    generatedSha256: 77464a5fc02bacf864f05aa131c0218b4063bbb383e37fd7d072bb25c67e3849
+    processing: 매뉴얼 전용 삽화 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 256
+- height: 256
   managementId: image.ui.monster-thumbnail.reed-crawler
   name: 갈대등벌레 도감 썸네일
   path: assets/ui/monster-thumbnails/reed-crawler-main.png
@@ -2966,6 +3213,22 @@ registrations:
     repository: slime-assets
     sheet_sha256: 88e756a4314bc3fb62db41d7563f1cc2d93cc216216f21bfa6b1d21c7e82236b
     sheet_version: v1.edit-2026-12-21_19-15-27-a32b1050
+  version: v1
+  width: 256
+- height: 256
+  managementId: image.ui.monster-thumbnail.reed-guard
+  name: 갈대둑 지킴벌레 썸네일
+  path: assets/ui/monster-thumbnails/reed-guard-main.png
+  sha256: a92560244fccb6d787dc002d94f3b5f7ee033f466b9643c554bfed2d5949086c
+  source:
+    frame_rect:
+    - 1330
+    - 1
+    - 442
+    - 442
+    generatedSha256: 77464a5fc02bacf864f05aa131c0218b4063bbb383e37fd7d072bb25c67e3849
+    processing: 매뉴얼 전용 삽화 분리, main
+    repository: codex-imagegen
   version: v1
   width: 256
 - height: 256
@@ -3002,6 +3265,38 @@ registrations:
     repository: slime-assets
     sheet_sha256: 168ccb16c0e84d7f846f4327ee40ba5d8eb445fbcce580571c09a21dbdc6b8e3
     sheet_version: v1.edit-2026-12-21_19-15-27-19a4d8f7
+  version: v1
+  width: 256
+- height: 256
+  managementId: image.ui.monster-thumbnail.ridge-breaker
+  name: 능선돌파 멧돼지 썸네일
+  path: assets/ui/monster-thumbnails/ridge-breaker-main.png
+  sha256: 1011f4e157d045be9dc7b9227643da861fa9b89dcab5d6a1f3b5d9969c978dab
+  source:
+    frame_rect:
+    - 1330
+    - 444
+    - 442
+    - 442
+    generatedSha256: 77464a5fc02bacf864f05aa131c0218b4063bbb383e37fd7d072bb25c67e3849
+    processing: 매뉴얼 전용 삽화 분리, main
+    repository: codex-imagegen
+  version: v1
+  width: 256
+- height: 256
+  managementId: image.ui.monster-thumbnail.root-mender
+  name: 뿌리 봉합꾼 썸네일
+  path: assets/ui/monster-thumbnails/root-mender-main.png
+  sha256: 22be4704720d9271a5822bf6c82c9e6ebd2ef47394b990afc5bd715fff14f006
+  source:
+    frame_rect:
+    - 512
+    - 0
+    - 512
+    - 478
+    generatedSha256: ed1d5004f03ba5f4709b8a347b9e2ad7430cb34e07e17d6a053314e04cfcbef8
+    processing: 매뉴얼 전용 삽화 분리, main
+    repository: codex-imagegen
   version: v1
   width: 256
 - height: 256
@@ -3146,6 +3441,22 @@ registrations:
     repository: slime-assets
     sheet_sha256: 93759199ef2c76ae511707b0584fb148b0a8c755595f2828332d7b6bd41258ba
     sheet_version: main
+  version: v1
+  width: 256
+- height: 256
+  managementId: image.ui.monster-thumbnail.vein-lizard
+  name: 광맥잠복 도마뱀 썸네일
+  path: assets/ui/monster-thumbnails/vein-lizard-main.png
+  sha256: fd37f513d8f9423d154ea4ba09af4f3eae79514473c62e98c7525648898ab4f4
+  source:
+    frame_rect:
+    - 887
+    - 444
+    - 442
+    - 442
+    generatedSha256: 77464a5fc02bacf864f05aa131c0218b4063bbb383e37fd7d072bb25c67e3849
+    processing: 매뉴얼 전용 삽화 분리, main
+    repository: codex-imagegen
   version: v1
   width: 256
 - height: 724
