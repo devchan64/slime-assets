@@ -1,13 +1,5 @@
 registrations:
 - managementId: config.ui.world-map.thumbnails
-  path: assets/ui/world-map/thumbnails.yaml
-  sha256: d4a024cb9d221ad6b2a13699a207efd0bca55421ec4fb1c697af2397a001c085
-  source:
-    operation: 채택 원본 경로와 버전을 v1으로 통일
-    previous_catalog_sha256: 427fe541a41b75fbcfccbee7dab5fdcff1e199dd578f6162dbaed6bdd1cabd14
-    repository: slime-assets
-  version: v1
-- managementId: config.ui.world-map.thumbnails
   path: assets/ui/history/world-map/thumbnails.yaml
   sha256: 427fe541a41b75fbcfccbee7dab5fdcff1e199dd578f6162dbaed6bdd1cabd14
   source:
@@ -16,6 +8,14 @@ registrations:
     original_path: assets/ui/world-map/thumbnails.yaml
     repository: slime-workflow
   version: v1-sync-20261106-427fe541
+- managementId: config.ui.world-map.thumbnails
+  path: assets/ui/world-map/thumbnails.yaml
+  sha256: b6c1961c0fa17846bacc208120668a49a176abaff6e039466b9fe415a8d90867
+  source:
+    operation: 도시 6곳 전용 썸네일 추가, main
+    previous_catalog_sha256: d4a024cb9d221ad6b2a13699a207efd0bca55421ec4fb1c697af2397a001c085
+    repository: slime-assets
+  version: v2
 - managementId: frontend.ui.animation-labels.yaml
   path: assets/ui/history/animation-labels.yaml
   sha256: 2b1fb9dbb967ed202bad968e6c60b4cdedb0ed045a25dc496ef004986770d76e
@@ -1409,6 +1409,17 @@ registrations:
   version: v1
   width: 256
 - height: 256
+  managementId: image.ui.world-map.jaeul
+  name: 재울 월드맵 썸네일
+  path: assets/ui/world-map/thumbnails/jaeul-main.png
+  sha256: 722f1de98768dbc660cdf636fe334c4560b0aac77025142a5fa98fa719d251e2
+  source:
+    artifact: exec-a758d16e-93d2-4454-b34d-67c3b8fc5dbf.png
+    processing: 도시 3×2 시트 1번 칸 256×256 축소, main
+    repository: codex-imagegen
+  version: v1
+  width: 256
+- height: 256
   managementId: image.ui.world-map.lantern-wood
   name: 등불 숲 월드맵 썸네일
   path: assets/ui/world-map/thumbnails/lantern-wood-v1.png
@@ -1493,6 +1504,17 @@ registrations:
   version: v1
   width: 256
 - height: 256
+  managementId: image.ui.world-map.potpass
+  name: 솥고개 월드맵 썸네일
+  path: assets/ui/world-map/thumbnails/potpass-main.png
+  sha256: d3f94519ab9f897b567f722c4d5ab2ea8fa44baf6a6c6a431c5677b2f1e19513
+  source:
+    artifact: exec-a758d16e-93d2-4454-b34d-67c3b8fc5dbf.png
+    processing: 도시 3×2 시트 2번 칸 256×256 축소, main
+    repository: codex-imagegen
+  version: v1
+  width: 256
+- height: 256
   managementId: image.ui.world-map.reed-crossing
   name: 갈대 여울 월드맵 썸네일
   path: assets/ui/world-map/thumbnails/reed-crossing-v1.png
@@ -1572,6 +1594,17 @@ registrations:
   version: v1
   width: 256
 - height: 256
+  managementId: image.ui.world-map.starwell
+  name: 별우물 월드맵 썸네일
+  path: assets/ui/world-map/thumbnails/starwell-main.png
+  sha256: 0cbcf94aa5e6b7e68b1c9bb850f85636a11b8c99c77d6e2eb1357967526f7e9f
+  source:
+    artifact: exec-a758d16e-93d2-4454-b34d-67c3b8fc5dbf.png
+    processing: 도시 3×2 시트 3번 칸 256×256 축소, main
+    repository: codex-imagegen
+  version: v1
+  width: 256
+- height: 256
   managementId: image.ui.world-map.stonewarm
   name: 돌온재 월드맵 썸네일
   path: assets/ui/world-map/thumbnails/stonewarm-v1.png
@@ -1583,6 +1616,28 @@ registrations:
   version: v1
   width: 256
 - height: 256
+  managementId: image.ui.world-map.waterknot
+  name: 물매듭 월드맵 썸네일
+  path: assets/ui/world-map/thumbnails/waterknot-main.png
+  sha256: 49c5f75129b1102f80d04c6091cabcd4d98ea6a0d5fa2757768afbdae67911fb
+  source:
+    artifact: exec-a758d16e-93d2-4454-b34d-67c3b8fc5dbf.png
+    processing: 도시 3×2 시트 4번 칸 256×256 축소, main
+    repository: codex-imagegen
+  version: v1
+  width: 256
+- height: 256
+  managementId: image.ui.world-map.whiteridge
+  name: 흰마루 월드맵 썸네일
+  path: assets/ui/world-map/thumbnails/whiteridge-main.png
+  sha256: 2fbbb96137cbe0e249d732188c59e3dd980539fb793d6a2decc3216457c2f2f3
+  source:
+    artifact: exec-a758d16e-93d2-4454-b34d-67c3b8fc5dbf.png
+    processing: 도시 3×2 시트 5번 칸 256×256 축소, main
+    repository: codex-imagegen
+  version: v1
+  width: 256
+- height: 256
   managementId: image.ui.world-map.wind-hills
   name: 바람 구릉 월드맵 썸네일
   path: assets/ui/world-map/thumbnails/wind-hills-v1.png
@@ -1590,6 +1645,17 @@ registrations:
   source:
     artifact: exec-65ccfd1d-3fb3-4f2f-802e-9333d8fc320d.png
     processing: 사용자 요청으로 채택한 256×256 월드맵 특징 썸네일; Lanczos 축소
+    repository: codex-imagegen
+  version: v1
+  width: 256
+- height: 256
+  managementId: image.ui.world-map.windknot
+  name: 바람매듭 월드맵 썸네일
+  path: assets/ui/world-map/thumbnails/windknot-main.png
+  sha256: a98d8cbaef8ef62eb4182993f965a5bf08cc72ae8d5d9e22d8bcf400cf77a574
+  source:
+    artifact: exec-a758d16e-93d2-4454-b34d-67c3b8fc5dbf.png
+    processing: 도시 3×2 시트 6번 칸 256×256 축소, main
     repository: codex-imagegen
   version: v1
   width: 256
