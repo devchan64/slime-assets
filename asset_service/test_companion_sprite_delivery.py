@@ -121,6 +121,41 @@ class CompanionSpriteDeliveryTests(unittest.TestCase):
         self.assertEqual(updated_actor_tables['sprite_profiles'][('mire',)][5], 99)
         self.assertIn(('mire', 'story', 'idle'), updated_actor_tables['sprite_action_bindings'])
 
+    def test_player_walk_keeps_height_and_requires_idle_and_empty_walk(self):
+        self.old['sprite_profiles'][('mire',)][1] = 'player'
+        self.old['sprite_profiles'][('mire',)][5] = 103
+        key = ('mire', 'field', 'walk')
+        idle = ('mire', 'field', 'idle')
+        self.delivery[0]['metadata'] = 'assets/characters/mire/animations/walk/walk-main.animation.json'
+        self.new['sprite_sheet_versions'] = {('character.mire.walk', 'main'): ['new']}
+        self.delivery[2].update(fps=6, clips=[dict(action='walk', direction='down_right',
+                                                  loop=True, clipId='walk.down_right')])
+        self.delivery[3].update(replaceBinding=list(key), expectedBinding=None)
+        bindings = self.old['sprite_action_bindings']
+        with patch('asset_service.sprite_inbox.read_public_table', side_effect=lambda db, name: self.old[name]), \
+             patch('asset_service.sprite_inbox.apply_table_changes') as apply:
+            with self.assertRaises(LedgerMergeConflict):
+                apply_sprite_delivery(Mock(), self.delivery)
+            bindings[idle] = [*idle, *bindings.pop(('mire', 'story', 'idle'))[3:]]
+            apply_sprite_delivery(Mock(), self.delivery)
+            tables = apply.call_args.args[2]
+            self.assertEqual(tables['sprite_profiles'][('mire',)][5], 103)
+            self.assertEqual(tables['sprite_action_bindings'][key][3:6], ['character.mire.walk', 'main', 'walk.down_right'])
+            bindings[key] = tables['sprite_action_bindings'][key]
+            with self.assertRaises(LedgerMergeConflict):
+                apply_sprite_delivery(Mock(), self.delivery)
+            apply.assert_called_once()
+
+    def test_rest_uses_story_binding(self):
+        self.delivery[0]['metadata'] = 'assets/characters/mire/animations/rest/rest-main.animation.json'
+        self.new['sprite_sheet_versions'] = {('character.mire.rest', 'main'): ['new']}
+        self.delivery[2]['clips'] = [dict(action='rest', clipId='rest.down_right', loop=False)]
+        self.delivery[3].update(replaceBinding=['mire', 'story', 'rest'], expectedBinding=None)
+        with patch('asset_service.sprite_inbox.read_public_table', side_effect=lambda db, name: self.old[name]), \
+             patch('asset_service.sprite_inbox.apply_table_changes') as apply:
+            apply_sprite_delivery(Mock(), self.delivery)
+        self.assertIn(('mire', 'story', 'rest'), apply.call_args.args[2]['sprite_action_bindings'])
+
     def test_registers_new_immutable_version_and_rebinds(self):
         with patch('asset_service.sprite_inbox.read_public_table', side_effect=lambda db, name: self.old[name]), \
              patch('asset_service.sprite_inbox.apply_table_changes') as apply:

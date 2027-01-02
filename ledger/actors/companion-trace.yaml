@@ -22,6 +22,20 @@ image_versions:
       - 1536
       - 512
       - /registered-assets/assets/characters/trace/animations/idle/idle-main.png
+    - - sprite.image.characters.trace.ready.main
+      - main
+      - assets/characters/trace/animations/ready/ready-main.png
+      - b3121721ea3b79dc6a956b07dfa11e21d99b9c3b18d828064da3b5162c94ede8
+      - 1536
+      - 512
+      - /registered-assets/assets/characters/trace/animations/ready/ready-main.png
+    - - sprite.image.characters.trace.rest.main
+      - main
+      - assets/characters/trace/animations/rest/rest-main.png
+      - 1151045c579ce0f30b3951cb1369bcb4c272e6b7b17f521c8eae5dfe0c0db44d
+      - 1536
+      - 1024
+      - /registered-assets/assets/characters/trace/animations/rest/rest-main.png
     - - sprite.image.characters.trace.walk.main
       - main
       - assets/characters/trace/animations/walk/walk-main.png
@@ -43,11 +57,31 @@ sprite_action_bindings:
     - fixed_frame_index
   rows:
     - - trace
+      - battle
+      - ready
+      - character.trace.ready
+      - main
+      - ready.down_right
+      - 6
+      - '205'
+      - '1'
+      - null
+    - - trace
       - story
       - idle
       - character.trace.idle
       - main.edit-2027-01-01_18-48-15-653017ad
       - idle.down_right
+      - 6
+      - '252'
+      - '1'
+      - null
+    - - trace
+      - story
+      - rest
+      - character.trace.rest
+      - main
+      - rest.down_right
       - 6
       - '252'
       - '1'
@@ -149,6 +183,222 @@ sprite_clip_frames:
       - 11
       - frame.11
       - 167
+    - - character.trace.ready
+      - main
+      - ready.down_right
+      - 0
+      - ready.0
+      - 167
+    - - character.trace.ready
+      - main
+      - ready.down_right
+      - 1
+      - ready.1
+      - 166
+    - - character.trace.ready
+      - main
+      - ready.down_right
+      - 2
+      - ready.2
+      - 167
+    - - character.trace.ready
+      - main
+      - ready.down_right
+      - 3
+      - ready.3
+      - 167
+    - - character.trace.ready
+      - main
+      - ready.down_right
+      - 4
+      - ready.4
+      - 166
+    - - character.trace.ready
+      - main
+      - ready.down_right
+      - 5
+      - ready.5
+      - 167
+    - - character.trace.ready
+      - main
+      - ready.down_right
+      - 6
+      - ready.6
+      - 167
+    - - character.trace.ready
+      - main
+      - ready.down_right
+      - 7
+      - ready.7
+      - 166
+    - - character.trace.ready
+      - main
+      - ready.down_right
+      - 8
+      - ready.8
+      - 167
+    - - character.trace.ready
+      - main
+      - ready.down_right
+      - 9
+      - ready.9
+      - 167
+    - - character.trace.ready
+      - main
+      - ready.down_right
+      - 10
+      - ready.10
+      - 166
+    - - character.trace.ready
+      - main
+      - ready.down_right
+      - 11
+      - ready.11
+      - 167
+    - - character.trace.rest
+      - main
+      - rest.down_right
+      - 0
+      - rest.0
+      - 167
+    - - character.trace.rest
+      - main
+      - rest.down_right
+      - 1
+      - rest.1
+      - 166
+    - - character.trace.rest
+      - main
+      - rest.down_right
+      - 2
+      - rest.2
+      - 167
+    - - character.trace.rest
+      - main
+      - rest.down_right
+      - 3
+      - rest.3
+      - 167
+    - - character.trace.rest
+      - main
+      - rest.down_right
+      - 4
+      - rest.4
+      - 166
+    - - character.trace.rest
+      - main
+      - rest.down_right
+      - 5
+      - rest.5
+      - 167
+    - - character.trace.rest
+      - main
+      - rest.down_right
+      - 6
+      - rest.6
+      - 167
+    - - character.trace.rest
+      - main
+      - rest.down_right
+      - 7
+      - rest.7
+      - 166
+    - - character.trace.rest
+      - main
+      - rest.down_right
+      - 8
+      - rest.8
+      - 167
+    - - character.trace.rest
+      - main
+      - rest.down_right
+      - 9
+      - rest.9
+      - 167
+    - - character.trace.rest
+      - main
+      - rest.down_right
+      - 10
+      - rest.10
+      - 166
+    - - character.trace.rest
+      - main
+      - rest.down_right
+      - 11
+      - rest.11
+      - 167
+    - - character.trace.rest
+      - main
+      - rest.down_right
+      - 12
+      - rest.12
+      - 167
+    - - character.trace.rest
+      - main
+      - rest.down_right
+      - 13
+      - rest.13
+      - 166
+    - - character.trace.rest
+      - main
+      - rest.down_right
+      - 14
+      - rest.14
+      - 167
+    - - character.trace.rest
+      - main
+      - rest.down_right
+      - 15
+      - rest.15
+      - 167
+    - - character.trace.rest
+      - main
+      - rest.down_right
+      - 16
+      - rest.16
+      - 166
+    - - character.trace.rest
+      - main
+      - rest.down_right
+      - 17
+      - rest.17
+      - 167
+    - - character.trace.rest
+      - main
+      - rest.down_right
+      - 18
+      - rest.18
+      - 167
+    - - character.trace.rest
+      - main
+      - rest.down_right
+      - 19
+      - rest.19
+      - 166
+    - - character.trace.rest
+      - main
+      - rest.down_right
+      - 20
+      - rest.20
+      - 167
+    - - character.trace.rest
+      - main
+      - rest.down_right
+      - 21
+      - rest.21
+      - 167
+    - - character.trace.rest
+      - main
+      - rest.down_right
+      - 22
+      - rest.22
+      - 166
+    - - character.trace.rest
+      - main
+      - rest.down_right
+      - 23
+      - rest.23
+      - 167
     - - character.trace.walk
       - main
       - walk.down_right
@@ -235,6 +485,22 @@ sprite_clips:
       - idle
       - down_right
       - true
+      - null
+    - - character.trace.ready
+      - main
+      - ready.down_right
+      - 0
+      - ready
+      - down_right
+      - true
+      - null
+    - - character.trace.rest
+      - main
+      - rest.down_right
+      - 0
+      - rest
+      - down_right
+      - false
       - null
     - - character.trace.walk
       - main
@@ -386,6 +652,366 @@ sprite_frames:
       - 256
       - 256
       - '124'
+      - '254'
+    - - character.trace.ready
+      - main
+      - ready.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '92'
+      - '232'
+    - - character.trace.ready
+      - main
+      - ready.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '92'
+      - '232'
+    - - character.trace.ready
+      - main
+      - ready.10
+      - 10
+      - 1024
+      - 256
+      - 256
+      - 256
+      - '92'
+      - '232'
+    - - character.trace.ready
+      - main
+      - ready.11
+      - 11
+      - 1280
+      - 256
+      - 256
+      - 256
+      - '92'
+      - '232'
+    - - character.trace.ready
+      - main
+      - ready.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '92'
+      - '232'
+    - - character.trace.ready
+      - main
+      - ready.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '92'
+      - '232'
+    - - character.trace.ready
+      - main
+      - ready.4
+      - 4
+      - 1024
+      - 0
+      - 256
+      - 256
+      - '92'
+      - '232'
+    - - character.trace.ready
+      - main
+      - ready.5
+      - 5
+      - 1280
+      - 0
+      - 256
+      - 256
+      - '92'
+      - '232'
+    - - character.trace.ready
+      - main
+      - ready.6
+      - 6
+      - 0
+      - 256
+      - 256
+      - 256
+      - '92'
+      - '232'
+    - - character.trace.ready
+      - main
+      - ready.7
+      - 7
+      - 256
+      - 256
+      - 256
+      - 256
+      - '92'
+      - '232'
+    - - character.trace.ready
+      - main
+      - ready.8
+      - 8
+      - 512
+      - 256
+      - 256
+      - 256
+      - '92'
+      - '232'
+    - - character.trace.ready
+      - main
+      - ready.9
+      - 9
+      - 768
+      - 256
+      - 256
+      - 256
+      - '92'
+      - '232'
+    - - character.trace.rest
+      - main
+      - rest.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '146'
+      - '254'
+    - - character.trace.rest
+      - main
+      - rest.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '146'
+      - '254'
+    - - character.trace.rest
+      - main
+      - rest.10
+      - 10
+      - 1024
+      - 256
+      - 256
+      - 256
+      - '146'
+      - '254'
+    - - character.trace.rest
+      - main
+      - rest.11
+      - 11
+      - 1280
+      - 256
+      - 256
+      - 256
+      - '146'
+      - '254'
+    - - character.trace.rest
+      - main
+      - rest.12
+      - 12
+      - 0
+      - 512
+      - 256
+      - 256
+      - '146'
+      - '254'
+    - - character.trace.rest
+      - main
+      - rest.13
+      - 13
+      - 256
+      - 512
+      - 256
+      - 256
+      - '146'
+      - '254'
+    - - character.trace.rest
+      - main
+      - rest.14
+      - 14
+      - 512
+      - 512
+      - 256
+      - 256
+      - '146'
+      - '254'
+    - - character.trace.rest
+      - main
+      - rest.15
+      - 15
+      - 768
+      - 512
+      - 256
+      - 256
+      - '146'
+      - '254'
+    - - character.trace.rest
+      - main
+      - rest.16
+      - 16
+      - 1024
+      - 512
+      - 256
+      - 256
+      - '146'
+      - '254'
+    - - character.trace.rest
+      - main
+      - rest.17
+      - 17
+      - 1280
+      - 512
+      - 256
+      - 256
+      - '146'
+      - '254'
+    - - character.trace.rest
+      - main
+      - rest.18
+      - 18
+      - 0
+      - 768
+      - 256
+      - 256
+      - '146'
+      - '254'
+    - - character.trace.rest
+      - main
+      - rest.19
+      - 19
+      - 256
+      - 768
+      - 256
+      - 256
+      - '146'
+      - '254'
+    - - character.trace.rest
+      - main
+      - rest.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '146'
+      - '254'
+    - - character.trace.rest
+      - main
+      - rest.20
+      - 20
+      - 512
+      - 768
+      - 256
+      - 256
+      - '146'
+      - '254'
+    - - character.trace.rest
+      - main
+      - rest.21
+      - 21
+      - 768
+      - 768
+      - 256
+      - 256
+      - '146'
+      - '254'
+    - - character.trace.rest
+      - main
+      - rest.22
+      - 22
+      - 1024
+      - 768
+      - 256
+      - 256
+      - '146'
+      - '254'
+    - - character.trace.rest
+      - main
+      - rest.23
+      - 23
+      - 1280
+      - 768
+      - 256
+      - 256
+      - '146'
+      - '254'
+    - - character.trace.rest
+      - main
+      - rest.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '146'
+      - '254'
+    - - character.trace.rest
+      - main
+      - rest.4
+      - 4
+      - 1024
+      - 0
+      - 256
+      - 256
+      - '146'
+      - '254'
+    - - character.trace.rest
+      - main
+      - rest.5
+      - 5
+      - 1280
+      - 0
+      - 256
+      - 256
+      - '146'
+      - '254'
+    - - character.trace.rest
+      - main
+      - rest.6
+      - 6
+      - 0
+      - 256
+      - 256
+      - 256
+      - '146'
+      - '254'
+    - - character.trace.rest
+      - main
+      - rest.7
+      - 7
+      - 256
+      - 256
+      - 256
+      - 256
+      - '146'
+      - '254'
+    - - character.trace.rest
+      - main
+      - rest.8
+      - 8
+      - 512
+      - 256
+      - 256
+      - 256
+      - '146'
+      - '254'
+    - - character.trace.rest
+      - main
+      - rest.9
+      - 9
+      - 768
+      - 256
+      - 256
+      - 256
+      - '146'
       - '254'
     - - character.trace.walk
       - main
@@ -582,6 +1208,88 @@ sprite_sheet_versions:
       - 4a2393d2321b55ca6b1bd467e7ffda34da102139d74cada5bfde5bcf635765c2
       - 6
       - false
+    - - character.trace.ready
+      - main
+      - sprite.image.characters.trace.ready.main
+      - main
+      - assets/characters/trace/animations/ready/ready-main.animation.json
+      - adopted_from: r27.1
+        bodyReference:
+          frameId: ready.0
+          headY: 27
+        expectedBinding: null
+        paletteHistoryId: 2027-01-02_09-35-42-7fc83b04
+        referenceBodyHeight: 205
+        replaceBinding:
+        - trace
+        - battle
+        - ready
+        source: minimax-h3-i2v-2027-01-01_21-30-55-1f9913ff-palette-7fc83b04-r27.1
+        sourceAttempt: 24bf9929914540529dc5f4021ff7e8dc
+        sourceFramesOneBased:
+        - 3
+        - 11
+        - 15
+        - 19
+        - 23
+        - 27
+        - 31
+        - 35
+        - 39
+        - 43
+        - 47
+        - 55
+      - fd118445c55f5dfa18368dbe722528eba7c17c1e01367938aee16fe5c4ecbd9b
+      - a77fc86a0ac6551ba5a0c7f118c37a633bc27fb615ddbbcfa77ee7775db9b238
+      - 6
+      - false
+    - - character.trace.rest
+      - main
+      - sprite.image.characters.trace.rest.main
+      - main
+      - assets/characters/trace/animations/rest/rest-main.animation.json
+      - adopted_from: r27.2
+        bodyReference:
+          frameId: rest.0
+          headY: 2
+        expectedBinding: null
+        paletteHistoryId: 2027-01-02_09-30-10-cdf216e8
+        referenceBodyHeight: 252
+        replaceBinding:
+        - trace
+        - story
+        - rest
+        source: minimax-h3-ref2va-2027-01-01_22-02-48-d27f9541-palette-cdf216e8-r27.2
+        sourceAttempt: 143bbaf9d08e4a2c9b3f4f4743c13369
+        sourceFramesOneBased:
+        - 11
+        - 15
+        - 19
+        - 23
+        - 27
+        - 31
+        - 35
+        - 39
+        - 43
+        - 47
+        - 51
+        - 55
+        - 59
+        - 63
+        - 67
+        - 71
+        - 75
+        - 79
+        - 83
+        - 87
+        - 91
+        - 95
+        - 99
+        - 103
+      - b7341eb344e2f382110a0cee2b7b8ba7337b686daf666e505b4dd710faefbd9b
+      - b1de5166a236b5d426804b2812cad24de1d597d62b32942bc74a89caf20b1f85
+      - 6
+      - false
     - - character.trace.walk
       - main
       - sprite.image.characters.trace.walk.main
@@ -608,6 +1316,20 @@ registrations:
     repository: minimax-h3-ref2va-2027-01-01_17-28-37-f8178830-palette-c0234cde-r27.2
     sheetHistoryId: 2027-01-01_18-48-15-653017ad
   version: main
+- managementId: sprite.animation.characters.trace.ready.main
+  sheet:
+  - character.trace.ready
+  - main
+  source:
+    repository: minimax-h3-i2v-2027-01-01_21-30-55-1f9913ff-palette-7fc83b04-r27.1
+  version: main
+- managementId: sprite.animation.characters.trace.rest.main
+  sheet:
+  - character.trace.rest
+  - main
+  source:
+    repository: minimax-h3-ref2va-2027-01-01_22-02-48-d27f9541-palette-cdf216e8-r27.2
+  version: main
 - managementId: sprite.animation.characters.trace.walk.main
   sheet:
   - character.trace.walk
@@ -620,6 +1342,16 @@ registrations:
   source:
     repository: minimax-h3-ref2va-2027-01-01_17-28-37-f8178830-palette-c0234cde-r27.2
     sheetHistoryId: 2027-01-01_18-48-15-653017ad
+  version: main
+- image: original
+  managementId: sprite.image.characters.trace.ready.main
+  source:
+    repository: minimax-h3-i2v-2027-01-01_21-30-55-1f9913ff-palette-7fc83b04-r27.1
+  version: main
+- image: original
+  managementId: sprite.image.characters.trace.rest.main
+  source:
+    repository: minimax-h3-ref2va-2027-01-01_22-02-48-d27f9541-palette-cdf216e8-r27.2
   version: main
 - image: original
   managementId: sprite.image.characters.trace.walk.main

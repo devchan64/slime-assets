@@ -22,6 +22,13 @@ image_versions:
       - 1536
       - 512
       - /registered-assets/assets/characters/saenyeok/animations/idle/idle-main.png
+    - - sprite.image.characters.saenyeok.walk.main
+      - main
+      - assets/characters/saenyeok/animations/walk/walk-main.png
+      - 04e411d9320fcb340446d60e5b6e78249f0fbd85e249fe2c2a577ca7e45cc6e0
+      - 1280
+      - 512
+      - /registered-assets/assets/characters/saenyeok/animations/walk/walk-main.png
 sprite_action_bindings:
   columns:
     - profile_id
@@ -41,6 +48,16 @@ sprite_action_bindings:
       - character.saenyeok.idle
       - main.edit-2027-01-01_23-28-58-83f883bf
       - idle.down_right
+      - 6
+      - '243'
+      - '1'
+      - null
+    - - saenyeok
+      - field
+      - walk
+      - character.saenyeok.walk
+      - main
+      - walk.down_right
       - 6
       - '243'
       - '1'
@@ -132,6 +149,66 @@ sprite_clip_frames:
       - 11
       - down_right.11
       - 167
+    - - character.saenyeok.walk
+      - main
+      - walk.down_right
+      - 0
+      - walk.0
+      - 167
+    - - character.saenyeok.walk
+      - main
+      - walk.down_right
+      - 1
+      - walk.1
+      - 166
+    - - character.saenyeok.walk
+      - main
+      - walk.down_right
+      - 2
+      - walk.2
+      - 167
+    - - character.saenyeok.walk
+      - main
+      - walk.down_right
+      - 3
+      - walk.3
+      - 167
+    - - character.saenyeok.walk
+      - main
+      - walk.down_right
+      - 4
+      - walk.4
+      - 166
+    - - character.saenyeok.walk
+      - main
+      - walk.down_right
+      - 5
+      - walk.5
+      - 167
+    - - character.saenyeok.walk
+      - main
+      - walk.down_right
+      - 6
+      - walk.6
+      - 167
+    - - character.saenyeok.walk
+      - main
+      - walk.down_right
+      - 7
+      - walk.7
+      - 166
+    - - character.saenyeok.walk
+      - main
+      - walk.down_right
+      - 8
+      - walk.8
+      - 167
+    - - character.saenyeok.walk
+      - main
+      - walk.down_right
+      - 9
+      - walk.9
+      - 167
 sprite_clips:
   columns:
     - animation_id
@@ -156,6 +233,14 @@ sprite_clips:
       - idle.down_right
       - 0
       - idle
+      - down_right
+      - true
+      - null
+    - - character.saenyeok.walk
+      - main
+      - walk.down_right
+      - 0
+      - walk
       - down_right
       - true
       - null
@@ -302,6 +387,106 @@ sprite_frames:
       - 256
       - '128'
       - '254'
+    - - character.saenyeok.walk
+      - main
+      - walk.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.saenyeok.walk
+      - main
+      - walk.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.saenyeok.walk
+      - main
+      - walk.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.saenyeok.walk
+      - main
+      - walk.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.saenyeok.walk
+      - main
+      - walk.4
+      - 4
+      - 1024
+      - 0
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.saenyeok.walk
+      - main
+      - walk.5
+      - 5
+      - 0
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.saenyeok.walk
+      - main
+      - walk.6
+      - 6
+      - 256
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.saenyeok.walk
+      - main
+      - walk.7
+      - 7
+      - 512
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.saenyeok.walk
+      - main
+      - walk.8
+      - 8
+      - 768
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
+    - - character.saenyeok.walk
+      - main
+      - walk.9
+      - 9
+      - 1024
+      - 256
+      - 256
+      - 256
+      - '128'
+      - '254'
 sprite_markers:
   columns:
     - animation_id
@@ -397,6 +582,39 @@ sprite_sheet_versions:
       - 96da4bd3f6e1e73f0c8c5c3e8ad9a53f78f0da01ef4a106efc4a15080d0948bb
       - 6
       - true
+    - - character.saenyeok.walk
+      - main
+      - sprite.image.characters.saenyeok.walk.main
+      - main
+      - assets/characters/saenyeok/animations/walk/walk-main.animation.json
+      - adopted_from: r27.1
+        bodyReference:
+          frameId: walk.0
+          headY: 11
+        expectedBinding: null
+        paletteHistoryId: 2027-01-02_09-30-06-bffb8399
+        referenceBodyHeight: 243
+        replaceBinding:
+        - saenyeok
+        - field
+        - walk
+        source: minimax-h3-ref2va-2027-01-01_17-30-49-2d24da3b-palette-bffb8399-r27.1
+        sourceAttempt: 2c47e30713474161b0a645970c8d8e12
+        sourceFramesOneBased:
+        - 37
+        - 41
+        - 45
+        - 49
+        - 53
+        - 57
+        - 61
+        - 65
+        - 69
+        - 73
+      - a16f985b9215300698a54f2fe7ea7f363839dcb35915035441d03fd3ce66b551
+      - 717b367eb1fb21276a63548a438636c53b43cb07d1de7875eb8312431b522678
+      - 6
+      - false
 registrations:
 - image: original
   managementId: image.character.saenyeok.idle-main
@@ -411,4 +629,16 @@ registrations:
   source:
     repository: minimax-h3-ref2va-2027-01-01_17-30-49-1a13012c-palette-e5a0cdea-r27.1
     sheetHistoryId: 2027-01-01_23-28-58-83f883bf
+  version: main
+- managementId: sprite.animation.characters.saenyeok.walk.main
+  sheet:
+  - character.saenyeok.walk
+  - main
+  source:
+    repository: minimax-h3-ref2va-2027-01-01_17-30-49-2d24da3b-palette-bffb8399-r27.1
+  version: main
+- image: original
+  managementId: sprite.image.characters.saenyeok.walk.main
+  source:
+    repository: minimax-h3-ref2va-2027-01-01_17-30-49-2d24da3b-palette-bffb8399-r27.1
   version: main
