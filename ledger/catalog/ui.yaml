@@ -19,13 +19,23 @@ registrations:
     repository: slime-assets
   version: v2
 - managementId: config.ui.world-map.thumbnails
-  path: assets/ui/world-map/thumbnails.yaml
+  path: assets/ui/history/world-map/thumbnails-v3.yaml
   sha256: 5d3beb4d2d1dc94787d5cc3c0f07804c25a277f0a674f20879b91b4b90a87b09
   source:
+    lifecycle_status: retired
     operation: 도시 11곳 이글아이뷰 기준 썸네일 정리, main
+    original_path: assets/ui/world-map/thumbnails.yaml
     previous_catalog_sha256: b6c1961c0fa17846bacc208120668a49a176abaff6e039466b9fe415a8d90867
     repository: slime-assets
   version: v3
+- managementId: config.ui.world-map.thumbnails
+  path: assets/ui/world-map/thumbnails.yaml
+  sha256: be19314f0a411d4d99dc8533463df97ca35db80be6cc3b5b785704e453a71e6e
+  source:
+    operation: 도시 11곳 대표 사물 근접 썸네일 교체, main
+    previous_catalog_sha256: 5d3beb4d2d1dc94787d5cc3c0f07804c25a277f0a674f20879b91b4b90a87b09
+    repository: slime-assets
+  version: v4
 - managementId: frontend.ui.animation-labels.yaml
   path: assets/ui/history/animation-labels.yaml
   sha256: 2b1fb9dbb967ed202bad968e6c60b4cdedb0ed045a25dc496ef004986770d76e
@@ -1390,15 +1400,30 @@ registrations:
 - height: 256
   managementId: image.ui.world-map.grainstead
   name: 곡온벌 월드맵 썸네일
-  path: assets/ui/world-map/thumbnails/grainstead-main.png
+  path: assets/ui/history/world-map/thumbnails/grainstead-v3-f4dbe572.png
   sha256: f4dbe572cfde9f008900c86e7069f3c1729e06635cdfedd006eb8476660918a6
   source:
     artifact: exec-296529a4-74fb-41e5-b0e6-193109aeb1a2.png
+    lifecycle_status: retired
+    original_path: assets/ui/world-map/thumbnails/grainstead-main.png
     processing: 도시 이글아이뷰 참조, 2×2 시트 4번 칸 256×256 축소, main
     reference: grainstead-eagle-eye-v1.png
     reference_sha256: 3b2dfd6cd369ec12eb010d061897f71a9e41d7abbd53e334602263f05988499d
     repository: codex-imagegen
   version: v3
+  width: 256
+- height: 256
+  managementId: image.ui.world-map.grainstead
+  name: 곡온벌 월드맵 썸네일
+  path: assets/ui/world-map/thumbnails/grainstead-main.png
+  sha256: b9700a6dab9c25158ab39af2b4e15d4c1ffdf9280ea1ca1a1df729804ffd0c83
+  source:
+    artifact: exec-68c3ac5b-8686-4ceb-842a-81cdeb0f40e5.png
+    processing: 도시 이글아이뷰 참조 대표 사물 근접 구도, 2×2 시트 4번 칸 256×256 축소, main
+    reference: grainstead-eagle-eye-v1.png
+    reference_sha256: 3b2dfd6cd369ec12eb010d061897f71a9e41d7abbd53e334602263f05988499d
+    repository: codex-imagegen
+  version: v4
   width: 256
 - height: 256
   managementId: image.ui.world-map.granary-flats
@@ -1438,15 +1463,30 @@ registrations:
 - height: 256
   managementId: image.ui.world-map.iseulon
   name: 이슬온 월드맵 썸네일
-  path: assets/ui/world-map/thumbnails/iseulon-main.png
+  path: assets/ui/history/world-map/thumbnails/iseulon-v2-d2fef537.png
   sha256: d2fef537d62a32d277a0dceaa2d8b51b1d9686b531c31125355a386ec8643ab8
   source:
     artifact: exec-296529a4-74fb-41e5-b0e6-193109aeb1a2.png
+    lifecycle_status: retired
+    original_path: assets/ui/world-map/thumbnails/iseulon-main.png
     processing: 도시 이글아이뷰 참조, 2×2 시트 1번 칸 256×256 축소, main
     reference: iseulon-eagle-eye-v1.png
     reference_sha256: 950dad6808ebd405a9c187892f9af7fd2fe800af99c18305ef6334c49f8d66c4
     repository: codex-imagegen
   version: v2
+  width: 256
+- height: 256
+  managementId: image.ui.world-map.iseulon
+  name: 이슬온 월드맵 썸네일
+  path: assets/ui/world-map/thumbnails/iseulon-main.png
+  sha256: 051f41f2e44d6b0ecff67b2901894c8ef41dba29d5004ff8f607d2834cec72d4
+  source:
+    artifact: exec-68c3ac5b-8686-4ceb-842a-81cdeb0f40e5.png
+    processing: 도시 이글아이뷰 참조 대표 사물 근접 구도, 2×2 시트 1번 칸 256×256 축소, main
+    reference: iseulon-eagle-eye-v1.png
+    reference_sha256: 950dad6808ebd405a9c187892f9af7fd2fe800af99c18305ef6334c49f8d66c4
+    repository: codex-imagegen
+  version: v3
   width: 256
 - height: 256
   managementId: image.ui.world-map.jaeul
@@ -1464,15 +1504,30 @@ registrations:
 - height: 256
   managementId: image.ui.world-map.jaeul
   name: 재울 월드맵 썸네일
-  path: assets/ui/world-map/thumbnails/jaeul-main.png
+  path: assets/ui/history/world-map/thumbnails/jaeul-v2-36f5f3bb.png
   sha256: 36f5f3bbab6689b56682e01f2b83fb86588e0919118717a27a4bcb5e6c07003a
   source:
     artifact: exec-d68652a2-46e3-444a-a96b-bfe068aa7b12.png
+    lifecycle_status: retired
+    original_path: assets/ui/world-map/thumbnails/jaeul-main.png
     processing: 도시 이글아이뷰 참조, 2×2 시트 4번 칸 256×256 축소, main
     reference: jaeul-eagle-eye-main.png
     reference_sha256: 99a3afdb7cf3e7ae4f0baef3edf5de1f5cf50d97268237d9ec1b40c1118a9faa
     repository: codex-imagegen
   version: v2
+  width: 256
+- height: 256
+  managementId: image.ui.world-map.jaeul
+  name: 재울 월드맵 썸네일
+  path: assets/ui/world-map/thumbnails/jaeul-main.png
+  sha256: f693cb49413fc6608f5bafd233b3563487903ea19978c8f60d5ebbc88557f3ce
+  source:
+    artifact: exec-4878cdbe-a087-4204-8770-3f09f2fa3992.png
+    processing: 도시 이글아이뷰 참조 대표 사물 근접 구도, 2×2 시트 4번 칸 256×256 축소, main
+    reference: jaeul-eagle-eye-main.png
+    reference_sha256: 99a3afdb7cf3e7ae4f0baef3edf5de1f5cf50d97268237d9ec1b40c1118a9faa
+    repository: codex-imagegen
+  version: v3
   width: 256
 - height: 256
   managementId: image.ui.world-map.lantern-wood
@@ -1574,15 +1629,30 @@ registrations:
 - height: 256
   managementId: image.ui.world-map.potpass
   name: 솥고개 월드맵 썸네일
-  path: assets/ui/world-map/thumbnails/potpass-main.png
+  path: assets/ui/history/world-map/thumbnails/potpass-v2-67641420.png
   sha256: 67641420e5a30f860ddb292044a268b58cfff1b1d8b2035791e59de9bd499ab6
   source:
     artifact: exec-d68652a2-46e3-444a-a96b-bfe068aa7b12.png
+    lifecycle_status: retired
+    original_path: assets/ui/world-map/thumbnails/potpass-main.png
     processing: 도시 이글아이뷰 참조, 2×2 시트 3번 칸 256×256 축소, main
     reference: potpass-eagle-eye-main.png
     reference_sha256: 1f78f5f627eb4e3a1fbf24e8ba271ea37f801c80baa8c41073082f3f48dc60d4
     repository: codex-imagegen
   version: v2
+  width: 256
+- height: 256
+  managementId: image.ui.world-map.potpass
+  name: 솥고개 월드맵 썸네일
+  path: assets/ui/world-map/thumbnails/potpass-main.png
+  sha256: c4d96cad0b4be3be2bf3b5bd2801ea3396e6f0a6f06185e740fe9e43250e60d9
+  source:
+    artifact: exec-4878cdbe-a087-4204-8770-3f09f2fa3992.png
+    processing: 도시 이글아이뷰 참조 대표 사물 근접 구도, 2×2 시트 3번 칸 256×256 축소, main
+    reference: potpass-eagle-eye-main.png
+    reference_sha256: 1f78f5f627eb4e3a1fbf24e8ba271ea37f801c80baa8c41073082f3f48dc60d4
+    repository: codex-imagegen
+  version: v3
   width: 256
 - height: 256
   managementId: image.ui.world-map.reed-crossing
@@ -1611,15 +1681,30 @@ registrations:
 - height: 256
   managementId: image.ui.world-map.reedhaven
   name: 갈대나루 월드맵 썸네일
-  path: assets/ui/world-map/thumbnails/reedhaven-main.png
+  path: assets/ui/history/world-map/thumbnails/reedhaven-v2-424ef0ee.png
   sha256: 424ef0ee306d713e4170309099ee5699977f9cecb9f93c6a783392bbff3340c3
   source:
     artifact: exec-296529a4-74fb-41e5-b0e6-193109aeb1a2.png
+    lifecycle_status: retired
+    original_path: assets/ui/world-map/thumbnails/reedhaven-main.png
     processing: 도시 이글아이뷰 참조, 2×2 시트 2번 칸 256×256 축소, main
     reference: reedhaven-eagle-eye-main.png
     reference_sha256: 4d2b4b5635237f72ce5c99617ebce12e92fb6242013642edff6c5e505da5023f
     repository: codex-imagegen
   version: v2
+  width: 256
+- height: 256
+  managementId: image.ui.world-map.reedhaven
+  name: 갈대나루 월드맵 썸네일
+  path: assets/ui/world-map/thumbnails/reedhaven-main.png
+  sha256: 21c3c6ee9496cbb2d871fc2ec224d4f79abab32d23e6ad599c512235fda44096
+  source:
+    artifact: exec-68c3ac5b-8686-4ceb-842a-81cdeb0f40e5.png
+    processing: 도시 이글아이뷰 참조 대표 사물 근접 구도, 2×2 시트 2번 칸 256×256 축소, main
+    reference: reedhaven-eagle-eye-main.png
+    reference_sha256: 4d2b4b5635237f72ce5c99617ebce12e92fb6242013642edff6c5e505da5023f
+    repository: codex-imagegen
+  version: v3
   width: 256
 - height: 256
   managementId: image.ui.world-map.root-trail
@@ -1672,15 +1757,30 @@ registrations:
 - height: 256
   managementId: image.ui.world-map.saltford
   name: 소금여울 월드맵 썸네일
-  path: assets/ui/world-map/thumbnails/saltford-main.png
+  path: assets/ui/history/world-map/thumbnails/saltford-v3-f7a388d6.png
   sha256: f7a388d616dd4b58e685114fd6366b44985c0f1d81c8c94e83919fa542c22861
   source:
     artifact: exec-d68652a2-46e3-444a-a96b-bfe068aa7b12.png
+    lifecycle_status: retired
+    original_path: assets/ui/world-map/thumbnails/saltford-main.png
     processing: 도시 이글아이뷰 참조, 2×2 시트 1번 칸 256×256 축소, main
     reference: saltford-eagle-eye-main.png
     reference_sha256: 6fe33b1964312d56164cfb50ff8bf2596ac29b96ddcd95eb9c21e704e5bd30f6
     repository: codex-imagegen
   version: v3
+  width: 256
+- height: 256
+  managementId: image.ui.world-map.saltford
+  name: 소금여울 월드맵 썸네일
+  path: assets/ui/world-map/thumbnails/saltford-main.png
+  sha256: d246a5609c94881b50db6dccf52e54bcc688cd1568c0b2d9128f2970d52cf303
+  source:
+    artifact: exec-4878cdbe-a087-4204-8770-3f09f2fa3992.png
+    processing: 도시 이글아이뷰 참조 대표 사물 근접 구도, 2×2 시트 1번 칸 256×256 축소, main
+    reference: saltford-eagle-eye-main.png
+    reference_sha256: 6fe33b1964312d56164cfb50ff8bf2596ac29b96ddcd95eb9c21e704e5bd30f6
+    repository: codex-imagegen
+  version: v4
   width: 256
 - height: 256
   managementId: image.ui.world-map.silver-marsh
@@ -1709,15 +1809,30 @@ registrations:
 - height: 256
   managementId: image.ui.world-map.starwell
   name: 별우물 월드맵 썸네일
-  path: assets/ui/world-map/thumbnails/starwell-main.png
+  path: assets/ui/history/world-map/thumbnails/starwell-v2-b3a69ce7.png
   sha256: b3a69ce7d6edf174e47b2f22a366e280d23ebf3a79493a402b594fac0fade981
   source:
     artifact: exec-bf777b1c-727a-44f9-9ce2-651aeb9513cf.png
+    lifecycle_status: retired
+    original_path: assets/ui/world-map/thumbnails/starwell-main.png
     processing: 도시 이글아이뷰 참조, 2×2 시트 3번 칸 256×256 축소, main
     reference: starwell-eagle-eye-main.png
     reference_sha256: 7ad4f12ecab8c5d3c38e6dbf43392b17ad9198bf6fc6c3b87addcdb8c462d87e
     repository: codex-imagegen
   version: v2
+  width: 256
+- height: 256
+  managementId: image.ui.world-map.starwell
+  name: 별우물 월드맵 썸네일
+  path: assets/ui/world-map/thumbnails/starwell-main.png
+  sha256: d8bf5b4042b5390635d81dccbe4588442946c0128b9a1296283d7cb32d5233dd
+  source:
+    artifact: exec-0cc7639c-64aa-477d-9d12-4035a1f2ef0e.png
+    processing: 도시 이글아이뷰 참조 대표 사물 근접 구도, 2×2 시트 3번 칸 256×256 축소, main
+    reference: starwell-eagle-eye-main.png
+    reference_sha256: 7ad4f12ecab8c5d3c38e6dbf43392b17ad9198bf6fc6c3b87addcdb8c462d87e
+    repository: codex-imagegen
+  version: v3
   width: 256
 - height: 256
   managementId: image.ui.world-map.stonewarm
@@ -1735,15 +1850,30 @@ registrations:
 - height: 256
   managementId: image.ui.world-map.stonewarm
   name: 돌온재 월드맵 썸네일
-  path: assets/ui/world-map/thumbnails/stonewarm-main.png
+  path: assets/ui/history/world-map/thumbnails/stonewarm-v2-b542a08b.png
   sha256: b542a08b7ad045f119a182d3979dc7edd29726834772b21cc23c18063a01501a
   source:
     artifact: exec-296529a4-74fb-41e5-b0e6-193109aeb1a2.png
+    lifecycle_status: retired
+    original_path: assets/ui/world-map/thumbnails/stonewarm-main.png
     processing: 도시 이글아이뷰 참조, 2×2 시트 3번 칸 256×256 축소, main
     reference: stonewarm-eagle-eye-main.png
     reference_sha256: 994510dd971e9b8ab235d3d5b81acd007716e8eb3499c313b7b18c2ec6b4ce03
     repository: codex-imagegen
   version: v2
+  width: 256
+- height: 256
+  managementId: image.ui.world-map.stonewarm
+  name: 돌온재 월드맵 썸네일
+  path: assets/ui/world-map/thumbnails/stonewarm-main.png
+  sha256: bf49cf60c8500f147ba52ec7faad59a4463726449a45725d5c314af2d2e9197b
+  source:
+    artifact: exec-68c3ac5b-8686-4ceb-842a-81cdeb0f40e5.png
+    processing: 도시 이글아이뷰 참조 대표 사물 근접 구도, 2×2 시트 3번 칸 256×256 축소, main
+    reference: stonewarm-eagle-eye-main.png
+    reference_sha256: 994510dd971e9b8ab235d3d5b81acd007716e8eb3499c313b7b18c2ec6b4ce03
+    repository: codex-imagegen
+  version: v3
   width: 256
 - height: 256
   managementId: image.ui.world-map.waterknot
@@ -1761,15 +1891,30 @@ registrations:
 - height: 256
   managementId: image.ui.world-map.waterknot
   name: 물매듭 월드맵 썸네일
-  path: assets/ui/world-map/thumbnails/waterknot-main.png
+  path: assets/ui/history/world-map/thumbnails/waterknot-v2-37fb2d79.png
   sha256: 37fb2d794f8dde567bf7f10f7a427f4a4359eed166291b109509b88a7ef394e8
   source:
     artifact: exec-d68652a2-46e3-444a-a96b-bfe068aa7b12.png
+    lifecycle_status: retired
+    original_path: assets/ui/world-map/thumbnails/waterknot-main.png
     processing: 도시 이글아이뷰 참조, 2×2 시트 2번 칸 256×256 축소, main
     reference: waterknot-eagle-eye-main.png
     reference_sha256: 139882fc1a7625fbb99634217b186da678aace43db5a01d53b5529e7c4d507e6
     repository: codex-imagegen
   version: v2
+  width: 256
+- height: 256
+  managementId: image.ui.world-map.waterknot
+  name: 물매듭 월드맵 썸네일
+  path: assets/ui/world-map/thumbnails/waterknot-main.png
+  sha256: 88a01ac6105abfea0c87336b589a6b21dce4136ad78345f53ce8f5456873d4af
+  source:
+    artifact: exec-4878cdbe-a087-4204-8770-3f09f2fa3992.png
+    processing: 도시 이글아이뷰 참조 대표 사물 근접 구도, 2×2 시트 2번 칸 256×256 축소, main
+    reference: waterknot-eagle-eye-main.png
+    reference_sha256: 139882fc1a7625fbb99634217b186da678aace43db5a01d53b5529e7c4d507e6
+    repository: codex-imagegen
+  version: v3
   width: 256
 - height: 256
   managementId: image.ui.world-map.whiteridge
@@ -1787,15 +1932,30 @@ registrations:
 - height: 256
   managementId: image.ui.world-map.whiteridge
   name: 흰마루 월드맵 썸네일
-  path: assets/ui/world-map/thumbnails/whiteridge-main.png
+  path: assets/ui/history/world-map/thumbnails/whiteridge-v2-76f8d994.png
   sha256: 76f8d9942a0ed8b68c73d17768fb19ff8f467d6b638213baf61d2076fe411429
   source:
     artifact: exec-bf777b1c-727a-44f9-9ce2-651aeb9513cf.png
+    lifecycle_status: retired
+    original_path: assets/ui/world-map/thumbnails/whiteridge-main.png
     processing: 도시 이글아이뷰 참조, 2×2 시트 1번 칸 256×256 축소, main
     reference: whiteridge-eagle-eye-main.png
     reference_sha256: 186e73fb85b76c508391638b4595dadf6666ae237d6d7b5bf3fa7955cd3223da
     repository: codex-imagegen
   version: v2
+  width: 256
+- height: 256
+  managementId: image.ui.world-map.whiteridge
+  name: 흰마루 월드맵 썸네일
+  path: assets/ui/world-map/thumbnails/whiteridge-main.png
+  sha256: f7be790a3379404de3f6516ce47dd0d162873b487f986be9d1a5c4b9146951e7
+  source:
+    artifact: exec-0cc7639c-64aa-477d-9d12-4035a1f2ef0e.png
+    processing: 도시 이글아이뷰 참조 대표 사물 근접 구도, 2×2 시트 1번 칸 256×256 축소, main
+    reference: whiteridge-eagle-eye-main.png
+    reference_sha256: 186e73fb85b76c508391638b4595dadf6666ae237d6d7b5bf3fa7955cd3223da
+    repository: codex-imagegen
+  version: v3
   width: 256
 - height: 256
   managementId: image.ui.world-map.wind-hills
@@ -1824,15 +1984,30 @@ registrations:
 - height: 256
   managementId: image.ui.world-map.windknot
   name: 바람매듭 월드맵 썸네일
-  path: assets/ui/world-map/thumbnails/windknot-main.png
+  path: assets/ui/history/world-map/thumbnails/windknot-v2-c636860f.png
   sha256: c636860f1d724694ac03973428ec9b1c2d4dd02424095dc915920286ba9f9b50
   source:
     artifact: exec-bf777b1c-727a-44f9-9ce2-651aeb9513cf.png
+    lifecycle_status: retired
+    original_path: assets/ui/world-map/thumbnails/windknot-main.png
     processing: 도시 이글아이뷰 참조, 2×2 시트 2번 칸 256×256 축소, main
     reference: windknot-eagle-eye-main.png
     reference_sha256: ad348ffd47461de8e331c8560a5aaa4310b6d3619dfa8c5e5af7af1063902f8a
     repository: codex-imagegen
   version: v2
+  width: 256
+- height: 256
+  managementId: image.ui.world-map.windknot
+  name: 바람매듭 월드맵 썸네일
+  path: assets/ui/world-map/thumbnails/windknot-main.png
+  sha256: 32969fa7fdd446b93a22bf064b50fbfaf84fc3c3aff9269e91416ed8c6502888
+  source:
+    artifact: exec-0cc7639c-64aa-477d-9d12-4035a1f2ef0e.png
+    processing: 도시 이글아이뷰 참조 대표 사물 근접 구도, 2×2 시트 2번 칸 256×256 축소, main
+    reference: windknot-eagle-eye-main.png
+    reference_sha256: ad348ffd47461de8e331c8560a5aaa4310b6d3619dfa8c5e5af7af1063902f8a
+    repository: codex-imagegen
+  version: v3
   width: 256
 - height: 256
   managementId: image.ui.world-map.windrow-road
