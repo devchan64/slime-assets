@@ -8,6 +8,13 @@ image_versions:
     - image_height
     - published_path
   rows:
+    - - sprite.image.characters.trace.attack.main
+      - main
+      - assets/characters/trace/animations/attack/attack-main.png
+      - 7beb97d1e8fc3793b2ea29d35faad67e0085afd05bfa42f1ad69617e9b3552e4
+      - 1024
+      - 512
+      - /registered-assets/assets/characters/trace/animations/attack/attack-main.png
     - - sprite.image.characters.trace.hurt.main
       - main
       - assets/characters/trace/animations/hurt/hurt-main.png
@@ -63,6 +70,16 @@ sprite_action_bindings:
     - scale_ratio
     - fixed_frame_index
   rows:
+    - - trace
+      - battle
+      - attack
+      - character.trace.attack
+      - main
+      - attack.down_right
+      - 6
+      - '147'
+      - '1'
+      - null
     - - trace
       - battle
       - hurt
@@ -122,6 +139,54 @@ sprite_clip_frames:
     - frame_id
     - duration_ms
   rows:
+    - - character.trace.attack
+      - main
+      - attack.down_right
+      - 0
+      - attack.0
+      - 167
+    - - character.trace.attack
+      - main
+      - attack.down_right
+      - 1
+      - attack.1
+      - 166
+    - - character.trace.attack
+      - main
+      - attack.down_right
+      - 2
+      - attack.2
+      - 167
+    - - character.trace.attack
+      - main
+      - attack.down_right
+      - 3
+      - attack.3
+      - 167
+    - - character.trace.attack
+      - main
+      - attack.down_right
+      - 4
+      - attack.4
+      - 166
+    - - character.trace.attack
+      - main
+      - attack.down_right
+      - 5
+      - attack.5
+      - 167
+    - - character.trace.attack
+      - main
+      - attack.down_right
+      - 6
+      - attack.6
+      - 167
+    - - character.trace.attack
+      - main
+      - attack.down_right
+      - 7
+      - attack.7
+      - 166
     - - character.trace.hurt
       - main
       - hurt.down_right
@@ -523,6 +588,14 @@ sprite_clips:
     - loop
     - next_clip_id
   rows:
+    - - character.trace.attack
+      - main
+      - attack.down_right
+      - 0
+      - attack
+      - down_right
+      - false
+      - null
     - - character.trace.hurt
       - main
       - hurt.down_right
@@ -584,6 +657,86 @@ sprite_frames:
     - anchor_x
     - anchor_y
   rows:
+    - - character.trace.attack
+      - main
+      - attack.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '69'
+      - '201'
+    - - character.trace.attack
+      - main
+      - attack.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '69'
+      - '201'
+    - - character.trace.attack
+      - main
+      - attack.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '69'
+      - '201'
+    - - character.trace.attack
+      - main
+      - attack.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '69'
+      - '201'
+    - - character.trace.attack
+      - main
+      - attack.4
+      - 4
+      - 0
+      - 256
+      - 256
+      - 256
+      - '69'
+      - '201'
+    - - character.trace.attack
+      - main
+      - attack.5
+      - 5
+      - 256
+      - 256
+      - 256
+      - 256
+      - '69'
+      - '201'
+    - - character.trace.attack
+      - main
+      - attack.6
+      - 6
+      - 512
+      - 256
+      - 256
+      - 256
+      - '69'
+      - '201'
+    - - character.trace.attack
+      - main
+      - attack.7
+      - 7
+      - 768
+      - 256
+      - 256
+      - 256
+      - '69'
+      - '201'
     - - character.trace.hurt
       - main
       - hurt.0
@@ -1243,6 +1396,12 @@ sprite_markers:
     - marker_type
     - marker_order
   rows:
+    - - character.trace.attack
+      - main
+      - attack.down_right
+      - 3
+      - hit
+      - 0
     - - character.trace.hurt
       - main
       - hurt.down_right
@@ -1277,6 +1436,37 @@ sprite_sheet_versions:
     - fps
     - has_markers
   rows:
+    - - character.trace.attack
+      - main
+      - sprite.image.characters.trace.attack.main
+      - main
+      - assets/characters/trace/animations/attack/attack-main.animation.json
+      - adopted_from: r27.2
+        bodyReference:
+          frameId: attack.0
+          headY: 54
+        expectedBinding: null
+        paletteHistoryId: 2027-01-02_12-28-47-e9ea4f05
+        referenceBodyHeight: 147
+        replaceBinding:
+        - trace
+        - battle
+        - attack
+        source: minimax-h3-i2v-2027-01-01_21-32-55-5e32a402-palette-e9ea4f05-r27.2
+        sourceAttempt: b4a10ebf87f64f9bb4234116c55c9be7
+        sourceFramesOneBased:
+        - 1
+        - 7
+        - 9
+        - 14
+        - 25
+        - 30
+        - 33
+        - 39
+      - 8b67dd824a03452041c9f99939b726c38bb47c3fa3a4db36cf636b9e78c68c48
+      - 6013e2208e3b2d1e696c1000081be8eb075a8f5416d5114ddc9750a679c27ced
+      - 6
+      - true
     - - character.trace.hurt
       - main
       - sprite.image.characters.trace.hurt.main
@@ -1464,6 +1654,13 @@ sprite_sheet_versions:
       - 6
       - false
 registrations:
+- managementId: sprite.animation.characters.trace.attack.main
+  sheet:
+  - character.trace.attack
+  - main
+  source:
+    repository: minimax-h3-i2v-2027-01-01_21-32-55-5e32a402-palette-e9ea4f05-r27.2
+  version: main
 - managementId: sprite.animation.characters.trace.hurt.main
   sheet:
   - character.trace.hurt
@@ -1499,6 +1696,11 @@ registrations:
   - main
   source:
     repository: minimax-h3-ref2va-2027-01-01_17-28-38-c5eb6193-palette-6d13b427-r27.1
+  version: main
+- image: original
+  managementId: sprite.image.characters.trace.attack.main
+  source:
+    repository: minimax-h3-i2v-2027-01-01_21-32-55-5e32a402-palette-e9ea4f05-r27.2
   version: main
 - image: original
   managementId: sprite.image.characters.trace.hurt.main
