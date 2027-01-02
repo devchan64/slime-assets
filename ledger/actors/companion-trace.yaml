@@ -22,6 +22,13 @@ image_versions:
       - 768
       - 512
       - /registered-assets/assets/characters/trace/animations/hurt/hurt-main.png
+    - - sprite.image.characters.trace.hurt.main
+      - main-edit-2027-01-02_13-48-04-b64aecb7
+      - assets/characters/trace/animations/hurt/hurt-main.png
+      - 3a5fe470bc7d238e00a98474fb16e6b05f1a3f514da412eed24b53313015e9e8
+      - 768
+      - 512
+      - /registered-assets/assets/characters/trace/animations/hurt/hurt-main.png
     - - sprite.image.characters.trace.idle.main
       - main
       - assets/characters/trace/animations/idle/idle-main.png
@@ -40,6 +47,13 @@ image_versions:
       - main
       - assets/characters/trace/animations/ready/ready-main.png
       - b3121721ea3b79dc6a956b07dfa11e21d99b9c3b18d828064da3b5162c94ede8
+      - 1536
+      - 512
+      - /registered-assets/assets/characters/trace/animations/ready/ready-main.png
+    - - sprite.image.characters.trace.ready.main
+      - main-edit-2027-01-02_13-46-46-48eb052e
+      - assets/characters/trace/animations/ready/ready-main.png
+      - e3c5d33a5e49e69173404daa1f160e7e7b57230e6bbef67468b241dc9376cf97
       - 1536
       - 512
       - /registered-assets/assets/characters/trace/animations/ready/ready-main.png
@@ -84,20 +98,20 @@ sprite_action_bindings:
       - battle
       - hurt
       - character.trace.hurt
-      - main
+      - main.edit-2027-01-02_13-48-04-b64aecb7
       - hurt.down_right
       - 6
-      - '202'
+      - '206'
       - '1'
       - null
     - - trace
       - battle
       - ready
       - character.trace.ready
-      - main
+      - main.edit-2027-01-02_13-46-46-48eb052e
       - ready.down_right
       - 6
-      - '205'
+      - '209'
       - '1'
       - null
     - - trace
@@ -219,6 +233,42 @@ sprite_clip_frames:
       - 166
     - - character.trace.hurt
       - main
+      - hurt.down_right
+      - 5
+      - hurt.5
+      - 167
+    - - character.trace.hurt
+      - main.edit-2027-01-02_13-48-04-b64aecb7
+      - hurt.down_right
+      - 0
+      - hurt.0
+      - 167
+    - - character.trace.hurt
+      - main.edit-2027-01-02_13-48-04-b64aecb7
+      - hurt.down_right
+      - 1
+      - hurt.1
+      - 166
+    - - character.trace.hurt
+      - main.edit-2027-01-02_13-48-04-b64aecb7
+      - hurt.down_right
+      - 2
+      - hurt.2
+      - 167
+    - - character.trace.hurt
+      - main.edit-2027-01-02_13-48-04-b64aecb7
+      - hurt.down_right
+      - 3
+      - hurt.3
+      - 167
+    - - character.trace.hurt
+      - main.edit-2027-01-02_13-48-04-b64aecb7
+      - hurt.down_right
+      - 4
+      - hurt.4
+      - 166
+    - - character.trace.hurt
+      - main.edit-2027-01-02_13-48-04-b64aecb7
       - hurt.down_right
       - 5
       - hurt.5
@@ -369,6 +419,78 @@ sprite_clip_frames:
       - 166
     - - character.trace.ready
       - main
+      - ready.down_right
+      - 11
+      - ready.11
+      - 167
+    - - character.trace.ready
+      - main.edit-2027-01-02_13-46-46-48eb052e
+      - ready.down_right
+      - 0
+      - ready.0
+      - 167
+    - - character.trace.ready
+      - main.edit-2027-01-02_13-46-46-48eb052e
+      - ready.down_right
+      - 1
+      - ready.1
+      - 166
+    - - character.trace.ready
+      - main.edit-2027-01-02_13-46-46-48eb052e
+      - ready.down_right
+      - 2
+      - ready.2
+      - 167
+    - - character.trace.ready
+      - main.edit-2027-01-02_13-46-46-48eb052e
+      - ready.down_right
+      - 3
+      - ready.3
+      - 167
+    - - character.trace.ready
+      - main.edit-2027-01-02_13-46-46-48eb052e
+      - ready.down_right
+      - 4
+      - ready.4
+      - 166
+    - - character.trace.ready
+      - main.edit-2027-01-02_13-46-46-48eb052e
+      - ready.down_right
+      - 5
+      - ready.5
+      - 167
+    - - character.trace.ready
+      - main.edit-2027-01-02_13-46-46-48eb052e
+      - ready.down_right
+      - 6
+      - ready.6
+      - 167
+    - - character.trace.ready
+      - main.edit-2027-01-02_13-46-46-48eb052e
+      - ready.down_right
+      - 7
+      - ready.7
+      - 166
+    - - character.trace.ready
+      - main.edit-2027-01-02_13-46-46-48eb052e
+      - ready.down_right
+      - 8
+      - ready.8
+      - 167
+    - - character.trace.ready
+      - main.edit-2027-01-02_13-46-46-48eb052e
+      - ready.down_right
+      - 9
+      - ready.9
+      - 167
+    - - character.trace.ready
+      - main.edit-2027-01-02_13-46-46-48eb052e
+      - ready.down_right
+      - 10
+      - ready.10
+      - 166
+    - - character.trace.ready
+      - main.edit-2027-01-02_13-46-46-48eb052e
       - ready.down_right
       - 11
       - ready.11
@@ -604,6 +726,14 @@ sprite_clips:
       - down_right
       - false
       - null
+    - - character.trace.hurt
+      - main.edit-2027-01-02_13-48-04-b64aecb7
+      - hurt.down_right
+      - 0
+      - hurt
+      - down_right
+      - false
+      - null
     - - character.trace.idle
       - main
       - idle.down_right
@@ -622,6 +752,14 @@ sprite_clips:
       - null
     - - character.trace.ready
       - main
+      - ready.down_right
+      - 0
+      - ready
+      - down_right
+      - true
+      - null
+    - - character.trace.ready
+      - main.edit-2027-01-02_13-46-46-48eb052e
       - ready.down_right
       - 0
       - ready
@@ -797,6 +935,66 @@ sprite_frames:
       - 256
       - '95'
       - '229'
+    - - character.trace.hurt
+      - main.edit-2027-01-02_13-48-04-b64aecb7
+      - hurt.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '95'
+      - '231'
+    - - character.trace.hurt
+      - main.edit-2027-01-02_13-48-04-b64aecb7
+      - hurt.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '95'
+      - '231'
+    - - character.trace.hurt
+      - main.edit-2027-01-02_13-48-04-b64aecb7
+      - hurt.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '95'
+      - '231'
+    - - character.trace.hurt
+      - main.edit-2027-01-02_13-48-04-b64aecb7
+      - hurt.3
+      - 3
+      - 0
+      - 256
+      - 256
+      - 256
+      - '95'
+      - '231'
+    - - character.trace.hurt
+      - main.edit-2027-01-02_13-48-04-b64aecb7
+      - hurt.4
+      - 4
+      - 256
+      - 256
+      - 256
+      - 256
+      - '95'
+      - '231'
+    - - character.trace.hurt
+      - main.edit-2027-01-02_13-48-04-b64aecb7
+      - hurt.5
+      - 5
+      - 512
+      - 256
+      - 256
+      - 256
+      - '95'
+      - '231'
     - - character.trace.idle
       - main
       - frame.0
@@ -1047,6 +1245,126 @@ sprite_frames:
       - 256
       - '92'
       - '232'
+    - - character.trace.ready
+      - main.edit-2027-01-02_13-46-46-48eb052e
+      - ready.0
+      - 0
+      - 0
+      - 0
+      - 256
+      - 256
+      - '92'
+      - '234'
+    - - character.trace.ready
+      - main.edit-2027-01-02_13-46-46-48eb052e
+      - ready.1
+      - 1
+      - 256
+      - 0
+      - 256
+      - 256
+      - '92'
+      - '234'
+    - - character.trace.ready
+      - main.edit-2027-01-02_13-46-46-48eb052e
+      - ready.10
+      - 10
+      - 1024
+      - 256
+      - 256
+      - 256
+      - '92'
+      - '234'
+    - - character.trace.ready
+      - main.edit-2027-01-02_13-46-46-48eb052e
+      - ready.11
+      - 11
+      - 1280
+      - 256
+      - 256
+      - 256
+      - '92'
+      - '234'
+    - - character.trace.ready
+      - main.edit-2027-01-02_13-46-46-48eb052e
+      - ready.2
+      - 2
+      - 512
+      - 0
+      - 256
+      - 256
+      - '92'
+      - '234'
+    - - character.trace.ready
+      - main.edit-2027-01-02_13-46-46-48eb052e
+      - ready.3
+      - 3
+      - 768
+      - 0
+      - 256
+      - 256
+      - '92'
+      - '234'
+    - - character.trace.ready
+      - main.edit-2027-01-02_13-46-46-48eb052e
+      - ready.4
+      - 4
+      - 1024
+      - 0
+      - 256
+      - 256
+      - '92'
+      - '234'
+    - - character.trace.ready
+      - main.edit-2027-01-02_13-46-46-48eb052e
+      - ready.5
+      - 5
+      - 1280
+      - 0
+      - 256
+      - 256
+      - '92'
+      - '234'
+    - - character.trace.ready
+      - main.edit-2027-01-02_13-46-46-48eb052e
+      - ready.6
+      - 6
+      - 0
+      - 256
+      - 256
+      - 256
+      - '92'
+      - '234'
+    - - character.trace.ready
+      - main.edit-2027-01-02_13-46-46-48eb052e
+      - ready.7
+      - 7
+      - 256
+      - 256
+      - 256
+      - 256
+      - '92'
+      - '234'
+    - - character.trace.ready
+      - main.edit-2027-01-02_13-46-46-48eb052e
+      - ready.8
+      - 8
+      - 512
+      - 256
+      - 256
+      - 256
+      - '92'
+      - '234'
+    - - character.trace.ready
+      - main.edit-2027-01-02_13-46-46-48eb052e
+      - ready.9
+      - 9
+      - 768
+      - 256
+      - 256
+      - 256
+      - '92'
+      - '234'
     - - character.trace.rest
       - main
       - rest.0
@@ -1408,6 +1726,12 @@ sprite_markers:
       - 1
       - hurtStart
       - 0
+    - - character.trace.hurt
+      - main.edit-2027-01-02_13-48-04-b64aecb7
+      - hurt.down_right
+      - 1
+      - hurtStart
+      - 0
 sprite_profiles:
   columns:
     - profile_id
@@ -1494,6 +1818,59 @@ sprite_sheet_versions:
         - 25
       - 0e0486c28b2bbb73cfc71f66a58930debe1f7505e6c7af0fa4a309fad1136ccb
       - 47f2fd75ecc5f78cb1ab2d35ae58f603bd0c8aa622e99438d3809a9b089bf10a
+      - 6
+      - true
+    - - character.trace.hurt
+      - main.edit-2027-01-02_13-48-04-b64aecb7
+      - sprite.image.characters.trace.hurt.main
+      - main-edit-2027-01-02_13-48-04-b64aecb7
+      - assets/characters/trace/animations/hurt/hurt-main.animation.json
+      - adopted_from: r27.1
+        bodyReference:
+          frameId: hurt.0
+          headY: 25
+        expectedBinding:
+        - trace
+        - battle
+        - hurt
+        - character.trace.hurt
+        - main
+        - hurt.down_right
+        - 6
+        - '202'
+        - '1'
+        - null
+        paletteHistoryId: 2027-01-02_13-44-24-bafb4c5c
+        previousRegistrations:
+        - managementId: sprite.animation.characters.trace.hurt.main
+          path: assets/characters/trace/animations/hurt/hurt-main.animation.json
+          sha256: 0e0486c28b2bbb73cfc71f66a58930debe1f7505e6c7af0fa4a309fad1136ccb
+          source:
+            repository: minimax-h3-i2v-2027-01-02_09-22-18-e6afca2d-palette-aca5f9fe-r27.2
+          version: main
+        - managementId: sprite.image.characters.trace.hurt.main
+          path: assets/characters/trace/animations/hurt/hurt-main.png
+          sha256: f2f132a29ab027fac8977e5624f8387a1cded6fd9cbe72072883ac1d184fd9c6
+          source:
+            repository: minimax-h3-i2v-2027-01-02_09-22-18-e6afca2d-palette-aca5f9fe-r27.2
+          version: main
+        referenceBodyHeight: 206
+        replaceBinding:
+        - trace
+        - battle
+        - hurt
+        sheetHistoryId: 2027-01-02_13-48-04-b64aecb7
+        source: minimax-h3-ref2va-2027-01-02_12-33-40-38fa310e-palette-bafb4c5c-r27.1
+        sourceAttempt: 57d8e180a9e14138ad53613b86b52915
+        sourceFramesOneBased:
+        - 1
+        - 6
+        - 9
+        - 13
+        - 18
+        - 25
+      - d72cf56b24a953c78b3ba5ca322954d249847f288a37c9db6eb425b227039214
+      - 807949380fd0ca5f3935826dd7cb2a67114df914bf669bca8cde314120ac86ca
       - 6
       - true
     - - character.trace.idle
@@ -1589,6 +1966,65 @@ sprite_sheet_versions:
       - a77fc86a0ac6551ba5a0c7f118c37a633bc27fb615ddbbcfa77ee7775db9b238
       - 6
       - false
+    - - character.trace.ready
+      - main.edit-2027-01-02_13-46-46-48eb052e
+      - sprite.image.characters.trace.ready.main
+      - main-edit-2027-01-02_13-46-46-48eb052e
+      - assets/characters/trace/animations/ready/ready-main.animation.json
+      - adopted_from: r27.1
+        bodyReference:
+          frameId: ready.0
+          headY: 25
+        expectedBinding:
+        - trace
+        - battle
+        - ready
+        - character.trace.ready
+        - main
+        - ready.down_right
+        - 6
+        - '205'
+        - '1'
+        - null
+        paletteHistoryId: 2027-01-02_13-44-37-3a3424fa
+        previousRegistrations:
+        - managementId: sprite.animation.characters.trace.ready.main
+          path: assets/characters/trace/animations/ready/ready-main.animation.json
+          sha256: fd118445c55f5dfa18368dbe722528eba7c17c1e01367938aee16fe5c4ecbd9b
+          source:
+            repository: minimax-h3-i2v-2027-01-01_21-30-55-1f9913ff-palette-7fc83b04-r27.1
+          version: main
+        - managementId: sprite.image.characters.trace.ready.main
+          path: assets/characters/trace/animations/ready/ready-main.png
+          sha256: b3121721ea3b79dc6a956b07dfa11e21d99b9c3b18d828064da3b5162c94ede8
+          source:
+            repository: minimax-h3-i2v-2027-01-01_21-30-55-1f9913ff-palette-7fc83b04-r27.1
+          version: main
+        referenceBodyHeight: 209
+        replaceBinding:
+        - trace
+        - battle
+        - ready
+        sheetHistoryId: 2027-01-02_13-46-46-48eb052e
+        source: minimax-h3-ref2va-2027-01-02_12-33-40-d79a43c8-palette-3a3424fa-r27.1
+        sourceAttempt: 841cfdc6aac64b1291fb25e42fcee0d4
+        sourceFramesOneBased:
+        - 3
+        - 11
+        - 15
+        - 19
+        - 23
+        - 27
+        - 31
+        - 35
+        - 39
+        - 43
+        - 47
+        - 55
+      - a19291c4f72ef08a7c4df2d8513a8e2d22ea2f1137f8fb844c08de0e4dd59045
+      - bc328064ff6222d0526849bcd1f3ae0130dc4150cce3a7f0874bb37574f57c1a
+      - 6
+      - false
     - - character.trace.rest
       - main
       - sprite.image.characters.trace.rest.main
@@ -1664,9 +2100,10 @@ registrations:
 - managementId: sprite.animation.characters.trace.hurt.main
   sheet:
   - character.trace.hurt
-  - main
+  - main.edit-2027-01-02_13-48-04-b64aecb7
   source:
-    repository: minimax-h3-i2v-2027-01-02_09-22-18-e6afca2d-palette-aca5f9fe-r27.2
+    repository: minimax-h3-ref2va-2027-01-02_12-33-40-38fa310e-palette-bafb4c5c-r27.1
+    sheetHistoryId: 2027-01-02_13-48-04-b64aecb7
   version: main
 - managementId: sprite.animation.characters.trace.idle.main
   sheet:
@@ -1679,9 +2116,10 @@ registrations:
 - managementId: sprite.animation.characters.trace.ready.main
   sheet:
   - character.trace.ready
-  - main
+  - main.edit-2027-01-02_13-46-46-48eb052e
   source:
-    repository: minimax-h3-i2v-2027-01-01_21-30-55-1f9913ff-palette-7fc83b04-r27.1
+    repository: minimax-h3-ref2va-2027-01-02_12-33-40-d79a43c8-palette-3a3424fa-r27.1
+    sheetHistoryId: 2027-01-02_13-46-46-48eb052e
   version: main
 - managementId: sprite.animation.characters.trace.rest.main
   sheet:
@@ -1705,7 +2143,8 @@ registrations:
 - image: original
   managementId: sprite.image.characters.trace.hurt.main
   source:
-    repository: minimax-h3-i2v-2027-01-02_09-22-18-e6afca2d-palette-aca5f9fe-r27.2
+    repository: minimax-h3-ref2va-2027-01-02_12-33-40-38fa310e-palette-bafb4c5c-r27.1
+    sheetHistoryId: 2027-01-02_13-48-04-b64aecb7
   version: main
 - image: original
   managementId: sprite.image.characters.trace.idle.main
@@ -1716,7 +2155,8 @@ registrations:
 - image: original
   managementId: sprite.image.characters.trace.ready.main
   source:
-    repository: minimax-h3-i2v-2027-01-01_21-30-55-1f9913ff-palette-7fc83b04-r27.1
+    repository: minimax-h3-ref2va-2027-01-02_12-33-40-d79a43c8-palette-3a3424fa-r27.1
+    sheetHistoryId: 2027-01-02_13-46-46-48eb052e
   version: main
 - image: original
   managementId: sprite.image.characters.trace.rest.main
