@@ -96,6 +96,7 @@ PLAYER_ACTION_BY_PATH = {
     for battle_action_name in PLAYER_BATTLE_ACTIONS
 }
 COMPANION_BATTLE_ACTIONS = (READY_ACTION_NAME, ATTACK_ACTION_NAME, HURT_ACTION_NAME)
+PLAYER_FIELD_LOOPS = {WALK_ACTION_NAME: True, REST_ACTION_NAME: False}
 FIELD_MOVEMENT_ACTIONS = (IDLE_ACTION_NAME, WALK_ACTION_NAME)
 COMPANION_SHEET_ACTIONS = FIELD_MOVEMENT_ACTIONS + (REST_ACTION_NAME,) + COMPANION_BATTLE_ACTIONS
 
@@ -373,16 +374,16 @@ def prepare_first_player_idle(edit: SpriteBindingEdit):
     ]
 
 
-def prepare_player_walk(edit: SpriteBindingEdit, actor_id: str) -> None:
-    """이미 대기 중인 추가 플레이어에게 첫 걷기만 연결한다. 기존 키와 대기는 유지한다."""
-    key = (actor_id, FIELD_ACTION_CONTEXT, WALK_ACTION_NAME)
+def prepare_player_field_action(edit: SpriteBindingEdit, actor_id: str, action: str) -> None:
+    """이미 대기 중인 추가 플레이어에게 걷기 또는 단발 휴식을 연결한다. 기존 키와 대기는 유지한다."""
+    key = (actor_id, FIELD_ACTION_CONTEXT, action)
     profile = edit.previous_database_tables[SPRITE_PROFILE_TABLE][(actor_id,)]
     source = edit.current_source_data
     sheet = edit.current_sheet_data
     (clip,) = sheet['clips']
     expected_path = (
-        f'{CHARACTER_ASSET_PREFIX}{actor_id}/{ACTOR_ANIMATION_DIRECTORY}/{WALK_ACTION_NAME}/'
-        f'{WALK_ACTION_NAME}-{ADOPTED_SHEET_VERSION}{ANIMATION_DOCUMENT_SUFFIX}'
+        f'{CHARACTER_ASSET_PREFIX}{actor_id}/{ACTOR_ANIMATION_DIRECTORY}/{action}/'
+        f'{action}-{ADOPTED_SHEET_VERSION}{ANIMATION_DOCUMENT_SUFFIX}'
     )
     if (
         actor_id == PLAYER_PROFILE_IDENTIFIER or key in edit.current_bindings_table
@@ -391,15 +392,15 @@ def prepare_player_walk(edit: SpriteBindingEdit, actor_id: str) -> None:
         or source.get(REPLACEMENT_BINDING_FIELD) != list(key)
         or source.get(EXPECTED_BINDING_FIELD, False) is not None or NEW_PROFILE_NAME in source
     ):
-        raise LedgerMergeConflict('플레이어 걷기 등록 기준이 변경되었습니다.')
+        raise LedgerMergeConflict('플레이어 필드 동작 등록 기준이 변경되었습니다.')
     if (
         edit.current_metadata_path != expected_path
-        or edit.current_sheet_key != (CHARACTER_ANIMATION_TEMPLATE.format(actor_id, WALK_ACTION_NAME), ADOPTED_SHEET_VERSION)
-        or sheet['fps'] != PLAYER_FIELD_FPS or clip['loop'] is not True
-        or clip['action'] != WALK_ACTION_NAME or clip['direction'] != RIGHT_FACING_DIRECTION
-        or clip['clipId'] != f'{WALK_ACTION_NAME}.{RIGHT_FACING_DIRECTION}'
+        or edit.current_sheet_key != (CHARACTER_ANIMATION_TEMPLATE.format(actor_id, action), ADOPTED_SHEET_VERSION)
+        or sheet['fps'] != PLAYER_FIELD_FPS or clip['loop'] is not PLAYER_FIELD_LOOPS[action]
+        or clip['action'] != action or clip['direction'] != RIGHT_FACING_DIRECTION
+        or clip['clipId'] != f'{action}.{RIGHT_FACING_DIRECTION}'
     ):
-        raise ValueError('플레이어 걷기 시트의 경로 또는 동작 오류')
+        raise ValueError('플레이어 필드 동작 시트의 경로 또는 동작 오류')
     edit.current_table_rows[SPRITE_BINDING_TABLE][key] = [
         *key, *edit.current_sheet_key, clip['clipId'], PLAYER_FIELD_FPS, character_body_height(edit), '1', None,
     ]
@@ -646,8 +647,8 @@ def apply_sprite_delivery(current_database_connection, current_delivery_data):
     elif current_metadata_path.startswith(CHARACTER_ASSET_PREFIX):
         actor_id, action = read_companion_target(sprite_binding_edit)
         profile = previous_database_tables[SPRITE_PROFILE_TABLE].get((actor_id,))
-        if action == WALK_ACTION_NAME and profile and profile[SpriteProfileColumn.ACTOR_KIND] == PLAYER_PROFILE_KIND:
-            prepare_player_walk(sprite_binding_edit, actor_id)
+        if action in PLAYER_FIELD_LOOPS and profile and profile[SpriteProfileColumn.ACTOR_KIND] == PLAYER_PROFILE_KIND:
+            prepare_player_field_action(sprite_binding_edit, actor_id, action)
         else:
             prepare_companion_binding(sprite_binding_edit)
     elif current_metadata_path.startswith(REGISTERED_MONSTER_PREFIX):

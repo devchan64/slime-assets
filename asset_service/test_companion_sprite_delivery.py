@@ -146,6 +146,28 @@ class CompanionSpriteDeliveryTests(unittest.TestCase):
                 apply_sprite_delivery(Mock(), self.delivery)
             apply.assert_called_once()
 
+    def test_player_rest_requires_single_shot_and_keeps_field_idle(self):
+        self.old['sprite_profiles'][('mire',)][1] = 'player'
+        bindings = self.old['sprite_action_bindings']
+        idle = ('mire', 'field', 'idle')
+        bindings[idle] = [*idle, *bindings.pop(('mire', 'story', 'idle'))[3:]]
+        key = ('mire', 'field', 'rest')
+        self.delivery[0]['metadata'] = 'assets/characters/mire/animations/rest/rest-main.animation.json'
+        self.new['sprite_sheet_versions'] = {('character.mire.rest', 'main'): ['new']}
+        clip = dict(action='rest', direction='down_right', loop=True, clipId='rest.down_right')
+        self.delivery[2].update(fps=6, clips=[clip])
+        self.delivery[3].update(replaceBinding=list(key), expectedBinding=None)
+        with patch('asset_service.sprite_inbox.read_public_table', side_effect=lambda db, name: self.old[name]), \
+             patch('asset_service.sprite_inbox.apply_table_changes') as apply:
+            with self.assertRaises(ValueError):
+                apply_sprite_delivery(Mock(), self.delivery)
+            apply.assert_not_called()
+            clip['loop'] = False
+            apply_sprite_delivery(Mock(), self.delivery)
+        result = apply.call_args.args[2]['sprite_action_bindings']
+        self.assertEqual(result[idle], bindings[idle])
+        self.assertEqual(result[key][3:6], ['character.mire.rest', 'main', 'rest.down_right'])
+
     def test_rest_uses_story_binding(self):
         self.delivery[0]['metadata'] = 'assets/characters/mire/animations/rest/rest-main.animation.json'
         self.new['sprite_sheet_versions'] = {('character.mire.rest', 'main'): ['new']}
