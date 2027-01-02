@@ -29,13 +29,23 @@ registrations:
     repository: slime-assets
   version: v3
 - managementId: config.ui.world-map.thumbnails
-  path: assets/ui/world-map/thumbnails.yaml
+  path: assets/ui/history/world-map/thumbnails-v4.yaml
   sha256: be19314f0a411d4d99dc8533463df97ca35db80be6cc3b5b785704e453a71e6e
   source:
+    lifecycle_status: retired
     operation: 도시 11곳 대표 사물 근접 썸네일 교체, main
+    original_path: assets/ui/world-map/thumbnails.yaml
     previous_catalog_sha256: 5d3beb4d2d1dc94787d5cc3c0f07804c25a277f0a674f20879b91b4b90a87b09
     repository: slime-assets
   version: v4
+- managementId: config.ui.world-map.thumbnails
+  path: assets/ui/world-map/thumbnails.yaml
+  sha256: 3327559e2cba12adb32be17ab0c5ea51db4d1b56f73c1df42f1320b69a98acf6
+  source:
+    operation: 야외 필드 37곳 전용 썸네일 등록, main
+    previous_catalog_sha256: be19314f0a411d4d99dc8533463df97ca35db80be6cc3b5b785704e453a71e6e
+    repository: slime-assets
+  version: v5
 - managementId: frontend.ui.animation-labels.yaml
   path: assets/ui/history/animation-labels.yaml
   sha256: 2b1fb9dbb967ed202bad968e6c60b4cdedb0ed045a25dc496ef004986770d76e
@@ -1275,99 +1285,143 @@ registrations:
 - height: 256
   managementId: image.ui.world-map.ash-edge
   name: 잿빛 숲가 월드맵 썸네일
-  path: assets/ui/world-map/thumbnails/ash-edge-v1.png
-  sha256: 395aa2663c06de0467993cafc5aa631e4b9d07c591059250208022def193b04d
+  path: assets/ui/world-map/thumbnails/ash-edge-main.png
+  sha256: 5aed1893763027f927cfa21175ff29404ab446d683526fb60fa7827df1fce709
   source:
-    artifact: exec-25d676a2-066e-40b2-8350-e6760d326dfb.png
-    processing: 사용자 요청으로 채택한 256×256 월드맵 특징 썸네일; Lanczos 축소
+    artifact: exec-14cca872-67f1-4412-b12b-c19b6888a72f.png
+    processing: 필드 조감도 참조, 2×2 시트 1번 칸 256×256 축소, main
+    reference: ash-edge-eagle-view-v1.png
+    reference_sha256: 41e8e85a0a8df07409d1b76917582e48fbf478b4e8a34a5bd2d11f59765e40fe
+    repository: codex-imagegen
+  version: v2
+  width: 256
+- height: 256
+  managementId: image.ui.world-map.basket-road
+  name: 광주릿길 월드맵 썸네일
+  path: assets/ui/world-map/thumbnails/basket-road-main.png
+  sha256: 95991cadf909dbd64ddfc7f98685094430144725285562407d0b352a8f000746
+  source:
+    artifact: exec-14cca872-67f1-4412-b12b-c19b6888a72f.png
+    processing: 필드 조감도 참조, 2×2 시트 2번 칸 256×256 축소, main
+    reference: basket-road-eagle-eye-main.png
+    reference_sha256: 1b519e635b158d1f2fb385d0ca2e6cf5594b565194e9ed770e58761d0443320a
     repository: codex-imagegen
   version: v1
   width: 256
 - height: 256
   managementId: image.ui.world-map.boar-ridge
   name: 강모 능선 월드맵 썸네일
-  path: assets/ui/world-map/thumbnails/boar-ridge-v1.png
-  sha256: 135480ba9d5aaee3170a6136348d76aaf17f6cbcb642bd2f838fcefed02ae6f0
+  path: assets/ui/world-map/thumbnails/boar-ridge-main.png
+  sha256: 6db4022d8a8e38f5d5b6568579d39de396f20497850b776f6645299383106d66
   source:
-    artifact: exec-3b520d13-8a7c-4aef-9a04-1ff84bb75fa4.png
-    processing: 사용자 요청으로 채택한 256×256 월드맵 특징 썸네일; Lanczos 축소
+    artifact: exec-14cca872-67f1-4412-b12b-c19b6888a72f.png
+    processing: 필드 조감도 참조, 2×2 시트 3번 칸 256×256 축소, main
+    reference: boar-ridge-eagle-view-v1.png
+    reference_sha256: f2bffc97ff976821bd305d4f733604ad86cbbee09c74ad3ae28b69024e498b5e
     repository: codex-imagegen
-  version: v1
+  version: v2
   width: 256
 - height: 256
   managementId: image.ui.world-map.brine-bank
   name: 짠물둔덕 월드맵 썸네일
-  path: assets/ui/world-map/thumbnails/brine-bank-v1.png
-  sha256: c7ff7a4a636155b0d38d041f520c64d8794e26411d833de9f210c6b835d0382a
+  path: assets/ui/world-map/thumbnails/brine-bank-main.png
+  sha256: 35f37261746874a1a260491edf39ff1a9bcfadfa730f0bb159ef78b158ccdfcc
   source:
-    artifact: exec-1f37b4ea-f975-4939-96d8-676f85f23d82.png
-    processing: 사용자 요청으로 채택한 256×256 월드맵 특징 썸네일; Lanczos 축소
+    artifact: exec-14cca872-67f1-4412-b12b-c19b6888a72f.png
+    processing: 필드 조감도 참조, 2×2 시트 4번 칸 256×256 축소, main
+    reference: brine-bank-eagle-view-main.png
+    reference_sha256: c420925afeba33c2cb3a73dd62cc5ba7bbaee0c61c2bae881d7e0d38ec17ec15
     repository: codex-imagegen
-  version: v1
+  version: v2
   width: 256
 - height: 256
   managementId: image.ui.world-map.broken-quarry
   name: 깨진 채석장 월드맵 썸네일
-  path: assets/ui/world-map/thumbnails/broken-quarry-v1.png
-  sha256: 4b1810e656329c8a1bf6927fa24992ce95788d0e237c8c2c265325d8bea1d714
+  path: assets/ui/world-map/thumbnails/broken-quarry-main.png
+  sha256: 524c7c1175be12d026a0804bf3184da5bd2ac65ec724951a0067c41064ccd2d3
   source:
-    artifact: exec-6eddfbcc-e3ff-4a3a-a116-23b3a9fcc564.png
-    processing: 사용자 요청으로 채택한 256×256 월드맵 특징 썸네일; Lanczos 축소
+    artifact: exec-be2b0c00-78b6-4fa9-afd7-8ce58ab5b982.png
+    processing: 필드 조감도 참조, 2×2 시트 1번 칸 256×256 축소, main
+    reference: broken-quarry-eagle-eye-main.png
+    reference_sha256: 73b5f874fac3f370abce889567086985c2bbc0581ee6222a41edb81141b65a30
     repository: codex-imagegen
-  version: v1
+  version: v2
   width: 256
 - height: 256
   managementId: image.ui.world-map.cinder-path
   name: 식은 잿길 월드맵 썸네일
-  path: assets/ui/world-map/thumbnails/cinder-path-v1.png
-  sha256: 9f65b0962440b4db22c4ab1332e4835bccceb8c001ff04d88bb1b05265fa0877
+  path: assets/ui/world-map/thumbnails/cinder-path-main.png
+  sha256: aa006372afea445905221b43c740f719400b1a18220acd99b8d8253872a7dbdc
   source:
-    artifact: exec-eefc2f04-9830-42ab-b70b-7c4cd84966cc.png
-    processing: 사용자 요청으로 채택한 256×256 월드맵 특징 썸네일; Lanczos 축소
+    artifact: exec-be2b0c00-78b6-4fa9-afd7-8ce58ab5b982.png
+    processing: 필드 조감도 참조, 2×2 시트 2번 칸 256×256 축소, main
+    reference: cinder-path-eagle-eye-main.png
+    reference_sha256: 1040dc8fa1743580f4b3906bfa28f12092b27cdbbd618fb4adaf0bee9de2e0cb
     repository: codex-imagegen
-  version: v1
+  version: v2
   width: 256
 - height: 256
   managementId: image.ui.world-map.clover-bank
   name: 토끼풀 언덕 월드맵 썸네일
-  path: assets/ui/world-map/thumbnails/clover-bank-v1.png
-  sha256: 3fb42273c077250bbc9f2e9f6077b807c8069356b8afcc879b1f79261e4a342a
+  path: assets/ui/world-map/thumbnails/clover-bank-main.png
+  sha256: 0699478bc89185cfece366403ad2107a21dd1d15de4b6a8431be78ff037a6c5a
   source:
-    artifact: exec-a9fe03df-59b1-4c01-827f-c8c8e9478832.png
-    processing: 사용자 요청으로 채택한 256×256 월드맵 특징 썸네일; Lanczos 축소
+    artifact: exec-be2b0c00-78b6-4fa9-afd7-8ce58ab5b982.png
+    processing: 필드 조감도 참조, 2×2 시트 3번 칸 256×256 축소, main
+    reference: clover-bank-eagle-eye-main.png
+    reference_sha256: c5e84cc21663344fb835d636f7af5a87b85e8e0b23c3473607b3f3c4b8c80da9
     repository: codex-imagegen
-  version: v1
+  version: v2
   width: 256
 - height: 256
   managementId: image.ui.world-map.crystal-cut
   name: 결정 절개지 월드맵 썸네일
-  path: assets/ui/world-map/thumbnails/crystal-cut-v1.png
-  sha256: 74cfbf5029e79747957a4aff2b8a3d5649e240cdc8de652c7ff1fccfbfd89805
+  path: assets/ui/world-map/thumbnails/crystal-cut-main.png
+  sha256: 69e6c06688d247d63b978def44244be235b16b0d20bf83683aa61daa19af0e12
   source:
-    artifact: exec-1540baea-82c9-47b0-bf75-4db54de0be79.png
-    processing: 사용자 요청으로 채택한 256×256 월드맵 특징 썸네일; Lanczos 축소
+    artifact: exec-be2b0c00-78b6-4fa9-afd7-8ce58ab5b982.png
+    processing: 필드 조감도 참조, 2×2 시트 4번 칸 256×256 축소, main
+    reference: crystal-cut-eagle-eye-main.png
+    reference_sha256: ec7290ed4aeb8cfe18d9281bc41b904ce3c88ba71eb046dba678c424700e5df8
     repository: codex-imagegen
-  version: v1
+  version: v2
   width: 256
 - height: 256
   managementId: image.ui.world-map.dawn-overlook
   name: 새벽 전망대 월드맵 썸네일
-  path: assets/ui/world-map/thumbnails/dawn-overlook-v1.png
-  sha256: 2e5a7c77b7fa85794715b38f0ed1688976d79dcb5ed75cdf7a9fd98cbc2c5d15
+  path: assets/ui/world-map/thumbnails/dawn-overlook-main.png
+  sha256: 089aaf76dcc641b8b8e1a7a7d469752b03428394d2652309a010999cebe81094
   source:
-    artifact: exec-433503f9-93a8-4869-b407-8016acc6de9e.png
-    processing: 사용자 요청으로 채택한 256×256 월드맵 특징 썸네일; Lanczos 축소
+    artifact: exec-dff21801-5e3d-460b-b448-28d6e45dbdff.png
+    processing: 필드 조감도 참조, 2×2 시트 1번 칸 256×256 축소, main
+    reference: dawn-overlook-eagle-eye-main.png
+    reference_sha256: 70159137bd4e9387578ef9029f61d5be134bae1a0ac76dddfd72dbe51f4c6837
     repository: codex-imagegen
-  version: v1
+  version: v2
   width: 256
 - height: 256
   managementId: image.ui.world-map.dry-creek
   name: 마른 개울 월드맵 썸네일
-  path: assets/ui/world-map/thumbnails/dry-creek-v1.png
-  sha256: 50c22fdc4fc900fcae282fe99114de60aa3a5899978398d1e8e12f859075d4cf
+  path: assets/ui/world-map/thumbnails/dry-creek-main.png
+  sha256: 9ecd979f5629048ef06219ac436178639f0271ec511697ddfd1f393025887178
   source:
-    artifact: exec-da8a4e7d-3aba-4a77-8f3b-adccba9fca8b.png
-    processing: 사용자 요청으로 채택한 256×256 월드맵 특징 썸네일; Lanczos 축소
+    artifact: exec-dff21801-5e3d-460b-b448-28d6e45dbdff.png
+    processing: 필드 조감도 참조, 2×2 시트 2번 칸 256×256 축소, main
+    reference: dry-creek-eagle-view-main.png
+    reference_sha256: f60aa3feabb98d8f51274bc398b1ec241fc1ad88e34fe55c5b03181b2eec3f54
+    repository: codex-imagegen
+  version: v2
+  width: 256
+- height: 256
+  managementId: image.ui.world-map.first-hearth
+  name: 첫솥터 월드맵 썸네일
+  path: assets/ui/world-map/thumbnails/first-hearth-main.png
+  sha256: 677189d6e2ccf044d0c0033dab62560f956f0448f1052702f07e8d18be3dc4bf
+  source:
+    artifact: exec-dff21801-5e3d-460b-b448-28d6e45dbdff.png
+    processing: 필드 조감도 참조, 2×2 시트 3번 칸 256×256 축소, main
+    reference: first-hearth-eagle-eye-main.png
+    reference_sha256: 7e13839122cd36824f69cb18214f6f03612f891ab8cd7d1ca7b309ba0e00761b
     repository: codex-imagegen
   version: v1
   width: 256
@@ -1428,24 +1482,28 @@ registrations:
 - height: 256
   managementId: image.ui.world-map.granary-flats
   name: 곡창들 월드맵 썸네일
-  path: assets/ui/world-map/thumbnails/granary-flats-v1.png
-  sha256: a3b66fec538153ec6c2f2d9b2728d897301b8c18f57f0feedc12f4ce657d2a13
+  path: assets/ui/world-map/thumbnails/granary-flats-main.png
+  sha256: 7252996b4db11dc783043d5efb88a3daa8d2e92b73fab786edb720799c85294d
   source:
-    artifact: exec-870a9788-fb0a-44c6-a347-ded0205aecb5.png
-    processing: 사용자 요청으로 채택한 256×256 월드맵 특징 썸네일; Lanczos 축소
+    artifact: exec-dff21801-5e3d-460b-b448-28d6e45dbdff.png
+    processing: 필드 조감도 참조, 2×2 시트 4번 칸 256×256 축소, main
+    reference: granary-flats-eagle-eye-main.png
+    reference_sha256: d8355623f4854ccc685aea1d9a0f5e012f2547cf1d7b773c217972ff777f697c
     repository: codex-imagegen
-  version: v1
+  version: v2
   width: 256
 - height: 256
   managementId: image.ui.world-map.grove
   name: 푸른 숲 월드맵 썸네일
-  path: assets/ui/world-map/thumbnails/grove-v1.png
-  sha256: 9eebec1d8efa379a10f701a98ab48dd7a9f202bf9fd85d4ea053a7a074fe1dc5
+  path: assets/ui/world-map/thumbnails/grove-main.png
+  sha256: 14ba688245c89c607f889f687f41101f5772b375caf9dabcc1eea0c0946908f1
   source:
-    artifact: exec-23a66feb-d6bd-4b2e-8d83-a5f304ec88ce.png
-    processing: 사용자 요청으로 채택한 256×256 월드맵 특징 썸네일; Lanczos 축소
+    artifact: exec-8b5a2502-8dca-41d0-8027-bec3e538a657.png
+    processing: 필드 조감도 참조, 2×2 시트 1번 칸 256×256 축소, main
+    reference: grove-eagle-view-v1.png
+    reference_sha256: 68d976345ab6aa289a233e3bbf3bd9b09ca9b298e94c8376fe64d49e39f7de52
     repository: codex-imagegen
-  version: v1
+  version: v2
   width: 256
 - height: 256
   managementId: image.ui.world-map.iseulon
@@ -1530,88 +1588,147 @@ registrations:
   version: v3
   width: 256
 - height: 256
-  managementId: image.ui.world-map.lantern-wood
-  name: 등불 숲 월드맵 썸네일
-  path: assets/ui/world-map/thumbnails/lantern-wood-v1.png
-  sha256: ac8255e0f79ce8bb909ef24bbc72a6b273d70b5b5a91fc61b71cf7ea6d749678
+  managementId: image.ui.world-map.jaeul-road
+  name: 옛 중계로 월드맵 썸네일
+  path: assets/ui/world-map/thumbnails/jaeul-road-main.png
+  sha256: 4a810f6738deb7d576bc83d68c3dfc632b3e1ece05ac904cb0b3172853fefadb
   source:
-    artifact: exec-e21d5ea0-79f0-4129-97b9-102061fbc8ca.png
-    processing: 사용자 요청으로 채택한 256×256 월드맵 특징 썸네일; Lanczos 축소
+    artifact: exec-8b5a2502-8dca-41d0-8027-bec3e538a657.png
+    processing: 필드 조감도 참조, 2×2 시트 2번 칸 256×256 축소, main
+    reference: jaeul-road-eagle-eye-main.png
+    reference_sha256: 8b7c55cb4a73caa10307747c545e615e69571a0695084114f31efd650da8ab47
     repository: codex-imagegen
   version: v1
+  width: 256
+- height: 256
+  managementId: image.ui.world-map.jaeul-sluice
+  name: 재울 지하 수로 월드맵 썸네일
+  path: assets/ui/world-map/thumbnails/jaeul-sluice-main.png
+  sha256: 8deaa3ac916643cd234f50f3c895942a1b986ab0792bd0ac961bf4575c2d237f
+  source:
+    artifact: exec-8b5a2502-8dca-41d0-8027-bec3e538a657.png
+    processing: 필드 조감도 참조, 2×2 시트 3번 칸 256×256 축소, main
+    reference: jaeul-sluice-eagle-eye-main.png
+    reference_sha256: d8d39f687adebafdf27493eedfa186d29ae9ad8bb6f195c04b4c257388e92261
+    repository: codex-imagegen
+  version: v1
+  width: 256
+- height: 256
+  managementId: image.ui.world-map.lantern-wood
+  name: 등불 숲 월드맵 썸네일
+  path: assets/ui/world-map/thumbnails/lantern-wood-main.png
+  sha256: 1853be13b2810aa2332000b01706f2cd29f806e0c554f74f8cf7fbcbddcd32fb
+  source:
+    artifact: exec-8b5a2502-8dca-41d0-8027-bec3e538a657.png
+    processing: 필드 조감도 참조, 2×2 시트 4번 칸 256×256 축소, main
+    reference: lantern-wood-eagle-eye-main.png
+    reference_sha256: aece4a3e1ff1405e403f30f018840a5f8a45983edf3cc24e802782f37e161d0d
+    repository: codex-imagegen
+  version: v2
   width: 256
 - height: 256
   managementId: image.ui.world-map.meadow
   name: 이슬 초원 월드맵 썸네일
-  path: assets/ui/world-map/thumbnails/meadow-v1.png
-  sha256: a14f310ed3ca04c0cc7d2c65bb7a1e78d3a2c7b9b6214970b49cffb46ca9a431
+  path: assets/ui/world-map/thumbnails/meadow-main.png
+  sha256: 9b3f8c0a4c14084cc8f2340e2d247dc4a5c514fe5f616b3ec5d12ad748e53557
   source:
-    artifact: exec-0a74e8b6-b7c8-413d-b17b-cf9fd6cdadb2.png
-    processing: 사용자 요청으로 채택한 256×256 월드맵 특징 썸네일; Lanczos 축소
+    artifact: exec-dcd2de7f-0121-49f0-8f5e-52467f54fb95.png
+    processing: 필드 조감도 참조, 2×2 시트 1번 칸 256×256 축소, main
+    reference: meadow-eagle-view-main.png
+    reference_sha256: 9d5eb82ef4373bf68045791f6182a4137aba813c2b72dccea81d15358356cff0
     repository: codex-imagegen
-  version: v1
+  version: v2
   width: 256
 - height: 256
   managementId: image.ui.world-map.mill-ridge
   name: 맷돌등성이 월드맵 썸네일
-  path: assets/ui/world-map/thumbnails/mill-ridge-v1.png
-  sha256: 541f8a40461919f74d8e1c16cda8f8884ecd0d826811f26784aaf35fdadfe6af
+  path: assets/ui/world-map/thumbnails/mill-ridge-main.png
+  sha256: 05d46a99dd3368a0ae40be2739efe83768482dff7a25063e29faae571cb70b4a
   source:
-    artifact: exec-7ba48070-1ec6-4944-80c1-d6b360e2c6f5.png
-    processing: 사용자 요청으로 채택한 256×256 월드맵 특징 썸네일; Lanczos 축소
+    artifact: exec-dcd2de7f-0121-49f0-8f5e-52467f54fb95.png
+    processing: 필드 조감도 참조, 2×2 시트 2번 칸 256×256 축소, main
+    reference: mill-ridge-eagle-view-v1.png
+    reference_sha256: 98b04fd47ec17cecfe803eea8dca69386762667e41099ec0bd228fbd5a226471
     repository: codex-imagegen
-  version: v1
+  version: v2
   width: 256
 - height: 256
   managementId: image.ui.world-map.mist-lake
   name: 안개 호수 월드맵 썸네일
-  path: assets/ui/world-map/thumbnails/mist-lake-v1.png
-  sha256: 49f415828c3a200d2e85903a1a13e48c428e5d55725f5fdb7d23632d77e4be6f
+  path: assets/ui/world-map/thumbnails/mist-lake-main.png
+  sha256: c42e080ed25e6f849b8d0eede6067b74c0bc811c38da6e9095f34ff66abf89fa
   source:
-    artifact: exec-ffbb47b7-9aa1-4fa3-af3b-5e22af6cff10.png
-    processing: 사용자 요청으로 채택한 256×256 월드맵 특징 썸네일; Lanczos 축소
+    artifact: exec-dcd2de7f-0121-49f0-8f5e-52467f54fb95.png
+    processing: 필드 조감도 참조, 2×2 시트 3번 칸 256×256 축소, main
+    reference: mist-lake-eagle-eye-main.png
+    reference_sha256: c77e78b2c3f23d8af0925b29e6541d5e8e37201fd0e8a52903d468267178812c
+    repository: codex-imagegen
+  version: v2
+  width: 256
+- height: 256
+  managementId: image.ui.world-map.moonstone-flat
+  name: 달돌밭 월드맵 썸네일
+  path: assets/ui/world-map/thumbnails/moonstone-flat-main.png
+  sha256: c7924cbbb848bd13d68ab5baa8ac328613c5d352e7f8c25b208f4632de126832
+  source:
+    artifact: exec-dcd2de7f-0121-49f0-8f5e-52467f54fb95.png
+    processing: 필드 조감도 참조, 2×2 시트 4번 칸 256×256 축소, main
+    reference: moonstone-flat-eagle-eye-main.png
+    reference_sha256: 25423e79bf130014632baba3645bd41286a3d6ef9b17207984156f87dbcc2d84
     repository: codex-imagegen
   version: v1
   width: 256
 - height: 256
   managementId: image.ui.world-map.moss-clearing
   name: 이끼 공터 월드맵 썸네일
-  path: assets/ui/world-map/thumbnails/moss-clearing-v1.png
-  sha256: 06f1b69c8e9f006c56c949b11663e8f2887c94be446c005120ca09657df035cc
+  path: assets/ui/world-map/thumbnails/moss-clearing-main.png
+  sha256: 8ea755a6910348b7092a164b6d3e219289c1bbbcb6a78189a26a65bf702a2176
   source:
-    artifact: exec-5fc962f9-0406-4488-877b-a78074e028b1.png
-    processing: 사용자 요청으로 채택한 256×256 월드맵 특징 썸네일; Lanczos 축소
+    artifact: exec-55e833ab-f8d5-49a9-8cd0-d8bcac54b3b5.png
+    processing: 필드 조감도 참조, 2×2 시트 1번 칸 256×256 축소, main
+    reference: moss-clearing-eagle-eye-main.png
+    reference_sha256: 197d2554319da0b015369e9f8f641f4c34e8409df084fb1550bcacf6eba3a2ba
     repository: codex-imagegen
-  version: v1
+  version: v2
   width: 256
-- managementId: image.ui.world-map.old-boundary-gate
-  path: assets/ui/world-map/thumbnails/old-boundary-gate-v1.png
-  sha256: f11aba973eacc3260571a7e4f59b492b08603d10a386e96c3184bf7490d44b5b
+- height: 256
+  managementId: image.ui.world-map.old-boundary-gate
+  name: 옛 경계문터 월드맵 썸네일
+  path: assets/ui/world-map/thumbnails/old-boundary-gate-main.png
+  sha256: a2600d7997debcb8caa77a39ebd9a9b2d67de17b88916502debc2317ec203f4c
   source:
-    operation: 옛 경계문터 신규 지역으로 대체
-    repository: slime-workflow
-  version: v1
+    artifact: exec-55e833ab-f8d5-49a9-8cd0-d8bcac54b3b5.png
+    processing: 필드 조감도 참조, 2×2 시트 2번 칸 256×256 축소, main
+    reference: old-boundary-gate-eagle-eye-main.png
+    reference_sha256: 5c75757f4ff3d8485908b1af808dca33e54b32c89400d6592d659ba51ca1af35
+    repository: codex-imagegen
+  version: v2
+  width: 256
 - height: 256
   managementId: image.ui.world-map.old-orchard
   name: 묵은 과수원 월드맵 썸네일
-  path: assets/ui/world-map/thumbnails/old-orchard-v1.png
-  sha256: 3394e6e3c514f3aa904916fe09750b170556ff0bc0aa1f31d9460a32b624c923
+  path: assets/ui/world-map/thumbnails/old-orchard-main.png
+  sha256: 7427d88e9d17da04433397a8ef4ca7570deb556e072ffa0074a799f7bd595437
   source:
-    artifact: exec-e2c3b8df-12cf-4c1d-b560-c632756d862f.png
-    processing: 사용자 요청으로 채택한 256×256 월드맵 특징 썸네일; Lanczos 축소
+    artifact: exec-55e833ab-f8d5-49a9-8cd0-d8bcac54b3b5.png
+    processing: 필드 조감도 참조, 2×2 시트 3번 칸 256×256 축소, main
+    reference: old-orchard-eagle-eye-main.png
+    reference_sha256: 5e0940e63ab485f6782f156aab78fba6569e41937ce6bdbcff39082c01046311
     repository: codex-imagegen
-  version: v1
+  version: v2
   width: 256
 - height: 256
   managementId: image.ui.world-map.pebble-shore
   name: 조약돌 물가 월드맵 썸네일
-  path: assets/ui/world-map/thumbnails/pebble-shore-v1.png
-  sha256: a6025a97124069357ac35c5805a9896cfcef94f2b4e5f3be9c80ec5f8a6ee9a2
+  path: assets/ui/world-map/thumbnails/pebble-shore-main.png
+  sha256: 17498e940c3f6f3ebcb58491a8defab4e3f689d1f1b504d97516ccca1bfcb4ca
   source:
-    artifact: exec-5c970b2b-d438-4dca-a7a8-55688eeea81d.png
-    processing: 사용자 요청으로 채택한 256×256 월드맵 특징 썸네일; Lanczos 축소
+    artifact: exec-55e833ab-f8d5-49a9-8cd0-d8bcac54b3b5.png
+    processing: 필드 조감도 참조, 2×2 시트 4번 칸 256×256 축소, main
+    reference: pebble-shore-eagle-eye-main.png
+    reference_sha256: efcb0888262d84579e2fa73f147ff5173a18ebda7ff52b01212b0287c6e2459b
     repository: codex-imagegen
-  version: v1
+  version: v2
   width: 256
 - height: 256
   managementId: image.ui.world-map.potpass
@@ -1657,11 +1774,26 @@ registrations:
 - height: 256
   managementId: image.ui.world-map.reed-crossing
   name: 갈대 여울 월드맵 썸네일
-  path: assets/ui/world-map/thumbnails/reed-crossing-v1.png
-  sha256: 892b489ae576c8874d3236f21533ad7ded339b03caba7cdf961e5d80f2a06b5b
+  path: assets/ui/world-map/thumbnails/reed-crossing-main.png
+  sha256: 311c23923ede1c12e6f7b4a8ee0c58de13187fedb4f9154099acd0542895de6e
   source:
-    artifact: exec-6b05ccb2-1694-4dba-8b5b-ebd0a85d5182.png
-    processing: 사용자 요청으로 채택한 256×256 월드맵 특징 썸네일; Lanczos 축소
+    artifact: exec-2c074f37-71fb-4b7a-9fbe-b6ef3bb67c05.png
+    processing: 필드 조감도 참조, 2×2 시트 1번 칸 256×256 축소, main
+    reference: reed-crossing-eagle-eye-main.png
+    reference_sha256: 8c59488cdd6eaf5d46c7d2fd9a3b17402976a504b1e13e18f67de1af8bae87f9
+    repository: codex-imagegen
+  version: v2
+  width: 256
+- height: 256
+  managementId: image.ui.world-map.reed-knee
+  name: 풀무릎 월드맵 썸네일
+  path: assets/ui/world-map/thumbnails/reed-knee-main.png
+  sha256: 24a1e438d98694205c70d789b83ab3c119ef25766198ef3d9d2489079be72703
+  source:
+    artifact: exec-2c074f37-71fb-4b7a-9fbe-b6ef3bb67c05.png
+    processing: 필드 조감도 참조, 2×2 시트 2번 칸 256×256 축소, main
+    reference: reed-knee-eagle-eye-main.png
+    reference_sha256: dd4483a2717554dc3281c0439b2e59fdbd79cc00326284d8c3165d5bc17d5a14
     repository: codex-imagegen
   version: v1
   width: 256
@@ -1709,24 +1841,41 @@ registrations:
 - height: 256
   managementId: image.ui.world-map.root-trail
   name: 뿌리 오솔길 월드맵 썸네일
-  path: assets/ui/world-map/thumbnails/root-trail-v1.png
-  sha256: fc18ea535e6d47901d536a9c5af1c0134340aa390cfc2b6af240fc3a93c2adc6
+  path: assets/ui/world-map/thumbnails/root-trail-main.png
+  sha256: a63f853b2f871d0eb56144aebbf4b07cd8c1e1150abd6132d9a31666968d6768
   source:
-    artifact: exec-bd338356-5528-4a34-82d5-19724f961121.png
-    processing: 사용자 요청으로 채택한 256×256 월드맵 특징 썸네일; Lanczos 축소
+    artifact: exec-2c074f37-71fb-4b7a-9fbe-b6ef3bb67c05.png
+    processing: 필드 조감도 참조, 2×2 시트 3번 칸 256×256 축소, main
+    reference: root-trail-eagle-view-main.png
+    reference_sha256: 61892a4a9cf2d5f18376c0d9c35d10dc6c07b915ee10e11cadc1b782950ebb20
+    repository: codex-imagegen
+  version: v2
+  width: 256
+- height: 256
+  managementId: image.ui.world-map.rope-bank
+  name: 줄둑 월드맵 썸네일
+  path: assets/ui/world-map/thumbnails/rope-bank-main.png
+  sha256: 4c069538f06fd96081d326a7b67991961b1e5e197ab6f15b1a8c7c0cd41dc748
+  source:
+    artifact: exec-2c074f37-71fb-4b7a-9fbe-b6ef3bb67c05.png
+    processing: 필드 조감도 참조, 2×2 시트 4번 칸 256×256 축소, main
+    reference: rope-bank-eagle-eye-main.png
+    reference_sha256: 4517a1527a6b39c2a26d6b046596a1ed249f03130a44669cc6dd730a98ebbf83
     repository: codex-imagegen
   version: v1
   width: 256
 - height: 256
   managementId: image.ui.world-map.salt-flat
   name: 흰소금벌 월드맵 썸네일
-  path: assets/ui/world-map/thumbnails/salt-flat-v1.png
-  sha256: d09aa163b2bc8676b01516d6ff49ac64798d5531a32b4dc6c9ebf5f523ad5efb
+  path: assets/ui/world-map/thumbnails/salt-flat-main.png
+  sha256: 45d7d14da3758eb773bbd1796e4c900116bbe6350116770b01828ce0a6334782
   source:
-    artifact: exec-f2d2fc73-99ff-4651-8e83-f02833ab71c4.png
-    processing: 사용자 요청으로 채택한 256×256 월드맵 특징 썸네일; Lanczos 축소
+    artifact: exec-4469d487-2969-43d9-98f8-1dcee45d1286.png
+    processing: 필드 조감도 참조, 2×2 시트 1번 칸 256×256 축소, main
+    reference: salt-flat-eagle-view-main.png
+    reference_sha256: 76c9eb959630b98bf3c3c1ed92f657af832394e8d0cb3b545507fd21608fe2cc
     repository: codex-imagegen
-  version: v1
+  version: v2
   width: 256
 - height: 256
   managementId: image.ui.world-map.saltford
@@ -1785,13 +1934,15 @@ registrations:
 - height: 256
   managementId: image.ui.world-map.silver-marsh
   name: 은빛 습지 월드맵 썸네일
-  path: assets/ui/world-map/thumbnails/silver-marsh-v1.png
-  sha256: 73bd020c8dc22bcae30c62231d08519dabe7ada5b81503220cea6f908fd2164a
+  path: assets/ui/world-map/thumbnails/silver-marsh-main.png
+  sha256: 66e857644018c18936a3b6bdec442ddf97f2b551604ae27df93b2df80b13d37f
   source:
-    artifact: exec-5be253aa-7e13-43aa-b7f4-2f3c3e294ca4.png
-    processing: 사용자 요청으로 채택한 256×256 월드맵 특징 썸네일; Lanczos 축소
+    artifact: exec-4469d487-2969-43d9-98f8-1dcee45d1286.png
+    processing: 필드 조감도 참조, 2×2 시트 2번 칸 256×256 축소, main
+    reference: silver-marsh-eagle-eye-main.png
+    reference_sha256: ac5eb03d1eb1a1520f735fc581656cd9fdb74bb0ca00e233db83f0899eb630b7
     repository: codex-imagegen
-  version: v1
+  version: v2
   width: 256
 - height: 256
   managementId: image.ui.world-map.starwell
@@ -1835,6 +1986,19 @@ registrations:
   version: v3
   width: 256
 - height: 256
+  managementId: image.ui.world-map.stone-slope
+  name: 돌비탈 월드맵 썸네일
+  path: assets/ui/world-map/thumbnails/stone-slope-main.png
+  sha256: 001a05e3ea39314240208d823d33dc782c1b45937c3d164fa417424d4b0cd476
+  source:
+    artifact: exec-4469d487-2969-43d9-98f8-1dcee45d1286.png
+    processing: 필드 조감도 참조, 2×2 시트 3번 칸 256×256 축소, main
+    reference: stone-slope-eagle-eye-main.png
+    reference_sha256: b60cca55711bc899e5b4eae1af18ce38a7bae91d5612becaee4d0f5f4273527e
+    repository: codex-imagegen
+  version: v1
+  width: 256
+- height: 256
   managementId: image.ui.world-map.stonewarm
   name: 돌온재 월드맵 썸네일
   path: assets/ui/history/world-map/thumbnails/stonewarm-v1-602f3b91.png
@@ -1874,6 +2038,19 @@ registrations:
     reference_sha256: 994510dd971e9b8ab235d3d5b81acd007716e8eb3499c313b7b18c2ec6b4ce03
     repository: codex-imagegen
   version: v3
+  width: 256
+- height: 256
+  managementId: image.ui.world-map.upper-valley
+  name: 윗골 월드맵 썸네일
+  path: assets/ui/world-map/thumbnails/upper-valley-main.png
+  sha256: 24f72282d992791975128f8c231b25b587b94f3b524ee4fef9171fee1e944389
+  source:
+    artifact: exec-4469d487-2969-43d9-98f8-1dcee45d1286.png
+    processing: 필드 조감도 참조, 2×2 시트 4번 칸 256×256 축소, main
+    reference: upper-valley-eagle-eye-main.png
+    reference_sha256: c179563b964f51ebce85db79efc76b44179838caaf151bbfcb33d32ab698cebc
+    repository: codex-imagegen
+  version: v1
   width: 256
 - height: 256
   managementId: image.ui.world-map.waterknot
@@ -1917,6 +2094,19 @@ registrations:
   version: v3
   width: 256
 - height: 256
+  managementId: image.ui.world-map.white-ledge
+  name: 흰턱 월드맵 썸네일
+  path: assets/ui/world-map/thumbnails/white-ledge-main.png
+  sha256: b7938b69833c5908017fb35001d2df40d6559154ecf8c32057bd3fe32e1b9f23
+  source:
+    artifact: exec-cb54bc2d-67e2-4caf-8fcf-6e76b89e01ad.png
+    processing: 필드 조감도 참조, 2×2 시트 1번 칸 256×256 축소, main
+    reference: white-ledge-eagle-eye-main.png
+    reference_sha256: f3ee7edf999a53011bcc8ecbce3f474599a1e1037f65376d34dd55abba0eb521
+    repository: codex-imagegen
+  version: v1
+  width: 256
+- height: 256
   managementId: image.ui.world-map.whiteridge
   name: 흰마루 월드맵 썸네일
   path: assets/ui/history/world-map/thumbnails/whiteridge-v1-2fbbb961.png
@@ -1958,15 +2148,30 @@ registrations:
   version: v3
   width: 256
 - height: 256
-  managementId: image.ui.world-map.wind-hills
-  name: 바람 구릉 월드맵 썸네일
-  path: assets/ui/world-map/thumbnails/wind-hills-v1.png
-  sha256: 5a5bed1bfc9cd3a7d9a60d9db59a71d6463eac4d24c1990a98df097a7628ec98
+  managementId: image.ui.world-map.whiteridge-pass
+  name: 흰마루 고갯길 월드맵 썸네일
+  path: assets/ui/world-map/thumbnails/whiteridge-pass-main.png
+  sha256: 84ffbb5fd80d302f60d216521aba73169b968051193ca309bae70c0ba256e007
   source:
-    artifact: exec-65ccfd1d-3fb3-4f2f-802e-9333d8fc320d.png
-    processing: 사용자 요청으로 채택한 256×256 월드맵 특징 썸네일; Lanczos 축소
+    artifact: exec-cb54bc2d-67e2-4caf-8fcf-6e76b89e01ad.png
+    processing: 필드 조감도 참조, 2×2 시트 2번 칸 256×256 축소, main
+    reference: whiteridge-pass-eagle-eye-main.png
+    reference_sha256: faf2a265489ffa7917c320f25b31c10dbc8be17c3dda4e5056ed4f4a8d25e495
     repository: codex-imagegen
   version: v1
+  width: 256
+- height: 256
+  managementId: image.ui.world-map.wind-hills
+  name: 바람 구릉 월드맵 썸네일
+  path: assets/ui/world-map/thumbnails/wind-hills-main.png
+  sha256: ed5436f8412d7b59e0c7a26f49c824508f4d9d776735e894223997a45096022f
+  source:
+    artifact: exec-cb54bc2d-67e2-4caf-8fcf-6e76b89e01ad.png
+    processing: 필드 조감도 참조, 2×2 시트 3번 칸 256×256 축소, main
+    reference: wind-hills-eagle-view-main.png
+    reference_sha256: cc257d21dd4a9524b36b37944e12930f5c7bfd15a183979460a1e55a44340162
+    repository: codex-imagegen
+  version: v2
   width: 256
 - height: 256
   managementId: image.ui.world-map.windknot
@@ -2010,15 +2215,30 @@ registrations:
   version: v3
   width: 256
 - height: 256
-  managementId: image.ui.world-map.windrow-road
-  name: 이삭바람길 월드맵 썸네일
-  path: assets/ui/world-map/thumbnails/windrow-road-v1.png
-  sha256: 4913798795ac15bda4e33fc33232f789f1f298f68e67c9e92f3156f01a62eee8
+  managementId: image.ui.world-map.windknot-road
+  name: 바람매듭 갈림길 월드맵 썸네일
+  path: assets/ui/world-map/thumbnails/windknot-road-main.png
+  sha256: e3d22daf5992e64e1d5a174e05a511ed8d2db315b12b13967627ee58fbf2824f
   source:
-    artifact: exec-d9901ac9-0a59-4c6f-8161-9a662ae654e9.png
-    processing: 사용자 요청으로 채택한 256×256 월드맵 특징 썸네일; Lanczos 축소
+    artifact: exec-cb54bc2d-67e2-4caf-8fcf-6e76b89e01ad.png
+    processing: 필드 조감도 참조, 2×2 시트 4번 칸 256×256 축소, main
+    reference: windknot-road-eagle-eye-main.png
+    reference_sha256: f16a9ec478c4822eacce946de51670de233bafcf05079896b2d4e810d83f98ea
     repository: codex-imagegen
   version: v1
+  width: 256
+- height: 256
+  managementId: image.ui.world-map.windrow-road
+  name: 이삭바람길 월드맵 썸네일
+  path: assets/ui/world-map/thumbnails/windrow-road-main.png
+  sha256: 29fc915d3b74ac9d332f73edef1fd5811618b02d50cca204e5d8821ce9f25c64
+  source:
+    artifact: exec-d6a6d5ea-c651-4686-97f8-27d1f9472077.png
+    processing: 필드 조감도 참조, 256×256 축소, main
+    reference: windrow-road-eagle-eye-main.png
+    reference_sha256: a5f7e517ea800f8c0fb0115fa03105ce093777634678fdd187aba6b27386ade0
+    repository: codex-imagegen
+  version: v2
   width: 256
 - license: OFL-1.1
   managementId: ui.font.noto-serif-kr.license
